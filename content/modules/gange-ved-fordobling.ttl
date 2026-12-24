@@ -1,0 +1,143 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kobling: potenser sammen med gange, plus og minus.
+# Kontrol af facit: alle stykker er regnet efter i et særskilt script, som også prøver alle måder at bygge tallene af 1, 2, 4, 8 og så videre.
+# Metoden og Ahmes' papyrus, cirka 1550 f.Kr., nu på British Museum:
+# https://mathshistory.st-andrews.ac.uk/HistTopics/Egyptian_papyri/ og https://en.wikipedia.org/wiki/Rhind_Mathematical_Papyrus
+
+f:modul-gange-ved-fordobling a f:Module ;
+  f:teaches f:gange-ved-fordobling ;
+  f:question "Hvordan kan man gange 13 med 24, hvis man kun kan fordoble og lægge sammen?"@da ;
+  f:steps (
+    [ f:figure "egypt-scroll" ;
+      f:text "For mere end 3500 år siden skrev Ahmes regnestykker på en papyrusrulle i Egypten. Den ligger i dag på et museum i London. Man behøvede ingen gangetabeller. Man fordoblede og lagde sammen. Hans cifre så anderledes ud end dem, du ser her."@da ]
+    [ f:figure "egypt-table" ;
+      f:text "Skriv {a:1} og {b:24} ved siden af hinanden. Fordobl begge tal, igen og igen. Så ved du, hvad 2, 4 og 8 gange 24 er."@da ]
+    [ f:figure "egypt-powers" ;
+      f:text "Tallene til venstre kender du. Det er {a:2-potenser}. 8 er 2 i tredje, fordi der er fordoblet tre gange. 1 er med, for det er der, man begynder."@da ]
+    [ f:figure "egypt-13" ;
+      f:text "Nu skal du bygge 13 af tallene til venstre. Tag det største, der er plads til. Det er {a:8}, og 13 minus 8 er 5. Så er der plads til {a:4}, og så til {a:1}."@da ]
+    [ f:figure "egypt-add" ;
+      f:text "Sæt et mærke ved 8, 4 og 1. Læg {b:tallene til højre} i de tre linjer sammen. 192 plus 96 plus 24 er 312. Så er 13 gange 24 lig med 312."@da ]
+    [ f:figure "egypt-why" ;
+      f:text "Hvorfor virker det? 13 gange 24 er 13 rækker med 24. Du deler rækkerne i {a:8 rækker}, {b:4 rækker} og 1 række. Ingen række mangler, og ingen er talt med to gange."@da ]
+    [ f:figure "egypt-all" ;
+      f:text "Kan alle tal bygges sådan? Med 1, 2 og 4 kan du lave alt fra 1 til 7. Får du også {b:8}, kan du lægge 8 til dem alle. Så når du helt til 15. Hvert nyt tal fordobler, hvor meget du kan bygge."@da ]
+    [ f:figure "egypt-one-way" ;
+      f:text "Hvert tal må kun bruges én gang. Så er der kun én måde at bygge 13 på. {a:4, 2 og 1} giver kun 7 tilsammen. Uden {b:8} kan du altså ikke nå op."@da ]
+    [ f:figure "egypt-big" ;
+      f:text "Du behøver næsten ingen linjer. Med 10 linjer når du til {a:512}, og så kan du bygge alle tal op til 1023. Potenser vokser hurtigt, og her er det en hjælp."@da ]
+    [ f:figure "egypt-divide" ;
+      f:text "Metoden kan også dele. Hvor mange 7-taller er der i 91? Fordobl 7, og byg {b:91} af tallene til højre. 56 plus 28 plus 7 er 91. Til venstre står {a:8, 4 og 1}, så svaret er 13."@da ]
+    [ f:figure "egypt-computer" ;
+      f:text "En computer har kun tændt og slukket. {a:Tændt} betyder, at tallet er med. Her er 13: 8, 4 og 1 er tændt, og 2 er slukket. En computer kan gange på næsten samme måde som Ahmes."@da ]
+  ) ;
+  f:tasks (
+    f:gange-ved-fordobling-linje-8
+    f:gange-ved-fordobling-maerker-13
+    f:gange-ved-fordobling-9-18
+    f:gange-ved-fordobling-12-17
+    f:gange-ved-fordobling-byg-21
+    f:gange-ved-fordobling-orden
+    f:gange-ved-fordobling-lamper
+    f:gange-ved-fordobling-31-7
+    f:gange-ved-fordobling-stoerste
+    f:gange-ved-fordobling-linjer-100
+    f:gange-ved-fordobling-lodder
+    f:gange-ved-fordobling-40-25
+    f:gange-ved-fordobling-hvor-mange-6
+    f:gange-ved-fordobling-find-tallet
+    f:gange-ved-fordobling-foldet-papir
+  ) .
+
+f:gange-ved-fordobling-linje-8 a f:NumberTask ; f:exercises f:gange-ved-fordobling ;
+  f:prompt "Du begynder med 1 og 15 og fordobler begge tal. Hvilket tal står ved siden af 8?"@da ;
+  f:answer 120 ;
+  f:hint "Skriv linjerne ned: 1 og 15, 2 og 30. Bliv ved."@da ;
+  f:because "15, 30, 60, 120. Det er 8 gange 15."@da .
+
+f:gange-ved-fordobling-maerker-13 a f:NumberTask ; f:exercises f:gange-ved-fordobling ;
+  f:figure "egypt-task-13" ;
+  f:prompt "Der er sat mærke ved to linjer. Hvad er 10 gange 13? Læg de rigtige tal sammen."@da ;
+  f:answer 130 ;
+  f:hint "Mærkerne står ved 2 og 8. Hvad står der til højre?"@da ;
+  f:because "26 plus 104 er 130."@da .
+
+f:gange-ved-fordobling-9-18 a f:NumberTask ; f:exercises f:gange-ved-fordobling ;
+  f:prompt "Gang 9 med 18 ved at fordoble. Hvad er svaret?"@da ;
+  f:answer 162 ;
+  f:hint "9 er 8 plus 1. Hvad er 8 gange 18?"@da ;
+  f:because "18, 36, 72, 144. 144 plus 18 er 162."@da .
+
+f:gange-ved-fordobling-12-17 a f:NumberTask ; f:exercises f:gange-ved-fordobling ;
+  f:prompt "Gang 12 med 17 ved at fordoble. Hvad er svaret?"@da ;
+  f:answer 204 ;
+  f:hint "Hvilke to af tallene 1, 2, 4 og 8 giver 12?"@da ;
+  f:because "4 gange 17 er 68, og 8 gange 17 er 136. 68 plus 136 er 204."@da .
+
+f:gange-ved-fordobling-byg-21 a f:NumberTask ; f:exercises f:gange-ved-fordobling ;
+  f:prompt "Byg 21 af tallene 1, 2, 4, 8 og 16. Hvert tal må bruges højst én gang. Hvor mange af tallene bruger du?"@da ;
+  f:answer 3 ;
+  f:hint "Tag det største, der er plads til. Hvor meget mangler der så?"@da ;
+  f:because "16 plus 4 plus 1 er 21. Det er 3 tal."@da .
+
+f:gange-ved-fordobling-orden a f:OrderTask ; f:exercises f:gange-ved-fordobling ;
+  f:prompt "Hvert tal skal bygges af 1, 2, 4, 8 og 16. Læg det tal først, der skal bruge færrest. Læg det sidst, der skal bruge flest."@da ;
+  f:order ( "16" "12" "11" "15" "31" ) ;
+  f:hint "Byg dem ét ad gangen, og tæl, hvor mange tal du bruger."@da ;
+  f:because "16 bruger 1 tal. 12 er 8 plus 4. 11 er 8 plus 2 plus 1. 15 bruger 4, og 31 bruger alle 5."@da .
+
+f:gange-ved-fordobling-lamper a f:NumberTask ; f:exercises f:gange-ved-fordobling ;
+  f:figure "egypt-task-lamps" ;
+  f:prompt "Lamperne står for 16, 8, 4, 2 og 1. De lamper, der stråler, er tændt. Hvilket tal viser de?"@da ;
+  f:answer 22 ;
+  f:hint "Læg kun tallene ved de tændte lamper sammen."@da ;
+  f:because "16 plus 4 plus 2 er 22."@da .
+
+f:gange-ved-fordobling-31-7 a f:NumberTask ; f:exercises f:gange-ved-fordobling ;
+  f:prompt "Gang 31 med 7. Hvad er svaret?"@da ;
+  f:answer 217 ;
+  f:hint "31 bruger alle fem tal: 16, 8, 4, 2 og 1."@da ;
+  f:because "7, 14, 28, 56 og 112 er 217 tilsammen. Du kan også tage 32 gange 7 og trække 7 fra."@da .
+
+f:gange-ved-fordobling-stoerste a f:NumberTask ; f:exercises f:gange-ved-fordobling ;
+  f:prompt "Du har tallene 1, 2, 4, 8, 16 og 32. Du må bruge hvert tal én gang. Hvad er det største tal, du kan bygge?"@da ;
+  f:answer 63 ;
+  f:hint "Læg dem alle sammen, eller find et mønster: 1 plus 2 er 3, og 1 plus 2 plus 4 er 7."@da ;
+  f:because "Summen er altid 1 mindre end det næste tal. Det næste tal er 64, så det er 63."@da .
+
+f:gange-ved-fordobling-linjer-100 a f:NumberTask ; f:exercises f:gange-ved-fordobling ;
+  f:prompt "Du vil gange 100 med et tal. Du skriver linjer, der begynder med 1, 2, 4 og så videre. Hvor mange linjer skal du skrive?"@da ;
+  f:answer 7 ;
+  f:hint "Stop, når det næste tal til venstre er større end 100."@da ;
+  f:because "1, 2, 4, 8, 16, 32 og 64. Det næste er 128, og det er for stort."@da .
+
+f:gange-ved-fordobling-lodder a f:NumberTask ; f:exercises f:gange-ved-fordobling ;
+  f:prompt "Du har fem lodder: 1, 2, 4, 8 og 16 gram. En sten vejer præcis 27 gram. Hvor mange lodder skal der til for at veje lige så meget?"@da ;
+  f:answer 4 ;
+  f:hint "Begynd med det tungeste lod."@da ;
+  f:because "16 plus 8 plus 2 plus 1 er 27. Det er 4 lodder."@da .
+
+f:gange-ved-fordobling-40-25 a f:NumberTask ; f:exercises f:gange-ved-fordobling ;
+  f:prompt "Gang 40 med 25. Hvad er svaret?"@da ;
+  f:answer 1000 ;
+  f:hint "40 er 32 plus 8. Hvad er 8 gange 25? Fordobl to gange mere."@da ;
+  f:because "8 gange 25 er 200, og 32 gange 25 er 800. 200 plus 800 er 1000."@da .
+
+f:gange-ved-fordobling-hvor-mange-6 a f:NumberTask ; f:exercises f:gange-ved-fordobling ;
+  f:prompt "Hvor mange 6-taller skal der til for at lave 138? Brug kun fordobling og plus."@da ;
+  f:answer 23 ;
+  f:hint "Skriv 1 og 6, 2 og 12, 4 og 24. Bliv ved, og byg 138 af tallene til højre."@da ;
+  f:because "96 plus 24 plus 12 plus 6 er 138. Til venstre står 16, 4, 2 og 1. Det er 23."@da .
+
+f:gange-ved-fordobling-find-tallet a f:NumberTask ; f:exercises f:gange-ved-fordobling ;
+  f:prompt "Ahmes begynder med linjen 1 og 26. Til sidst lægger han 52, 104 og 416 sammen. Hvilket tal har han ganget 26 med?"@da ;
+  f:answer 22 ;
+  f:hint "Hvilke tal står til venstre for 52, 104 og 416?"@da ;
+  f:because "De står ved 2, 4 og 16. 2 plus 4 plus 16 er 22."@da .
+
+f:gange-ved-fordobling-foldet-papir a f:NumberTask ; f:exercises f:gange-ved-fordobling ;
+  f:prompt "Du folder et ark papir 5 gange og et andet ark 3 gange. Du lægger dem oven på hinanden. Hvor mange lag er der i alt?"@da ;
+  f:answer 40 ;
+  f:hint "Hver foldning fordobler antallet af lag."@da ;
+  f:because "2 i femte er 32, og 2 i tredje er 8. 32 plus 8 er 40, og sådan kan 40 bygges."@da .

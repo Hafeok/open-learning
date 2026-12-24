@@ -24,10 +24,8 @@ public class ContentGraphTests
     /// <summary>Maths the child can learn, but not yet put together with the rest. The next combination is chosen here.</summary>
     private static readonly string[] KnownUncombined =
     [
-        "dele", "dele-i-bidder", "forhold", "gange", "gange-med-ti", "googol", "laengde", "lighedstegn",
-        "ligninger", "minus", "plus", "plus-minus-gange", "plus-og-gange", "plus-og-minus", "positionssystem",
-        "potenser", "potenser-af-ti", "praefikser", "regneraekkefoelge", "rest", "sammenligne-tal",
-        "sortere-data", "spejling", "store-tal", "taelle", "tallinje", "talnavne", "tid", "ubekendte", "vaegt",
+        "dele-i-bidder", "forhold", "googol", "laengde", "lighedstegn", "ligninger", "praefikser",
+        "regneraekkefoelge", "rest", "sortere-data", "spejling", "tallinje", "talnavne", "tid", "ubekendte", "vaegt",
     ];
 
     private static readonly RdfGraph Rdf = RdfGraph.Parse(string.Join('\n', ContentFiles.Turtle));
