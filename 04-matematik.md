@@ -1,8 +1,8 @@
 # Matematik til og med 9. klasse
 
-171 koncepter og 309 afhængigheder. Kilden er `matematik.ttl`. Denne fil er et kort over den.
+177 koncepter og 327 afhængigheder. Kilden er `matematik.ttl`. Denne fil er et kort over den.
 
-Tal og figurer herunder dækker de 122 koncepter fra skolens mål. De 49 koncepter uden for dem står i [Ud over skolens mål](#ud-over-skolens-mål).
+Tal og figurer herunder dækker de 122 koncepter fra skolens mål. De 55 koncepter uden for dem står i [Ud over skolens mål](#ud-over-skolens-mål).
 
 ## Helheden
 
@@ -685,20 +685,49 @@ flowchart BT
   m[Minus] --> eg
 ```
 
+De næste syv, et trin op eller til siden:
+
+```mermaid
+flowchart BT
+  fo[Forhold] --> sk([Mål med skygger])
+  la[Måle længde] --> sk
+  ub[Ubekendte] --> sk
+  ls[Lys og skygge] --> sk
+  li[Ligninger] --> le([Lav din egen ligning])
+  rr[Regnearternes rækkefølge] --> le
+  db[Dele i bidder] --> le
+  re[Dele med rest] --> um([Urets matematik])
+  kt[Klokken og tid] --> um
+  px[Kilo, centi og milli] --> mm([Fra milligram til megaton])
+  mv[Måle vægt] --> mm
+  pt[Potenser af ti] --> mm
+  tn[Million, milliard, billion] --> mm
+  gg[En googol] --> sa([Tæl alt sandet])
+  sh([Store tal i hovedet]) --> sa
+  px --> sa
+  sy[Spejling og symmetri] --> sp([Spejl på tallinjen])
+  tl[Tallinjen] --> sp
+  mi[Minus] --> sp
+  de[Dele] --> sp
+  sd[Sortere og tælle data] --> tt([To terninger])
+  pl[Plus] --> tt
+  ga[Gange] --> tt
+```
+
 | Kobling | Nemmere bliver | Eksempel |
 |---|---|---|
 | Smarte veje i gange | svære gangestykker i hovedet | 7 · 99 = 700 − 7 |
 | Store tal i hovedet | stykker med mange nuller | 3.000.000 · 20.000 = 6 · 10¹⁰ |
 | Gange som i det gamle Egypten | gange uden gangetabeller | 13 · 24 = 192 + 96 + 24 |
+| Mål med skygger | at måle det, man ikke kan nå | Skygge 3 gange så lang som pinden: 18 : 3 = 6 meter |
+| Lav din egen ligning | at forstå ligninger, fordi man selv bygger dem | x = 8 bliver til 4x + 3 = 35 |
+| Urets matematik | at regne med store tal, når kun resten tæller | 2²⁰ ender på 6 |
+| Fra milligram til megaton | at skifte enhed uden at gange sig igennem | 1 ton = 10⁹ milligram |
+| Tæl alt sandet | at tælle det, ingen kan tælle | 1 km³ = 10¹⁸ sandkorn på 1 mm |
+| Spejl på tallinjen | minus, midten af to tal og lange plusstykker | 1 + 2 + … + 1000 = 500.500 |
+| To terninger | at se, hvad der sker oftest, før man kaster | 7 på 6 af 36 måder |
 
-Forslag til de næste, ikke lavet endnu:
-
-| Forslag | Sætter sammen |
-|---|---|
-| Hvor højt er træet? Mål det med din egen skygge | Forhold, Måle længde, Ubekendte |
-| Lav en ligning, som andre skal løse | Ligninger, Regnearternes rækkefølge, Dele i bidder |
-| Urets matematik (findes på kortet) | Dele med rest, Klokken og tid |
-| Fra milligram til megaton | Kilo, centi og milli, Potenser af ti, Måle vægt, Million, milliard, billion |
+Alle koncepter i matematik, som har et modul, indgår nu i mindst én kobling. Testen `Maths_with_a_module_is_put_together_with_the_rest` fejler, når et nyt modul ikke gør.
 
 ## Ud over skolens mål
 
