@@ -43,7 +43,7 @@
 </section>
 
 <section>
-    <h2 class="label">@(progress.Goal is { } goal ? $"På vej mod {graph[goal].Label}" : "I gang")</h2>
+    <h2 class="label">@(aim is null ? "I gang" : $"På vej mod {aim}")</h2>
     @if (started.Count == 0)
     {
         <p>Ikke begyndt på noget endnu.</p>
@@ -84,6 +84,7 @@
 @code {
     private ConceptGraph graph = null!;
     private Progress progress = null!;
+    private string? aim;
     private int hidden;
     private (int Recorded, int All) speech;
     private List<Concept> stuck = [];
@@ -100,6 +101,7 @@
     {
         graph = State.GraphOf(Profile);
         progress = State.ProgressOf(Profile);
+        aim = string.Join(" og ", new[] { State.DreamOf(Profile)?.Label, progress.Goal is { } goal ? graph[goal].Label : null }.OfType<string>()) is { Length: > 0 } aims ? aims : null;
         hidden = State.Package.Graph.Concepts.Count - graph.Concepts.Count;
         speech = State.SpeechCoverage();
         stuck = Those(progress.IsStuck);

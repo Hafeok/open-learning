@@ -3,7 +3,7 @@
 #:property PublishAot=false
 
 // Lists the texts that have no recording, one per line: the file to make, a tab, and the text.
-//   dotnet run tools/speech.cs               the texts in the modules
+//   dotnet run tools/speech.cs               the texts in the modules and the dreams
 //   dotnet run tools/speech.cs -- --goals    also the goals of the concepts
 //   dotnet run tools/speech.cs -- --animals  also the chosen animals and branches in the tree
 //   dotnet run tools/speech.cs -- --elements also the substances in the periodic table
@@ -13,7 +13,8 @@ using Fundament.Domain.Content;
 using Fundament.Domain.Elements;
 using Fundament.Domain.Tree;
 
-string[] sources = [.. Directory.GetFiles("curriculum", "*.ttl"), "matematik.ttl", .. Directory.GetFiles("content/modules", "*.ttl")];
+string[] sources = [.. Directory.GetFiles("curriculum", "*.ttl"), "matematik.ttl", .. Directory.GetFiles("content/modules", "*.ttl"),
+    .. Directory.Exists("content/dreams") ? Directory.GetFiles("content/dreams", "*.ttl") : []];
 ContentPackage package = ContentPackage.Read(sources.Select(File.ReadAllText));
 
 string[] animals = File.Exists("content/tree/animals.tree")
@@ -36,7 +37,7 @@ if (args.Contains("--prune") && Directory.Exists("content/speech"))
     }
 }
 
-IEnumerable<string> texts = args.Contains("--goals") ? package.SpokenTexts : package.ModuleTexts;
+IEnumerable<string> texts = args.Contains("--goals") ? package.SpokenTexts : package.ModuleTexts.Concat(package.DreamTexts);
 texts = args.Contains("--animals") ? texts.Concat(animals) : texts;
 texts = args.Contains("--buttons") ? texts.Concat(package.ButtonTexts) : texts;
 foreach (string text in args.Contains("--elements") ? texts.Concat(elements) : texts)

@@ -1,0 +1,26 @@
+@inject AppState State
+
+@* What the concept is for, in the job the child dreams of. Shows nothing without a dream, or when the job does not use it. *@
+@if (dream is not null && use is not null)
+{
+    <aside class="app-frame" aria-label="@dream.Label">
+        <a href="@($"maal/{dream.Id}")" aria-label="@($"Dit mål: {dream.Label}")"><DreamPicture Dream="dream" /></a>
+        <div>
+            <p class="label">@dream.Label@(use.ConceptId == Id ? "" : $": {State.Graph[use.ConceptId].Label} står på {State.Graph[Id].Label}")</p>
+            <ReadAloud @key="use" Text="@use.Text" Style="read-medium" />
+        </div>
+    </aside>
+}
+
+@code {
+    private Dream? dream;
+    private DreamUse? use;
+
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+
+    protected override void OnParametersSet()
+    {
+        dream = State.Dream;
+        use = dream?.UseOf(Id, State.Graph);
+    }
+}

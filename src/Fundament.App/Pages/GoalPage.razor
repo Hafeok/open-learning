@@ -12,7 +12,25 @@
             }
         </header>
         <main class="f-goals">
-            <h1 class="title">Hvad vil du finde ud af?</h1>
+            @if (dreams.Count > 0)
+            {
+                <h1 class="title">Hvad vil du være?</h1>
+                @foreach (Dream dream in dreams)
+                {
+                    <div class="app-goal" @key="dream.Id">
+                        <a class="f-goal @(dream.Id == State.Progress.Dream ? "is-chosen" : "")" href="@($"maal/{dream.Id}")">
+                            <DreamPicture Dream="dream" />
+                            <span class="read-medium"><b>@dream.Label</b><br />@dream.Question</span>
+                        </a>
+                        <SpeechButton Text="@dream.Question" Label="@($"Læs op: {dream.Question}")" />
+                    </div>
+                }
+                <h2 class="title">Eller: Hvad vil du finde ud af?</h2>
+            }
+            else
+            {
+                <h1 class="title">Hvad vil du finde ud af?</h1>
+            }
             @foreach (Module module in modules.Concat(modules).Skip(first).Take(Math.Min(Shown, modules.Count)))
             {
                 <div class="app-goal" @key="module.ConceptId">
@@ -34,6 +52,7 @@
 @code {
     private const int Shown = 5;
 
+    private IReadOnlyList<Dream> dreams = [];
     private List<Module> modules = [];
     private int first;
 
@@ -41,6 +60,7 @@
     {
         if (HasProfile)
         {
+            dreams = State.Dreams;
             modules = State.Graph.Concepts.Select(c => c.Id)
                 .Where(c => State.Progress.State(c) is ConceptState.Open or ConceptState.Later)
                 .OrderByDescending(State.Progress.State)

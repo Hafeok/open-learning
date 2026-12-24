@@ -1,0 +1,70 @@
+@page "/maal/{Id}"
+@inherits ProfilePage
+
+@if (HasProfile && dream is not null)
+{
+    <div class="f-app">
+        <header class="f-top">
+            <Trail />
+            <h1 class="title">@dream.Label</h1>
+            @if (isChosen)
+            {
+                <ActionButton Icon="goal" Name="Nyt mål" Href="maal" />
+            }
+            else
+            {
+                <ActionButton Icon="goal" Name="Det vil jeg være" IsMain OnClick="ChooseAsync" />
+            }
+        </header>
+        <main class="app-dream">
+            <section class="app-dream-top">
+                <DreamPicture Dream="dream" />
+                <div class="f-stack">
+                    <ReadAloud @key="@($"{Id}-question")" Text="@dream.Question" Style="question" />
+                    <ReadAloud @key="Id" Text="@dream.Text" Style="read-medium" />
+                </div>
+            </section>
+            @foreach (DreamPart part in dream.Parts)
+            {
+                <section @key="part.Label">
+                    <h2 class="question">@part.Label</h2>
+                    <div class="app-uses">
+                        @foreach (DreamUse use in part.Uses)
+                        {
+                            <article class="app-use" @key="use.ConceptId">
+                                <ConceptNode Id="@use.ConceptId" Direct />
+                                <ReadAloud Text="@use.Text" Style="read-medium" />
+                            </article>
+                        }
+                    </div>
+                </section>
+            }
+        </main>
+    </div>
+}
+else if (HasProfile)
+{
+    <NotFound />
+}
+
+@code {
+    private Dream? dream;
+    private bool isChosen;
+
+    [Parameter] public string Id { get; set; } = "";
+
+    protected override void OnParametersSet()
+    {
+        if (HasProfile)
+        {
+            dream = State.Dreams.FirstOrDefault(d => d.Id == Id);
+            isChosen = State.Progress.Dream == Id;
+        }
+    }
+
+    private async Task ChooseAsync()
+    {
+        await State.ChooseDreamAsync(Id);
+        Navigation.NavigateTo("hjem");
+    }
+}

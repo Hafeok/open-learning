@@ -22,6 +22,10 @@ public sealed record SubjectLevelSet(
 public sealed record GoalChosen(Guid Id, string Profile, DateTimeOffset At, string Device, string Concept)
     : LearningEvent(Id, Profile, At, Device);
 
+/// <summary>What the child wants to be. The id is a dream in the content, such as "droem-racerkoerer".</summary>
+public sealed record DreamChosen(Guid Id, string Profile, DateTimeOffset At, string Device, string Dream)
+    : LearningEvent(Id, Profile, At, Device);
+
 /// <summary>The animal and shape the child chose for their own door, such as "owl;math".</summary>
 public sealed record MarkChosen(Guid Id, string Profile, DateTimeOffset At, string Device, string Mark)
     : LearningEvent(Id, Profile, At, Device);

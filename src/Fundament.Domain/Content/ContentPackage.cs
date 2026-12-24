@@ -10,15 +10,19 @@ public sealed class ContentPackage
 {
     private readonly Dictionary<string, Module> modules;
 
-    private ContentPackage(ConceptGraph graph, IEnumerable<Module> modules)
+    private ContentPackage(ConceptGraph graph, IEnumerable<Module> modules, IReadOnlyList<Dream> dreams)
     {
         Graph = graph;
+        Dreams = dreams;
         this.modules = modules.ToDictionary(m => m.ConceptId);
     }
 
     public ConceptGraph Graph { get; }
 
     public IReadOnlyCollection<Module> Modules => modules.Values;
+
+    /// <summary>What a child can want to be, in the order they are shown. Empty when the content has none.</summary>
+    public IReadOnlyList<Dream> Dreams { get; }
 
     /// <summary>Every text in the modules that the app can read aloud, without marks.</summary>
     public IEnumerable<string> ModuleTexts => Modules
@@ -29,11 +33,15 @@ public sealed class ContentPackage
         .Select(MarkedText.Plain)
         .Distinct();
 
+    /// <summary>Every text about the dreams that the app can read aloud.</summary>
+    public IEnumerable<string> DreamTexts => Dreams.SelectMany(d => d.Texts).Select(MarkedText.Plain).Distinct();
+
     /// <summary>The names of the buttons, said when a press rests on one.</summary>
     public IEnumerable<string> ButtonTexts => ButtonNames.In(this);
 
-    /// <summary>Everything the app can read aloud: the modules, the goals of the concepts, and the names of the buttons.</summary>
+    /// <summary>Everything the app can read aloud: the modules, the dreams, the goals of the concepts, and the names of the buttons.</summary>
     public IEnumerable<string> SpokenTexts => ModuleTexts
+        .Concat(DreamTexts)
         .Concat(Graph.Concepts.Select(c => c.Goal).OfType<string>().Select(MarkedText.Plain))
         .Concat(ButtonTexts)
         .Distinct();
@@ -50,7 +58,9 @@ public sealed class ContentPackage
         RdfGraph graph = RdfGraph.Parse(string.Join('\n', turtleFiles), validateIris: false);
         return new ContentPackage(
             ConceptGraph.Read(graph),
-            graph.SubjectsOfType("Module").Select(t => ReadModule(graph, t)).ToList());
+            graph.SubjectsOfType("Module").Select(t => ReadModule(graph, t)).ToList(),
+            graph.SubjectsOfType("Dream").Select(t => ReadDream(graph, t))
+                .OrderBy(d => d.Order).ThenBy(d => d.Id, StringComparer.Ordinal).ToList());
     }
 
     private static Module ReadModule(RdfGraph graph, RdfTerm module) => new(
@@ -67,6 +77,22 @@ public sealed class ContentPackage
         Templates = graph.List(module, "templates").Select(t => ReadTemplate(graph, t)).ToList(),
         Sizes = graph.List(module, "sizes").Select(s => Number(s.Value())).ToList(),
     };
+
+    private static Dream ReadDream(RdfGraph graph, RdfTerm dream) => new(
+        dream.LocalName()!,
+        graph.RequiredText(dream, "label"),
+        graph.RequiredText(dream, "question"),
+        graph.RequiredText(dream, "text"),
+        graph.RequiredText(dream, "figure"),
+        Number(graph.RequiredText(dream, "order")),
+        graph.List(dream, "parts")
+            .Select(p => new DreamPart(
+                graph.RequiredText(p, "label"),
+                graph.List(p, "uses")
+                    .Select(u => new DreamUse(
+                        graph.Objects(u, "concept").First().LocalName()!, graph.RequiredText(u, "text")))
+                    .ToList()))
+            .ToList());
 
     private static CalculationTemplate ReadTemplate(RdfGraph graph, RdfTerm template) => new(
         template.LocalName()!,

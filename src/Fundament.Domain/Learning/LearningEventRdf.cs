@@ -38,6 +38,9 @@ public static class LearningEventRdf
             case GoalChosen goal:
                 yield return (subject, Vocabulary.Term("concept"), Vocabulary.Term(goal.Concept));
                 break;
+            case DreamChosen dream:
+                yield return (subject, Vocabulary.Term("dream"), Vocabulary.Term(dream.Dream));
+                break;
             case MarkChosen mark:
                 yield return (subject, Vocabulary.Term("mark"), Vocabulary.Text(mark.Mark));
                 break;
@@ -65,7 +68,7 @@ public static class LearningEventRdf
         new[]
             {
                 nameof(StartLevelSet), nameof(SubjectLevelSet), nameof(GoalChosen), nameof(TaskAnswered),
-                nameof(MarkChosen), nameof(AnswerFormChosen), nameof(NumberSizeChosen),
+                nameof(DreamChosen), nameof(MarkChosen), nameof(AnswerFormChosen), nameof(NumberSizeChosen),
             }
             .SelectMany(type => graph.SubjectsOfType(type).Select(s => ReadEvent(graph, s, type)))
             .OfType<LearningEvent>()
@@ -127,6 +130,13 @@ public static class LearningEventRdf
                 && graph.Objects(subject, "stage").FirstOrDefault()?.LocalName() is { } stage
                     ? new SubjectLevelSet(id, profile, at, device, about, stage)
                     : null;
+        }
+
+        if (type == nameof(DreamChosen))
+        {
+            return graph.Objects(subject, "dream").FirstOrDefault()?.LocalName() is { } dream
+                ? new DreamChosen(id, profile, at, device, dream)
+                : null;
         }
 
         if (type == nameof(MarkChosen))

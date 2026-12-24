@@ -21,6 +21,7 @@ const match = await readFile(new URL('./match.ttl', import.meta.url), 'utf8');
 const line = await readFile(new URL('./line.ttl', import.meta.url), 'utf8');
 const fill = await readFile(new URL('./fill.ttl', import.meta.url), 'utf8');
 const mirror = await readFile(new URL('./mirror.ttl', import.meta.url), 'utf8');
+const dream = await readFile(new URL('./dream.ttl', import.meta.url), 'utf8');
 const module = await readFile(new URL('./module.ttl', import.meta.url), 'utf8');
 
 test.beforeEach(async ({ page, context }) => {
@@ -805,6 +806,39 @@ test('a question can be the goal, and the parents see where the child is stuck',
     await page.goto('/foraeldre');
     await expect(page.locator('section').filter({ hasText: 'Sidder måske fast' }))
         .toContainText('5 forkerte i træk på Sammensatte ord. De sidste to: »Byg t1.« blev til »båd+hus«');
+});
+
+test('what the child wants to be frames the modules on the way @touch', async ({ page, context }) => {
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/'))
+        .concat(hashed('curriculum/age.ttl', heavy), hashed('modules/test.ttl', module), hashed('figures/test.svg', figure), hashed('dreams/dream.ttl', dream));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'dream', files } }));
+    await context.route('**/content/dreams/dream.ttl', route => route.fulfill({ body: dream }));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: dream')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page);
+    await page.getByRole('link', { name: 'Find et mål' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hvad vil du være?');
+    await page.getByRole('link', { name: /^Racerkører/ }).click();
+    await expect(page.getByRole('heading', { name: 'Bilen' })).toBeVisible();
+    // Without an age, what has a limit is not there, not even as something hidden.
+    await expect(page.getByText('Kun for store.')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Det vil jeg være' }).click();
+
+    // The home screen leads towards the dream, and the module says what it is for: here through what stands on it.
+    await expect(page.getByRole('link', { name: 'Vejen til Racerkører' })).toBeVisible();
+    await page.getByRole('link', { name: 'Hvem hører sammen? Næste sten på vejen: Tælle' }).click();
+    const frame = page.getByRole('complementary', { name: 'Racerkører' });
+    await expect(frame).toContainText('Racerkører: Udveksling står på Tælle');
+    await expect(frame).toContainText('Han vælger gear.');
+    await expectAllOnScreen(page);
+    await frame.getByRole('link', { name: 'Dit mål: Racerkører' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Racerkører');
+
+    // It is in the log, so it is still there after a reload, and the parents see it.
+    await page.goto('/foraeldre');
+    await expect(page.getByRole('heading', { name: 'På vej mod Racerkører' })).toBeVisible();
 });
 
 test('a second window is told that the app is already open', async ({ page, context }) => {

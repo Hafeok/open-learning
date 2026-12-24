@@ -336,6 +336,18 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
     public Task ChooseGoalAsync(string concept) => AppendAsync(new GoalChosen(
         Guid.NewGuid(), Profile!, clock.GetUtcNow(), device.Id, concept));
 
+    public Task ChooseDreamAsync(string dream) => AppendAsync(new DreamChosen(
+        Guid.NewGuid(), Profile!, clock.GetUtcNow(), device.Id, dream));
+
+    /// <summary>What a child can want to be, with the uses the chosen profile is old enough for.</summary>
+    public IReadOnlyList<Dream> Dreams => [.. Package.Dreams.Select(d => d.In(Graph))];
+
+    /// <summary>What the chosen profile wants to be, or null.</summary>
+    public Dream? Dream => DreamOf(Profile!);
+
+    public Dream? DreamOf(string profile) =>
+        Package.Dreams.FirstOrDefault(d => d.Id == ProgressOf(profile).Dream)?.In(GraphOf(profile));
+
     public Task SetLevelAsync(string profile, string subject, string stage) => AppendAsync(new SubjectLevelSet(
         Guid.NewGuid(), profile, clock.GetUtcNow(), device.Id, subject, stage));
 
@@ -344,13 +356,26 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
 
     public void RememberTask(string concept, string task) => currentTasks[(Profile!, concept)] = task;
 
-    /// <summary>What the child can go on with: concepts with a module that the child does not have yet, towards the goal if the child has one.</summary>
+    /// <summary>
+    /// What the child can go on with: concepts with a module that the child does not have yet. Towards the goal if there
+    /// is one, then towards what the child wants to be, and then everything, so no road ends in nothing.
+    /// </summary>
     public IEnumerable<string> ToDo() =>
-        (Progress.Goal is { } goal ? Progress.PathTo(goal) : Graph.Concepts.Select(c => c.Id))
+        new[]
+            {
+                Progress.Goal is { } goal ? Progress.PathTo(goal) : [],
+                Dream is { } dream ? Progress.PathTo(dream.Uses.Select(u => u.ConceptId)) : [],
+                Graph.Concepts.Select(c => c.Id),
+            }
+            .Select(CanGoOnWith)
+            .FirstOrDefault(c => c.Count > 0) ?? [];
+
+    private List<string> CanGoOnWith(IEnumerable<string> concepts) =>
+        [.. concepts
             .Where(c => ModuleFor(c) is not null && Progress.State(c) is ConceptState.Open or ConceptState.Later)
             .OrderBy(c => Progress.State(c) == ConceptState.Open ? 0 : 1)
             .ThenBy(Graph.Depth)
-            .ThenBy(c => c, StringComparer.Ordinal);
+            .ThenBy(c => c, StringComparer.Ordinal)];
 
     /// <summary>
     /// The one thing to go on with: where the child left off, and once that is mastered, what it carries. The one who comes

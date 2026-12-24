@@ -18,6 +18,8 @@ flowchart LR
   end
   subgraph Learning
     P[Profile] -->|has goal| C
+    P -->|dreams of| D[Dream]
+    D -.->|uses, med hvad til| C
     P -->|answers| K
     P -.->|masters, projection| C
   end
@@ -26,7 +28,7 @@ flowchart LR
 | Bounded context | Ejer | Lagres som |
 |---|---|---|
 | Curriculum | Fag, moduler, koncepter, `requires`, `related`, `combines` | RDF, versioneret i git |
-| Content | Skabeloner, opgaver, godkendelse | RDF og events |
+| Content | Skabeloner, opgaver, mål (`Dream`), godkendelse | RDF og events |
 | Learning | Profiler, svar, mestring, mål | Events, kun lokalt |
 
 ## Events
@@ -39,6 +41,7 @@ flowchart LR
 | `SubjectLevelSet` | profile, subject, stage |
 | `StartLevelSet` | profile, concepts (skrives ikke mere, men gælder stadig) |
 | `GoalChosen` | profile, concept |
+| `DreamChosen` | profile, dream (det, man vil være) |
 | `MarkChosen` | profile, mark (dyr og form) |
 | `AnswerFormChosen` | profile, form (tal eller figur) |
 | `NumberSizeChosen` | profile, concept, size |
@@ -64,7 +67,8 @@ En skabelon og tallene i den giver altid samme opgave. Derfor er opgavens id ska
 | Barnets valg | Det nyeste af hver slags valg |
 | Prøvet | Mindst 5 færdige forsøg på et koncept uden facit (`f:answer-creation`) |
 | Åbent | Alle direkte `requires` er mestret, prøvet eller kendt |
-| Vej til mål | Målet og alt i `requires+`, minus det mestrede, prøvede og kendte |
+| Vej til mål | Målet og alt i `requires+`, minus det mestrede, prøvede og kendte. For en drøm: det samme for alle de emner, den bruger |
+| Hvad det skal bruges til | Linjen i det valgte mål for emnet. Har det ingen, så linjen for det nærmeste emne, der står på det |
 | Mit træ | Alle moduler, sorteret topologisk i lag. Lag 0 kræver intet modul. Ellers er laget ét efter det sidste krav. Fremskridt farver træet, men flytter intet |
 | Dybde | Længste vej ned til et koncept uden krav |
 | Sidder fast | Forslag: 5 forkerte på et koncept uden en rigtig imellem |

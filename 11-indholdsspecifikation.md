@@ -106,6 +106,56 @@ Når barnet mestrer et emne, og det åbner en kobling med modul, er koblingen de
 
 I andre fag end matematik er koblinger velkomne, men ikke krævet. M9 gælder alle fag.
 
+## Mål: rammen om det hele
+
+Et mål er noget, et barn gerne vil være: racerkører, brandmand, jægersoldat (beslutning 65). Det svarer på *hvad skal jeg bruge det til?* for hvert emne på vejen. App'en viser svaret, når barnet åbner et modul, og når det er mestret.
+
+Tænk på målet som en læsemodel oven på grafen. Det ejer ingen viden og ændrer ingen krav. Det peger på emner og siger, hvad de bliver brugt til netop dér. Hedder *drøm* i koden (`f:Dream`), fordi et emnes mål (`goal`) er noget andet.
+
+```mermaid
+flowchart BT
+  O[Omdrejning] --> T[Tandhjul] --> U[Udveksling]
+  U -.->|uses: motoren skal op i omdrejninger| R((Racerkører))
+  F[Fart] -.->|uses: omgangstid| R
+  F -.->|uses: hvornår er vi fremme?| B((Brandmand))
+```
+
+*Omdrejning* har ingen egen linje hos racerkøreren. Så viser app'en linjen fra det nærmeste emne, der står på det: her *Udveksling*.
+
+| Felt | Antal | Betydning |
+|---|---|---|
+| `label` | 1 | Det, man vil være |
+| `question` | 1 | Et ægte spørgsmål fra jobbet |
+| `text` | 1 | Hvad man laver, og hvad der er svært |
+| `figure` | 1 | Tegningen på døren |
+| `order` | 1 | Pladsen på skærmen |
+| `parts` | 1 liste | Jobbets sider, fx *Bilen* og *Banen*. Hver har `label` og `uses` |
+| `uses` | 1 liste pr. del | Hvert emne, jobbet bruger: `concept` og `text` |
+
+```turtle
+f:droem-racerkoerer a f:Dream ; f:label "Racerkører"@da ; f:order 1 ; f:figure "dream-racing" ;
+  f:question "Hvorfor bremser en racerkører for at komme hurtigere rundt?"@da ;
+  f:text "…"@da ;
+  f:parts (
+    [ f:label "Bilen"@da ; f:uses ( [ f:concept f:udveksling ; f:text "…"@da ] ) ]
+    # flere dele
+  ) .
+```
+
+Et mål ligger i `content/dreams/<navn>.ttl`.
+
+| # | Regel | Kontrol |
+|---|---|---|
+| R1 | Id'et er `droem-<navn>` og ændres aldrig, for barnets valg peger på det | Formen: Test. Resten: Læs |
+| R2 | Et mål har mindst to dele og bruger mindst 8 emner. Hvert emne står der højst én gang | Test |
+| R3 | `text` siger, hvad man helt konkret gør med emnet i jobbet, og hvorfor det betyder noget. Ikke *det er vigtigt at kunne regne* | Læs |
+| R4 | Teksten kan forstås, før emnet er lært. Den viser, hvad det skal bruges til, og lærer det ikke fra sig | Læs |
+| R5 | Et emne er kun med, når jobbet virkelig bruger det. Et søgt eksempel er værre end intet | Læs |
+| R6 | Filen begynder med `# Kilder:` og adresser på de fakta, der ikke kan regnes ud | Findes: Test. Passer: Læs |
+| R7 | Et mål må gerne pege på emner uden modul. De viser, hvad der skal bygges næste gang | - |
+| R8 | Jobbet fortælles sandt, også det farlige. Et tungt emne får sin alder af E8, og så er linjen skjult sammen med emnet | Læs |
+| R9 | Et nyt modul får en linje i mindst ét mål, hvis det ikke allerede bærer et emne med en linje | Læs |
+
 ## Vejen fra idé til børnene
 
 ```mermaid
@@ -336,6 +386,7 @@ dotnet run --project src/Fundament.App                  # løs hver opgave, ogs�
 
 **Tjeklisten.** Alt, der er mærket *Læs*, samlet i den rækkefølge, det er lettest at se:
 
+0. Hvad vil man bruge emnet til i et af målene? Mangler linjen, så skriv den. (R3-R5, R9)
 1. Hvad ville et barn, der vil vide alt, spørge om bagefter? Kan det besvares uden høj matematik, mangler det i modulet. (D1-D3, D5)
 2. Læs forklaringen højt. Svarer den på spørgsmålet, og bruger den noget, der hverken er forklaret eller i fundamentet? (M2, M5, T2-T5)
 3. Løs alle opgaver i app'en. Findes der et svar til, som også er rigtigt? (O6)

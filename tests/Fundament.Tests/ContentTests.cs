@@ -20,7 +20,7 @@ public class ContentTests
         "SortTask", "MatchWordsTask", "FillSentencesTask", "CalculationTemplate",
     ];
 
-    private static readonly string[] DescribedTypes = [.. TaskTypes, "Concept", "Module", "Card"];
+    private static readonly string[] DescribedTypes = [.. TaskTypes, "Concept", "Module", "Card", "Dream"];
 
     /// <summary>Enough to show that a rule catches a mistake, and much faster to check than everything.</summary>
     private static readonly string Mathematics = ContentFiles.Read("curriculum/matematik.ttl");
@@ -84,6 +84,29 @@ public class ContentTests
             path => Assert.Contains("Kontrol af facit", ContentFiles.Read(path)));
 
     [Fact]
+    public void Every_dream_says_where_its_facts_come_from() =>
+        Assert.All(
+            ContentFiles.Paths.Where(p => p.StartsWith("dreams/", StringComparison.Ordinal)),
+            path => Assert.Matches("(?s)# Kilder:.*https://", ContentFiles.Read(path)));
+
+    [Fact]
+    public void A_dream_uses_a_concept_once() =>
+        Assert.All(ContentFiles.Package.Dreams, d => Assert.Equal(d.Uses.Count(), d.Uses.Select(u => u.ConceptId).Distinct().Count()));
+
+    [Fact]
+    public void A_dream_with_a_mistake_is_refused()
+    {
+        List<string> violations = Violations("""
+            @prefix f: <https://example.org/fundament#> .
+            f:droem-test a f:Dream ; f:label "Test"@da ; f:figur "x" ; f:question "Hvad er det"@da ;
+              f:parts ( [ f:label "Bilen"@da ; f:uses ( [ f:concept f:findes-ikke ; f:text "Til noget."@da ] ) ] ) .
+            """);
+        Assert.Contains(violations, m => m.Contains("figur"));
+        Assert.Contains(violations, m => m.Contains("mindst to dele"));
+        Assert.Contains(violations, m => m.Contains("mindst 8 emner"));
+    }
+
+    [Fact]
     public void Every_task_belongs_to_one_module()
     {
         IEnumerable<string> listed = ContentGraph.SubjectsOfType("Module")
@@ -108,6 +131,7 @@ public class ContentTests
         });
         Assert.All(
             ContentFiles.Package.Modules.SelectMany(m => m.Steps.Select(s => s.Figure).Concat(m.Tasks.Select(t => t.Figure)))
+                .Concat(ContentFiles.Package.Dreams.Select(d => d.Figure))
                 .OfType<string>().Distinct(),
             figure => Assert.Matches("^<svg [^>]*aria-label=\"[^\"]+\"", ContentFiles.Read($"figures/{figure}.svg")));
     }
@@ -142,6 +166,7 @@ public class ContentTests
                 .Concat(ContentFiles.Package.Modules.SelectMany(m => m.Tasks).Select(t => t.Figure))
                 .Concat(MatchTasks.SelectMany(t => t.Pictures).Select(p => p.Figure))
                 .Concat(SortTasks.SelectMany(t => t.Cards).Select(c => c.Figure))
+                .Concat(ContentFiles.Package.Dreams.Select(d => d.Figure))
                 .OfType<string>(),
             figure => Assert.Contains($"figures/{figure}.svg", ContentFiles.Paths));
 

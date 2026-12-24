@@ -1,0 +1,16 @@
+@inject AppState State
+
+<span class="f-pic" aria-hidden="true">
+    @if (State.FigureMarkup(Dream.Figure) is { } figure)
+    {
+        @((MarkupString)figure)
+    }
+    else
+    {
+        <Icon Name="goal" />
+    }
+</span>
+
+@code {
+    [Parameter, EditorRequired] public Dream Dream { get; set; } = null!;
+}

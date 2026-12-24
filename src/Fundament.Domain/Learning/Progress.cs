@@ -45,7 +45,11 @@ public sealed class Progress
         }
     }
 
+    /// <summary>The concept the child is on the way to. It is a stop on the way to the dream, when there are both.</summary>
     public string? Goal { get; private set; }
+
+    /// <summary>What the child wants to be. It may be missing from the content on this device.</summary>
+    public string? Dream { get; private set; }
 
     /// <summary>The concept the child last answered a task in, right or wrong. It is where the child left off.</summary>
     public string? Latest { get; private set; }
@@ -87,9 +91,12 @@ public sealed class Progress
     public bool IsStuck(string concept) => WrongInARow(concept).Count >= WrongToBeStuck;
 
     /// <summary>The goal and everything below it that is not carrying yet, from the bottom up.</summary>
-    public IReadOnlyList<string> PathTo(string goal) =>
-        graph.Foundation(goal)
-            .Append(goal)
+    public IReadOnlyList<string> PathTo(string goal) => PathTo([goal]);
+
+    /// <summary>The same for several goals at once, such as everything a dream uses.</summary>
+    public IReadOnlyList<string> PathTo(IEnumerable<string> goals) =>
+        goals.SelectMany(g => graph.Foundation(g).Append(g))
+            .Distinct()
             .Where(c => !IsCarrying(c))
             .OrderBy(graph.Depth)
             .ThenBy(c => c, StringComparer.Ordinal)
@@ -146,6 +153,11 @@ public sealed class Progress
                 break;
             case GoalChosen goal when graph.Contains(goal.Concept):
                 Goal = goal.Concept;
+                break;
+            case DreamChosen dream:
+                // The old goal would keep leading somewhere else, so the newest choice is the one that counts.
+                Dream = dream.Dream;
+                Goal = null;
                 break;
             case TaskAnswered { Correct: true } answer:
                 if (!correctTasks.TryGetValue(answer.Concept, out HashSet<string>? tasks))

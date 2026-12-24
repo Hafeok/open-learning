@@ -60,6 +60,16 @@
             {
                 <ReadAloud @key="Id" Text="@goal" />
             }
+            @if (users.Count > 0)
+            {
+                <div class="f-row label app-users">
+                    <span>Den bruger man som</span>
+                    @foreach (Dream dream in users)
+                    {
+                        <a class="app-user" @key="dream.Id" href="@($"maal/{dream.Id}")"><DreamPicture Dream="dream" />@dream.Label</a>
+                    }
+                </div>
+            }
             @if (state == ConceptState.Known)
             {
                 <p class="read-medium">Det her kan du allerede.</p>
@@ -88,6 +98,7 @@ else if (HasProfile)
 @code {
     private IReadOnlyList<string> carries = [];
     private IReadOnlyList<string> drafts = [];
+    private IReadOnlyList<Dream> users = [];
     private ConceptState state;
     private Concept? cameFrom;
     private bool hasModule;
@@ -107,6 +118,7 @@ else if (HasProfile)
         ILookup<bool, string> above = State.Graph.Carries(Id).ToLookup(c => State.ModuleFor(c) is not null);
         carries = above[true].ToList();
         drafts = above[false].ToList();
+        users = [.. State.Dreams.Where(d => d.Uses.Any(u => u.ConceptId == Id))];
         state = State.Progress.State(Id);
         cameFrom = From is not null && State.Graph.Contains(From) ? State.Graph[From] : null;
         hasModule = State.ModuleFor(Id) is not null;

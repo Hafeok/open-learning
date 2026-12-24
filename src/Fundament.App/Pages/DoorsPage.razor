@@ -23,17 +23,27 @@
             <div class="app-onward">
                 @if (next is not null)
                 {
-                    <ModuleCard @key="next.ConceptId" Module="next" IsMain Prefix="@(goal is null ? null : "Næste sten på vejen: ")" />
+                    <ModuleCard @key="next.ConceptId" Module="next" IsMain Prefix="@(goal is null && dream is null ? null : "Næste sten på vejen: ")" />
                 }
                 <div class="app-ways">
                     <a class="f-door" href="mit-trae">
                         <span class="f-pic"><Icon Name="tree" /></span>
                         <span class="label">Mit træ</span>
                     </a>
-                    <a class="f-door" href="@(goal is null ? "maal" : "kort")">
-                        <span class="f-pic"><Icon Name="goal" /></span>
-                        <span class="label">@(goal is null ? "Find et mål" : $"Vejen til {State.Graph[goal].Label}")</span>
-                    </a>
+                    @if (dream is not null)
+                    {
+                        <a class="f-door" href="@($"maal/{dream.Id}")">
+                            <DreamPicture Dream="dream" />
+                            <span class="label">Vejen til @dream.Label</span>
+                        </a>
+                    }
+                    @if (goal is not null || dream is null)
+                    {
+                        <a class="f-door" href="@(goal is null ? "maal" : "kort")">
+                            <span class="f-pic"><Icon Name="goal" /></span>
+                            <span class="label">@(goal is null ? "Find et mål" : $"Vejen til {State.Graph[goal].Label}")</span>
+                        </a>
+                    }
                 </div>
             </div>
             <nav class="app-subjects label" aria-label="Fag">
@@ -74,6 +84,7 @@
 
     private Module? next;
     private string? goal;
+    private Dream? dream;
     private IReadOnlyList<Subject> subjects = [];
     private IReadOnlyList<string> carrying = [];
 
@@ -84,7 +95,15 @@
             return;
         }
 
+        dream = State.Dream;
         goal = State.Progress.Goal;
+
+        // A goal that is reached gives way to the dream it was a stop on the way to.
+        if (dream is not null && goal is not null && State.Progress.PathTo(goal).Count == 0)
+        {
+            goal = null;
+        }
+
         subjects = State.Ready.Select(c => c.Subject).Distinct().OrderBy(s => s.Order).ToList();
 
         next = State.Onward() is { } onward ? State.ModuleFor(onward) : null;

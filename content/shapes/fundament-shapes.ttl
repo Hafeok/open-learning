@@ -171,6 +171,22 @@ f:CardShape a sh:NodeShape ;
   sh:property [ sh:path f:figure ; sh:minCount 1 ; sh:maxCount 1 ] ;
   sh:property [ sh:path f:source ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "Et kort skal have en kilde" ] .
 
+# Et mål er noget, et barn gerne vil være. Det lærer intet fra sig, men siger, hvad hvert emne bliver brugt til.
+f:DreamShape a sh:NodeShape ;
+  sh:targetClass f:Dream ;
+  sh:property [ sh:path f:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ] ;
+  sh:property [ sh:path f:question ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ; sh:pattern "[?]$" ] ;
+  sh:property [ sh:path f:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ] ;
+  sh:property [ sh:path f:figure ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:order ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
+  sh:property [ sh:path f:parts ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ( f:parts [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:minCount 2 ;
+    sh:node [ sh:closed true ; sh:property [ sh:path f:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ] ; sh:property [ sh:path f:uses ; sh:minCount 1 ; sh:maxCount 1 ] ] ;
+    sh:message "Et mål har mindst to dele, og en del har kun label og uses" ] ;
+  sh:property [ sh:path ( f:parts [ sh:zeroOrMorePath rdf:rest ] rdf:first f:uses [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:minCount 8 ;
+    sh:node [ sh:closed true ; sh:property [ sh:path f:concept ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:Concept ] ; sh:property [ sh:path f:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ] ] ;
+    sh:message "Et mål bruger mindst 8 emner, og hvert af dem har kun concept og text" ] .
+
 # De felter, hver slags kender. Ellers ville en slåfejl gå stille igennem: med f:minAgee i stedet for f:minAge
 # blev et tungt emne vist for alle.
 
@@ -198,6 +214,11 @@ f:ModuleFields a sh:NodeShape ;
   sh:targetClass f:Module ;
   sh:closed true ;
   sh:ignoredProperties ( rdf:type f:teaches f:question f:steps f:tasks f:templates f:sizes ) .
+
+f:DreamFields a sh:NodeShape ;
+  sh:targetClass f:Dream ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:label f:question f:text f:figure f:order f:parts ) .
 
 f:CardFields a sh:NodeShape ;
   sh:targetClass f:Card ;

@@ -21,6 +21,7 @@ public class ProgressStoreTests
         new MarkChosen(Guid.NewGuid(), Profile, At.AddMinutes(4), "pi", "owl;math"),
         new AnswerFormChosen(Guid.NewGuid(), Profile, At.AddMinutes(5), "pi", AnswerForm.Figure),
         new NumberSizeChosen(Guid.NewGuid(), Profile, At.AddMinutes(6), "pi", "plus", 500),
+        new DreamChosen(Guid.NewGuid(), Profile, At.AddMinutes(7), "pi", "droem-racerkoerer"),
     ];
 
     [Fact]
