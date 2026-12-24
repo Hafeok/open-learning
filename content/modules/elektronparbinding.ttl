@@ -1,9 +1,11 @@
 @prefix f: <https://example.org/fundament#> .
 
 # Kontrol af facit:
+# - Ulige deling og træk mellem vandmolekyler: https://lex.dk/hydrogenbinding
 # - Antallet af fælles par følger af de tomme pladser i den yderste skal: brint 1, ilt og svovl 2, kvælstof 3,
 #   kulstof og silicium 4. Det passer med H2, H2O, O2, N2, F2, Cl2, CO2, CH4, SiH4 og H2S (https://lex.dk/oktetreglen).
 # - Prikkerne på figurerne er tegnet af et script og talt efter i svg-filerne.
+# - Vand er knækket, 104,5 grader, fordi de frie par skubber (https://lex.dk/vand).
 # Kun den yderste skal er tegnet. Farven på en prik viser, hvilket atom elektronen kom fra.
 
 f:modul-elektronparbinding a f:Module ;
@@ -24,8 +26,12 @@ f:modul-elektronparbinding a f:Module ;
       f:text "Kan du huske armene? Antallet af arme er antallet af elektroner, der mangler. Brint mangler 1, ilt mangler 2, og kulstof mangler 4."@da ]
     [ f:figure "share-oxygen" ;
       f:text "To iltatomer mangler 2 hver. De deler to par, og derfor er der to streger mellem dem."@da ]
-    [ f:figure "share-none" ;
-      f:text "Helium og neon mangler ingen. Derfor deler de ikke med nogen."@da ]
+    [ f:figure "share-bent" ;
+      f:text "Ilten i vand har også to par for sig selv. Alle fire par er minus, så de skubber til hinanden. De to egne par fylder mest. Derfor er vandmolekylet knækket og ikke en lige linje."@da ]
+    [ f:figure "share-uneven" ;
+      f:text "De deler ikke altid lige. {b:Ilt} trækker hårdere i elektronerne end {a:brint}. Derfor er vandmolekylet lidt minus ved ilten og lidt plus ved brinten."@da ]
+    [ f:figure "share-drop" ;
+      f:text "Så trækker vandmolekyler i hinanden. {a:Brinten} i det ene vender mod {b:ilten} i det næste. Det er derfor, vand samler sig i dråber. Uden det ville vand være en gas i din stue."@da ]
     [ f:figure "share-other-ways" ;
       f:text "Der er også andre måder at sidde sammen på. I salt er {a:en elektron} hoppet helt over til naboen. Så er den ene plus og den anden minus, og de trækker i hinanden. I metal er mange elektroner fælles for alle atomerne."@da ]
   ) ;
@@ -39,6 +45,7 @@ f:modul-elektronparbinding a f:Module ;
     f:elektronparbinding-silicium
     f:elektronparbinding-fluor
     f:elektronparbinding-kuldioxid
+    f:elektronparbinding-vandpar
   ) .
 
 f:elektronparbinding-metan a f:NumberTask ; f:exercises f:elektronparbinding ;
@@ -107,8 +114,21 @@ f:elektronparbinding-kuldioxid a f:NumberTask ; f:exercises f:elektronparbinding
   f:hint "Hvor mange streger er der i alt? Hvor mange elektroner betyder én streg?"@da ;
   f:because "Der er 4 streger, og hver er et par. 2, 4, 6, 8."@da .
 
+f:elektronparbinding-vandpar a f:SortTask ; f:exercises f:elektronparbinding ;
+  f:prompt "Her er 4 par vandmolekyler. Hvilke par trækker i hinanden, og hvilke skubber?"@da ;
+  f:groups (
+    [ f:label "Trækker"@da ; f:cards ( f:vandpar-1 f:vandpar-4 ) ]
+    [ f:label "Skubber"@da ; f:cards ( f:vandpar-2 f:vandpar-3 ) ]
+  ) ;
+  f:hint "Se på de to ender, der er tættest på hinanden. Er de ens?"@da ;
+  f:because "I par 1 og 4 vender plus mod minus. I par 2 vender plus mod plus, og i par 3 vender minus mod minus."@da .
+
 f:binding-brint-brint a f:Card ; f:label "brint og brint"@da ; f:figure "bond-card-hh" ; f:source <https://lex.dk/hydrogen> .
 f:binding-ilt-ilt a f:Card ; f:label "ilt og ilt"@da ; f:figure "bond-card-oo" ; f:source <https://lex.dk/oxygen> .
 f:binding-kulstof-ilt a f:Card ; f:label "kulstof og ilt"@da ; f:figure "bond-card-co" ; f:source <https://lex.dk/oktetreglen> .
 f:binding-ilt-brint a f:Card ; f:label "ilt og brint"@da ; f:figure "bond-card-oh" ; f:source <https://lex.dk/vand> .
 f:binding-klor-klor a f:Card ; f:label "klor og klor"@da ; f:figure "bond-card-clcl" ; f:source <https://lex.dk/oktetreglen> .
+f:vandpar-1 a f:Card ; f:label "par 1"@da ; f:figure "water-pair-card-1" ; f:source <https://lex.dk/hydrogenbinding> .
+f:vandpar-2 a f:Card ; f:label "par 2"@da ; f:figure "water-pair-card-2" ; f:source <https://lex.dk/hydrogenbinding> .
+f:vandpar-3 a f:Card ; f:label "par 3"@da ; f:figure "water-pair-card-3" ; f:source <https://lex.dk/hydrogenbinding> .
+f:vandpar-4 a f:Card ; f:label "par 4"@da ; f:figure "water-pair-card-4" ; f:source <https://lex.dk/hydrogenbinding> .

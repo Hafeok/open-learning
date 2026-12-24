@@ -1,8 +1,11 @@
 @prefix f: <https://example.org/fundament#> .
 
 # Kontrol af facit:
+# - Helium i Solens lys 1868, på Jorden 1895: https://physicstoday.aip.org/news/first-observation-of-helium-in-the-suns-spectrum
+# - Stregerne er de synlige linjer for brint (434, 486, 656 nm) og helium (447, 502, 588, 668 nm).
 # - Elektronerne i skallerne for nummer 1 til 20 er sammenlignet med tabellen i PyPI-pakken mendeleev.
-# - Reglen 2, 8, 8 gælder for de første 20 slags. Den tredje skal kan rumme flere i tungere atomer, og det siger teksten.
+# - Reglen 2, 8, 8 gælder for de første 20 slags. Jern (2, 8, 14, 2) og kobber (2, 8, 18, 1) er slået op i samme tabel.
+# - Skal nummer n kan rumme 2 gange n gange n: 2, 8, 18, 32 (https://snl.no/elektronskall).
 # - Helium, neon og argon har fuld yderste skal: https://lex.dk/%C3%A6delgasser
 # Numre og danske navne er de samme som i content/elements/elements.table.
 
@@ -11,9 +14,9 @@ f:modul-elektronskaller a f:Module ;
   f:question "Hvorfor vil helium ikke sidde sammen med andre atomer?"@da ;
   f:steps (
     [ f:figure "shell-rooms" ;
-      f:text "Elektronerne sidder i lag rundt om kernen. Lagene hedder skaller. I den inderste er der plads til 2. I de to næste er der plads til 8 i hver."@da ]
+      f:text "Elektronerne sidder i lag rundt om kernen, og lagene hedder skaller. I den inderste er der plads til 2. I den næste er der plads til 8. Den tredje tager også 8, før en ny begynder. Rigtige skaller er ikke ringe, men de steder, elektronerne oftest er."@da ]
     [ f:figure "shell-carbon" ;
-      f:text "Skallerne bliver fyldt indefra. Kulstof har 6 {b:elektroner}. De 2 første sidder inderst. De 4 sidste sidder i den næste skal."@da ]
+      f:text "Skallerne bliver fyldt indefra, for dér trækker kernen hårdest. Kulstof har 6 {b:elektroner}. De 2 første sidder inderst. De 4 sidste sidder i den næste skal."@da ]
     [ f:figure "shell-sodium" ;
       f:text "Natrium har 11 {b:elektroner}. Der er 2 i den første skal, 8 i den anden og 1 i den tredje."@da ]
     [ f:figure "shell-outer" ;
@@ -24,7 +27,14 @@ f:modul-elektronskaller a f:Module ;
       f:text "De fleste andre atomer har tomme pladser yderst. Brint mangler 1, ilt mangler 2, og kulstof mangler 4. Det får stor betydning, når atomer skal sidde sammen."@da ]
     [ f:figure "shell-family" ;
       f:text "Lithium, natrium og kalium har alle 1 elektron yderst. Derfor ligner de hinanden. De er bløde metaller, og alle tre syder, når de rammer vand."@da ]
-    [ f:text "Reglen med 2, 8 og 8 passer på de første 20 slags atomer. Fra nummer 21 er det mere indviklet. Skallerne er heller ikke rigtige ringe. De er en måde at holde styr på elektronerne."@da ]
+    [ f:figure "shell-iron" ;
+      f:text "Reglen med 2, 8 og 8 passer på de første 20 slags atomer. Derefter kommer der flere i den tredje skal. Den kan rumme 18, og den fjerde kan rumme 32. Jern har 2, 8, 14 og 2."@da ]
+    [ f:figure "shell-squares" ;
+      f:text "Hvorfor lige 2, 8, 18 og 32? Læg prikker i to ens kvadrater, som på tegningen. Hver gang bliver siden 1 prik længere. Mønsteret passer altid. Hvorfor det er sådan, kræver svær matematik om bølger, og det kommer senere."@da ]
+    [ f:figure "shell-light" ;
+      f:text "Varme eller strøm kan løfte en {b:elektron} længere ud. Når den falder ind igen, sender atomet lys. Hver slags atom har sine egne farver. Neon lyser rødt, og natrium lyser gult."@da ]
+    [ f:figure "shell-stars" ;
+      f:text "Farverne er atomernes fingeraftryk. Deler man lyset fra Solen op, kan man se, hvilke atomer der er i den. Sådan ved vi, hvad stjerner er lavet af. Helium blev set i Solens lys, før nogen fandt det på Jorden."@da ]
   ) ;
   f:tasks (
     f:elektronskaller-ilt
@@ -36,6 +46,9 @@ f:modul-elektronskaller a f:Module ;
     f:elektronskaller-mangler
     f:elektronskaller-magnesium
     f:elektronskaller-baglaens
+    f:elektronskaller-kobber
+    f:elektronskaller-femte
+    f:elektronskaller-neonlys
   ) .
 
 f:elektronskaller-ilt a f:NumberTask ; f:exercises f:elektronskaller ;
@@ -102,6 +115,25 @@ f:elektronskaller-baglaens a f:NumberTask ; f:exercises f:elektronskaller ;
   f:answer 15 ;
   f:hint "Hvor mange elektroner er der i de to fulde skaller tilsammen?"@da ;
   f:because "2 og 8 er 10, og 5 mere er 15. Atomet er fosfor."@da .
+
+f:elektronskaller-kobber a f:NumberTask ; f:exercises f:elektronskaller ;
+  f:prompt "Kobber har 2 elektroner i den første skal, 8 i den anden, 18 i den tredje og 1 i den fjerde. Hvilket nummer har kobber?"@da ;
+  f:answer 29 ;
+  f:hint "Nummeret er antallet af protoner. Hvor mange elektroner hører der til?"@da ;
+  f:because "Der er 29 elektroner i alt, så der er 29 protoner. Den tredje skal er helt fuld."@da .
+
+f:elektronskaller-femte a f:NumberTask ; f:exercises f:elektronskaller ;
+  f:figure "shell-task-fifth" ;
+  f:prompt "Pladserne i skallerne er to ens kvadrater: 1 og 1, 4 og 4, 9 og 9, 16 og 16. Her er det næste. Hvor mange pladser er der i den femte skal?"@da ;
+  f:answer 50 ;
+  f:hint "Tæl det ene kvadrat. Det andet er lige så stort."@da ;
+  f:because "25 og 25 er 50. Intet kendt atom har så mange, at den femte skal er fuld."@da .
+
+f:elektronskaller-neonlys a f:OrderTask ; f:exercises f:elektronskaller ;
+  f:prompt "Et neonskilt bliver tændt. Hvad sker der i et af atomerne? Læg det i rækkefølge."@da ;
+  f:order ( "strøm rammer atomet" "en elektron bliver løftet ud" "elektronen falder ind igen" "lyset når dit øje" ) ;
+  f:hint "Hvornår sender atomet lys, når elektronen løftes ud, eller når den falder?"@da ;
+  f:because "Strømmen løfter elektronen. Når den falder ind igen, sender atomet lyset. Det sker igen og igen, så længe skiltet er tændt."@da .
 
 f:atom-brint a f:Card ; f:label "brint"@da ; f:figure "number-card-1" ; f:source <https://lex.dk/atom> .
 f:atom-helium a f:Card ; f:label "helium"@da ; f:figure "number-card-2" ; f:source <https://lex.dk/%C3%A6delgasser> .
