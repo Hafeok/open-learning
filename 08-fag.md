@@ -171,6 +171,7 @@ Et koncept kræver aldrig noget fra et højere trin i samme fag.
 |---|---|
 | Stof og gasser kommer før partikler, og partikler før atomer | Følger [en gennemgang af forskning i stofbegrebet](https://pubs.rsc.org/en/content/articlehtml/2023/rp/d3rp00047h). Forskerne er dog ikke enige om én rækkefølge |
 | Atomer kræver partikler, men ikke rene stoffer | Man kan forstå, at en partikel er bygget af atomer, uden først at kunne skille blandinger ad. *Rene stoffer* og *Modeller af virkeligheden* er stadig beslægtede |
+| Atomer viser kerne, protoner, neutroner og elektroner fra starten og kræver derfor statisk elektricitet. Molekyler kræver elektronskaller | Så skal ingen lære en kugle uden indhold først og rette den bagefter, og et atoms arme er dets tomme pladser. Molekyler får klassetrin 9, fordi skallerne har det |
 | Naturlig udvælgelse kræver ikke gener | Børn på 5-8 år har [lært idéen gennem en billedbog](https://www.bu.edu/cdl/files/2013/11/Kelemen_et_al_NatSelectionStory.pdf) |
 | Historie begynder med *før og nu*, ikke med årstal | Årstal giver [først sent mening for børn](https://discovery.ucl.ac.uk/10073615/1/s13.pdf) |
 | Bankens rolle ligger højere end køb og salg | Børn forstår [fortjeneste før bankens rolle](https://link.springer.com/10.1007/s10212-022-00619-8) |
