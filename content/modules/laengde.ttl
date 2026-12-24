@@ -4,6 +4,8 @@
 # A4 er 21,0 gange 29,7 centimeter (ISO 216, https://www.iso.org/standard/36631.html). 1 meter er 100 centimeter.
 # Dyrekortene ligger i dyregrupper.ttl. Der er valgt dyr, der er langt fra 1 meter som udvoksne.
 # Figurerne er tegnet i det rigtige forhold, men ikke i rigtig størrelse på skærmen.
+#
+# Meteren blev målt op af Delambre og Méchain 1792-1799 (https://lex.dk/meter). En dansk alen var 62,77 centimeter (https://lex.dk/alen).
 
 f:modul-laengde a f:Module ;
   f:teaches f:laengde ;
@@ -17,10 +19,20 @@ f:modul-laengde a f:Module ;
       f:text "Læg nul på linealen ud for {a:blyantens} ene ende. Tallet ud for den anden ende er længden. Blyanten er 7 cm lang."@da ]
     [ f:figure "length-gaps" ;
       f:text "Begynder {a:ormen} ikke ved nul, så tæl {b:mellemrummene}. Fra 3 til 8 er der 5 mellemrum. Ormen er 5 cm lang."@da ]
+    [ f:figure "length-string" ;
+      f:text "Hvad nu, hvis noget er krumt? Læg {a:en snor} langs det. Stræk så snoren ud, og mål den. Sådan kan du måle rundt om dit hoved eller langs en snegls hus."@da ]
     [ f:figure "length-metre" ;
       f:text "Til store ting er der {a:en meter}. Den er lige så lang som {b:100 centimeter}. Man skriver m."@da ]
     [ f:figure "length-choose" ;
       f:text "Vælg et mål, der passer til tingen. En mariehøne måler man i {a:centimeter} og et hus i {b:meter}."@da ]
+    [ f:figure "length-small-big" ;
+      f:text "Der er også mål til det helt små og det helt store. En millimeter er de små streger på linealen, og der går 10 på en centimeter. En kilometer er 1000 meter. Den går du på cirka 12 minutter."@da ]
+    [ f:figure "length-earth-metre" ;
+      f:text "Hvem bestemte, hvor lang en meter er? I 1790'erne målte to franskmænd et stykke af Jorden. En meter skulle være sådan, at der var {a:10 millioner} af dem fra Nordpolen til ækvator. De ramte næsten rigtigt."@da ]
+    [ f:figure "length-exact" ;
+      f:text "Kan man måle helt præcist? Nej. Kigger du {a:tættere på}, er der altid et lille stykke mere. Med en lineal kan du se en halv millimeter. Forskere kan måle meget finere, men der er altid lidt, de ikke ved."@da ]
+    [ f:figure "length-feet" ;
+      f:text "Før meteren havde næsten hver by sine egne mål. I Danmark brugte man alen, og en alen var cirka 63 centimeter. I USA måler de stadig i {a:fod} og tommer. Derfor skal man altid sige, hvad man måler i."@da ]
   ) ;
   f:tasks (
     f:laengde-blyant
@@ -34,6 +46,9 @@ f:modul-laengde a f:Module ;
     f:laengde-skridt
     f:laengde-doer
     f:laengde-korteste-vej
+    f:laengde-snor
+    f:laengde-smaat-til-stort
+    f:laengde-snegl-paa-pael
   ) .
 
 f:laengde-blyant a f:NumberTask ; f:exercises f:laengde ;
@@ -110,3 +125,21 @@ f:laengde-korteste-vej a f:NumberTask ; f:exercises f:laengde ;
   f:answer 7 ;
   f:hint "Gå aldrig væk fra bladet. Tæl hver lille side."@da ;
   f:because "Den skal 4 til højre og 3 op. Der er mange korteste veje, og de er alle 7 centimeter."@da .
+
+f:laengde-snor a f:NumberTask ; f:exercises f:laengde ;
+  f:prompt "Du lægger en snor rundt om en kop. Du klipper den og strækker den ud på en lineal. Den ene ende ligger ved 1, og den anden ligger ved 26. Hvor mange centimeter er der rundt om koppen?"@da ;
+  f:answer 25 ;
+  f:hint "Tæl mellemrummene. Snoren begynder ikke ved nul."@da ;
+  f:because "Fra 1 til 26 er der 25 mellemrum. Der er 25 centimeter rundt."@da .
+
+f:laengde-smaat-til-stort a f:OrderTask ; f:exercises f:laengde ;
+  f:prompt "Læg det korteste først."@da ;
+  f:order ( "1 millimeter"@da "1 centimeter"@da "30 centimeter"@da "1 meter"@da "1 kilometer"@da ) ;
+  f:hint "Hvilke er de små streger, og hvilken er en gåtur?"@da ;
+  f:because "10 millimeter er 1 centimeter, 100 centimeter er 1 meter, og 1000 meter er 1 kilometer."@da .
+
+f:laengde-snegl-paa-pael a f:NumberTask ; f:exercises f:laengde ;
+  f:prompt "En snegl kravler op ad en pæl på 10 centimeter. Hver dag kommer den 3 centimeter op. Hver nat glider den 2 centimeter ned. På hvilken dag når den toppen?"@da ;
+  f:answer 8 ;
+  f:hint "Tegn pælen med en streg for hver centimeter. Flyt sneglen dag for dag."@da ;
+  f:because "Efter 7 dage og nætter er den på 7 centimeter. Den ottende dag når den op på 10 og er fremme."@da .

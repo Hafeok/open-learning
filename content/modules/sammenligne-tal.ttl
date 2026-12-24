@@ -17,8 +17,20 @@ f:modul-sammenligne-tal a f:Module ;
       f:text "Når du tæller, bliver tallet 1 større hver gang. {a:7} kommer før {b:10}. Derfor er 7 mindre end 10."@da ]
     [ f:figure "compare-sign" ;
       f:text "Man kan skrive det med et tegn. Den åbne side vender altid mod det største tal. {a:4} er mindre end {b:7}."@da ]
+    [ f:figure "compare-same" ;
+      f:text "Er der lige mange, bruger man et andet tegn, to ens streger. {a:5} er lig med {b:5}. For to tal passer præcis ét af de tre: mindre, lige store eller større. Det kan aldrig være to på én gang."@da ]
+    [ f:figure "compare-chain" ;
+      f:text "Tal kan stå i en kæde. {a:3} er mindre end 4, og 4 er mindre end {b:6}. Så ved du også, at {a:3} er mindre end {b:6}. Dem behøver du slet ikke sammenligne."@da ]
+    [ f:figure "compare-chain" ;
+      f:text "Det er ikke alt, der er sådan. Sten slår saks, og saks slår papir. Men sten slår ikke papir. Tallene snyder dig aldrig på den måde. Derfor kan man altid lægge dem i rækkefølge."@da ]
     [ f:figure "compare-digits" ;
       f:text "De tegn, man skriver tal med, hedder cifre. {a:99} er det sidste tal med to cifre. Så kommer {b:100}. Et helt tal med tre cifre er altid større end et med to."@da ]
+    [ f:figure "compare-digits" ;
+      f:text "Har to tal lige mange cifre, så begynd forfra. 62 er større end 58, fordi 6 er større end 5. Er det første ciffer ens, ser du på det næste. 58 er større end 53."@da ]
+    [ f:figure "compare-how-many-more" ;
+      f:text "Man kan også spørge, hvor mange flere der er. Giv hver {a:klods foroven} en makker {b:forneden}. Dem, der ikke har en makker, er der flere af. Her er det 3."@da ]
+    [ f:figure "compare-stairs" ;
+      f:text "Findes der et største tal? Nej. Sig et tal, og sig så det næste. Det er altid større. Men der er et mindste, når man tæller ting. Det er 0."@da ]
   ) ;
   f:tasks (
     f:sammenligne-tal-raekker
@@ -34,6 +46,10 @@ f:modul-sammenligne-tal a f:Module ;
     f:sammenligne-tal-to-cifre
     f:sammenligne-tal-taenker
     f:sammenligne-tal-orden-hundrede
+    f:sammenligne-tal-kaede
+    f:sammenligne-tal-hoejst
+    f:sammenligne-tal-flest-cifre
+    f:sammenligne-tal-mindste-tre
   ) .
 
 f:sammenligne-tal-raekker a f:NumberTask ; f:exercises f:sammenligne-tal ;
@@ -116,3 +132,27 @@ f:sammenligne-tal-orden-hundrede a f:OrderTask ; f:exercises f:sammenligne-tal ;
   f:order ( "99" "100" "101" "110" "111" ) ;
   f:hint "Begynd med det tal, der kun har to cifre. Tæl så videre."@da ;
   f:because "99, 100, 101. Lidt senere kommer 110 og 111."@da .
+
+f:sammenligne-tal-kaede a f:NumberTask ; f:exercises f:sammenligne-tal ;
+  f:prompt "Et tal er større end 17. Det er også mindre end et andet tal, og det andet tal er mindre end 20. Alle tallene er hele. Hvad er det første tal?"@da ;
+  f:answer 18 ;
+  f:hint "Hvilke hele tal ligger mellem 17 og 20? Der skal være plads til to af dem."@da ;
+  f:because "17, 18, 19, 20. Det første tal er 18, og det andet er 19."@da .
+
+f:sammenligne-tal-hoejst a f:NumberTask ; f:exercises f:sammenligne-tal ;
+  f:prompt "I elevatoren må der højst være 8 mennesker. Hvad er det største antal, der må være i den?"@da ;
+  f:answer 8 ;
+  f:hint "Må der være præcis så mange, som der står?"@da ;
+  f:because "Højst 8 betyder 8 eller færre. Så 8 er tilladt."@da .
+
+f:sammenligne-tal-flest-cifre a f:NumberTask ; f:exercises f:sammenligne-tal ;
+  f:prompt "Du har tre brikker med cifrene 4, 7 og 9. Læg dem ved siden af hinanden. Hvad er det største tal, du kan lave?"@da ;
+  f:answer 974 ;
+  f:hint "Hvilket ciffer skal stå forrest?"@da ;
+  f:because "Det første ciffer betyder mest. Derfor skal det største stå først: 974."@da .
+
+f:sammenligne-tal-mindste-tre a f:NumberTask ; f:exercises f:sammenligne-tal ;
+  f:prompt "Du har tre brikker med cifrene 0, 3 og 8. Hvad er det mindste tal med tre cifre, du kan lave? Det må ikke begynde med 0."@da ;
+  f:answer 308 ;
+  f:hint "Nullet må ikke stå forrest. Hvad er så det mindste, der må?"@da ;
+  f:because "3 er det mindste, der må stå forrest. Så kommer 0 og til sidst 8."@da .

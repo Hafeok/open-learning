@@ -2,6 +2,8 @@
 
 # Kontrol af facit: hver opgave er skrevet om til et regnestykke og prøvet med alle hele tal fra 0 til 1000. Præcis ét tal passer.
 # Teksterne siger regnestykket med ord, så de også virker læst højt. Figuren viser det med tegn.
+#
+# al-Khwarizmi og ordet algebra: https://en.wikipedia.org/wiki/Al-Khwarizmi. Descartes og x: https://en.wikipedia.org/wiki/La_G%C3%A9om%C3%A9trie
 
 f:modul-ligninger a f:Module ;
   f:teaches f:ligninger ;
@@ -16,9 +18,21 @@ f:modul-ligninger a f:Module ;
     [ f:figure "equation-one-bag" ;
       f:text "2 poser vejer lige så meget som 8 klodser. Del begge sider med 2. Så vejer 1 pose lige så meget som 4 klodser. {a:x} er 4."@da ]
     [ f:figure "equation-line-by-line" ;
+      f:text "Hvorfor tager man de 3 væk, før man deler? Fordi de 3 blev lagt til til sidst. Man pakker ud bagfra. Du må godt dele først, men så skal alt deles, også de 3. Det bliver mere besværligt."@da ]
+    [ f:figure "equation-line-by-line" ;
       f:text "Sådan kan man skrive det uden vægten. {a:Man gør det samme på begge sider.} Så passer hver linje, også selv om den ser anderledes ud end den før."@da ]
     [ f:figure "equation-checked" ;
       f:text "Prøv efter til sidst. Sæt {a:4} ind i stedet for x. 2 gange 4 er 8, og 8 plus 3 er 11. Så var det 4, jeg tænkte på."@da ]
+    [ f:figure "equation-both-sides" ;
+      f:text "Kan der stå {a:x} på begge sider? Ja. Tag en pose væk på hver side. Du ved ikke, hvad der er i den, men det er det samme. Så er 2x plus 1 lig med 7. Så er 2x lig med 6, og x er 3."@da ]
+    [ f:figure "equation-kinds" ;
+      f:text "Der er tre slags ligninger. Nogle har {a:ét svar}. Nogle har ingen svar, for et tal kan ikke være 1 større end sig selv. Og nogle passer med {b:alle tal}. Så siger ligningen ikke noget om x."@da ]
+    [ f:figure "equation-zero" ;
+      f:text "Må man gøre alt på begge sider? Næsten. Man må ikke dele med nul. Man skal heller ikke {a:gange med nul}. Så bliver 5 lig med 3 til 0 lig med 0. Det er sandt, men alt det, du vidste, er væk."@da ]
+    [ f:figure "equation-line-by-line" ;
+      f:text "Ordet for den slags regning er algebra. Det kommer fra al-jabr, og det er arabisk. Det betyder noget med at sætte sammen igen. Al-Khwarizmi skrev en bog om det i Bagdad for 1200 år siden. Der var ingen tegn i den, kun ord."@da ]
+    [ f:figure "equation-two-bags" ;
+      f:text "Hvorfor netop {a:x}? En franskmand, der hed Descartes, brugte de sidste bogstaver i alfabetet til det, han ikke kendte. Du må godt bruge et andet bogstav. Ligningen er den samme."@da ]
   ) ;
   f:tasks (
     f:ligninger-to-poser-og-en
@@ -33,6 +47,10 @@ f:modul-ligninger a f:Module ;
     f:ligninger-begge-dele
     f:ligninger-broren
     f:ligninger-bat-og-bold
+    f:ligninger-begge-sider
+    f:ligninger-rektangel
+    f:ligninger-tre-tal
+    f:ligninger-byg-selv
   ) .
 
 f:ligninger-to-poser-og-en a f:NumberTask ; f:exercises f:ligninger ;
@@ -118,3 +136,28 @@ f:ligninger-bat-og-bold a f:NumberTask ; f:exercises f:ligninger ;
   f:answer 5 ;
   f:hint "Prøv efter. Hvis bolden kostede 10 kroner, hvad kostede battet så? Og hvad blev det tilsammen?"@da ;
   f:because "Bolden koster 5 kroner, og battet koster 105. Tilsammen er det 110. Mange voksne svarer 10."@da .
+
+f:ligninger-begge-sider a f:NumberTask ; f:exercises f:ligninger ;
+  f:prompt "5 gange x plus 2 er lig med 3 gange x plus 12. Hvad er x?"@da ;
+  f:answer 5 ;
+  f:hint "Tag 3 gange x væk på begge sider. Hvad står der så?"@da ;
+  f:because "2x plus 2 er 12. Så er 2x lig med 10, og x er 5. Prøv efter: begge sider bliver 27."@da .
+
+f:ligninger-rektangel a f:NumberTask ; f:exercises f:ligninger ;
+  f:figure "equation-rectangle" ;
+  f:prompt "Et rektangel er 3 meter længere, end det er bredt. Hele vejen rundt er der 26 meter. Hvor bredt er det?"@da ;
+  f:answer 5 ;
+  f:hint "Kald bredden x. Hele vejen rundt er to gange bredden og to gange længden."@da ;
+  f:because "4x plus 6 er 26. Så er 4x lig med 20, og x er 5. Siderne er 5 og 8 meter."@da .
+
+f:ligninger-tre-tal a f:NumberTask ; f:exercises f:ligninger ;
+  f:prompt "Tre tal følger lige efter hinanden. Kald det første x. Tilsammen er de 72. Hvad er x?"@da ;
+  f:answer 23 ;
+  f:hint "Det andet er x plus 1. Hvad er det tredje? Læg alle tre sammen."@da ;
+  f:because "3x plus 3 er 72. Så er 3x lig med 69, og x er 23. 23, 24 og 25 er 72."@da .
+
+f:ligninger-byg-selv a f:NumberTask ; f:exercises f:ligninger ;
+  f:prompt "To taxier. Den ene koster 40 kroner at stige ind i og 10 kroner for hver kilometer. Den anden koster 10 kroner og så 15 kroner for hver kilometer. Efter hvor mange kilometer koster de lige meget?"@da ;
+  f:answer 6 ;
+  f:hint "Kald kilometerne x. Skriv prisen for hver taxi, og sæt et lighedstegn imellem."@da ;
+  f:because "40 plus 10x er lig med 10 plus 15x. Så er 30 lig med 5x, og x er 6. Begge koster 100 kroner."@da .

@@ -8,6 +8,9 @@
 # - Kasserne står på glat is, så gnidning ikke kan holde dem fast.
 # - Hverdagsting: et skub flytter væk fra den, der gør det, og et træk flytter hen mod. Kilden på hvert kort er
 #   definitionen af kraft (størrelse og retning) eller inertiens lov (uden kraft ingen ændring).
+#
+# De nye trin: inertiens lov, kraft og modkraft og friktion er Newtons love (https://lex.dk/Newtons_love).
+# Voyager 1 blev sendt op 5. september 1977 og har kun små dyser til at dreje sig med: https://science.nasa.gov/mission/voyager/
 
 f:modul-skubbe-traekke a f:Module ;
   f:teaches f:skubbe-traekke ;
@@ -23,8 +26,20 @@ f:modul-skubbe-traekke a f:Module ;
       f:text "{a:Et skub} fra siden får bolden til at skifte retning."@da ]
     [ f:figure "push-small-big" ;
       f:text "{a:Et stort skub} giver mere fart end et lille. På tegningerne viser pilen skubbet. Jo længere pilen er, jo større er skubbet."@da ]
+    [ f:figure "force-heavy" ;
+      f:text "Skub lige hårdt til to vogne. Den {b:lette vogn} får mest fart. Jo tungere noget er, jo sværere er det at sætte i gang. Det er også sværere at stoppe igen."@da ]
     [ f:figure "push-both-sides" ;
       f:text "To kan skubbe på samme tid. Er {a:det ene skub} og {b:det andet skub} lige store og lige imod hinanden, bliver kassen stående."@da ]
+    [ f:figure "force-shape" ;
+      f:text "To skub kan også ændre på formen. {a:Leret} bliver fladt, når det får {b:et skub} fra hver side. Kassen gør det samme, bare så lidt, at du ikke kan se det."@da ]
+    [ f:figure "force-back" ;
+      f:text "Tag rulleskøjter på, og {a:skub til en væg}. Så triller du baglæns. {b:Væggen skubber} nemlig igen, lige så hårdt som dig. Alt, du skubber til, skubber tilbage."@da ]
+    [ f:figure "force-no-touch" ;
+      f:text "Nogle træk virker, uden at noget rører. Jorden {a:trækker} i æblet, så det falder. En magnet {a:trækker} i sømmet, før de rører hinanden."@da ]
+    [ f:figure "force-grass-ice" ;
+      f:text "Hvorfor stopper bolden så af sig selv på græs? Det gør den heller ikke. Græsset gnider mod den og bremser den. Is gnider meget lidt, så dér glider {a:pucken} langt."@da ]
+    [ f:figure "force-voyager" ;
+      f:text "Hvad nu, hvis slet intet bremsede? Så ville tingen aldrig stoppe. {b:Rumsonden} Voyager 1 blev sendt op i 1977. Den flyver stadig {a:lige ud}, og ingen motor skubber på."@da ]
     [ f:figure "ship-in-wind" ;
       f:text "Skub og træk hedder med ét ord kræfter. Vinden kan også skubbe. {a:Sejlet} er stort, så der er plads til, at meget vind skubber på én gang. Sådan flytter vinden et helt skib."@da ]
   ) ;
@@ -38,6 +53,9 @@ f:modul-skubbe-traekke a f:Module ;
     f:skubbe-traekke-to-skub
     f:skubbe-traekke-skub-og-traek-sammen
     f:skubbe-traekke-snor-og-stok
+    f:skubbe-traekke-vogne
+    f:skubbe-traekke-puck
+    f:skubbe-traekke-rulleskoejter
   ) .
 
 f:skubbe-traekke-til-hverdag a f:SortTask ; f:exercises f:skubbe-traekke ;
@@ -168,3 +186,21 @@ f:ting-lineal a f:Card ; f:label "lineal"@da ; f:figure "tool-ruler" ; f:source 
 f:ting-stok a f:Card ; f:label "stok"@da ; f:figure "tool-stick" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
 f:ting-kaede a f:Card ; f:label "kæde"@da ; f:figure "tool-chain" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
 f:ting-snor a f:Card ; f:label "snor"@da ; f:figure "tool-string" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
+
+f:skubbe-traekke-vogne a f:OrderTask ; f:exercises f:skubbe-traekke ;
+  f:prompt "Fire ens vogne får det samme skub. De har ikke lige mange tunge kasser på. Læg den vogn først, der får mest fart."@da ;
+  f:order ( "1 kasse"@da "2 kasser"@da "4 kasser"@da "7 kasser"@da ) ;
+  f:hint "Hvilken vogn er lettest at sætte i gang?"@da ;
+  f:because "Den letteste vogn får mest fart af det samme skub. Vognen med 7 kasser får mindst."@da .
+
+f:skubbe-traekke-puck a f:OrderTask ; f:exercises f:skubbe-traekke ;
+  f:prompt "Du skubber en puck af sted fem steder med det samme skub. Læg det sted først, hvor den glider længst."@da ;
+  f:order ( "ingenting bremser, langt ude i rummet"@da "blank is"@da "et glat trægulv"@da "kort græs"@da "højt græs"@da ) ;
+  f:hint "Hvad gnider mod pucken, og hvor meget?"@da ;
+  f:because "Jo mindre der gnider, jo længere glider den. I rummet er der ingenting, så dér stopper den slet ikke."@da .
+
+f:skubbe-traekke-rulleskoejter a f:OrderTask ; f:exercises f:skubbe-traekke ;
+  f:prompt "To børn på rulleskøjter står over for hinanden. Det ene skubber til det andet. Læg det, der sker, i rækkefølge."@da ;
+  f:order ( "de står stille"@da "det ene barn skubber"@da "begge børn triller hver sin vej"@da "hjulene gnider, og børnene stopper"@da ) ;
+  f:hint "Når du skubber til noget, skubber det tilbage. Hvem får så fart?"@da ;
+  f:because "Det barn, der bliver skubbet, skubber tilbage på det andet. Derfor triller de begge, hver sin vej."@da .

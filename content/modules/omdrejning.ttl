@@ -6,6 +6,11 @@
 # Kontrol af facit: et særskilt script tæller pletter og vindinger i selve SVG-filerne, læser pilenes retning på kortene
 # og regner skivens plads ud. Mønten: en mønt, der ruller hele vejen rundt om en lige så stor, drejer 2 omgange
 # (https://mathworld.wolfram.com/CoinParadox.html).
+#
+# Pi er cirka 3,14 (https://lex.dk/pi). Figuren turn-pi er tegnet med hjulets bredde 120 og sporet 120 gange pi.
+# Månen drejer én omgang om sig selv på samme tid, som den kører én gang rundt om Jorden (https://lex.dk/M%C3%A5nen).
+# Omdrejninger i minuttet: plade 33 og en tredjedel, vaskemaskine cirka 1400, tandlægens turbinebor cirka 400.000 (https://en.wikipedia.org/wiki/Dental_drill).
+# Et døgn er regnet efter Solen. Efter stjernerne drejer Jorden én omgang på 23 timer og 56 minutter. Forskellen er for lille til at ændre svaret 7.
 
 f:modul-omdrejning a f:Module ;
   f:teaches f:omdrejning ;
@@ -17,12 +22,24 @@ f:modul-omdrejning a f:Module ;
       f:text "Sæt {a:et mærke} på hjulet. Når mærket er tilbage, hvor det startede, har hjulet drejet én omgang. Det hedder også en omdrejning."@da ]
     [ f:figure "turn-half" ;
       f:text "Er {a:mærket} lige modsat, har hjulet kun drejet en halv omgang. En halv omgang mere, så er det tilbage."@da ]
+    [ f:figure "turn-clock-degrees" ;
+      f:text "Man deler en omgang i {a:360 grader}. En kvart omgang er 90, og en halv er 180. Det er en gammel aftale. 360 er valgt, fordi det kan deles lige på mange måder."@da ]
     [ f:figure "turn-spots" ;
       f:text "Mærket er våd maling. Hver gang det rører vejen, sætter det en plet. {a:Pletten ved starten} tæller ikke med, for dér har hjulet ikke drejet endnu. Her er 3 omgange."@da ]
     [ f:figure "turn-ways" ;
       f:text "Et hjul kan dreje to veje. {a:Med uret} er den vej, viserne på et ur går. {b:Mod uret} er den anden vej."@da ]
     [ f:figure "turn-same-way" ;
       f:text "Her har to hjul rullet lige langt. {b:Det store hjul} har drejet 1 omgang. {a:Det lille hjul} kommer et kortere stykke frem for hver omgang, så det må dreje 3 gange."@da ]
+    [ f:figure "turn-pi" ;
+      f:text "Hvor langt kommer hjulet på én omgang? Læg {b:hjulets bredde} ned ad vejen. Den er der 3 gange og så {a:lidt til}. Det gælder alle runde hjul, store og små. Tallet hedder pi, og det er lidt over 3."@da ]
+    [ f:figure "turn-disc-two" ;
+      f:text "Du sidder {a:yderst} på en karrusel, og en ven sidder {b:inderst}. I drejer lige mange omgange. Men din ring er længere, så du kører hurtigst. Derfor suser det mest yderst."@da ]
+    [ f:figure "turn-rpm" ;
+      f:text "Hvor hurtigt noget drejer, siger man i omdrejninger i minuttet. En gammel plade drejer 33. En vaskemaskine kan dreje 1400, når den slynger. Et bor hos tandlægen kan dreje 400.000."@da ]
+    [ f:figure "turn-earth" ;
+      f:text "Du sidder selv på noget, der drejer. {b:Jorden} drejer én omgang om sig selv på et døgn. Du mærker det ikke, for alt omkring dig følger med, også luften."@da ]
+    [ f:figure "turn-moon-face" ;
+      f:text "Månen kører rundt om {b:Jorden}. Imens drejer den også om sig selv, præcis én omgang for hver tur. Derfor vender {a:den samme side} altid mod os."@da ]
   ) ;
   f:tasks (
     f:omdrejning-hele-vejen
@@ -37,6 +54,10 @@ f:modul-omdrejning a f:Module ;
     f:omdrejning-to-pladser-mere
     f:omdrejning-halve-omgange
     f:omdrejning-moenter
+    f:omdrejning-karrusel-inderst
+    f:omdrejning-grader-tre
+    f:omdrejning-doegn
+    f:omdrejning-fart-paa-skiven
   ) .
 
 f:omdrejning-hele-vejen a f:SortTask ; f:exercises f:omdrejning ;
@@ -138,3 +159,27 @@ f:retning-3 a f:Card ; f:label "hjul 3"@da ; f:figure "turn-card-c" ; f:source <
 f:retning-4 a f:Card ; f:label "hjul 4"@da ; f:figure "turn-card-d" ; f:source <https://ordnet.dk/ddo/ordbog?subentry_id=59011672&query=med+uret> .
 f:retning-5 a f:Card ; f:label "hjul 5"@da ; f:figure "turn-card-e" ; f:source <https://ordnet.dk/ddo/ordbog?subentry_id=59011672&query=med+uret> .
 f:retning-6 a f:Card ; f:label "hjul 6"@da ; f:figure "turn-card-f" ; f:source <https://ordnet.dk/ddo/ordbog?subentry_id=59011672&query=med+uret> .
+
+f:omdrejning-karrusel-inderst a f:NumberTask ; f:exercises f:omdrejning ;
+  f:prompt "Du sidder yderst på en karrusel, og din ven sidder inderst. Du har kørt 6 omgange. Hvor mange omgange har din ven kørt?"@da ;
+  f:answer 6 ;
+  f:hint "Skiven er i ét stykke. Kan den dreje mere yderst end inderst?"@da ;
+  f:because "I drejer lige mange omgange, for skiven er i ét stykke. Du har bare kørt en længere vej."@da .
+
+f:omdrejning-grader-tre a f:NumberTask ; f:exercises f:omdrejning ;
+  f:prompt "En kvart omgang er 90 grader. En skive drejer 270 grader. Hvor mange kvarte omgange er det?"@da ;
+  f:answer 3 ;
+  f:hint "Tæl op med 90 ad gangen: 90, 180 og videre."@da ;
+  f:because "90, 180, 270. Det er 3 kvarte omgange."@da .
+
+f:omdrejning-doegn a f:NumberTask ; f:exercises f:omdrejning ;
+  f:prompt "Hvor mange omgange drejer Jorden om sig selv på en uge?"@da ;
+  f:answer 7 ;
+  f:hint "Der går et døgn for hver omgang. Hvor mange døgn er der i en uge?"@da ;
+  f:because "En uge er 7 døgn, og Jorden drejer én omgang på hvert."@da .
+
+f:omdrejning-fart-paa-skiven a f:OrderTask ; f:exercises f:omdrejning ;
+  f:prompt "Fire mariehøner sidder på en skive, der drejer. Læg den først, der kører den længste vej på én omgang."@da ;
+  f:order ( "helt ude ved kanten"@da "halvvejs inde"@da "tæt på midten"@da "lige i midten"@da ) ;
+  f:hint "Hvor stor en ring kører hver af dem i?"@da ;
+  f:because "Jo længere ude, jo større er ringen. Den i midten kører ingen vej. Den drejer bare rundt på stedet."@da .

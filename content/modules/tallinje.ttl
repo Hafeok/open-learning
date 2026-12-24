@@ -11,6 +11,8 @@ f:modul-tallinje a f:Module ;
       f:text "På en tallinje har hvert tal sin egen plads. Der er lige langt fra hvert tal til {a:det næste}."@da ]
     [ f:figure "line-left-right" ;
       f:text "Jo længere til højre, jo større er tallet. {a:8} ligger til højre for {b:3}. Derfor er 8 større end 3."@da ]
+    [ f:figure "line-distance" ;
+      f:text "Linjen viser også, hvor langt der er mellem to tal. Fra {b:4 til 9} er der {a:5 hop}. Tæl hoppene og ikke stregerne. Der er lige så langt tilbage fra 9 til 4."@da ]
     [ f:figure "line-ticks" ;
       f:text "Man behøver ikke skrive alle tallene. Find et tal, du kender, og tæl stregerne derfra. Her er det 5, 6, {a:7}."@da ]
     [ f:figure "line-tens" ;
@@ -19,6 +21,12 @@ f:modul-tallinje a f:Module ;
       f:text "En tallinje behøver ikke begynde ved 0. Her ser du kun et lille stykke, fra 40 til 50. Pilen står ved {a:43}."@da ]
     [ f:figure "line-endless" ;
       f:text "Pilen for enden betyder, at linjen fortsætter. Sig det største tal, du kan. Der er altid et, der er 1 større. Tallene har ingen ende."@da ]
+    [ f:figure "line-between" ;
+      f:text "Er der noget mellem 2 og 3? Ja. Kig tættere på. Midt imellem ligger {a:2 og en halv}. Du kan dele stykket i ti små og hvert lille stykke i ti igen. Der er uendeligt mange tal mellem 2 og 3."@da ]
+    [ f:figure "line-negative" ;
+      f:text "Linjen går også den anden vej. Til {b:venstre} for nul ligger minus 1, minus 2 og minus 3. Dem bruger man til frost. Pas på: minus 5 ligger længere til venstre end minus 2. Derfor er minus 5 mindst."@da ]
+    [ f:figure "line-ruler-family" ;
+      f:text "Du kender mange tallinjer. En lineal er én, og et termometer er én, der står op. På en tidslinje er tallene årstal. De har alle det samme: hvert tal har sin plads, og der er lige langt imellem."@da ]
   ) ;
   f:tasks (
     f:tallinje-saet-7
@@ -37,6 +45,10 @@ f:modul-tallinje a f:Module ;
     f:tallinje-midt-6-12
     f:tallinje-saet-120
     f:tallinje-folde
+    f:tallinje-afstand
+    f:tallinje-over-nul
+    f:tallinje-lige-langt
+    f:tallinje-minus-orden
   ) .
 
 f:tallinje-saet-7 a f:LineTask ; f:exercises f:tallinje ;
@@ -141,3 +153,27 @@ f:tallinje-folde a f:NumberTask ; f:exercises f:tallinje ;
   f:answer 7 ;
   f:hint "Folden er lige langt fra 4 og fra 10."@da ;
   f:because "Der er 3 skridt fra 4 til 7 og 3 skridt fra 7 til 10."@da .
+
+f:tallinje-afstand a f:NumberTask ; f:exercises f:tallinje ;
+  f:prompt "Hvor mange hop er der på tallinjen fra 8 til 15?"@da ;
+  f:answer 7 ;
+  f:hint "Sæt fingeren på 8. Hop til 9, og sig én."@da ;
+  f:because "9, 10, 11, 12, 13, 14, 15. Det er 7 hop."@da .
+
+f:tallinje-over-nul a f:NumberTask ; f:exercises f:tallinje ;
+  f:prompt "En tallinje går også til venstre for nul. Hvor mange hop er der fra minus 3 til 4?"@da ;
+  f:answer 7 ;
+  f:hint "Gå først til nul, og gå så videre."@da ;
+  f:because "Der er 3 hop op til nul og 4 hop videre. Tæl dem: det er 7."@da .
+
+f:tallinje-lige-langt a f:NumberTask ; f:exercises f:tallinje ;
+  f:prompt "Et tal ligger lige så langt fra 10 som 4 gør, men på den anden side. Hvilket tal er det?"@da ;
+  f:answer 16 ;
+  f:hint "Hvor mange hop er der fra 4 til 10? Gå lige så langt videre."@da ;
+  f:because "Der er 6 hop fra 4 til 10. 6 hop videre fra 10 er 16. 10 er midt imellem."@da .
+
+f:tallinje-minus-orden a f:OrderTask ; f:exercises f:tallinje ;
+  f:prompt "Læg tallene i rækkefølge. Det, der ligger længst til venstre på tallinjen, skal være først."@da ;
+  f:order ( "minus 8"@da "minus 3"@da "0"@da "2"@da "7"@da ) ;
+  f:hint "Hvem er længst fra nul på venstre side?"@da ;
+  f:because "Minus 8 er længst til venstre. Det er mindre end minus 3, selv om 8 er større end 3."@da .

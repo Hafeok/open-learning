@@ -2,6 +2,8 @@
 
 # Kontrol af facit: hver opgave er skrevet om til et regnestykke og prøvet med alle hele tal fra 0 til 1000. Præcis ét tal passer.
 # Teksterne siger regnestykket med ord, så de også virker læst højt. Figuren viser det med tegn.
+#
+# Robert Recorde, The Whetstone of Witte (1557): https://en.wikipedia.org/wiki/Robert_Recorde
 
 f:modul-lighedstegn a f:Module ;
   f:teaches f:lighedstegn ;
@@ -15,8 +17,18 @@ f:modul-lighedstegn a f:Module ;
       f:text "Derfor må man gerne bytte om på siderne. {b:7} er lig med {a:3 plus 4}. Vægten er stadig i balance."@da ]
     [ f:figure "equals-sum-on-both-sides" ;
       f:text "Der må også stå et regnestykke på begge sider. {a:5 plus 3} er 8, og {b:6 plus 2} er også 8. Så er de lig med hinanden."@da ]
+    [ f:figure "equals-shift" ;
+      f:text "Du behøver ikke altid regne siderne ud. 28 plus 15 er lig med 27 plus 16. Der er bare flyttet {a:1} fra det ene tal til det andet. Der er lige mange i alt. Det kan du se uden at regne."@da ]
     [ f:figure "not-equal" ;
       f:text "Her er der 8 på den ene side og kun 7 på den anden. Vægten tipper. Så sætter vi en streg gennem lighedstegnet. Det betyder: ikke lig med."@da ]
+    [ f:figure "equals-chain" ;
+      f:text "Mange skriver sådan her, når de regner videre: 3 plus 4 er 7 plus 2 er 9. Men det passer ikke. 3 plus 4 er jo ikke lig med 9. Skriv hellere {b:to linjer}. Så er hver af dem sand."@da ]
+    [ f:figure "equals-sum-on-both-sides" ;
+      f:text "Er to ting begge lig med det samme, er de også lig med hinanden. Er 5 plus 3 lig med 8, og er 6 plus 2 lig med 8, så er 5 plus 3 lig med 6 plus 2. Sådan kan man bygge lange, sikre kæder."@da ]
+    [ f:figure "equals-near" ;
+      f:text "Der findes også et {a:bølget} tegn. Det betyder cirka det samme som. 99 plus 102 er cirka 200. Det er 201, så et rigtigt lighedstegn ville være forkert. Lig med betyder præcis lig med."@da ]
+    [ f:figure "equals-recorde" ;
+      f:text "Hvem fandt på tegnet? Det gjorde Robert Recorde fra Wales i 1557. Han var træt af at skrive er lig med igen og igen. Han valgte to lige lange streger. Ikke to ting kan være mere ens, skrev han."@da ]
   ) ;
   f:tasks (
     f:lighedstegn-byt-side
@@ -31,6 +43,9 @@ f:modul-lighedstegn a f:Module ;
     f:lighedstegn-flyt-klodser
     f:lighedstegn-fire-tal
     f:lighedstegn-ti-mindre
+    f:lighedstegn-flyt
+    f:lighedstegn-tre-ens
+    f:lighedstegn-kaede
   ) .
 
 f:lighedstegn-byt-side a f:NumberTask ; f:exercises f:lighedstegn ;
@@ -117,3 +132,21 @@ f:lighedstegn-ti-mindre a f:NumberTask ; f:exercises f:lighedstegn ;
   f:answer 40 ;
   f:hint "48 er 2 mindre end 50. Hvad skal der så ske med 38?"@da ;
   f:because "Der er taget 2 fra 50 og lagt til 38. Det bliver 40."@da .
+
+f:lighedstegn-flyt a f:NumberTask ; f:exercises f:lighedstegn ;
+  f:prompt "47 plus 38 er lig med 50 plus et tal. Du behøver ikke regne summen ud. Hvilket tal?"@da ;
+  f:answer 35 ;
+  f:hint "Der er lagt 3 til det første tal. Hvad skal der så ske med det andet?"@da ;
+  f:because "3 er flyttet fra 38 over til 47. Så er der 35 tilbage."@da .
+
+f:lighedstegn-tre-ens a f:NumberTask ; f:exercises f:lighedstegn ;
+  f:prompt "En bog vejer lige så meget som 2 æbler. Et æble vejer lige så meget som 5 klodser. Hvor mange klodser vejer 2 bøger?"@da ;
+  f:answer 20 ;
+  f:hint "Byt først bøgerne ud med æbler. Byt så æblerne ud med klodser."@da ;
+  f:because "2 bøger er 4 æbler, og 4 æbler er 5 plus 5 plus 5 plus 5 klodser. Det er 20."@da .
+
+f:lighedstegn-kaede a f:NumberTask ; f:exercises f:lighedstegn ;
+  f:prompt "Et barn skriver: 6 plus 5 = 11 plus 4 = 15. Det første lighedstegn er forkert. Hvor meget mangler der på venstre side, før det passer?"@da ;
+  f:answer 4 ;
+  f:hint "Hvad er 6 plus 5? Og hvad er 11 plus 4?"@da ;
+  f:because "6 plus 5 er 11, men 11 plus 4 er 15. Der mangler 4 på venstre side."@da .

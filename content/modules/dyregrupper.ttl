@@ -8,6 +8,9 @@
 # padder (Amphibia), benfisk (Osteichthyes) og bruskfisk (Chondrichthyes), og leddyr (Arthropoda) med
 # insekter (Insecta), spindlere (Arachnida) og krebsdyr (Crustacea). Kilder: https://lex.dk/hvirveldyr og
 # https://lex.dk/leddyr. Krybdyr er her den klassiske gruppe uden fugle, selv om fugle er i nær familie med krokodiller.
+#
+# Hvalers udvikling fra landdyr og slægtskabet med flodheste: https://en.wikipedia.org/wiki/Evolution_of_cetaceans. Fugle er dinosaurer: https://lex.dk/fugle. Krokodiller er fugles nærmeste nulevende slægtninge: https://en.wikipedia.org/wiki/Archosaur
+# Antal arter: insekter cirka 1 million beskrevne, pattedyr cirka 6.500, fugle cirka 11.000, fisk cirka 36.000 (https://ourworldindata.org/how-many-species-are-there).
 
 f:modul-dyregrupper a f:Module ;
   f:teaches f:dyregrupper ;
@@ -17,10 +20,14 @@ f:modul-dyregrupper a f:Module ;
       f:text "Her er en {a:hval} og en {b:torsk}. De bor begge to i havet. Men biologer lægger dem i hver sin gruppe."@da ]
     [ f:figure "whale-calf" ;
       f:text "En hval har ingen gæller. Den skal op og trække vejret. Dens unge drikker mælk. Dyr, der drikker mælk som små, hedder pattedyr."@da ]
+    [ f:figure "kin-whale-legs" ;
+      f:text "Hvordan endte et pattedyr i havet? Hvalens forfædre gik på fire ben på land. Det er cirka 50 millioner år siden, og de så ikke helt ud som på tegningen. Lidt efter lidt blev forbenene til luffer. Inde i en hval sidder der stadig små rester af bagben."@da ]
     [ f:figure "bony-and-cartilage" ;
       f:text "Fisk ånder med gæller. Torskens skelet er af ben. Den er en {a:benfisk}. Hajens skelet er af brusk, ligesom det bøjelige i dit øre. Den er en {b:bruskfisk}."@da ]
     [ f:figure "feathers" ;
       f:text "Fugle har fjer. Det har strudsen og pingvinen også, selv om de ikke kan flyve."@da ]
+    [ f:figure "kin-bird-dino" ;
+      f:text "Fugle har en overraskende familie. De er dinosaurer. En gruppe små dinosaurer med fjer overlevede, da de andre uddøde. Krokodillen er nærmere i familie med anden end med firbenet."@da ]
     [ f:figure "reptile-and-amphibian" ;
       f:text "Et firben er et {a:krybdyr}. Krybdyr har skæl eller plader på huden. En salamander er en {b:padde}. Padder har våd hud."@da ]
     [ f:figure "backbone" ;
@@ -29,6 +36,16 @@ f:modul-dyregrupper a f:Module ;
       f:text "En myre har ingen rygrad. Dens skelet sidder uden på kroppen, og dens ben er delt i led. Den er et leddyr."@da ]
     [ f:figure "legs" ;
       f:text "Der er flere slags leddyr. {a:Insekter}, som myren, har seks ben. {b:Spindlere}, som edderkoppen, har otte. Krabben er et krebsdyr. Den har ti med klosaksene."@da ]
+    [ f:figure "kin-molluscs" ;
+      f:text "Dyr uden rygrad er mange ting. Snegle, muslinger og blæksprutter er bløddyr. Regnorme er ledorme. Søstjerner er pighuder. Alle dyr uden rygrad kaldes tilsammen hvirvelløse dyr."@da ]
+    [ f:figure "kin-count" ;
+      f:text "Hvem er der flest slags af? Man har fundet cirka {a:1 million} slags insekter. Der er kun cirka 6.500 slags pattedyr. Næsten alle dyr er små, og mange har ingen set endnu."@da ]
+    [ f:figure "kin-tree" ;
+      f:text "Hvorfor passer dyr overhovedet i grupper? Fordi de er i familie. {b:Hunden og hvalen} har en forfader sammen. Går du længere tilbage, er firbenet med, så torsken og til sidst myren. Alt levende er i familie."@da ]
+    [ f:figure "kin-tree" ;
+      f:text "Hvordan ved man det? Man ser på knogler, på fossiler og på dna. Dna er opskriften inde i cellerne. Jo mere to dyrs opskrifter ligner hinanden, jo nærmere i familie er de. Sådan fandt man hvalens nærmeste familie på land: flodhesten."@da ]
+    [ f:figure "reptile-and-amphibian" ;
+      f:text "Grupperne kan ændre sig, når man ved mere. Engang talte man hvaler med blandt fiskene. Og {a:krybdyr} er en lidt skæv gruppe. Skal den have hele familien med, hører fuglene også til. Det skriver mange biologer nu."@da ]
   ) ;
   f:tasks (
     f:dyregrupper-pattedyr-eller-fugl
@@ -45,6 +62,9 @@ f:modul-dyregrupper a f:Module ;
     f:dyregrupper-svoemmer
     f:dyregrupper-leddyr-eller-ej
     f:dyregrupper-fugl-eller-ej
+    f:dyregrupper-familie-med-hunden
+    f:dyregrupper-uden-rygrad
+    f:dyregrupper-ben-i-alt
   ) .
 
 f:dyregrupper-pattedyr-eller-fugl a f:SortTask ; f:exercises f:dyregrupper ;
@@ -205,3 +225,21 @@ f:dyr-edderkop a f:Card ; f:label "edderkop"@da ; f:figure "animal-spider" ; f:s
 f:dyr-skorpion a f:Card ; f:label "skorpion"@da ; f:figure "animal-scorpion" ; f:source <https://lex.dk/arachnider> .
 f:dyr-krabbe a f:Card ; f:label "krabbe"@da ; f:figure "animal-crab" ; f:source <https://lex.dk/krabber> .
 f:dyr-regnorm a f:Card ; f:label "regnorm"@da ; f:figure "animal-earthworm" ; f:source <https://lex.dk/saddelb%C3%B8rsteorme> .
+
+f:dyregrupper-familie-med-hunden a f:OrderTask ; f:exercises f:dyregrupper ;
+  f:prompt "Hvem er nærmest i familie med hunden? Læg den nærmeste først."@da ;
+  f:order ( "ulv"@da "kat"@da "hval"@da "firben"@da "torsk"@da "myre"@da ) ;
+  f:hint "Hvem er også et rovdyr? Hvem er også et pattedyr? Hvem har også en rygrad?"@da ;
+  f:because "Ulven er næsten en hund. Katten er også et rovdyr, og hvalen er et pattedyr. Firbenet og torsken har en rygrad, og det har myren ikke."@da .
+
+f:dyregrupper-uden-rygrad a f:NumberTask ; f:exercises f:dyregrupper ;
+  f:prompt "Her er otte dyr: snegl, haj, blæksprutte, frø, myre, struds, regnorm og slange. Hvor mange af dem har ingen rygrad?"@da ;
+  f:answer 4 ;
+  f:hint "Tag dem ét ad gangen. Er dyret blødt hele vejen igennem, eller har det skelet udenpå?"@da ;
+  f:because "Sneglen, blæksprutten, myren og regnormen har ingen rygrad. De fire andre er hvirveldyr."@da .
+
+f:dyregrupper-ben-i-alt a f:NumberTask ; f:exercises f:dyregrupper ;
+  f:prompt "På en sten sidder der 2 edderkopper, 3 myrer og 1 snegl. Hvor mange ben er der i alt?"@da ;
+  f:answer 34 ;
+  f:hint "Hvor mange ben har en edderkop, og hvor mange har en myre? Tæl dem på en tegning."@da ;
+  f:because "2 edderkopper har 16 ben, og 3 myrer har 18. Sneglen har ingen. Tæl videre fra 16, så er det 34."@da .

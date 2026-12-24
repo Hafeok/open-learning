@@ -4,6 +4,8 @@
 # mange lyde som bogstaver i den danske lydskrift i espeak-ng, og bogstaverne samlet skal give ordet;
 # det kontrolleres af testene. Ingen anden rækkefølge af brikkerne giver det, tegningen viser.
 # Saks er ikke med, for to ens brikker kan ikke kendes fra hinanden.
+#
+# Fisk og ost: 4 og 3 lyde i espeak-ng, og begge står i den danske Hunspell-ordbog. P, t og k mister pustet efter s: https://en.wikipedia.org/wiki/Danish_phonology
 
 f:modul-stave-lydret a f:Module ;
   f:teaches f:stave-lydret ;
@@ -15,8 +17,18 @@ f:modul-stave-lydret a f:Module ;
       f:text "Find et bogstav til hver lyd. Skriv dem i den rækkefølge, du hører dem."@da ]
     [ f:figure "k-after-s" ;
       f:text "Lyt til sko. Efter s lyder det næsten som et g, men man skriver k. Det samme sker med t, som lyder næsten som et d."@da ]
+    [ f:figure "spell-breath" ;
+      f:text "Du kan mærke hvorfor. Hold {a:hånden} foran munden, og sig ko. Der kommer et {b:pust}. Sig så sko. Pustet er næsten væk. Når k mister sit pust, lyder det som g. Det sker altid lige efter s, og derfor er det en regel."@da ]
     [ f:figure "read-it-back" ;
       f:text "Læs til sidst det, du har skrevet. Så kan du selv høre, om det passer."@da ]
+    [ f:figure "spell-double" ;
+      f:text "En fast regel til: to ens konsonanter viser, at vokalen foran er {a:kort}. I læse er den lang, og i læsse er den kort. Man hører ikke to s-er. Det ekstra s fortæller noget om bogstavet før."@da ]
+    [ f:figure "spell-ng" ;
+      f:text "Der er også lyde, der ikke har fået deres eget bogstav. Det sidste i ring er én {b:lyd}, men man skriver den med {a:to bogstaver}. Bogstaverne n og g arbejder sammen."@da ]
+    [ f:figure "spell-same-sound" ;
+      f:text "Man kan ikke altid høre, hvordan et ord staves. {b:Jul} og hjul lyder ens. Så er det godt, at de staves forskelligt. Når du læser, ved du med det samme, om det er noget, der ruller, eller noget med gaver."@da ]
+    [ f:figure "letter-for-each-sound" ;
+      f:text "Kan man ikke bare lave det hele om, så alt staves, som det lyder? Folk taler forskelligt i Jylland og på Bornholm. Hvem skulle så bestemme? Når alle staver ens, kan alle læse det samme. Det er det vigtigste."@da ]
   ) ;
   f:tasks (
     f:stave-lydret-is
@@ -31,6 +43,8 @@ f:modul-stave-lydret a f:Module ;
     f:stave-lydret-stol
     f:stave-lydret-gris
     f:stave-lydret-blomst
+    f:stave-lydret-fisk
+    f:stave-lydret-ost
   ) .
 
 f:stave-lydret-is a f:BuildWordTask ; f:exercises f:stave-lydret ;
@@ -116,3 +130,17 @@ f:stave-lydret-blomst a f:BuildWordTask ; f:exercises f:stave-lydret ;
   f:word "blomst" ; f:parts ( "b" "l" "o" "m" "s" "t" ) ; f:distractors ( "p" "n" "k" ) ;
   f:hint "Der er seks lyde. Tag dem to ad gangen."@da ;
   f:because "Blomst har seks lyde og seks bogstaver. Det er et langt ord at stave."@da .
+
+f:stave-lydret-fisk a f:BuildWordTask ; f:exercises f:stave-lydret ;
+  f:prompt "Hvad ser du? Byg ordet, ét bogstav for hver lyd."@da ;
+  f:figure "word-fish" ;
+  f:word "fisk" ; f:parts ( "f" "i" "s" "k" ) ; f:distractors ( "g" "v" ) ;
+  f:hint "Der er fire lyde. Hvad skriver man, når det lyder som et g lige efter s?"@da ;
+  f:because "Reglen gælder også til sidst i et ord. Efter s skriver man k."@da .
+
+f:stave-lydret-ost a f:BuildWordTask ; f:exercises f:stave-lydret ;
+  f:prompt "Hvad ser du? Byg ordet, ét bogstav for hver lyd."@da ;
+  f:figure "word-cheese" ;
+  f:word "ost" ; f:parts ( "o" "s" "t" ) ; f:distractors ( "d" "å" ) ;
+  f:hint "Der er tre lyde. Begynd med munden rund."@da ;
+  f:because "Først lyder det næsten som et å, men man skriver o. Efter s skriver man t."@da .

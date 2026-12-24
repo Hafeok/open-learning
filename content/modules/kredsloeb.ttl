@@ -3,6 +3,9 @@
 # Konceptet kræver ingenting. Derfor er der ingen tal i opgaverne.
 # Kontrol af facit: et script bygger hver kreds som en graf ud fra tegningens data og prøver, om der er en vej fra plus til minus gennem pæren.
 # Pærerne er små glødepærer, der lyser begge veje. En lysdiode gør ikke. Kun små batterier må bruges til forsøg.
+#
+# Ladningerne driver under 1 millimeter i sekundet i en almindelig ledning (https://en.wikipedia.org/wiki/Drift_velocity). Glødetråden er 2000 til 3000 grader (https://lex.dk/farvetemperatur).
+# Pilen fra plus til minus er en aftale. Elektronerne løber den anden vej. Det kommer i Strømstyrke.
 
 f:modul-kredsloeb a f:Module ;
   f:teaches f:kredsloeb ;
@@ -12,10 +15,22 @@ f:modul-kredsloeb a f:Module ;
       f:text "Et batteri, to ledninger og en pære sidder i en ring. Nu kan strømmen løbe hele vejen rundt, og {a:pæren} lyser. Ringen hedder et kredsløb."@da ]
     [ f:figure "circuit-two-ends" ;
       f:text "{b:Et batteri} har to ender. De hedder plus og minus. Ringen skal gå fra den ene ende, gennem pæren og tilbage til den anden."@da ]
+    [ f:figure "circuit-train" ;
+      f:text "Hvad er det, der løber? Det er bittesmå ladninger. {b:De} er i hele ledningen hele tiden, tæt som perler på en snor. Batteriet skubber, og så går {a:alle i gang på én gang}. Derfor lyser pæren med det samme."@da ]
+    [ f:figure "circuit-train" ;
+      f:text "Hver ladning kryber faktisk langsommere end en snegl. Det er skubbet, der er hurtigt. Tænk på en kø, der går i takt: når den første går, går den sidste også."@da ]
+    [ f:figure "circuit-inside" ;
+      f:text "Hvor kommer skubbet fra? Inde i batteriet er der to stoffer, der gerne vil ændre sig til nye stoffer. Det kan de kun, når ladninger løber hele vejen rundt. Når stofferne er brugt, er batteriet fladt."@da ]
     [ f:figure "circuit-broken" ;
       f:text "{a:Her} er ringen brudt. Strømmen løber ikke hen til hullet og venter. Den går i stå overalt på én gang."@da ]
+    [ f:figure "circuit-conduct" ;
+      f:text "Ikke alt kan være med i ringen. {a:Kobber} og andre metaller lader strømmen løbe. {b:Plast}, gummi, træ og luft stopper den næsten helt. Derfor er der plast uden på ledningen og metal indeni."@da ]
     [ f:figure "circuit-switch" ;
       f:text "{a:En kontakt} er et hul, man kan åbne og lukke. Er den åben, er ringen brudt. Er den lukket, er ringen hel."@da ]
+    [ f:figure "circuit-filament" ;
+      f:text "Hvorfor lyser en glødepære? {a:Tråden} indeni er meget tynd. Når strømmen presser sig igennem, bliver den over 2000 grader varm og gløder. En LED lyser på en anden måde og bliver meget mindre varm."@da ]
+    [ f:figure "circuit-short" ;
+      f:text "Strømmen tager mest den lette vej. Går der {a:en ledning} direkte fra plus til minus, løber næsten al strømmen dér. Det hedder en kortslutning. Pæren går ud, og ledning og batteri kan blive så varme, at du brænder dig."@da ]
     [ f:figure "circuit-danger" ;
       f:text "Du kan selv prøve med {b:et lille batteri}. Rør aldrig ved det, der er inde i en stikkontakt. Den strøm er så stærk, at man kan dø af den."@da ]
     [ f:figure "circuit-switch" ;
@@ -31,6 +46,9 @@ f:modul-kredsloeb a f:Module ;
     f:kredsloeb-to-veje
     f:kredsloeb-batteri-eller-stik
     f:kredsloeb-maa-jeg
+    f:kredsloeb-julekaede
+    f:kredsloeb-to-ringe
+    f:kredsloeb-kortslutning
   ) .
 
 f:kredsloeb-hvilke-lyser a f:SortTask ; f:exercises f:kredsloeb ;
@@ -148,3 +166,21 @@ f:el-lygte a f:Card ; f:label "lygte"@da ; f:figure "light-torch" ; f:source <ht
 f:el-vask a f:Card ; f:label "vaske-maskine"@da ; f:figure "part-washer" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
 f:el-komfur a f:Card ; f:label "komfur"@da ; f:figure "part-hob" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
 f:el-mast a f:Card ; f:label "elmast"@da ; f:figure "part-pylon" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+
+f:kredsloeb-julekaede a f:NumberTask ; f:exercises f:kredsloeb ;
+  f:prompt "En gammel julekæde har 10 glødepærer i én ring. Tråden i én af pærerne knækker. Hvor mange pærer lyser der nu?"@da ;
+  f:answer 0 ;
+  f:hint "Er ringen stadig hel?"@da ;
+  f:because "Når tråden knækker, er der et hul i ringen. Så går strømmen i stå overalt, og alle 10 går ud."@da .
+
+f:kredsloeb-to-ringe a f:NumberTask ; f:exercises f:kredsloeb ;
+  f:prompt "Et batteri har 3 pærer, og hver pære har sin egen ring til batteriet. Du skruer 1 pære ud. Hvor mange lyser stadig?"@da ;
+  f:answer 2 ;
+  f:hint "Hvilke ringe er stadig hele?"@da ;
+  f:because "Kun den ene ring blev brudt. De 2 andre er hele, så de lyser. Sådan er det også i et hus."@da .
+
+f:kredsloeb-kortslutning a f:OrderTask ; f:exercises f:kredsloeb ;
+  f:prompt "Læg det, der sker ved en kortslutning, i rækkefølge."@da ;
+  f:order ( "en ledning rører både plus og minus"@da "næsten al strømmen løber gennem genvejen"@da "ledningen bliver meget varm"@da "plastikken om ledningen kan smelte"@da ) ;
+  f:hint "Hvor er den letteste vej for strømmen?"@da ;
+  f:because "Genvejen har intet, der bremser. Derfor løber der meget strøm, og meget strøm giver meget varme."@da .

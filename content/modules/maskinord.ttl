@@ -6,6 +6,8 @@
 #
 # Kontrol af facit: hvert ord står som selvstændigt opslag i den danske Hunspell-ordbog (hunspell-da),
 # og ingen anden rækkefølge af brikkerne passer til spørgsmålet. Delene samlet skal give ordet; det kontrolleres af testene.
+#
+# Helikopter, traktor, motor og robot: https://ordnet.dk/ddo/ordbog?query=helikopter, https://en.wikipedia.org/wiki/Robot. Damptromle: https://ordnet.dk/ddo/ordbog?query=damptromle
 
 f:modul-maskinord a f:Module ;
   f:teaches f:maskinord ;
@@ -19,10 +21,18 @@ f:modul-maskinord a f:Module ;
       f:text "Tænderne bider heller ikke. De griber ind i {b:det næste hjul}, så hjulene ikke glider."@da ]
     [ f:figure "mach-digger" ;
       f:text "I andre ord siger det første ord, hvad maskinen gør. En {a:grave}{b:maskine} er en maskine, der graver."@da ]
+    [ f:figure "mach-er" ;
+      f:text "Nogle ord er lavet på en smartere måde. Sæt {a:er} efter det, noget gør, så har du navnet på tingen. En borer borer, og en støvsuger suger støv. Det virker også på mennesker. En maler maler, og en løber løber."@da ]
     [ f:figure "mach-mills" ;
       f:text "Du må også tænke dig om. En {a:vand}{b:mølle} bliver drejet af vand. Men en {a:kaffe}{b:mølle} bliver ikke drejet af kaffe. Den maler kaffe."@da ]
     [ f:figure "mach-hovercraft" ;
       f:text "Er ordet langt, så begynd bagfra. En {a:luftpude}{b:båd} er en båd. Hvilken slags? En, der sejler på en pude af luft."@da ]
+    [ f:figure "mach-helicopter" ;
+      f:text "Nogle maskinord er lånt fra andre sprog. {a:Heliko} betyder spiral på græsk, og {b:pter} betyder vinge. En helikopter er altså en spiralvinge. Så ordet skal slet ikke deles, der hvor de fleste tror."@da ]
+    [ f:figure "mach-digger" ;
+      f:text "Traktor kommer af et ord på latin, der betyder at trække. Motor kommer af et ord, der betyder at bevæge. Robot kommer fra et teaterstykke fra Tjekkiet. Det betyder hårdt arbejde. Når du kender delene, kan du gætte nye ord."@da ]
+    [ f:figure "mach-old-names" ;
+      f:text "Navne bliver hængende, når maskinen ændrer sig. En {a:damptromle} kører ikke længere på damp. Nu har den en motor, der bruger diesel. Men den hedder stadig det samme. Så et ord kan også fortælle, hvordan det var engang."@da ]
   ) ;
   f:tasks (
     f:maskinord-tandhjul
@@ -37,6 +47,8 @@ f:modul-maskinord a f:Module ;
     f:maskinord-tandrem
     f:maskinord-damplokomotiv
     f:maskinord-luftpudebaad
+    f:maskinord-stoevsuger
+    f:maskinord-damptromle
   ) .
 
 f:maskinord-tandhjul a f:BuildWordTask ; f:exercises f:maskinord ;
@@ -125,3 +137,15 @@ f:hjulord-skovlhjul a f:Card ; f:label "skovlhjul"@da ; f:figure "mach-card-padd
 f:hjulord-cykelhjul a f:Card ; f:label "cykelhjul"@da ; f:figure "mach-card-bike" ; f:source <https://lex.dk/cykel> .
 f:hjulord-hjulspor a f:Card ; f:label "hjulspor"@da ; f:figure "mach-card-tracks" ; f:source <https://ordnet.dk/ddo/ordbog?query=hjulspor> .
 f:hjulord-hjuldamper a f:Card ; f:label "hjuldamper"@da ; f:figure "mach-card-steamer" ; f:source <https://lex.dk/hjuldamper> .
+
+f:maskinord-stoevsuger a f:SplitWordTask ; f:exercises f:maskinord ;
+  f:prompt "Her er to ord sat sammen. Tryk på det sidste bogstav i det første ord."@da ;
+  f:word "støvsuger" ; f:parts ( "støv" "suger" ) ;
+  f:hint "Hvad gør maskinen? Og hvad er det, den gør det ved?"@da ;
+  f:because "Støv og suger. Den er en, der suger, og det første ord siger, hvad den suger."@da .
+
+f:maskinord-damptromle a f:BuildWordTask ; f:exercises f:maskinord ;
+  f:prompt "Byg det gamle ord for den tunge tromle, der gør en ny vej flad. Engang fik varmt vand den til at køre."@da ;
+  f:word "damptromle" ; f:parts ( "damp" "tromle" ) ; f:distractors ( "vej" "hjul" ) ;
+  f:hint "Hvad bliver vand til, når det koger?"@da ;
+  f:because "En damptromle er en tromle. I dag bruger den diesel, men navnet er blevet."@da .

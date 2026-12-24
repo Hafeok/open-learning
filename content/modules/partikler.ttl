@@ -6,6 +6,9 @@
 # - Partikler forsvinder ikke, når noget smelter, presses sammen eller opløses. Tallene følger af det.
 # - Sortering: et fakta. Kilden står på hvert kort som f:source. Definitioner: https://lex.dk/tilstandsformer.
 # "Partikel" er her et fælles ord for atomer og molekyler. De får deres egne navne i kemi.
+#
+# Browns bevægelser 1827 og Einsteins forklaring 1905: https://denstoredanske.lex.dk/brownske_bev%C3%A6gelser_-_fremmedord_fra_engelsk. Et vandmolekyle er knap 0,3 nanometer bredt, så der er 3 til 4 millioner på 1 millimeter.
+# Luftens molekyler bevæger sig med cirka 500 meter i sekundet ved stuetemperatur (https://en.wikipedia.org/wiki/Root-mean-square_speed).
 
 f:modul-partikelmodel a f:Module ;
   f:teaches f:partikelmodel ;
@@ -15,16 +18,24 @@ f:modul-partikelmodel a f:Module ;
       f:text "Del en dråbe vand i to. Del den igen, og bliv ved. Til sidst har du en del, der er så lille, at den ikke kan deles mere og stadig være vand. Den kalder vi en partikel."@da ]
     [ f:figure "drop-many" ;
       f:text "Partikler er meget små. I én dråbe er der flere, end alle mennesker på Jorden kunne tælle på et helt liv."@da ]
+    [ f:figure "particles-row" ;
+      f:text "Hvor små? Læg {a:vandpartikler} på række, til de når 1 millimeter. Så skal du bruge cirka 3 millioner. Tegningen kan kun vise 23."@da ]
     [ f:figure "particles-solid" ;
       f:text "I noget {a:fast} sidder partiklerne tæt, hver på sin plads. De står ikke stille. De ryster hele tiden lidt."@da ]
     [ f:figure "particles-liquid" ;
       f:text "I noget {a:flydende} er de stadig tæt på hinanden, men de kan glide rundt mellem hinanden. Derfor kan vand løbe."@da ]
     [ f:figure "particles-gas" ;
       f:text "I en {a:gas} er der langt mellem dem. De farer af sted og støder ind i hinanden. Mellem partiklerne er der slet ingenting."@da ]
+    [ f:figure "particles-attract" ;
+      f:text "Hvorfor bliver partiklerne i vand sammen? Fordi de {b:trækker i hinanden}, når de er tæt på. Bevæger de sig langsomt, vinder trækket. Bevæger de sig hurtigt nok, river de sig løs."@da ]
     [ f:figure "particles-cold-hot" ;
       f:text "Når noget bliver {a:varmere}, bevæger partiklerne sig hurtigere. Når det bliver {b:koldere}, bevæger de sig langsommere."@da ]
+    [ f:figure "particles-fast" ;
+      f:text "I luften omkring dig farer partiklerne af sted med cirka 500 meter i sekundet. Men {a:en partikel} støder ind i en ny hele tiden. Derfor kommer den kun langsomt frem. Du kan lugte maden, men først lidt efter."@da ]
     [ f:figure "syringe-air-water" ;
       f:text "Tag en sprøjte uden nål. Hold en finger for hullet, og tryk. {a:Luften} kan presses sammen, for der er plads mellem partiklerne. {b:Vandet} giver næsten ikke efter."@da ]
+    [ f:figure "particles-brown" ;
+      f:text "Hvordan ved man det, når ingen kan se dem? I 1827 så Robert Brown {b:små korn} i vand gennem et mikroskop. De hoppede rundt af sig selv. I 1905 viste Albert Einstein hvorfor: {a:usynlige partikler} skubber til dem hele tiden."@da ]
     [ f:figure "model-and-real" ;
       f:text "Rigtige partikler er ikke farvede kugler. Tegningen er en model. Den viser afstand og bevægelse rigtigt, men ikke, hvordan partikler ser ud."@da ]
   ) ;
@@ -38,6 +49,9 @@ f:modul-partikelmodel a f:Module ;
     f:partikelmodel-farve
     f:partikelmodel-to-rum
     f:partikelmodel-dele-draaben
+    f:partikelmodel-parfume
+    f:partikelmodel-fart
+    f:partikelmodel-korn
   ) .
 
 f:partikelmodel-bokse a f:SortTask ; f:exercises f:partikelmodel ;
@@ -118,3 +132,21 @@ f:glas-5 a f:Card ; f:label "5 grader"@da ; f:figure "glass-5" ; f:source <https
 f:glas-20 a f:Card ; f:label "20 grader"@da ; f:figure "glass-20" ; f:source <https://lex.dk/temperatur_-_fysisk_begreb> .
 f:glas-60 a f:Card ; f:label "60 grader"@da ; f:figure "glass-60" ; f:source <https://lex.dk/temperatur_-_fysisk_begreb> .
 f:glas-90 a f:Card ; f:label "90 grader"@da ; f:figure "glass-90" ; f:source <https://lex.dk/temperatur_-_fysisk_begreb> .
+
+f:partikelmodel-parfume a f:NumberTask ; f:exercises f:partikelmodel ;
+  f:prompt "Der er 8 gram parfume i en skål i et lukket rum. Dagen efter er skålen tom, og du kan lugte parfumen overalt. Hvor mange gram parfume er der nu i luften?"@da ;
+  f:answer 8 ;
+  f:hint "Hvor er partiklerne fra skålen blevet af?"@da ;
+  f:because "Alle partiklerne er der stadig. De farer bare rundt i luften nu. Det er 8 gram."@da .
+
+f:partikelmodel-fart a f:OrderTask ; f:exercises f:partikelmodel ;
+  f:prompt "Læg det sted først, hvor vandets partikler bevæger sig langsomst."@da ;
+  f:order ( "is på minus 20 grader"@da "is på minus 2 grader"@da "vand på 10 grader"@da "vand på 80 grader"@da "damp på 150 grader"@da ) ;
+  f:hint "Temperaturen fortæller, hvor hurtige de er."@da ;
+  f:because "Jo varmere det er, jo hurtigere er partiklerne. De står ikke stille i isen, de ryster bare mindre."@da .
+
+f:partikelmodel-korn a f:NumberTask ; f:exercises f:partikelmodel ;
+  f:prompt "Du kigger på et lille korn i vand gennem et mikroskop. Vandet er 5 grader, 30 grader eller 60 grader. Hvor hopper kornet mest? Skriv, hvor mange grader vandet er."@da ;
+  f:answer 60 ;
+  f:hint "Hvad er det, der skubber til kornet?"@da ;
+  f:because "I det varmeste vand er partiklerne hurtigst. Så skubber de hårdest til kornet."@da .

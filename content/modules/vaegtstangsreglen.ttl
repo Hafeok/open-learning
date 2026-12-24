@@ -3,6 +3,8 @@
 # Kontrol af facit: hver opgave er skrevet om til et regnestykke og prøvet med alle hele tal fra 0 til 1000. Præcis ét tal passer.
 # Teksterne siger regnestykket med ord, så de også virker læst højt. Figuren viser det med tegn.
 # Reglen, kraft gange afstand til omdrejningspunktet, er vægtstangsprincippet. Vippens egen vægt er lige stor på begge sider og går ud.
+#
+# De nye opgaver er regnet efter i et script med kraft gange afstand. At to klodser kan flyttes lige langt hver sin vej, er Arkimedes egen begrundelse for reglen (https://lex.dk/vægtstangsprincippet).
 
 f:modul-vaegtstangsreglen a f:Module ;
   f:teaches f:vaegtstangsreglen ;
@@ -16,10 +18,20 @@ f:modul-vaegtstangsreglen a f:Module ;
       f:text "{a:2 klodser} på plads 2 holder balancen med {b:1 klods} på plads 4. Halvt så meget vægt, men dobbelt så langt ude."@da ]
     [ f:figure "seesaw-rule" ;
       f:text "Der er en regel. Gang antallet af klodser med pladsen. {a:2 gange 2} er 4, og {b:1 gange 4} er også 4. Når tallene er ens, er vippen i balance."@da ]
+    [ f:figure "seesaw-many" ;
+      f:text "Ligger der flere bunker på samme side, så regn hver bunke for sig, og læg sammen. {a:1 gange 5} er 5, og {a:1 gange 1} er 1. Det er 6. På den anden side er {b:2 gange 3} også 6."@da ]
+    [ f:figure "seesaw-spread" ;
+      f:text "Hvorfor gange? Tag {a:2 klodser} på plads 3, og flyt den ene 1 plads ind og den anden 1 plads ud. Så er der stadig balance. Den ene mister lige så meget, som den anden vinder. Pladsen tæller altså for hver klods."@da ]
+    [ f:figure "seesaw-swing" ;
+      f:text "Der er en grund mere. Når vippen tipper, flytter en klods på {a:plads 3} sig 3 gange så langt som en klods på {b:plads 1}. Derfor kan 1 klods på plads 3 løfte 3 klodser på plads 1. Den betaler med vejen."@da ]
     [ f:figure "seesaw-find-place" ;
       f:text "Så kan du regne ud, hvor {a:2 klodser} skal ligge. På den anden side er der 3 gange 2, altså 6. 2 gange pladsen skal også være 6. Så er det plads 3."@da ]
     [ f:figure "seesaw-child-and-adult" ;
       f:text "{b:Den voksne} vejer 3 gange så meget som {a:barnet}. Når barnet sidder 3 gange så langt ude, er de i balance. Sidder barnet lidt længere ude, går den voksne op."@da ]
+    [ f:figure "seesaw-bismer" ;
+      f:text "Med reglen kan man veje. En gammel bismer har {b:varen} på en krog og {a:et lod}, der kan flyttes. Når stangen står lige, viser loddets plads, hvor tung varen er. Ét lille lod kan veje noget, der er meget tungere."@da ]
+    [ f:figure "seesaw-equal" ;
+      f:text "Reglen er helt præcis, når stangen er lige og vejer lige meget på begge sider. Er stangen selv tung og skæv, skal dens egen vægt regnes med. Tallet, du får ved at gange, hedder et moment."@da ]
   ) ;
   f:tasks (
     f:vaegtstangsreglen-fire-klodser
@@ -33,6 +45,9 @@ f:modul-vaegtstangsreglen a f:Module ;
     f:vaegtstangsreglen-fyld-op
     f:vaegtstangsreglen-stenen
     f:vaegtstangsreglen-tre-bunker
+    f:vaegtstangsreglen-spredt
+    f:vaegtstangsreglen-bismer
+    f:vaegtstangsreglen-vejen
   ) .
 
 f:vaegtstangsreglen-fire-klodser a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
@@ -110,3 +125,21 @@ f:vaegtstangsreglen-tre-bunker a f:NumberTask ; f:exercises f:vaegtstangsreglen 
   f:answer 2 ;
   f:hint "Regn de tre bunker ud hver for sig, og læg tallene sammen."@da ;
   f:because "6 plus 6 plus 2 er 14, og 7 gange 2 er også 14."@da .
+
+f:vaegtstangsreglen-spredt a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
+  f:prompt "Der ligger 4 klodser på plads 3. Du flytter 1 af dem ind på plads 1. Du vil flytte 1 anden klods udad, så vippen vipper præcis som før. Hvilken plads skal den ud på?"@da ;
+  f:answer 5 ;
+  f:hint "Den ene klods flyttede 2 pladser ind. Hvor mange pladser skal den anden så flytte ud?"@da ;
+  f:because "1 gange 5 plus 1 gange 1 er 6. Det er det samme som 2 gange 3."@da .
+
+f:vaegtstangsreglen-bismer a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
+  f:prompt "En vare hænger 5 centimeter fra støtten på en bismer. Loddet på 1 kilo står 40 centimeter fra støtten på den anden side, og stangen er i balance. Hvor mange kilo vejer varen?"@da ;
+  f:answer 8 ;
+  f:hint "Gang på loddets side først. Hvad skal 5 så ganges med?"@da ;
+  f:because "1 gange 40 er 40, og 8 gange 5 er 40. Varen vejer 8 kilo."@da .
+
+f:vaegtstangsreglen-vejen a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
+  f:prompt "En klods på plads 6 løfter en bunke på plads 2. Klodsen synker 30 centimeter. Hvor mange centimeter kommer bunken op?"@da ;
+  f:answer 10 ;
+  f:hint "Hvor mange gange så langt ude ligger klodsen?"@da ;
+  f:because "Klodsen er 3 gange så langt ude, så bunken flytter sig kun en tredjedel. 30 delt med 3 er 10."@da .

@@ -3,6 +3,8 @@
 # Kontrol af facit: viserne på hver figur er tegnet ud fra klokkeslættet, og et script regner tiden baglæns fra vinklerne.
 # Tidsforskelle og gangestykker er regnet efter i samme script. 60 kan deles med 2, 3, 4, 5 og 6, og det er det mindste tal, der kan.
 # 60-talssystemet kommer fra Mesopotamien (https://lex.dk/talsystemer). At 60 er let at dele, er en forklaring, ikke noget man ved med sikkerhed.
+#
+# Et år er 365,2422 døgn (https://lex.dk/skud%C3%A5r). Sekundet er 9.192.631.770 perioder af strålingen fra cæsium-133 (https://lex.dk/sekund).
 
 f:modul-tid a f:Module ;
   f:teaches f:tid ;
@@ -14,12 +16,24 @@ f:modul-tid a f:Module ;
       f:text "Der er 5 minutter fra ét tal til det næste. Den lange viser peger på 4, og 4 gange 5 er {b:20 minutter}. Klokken er 20 minutter over 4."@da ]
     [ f:figure "clock-units" ;
       f:text "Et minut er 60 sekunder. En time er 60 minutter. Et døgn er en dag og en nat, og det er 24 timer."@da ]
+    [ f:figure "time-spin-year" ;
+      f:text "Hvor kommer de fra? Et {b:døgn} er den tid, Jorden er om at dreje én gang i forhold til Solen. Et {a:år} er den tid, den er om at komme hele vejen rundt om Solen. Dem har naturen bestemt. Timer og minutter har mennesker fundet på."@da ]
+    [ f:figure "time-leap" ;
+      f:text "Et år går ikke op i dage. Det er 365 dage og næsten 6 timer. På fire år bliver {a:de fire stykker} til en hel dag. Den lægger man ind som 29. februar. Det hedder et skudår."@da ]
+    [ f:figure "time-leap" ;
+      f:text "Næsten 6 timer er ikke helt 6 timer. Fejlen er 11 minutter om året. Derfor springer man et skudår over i 1700, 1800 og 1900, men ikke i 2000. Så passer kalenderen i tusinder af år."@da ]
     [ f:figure "clock-elapsed" ;
       f:text "Hvor lang tid går der fra 14.40 til 15.15? Gå først til den hele time. Det er {a:20 minutter}. Gå så {b:15 minutter} videre. Det er 35 minutter."@da ]
     [ f:figure "clock-sixty" ;
       f:text "60 er let at dele. Man kan dele 60 med 2, 3, 4, 5 og 6, uden at der bliver noget til overs. Det går ikke med 100."@da ]
     [ f:figure "clock-hands" ;
       f:text "At tælle med 60 begyndte i oldtidens Mesopotamien for flere tusind år siden. Vi har beholdt det på uret."@da ]
+    [ f:figure "time-zones" ;
+      f:text "Klokken er ikke det samme overalt. Når Solen står højt i Danmark, er det nat i New Zealand. Derfor er Jorden delt i tidszoner. Er klokken 12 i København om vinteren, er den 6 om morgenen i New York."@da ]
+    [ f:figure "time-atom" ;
+      f:text "Et ur er noget, der gentager sig helt ens. Det kan være et pendul, der svinger, eller en lille krystal. De bedste ure bruger {a:atomer}. Et sekund er 9.192.631.770 svingninger af lyset fra et bestemt atom. Det ur går mindre end 1 sekund forkert på millioner af år."@da ]
+    [ f:figure "clock-units" ;
+      f:text "Hvad er tid helt inderst inde? Det er forskerne ikke enige om. Man kan måle den utroligt præcist. Men hvorfor den kun går fremad, er stadig et svært spørgsmål."@da ]
   ) ;
   f:tasks (
     f:tid-minutter-over-3
@@ -33,6 +47,10 @@ f:modul-tid a f:Module ;
     f:tid-eftermiddag
     f:tid-lang-tur
     f:tid-time-i-sekunder
+    f:tid-skudaar
+    f:tid-new-york
+    f:tid-fire-aar
+    f:tid-uger-i-aar
   ) .
 
 f:tid-minutter-over-3 a f:NumberTask ; f:exercises f:tid ;
@@ -103,3 +121,27 @@ f:tid-time-i-sekunder a f:NumberTask ; f:exercises f:tid ;
   f:answer 3600 ;
   f:hint "60 minutter med 60 sekunder i hver. Regn først 6 gange 6."@da ;
   f:because "60 gange 60 er 3600."@da .
+
+f:tid-skudaar a f:NumberTask ; f:exercises f:tid ;
+  f:prompt "Et almindeligt år har 365 dage. Hvor mange dage er der i et skudår?"@da ;
+  f:answer 366 ;
+  f:hint "Hvilken dag kommer med i februar?"@da ;
+  f:because "Der kommer 1 dag mere, den 29. februar. Det er 366 dage."@da .
+
+f:tid-new-york a f:NumberTask ; f:exercises f:tid ;
+  f:prompt "Om vinteren er klokken 6 timer bagud i New York. Klokken er 20 i København. Hvad er klokken i New York?"@da ;
+  f:answer 14 ;
+  f:hint "Gå 6 timer tilbage."@da ;
+  f:because "20 minus 6 er 14. De har lige spist frokost, når du skal i seng."@da .
+
+f:tid-fire-aar a f:NumberTask ; f:exercises f:tid ;
+  f:prompt "Et år er 365 dage og cirka 6 timer. Hvor mange timer ekstra bliver det til på 4 år?"@da ;
+  f:answer 24 ;
+  f:hint "Læg 6 timer sammen fire gange."@da ;
+  f:because "4 gange 6 er 24 timer. Det er præcis et døgn, og derfor er der skudår hvert fjerde år."@da .
+
+f:tid-uger-i-aar a f:NumberTask ; f:exercises f:tid ;
+  f:prompt "Der er 365 dage i et år og 7 dage i en uge. 52 uger er 364 dage. Din fødselsdag er på en mandag i år, og der er ingen 29. februar imellem. Hvor mange dage senere på ugen falder den næste år?"@da ;
+  f:answer 1 ;
+  f:hint "Hvor mange dage er der til overs efter 52 hele uger?"@da ;
+  f:because "365 minus 364 er 1. Fødselsdagen rykker fra mandag til tirsdag."@da .

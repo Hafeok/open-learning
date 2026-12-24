@@ -10,12 +10,20 @@ f:modul-gange-med-ti a f:Module ;
       f:text "Når du ganger med 10, bliver hver ener til en tier. {a:4} enere bliver til 4 tiere. Der er ingen enere tilbage, så {b:0} holder pladsen."@da ]
     [ f:figure "tenfold-37" ;
       f:text "Det gælder alle tal. {a:37} gange 10 er 370. Hvert ciffer flytter én plads, og så er det 10 gange så meget værd."@da ]
+    [ f:figure "tenfold-half" ;
+      f:text "Mange siger: sæt bare et nul på. Men pas på! 2 og en halv krone gange 10 er {b:25} kroner og ikke 20 og en halv. Du sætter ikke nuller på. Du flytter cifrene en plads. Nullet kommer kun, når der er en tom plads."@da ]
     [ f:figure "tenfold-3700" ;
       f:text "100 er 10 gange 10. Derfor flytter cifrene to pladser. {a:37} gange 100 er 3700."@da ]
     [ f:figure "tenfold-thousand" ;
       f:text "1000 har {b:tre nuller}. Cifrene flytter tre pladser. {a:37} gange 1000 er 37 tusind."@da ]
+    [ f:figure "tenfold-split" ;
+      f:text "Skal du gange med 40, kan du gå i to skridt. 40 er {a:4 gange 10}. Gang først med 4, og flyt så cifrene. 6 gange 4 er 24, og så er 6 gange 40 lig med {b:240}."@da ]
     [ f:figure "tenfold-20-30" ;
       f:text "20 gange 30 er også nemt. {a:2 gange 3} er 6. De to tal har {b:ét nul hver}, så svaret får to. Det er 600."@da ]
+    [ f:figure "tenfold-split" ;
+      f:text "Hvorfor må man det? Fordi rækkefølgen er ligegyldig, når man ganger. 20 gange 30 er 2 gange 10 gange 3 gange 10. Byt om, så står 2 og 3 sammen, og de to 10-taller står sammen."@da ]
+    [ f:figure "tenfold-back" ;
+      f:text "Det virker også baglæns. Er der et nul til sidst, er tallet lavet ved at gange noget med 10. {a:370} er 10 gange {b:37}. Sådan kan du se med det samme, hvad der ligger i 10-tabellen."@da ]
   ) ;
   f:tasks (
     f:gange-med-ti-36-10
@@ -30,6 +38,10 @@ f:modul-gange-med-ti a f:Module ;
     f:gange-med-ti-tre-tiere
     f:gange-med-ti-500-600
     f:gange-med-ti-1000-1000
+    f:gange-med-ti-halv
+    f:gange-med-ti-firs
+    f:gange-med-ti-ni
+    f:gange-med-ti-paa-tyve
   ) .
 
 f:gange-med-ti-36-10 a f:NumberTask ; f:exercises f:gange-med-ti ;
@@ -103,3 +115,27 @@ f:gange-med-ti-1000-1000 a f:NumberTask ; f:exercises f:gange-med-ti ;
   f:answer 1000000 ;
   f:hint "Hvor mange nuller er der i alt i de to tal?"@da ;
   f:because "Der er tre nuller i hvert tal. Det bliver 1 med seks nuller, og det er en million."@da .
+
+f:gange-med-ti-halv a f:NumberTask ; f:exercises f:gange-med-ti ;
+  f:prompt "En bolle koster 7 kroner og 50 øre. Hvor mange kroner koster 10 boller?"@da ;
+  f:answer 75 ;
+  f:hint "Hvad er 10 gange 7 kroner? Og hvad er 10 gange 50 øre?"@da ;
+  f:because "70 kroner og 5 kroner er 75 kroner. Tallet fik ikke et nul. Cifrene flyttede sig."@da .
+
+f:gange-med-ti-firs a f:NumberTask ; f:exercises f:gange-med-ti ;
+  f:prompt "Hvad er 7 gange 80?"@da ;
+  f:answer 560 ;
+  f:hint "80 er 8 gange 10. Tag det i to skridt."@da ;
+  f:because "7 gange 8 er 56, og 56 gange 10 er 560."@da .
+
+f:gange-med-ti-ni a f:NumberTask ; f:exercises f:gange-med-ti ;
+  f:prompt "Hvad er 9 gange 47? Brug, at 9 gange er næsten 10 gange."@da ;
+  f:answer 423 ;
+  f:hint "10 gange 47 er let. Hvor meget er der for meget?"@da ;
+  f:because "10 gange 47 er 470. Det er én 47 for meget. Fra 423 op til 470 er der netop 47."@da .
+
+f:gange-med-ti-paa-tyve a f:NumberTask ; f:exercises f:gange-med-ti ;
+  f:prompt "Et ur slår 60 gange i minuttet. Der er 60 minutter i en time. Hvor mange slag er det på en time?"@da ;
+  f:answer 3600 ;
+  f:hint "60 er 6 gange 10. Det er begge tal."@da ;
+  f:because "6 gange 6 er 36. Der er to 10-taller, så cifrene flytter to pladser: 3600."@da .

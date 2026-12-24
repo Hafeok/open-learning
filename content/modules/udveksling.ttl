@@ -6,6 +6,9 @@
 #
 # Kontrol af facit: et særskilt script tæller tænderne på hvert tandhjul i SVG-filerne og drejer hjulene tand for tand.
 # Omdrejningerne står i omvendt forhold til antallet af tænder (https://lex.dk/gear).
+#
+# De nye trin er regnet efter: 32 delt med 8 er 4, 30 delt med 10 er 3. Tænderne på figurerne er talt i svg-filerne.
+# Drejer et hjul 3 gange så hurtigt, er drejningsmomentet en tredjedel, når man ser bort fra gnidning (https://lex.dk/gear).
 
 f:modul-udveksling a f:Module ;
   f:teaches f:udveksling ;
@@ -17,12 +20,22 @@ f:modul-udveksling a f:Module ;
       f:text "{a:Det store} drejer 1 omgang. Så er 24 tænder gået forbi. {b:Det lille} har brugt 8 tænder på hver omgang. 24 delt med 8 er 3, så det lille har drejet 3 omgange."@da ]
     [ f:figure "ratio-gears-back" ;
       f:text "Det kaldes udveksling. Den er 3 til 1 her. Drejer du i stedet {b:det lille hjul}, skal det dreje 3 omgange, før {a:det store} har drejet 1."@da ]
+    [ f:figure "ratio-half" ;
+      f:text "Det behøver ikke gå op. {a:12 tænder} mod {b:8 tænder} er forholdet 3 til 2. Når det store drejer 2 omgange, drejer det lille 3. Når det store kun drejer 1, er det lille halvvejs i sin anden omgang."@da ]
     [ f:figure "ratio-bike-low" ;
       f:text "På en cykel sidder der en kæde imellem, men tænderne følges stadig ad. Her er et lavt gear med {a:36 tænder} og {b:36 tænder}. Når pedalerne drejer 1 omgang, drejer baghjulet 1 omgang."@da ]
     [ f:figure "ratio-bike-high" ;
       f:text "I et højt gear ligger kæden på et lille tandhjul ved baghjulet: {a:36 tænder} og {b:12 tænder}. Nu drejer baghjulet 3 omgange, hver gang pedalerne drejer 1. Træder du lige så hurtigt som før, kører cyklen 3 gange så hurtigt."@da ]
     [ f:figure "ratio-bike-low" ;
       f:text "Du får det ikke gratis. Et højt gear er tungere at træde. Derfor skifter man til et lavt gear op ad bakke."@da ]
+    [ f:figure "ratio-force" ;
+      f:text "Det gælder alle tandhjul. {b:Det lille hjul} drejer 3 gange så hurtigt, men det drejer kun en tredjedel så hårdt. Bytter du om, får du det modsatte: langsomt og stærkt. Du vinder aldrig begge dele."@da ]
+    [ f:figure "ratio-clock" ;
+      f:text "Skal noget dreje meget langsommere, bruger man flere trin. {b:8 tænder} driver {a:32}, og det er 4 til 1. På samme aksel driver {b:10 tænder} {a:30}, og det er 3 til 1. Tilsammen er det 4 gange 3, altså 12 til 1."@da ]
+    [ f:figure "ratio-clock" ;
+      f:text "Sådan er det i et ur. Minutviseren drejer 12 omgange, mens timeviseren drejer 1. De to visere sidder på hver sit tandhjul, og trinnene imellem giver præcis 12 til 1."@da ]
+    [ f:figure "ratio-wear" ;
+      f:text "Ingeniører vælger tit skæve tal, fx 25 mod 8. Så mødes {a:den ene tand} og {b:den anden tand} kun sjældent. Med 24 mod 8 ville de samme tænder ramme hinanden hver omgang og blive slidt ét sted."@da ]
   ) ;
   f:tasks (
     f:udveksling-30-og-10
@@ -37,6 +50,10 @@ f:modul-udveksling a f:Module ;
     f:udveksling-byg
     f:udveksling-maerker
     f:udveksling-samme-aksel
+    f:udveksling-tre-til-to
+    f:udveksling-to-trin
+    f:udveksling-ur-visere
+    f:udveksling-samme-taender-igen
   ) .
 
 f:udveksling-30-og-10 a f:NumberTask ; f:exercises f:udveksling ;
@@ -118,3 +135,27 @@ f:udveksling-samme-aksel a f:NumberTask ; f:exercises f:udveksling ;
   f:answer 9 ;
   f:hint "Hvor mange omgange drejer de to hjul, der sidder sammen? Hver af dem giver flere omgange til det sidste."@da ;
   f:because "De to hjul, der sidder sammen, drejer 3 omgange. Hver af dem giver 3 omgange til det sidste. 3 gange 3 er 9."@da .
+
+f:udveksling-tre-til-to a f:NumberTask ; f:exercises f:udveksling ;
+  f:prompt "Et hjul med 30 tænder driver et hjul med 20 tænder. Det store drejer 4 omgange. Hvor mange omgange drejer det lille?"@da ;
+  f:answer 6 ;
+  f:hint "Hvor mange tænder går der forbi i alt? Del dem med det lille hjuls tænder."@da ;
+  f:because "4 gange 30 er 120 tænder. 120 delt med 20 er 6 omgange."@da .
+
+f:udveksling-to-trin a f:NumberTask ; f:exercises f:udveksling ;
+  f:prompt "Første trin er 5 til 1, og andet trin er 6 til 1. Motoren drejer 60 omgange. Hvor mange omgange drejer det sidste hjul?"@da ;
+  f:answer 2 ;
+  f:hint "Tag ét trin ad gangen. Hvor mange omgange er der efter det første?"@da ;
+  f:because "60 delt med 5 er 12, og 12 delt med 6 er 2. De to trin er tilsammen 30 til 1."@da .
+
+f:udveksling-ur-visere a f:NumberTask ; f:exercises f:udveksling ;
+  f:prompt "Minutviseren på et ur drejer 12 omgange, mens timeviseren drejer 1. Hvor mange omgange har minutviseren drejet, når timeviseren har drejet 2?"@da ;
+  f:answer 24 ;
+  f:hint "Hvor mange gange 12 bliver det?"@da ;
+  f:because "2 gange 12 er 24. Så er der gået et helt døgn."@da .
+
+f:udveksling-samme-taender-igen a f:NumberTask ; f:exercises f:udveksling ;
+  f:prompt "Et hjul med 9 tænder driver et hjul med 8 tænder. En malet tand på hvert hjul står ud for hinanden. Hvor mange tænder skal gå forbi, før de to malede tænder mødes igen?"@da ;
+  f:answer 72 ;
+  f:hint "Efter 9 tænder er det store hjul rundt, og efter 8 er det lille. Hvornår er de begge rundt?"@da ;
+  f:because "72 er det første tal, der er i både 9-tabellen og 8-tabellen. Det store har drejet 8 omgange, og det lille har drejet 9."@da .

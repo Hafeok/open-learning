@@ -2,6 +2,8 @@
 
 # Kontrol af facit: tallene er regnet efter, og rækkefølgerne er sorteret med et særskilt script.
 # Danmarks befolkning er cirka 6 millioner: https://www.worldometers.info/da/verdensbefolkning/danmark-befolkning/
+#
+# En kubikmeter er 100 gange 100 gange 100 kubikcentimeter, altså en million. En million sekunder er 11,6 døgn.
 
 f:modul-store-tal a f:Module ;
   f:teaches f:store-tal ;
@@ -21,6 +23,12 @@ f:modul-store-tal a f:Module ;
       f:text "Er der lige mange cifre, så begynd forfra. {a:52 tusind} er mindre end {b:53 tusind}. Så er resten lige meget."@da ]
     [ f:figure "big-million" ;
       f:text "Tusind tusinder er en million. En million har seks nuller og to punktummer."@da ]
+    [ f:figure "big-cube" ;
+      f:text "Hvor meget er en million? Tag en kasse, der er {b:1 meter} på hver led. Fyld den med terninger på {a:1 centimeter}. Der går præcis en million i. Tæller du dem én i sekundet, dag og nat, tager det næsten 12 dage."@da ]
+    [ f:figure "big-round" ;
+      f:text "Store tal siger man tit kun cirka. I en by bor der 382.914 mennesker. Så siger man cirka {a:380.000}. Det er det nærmeste runde tal. I morgen er der alligevel født nogle, og andre er flyttet."@da ]
+    [ f:figure "big-groups" ;
+      f:text "Efter millionerne bliver det bare ved. Hver ny gruppe med tre cifre har sit eget navn. I nogle lande sætter man komma mellem grupperne i stedet for punktum. Så pas på, når du læser et engelsk tal."@da ]
   ) ;
   f:tasks (
     f:store-tal-25-tusind
@@ -35,6 +43,9 @@ f:modul-store-tal a f:Module ;
     f:store-tal-tusinder-i-million
     f:store-tal-2-millioner-50-tusind
     f:store-tal-foer-million
+    f:store-tal-stoerste-seks
+    f:store-tal-taettest
+    f:store-tal-engelsk-komma
   ) .
 
 f:store-tal-25-tusind a f:NumberTask ; f:exercises f:store-tal ;
@@ -108,3 +119,21 @@ f:store-tal-foer-million a f:NumberTask ; f:exercises f:store-tal ;
   f:answer 999999 ;
   f:hint "Hvad kommer lige før 100? Og lige før 1000?"@da ;
   f:because "999.999 er det største hele tal med seks cifre. Så kommer 1.000.000."@da .
+
+f:store-tal-stoerste-seks a f:NumberTask ; f:exercises f:store-tal ;
+  f:prompt "Hvad er det mindste hele tal med seks cifre?"@da ;
+  f:answer 100000 ;
+  f:hint "Det første ciffer må ikke være 0. Hvad er så det mindste, du kan skrive?"@da ;
+  f:because "100.000 har seks cifre, og tallet lige før, 99.999, har kun fem."@da .
+
+f:store-tal-taettest a f:NumberTask ; f:exercises f:store-tal ;
+  f:prompt "Hvilket helt tusind ligger tættest på 46.830?"@da ;
+  f:answer 47000 ;
+  f:hint "Tallet ligger mellem 46 tusind og 47 tusind. Er det over eller under midten?"@da ;
+  f:because "Midten er 46.500, og 46.830 er over den. Så er 47.000 tættest på."@da .
+
+f:store-tal-engelsk-komma a f:NumberTask ; f:exercises f:store-tal ;
+  f:prompt "På en engelsk side står der 72,500. Det er et helt tal, og kommaet deler grupperne. Skriv tallet med cifre, som du plejer."@da ;
+  f:answer 72500 ;
+  f:hint "På engelsk bruger man komma dér, hvor vi sætter punktum."@da ;
+  f:because "Det er 72 tusind 500."@da .

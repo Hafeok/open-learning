@@ -2,6 +2,8 @@
 
 # Kontrol af facit: klodserne på figurerne er talt op i SVG-filen, og tallene er regnet efter med et særskilt script.
 # Modulet kræver kun Tælle, så der er hverken plus eller gange i det.
+#
+# Halvtreds er af halvtredje sinde tyve (https://ordnet.dk/ddo/ordbog?query=halvtreds). Cifrene kom fra Indien over den arabiske verden (https://lex.dk/talsystemer).
 
 f:modul-positionssystem a f:Module ;
   f:teaches f:positionssystem ;
@@ -11,14 +13,24 @@ f:modul-positionssystem a f:Module ;
       f:text "Her er 3 hundreder, {a:5 tiere} og {b:2 enere}. Det skriver man 352. Hvert ciffer fortæller, hvor mange der er af én slags."@da ]
     [ f:figure "pos-bundle" ;
       f:text "Når du har {b:10 enere}, kan du samle dem til {a:én tier}. Når du har 10 tiere, kan du samle dem til ét hundrede."@da ]
+    [ f:figure "pos-ladder" ;
+      f:text "Sådan bliver det ved. 10 hundreder samles til ét tusind, og 10 tusinder får igen deres egen plads. 10 af det samme bliver altid til 1 på pladsen til venstre."@da ]
     [ f:figure "pos-same-digit" ;
       f:text "Det er pladsen, der bestemmer, hvad et ciffer er værd. Her står 2 tre gange. Det første er 200 værd, det næste er {a:20} værd, og det sidste er {b:2} værd."@da ]
     [ f:figure "pos-zero" ;
       f:text "I 305 er der ingen {a:tiere}. Nullet holder pladsen. Uden det ville der stå 35, og det er et helt andet tal."@da ]
+    [ f:figure "pos-roman" ;
+      f:text "Romerne havde ikke pladser. De skrev {a:C for hundrede}, X for ti og V for fem. Så bliver 327 til {a:CCCXXVII}. Prøv at regne med det! De havde heller ikke noget tegn for nul."@da ]
+    [ f:figure "pos-digits" ;
+      f:text "Vores cifre kommer fra Indien. Dér fandt man på at bruge nul som et tegn, der holder en plads. Arabiske forskere bragte dem videre til Europa. Derfor kalder man dem arabiske tal."@da ]
     [ f:figure "pos-spoken" ;
       f:text "På dansk siger vi {b:enerne} før {a:tierne}. Vi siger syv og fyrre, men vi skriver 4 først og så 7."@da ]
+    [ f:figure "pos-halvtreds" ;
+      f:text "Hvorfor hedder det halvtreds? Engang talte man i {b:tyvere}. Tre tyvere er tres. Halvtreds er den tredje tyver, men kun {a:den halve}. To hele tyvere og en halv er 50. Halvfjerds og halvfems er lavet på samme måde."@da ]
     [ f:figure "pos-digits" ;
       f:text "Der er kun ti cifre. Alligevel slipper vi aldrig op for tal, for vi kan altid bruge en plads mere."@da ]
+    [ f:figure "pos-base-two" ;
+      f:text "Man kunne lige så godt samle i bunker med 2. Det gør en computer. Den har kun cifrene 0 og 1. {b:1011} er én otter, ingen firere, én toer og én ener. Det er elleve."@da ]
   ) ;
   f:tasks (
     f:positionssystem-klodser-243
@@ -33,6 +45,10 @@ f:modul-positionssystem a f:Module ;
     f:positionssystem-samle-64
     f:positionssystem-23-tiere
     f:positionssystem-bytte-186
+    f:positionssystem-romertal
+    f:positionssystem-toere
+    f:positionssystem-tres
+    f:positionssystem-tael-bunker
   ) .
 
 f:positionssystem-klodser-243 a f:NumberTask ; f:exercises f:positionssystem ;
@@ -109,3 +125,27 @@ f:positionssystem-bytte-186 a f:NumberTask ; f:exercises f:positionssystem ;
   f:answer 681 ;
   f:hint "Hvilket ciffer skal nu stå på hundredernes plads?"@da ;
   f:because "Nu er der 6 hundreder, 8 tiere og 1 ener. Det er de samme cifre, men et andet tal."@da .
+
+f:positionssystem-romertal a f:NumberTask ; f:exercises f:positionssystem ;
+  f:prompt "X er ti, V er fem, og I er en. Et romersk ur viser XVII. Hvilket tal er det?"@da ;
+  f:answer 17 ;
+  f:hint "Tag tegnene ét ad gangen, og tæl videre."@da ;
+  f:because "X er ti, V er fem mere, og I I er to mere. Det er 17."@da .
+
+f:positionssystem-toere a f:NumberTask ; f:exercises f:positionssystem ;
+  f:prompt "En computer har pladserne otter, firer, toer og ener. Der står 1 0 0 1. Hvilket tal er det?"@da ;
+  f:answer 9 ;
+  f:hint "Hvor mange ottere er der, og hvor mange enere?"@da ;
+  f:because "Der er én otter og én ener. Det er 9."@da .
+
+f:positionssystem-tres a f:NumberTask ; f:exercises f:positionssystem ;
+  f:prompt "Tres er tre tyvere. Firs er fire tyvere. Halvfjerds er tre hele tyvere og en halv. Hvor meget er halvfjerds? Skriv det med cifre."@da ;
+  f:answer 70 ;
+  f:hint "Tæl tyverne: 20, 40, 60. Hvad er en halv tyver?"@da ;
+  f:because "20, 40, 60 og så 10 mere. Det er 70."@da .
+
+f:positionssystem-tael-bunker a f:NumberTask ; f:exercises f:positionssystem ;
+  f:prompt "Du tæller perler. Du får 9 bunker med 10 og 14 løse. Så samler du 10 af de løse i en ny bunke. Hvor mange perler er der?"@da ;
+  f:answer 104 ;
+  f:hint "Hvor mange bunker er der nu? Hvad sker der, når der er 10 bunker?"@da ;
+  f:because "Der er 10 bunker og 4 løse. De 10 bunker bliver til ét hundrede. Så er der ingen tiere for sig selv: 104."@da .

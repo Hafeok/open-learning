@@ -4,6 +4,8 @@
 # Et stearinlys lyser med cirka 1 candela (https://lex.dk/lysstyrke_-_fx_fra_en_lampe). Candela gælder i én retning og ændrer sig ikke med afstanden.
 # Lyset på en flade måles i lux. Ordet nævnes ikke, men opgaverne holder de to ting adskilt.
 # Afstandsreglen gælder for en lille lampe uden spejl eller linse. Læselampe og fyrtårn er skøn. Billygter er mellem 18.000 og 75.000 candela. Der er mindst ti gange imellem lyskilderne.
+#
+# Lumen og candela: https://lex.dk/lumen. Dagslys i sol er 30.000 til 100.000 lux, og en stue er 100 til 500 (https://en.wikipedia.org/wiki/Lux).
 
 f:modul-lysstyrke a f:Module ;
   f:teaches f:lysstyrke ;
@@ -13,12 +15,22 @@ f:modul-lysstyrke a f:Module ;
       f:text "{a:Et stearinlys} lyser med cirka 1 candela. Candela er latin og betyder netop stearinlys. Man skriver cd."@da ]
     [ f:figure "candela-focus" ;
       f:text "Candela måler, hvor stærkt lyset er i én retning. {a:En pære} lyser til alle sider. Sætter man et spejl bagved, samles lyset, og der bliver mange flere candela fremad."@da ]
+    [ f:figure "candela-lumen" ;
+      f:text "På pakken med en pære står der ofte lumen. Det er alt {a:lyset} til alle sider lagt sammen. Candela er kun lyset i én retning. En lygte kan have få lumen og alligevel mange candela, fordi lyset er samlet."@da ]
     [ f:figure "candela-side" ;
       f:text "Lyset breder sig, når det kommer længere væk. {b:Pladen} 2 meter væk skal være dobbelt så høj og dobbelt så bred for at fange det samme lys."@da ]
     [ f:figure "candela-spread" ;
       f:text "1 meter væk rammer lyset 1 felt. 2 meter væk er det samme lys delt mellem {a:2 gange 2 felter}. 3 meter væk er det delt mellem 3 gange 3."@da ]
+    [ f:figure "candela-spread" ;
+      f:text "Så er der en regel. Dobbelt så langt væk giver et lys, der er {a:4 gange} så svagt. 3 gange så langt væk giver 9 gange så svagt. Gang afstanden med sig selv. Det samme gælder lyd og varme fra et bål, når de kan brede sig frit."@da ]
     [ f:figure "candela-same-lamp" ;
       f:text "{a:Lampen} bliver ikke svagere. Den lyser med 20 candela, uanset hvor du står. Men jo længere væk du er, jo mindre af lyset rammer dig."@da ]
+    [ f:figure "candela-laser" ;
+      f:text "{a:En laser} snyder. Dens lys breder sig næsten ikke ud. Derfor er pletten næsten lige så stærk langt væk. Reglen med 4 og 9 gælder kun for lys, der breder sig. Lys aldrig nogen i øjnene med en laser."@da ]
+    [ f:figure "candela-stars" ;
+      f:text "Solen er en stjerne. De andre stjerner ser svage ud, fordi de er ufatteligt langt væk. Mange af dem lyser stærkere end {a:Solen}. Man kan bruge reglen baglæns og regne ud, hvor langt væk en stjerne er."@da ]
+    [ f:figure "candela-eye" ;
+      f:text "Dit øje er drilsk at måle med. I mørke bliver hullet i øjet stort, og i lys bliver det lille. Derfor tror du, at stuen næsten er lige så lys som haven. I virkeligheden kan haven i sol være 100 gange så lys."@da ]
   ) ;
   f:tasks (
     f:lysstyrke-syv-lys
@@ -30,6 +42,8 @@ f:modul-lysstyrke a f:Module ;
     f:lysstyrke-lige-saa-lyst
     f:lysstyrke-ti-meter
     f:lysstyrke-hvor-langt
+    f:lysstyrke-gange-svagere
+    f:lysstyrke-to-til-seks
   ) .
 
 f:lysstyrke-syv-lys a f:NumberTask ; f:exercises f:lysstyrke ;
@@ -87,3 +101,15 @@ f:lysstyrke-hvor-langt a f:NumberTask ; f:exercises f:lysstyrke ;
   f:answer 6 ;
   f:hint "Hvilket tal gange sig selv giver 36?"@da ;
   f:because "6 gange 6 er 36, så det er 6 meter væk."@da .
+
+f:lysstyrke-gange-svagere a f:NumberTask ; f:exercises f:lysstyrke ;
+  f:prompt "Du sidder 1 meter fra en lampe. Så flytter du dig til 3 meter. Hvor mange gange svagere er lyset på din bog?"@da ;
+  f:answer 9 ;
+  f:hint "Hvor mange felter bliver lyset delt imellem?"@da ;
+  f:because "3 gange 3 er 9. Lyset er 9 gange så svagt."@da .
+
+f:lysstyrke-to-til-seks a f:NumberTask ; f:exercises f:lysstyrke ;
+  f:prompt "Du sidder 2 meter fra en lampe. Så flytter du dig til 6 meter. Hvor mange gange svagere bliver lyset?"@da ;
+  f:answer 9 ;
+  f:hint "Hvor mange gange så langt væk er du nu?"@da ;
+  f:because "Du er 3 gange så langt væk. 3 gange 3 er 9."@da .

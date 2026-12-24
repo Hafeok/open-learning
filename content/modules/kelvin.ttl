@@ -3,6 +3,8 @@
 # Kontrol af facit: hvert stykke er regnet efter i et script med 273. Den nøjagtige forskel er 273,15 (https://lex.dk/kelvin).
 # Børnene bruger 273, og det siges i forklaringen. Svarene er de samme, når man runder af.
 # Flydende kvælstof koger ved 77 kelvin. Rummet langt fra stjerner er 2,7 kelvin, her "cirka 3".
+#
+# Boomerangtågen, cirka 1 kelvin: https://www.guinnessworldrecords.com/world-records/coldest-place-in-the-milky-way. Thomson foreslog skalaen i 1848: https://lex.dk/kelvin
 
 f:modul-kelvin a f:Module ;
   f:teaches f:kelvin ;
@@ -12,12 +14,20 @@ f:modul-kelvin a f:Module ;
       f:text "I {b:celsius} er nul der, hvor vand fryser. Men det kan blive meget koldere. Den koldeste temperatur, der findes, er cirka minus 273 grader."@da ]
     [ f:figure "kelvin-two-scales" ;
       f:text "{a:Kelvin} begynder ved det koldeste. Der er nul. Derfor er der ingen minus i kelvin."@da ]
+    [ f:figure "kelvin-thomson" ;
+      f:text "Navnet kommer fra en forsker, William Thomson. I 1848 foreslog han en skala, der begynder ved det koldeste. Senere fik han titlen lord Kelvin. {a:Kelvin} er navnet på en lille flod ved hans universitet."@da ]
     [ f:figure "kelvin-same-step" ;
       f:text "Trinnene er lige store. Bliver det 10 grader varmere i {b:celsius}, bliver det også 10 varmere i {a:kelvin}. Kun begyndelsen er flyttet."@da ]
     [ f:figure "kelvin-plus-273" ;
       f:text "Fra {b:celsius} til {a:kelvin} lægger du 273 til. 20 grader celsius er 293 kelvin. Vil du den anden vej, trækker du 273 fra."@da ]
     [ f:figure "kelvin-cold-space" ;
       f:text "Man siger ikke grader om kelvin. Man siger bare 293 kelvin og skriver K. Langt ude i rummet er der cirka 3 kelvin."@da ]
+    [ f:figure "kelvin-double" ;
+      f:text "Hvorfor gider forskere bruge kelvin? Fordi nul er nul. {a:586 kelvin} er virkelig dobbelt så varmt som {a:293}. Sådan kan man ikke sige med celsius. 20 grader er ikke dobbelt så varmt som 10."@da ]
+    [ f:figure "kelvin-record" ;
+      f:text "Kan man nå helt ned til nul? Nej. Hver gang man kommer {b:tættere på}, bliver det næste skridt sværere. Forskere har været mindre end en milliardtedel af en kelvin fra nul, men aldrig dér."@da ]
+    [ f:figure "kelvin-cold-space" ;
+      f:text "Det koldeste sted, man kender i naturen, er Boomerangtågen. Det er gas fra en døende stjerne, og den er cirka 1 kelvin. Det er koldere end det tomme rum omkring den. Helt præcist er nulpunktet minus 273,15 grader celsius."@da ]
   ) ;
   f:tasks (
     f:kelvin-is
@@ -30,6 +40,8 @@ f:modul-kelvin a f:Module ;
     f:kelvin-koldest-foerst
     f:kelvin-under-nul
     f:kelvin-kvaelstof
+    f:kelvin-dobbelt-saa-varmt
+    f:kelvin-boomerang
   ) .
 
 f:kelvin-is a f:NumberTask ; f:exercises f:kelvin ;
@@ -91,3 +103,15 @@ f:kelvin-kvaelstof a f:NumberTask ; f:exercises f:kelvin ;
   f:answer 196 ;
   f:hint "Hvor langt er der fra 77 op til 273?"@da ;
   f:because "273 minus 77 er 196. Det er minus 196 grader celsius."@da .
+
+f:kelvin-dobbelt-saa-varmt a f:NumberTask ; f:exercises f:kelvin ;
+  f:prompt "Luften i en ballon er 27 grader celsius. Det er 300 kelvin. Den bliver varmet op, til den er dobbelt så varm i kelvin. Hvor mange grader celsius er den så?"@da ;
+  f:answer 327 ;
+  f:hint "Fordobl i kelvin først. Regn så om til celsius."@da ;
+  f:because "300 plus 300 er 600 kelvin. 600 minus 273 er 327 grader celsius."@da .
+
+f:kelvin-boomerang a f:NumberTask ; f:exercises f:kelvin ;
+  f:prompt "Rummet er cirka 3 kelvin. Boomerangtågen er 1 kelvin. Hvor mange grader under nul er Boomerangtågen i celsius?"@da ;
+  f:answer 272 ;
+  f:hint "Hvor langt er der fra 1 kelvin op til 273?"@da ;
+  f:because "273 minus 1 er 272. Det er minus 272 grader celsius."@da .

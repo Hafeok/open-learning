@@ -5,6 +5,8 @@
 # - Spejlvendte ord: tegningen er ordet selv, vendt om med en transform i svg-filen.
 # - Foldninger: rektangel 2, kvadrat 4, ligesidet trekant 3, S 0. Regnet efter ved at spejle hjørnerne i hver
 #   mulig akse gennem midten og se, om de falder oven i hinanden.
+#
+# Spejle og højre og venstre: https://en.wikipedia.org/wiki/Mirror_image. To spejle med 60 grader imellem giver seks billeder i alt: https://en.wikipedia.org/wiki/Kaleidoscope
 
 f:modul-spejling a f:Module ;
   f:teaches f:spejling ;
@@ -12,6 +14,10 @@ f:modul-spejling a f:Module ;
   f:steps (
     [ f:figure "mirror-b-and-d" ;
       f:text "Her står et {a:b} ved et spejl. Inde i spejlet er det blevet til et {b:d}."@da ]
+    [ f:figure "mirror-front-back" ;
+      f:text "Bytter spejlet om på højre og venstre? Prøv at pege til siden. Dit spejlbillede peger til den samme side. Peg nu ind i {b:spejlet}. Det peger ud mod dig! Et spejl bytter om på for og bag, ikke på højre og venstre."@da ]
+    [ f:figure "mirror-by-paper" ;
+      f:text "Hvorfor står skrift så forkert? Fordi du selv vendte papiret, da du viste det til spejlet. Skriv på gennemsigtig plast, og hold det op uden at vende det. Så kan du læse det, både på plasten og i spejlet."@da ]
     [ f:figure "mirror-distance" ;
       f:text "Hver {a:prik} har en {b:makker} i spejlet. De to er altid lige langt fra spejlet."@da ]
     [ f:cells ( "#..." "#..." "###." "#.#." "###." ) ; f:side "right" ;
@@ -24,8 +30,16 @@ f:modul-spejling a f:Module ;
       f:text "En sommerfugl har sit spejlbillede på sig selv. Fold den på midten, og de to halvdele passer sammen. Folden hedder en symmetriakse."@da ]
     [ f:figure "mirror-h-two-ways" ;
       f:text "Et stort H kan foldes på to måder, så halvdelene passer. Det har to symmetriakser."@da ]
+    [ f:figure "fold-circle" ;
+      f:text "En cirkel er noget helt særligt. Den kan foldes gennem midten på {a:alle} leder, og det passer hver gang. Den har uendeligt mange symmetriakser. Det er derfor, et hjul kan rulle så jævnt."@da ]
     [ f:figure "mirror-by-paper" ;
       f:text "Skriv TUT på et stykke papir, og skriv dit navn nedenunder. Stil et rigtigt spejl ved siden af. Hvad sker der med de to ord?"@da ]
+    [ f:figure "mirror-turn" ;
+      f:text "Der er også en anden slags symmetri. Drej {a:S} en halv omgang, og det ser ud som før. {b:Møllen} kan drejes en kvart omgang. Men ingen af dem kan foldes, så det passer. At dreje og at spejle er to forskellige ting."@da ]
+    [ f:figure "mirror-animals" ;
+      f:text "De fleste dyr har én symmetriakse. Det er smart, når man skal gå lige ud. {a:En søstjerne} har fem. Den bliver siddende eller kravler i alle retninger. Men inden i dig er du ikke ens. Dit hjerte sidder lidt til venstre."@da ]
+    [ f:figure "mirror-two" ;
+      f:text "Stil to {b:spejle} på skrå mod hinanden, og læg {a:én prik} imellem. Nu spejler de også hinandens billeder. Du kan se seks prikker. Sådan virker et kalejdoskop. Gør åbningen smallere, så kommer der flere."@da ]
   ) ;
   f:tasks (
     f:spejling-trappe
@@ -46,6 +60,8 @@ f:modul-spejling a f:Module ;
     f:spejling-ord-ged
     f:spejling-fold-s
     f:spejling-svaer
+    f:spejling-fold-femkant
+    f:spejling-fold-moelle
   ) .
 
 f:spejling-trappe a f:MirrorTask ; f:exercises f:spejling ;
@@ -155,3 +171,17 @@ f:spejling-fold-s a f:NumberTask ; f:exercises f:spejling ;
   f:figure "fold-s" ; f:answer 0 ;
   f:hint "Prøv at folde det i tankerne på langs og på tværs. Lander bøjningerne oven på hinanden?"@da ;
   f:because "S har ingen symmetriakser. Det ser ens ud, når man drejer det en halv omgang, men det er noget andet end at spejle."@da .
+
+f:spejling-fold-femkant a f:NumberTask ; f:exercises f:spejling ;
+  f:figure "fold-pentagon" ;
+  f:prompt "Alle fem sider er lige lange. Hvor mange symmetriakser har figuren?"@da ;
+  f:answer 5 ;
+  f:hint "Prøv at folde gennem et hjørne. Hvor mange hjørner er der?"@da ;
+  f:because "Der går en symmetriakse gennem hvert hjørne og midt gennem siden over for. Der er fem hjørner."@da .
+
+f:spejling-fold-moelle a f:NumberTask ; f:exercises f:spejling ;
+  f:figure "fold-windmill" ;
+  f:prompt "Hvor mange symmetriakser har møllevingerne?"@da ;
+  f:answer 0 ;
+  f:hint "Fold den i hovedet. Peger spidserne den samme vej på begge halvdele?"@da ;
+  f:because "Den har ingen. Spidserne ville pege den forkerte vej. Den kan kun drejes."@da .

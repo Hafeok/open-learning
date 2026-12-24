@@ -9,6 +9,9 @@
 # - Frø, kartofler og løg lever og hviler, til de får vand (https://denstoredanske.lex.dk/frø og https://lex.dk/oplagsnæring).
 # - Koraller er dyr, og gær er encellede svampe: https://lex.dk/koraldyr_og_koralrev og https://lex.dk/gær
 # - Tegningen dinosaur er et skelet. Fossile knogler er rester af noget, der har levet.
+#
+# Robert Hooke 1665: https://en.wikipedia.org/wiki/Robert_Hooke. Et menneske har cirka 30 til 37 billioner celler, altså 30.000 milliarder eller lidt flere: https://en.wikipedia.org/wiki/List_of_distinct_cell_types_in_the_adult_human_body
+# Om virus lever, er forskerne uenige om: https://denstoredanske.lex.dk/virus. De ældste sikre spor af liv er cirka 3,5 milliarder år: https://lex.dk/liv
 
 f:modul-levende-eller-ej a f:Module ;
   f:teaches f:levende-eller-ej ;
@@ -18,16 +21,28 @@ f:modul-levende-eller-ej a f:Module ;
       f:text "Et bål {a:bevæger sig}. Det kan vokse, og det skal have træ for at blive ved. Uden luft går det ud. Er det så levende?"@da ]
     [ f:figure "alive-signs" ;
       f:text "En hund lever. Den spiser, den vokser, og den mærker, hvad der sker omkring den. Når den er voksen, kan den få unger."@da ]
+    [ f:figure "life-seven" ;
+      f:text "Forskere ser efter flere ting på én gang. Det skal {a:få energi}, vokse, mærke, bevæge sig, kunne få unger, ånde og komme af med affald. Én ting er ikke nok. Bålet kan vokse, og robotten kan bevæge sig."@da ]
     [ f:figure "tree-lives" ;
       f:text "Et træ lever også, selv om det bliver stående. Det drikker {b:vand} med rødderne og bruger {a:lyset} fra solen. Det vokser og laver frø, der kan blive til nye træer."@da ]
     [ f:figure "cells-zoom" ;
       f:text "Alt levende er bygget af {b:celler}. En celle er så lille, at du ikke kan se den. Din krop har flere celler, end du kan nå at tælle hele dit liv."@da ]
+    [ f:figure "life-hooke" ;
+      f:text "Hvordan ved vi det? I 1665 kiggede Robert Hooke på et tyndt stykke kork i et mikroskop. Han så {b:små rum}, side om side. Dem kaldte han celler. Siden har man fundet celler i alt levende, man har undersøgt."@da ]
+    [ f:figure "life-split" ;
+      f:text "Hvor kommer nye celler fra? Kun fra andre celler. En celle deler sig i to, og de deler sig igen. Du begyndte selv som én eneste celle. Et voksent menneske har over 30.000 milliarder."@da ]
     [ f:figure "fire-no-cells" ;
       f:text "{a:Bålet} har ingen celler. Derfor er ild ikke levende, selv om den ligner lidt. {b:Træet} har celler, så det lever."@da ]
     [ f:figure "three-kinds" ;
       f:text "Noget har levet engang. En stol af træ er lavet af et træ, der levede. Nu lever det ikke mere. En sten har aldrig levet."@da ]
     [ f:figure "seed-waits" ;
       f:text "Et tørt frø ser dødt ud, men det lever. Det venter. Når det får vand, vågner det og {b:spirer}."@da ]
+    [ f:figure "life-virus" ;
+      f:text "Så er der de svære. {a:En virus} kan gøre dig syg, men den er ikke bygget af celler. Den kan kun lave flere af sig selv inde i {b:en andens celle}. Er den levende? Det er forskerne uenige om."@da ]
+    [ f:figure "tree-lives" ;
+      f:text "Reglerne har også undtagelser. Et muldyr kan næsten aldrig få unger, men det lever helt sikkert. Derfor ser man på det hele: er det bygget af celler, der arbejder?"@da ]
+    [ f:figure "life-origin" ;
+      f:text "{a:Det første liv} på Jorden var bittesmå celler. Det er over 3,5 milliarder år siden. Hvordan det begyndte, ved ingen endnu. Og ingen ved, om der er liv andre steder i rummet."@da ]
   ) ;
   f:tasks (
     f:levende-eller-ej-lever-det
@@ -39,6 +54,9 @@ f:modul-levende-eller-ej a f:Module ;
     f:levende-eller-ej-hvad-kan-spire
     f:levende-eller-ej-i-havet
     f:levende-eller-ej-i-koekkenet
+    f:levende-eller-ej-celler-deler-sig
+    f:levende-eller-ej-stoerrelse
+    f:levende-eller-ej-froeet
   ) .
 
 f:levende-eller-ej-lever-det a f:SortTask ; f:exercises f:levende-eller-ej ;
@@ -160,3 +178,21 @@ f:hav-skal a f:Card ; f:label "tom skal"@da ; f:figure "empty-shell" ; f:source 
 f:mad-gaer a f:Card ; f:label "gær"@da ; f:figure "yeast" ; f:source <https://lex.dk/g%C3%A6r> .
 f:mad-salt a f:Card ; f:label "salt"@da ; f:figure "salt" ; f:source <https://lex.dk/celle> .
 f:mad-vand a f:Card ; f:label "vand"@da ; f:figure "thing-water" ; f:source <https://lex.dk/vand> .
+
+f:levende-eller-ej-celler-deler-sig a f:NumberTask ; f:exercises f:levende-eller-ej ;
+  f:prompt "Der er 1 celle. Hvert kvarter deler hver celle sig i to. Hvor mange celler er der efter tre kvarter?"@da ;
+  f:answer 8 ;
+  f:hint "Tegn cellerne, og del dem alle sammen én gang ad gangen."@da ;
+  f:because "1 bliver til 2, 2 bliver til 4, og 4 bliver til 8."@da .
+
+f:levende-eller-ej-stoerrelse a f:OrderTask ; f:exercises f:levende-eller-ej ;
+  f:prompt "Læg det mindste først."@da ;
+  f:order ( "en virus"@da "en celle"@da "en myre"@da "en hund"@da "et træ"@da ) ;
+  f:hint "Hvad kan kun leve inde i noget andet?"@da ;
+  f:because "En virus er meget mindre end en celle. Myren er bygget af mange celler, hunden af flere og træet af endnu flere."@da .
+
+f:levende-eller-ej-froeet a f:OrderTask ; f:exercises f:levende-eller-ej ;
+  f:prompt "Læg solsikkens liv i rækkefølge."@da ;
+  f:order ( "et tørt frø venter"@da "frøet får vand"@da "en spire kommer op"@da "planten vokser"@da "blomsten laver nye frø"@da ) ;
+  f:hint "Hvad skal der til, før frøet vågner?"@da ;
+  f:because "Frøet lever hele tiden, men det venter. Vandet sætter det i gang, og til sidst er der nye frø."@da .
