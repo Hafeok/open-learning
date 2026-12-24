@@ -1,10 +1,10 @@
 @inject AppState State
 
 @* The whole card is the link. The speaker lies above it, so a question can be heard before it is opened. *@
-<article class="app-module f-node--@SubjectColour.Of(concept.Subject) @(IsMain ? "is-main" : "")">
+<article class="app-module @SubjectTheme.Of(concept.Subject) @(IsMain ? "is-main" : "")">
     <a href="@($"modul/{Module.ConceptId}")">
         <span class="@(IsMain ? "question" : "read-medium")">@Module.Question</span>
-        <span class="label">@Prefix@concept.Label</span>
+        <span class="label"><Icon Name="@concept.Subject.Id" />@Prefix@concept.Label</span>
     </a>
     <ModulePicture Module="Module" />
     <SpeechButton Text="@Module.Question" Label="@($"Læs op: {Module.Question}")" />

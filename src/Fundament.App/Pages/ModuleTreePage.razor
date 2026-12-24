@@ -30,7 +30,7 @@
             </div>
             @if (chosen is not null && State.ModuleFor(chosen) is { } module)
             {
-                <aside class="app-chosen" aria-label="@State.Graph[chosen].Label" @key="chosen">
+                <aside class="app-chosen @SubjectTheme.Of(State.Graph[chosen].Subject)" aria-label="@State.Graph[chosen].Label" @key="chosen">
                     <ModulePicture Module="module" />
                     <div class="app-chosen-text">
                         <h2 class="label">@State.Graph[chosen].Label</h2>

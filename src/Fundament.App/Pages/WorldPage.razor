@@ -21,9 +21,13 @@
                         @foreach (Subject subject in family)
                         {
                             bool isReady = ready.Contains(subject);
-                            <a class="f-node f-node--@SubjectColour.Of(subject) @(isReady ? "is-place" : "is-unbuilt") label"
+                            <a class="f-node @SubjectTheme.Of(subject) @(isReady ? "is-place" : "is-unbuilt") label"
                                href="@($"fag/{subject.Id}{(isReady ? "" : "/kort")}")">
-                                <Icon Name="@(isReady ? subject.Id : "pencil")" /><span>@subject.Label</span>
+                                <Icon Name="@subject.Id" /><span>@subject.Label</span>
+                                @if (!isReady)
+                                {
+                                    <i class="app-draft"><Icon Name="pencil" /></i>
+                                }
                             </a>
                         }
                     </section>
@@ -31,7 +35,7 @@
             </div>
             @foreach (var ground in State.Graph.Concepts.Where(c => c.Strand is { IsGround: true }).GroupBy(c => (c.Subject, c.Strand)))
             {
-                <a class="f-node f-node--@SubjectColour.Of(ground.Key.Subject) is-place label app-ground"
+                <a class="f-node @SubjectTheme.Of(ground.Key.Subject) is-place label app-ground"
                    href="@($"fag/{ground.Key.Subject.Id}?spor={ground.Key.Strand!.Id}")">
                     <Icon Name="@ground.Key.Subject.Id" /><span>@ground.Key.Strand.Label</span>
                 </a>

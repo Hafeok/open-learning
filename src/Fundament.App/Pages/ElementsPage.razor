@@ -3,9 +3,9 @@
 
 @if (HasProfile && State.Elements is { } table && chosen is not null)
 {
-    <div class="f-app app-elements">
+    <div class="f-app app-elements @SubjectTheme.Screen(Subject)">
         <header class="f-top label">
-            <Trail />
+            <Trail Subject="Subject" />
             <h1 class="label">Det periodiske system</h1>
             <ul class="app-phases" aria-label="Grundstofferne lige nu">
                 @foreach (Phase phase in Enum.GetValues<Phase>())
@@ -83,6 +83,8 @@ else if (HasProfile)
 }
 
 @code {
+    private Subject? Subject => State.SubjectOf(State.Elements!.Concepts);
+
     private const int Room = 20;
     private const string First = "H₂O";
 
