@@ -1,0 +1,149 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kobling: gange med 10, 100 og 1000 sammen med plus, minus og dele.
+# Kontrol af facit: alle stykker er regnet efter med hele tal i et særskilt script, og figurernes felter er tegnet ud fra tallene.
+
+f:modul-smarte-veje-i-gange a f:Module ;
+  f:teaches f:smarte-veje-i-gange ;
+  f:question "Hvordan kan man regne 7 gange 99 i hovedet på et øjeblik?"@da ;
+  f:steps (
+    [ f:figure "shortcut-hard" ;
+      f:text "7 gange 99 ser svært ud. Du kan lægge 99 sammen 7 gange. Men tæt ved bor der et meget nemmere stykke. {a:7 gange 100} er 700."@da ]
+    [ f:figure "shortcut-one-less" ;
+      f:text "Tegn 7 rækker med 100. I hver række er der {b:1} for meget. Det er 7 for meget i alt. {a:700} minus {b:7} er 693."@da ]
+    [ f:figure "shortcut-one-more" ;
+      f:text "Det virker også den anden vej. 103 er {a:100} og {b:3}. 6 gange 103 er {a:600} plus {b:18}. Det er 618."@da ]
+    [ f:figure "shortcut-forgot" ;
+      f:text "Pas på! 6 gange 103 er ikke 603. Alle 6 rækker har {b:3} ekstra, ikke kun den ene. Hvert stykke af tallet skal ganges."@da ]
+    [ f:figure "shortcut-four" ;
+      f:text "Begge tal må deles. 12 gange 13 bliver til fire små stykker. De er 100, 30, 20 og 6. Tilsammen er det 156. Mangler du ét af de fire, bliver svaret for lille."@da ]
+    [ f:figure "shortcut-cut" ;
+      f:text "Klip et rektangel over, og flyt den ene halvdel. {a:4 rækker med 3} bliver til {b:2 rækker med 6}. Der er stadig 12 felter. Du må altså halvere det ene tal, når du fordobler det andet."@da ]
+    [ f:figure "shortcut-halve" ;
+      f:text "16 gange 25 bliver til 8 gange 50. Gør det igen, og det bliver til 4 gange 100. Det er 400. Gå efter et rundt tal, så er resten nemt."@da ]
+    [ f:figure "shortcut-five" ;
+      f:text "5 er det halve af 10. Derfor kan du gange med 10 og tage det halve. 48 gange 10 er 480. Det halve er 240, og det er 48 gange 5."@da ]
+    [ f:figure "shortcut-quarter" ;
+      f:text "25 er en fjerdedel af 100. Der går altså fire 25'ere på 100. 36 gange 100 er 3600. Del med 4, og du har 36 gange 25. Det er 900."@da ]
+    [ f:figure "shortcut-square" ;
+      f:text "Her er {a:4 rækker} med 6. Flyt {b:den sidste kolonne} ned som en ny række. Nu er det næsten et kvadrat med 5 gange 5. Der mangler kun 1 felt."@da ]
+    [ f:figure "shortcut-square-big" ;
+      f:text "Det sker hver gang, når det ene tal er 1 under og det andet 1 over. 19 og 21 ligger på hver sin side af 20. 20 gange 20 er 400. Derfor er 19 gange 21 lig med 399."@da ]
+    [ f:figure "shortcut-choose" ;
+      f:text "Ingen af vejene er altid bedst. Se på tallene, før du regner. Er et tal tæt på et rundt tal? Kan noget halveres? Ofte er der flere veje, og så kan den ene kontrollere den anden."@da ]
+  ) ;
+  f:tasks (
+    f:smarte-veje-i-gange-8-99
+    f:smarte-veje-i-gange-6-102
+    f:smarte-veje-i-gange-halver-14-50
+    f:smarte-veje-i-gange-64-5
+    f:smarte-veje-i-gange-manglende-felt
+    f:smarte-veje-i-gange-48-25
+    f:smarte-veje-i-gange-4-998
+    f:smarte-veje-i-gange-29-31
+    f:smarte-veje-i-gange-orden
+    f:smarte-veje-i-gange-baglaens
+    f:smarte-veje-i-gange-byt-rundt
+    f:smarte-veje-i-gange-16-125
+    f:smarte-veje-i-gange-35-14
+    f:smarte-veje-i-gange-to-fra
+    f:smarte-veje-i-gange-99-99
+    f:smarte-veje-i-gange-faar-900
+  ) .
+
+f:smarte-veje-i-gange-8-99 a f:NumberTask ; f:exercises f:smarte-veje-i-gange ;
+  f:prompt "Hvad er 8 gange 99?"@da ;
+  f:answer 792 ;
+  f:hint "Regn 8 gange 100 først. Hvor meget er der for meget i hver række?"@da ;
+  f:because "800 minus 8 er 792."@da .
+
+f:smarte-veje-i-gange-6-102 a f:NumberTask ; f:exercises f:smarte-veje-i-gange ;
+  f:prompt "Hvad er 6 gange 102?"@da ;
+  f:answer 612 ;
+  f:hint "102 er 100 og 2. Begge dele skal ganges med 6."@da ;
+  f:because "600 plus 12 er 612."@da .
+
+f:smarte-veje-i-gange-halver-14-50 a f:NumberTask ; f:exercises f:smarte-veje-i-gange ;
+  f:prompt "Hvad er 14 gange 50?"@da ;
+  f:answer 700 ;
+  f:hint "Fordobl 50. Hvad skal du så gøre ved 14?"@da ;
+  f:because "14 gange 50 er det samme som 7 gange 100. Det er 700."@da .
+
+f:smarte-veje-i-gange-64-5 a f:NumberTask ; f:exercises f:smarte-veje-i-gange ;
+  f:prompt "Hvad er 64 gange 5?"@da ;
+  f:answer 320 ;
+  f:hint "Gang med 10 først. Hvor stor en del af 10 er 5?"@da ;
+  f:because "64 gange 10 er 640. Det halve er 320."@da .
+
+f:smarte-veje-i-gange-manglende-felt a f:NumberTask ; f:exercises f:smarte-veje-i-gange ;
+  f:figure "shortcut-task-four" ;
+  f:prompt "Rektanglet viser 14 gange 12. Hvilket tal mangler i det sidste stykke?"@da ;
+  f:answer 8 ;
+  f:hint "Hvor mange rækker er stykket, og hvor mange felter er der i hver?"@da ;
+  f:because "Stykket er 2 gange 4, og det er 8. Hele rektanglet er 168."@da .
+
+f:smarte-veje-i-gange-48-25 a f:NumberTask ; f:exercises f:smarte-veje-i-gange ;
+  f:prompt "Hvad er 48 gange 25?"@da ;
+  f:answer 1200 ;
+  f:hint "Hvor mange 25'ere går der på 100?"@da ;
+  f:because "48 gange 100 er 4800. Delt med 4 er det 1200."@da .
+
+f:smarte-veje-i-gange-4-998 a f:NumberTask ; f:exercises f:smarte-veje-i-gange ;
+  f:prompt "Hvad er 4 gange 998?"@da ;
+  f:answer 3992 ;
+  f:hint "Hvor langt er der fra 998 til 1000?"@da ;
+  f:because "4 gange 1000 er 4000. Hver af de 4 har 2 for meget. 4000 minus 8 er 3992."@da .
+
+f:smarte-veje-i-gange-29-31 a f:NumberTask ; f:exercises f:smarte-veje-i-gange ;
+  f:prompt "Hvad er 29 gange 31?"@da ;
+  f:answer 899 ;
+  f:hint "De to tal ligger lige omkring 30."@da ;
+  f:because "30 gange 30 er 900. Der mangler 1 felt, så det er 899."@da .
+
+f:smarte-veje-i-gange-orden a f:OrderTask ; f:exercises f:smarte-veje-i-gange ;
+  f:prompt "Regn stykkerne i hovedet. Læg dem i rækkefølge. Det mindste resultat skal ligge først."@da ;
+  f:order ( "5 · 18" "3 · 31" "2 · 48" "4 · 25" "7 · 15" ) ;
+  f:hint "Vælg den nemmeste vej til hvert stykke. Skriv resultaterne ned."@da ;
+  f:because "Resultaterne er 90, 93, 96, 100 og 105."@da .
+
+f:smarte-veje-i-gange-baglaens a f:NumberTask ; f:exercises f:smarte-veje-i-gange ;
+  f:prompt "Du ganger 6 med et tal og siger 600 minus 12. Hvilket tal er det?"@da ;
+  f:answer 98 ;
+  f:hint "600 er 6 gange 100. Hvor meget er trukket fra i hver af de 6 rækker?"@da ;
+  f:because "12 delt på 6 rækker er 2. 100 minus 2 er 98."@da .
+
+f:smarte-veje-i-gange-byt-rundt a f:NumberTask ; f:exercises f:smarte-veje-i-gange ;
+  f:prompt "Hvad er 4 gange 17 gange 25?"@da ;
+  f:answer 1700 ;
+  f:hint "Du må selv vælge, hvilke to tal du ganger først."@da ;
+  f:because "4 gange 25 er 100. 17 gange 100 er 1700."@da .
+
+f:smarte-veje-i-gange-16-125 a f:NumberTask ; f:exercises f:smarte-veje-i-gange ;
+  f:prompt "8 gange 125 er 1000. Hvad er 16 gange 125?"@da ;
+  f:answer 2000 ;
+  f:hint "Hvor mange gange 8 er der i 16?"@da ;
+  f:because "16 er det dobbelte af 8. Så er svaret det dobbelte af 1000."@da .
+
+f:smarte-veje-i-gange-35-14 a f:NumberTask ; f:exercises f:smarte-veje-i-gange ;
+  f:prompt "Hvad er 35 gange 14?"@da ;
+  f:answer 490 ;
+  f:hint "35 er ikke rundt, men det bliver det, når du fordobler det."@da ;
+  f:because "35 gange 14 er det samme som 70 gange 7. Det er 490."@da .
+
+f:smarte-veje-i-gange-to-fra a f:NumberTask ; f:exercises f:smarte-veje-i-gange ;
+  f:prompt "98 gange 102 er lidt mindre end 100 gange 100. Hvor meget mindre?"@da ;
+  f:answer 4 ;
+  f:hint "Regn 98 gange 100, og læg 98 gange 2 til. Hvor langt er der op til 10.000?"@da ;
+  f:because "9800 plus 196 er 9996. Der mangler 4. Det er 2 gange 2, fordi begge tal ligger 2 fra 100."@da .
+
+f:smarte-veje-i-gange-99-99 a f:NumberTask ; f:exercises f:smarte-veje-i-gange ;
+  f:prompt "Hvad er 99 gange 99?"@da ;
+  f:answer 9801 ;
+  f:hint "99 gange 100 er nemt. Hvor meget er det for meget?"@da ;
+  f:because "99 gange 100 er 9900. 9900 minus 99 er 9801."@da .
+
+f:smarte-veje-i-gange-faar-900 a f:NumberTask ; f:exercises f:smarte-veje-i-gange ;
+  f:prompt "45 gange et tal er præcis 900. Hvilket tal er det?"@da ;
+  f:answer 20 ;
+  f:hint "Hvad er 2 gange 45? Hvor mange gange går det op i 900?"@da ;
+  f:because "2 gange 45 er 90. 10 gange 90 er 900. Så er det 20 gange 45."@da .
