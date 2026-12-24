@@ -2,6 +2,8 @@
 
 # Kontrol af facit: hvert antal på en figur er talt op i selve SVG-filen med et særskilt script.
 # Skjulte klodser og snore er regnet efter ud fra stablernes højder og alle par af børn.
+#
+# Ishangoknoglen fra Congo er cirka 20.000 år gammel (https://en.wikipedia.org/wiki/Ishango_bone). Hvad ridserne betyder, er der uenighed om.
 
 f:modul-taelle a f:Module ;
   f:teaches f:taelle ;
@@ -13,12 +15,24 @@ f:modul-taelle a f:Module ;
       f:text "{a:Det sidste tal}, du siger, er svaret. Der er 7 sten."@da ]
     [ f:figure "count-moved" ;
       f:text "Flyt rundt på de 7 sten. Der er stadig 7. Ingen er kommet til, og ingen er forsvundet."@da ]
+    [ f:figure "count-moved" ;
+      f:text "Prøv at begynde ved en anden sten. Tæl baglæns i rækken. Svaret bliver ved med at være 7. Rækkefølgen betyder ingenting, når bare hver sten får ét tal. Får du to forskellige svar, er der talt forkert mindst én gang."@da ]
     [ f:figure "count-ring" ;
       f:text "I en ring kan man komme til at tælle den samme to gange. Sæt et mærke, der hvor du {a:starter}. Stop, før du når dertil igen."@da ]
     [ f:figure "count-tens" ;
       f:text "Er der mange, så lav bunker med 10. Tæl bunkerne: {a:10, 20, 30}. Tæl så resten én ad gangen: 31, 32, 33, {b:34}."@da ]
+    [ f:figure "count-pairs" ;
+      f:text "Du kan også springe. Tæl {b:parrene} i stedet for skoene: 2, 4, 6, 8, 10, 12. Du kan tælle 5 ad gangen: 5, 10, 15, 20. Det går hurtigere, og svaret er det samme."@da ]
+    [ f:figure "count-hands" ;
+      f:text "Hvorfor netop bunker med 10? Fordi vi har 10 fingre. Mennesker talte på fingrene, længe før de kunne skrive. Havde vi haft 8, var bunkerne nok blevet med 8."@da ]
     [ f:figure "count-hundred" ;
       f:text "100 stjerner er 10 bunker med 10. Taber du tråden, skal du kun tælle én bunke om."@da ]
+    [ f:figure "count-field" ;
+      f:text "Hvad nu, hvis der er alt for mange? Del himlen i ti ens felter. Tæl {a:ét felt}. Her er der 8. Så er der cirka 8 bunker med 10 i alt, altså 80. Det hedder et skøn. Det er ikke helt præcist, men det er tæt på."@da ]
+    [ f:figure "count-bone" ;
+      f:text "Folk har talt i meget lang tid. Man har fundet en knogle i Afrika med {a:ridser} i grupper. Den er cirka 20.000 år gammel. Ingen ved med sikkerhed, hvad nogen talte."@da ]
+    [ f:figure "count-no-owls" ;
+      f:text "Hvad er tallet, når der ingen er? Det er nul. I tusinder af år havde mange ikke noget tegn for det. Men nul er et rigtigt svar på spørgsmålet: Hvor mange?"@da ]
   ) ;
   f:tasks (
     f:taelle-sten
@@ -34,6 +48,10 @@ f:modul-taelle a f:Module ;
     f:taelle-trappe
     f:taelle-naeste-110
     f:taelle-snore
+    f:taelle-fem-ad-gangen
+    f:taelle-fra-5-til-12
+    f:taelle-skoen
+    f:taelle-stolper-i-ring
   ) .
 
 f:taelle-sten a f:NumberTask ; f:exercises f:taelle ;
@@ -123,3 +141,27 @@ f:taelle-snore a f:NumberTask ; f:exercises f:taelle ;
   f:answer 10 ;
   f:hint "Tæl snorene fra ét barn. Gå til det næste barn, og tæl kun de snore, du ikke har talt."@da ;
   f:because "Første barn har 4 snore. Så er der 3 nye, så 2 og så 1. Det er 10."@da .
+
+f:taelle-fem-ad-gangen a f:NumberTask ; f:exercises f:taelle ;
+  f:prompt "Du tæller 5 ad gangen: 35, 40, 45. Hvilket tal kommer nu?"@da ;
+  f:answer 50 ;
+  f:hint "Tæl fem videre på fingrene fra 45."@da ;
+  f:because "46, 47, 48, 49, 50. Efter 45 kommer 50."@da .
+
+f:taelle-fra-5-til-12 a f:NumberTask ; f:exercises f:taelle ;
+  f:prompt "Du siger alle tallene fra 5 til 12 højt, også 5 og 12. Hvor mange tal siger du?"@da ;
+  f:answer 8 ;
+  f:hint "Brug en finger for hvert tal, også for det første."@da ;
+  f:because "5, 6, 7, 8, 9, 10, 11, 12. Det er 8 tal."@da .
+
+f:taelle-skoen a f:NumberTask ; f:exercises f:taelle ;
+  f:prompt "En plæne er delt i 10 lige store felter. I ét felt er der 6 mælkebøtter. Cirka hvor mange er der på hele plænen, hvis de står jævnt?"@da ;
+  f:answer 60 ;
+  f:hint "Hvert felt har cirka 6. Tæl 6 ad gangen, eller lav 6 bunker med 10."@da ;
+  f:because "10 felter med 6 er lige så mange som 6 bunker med 10. Det er cirka 60."@da .
+
+f:taelle-stolper-i-ring a f:NumberTask ; f:exercises f:taelle ;
+  f:prompt "En ring af hegn har 7 pæle. Hvor mange mellemrum er der mellem pælene, når hegnet går hele vejen rundt?"@da ;
+  f:answer 7 ;
+  f:hint "Tegn ringen. Er der også et mellemrum mellem den sidste og den første pæl?"@da ;
+  f:because "I en ring er der også et mellemrum fra den sidste pæl til den første. Så er der lige mange af hver."@da .

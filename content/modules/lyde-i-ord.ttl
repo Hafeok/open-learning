@@ -4,6 +4,8 @@
 # espeak-ng (Ubuntu-pakken espeak-ng, espeak-ng -v da --ipa). Begge giver samme antal i alle 12 ord.
 # Stød og længde er ikke egne lyde. Ng er én lyd, og h i hjul er stumt.
 # Ordet står ikke i opgaven, for så kunne man tælle bogstaver. Vinket siger, hvad tegningen viser.
+#
+# Telt, fisk og lampe: 4, 4 og 5 lyde i espeak-ng. Hun og hund adskilles af stød: https://lex.dk/st%C3%B8d_-_sprogvidenskabeligt_begreb
 
 f:modul-lyde-i-ord a f:Module ;
   f:teaches f:lyde-i-ord ;
@@ -15,8 +17,18 @@ f:modul-lyde-i-ord a f:Module ;
       f:text "Der kommer tre lyde efter hinanden. Læg en klods for hver lyd, du hører."@da ]
     [ f:figure "first-sound-changes" ;
       f:text "Byt den første lyd ud, så bliver mus til hus. De to andre lyde er de samme."@da ]
+    [ f:figure "sound-chain" ;
+      f:text "Du kan også sætte en lyd foran. Is bliver til ris, og ris bliver til gris. Hver gang er der kommet én ny lyd til. Tag dem væk igen, så er du tilbage ved is."@da ]
+    [ f:figure "sound-turned" ;
+      f:text "Rækkefølgen betyder alt. Sig lydene i is bagfra. Så får du si. En si er den med huller i, som man hælder vandet fra pastaen med. Det er de samme to lyde, men to forskellige ting."@da ]
     [ f:figure "one-block" ;
       f:text "Nogle ord er så små, at der kun er én lyd i dem. Kan du finde et?"@da ]
+    [ f:figure "sound-beats" ;
+      f:text "Lyde er ikke det samme som klap. Sig {a:banan}, og klap til. Der er to klap, for ordet har to vokallyde. Men der er fem lyde i det. Sko har kun ét klap, men tre lyde."@da ]
+    [ f:figure "sound-stop" ;
+      f:text "Dansk har noget, som kun få andre sprog har. Sig hun, og sig så hund. De har de samme tre lyde. Men i hund laver du et lille {a:stop} i halsen. Det hedder stød. Udlændinge synes, det er meget svært."@da ]
+    [ f:figure "block-for-each-sound" ;
+      f:text "Hvorfor skal man øve det? Når du taler, flyder alt sammen. Der er ingen huller mellem lydene. Dit øre har aldrig haft brug for at skille dem ad. Det får man først brug for, når man vil læse og skrive."@da ]
   ) ;
   f:tasks (
     f:lyde-i-ord-sol
@@ -31,6 +43,10 @@ f:modul-lyde-i-ord a f:Module ;
     f:lyde-i-ord-saks
     f:lyde-i-ord-slange
     f:lyde-i-ord-blomst
+    f:lyde-i-ord-telt
+    f:lyde-i-ord-fisk
+    f:lyde-i-ord-lampe
+    f:lyde-i-ord-is-med-mere
   ) .
 
 f:lyde-i-ord-sol a f:NumberTask ; f:exercises f:lyde-i-ord ;
@@ -104,3 +120,31 @@ f:lyde-i-ord-blomst a f:NumberTask ; f:exercises f:lyde-i-ord ;
   f:figure "word-flower" ; f:answer 6 ;
   f:hint "Det er en blomst. Der er to lyde lige i begyndelsen og tre lige til sidst."@da ;
   f:because "Blomst har seks lyde, og alligevel kan du sige det på én gang."@da .
+
+f:lyde-i-ord-telt a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:figure "word-tent" ;
+  f:prompt "Sig, hvad du ser. Læg en klods for hver lyd i ordet. Hvor mange lyde er der?"@da ;
+  f:answer 4 ;
+  f:hint "Det er et telt. Den sidste lyd er den samme som den første."@da ;
+  f:because "Telt har fire lyde. Den første og den sidste er ens."@da .
+
+f:lyde-i-ord-fisk a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:figure "word-fish" ;
+  f:prompt "Sig, hvad du ser. Læg en klods for hver lyd i ordet. Hvor mange lyde er der?"@da ;
+  f:answer 4 ;
+  f:hint "Det er en fisk. Der er to lyde lige efter hinanden til sidst."@da ;
+  f:because "Fisk har fire lyde. De to sidste kommer meget tæt på hinanden."@da .
+
+f:lyde-i-ord-lampe a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:figure "word-lamp" ;
+  f:prompt "Sig, hvad du ser. Læg en klods for hver lyd i ordet. Hvor mange lyde er der?"@da ;
+  f:answer 5 ;
+  f:hint "Det er en lampe. Klap ordet først, og tæl så lydene i hvert klap."@da ;
+  f:because "Lampe har fem lyde og to klap."@da .
+
+f:lyde-i-ord-is-med-mere a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:figure "word-ice" ;
+  f:prompt "Sig, hvad du ser. Sæt så en ny lyd foran og en ny lyd bagved. Hvor mange lyde er der så?"@da ;
+  f:answer 4 ;
+  f:hint "Det er en is. Hvor mange lyde er der, før du begynder?"@da ;
+  f:because "Is har to lyde, og der kom to mere. Sætter du f foran og k bagved, får du fisk."@da .

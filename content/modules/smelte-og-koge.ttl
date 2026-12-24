@@ -15,6 +15,10 @@
 # - Is fylder cirka 9 procent mere end vandet: massefylden er 0,917 mod 1,000
 #   (https://videnskab.dk/naturvidenskab/hvorfor-fryser-soeen-foerst-paa-overfladen/). 10 liter bliver til 10,9.
 # - Kurven er tegnet ud fra tallene i opgaven.
+#
+# Vands kogepunkt på Mount Everest er 68 til 70 grader (https://www.livescience.com/chemistry/whats-the-highest-temperature-water-can-freeze-and-the-lowest-it-can-boil-on-earth). En trykkoger når cirka 120 (https://en.wikipedia.org/wiki/Pressure_cooker).
+# Fordampning koster 2257 kilojoule for 1 kilo vand, og opvarmning fra 0 til 100 koster 419. Det er 5,4 gange så meget (https://en.wikipedia.org/wiki/Enthalpy_of_vaporization).
+# Hver partikel i is har fire naboer. Tegningen viser gitteret fladt.
 
 f:modul-faseovergange a f:Module ;
   f:teaches f:faseovergange ;
@@ -24,8 +28,14 @@ f:modul-faseovergange a f:Module ;
       f:text "Varm et stykke is op. Partiklerne ryster mere og mere. Ved {a:0 grader} ryster de så meget, at de slipper deres pladser. Isen smelter."@da ]
     [ f:figure "boiling-particles" ;
       f:text "Varm vandet videre. Ved {a:100 grader} river partiklerne sig løs, også inde i vandet. Der bliver bobler af damp. Vandet koger."@da ]
+    [ f:figure "boil-bubble" ;
+      f:text "For at koge skal {a:dampboblen} kunne holde sig åben. {b:Luften} over vandet trykker den sammen. Først ved 100 grader er dampen stærk nok til at skubbe igen. Derfor koger det ikke før."@da ]
+    [ f:figure "boil-heights" ;
+      f:text "Så 100 grader gælder ikke alle steder. På toppen af Mount Everest er der mindre luft til at trykke. Dér koger vand ved cirka {a:70 grader}. I en trykkoger er trykket højt, og vandet når cirka {a:120}. Så bliver maden hurtigt færdig."@da ]
     [ f:figure "heating-curve" ;
       f:text "Mens isen smelter, bliver den ved 0 grader. Mens vandet koger, bliver det ved 100. Al varmen bliver brugt til at {a:løsne partiklerne}, og derfor stiger temperaturen ikke."@da ]
+    [ f:figure "heating-curve" ;
+      f:text "Det koster meget varme at rive partiklerne løs. At få kogende vand til at dampe helt væk koster over 5 gange så meget som at varme det fra 0 til 100 grader. Derfor kan en gryde koge længe, før den er tom."@da ]
     [ f:figure "both-ways" ;
       f:text "{b:Kulde} går den modsatte vej, ved de samme temperaturer. Damp fortætter ved 100 grader. Vand fryser ved 0. Når andre stoffer bliver faste, siger man, at de størkner."@da ]
     [ f:figure "mercury-ranges" ;
@@ -36,8 +46,16 @@ f:modul-faseovergange a f:Module ;
       f:text "Luft kan også blive flydende. Den er mest kvælstof. Køl kvælstof ned til {b:minus 196 grader}, så løber det som vand."@da ]
     [ f:figure "puddle-evaporates" ;
       f:text "En pyt tørrer ud uden at koge. De hurtigste partikler slipper væk fra overfladen, lidt efter lidt. Det hedder at fordampe."@da ]
+    [ f:figure "puddle-evaporates" ;
+      f:text "Når {b:de hurtigste partikler} går, er de langsomme tilbage. Derfor bliver resten af vandet lidt koldere. Det er sådan, sved køler dig."@da ]
     [ f:figure "ice-bigger" ;
       f:text "Vand er mærkeligt. De fleste stoffer fylder mindre, når de bliver faste, men is fylder mere end vand. 10 liter vand bliver til næsten 11 liter is. Derfor kan en fyldt flaske revne i fryseren."@da ]
+    [ f:figure "ice-lattice" ;
+      f:text "Hvorfor fylder is mere? Når vand fryser, sætter {a:partiklerne} sig i sekskanter med huller i midten. I vandet ligger de tættere. Derfor er is let nok til at flyde, og derfor har snefnug seks arme."@da ]
+    [ f:figure "salt-road" ;
+      f:text "{a:Salt} gør det sværere for vandet at fryse. Saltets dele er i vejen, når vandets partikler vil sætte sig på plads. Så smelter isen på vejen, også når det er lidt under nul. Bliver det for koldt, virker det ikke mere."@da ]
+    [ f:figure "chocolate-soft" ;
+      f:text "Et rent stof har ét bestemt smeltepunkt. Smør og chokolade er blandinger af mange stoffer, der smelter ved hver sin temperatur. Derfor bliver smør {a:blødt lidt efter lidt} og ikke på én gang."@da ]
   ) ;
   f:tasks (
     f:faseovergange-stue
@@ -52,6 +70,9 @@ f:modul-faseovergange a f:Module ;
     f:faseovergange-is-i-spand
     f:faseovergange-kvaelstof
     f:faseovergange-meget-varmt
+    f:faseovergange-steder
+    f:faseovergange-pasta
+    f:faseovergange-over-kogepunkt
   ) .
 
 f:faseovergange-stue a f:SortTask ; f:exercises f:faseovergange ;
@@ -156,3 +177,21 @@ f:smp-kviksoelv a f:Card ; f:label "kviksølv"@da ; f:figure "element-mercury" ;
 f:smp-vand a f:Card ; f:label "vand"@da ; f:figure "element-water" ; f:source <https://lex.dk/vand> .
 f:smp-ilt a f:Card ; f:label "ilt"@da ; f:figure "element-oxygen" ; f:source <https://lex.dk/luftdestillation>, <https://pdgweb.lbl.gov/2023/AtomicNuclearProperties/properties8.dat> .
 f:smp-kvaelstof a f:Card ; f:label "kvælstof"@da ; f:figure "element-nitrogen" ; f:source <https://lex.dk/luftdestillation>, <https://pdgweb.lbl.gov/2023/AtomicNuclearProperties/properties8.dat> .
+
+f:faseovergange-steder a f:OrderTask ; f:exercises f:faseovergange ;
+  f:prompt "Man koger vand fire steder. Læg det sted først, hvor vandet koger ved den laveste temperatur."@da ;
+  f:order ( "på toppen af Mount Everest"@da "i en by højt oppe i bjergene"@da "på en strand ved havet"@da "i en lukket trykkoger"@da ) ;
+  f:hint "Hvor trykker luften mindst på vandet?"@da ;
+  f:because "Jo mindre tryk, jo lettere kan boblerne holde sig åbne. Det er cirka 70, 90, 100 og 120 grader."@da .
+
+f:faseovergange-pasta a f:NumberTask ; f:exercises f:faseovergange ;
+  f:prompt "Du koger pasta. Vandet koger ved 100 grader. Så skruer du op på det højeste. Hvor mange grader er vandet nu?"@da ;
+  f:answer 100 ;
+  f:hint "Hvad bruger vandet den ekstra varme til, når det koger?"@da ;
+  f:because "Vandet bliver ved 100 grader. Den ekstra varme laver bare mere damp. Pastaen bliver ikke hurtigere færdig."@da .
+
+f:faseovergange-over-kogepunkt a f:NumberTask ; f:exercises f:faseovergange ;
+  f:prompt "Sprit koger ved 78 grader, og vand koger ved 100. Du varmer en blanding op til 85 grader. Hvor mange af de to stoffer er nået over deres eget kogepunkt?"@da ;
+  f:answer 1 ;
+  f:hint "Sæt 78, 85 og 100 på en tallinje."@da ;
+  f:because "85 er over 78, men under 100. Kun spritten er nået over sit kogepunkt. Sådan kan man skille de to ad."@da .

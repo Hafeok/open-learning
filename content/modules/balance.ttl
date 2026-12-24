@@ -6,6 +6,8 @@
 # Kontrol af facit: et særskilt script læser tal, pladser og hældning på tegningerne og regner facit ud med
 # vægtstangsprincippet (https://lex.dk/vægtstangsprincippet). Vippens egen vægt er lige stor på begge sider.
 # Her bliver længere ude kun sammenlignet for klodser, der er lige tunge. Reglen med gange kommer i Vægtstangsreglen.
+#
+# Tyngdepunkt: https://lex.dk/tyngdepunkt. En ting vælter, når tyngdepunktet ikke længere er over det, den står på.
 
 f:modul-balance a f:Module ;
   f:teaches f:balance ;
@@ -21,6 +23,18 @@ f:modul-balance a f:Module ;
       f:text "Stor og tung er ikke det samme. {a:Ballonen} er størst, men stenen er tungest. Derfor går stenen ned."@da ]
     [ f:figure "balance-place" ;
       f:text "Det betyder også noget, hvor klodserne ligger. {b:Klodsen på plads 5} ligger længere ude end {a:klodsen på plads 2}. Derfor går dens side ned, selv om de er lige tunge."@da ]
+    [ f:figure "cog-ruler" ;
+      f:text "Du kan også holde én ting i balance på en finger. {a:Prikken} er det sted, hvor det går. Det hedder tyngdepunktet. På en {b:lineal} er det lige i midten."@da ]
+    [ f:figure "cog-hammer" ;
+      f:text "På en {b:hammer} er tyngdepunktet ikke i midten. Hovedet er tungt. Derfor ligger {a:prikken} tæt på hovedet. Der er lige meget, der trækker ned, på hver side af fingeren."@da ]
+    [ f:figure "cog-lean" ;
+      f:text "Din krop har også {a:et tyngdepunkt}. Det er inde i maven. Så længe det er over dine fødder, står du. Kommer det udenfor, vælter du, eller du må flytte en fod."@da ]
+    [ f:figure "cog-wall" ;
+      f:text "Prøv det her. Stil dig med siden og foden helt op ad en væg. Løft så {b:det yderste ben}. Du kan ikke blive stående. Kroppen skal læne sig ind over den anden fod, men væggen er i vejen."@da ]
+    [ f:figure "cog-low-wide" ;
+      f:text "Derfor vælter en {b:høj og smal} kasse let. {a:Tyngdepunktet} sidder højt, og der skal kun et lille skub til, før det er udenfor. En {b:lav og bred} kasse er svær at vælte."@da ]
+    [ f:figure "cog-tightrope" ;
+      f:text "En linedanser bruger en {b:lang stang}. Enderne er langt ude, så stangen er sen til at dreje. Så tipper danseren langsomt og kan nå at rette sig op."@da ]
     [ f:figure "balance-ruler" ;
       f:text "Så er svaret: læg lige meget på hver side, lige langt fra midten. Prøv med en lineal, en rund blyant og nogle ens mønter."@da ]
   ) ;
@@ -35,6 +49,9 @@ f:modul-balance a f:Module ;
     f:balance-vej-posen
     f:balance-fire-poser
     f:balance-lineal-og-moenter
+    f:balance-lige-pind
+    f:balance-kugle-for-enden
+    f:balance-vaelte-kasser
   ) .
 
 f:balance-hvilken-side a f:SortTask ; f:exercises f:balance ;
@@ -131,3 +148,21 @@ f:plads-vippe-2 a f:Card ; f:label "vippe 2"@da ; f:figure "place-card-b" ; f:so
 f:plads-vippe-3 a f:Card ; f:label "vippe 3"@da ; f:figure "place-card-c" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
 f:plads-vippe-4 a f:Card ; f:label "vippe 4"@da ; f:figure "place-card-d" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
 f:plads-vippe-5 a f:Card ; f:label "vippe 5"@da ; f:figure "place-card-e" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+
+f:balance-lige-pind a f:NumberTask ; f:exercises f:balance ;
+  f:prompt "En pind er lige tyk hele vejen. Der er mærker på den fra 0 i den ene ende til 10 i den anden. Ved hvilket mærke skal din finger være, så pinden ligger i balance?"@da ;
+  f:answer 5 ;
+  f:hint "Der skal være lige meget pind på hver side af fingeren."@da ;
+  f:because "5 er lige i midten. Dér er der lige meget pind på hver side."@da .
+
+f:balance-kugle-for-enden a f:NumberTask ; f:exercises f:balance ;
+  f:prompt "En pind har mærker fra 0 til 10. Der sidder en tung kugle ved 10, og pinden ligger i balance ved 8. Nu flytter du kuglen over til den anden ende, ved 0. Ved hvilket mærke ligger pinden så i balance?"@da ;
+  f:answer 2 ;
+  f:hint "Forestil dig, at du vender hele pinden om. Hvor langt er der fra kuglen til fingeren?"@da ;
+  f:because "Pinden er bare vendt om. Før var der 2 mærker fra kuglen til fingeren, og det er der stadig. Fra 0 er det mærke 2."@da .
+
+f:balance-vaelte-kasser a f:OrderTask ; f:exercises f:balance ;
+  f:prompt "Fire kasser er lige brede og lige tunge i det hele, men de er ikke lige høje. Læg den kasse først, der er lettest at vælte."@da ;
+  f:order ( "så høj som en dør"@da "så høj som et bord"@da "så høj som en stol"@da "så høj som en sko"@da ) ;
+  f:hint "Hvor sidder tyngdepunktet i den højeste kasse?"@da ;
+  f:because "Jo højere tyngdepunktet sidder, jo mindre skal kassen tippe, før den vælter."@da .

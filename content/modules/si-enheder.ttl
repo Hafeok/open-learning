@@ -5,6 +5,8 @@
 # (https://spark.iop.org/why-getting-your-units-right-matters). Enhederne nævnes ikke ved navn, fordi kraft ikke er et krav her.
 # Kilogram er enheden for masse. I daglig tale siger man vægt. En fod har haft forskellig længde; her er den sat til 30 centimeter i opgaven.
 # Siden 20. maj 2019 er alle syv bestemt af naturkonstanter (https://www.bipm.org/en/measurement-units/si-base-units).
+#
+# Det gamle kilogram drev cirka 50 mikrogram i forhold til kopierne (https://en.wikipedia.org/wiki/International_Prototype_of_the_Kilogram). De nye definitioner gælder fra 20. maj 2019 (https://lex.dk/SI-systemet).
 
 f:modul-si-enheder a f:Module ;
   f:teaches f:si-enheder ;
@@ -16,10 +18,20 @@ f:modul-si-enheder a f:Module ;
       f:text "Derfor har verden aftalt et fælles sæt mål. Det hedder SI. Det begynder med kun {a:syv enheder}."@da ]
     [ f:figure "si-table" ;
       f:text "Hver enhed har sin egen ting at måle. {a:Meter} måler længde, {a:sekund} måler tid og {a:kelvin} måler temperatur. Forskere siger masse, hvor vi til daglig siger vægt."@da ]
+    [ f:figure "si-letters" ;
+      f:text "Hver enhed har et kort tegn, der er ens på alle sprog. En forsker i Japan og en i Danmark kan læse hinandens tal. Store bogstaver er for enheder, der er opkaldt efter mennesker: A efter Ampère og K efter Kelvin."@da ]
     [ f:figure "si-built" ;
       f:text "Andre enheder er bygget af de syv. Tag {a:meter} og {b:sekund}, og del dem. Så får du meter i sekundet, som måler fart."@da ]
     [ f:figure "si-nature" ;
       f:text "Engang var et kilogram {b:en bestemt klods af metal} i Paris. Nu er alle syv bestemt af tal fra naturen. De er ens overalt, også på Mars."@da ]
+    [ f:figure "si-kilo-lost" ;
+      f:text "Hvorfor droppede man {a:klodsen}? I 1988 målte man den mod dens {b:kopier}. Den var blevet cirka 50 mikrogram lettere end dem på 100 år. Ingen ved hvorfor. Et mål, der ændrer sig, kan man ikke stole på."@da ]
+    [ f:figure "si-second-metre" ;
+      f:text "Nu begynder man med {a:sekundet}. Det tæller man med et atom. Meteren er så langt, som lys når på en bestemt, lille del af et sekund. Kilogram er bygget på et andet fast tal fra naturen. Det har man brugt siden 2019."@da ]
+    [ f:figure "si-built" ;
+      f:text "Med de syv kan man bygge alle de andre. Kraft måles i newton, og den er bygget af kilogram, meter og sekund. Man regner med enhederne, ligesom man regner med tal. Passer enhederne ikke, er stykket forkert."@da ]
+    [ f:figure "si-countries" ;
+      f:text "Næsten alle lande bruger SI til daglig. I USA måler de mest i fod, pund og fahrenheit. Men deres forskere bruger også SI. Det var netop pund og newton, der blev byttet om i rumsonden."@da ]
   ) ;
   f:tasks (
     f:si-enheder-meter-kilogram-sekund
@@ -31,6 +43,8 @@ f:modul-si-enheder a f:Module ;
     f:si-enheder-fod-og-centimeter
     f:si-enheder-meter-i-sekundet
     f:si-enheder-celsius-er-ikke-si
+    f:si-enheder-bogstaver-efter-mennesker
+    f:si-enheder-tid-fra-fart
   ) .
 
 f:si-enheder-meter-kilogram-sekund a f:SortTask ; f:exercises f:si-enheder ;
@@ -129,3 +143,15 @@ f:si-mol a f:Card ; f:label "mol"@da ; f:figure "unit-mol" ; f:source <https://l
 f:si-liter a f:Card ; f:label "liter"@da ; f:figure "unit-litre" ; f:source <https://lex.dk/SI-systemet> .
 f:si-time a f:Card ; f:label "time"@da ; f:figure "unit-hour" ; f:source <https://lex.dk/SI-systemet> .
 f:si-fod a f:Card ; f:label "fod"@da ; f:figure "unit-foot" ; f:source <https://lex.dk/SI-systemet> .
+
+f:si-enheder-bogstaver-efter-mennesker a f:NumberTask ; f:exercises f:si-enheder ;
+  f:prompt "De syv tegn er m, kg, s, A, K, mol og cd. Hvor mange af de syv enheder er opkaldt efter et menneske?"@da ;
+  f:answer 2 ;
+  f:hint "Se på, hvilke tegn der er skrevet med stort."@da ;
+  f:because "A er efter Ampère, og K er efter Kelvin. De andre fem er skrevet med småt."@da .
+
+f:si-enheder-tid-fra-fart a f:NumberTask ; f:exercises f:si-enheder ;
+  f:prompt "Meter delt med meter i sekundet giver sekunder. En bold kører 24 meter med 8 meter i sekundet. Hvor mange sekunder tager det?"@da ;
+  f:answer 3 ;
+  f:hint "Del vejen med farten, også enhederne."@da ;
+  f:because "24 delt med 8 er 3. Enhederne passer også, for der er kun sekunder tilbage."@da .

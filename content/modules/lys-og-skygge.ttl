@@ -3,6 +3,9 @@
 # Konceptet kræver ingenting. Derfor er der ingen tal i opgaverne.
 # Kontrol af facit: et script læser, hvor Solen, pælen og hånden står på hver tegning, og regner ud, hvor en ret linje gennem toppen rammer.
 # Tegningerne er ikke i rigtigt forhold: Solen er i virkeligheden meget længere væk.
+#
+# Skyggens længde ved vintersolhverv: i København står Solen cirka 11 grader over horisonten midt på dagen. 1 delt med tangens til 11 grader er 5,1. I Skagen er det cirka 9 grader og 6,4.
+# Lyset er 499 sekunder undervejs fra Solen, altså 8 minutter og 19 sekunder (https://lex.dk/Solen).
 
 f:modul-lys-og-skygge a f:Module ;
   f:teaches f:lys-og-skygge ;
@@ -10,16 +13,30 @@ f:modul-lys-og-skygge a f:Module ;
   f:steps (
     [ f:figure "shadow-blocks" ;
       f:text "Lys går lige ud. Når {a:solstrålerne} rammer en pæl, kan de ikke komme igennem. Bag pælen er der mørkere. Det er skyggen."@da ]
+    [ f:figure "shadow-through" ;
+      f:text "Det er ikke alt, der spærrer helt. {a:Lyset} går lige igennem {b:glas}. Papir lader noget slippe igennem, men spreder det. Træ stopper det hele. Man siger gennemsigtig, gennemskinnelig og ugennemsigtig."@da ]
     [ f:figure "shadow-opposite" ;
       f:text "Skyggen falder altid væk fra lyset. Her kommer {a:lyset} fra højre, så skyggen falder til venstre."@da ]
     [ f:figure "shadow-low-high" ;
       f:text "Når {a:Solen} står lavt, når lyset langt forbi toppen, før det rammer jorden. Så er skyggen lang. Når Solen står højt, er skyggen kort."@da ]
     [ f:figure "shadow-near-far" ;
       f:text "Hold {a:en hånd} foran en lampe. Tæt på lampen spærrer den for meget af lyset, og skyggen bliver stor. Tæt på væggen er skyggen lille."@da ]
+    [ f:figure "shadow-soft" ;
+      f:text "Se på kanten af en skygge. Den er tit sløret. {a:Lampen} er ikke en prik, den er bred. Lige ved kanten rammer noget af lyset stadig. Det lyse stykke hedder halvskygge, og det mørke hedder kerneskygge."@da ]
+    [ f:figure "shadow-blue-sky" ;
+      f:text "Hvorfor er skyggen ikke helt sort? Du kan jo godt se græsset i den. {b:Himlen} lyser også, og væggene sender lys videre. På Månen er der ingen luft, så dér er skyggerne næsten sorte."@da ]
     [ f:figure "shadow-moon" ;
       f:text "Månen laver ikke selv lys. {a:Lyset} kommer fra Solen, rammer Månen og fortsætter ned til dit øje."@da ]
     [ f:figure "shadow-low-high" ;
       f:text "Så er svaret: {a:Solen} står lavt om morgenen og højest midt på dagen. Gå ud, og se din egen skygge begge gange."@da ]
+    [ f:figure "shadow-sundial" ;
+      f:text "Skyggen kan vise, hvad klokken er. I tusinder af år har man brugt solure. Skyggen fra {b:pinden} flytter sig rundt i løbet af dagen. I Danmark står Solen i syd midt på dagen, så skyggen peger mod nord."@da ]
+    [ f:figure "shadow-low-high" ;
+      f:text "Om vinteren er skyggerne lange hele dagen. {a:Solen} når aldrig ret højt op i Danmark om vinteren. Midt på dagen ved juletid er din skygge omkring 5 gange så lang, som du er høj."@da ]
+    [ f:figure "shadow-eight-minutes" ;
+      f:text "Lys er det hurtigste, der findes. {a:Solens lys} er alligevel 8 minutter om at nå {b:Jorden}, fordi der er så langt. Det lys, du ser nu, forlod Solen for 8 minutter siden."@da ]
+    [ f:figure "shadow-moon" ;
+      f:text "Jorden har også en skygge. Den er kæmpestor og peger væk fra Solen. Nogle gange kører Månen ind i den. Det hedder en måneformørkelse. Så bliver Månen mørk og rødlig."@da ]
   ) ;
   f:tasks (
     f:lys-og-skygge-hvilken-side
@@ -30,6 +47,9 @@ f:modul-lys-og-skygge a f:Module ;
     f:lys-og-skygge-stor-eller-lille
     f:lys-og-skygge-hele-formiddagen
     f:lys-og-skygge-daase
+    f:lys-og-skygge-klart-orden
+    f:lys-og-skygge-aaret
+    f:lys-og-skygge-to-lamper
   ) .
 
 f:lys-og-skygge-hvilken-side a f:SortTask ; f:exercises f:lys-og-skygge ;
@@ -134,3 +154,21 @@ f:lyskilde-vand a f:Card ; f:label "rent vand"@da ; f:figure "thing-water" ; f:s
 f:lyskilde-sten a f:Card ; f:label "sten"@da ; f:figure "thing-stone" ; f:source <https://lex.dk/lys_-_fysisk_begreb> .
 f:lyskilde-klods a f:Card ; f:label "klods af træ"@da ; f:figure "wood-block" ; f:source <https://lex.dk/lys_-_fysisk_begreb> .
 f:lyskilde-noegle a f:Card ; f:label "nøgle"@da ; f:figure "key" ; f:source <https://lex.dk/lys_-_fysisk_begreb> .
+
+f:lys-og-skygge-klart-orden a f:OrderTask ; f:exercises f:lys-og-skygge ;
+  f:prompt "Læg det først, som mest lys går igennem."@da ;
+  f:order ( "et rent vindue"@da "et tyndt stykke hvidt papir"@da "et tykt tæppe"@da "en mur af sten"@da ) ;
+  f:hint "Hvad kan du se igennem, og hvad kan du kun se lys igennem?"@da ;
+  f:because "Vinduet er gennemsigtigt, papiret slipper lidt igennem, tæppet næsten intet og muren slet intet."@da .
+
+f:lys-og-skygge-aaret a f:OrderTask ; f:exercises f:lys-og-skygge ;
+  f:prompt "Du måler din skygge midt på dagen fire gange på et år. Læg dagen med den korteste skygge først."@da ;
+  f:order ( "midt på sommeren"@da "en dag i september"@da "en dag i oktober"@da "lige før jul"@da ) ;
+  f:hint "Hvornår står Solen højest?"@da ;
+  f:because "Solen står højest om sommeren og lavest lige før jul. Lav sol giver en lang skygge."@da .
+
+f:lys-og-skygge-to-lamper a f:NumberTask ; f:exercises f:lys-og-skygge ;
+  f:prompt "To lamper lyser på en pæl fra hver sin side. Hvor mange skygger har pælen?"@da ;
+  f:answer 2 ;
+  f:hint "Hver lampe laver sin egen skygge. Hvad falder der på gulvet?"@da ;
+  f:because "Der er en skygge for hver lampe, og de falder hver sin vej. Se efter på en sportsplads med mange lamper."@da .

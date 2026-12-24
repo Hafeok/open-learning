@@ -356,6 +356,6 @@ Skriv i PR'en, hvad modulet lærer fra sig, hvad det står på, hvordan facit er
 | `answerKind` findes kun i dansk | Andre fag har også emner uden facit, fx i billedkunst og filosofi. De er ikke mærket |
 | Slettede id'er opdages ikke af testene | Kør linjen med `git diff` ovenfor |
 
-De 67 moduler, der fandtes 2026-12-23, er skrevet før reglerne om dybde og kobling og er ikke gennemgået efter dem.
+De moduler, der fandtes 2026-12-23, er skrevet før reglerne om dybde og kobling. 63 af dem er gennemgået og uddybet efter reglerne 2026-12-24. De fem om atomer og bindinger bliver skrevet om for sig.
 
 Grænserne for sætninger er målt på de samme moduler. De er ikke afprøvet på børnene. Ret dem her, når noget viser sig at være forkert.

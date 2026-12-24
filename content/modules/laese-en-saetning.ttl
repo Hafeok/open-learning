@@ -4,6 +4,8 @@
 # opgave passer hver tegning kun til én af de fem sætninger, og den femte passer ikke til nogen af dem.
 # Ordene står i den danske Hunspell-ordbog (Ubuntu-pakken hunspell-da).
 # Sætningerne i brikkerne må ikke læses højt, for så er opgaven løst.
+#
+# Hver sætning er holdt op mod de fire tegninger i opgaven og passer til netop én. Sætningen, der er for meget, passer til ingen.
 
 f:modul-laese-en-saetning a f:Module ;
   f:teaches f:laese-en-saetning ;
@@ -13,10 +15,20 @@ f:modul-laese-en-saetning a f:Module ;
       f:text "Her er tre ord: gris, på og bil. Du kan læse dem alle, men du ved ikke, hvad der sker."@da ]
     [ f:figure "same-words-two-pictures" ;
       f:text "En {a:gris} er på en {b:bil}. En {b:bil} er på en {a:gris}. Det er de samme ord, men to helt forskellige historier."@da ]
+    [ f:figure "sentence-parts" ;
+      f:text "De fleste danske sætninger er bygget ens. Først kommer {a:den, der gør noget}. Så kommer det, der bliver gjort. Til sidst kommer {b:den, det går ud over}. Byt katten og musen om, så er det musen, der jager."@da ]
+    [ f:figure "sentence-question" ;
+      f:text "Flyt et enkelt ord, så bliver det til et {b:spørgsmål}. Musen er på koen. Er musen på koen? Tegnet til sidst hjælper dig. Så ved du, hvordan stemmen skal lyde."@da ]
     [ f:figure "picture-in-the-head" ;
       f:text "Læs hele sætningen, og lav et billede af den inde i hovedet: En mus er på en ko. Kan du se det?"@da ]
     [ f:figure "one-small-word-changes" ;
       f:text "Passer dit billede ikke, så læs igen. Tit er det et lille ord, du er kommet til at springe over."@da ]
+    [ f:figure "sentence-comma" ;
+      f:text "Selv en lille streg kan ændre alt. {b:Vi spiser, farmor!} Her kalder man på farmor. {a:Vi spiser farmor!} Den tager vi ikke. Når man taler, holder man en lille pause. Når man skriver, sætter man et komma."@da ]
+    [ f:figure "sentence-two-ways" ;
+      f:text "Nogle sætninger kan forstås på to måder. Manden så katten med kikkerten. Hvem har kikkerten? Begge tegninger passer. Sætningen er ikke forkert, men den, der skrev den, burde have hjulpet dig."@da ]
+    [ f:figure "picture-in-the-head" ;
+      f:text "Du ved også mere, end der står. Musen tabte osten, og den blev ked af det. Hvem blev ked af det? Det var musen, for en ost kan ikke blive ked af det. Det stod der ikke. Det regnede du selv ud."@da ]
   ) ;
   f:tasks (
     f:laese-en-saetning-stol
@@ -31,6 +43,8 @@ f:modul-laese-en-saetning a f:Module ;
     f:laese-en-saetning-hvem-har-hat
     f:laese-en-saetning-dag-og-nat
     f:laese-en-saetning-med-og-uden
+    f:laese-en-saetning-baade-og-hverken
+    f:laese-en-saetning-faar
   ) .
 
 f:laese-en-saetning-stol a f:MatchWordsTask ; f:exercises f:laese-en-saetning ;
@@ -176,3 +190,27 @@ f:laese-en-saetning-med-og-uden a f:MatchWordsTask ; f:exercises f:laese-en-saet
   f:distractors ( "Katten med hat er på stolen." ) ;
   f:hint "Du skal svare på to spørgsmål: Har musen hat på? Hvor er den?"@da ;
   f:because "Med og uden fortæller, hvilken mus det er. På og under fortæller, hvor den er."@da .
+
+f:laese-en-saetning-baade-og-hverken a f:MatchWordsTask ; f:exercises f:laese-en-saetning ;
+  f:prompt "Læs sætningerne, og læg dem ved tegningerne. Én er for meget."@da ;
+  f:pictures (
+    [ f:word "Det er ikke koen, men grisen, der har hat på." ; f:figure "say-hat-on-pig" ]
+    [ f:word "Både grisen og koen har hat på." ; f:figure "say-hat-on-both" ]
+    [ f:word "Det er ikke grisen, men koen, der har hat på." ; f:figure "say-hat-on-cow" ]
+    [ f:word "Hverken grisen eller koen har hat på." ; f:figure "say-hat-on-neither" ]
+  ) ;
+  f:distractors ( "Både grisen og musen har hat på." ) ;
+  f:hint "Kig efter både, hverken og ikke. Hvem er det, der ikke har hat på?"@da ;
+  f:because "Både betyder dem begge, og hverken betyder ingen af dem. Ikke gælder kun den, der bliver nævnt lige efter."@da .
+
+f:laese-en-saetning-faar a f:MatchWordsTask ; f:exercises f:laese-en-saetning ;
+  f:prompt "Læs sætningerne, og læg dem ved tegningerne. Én er for meget."@da ;
+  f:pictures (
+    [ f:word "Katten får en is af musen." ; f:figure "say-mouse-gives-ice" ]
+    [ f:word "Musen får en ost af katten." ; f:figure "say-cat-gives-cheese" ]
+    [ f:word "Katten får en ost af musen." ; f:figure "say-mouse-gives-cheese" ]
+    [ f:word "Musen får en is af katten." ; f:figure "say-cat-gives-ice" ]
+  ) ;
+  f:distractors ( "Musen får en ost af grisen." ) ;
+  f:hint "Hvem står med tingen til sidst? Den, der får, er ikke den, der giver."@da ;
+  f:because "Nu står den, der får, først i sætningen. Ordet af viser, hvem der giver."@da .

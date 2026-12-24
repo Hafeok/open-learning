@@ -4,6 +4,8 @@
 # Kontrol af facit: hvert ord står som selvstændigt opslag i den danske Hunspell-ordbog
 # (Ubuntu-pakken hunspell-da), og ingen anden rækkefølge af brikkerne passer til spørgsmålet.
 # Delene samlet skal give ordet; det kontrolleres af testene.
+#
+# Flagermus, boldspil og fodboldhold står i den danske Hunspell-ordbog eller i https://ordnet.dk/ddo. Hvalros: en sæl, https://denstoredanske.lex.dk/hvalros. Skildpadde: et krybdyr, https://lex.dk/krybdyr
 
 f:modul-sammensatte-ord a f:Module ;
   f:teaches f:sammensatte-ord ;
@@ -17,8 +19,20 @@ f:modul-sammensatte-ord a f:Module ;
       f:text "Byt om på ordene, så bliver det noget andet: {b:båd}e{a:hus}. Et bådehus er et hus til både."@da ]
     [ f:figure "both" ;
       f:text "Det sidste ord siger, hvad det er. Det første ord siger, hvilken slags."@da ]
+    [ f:figure "compound-et-en" ;
+      f:text "Det sidste ord bestemmer mere endnu. Man siger {a:et hus}, og derfor siger man {a:et bådehus}. Man siger {b:en båd}, og derfor siger man {b:en husbåd}. Det første ord har ikke noget at skulle have sagt."@da ]
     [ f:figure "joining-letter" ;
       f:text "Nogle gange kommer der et bogstav imellem. Der er et e i bådehus og et s i skibsmotor."@da ]
+    [ f:figure "joining-letter" ;
+      f:text "Hvornår kommer der et e eller et s? Der er ingen regel, der altid virker. Man hører det, fordi man har hørt mange ord. Er det første ord selv sat sammen, kommer der tit et s."@da ]
+    [ f:figure "compound-long" ;
+      f:text "Hvor langt kan et ord blive? Der er ingen grænse. En fodboldstøvle har et snørebånd. Så har du et {a:fod}{b:bold}{a:støvle}{b:snøre}{a:bånd}. Alle på dansk kan forstå det, også selv om de aldrig har set det før."@da ]
+    [ f:figure "compound-space" ;
+      f:text "Pas på mellemrummet. {a:En dansk lærer} kommer fra Danmark. {b:En dansklærer} underviser i dansk. Sig dem højt. I det ene er begge ord stærke. I det andet er det kun det første."@da ]
+    [ f:figure "compound-liars" ;
+      f:text "Nogle ord snyder. En flagermus er ikke en mus, en skildpadde er ikke en padde, og en hvalros er ikke en hval. Folk gav dem navn, før man vidste, hvem de var i familie med. Så reglen gælder for sprog, ikke for dyr."@da ]
+    [ f:figure "houseboat" ;
+      f:text "På engelsk skriver man tit ordene hver for sig, som i fire truck. På tysk sætter man dem sammen ligesom på dansk. Derfor er der meget lange ord på dansk og tysk. Tanken bagved er den samme."@da ]
   ) ;
   f:tasks (
     f:sammensatte-ord-snemand
@@ -35,6 +49,9 @@ f:modul-sammensatte-ord a f:Module ;
     f:sammensatte-ord-sukkerroe
     f:sammensatte-ord-foedselsdag
     f:sammensatte-ord-haandklaede
+    f:sammensatte-ord-flagermus
+    f:sammensatte-ord-boldspil
+    f:sammensatte-ord-fodboldhold
   ) .
 
 f:sammensatte-ord-snemand a f:BuildWordTask ; f:exercises f:sammensatte-ord ;
@@ -120,3 +137,21 @@ f:sammensatte-ord-haandklaede a f:SplitWordTask ; f:exercises f:sammensatte-ord 
   f:word "håndklæde" ; f:parts ( "hånd" "klæde" ) ;
   f:hint "Et klæde er et stykke stof. Hvor begynder det ord?"@da ;
   f:because "Hånd og klæde. Et klæde er et stykke stof, og det her er til hænderne."@da .
+
+f:sammensatte-ord-flagermus a f:SplitWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "Her er to ord sat sammen. Tryk på det sidste bogstav i det første ord."@da ;
+  f:word "flagermus" ; f:parts ( "flager" "mus" ) ;
+  f:hint "Find det lille dyr til sidst i ordet."@da ;
+  f:because "Flager og mus. Den flagrer, men den er ikke en mus. Navnet er ældre end det, vi ved om dyrene."@da .
+
+f:sammensatte-ord-boldspil a f:BuildWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "Byg ordet for et spil, hvor man bruger en bold."@da ;
+  f:word "boldspil" ; f:parts ( "bold" "spil" ) ; f:distractors ( "fod" "kort" ) ;
+  f:hint "Er det en slags bold eller en slags spil? Det ord skal stå sidst."@da ;
+  f:because "Et boldspil er et spil. Byt om, så får du en spillebold. Den er en bold."@da .
+
+f:sammensatte-ord-fodboldhold a f:BuildWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "Byg ordet for et hold, der spiller fodbold. Der skal tre ord til."@da ;
+  f:word "fodboldhold" ; f:parts ( "fod" "bold" "hold" ) ; f:distractors ( "hånd" "kamp" ) ;
+  f:hint "Byg fodbold først. Hvad er det så for noget? Det kommer sidst."@da ;
+  f:because "Et fodboldhold er et hold. Hvilken slags? Fodbold, og det er selv sat sammen af to ord."@da .

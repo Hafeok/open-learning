@@ -4,6 +4,8 @@
 # Strømmen til apparaterne: under 0,5 ampere til en oplader og en LED-pære, cirka 9 til en elkedel på 2000 watt ved 230 volt.
 # Kilde til apparaterne er engelsk (Electrical Safety First). Spændingen er den samme som i Danmark, 230 volt.
 # En rigtig sikring kan holde til lidt for meget strøm i kort tid. Det er udeladt.
+#
+# 1 ampere er 6,24 gange 10 i attende elementarladninger i sekundet (https://lex.dk/ampere). Et fejlstrømsrelæ i en dansk bolig slår fra ved højst 30 milliampere (https://www.sik.dk).
 
 f:modul-stroemstyrke a f:Module ;
   f:teaches f:stroemstyrke ;
@@ -11,16 +13,26 @@ f:modul-stroemstyrke a f:Module ;
   f:steps (
     [ f:figure "ampere-moving" ;
       f:text "Strøm er {b:små ladninger}, der bevæger sig rundt i ledningen. De er der hele tiden. Batteriet sætter dem i gang."@da ]
+    [ f:figure "ampere-people" ;
+      f:text "Enheden er opkaldt efter franskmanden André-Marie Ampère. Omkring 1820 fandt han ud af, hvordan strøm og magneter hænger sammen. Ved {a:1 ampere} løber der over 6 millioner millioner millioner ladninger forbi hvert sekund."@da ]
+    [ f:figure "ampere-direction" ;
+      f:text "Her er noget underligt. Man siger, at {a:strømmen} går fra plus til minus. Men i en ledning går {b:ladningerne}, der hedder elektroner, den anden vej. Man valgte retningen, før nogen kendte elektronerne. Så blev det ved det."@da ]
     [ f:figure "ampere-same" ;
       f:text "Ampere fortæller, hvor meget strøm der løber forbi et sted. Man skriver A. Her løber der {b:2 ampere} før pæren og 2 ampere efter."@da ]
     [ f:figure "ampere-same" ;
       f:text "Strømmen bliver altså ikke brugt op. Det er ligesom kæden på en cykel. Hele kæden kører rundt, og den afleverer energi, men der bliver ikke mindre kæde."@da ]
     [ f:figure "ampere-split" ;
       f:text "Deler ledningen sig, så deler strømmen sig også. Der løber {b:5 ampere} ind. 2 går den ene vej og 3 den anden. Bagefter er der 5 igen."@da ]
+    [ f:figure "ampere-water" ;
+      f:text "Hvor meget går der hver vej? Mest går den lette vej. En tynd tråd bremser {b:strømmen} mere end en tyk. Det hedder modstand. Er de to veje lige lette, går der lige meget i hver."@da ]
     [ f:figure "ampere-numbers" ;
       f:text "En oplader til en telefon bruger under 1 ampere fra stikkontakten. {a:En elkedel} bruger cirka 9."@da ]
     [ f:figure "ampere-fuse" ;
       f:text "For meget strøm gør ledninger varme. Derfor sidder der sikringer i huset. En sikring på 10 ampere slår fra, når der løber mere end 10."@da ]
+    [ f:figure "ampere-body" ;
+      f:text "Din krop virker selv med meget små strømme. Derfor er strøm udefra farlig. Du kan mærke cirka en tusindedel ampere. {a:30 tusindedele} gennem hjertet kan være farligt. I huset sidder der en afbryder, der slår fra, før det når så langt."@da ]
+    [ f:figure "ampere-numbers" ;
+      f:text "Tallene kan blive vilde. Et armbåndsur bruger kun nogle få milliontedele ampere. Et eltog bruger flere hundrede. Et lyn kan være 30.000 ampere, men det varer kun et øjeblik."@da ]
   ) ;
   f:tasks (
     f:stroemstyrke-efter-paeren
@@ -32,6 +44,9 @@ f:modul-stroemstyrke a f:Module ;
     f:stroemstyrke-plads-paa-sikringen
     f:stroemstyrke-for-meget
     f:stroemstyrke-deler-sig-igen
+    f:stroemstyrke-orden
+    f:stroemstyrke-lige-veje
+    f:stroemstyrke-hele-vejen-rundt
   ) .
 
 f:stroemstyrke-efter-paeren a f:NumberTask ; f:exercises f:stroemstyrke ;
@@ -102,3 +117,21 @@ f:ampere-led a f:Card ; f:label "LED-pære"@da ; f:figure "use-led" ; f:source <
 f:ampere-elkedel a f:Card ; f:label "elkedel"@da ; f:figure "use-kettle" ; f:source <https://www.electricalsafetyfirst.org.uk/guidance/safety-around-the-home/home-appliances-ratings> .
 f:ampere-haartoerrer a f:Card ; f:label "hårtørrer"@da ; f:figure "use-dryer" ; f:source <https://www.electricalsafetyfirst.org.uk/guidance/safety-around-the-home/home-appliances-ratings> .
 f:ampere-ovn a f:Card ; f:label "bageovn"@da ; f:figure "use-oven" ; f:source <https://www.electricalsafetyfirst.org.uk/guidance/safety-around-the-home/home-appliances-ratings> .
+
+f:stroemstyrke-orden a f:OrderTask ; f:exercises f:stroemstyrke ;
+  f:prompt "Læg det først, der er mindst strøm i."@da ;
+  f:order ( "et armbåndsur"@da "en oplader til en telefon"@da "en elkedel"@da "et lyn"@da ) ;
+  f:hint "Hvad skal kun lige flytte en viser, og hvad bliver kæmpe varmt?"@da ;
+  f:because "Uret bruger næsten ingenting, opladeren under 1 ampere, kedlen cirka 9 og lynet cirka 30.000."@da .
+
+f:stroemstyrke-lige-veje a f:NumberTask ; f:exercises f:stroemstyrke ;
+  f:prompt "Der løber 8 ampere ind, og ledningen deler sig i to helt ens veje. Hvor mange ampere løber der i den ene?"@da ;
+  f:answer 4 ;
+  f:hint "De to veje er lige lette. Hvilke to ens tal giver 8?"@da ;
+  f:because "4 plus 4 er 8. Er vejene ens, deler strømmen sig lige."@da .
+
+f:stroemstyrke-hele-vejen-rundt a f:NumberTask ; f:exercises f:stroemstyrke ;
+  f:prompt "Der løber 6 ampere ud af batteriet. Ledningen deler sig i tre veje og samles igen. Hvor mange ampere løber der tilbage ind i batteriet?"@da ;
+  f:answer 6 ;
+  f:hint "Kan strøm forsvinde undervejs?"@da ;
+  f:because "Alt, der løber ud, kommer tilbage. Det er 6 ampere, uanset hvor mange veje der er."@da .
