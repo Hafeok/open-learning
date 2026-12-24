@@ -14,7 +14,7 @@
 | 8 | Forældrene ser mestrede koncepter og hvor de sidder fast | Nok til at hjælpe |
 | 9 | Første version er én vej på tværs af fag | Afprøver hele idéen med lidt indhold |
 | 10 | Dansk indhold, engelsk kode | Valgt af redaktøren |
-| 11 | Forældre sætter et startniveau pr. barn. Alt under det regnes som kendt | Et barn, der allerede læser, skal ikke løse bogstavopgaver. Reglen om 5 gælder kun nyt stof |
+| 11 | Forældre sætter et startniveau pr. barn. En ung, der bruger platformen alene, gør det selv (se 64). Alt under det regnes som kendt | Et barn, der allerede læser, skal ikke løse bogstavopgaver. Reglen om 5 gælder kun nyt stof |
 | 12 | Hvert fag har egne trin. Matematik starter med tal, så de fire regnearter, og bygger op derfra | Samme princip inden i faget som mellem fagene |
 | 13 | Matematik har fem spor på tværs af trinnene, og geometri er et selvstændigt spor | Geometri bygger kun delvist på regnearterne |
 | 14 | `matematik.ttl` er kilden. `04-matematik.md` er et kort over den | Én sandhed, som kan valideres |
@@ -33,7 +33,7 @@
 | 27 | Vejen efter *Udveksling* går mod *Tegne rum på papir* i geometrisporet | Bygger videre på det rumlige |
 | 28 | Et koncept kan besvares med både tal og figur. Alle børn vælger selv, og begge dele tæller med i de 5 rigtige | Valget er barnets, og platformen gætter ikke på en læringsstil |
 | 29 | Et koncept uden facit, fx *Skrive en historie*, er *prøvet* efter 5 færdige forsøg. Ingen retter dem. Prøvet åbner vejen videre ligesom mestret | Børnene skal ikke vente på nogen, og en maskine kan ikke bedømme en historie |
-| 30 | Kortet går ud over skolens mål. Fælles Mål og fagplaner indgår, men begrænser ikke | Målet er fri læring |
+| 30 | Kortet går ud over skolens mål. Fælles Mål og fagplaner indgår, men begrænser ikke | Målet er fri læring til alle børn og unge (se 64) |
 | 31 | `requires` bruges kun, når noget ikke kan forstås uden. Andre sammenhænge er `related` og spærrer aldrig | Ellers krævede *Den kolde krig* kernefysik, og vejen til humanistiske emner blev kunstigt lang |
 | 32 | Alle fag ligger på kortet med det samme, også uden moduler | Børnene kan gå på opdagelse og vælge et mål |
 | 33 | Tunge emner har en mindstealder (`f:minAge`). Forældrene sætter alderen pr. profil på enheden, og den forlader den kun i en backup (se 56). Et koncept over alderen er helt væk for barnet, også som navn, nabo og mål. Mangler alderen, er alle emner med en grænse skjult | Kortet når hele 9. klasses pensum, også folkedrab og misbrug. Klassetrin spærrer stadig aldrig |
@@ -62,6 +62,8 @@
 | 61 | *Mit træ* er et skill tree som i et computerspil. Alle moduler er med, sorteret topologisk i lag: begyndelsen står øverst, og hvert modul ligger i laget efter det sidste, det kræver. Det mestrede og kendte er tændt, det næste lyser, og resten er dæmpet, men kan åbnes. Et modul med flere krav har en streg fra dem alle. Et modul flytter sig ikke, når barnet mestrer noget. Ingen point | Et skill tree er let at genkende, og hele vejen kan ses. Pladserne er faste, fordi barnet skal kunne huske, hvor noget står, og beslutning 23 siger ingen point |
 | 62 | Et modul forklarer hele emnet så detaljeret, vi kan. Det eneste, der må vente, er det, der kræver matematik på et højt niveau. Der er ingen øvre grænse for trin og opgaver. Sætningerne er stadig korte og kan læses højt | Målet er at forstå alt om et emne, så intet holdes tilbage, bare fordi det er til børn |
 | 63 | Al matematik med modul skal også indgå i en kobling: et modul, der kun sætter kendte ting sammen og viser, hvad der bliver nemmere. En kobling er et emne med `combines`, og app'en foreslår den først, når den åbner. I alle fag bruger de sidste opgaver det nye sammen med noget kendt | Læring er at sætte ting sammen og bygge nyt. Uden feltet `combines` kan testen ikke se, hvad der mangler en kobling |
+| 64 | Platformen er til alle børn og unge. Den er bygget til hurtige hjerner, og `00-hvorfor.md` er det, alt andet måles mod. En ung kan bruge den alene og selv sætte alder og startniveau. Mindstealderen på tunge emner (33) gælder stadig | Grundidéen er fri læring uden begrænsninger, og en forklaring går ikke på kompromis med detaljerne, bare fordi det er børn. Satte den unge ikke selv sit niveau, begyndte en på 15 ved at tælle. *Uden begrænsninger* handler om det svære, ikke det tunge |
+| 65 | Rammen om modulerne er noget, barnet gerne vil være, fx racerkører, jægersoldat eller brandmand. Målet viser, hvad det lærte kan bruges til på den vej | Så kan barnet se, hvorfor det er værd at lære |
 
 ### Foreslået, afventer redaktøren
 

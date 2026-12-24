@@ -1,6 +1,8 @@
 # Fundament
 
-En lokal læringsplatform i browseren. Hvert koncept viser, hvilket fundament det står på.
+Fri læring uden begrænsninger, for alle børn og unge. Bygget til hurtige hjerner: hele emnet bliver forklaret, og ingen detalje er udeladt, fordi det er børn. Hvorfor den findes, står i `00-hvorfor.md`.
+
+Den kører lokalt i browseren, og hvert koncept viser, hvilket fundament det står på.
 
 ```mermaid
 flowchart LR
@@ -20,7 +22,7 @@ flowchart LR
 | `server/` | Ét script, der gør en Ubuntu-server og enhederne klar | - |
 | `tests` | Enhedstest og indholdets SHACL og facit. `tests/e2e` prøver app'en i Chromium | - |
 
-Beslutninger og model står i `01-domaenemodel.md`, `02-beslutninger.md` og `03-foerste-version.md`. Kontrakten for indhold står i `11-indholdsspecifikation.md`.
+Alt måles mod `00-hvorfor.md`. Beslutninger og model står i `01-domaenemodel.md`, `02-beslutninger.md` og `03-foerste-version.md`. Kontrakten for indhold står i `11-indholdsspecifikation.md`.
 
 ## Kør den på hjemmenetværket
 

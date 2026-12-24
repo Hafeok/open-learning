@@ -158,6 +158,15 @@ public class ProgressTests
 
     private static string StageId(string subject, string label) => Graph.Stages(subject).Single(s => s.Label == label).Id;
 
+    [Fact]
+    public void A_profile_is_untouched_until_an_answer_or_a_level()
+    {
+        Assert.True(Project().IsUntouched);
+        Assert.False(Project(Level("Matematik", "Tal og former")).IsUntouched);
+        Assert.False(Project(Start("gange")).IsUntouched);
+        Assert.False(Project(Answer("t1", false)).IsUntouched);
+    }
+
     private SubjectLevelSet Level(string subject, string label) =>
         new(Guid.NewGuid(), Profile, Next(), "test", subject, StageId(subject, label));
 

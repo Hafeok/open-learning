@@ -639,6 +639,17 @@ test('answers survive a reload, export and import', async ({ page, browser }) =>
     await expect(other.getByRole('img', { name: '1 af 5 rigtige' })).toBeVisible();
 });
 
+test('someone new learns why, and begins at their own level without parents @touch', async ({ page }) => {
+    await page.getByRole('link', { name: 'Ny her? Begynd det rigtige sted' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hvorfor Fundament?');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.getByRole('link', { name: 'Startniveau' }).click();
+    await page.getByRole('region', { name: 'Matematik' }).getByRole('button', { name: /^Regnearter/ }).click();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await expect(page.getByRole('link', { name: 'Hvorfor Fundament?' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Ny her?' })).toHaveCount(0);
+});
+
 test('start level and goal shape the map @touch', async ({ page }) => {
     await page.getByRole('link', { name: 'Forældre' }).click();
     await page.getByRole('button', { name: 'Tilføj profil' }).click();

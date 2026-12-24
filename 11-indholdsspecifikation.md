@@ -1,6 +1,6 @@
 # Specifikation: emner, moduler og opgaver
 
-Kontrakten for alt, børnene lærer af. Den, der skriver indhold (redaktøren, Claude eller en lokal model), følger den. Testene håndhæver det, en maskine kan se. Resten læses igennem før merge.
+Kontrakten for alt, børn og unge lærer af på platformen. Hvorfor den er, som den er, står i `00-hvorfor.md`. Den, der skriver indhold (redaktøren, Claude eller en lokal model), følger den. Testene håndhæver det, en maskine kan se. Resten læses igennem før merge.
 
 ## Helheden
 
@@ -36,7 +36,7 @@ Et emne må gerne stå på kortet uden et modul. Et modul må ikke findes uden s
 
 ## Dybde: hold ikke igen
 
-Et modul forklarer hele emnet så detaljeret, vi kan. Den eneste grund til at stoppe er, at resten kræver matematik på et højt niveau (beslutning 62). At noget er svært, langt eller uden for klassetrinnet, er ikke en grund.
+Et modul forklarer hele emnet så detaljeret, vi kan. Den eneste grund til at stoppe er, at resten kræver matematik på et højt niveau (beslutning 62). At noget er svært, langt eller uden for klassetrinnet, er ikke en grund. At læseren er et barn, er det heller ikke.
 
 ```mermaid
 flowchart TD
@@ -292,6 +292,7 @@ Et modul med ren regning har skabeloner i stedet for opgaver. Barnet vælger sel
 | T7 | Tal fra fem cifre skrives med punktum: 25.000. Under det uden: 2000 | Læs |
 | T8 | En enkelt lyd skrives i skråstreger, `/s/`, og kræver en lydfil | Læs |
 | T9 | Børnenes navne, alder og svar står aldrig i indholdet, heller ikke i en kommentar | Læs |
+| T10 | Teksten siger *du*. Den regner ikke med en bestemt alder, et bestemt køn eller en bestemt familie, og den siger aldrig, at noget er for børn | Læs |
 
 ## Figur
 

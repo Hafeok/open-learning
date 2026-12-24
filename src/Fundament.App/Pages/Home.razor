@@ -16,8 +16,12 @@
                 </button>
             }
         </div>
+        @if (State.ProfilesHere.All(p => State.ProgressOf(p).IsUntouched))
+        {
+            <p class="app-new label"><a class="f-btn" href="hvorfor">Ny her? Begynd det rigtige sted</a></p>
+        }
     </main>
-    <footer class="f-base label"><a class="f-btn" href="foraeldre">Forældre</a></footer>
+    <footer class="f-base label"><a class="f-btn" href="hvorfor">Hvorfor Fundament?</a><a class="f-btn" href="foraeldre">Forældre</a></footer>
 </div>
 
 @code {

@@ -56,6 +56,9 @@ public sealed class Progress
     /// <summary>The id of the stage the parents chose in a subject, or null when they have not.</summary>
     public string? Level(string subject) => levels.GetValueOrDefault(subject);
 
+    /// <summary>No answer and no level yet, so the profile would begin at the very bottom.</summary>
+    public bool IsUntouched => Latest is null && StartLevel.Count == 0 && levels.Count == 0;
+
     public ConceptState State(string concept) =>
         IsMastered(concept) ? ConceptState.Mastered
         : known.Contains(concept) ? ConceptState.Known
