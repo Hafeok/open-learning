@@ -1,69 +1,118 @@
 @prefix f: <https://example.org/fundament#> .
 
 # Kontrol af facit:
-# - Tegningerne er lavet af et script. Kuglerne er talt efter i svg-filerne.
-# - Vand er 1 ilt og 2 brint (https://lex.dk/vand). Kuldioxid er 1 kulstof og 2 ilt (https://lex.dk/molekyle).
+# - Guldforsøget: https://en.wikipedia.org/wiki/Rutherford_scattering_experiments. Nålen: https://www.ibm.com/history/scanning-tunneling-microscope
+# - At skyen ikke falder sammen, følger af kvantemekanikken (ubestemthed). Teksten siger, at regnestykket kommer senere.
+# - Protoner, neutroner, elektroner og kugler på figurerne er tegnet af et script og talt efter i svg-filerne.
+# - Vand er 1 ilt og 2 brint (https://lex.dk/vand). Numrene er de samme som i content/elements/elements.table.
 # - 118 kendte slags atomer. Kilderne siger mellem 90 og 94 i naturen, derfor "cirka 90" (https://lex.dk/grundstof).
 # - Et hår er cirka 0,05 til 0,1 mm, og et kulstofatom er 0,15 til 0,3 nm. Det giver 170.000 til 670.000 på række.
-# - Kulstof og ilt er lavet i stjerner og brint kort efter Big Bang, før Jorden blev til. "Næsten alle", fordi nogle få
-#   atomer er dannet senere, fx kulstof-14.
-# "En partikel af vand" får navnet molekyle i det næste modul. Farverne: brint er orange, ilt blågrøn, kulstof sort.
+# - Kernen er cirka 20.000 gange mindre end atomet (guld: 14 fm og 0,29 nm). En bane på 100 meter giver cirka 5 mm, en ært.
+# - Helium af 10 protoner, 12 neutroner og 9 elektroner: der er til 5, 6 og 4 atomer, så svaret er 4.
+# Hele atomet er med fra første figur. Kugler bruges kun, når der skal tælles mange atomer.
+# "En partikel af vand" får navnet molekyle i Molekyler. Farverne: brint er orange, ilt blågrøn, kulstof sort.
 
 f:modul-atomer a f:Module ;
   f:teaches f:atomer ;
   f:question "Hvordan kan hele verden være bygget af cirka 90 slags klodser?"@da ;
   f:steps (
-    [ f:figure "atom-in-water" ;
-      f:text "Vand består af små partikler. Kunne du se helt tæt på én af dem, ville du se tre dele, der sidder sammen. Hver del er et atom."@da ]
-    [ f:figure "atom-water-named" ;
-      f:text "I vand er der to slags atomer. Der er to små {a:brintatomer} og ét større {b:iltatom}."@da ]
-    [ f:figure "atom-kinds" ;
-      f:text "Vi kender 118 slags atomer. Cirka 90 af dem findes i naturen. Sten, luft, dyr og dig selv er bygget af dem."@da ]
-    [ f:figure "atom-gold" ;
-      f:text "I rent guld er alle atomerne guldatomer. Deler du guldet igen og igen, ender du med ét guldatom. Deler du også det, er det ikke guld mere."@da ]
+    [ f:figure "atom-water-inside" ;
+      f:text "Vand består af små partikler. Kunne du se helt tæt på én af dem, ville du se tre atomer, der sidder sammen. Der er to små {a:brintatomer} og ét større {b:iltatom}."@da ]
+    [ f:figure "inside-atom" ;
+      f:text "Her er ét atom. I midten sidder kernen. Rundt om den er der {b:elektroner}. Alle atomer er bygget sådan."@da ]
+    [ f:figure "inside-nucleus" ;
+      f:text "Kernen er bygget af to slags dele. {a:Protoner} er plus. Neutroner er neutrale."@da ]
+    [ f:figure "inside-pull" ;
+      f:text "{b:Elektroner} er minus. Plus og minus trækker i hinanden. Derfor holder kernen fast på sine elektroner."@da ]
+    [ f:figure "inside-neutral" ;
+      f:text "Et atom har normalt lige mange {a:protoner} og {b:elektroner}. Så er det neutralt. Mister det en elektron, bliver det plus. Får det en ekstra, bliver det minus."@da ]
+    [ f:figure "inside-number" ;
+      f:text "Antallet af {a:protoner} bestemmer, hvilken slags atom det er. Med 6 er det kulstof, og med 8 er det ilt. Det tal er atomets nummer. Vi kender 118 slags, og cirka 90 af dem findes i naturen."@da ]
     [ f:figure "atom-letters" ;
-      f:text "Hvordan kan så få slags blive til så meget? Det er ligesom med bogstaver. L, A og T kan blive til både tal og alt. Atomer kan også sættes sammen på mange måder."@da ]
-    [ f:figure "atom-hair" ;
-      f:text "Atomer er meget små. På tværs af et hår er der plads til flere hundrede tusinde på række."@da ]
-    [ f:figure "atom-ice-to-steam" ;
-      f:text "Is kan smelte og blive til damp, men atomerne er de samme. De bliver ikke slidt. Næsten alle atomerne i dig er ældre end Jorden."@da ]
-    [ f:figure "atom-model" ;
-      f:text "Rigtige atomer har ingen farve, og de er ikke hårde kugler. Vi giver hver slags sin egen farve, så vi kan kende dem på tegningen."@da ]
+      f:text "Hvordan kan så få slags blive til så meget? Det er ligesom med bogstaver. L, A og T kan blive til både tal og alt. Atomer kan også sættes sammen på mange måder. Sten, luft, dyr og du selv er bygget af dem."@da ]
+    [ f:figure "inside-stadium" ;
+      f:text "På tværs af et hår er der plads til flere hundrede tusinde atomer. Kernen er endnu mindre. Var et atom så stort som en fodboldbane, ville kernen være på størrelse med {a:en ært}. Næsten hele atomet er tomt."@da ]
+    [ f:figure "atom-foil" ;
+      f:text "Hvordan ved vi det? For over 100 år siden skød forskere meget små partikler mod tyndt guld. Næsten alle fløj lige igennem. Men nogle få slog tilbage. De havde ramt {a:en kerne}, og den er lille og tung."@da ]
+    [ f:figure "atom-needle" ;
+      f:text "Kan man se et atom? Ikke med øjnene, for atomer er mindre end lysets bølger. Men en meget spids nål kan mærke dem ét for ét. Det lykkedes første gang i 1981. Så tegner en computer {a:nålens vej} som et billede."@da ]
+    [ f:figure "inside-cloud" ;
+      f:text "Vi tegner tit {b:elektroner} på en ring. Men de kører ikke rundt som planeter. De er mere som en sky. Man kan kun sige, hvor de oftest er. Farverne på tegningen har vi også selv valgt."@da ]
+    [ f:figure "atom-no-fall" ;
+      f:text "Plus og minus trækker i hinanden. Hvorfor falder elektronen så ikke ind i kernen? Jo mindre plads en {b:elektron} får, jo vildere bevæger den sig. Derfor kan skyen ikke blive mindre. Regnestykket bag er meget svært, og det kommer først senere."@da ]
   ) ;
   f:tasks (
+    f:atomer-dele
+    f:atomer-elektroner
+    f:atomer-nummer
+    f:atomer-traek-skub
+    f:atomer-natrium
+    f:atomer-neutrale
     f:atomer-fem-vand
-    f:atomer-en-slags
-    f:atomer-hvor-mange-slags
     f:atomer-ikke-atomer
-    f:atomer-byg-vand
+    f:atomer-vand-elektroner
+    f:atomer-byg-helium
+    f:atomer-guldfolie
     f:atomer-guld
-    f:atomer-kuldioxid
-    f:atomer-til-overs
-    f:atomer-is
+    f:atomer-stoerrelse
   ) .
+
+f:atomer-dele a f:SortTask ; f:exercises f:atomer ;
+  f:prompt "Hvad er plus, hvad er neutralt, og hvad er minus?"@da ;
+  f:groups (
+    [ f:label "Plus"@da ; f:cards ( f:atomdel-proton f:atomdel-kerne ) ]
+    [ f:label "Neutral"@da ; f:cards ( f:atomdel-neutron f:atomdel-atom ) ]
+    [ f:label "Minus"@da ; f:cards ( f:atomdel-elektron ) ]
+  ) ;
+  f:hint "Hvad er der i kernen? Er der lige mange plus og minus i hele atomet?"@da ;
+  f:because "Kernen er plus, fordi protonerne er plus. Et helt atom er neutralt, når elektronerne er lige så mange som protonerne."@da .
+
+f:atomer-elektroner a f:NumberTask ; f:exercises f:atomer ;
+  f:figure "inside-task-lithium" ;
+  f:prompt "Her er kernen i et neutralt atom. Hvor mange elektroner er der uden om den?"@da ;
+  f:answer 3 ;
+  f:hint "Hvilke af kuglerne er plus? Tæl kun dem."@da ;
+  f:because "Der er 3 protoner, så der er 3 elektroner. De 4 neutroner tæller ikke med."@da .
+
+f:atomer-nummer a f:NumberTask ; f:exercises f:atomer ;
+  f:figure "atom-task-number" ;
+  f:prompt "Her er et neutralt atom. Hvilket nummer har det?"@da ;
+  f:answer 7 ;
+  f:hint "Hvilke dele bestemmer, hvilken slags atom det er?"@da ;
+  f:because "Der er 7 protoner i kernen, så det er nummer 7. Det er kvælstof, og det er der mest af i luften."@da .
+
+f:atomer-traek-skub a f:SortTask ; f:exercises f:atomer ;
+  f:prompt "Tænk på plus og minus. Hvad trækker i hinanden, hvad skubber, og hvad gør ingen af delene?"@da ;
+  f:groups (
+    [ f:label "Trækker"@da ; f:cards ( f:del-proton-elektron f:del-kerne-elektron ) ]
+    [ f:label "Skubber"@da ; f:cards ( f:del-proton-proton f:del-elektron-elektron ) ]
+    [ f:label "Ingen af delene"@da ; f:cards ( f:del-neutron-elektron ) ]
+  ) ;
+  f:hint "Hvilken del er neutral?"@da ;
+  f:because "Protoner og kerner er plus, og elektroner er minus. Forskellige trækker, og ens skubber. Neutronen er hverken plus eller minus."@da .
+
+f:atomer-natrium a f:NumberTask ; f:exercises f:atomer ;
+  f:prompt "Et atom natrium har 11 protoner og 12 neutroner. Det er neutralt. Hvor mange elektroner har det?"@da ;
+  f:answer 11 ;
+  f:hint "Der skal være lige meget plus og minus. Hvad er plus?"@da ;
+  f:because "11 protoner er 11 plus. Så skal der være 11 elektroner."@da .
+
+f:atomer-neutrale a f:SortTask ; f:exercises f:atomer ;
+  f:prompt "Et atom kan miste en elektron eller få en for meget. Tæl plus og minus. Hvordan er de 5 atomer her?"@da ;
+  f:groups (
+    [ f:label "Mest plus"@da ; f:cards ( f:atom-ladning-2 f:atom-ladning-5 ) ]
+    [ f:label "Neutralt"@da ; f:cards ( f:atom-ladning-1 f:atom-ladning-4 ) ]
+    [ f:label "Mest minus"@da ; f:cards ( f:atom-ladning-3 ) ]
+  ) ;
+  f:hint "Lad hver elektron finde en proton."@da ;
+  f:because "Atom 1 og 4 har lige mange protoner og elektroner. Atom 2 og 5 mangler en elektron. Atom 3 har en for meget."@da .
 
 f:atomer-fem-vand a f:NumberTask ; f:exercises f:atomer ;
   f:figure "atom-five-water" ;
-  f:prompt "Her er 5 partikler vand. Hvor mange atomer er der i alt?"@da ;
+  f:prompt "Her er 5 partikler vand. Hver kugle er et helt atom med kerne og elektroner. Hvor mange atomer er der i alt?"@da ;
   f:answer 15 ;
-  f:hint "Hver kugle er et atom. Hvor mange er der i én partikel?"@da ;
+  f:hint "Tæl ikke partiklerne. Hvor mange er der i én partikel?"@da ;
   f:because "Der er 3 atomer i hver partikel, og der er 5 partikler. Det er 15 atomer."@da .
-
-f:atomer-en-slags a f:SortTask ; f:exercises f:atomer ;
-  f:prompt "Her er 6 tegninger af atomer, der sidder sammen. Hvor er der kun én slags atomer, og hvor er der flere slags?"@da ;
-  f:groups (
-    [ f:label "Én slags"@da ; f:cards ( f:atomtegning-1 f:atomtegning-3 f:atomtegning-6 ) ]
-    [ f:label "Flere slags"@da ; f:cards ( f:atomtegning-2 f:atomtegning-4 f:atomtegning-5 ) ]
-  ) ;
-  f:hint "Det handler ikke om, hvor mange kugler der er. Se på farve og størrelse."@da ;
-  f:because "Tegning 1 er kun ilt, tegning 3 er kun brint, og tegning 6 er kun guld. I de andre sidder forskellige atomer sammen."@da .
-
-f:atomer-hvor-mange-slags a f:NumberTask ; f:exercises f:atomer ;
-  f:figure "atom-how-many-kinds" ;
-  f:prompt "Her ligger 13 atomer. Hvor mange slags er der?"@da ;
-  f:answer 5 ;
-  f:hint "To atomer med samme farve og størrelse er samme slags. Tæl hver slags én gang."@da ;
-  f:because "Der er brint, kulstof, ilt, kvælstof og jern. Det er 5 slags."@da .
 
 f:atomer-ikke-atomer a f:SortTask ; f:exercises f:atomer ;
   f:prompt "Her er en kat, luft, lyset fra en lygte, en skygge og en sten. Hvad er bygget af atomer?"@da ;
@@ -74,12 +123,28 @@ f:atomer-ikke-atomer a f:SortTask ; f:exercises f:atomer ;
   f:hint "Hvad kunne du fylde i en pose og veje?"@da ;
   f:because "Katten, luften og stenen er stof, og alt stof er bygget af atomer. Lys er ikke et stof. En skygge er bare et sted, hvor der mangler lys."@da .
 
-f:atomer-byg-vand a f:NumberTask ; f:exercises f:atomer ;
-  f:figure "atom-loose-6-5" ;
-  f:prompt "Du har 6 brintatomer og 5 iltatomer. Til én partikel vand skal du bruge 2 brintatomer og 1 iltatom. Hvor mange partikler vand kan du bygge?"@da ;
-  f:answer 3 ;
-  f:hint "Byg én ad gangen. Hvad løber du først tør for?"@da ;
-  f:because "Efter 3 partikler er alle 6 brintatomer brugt. Der er 2 iltatomer til overs."@da .
+f:atomer-vand-elektroner a f:NumberTask ; f:exercises f:atomer ;
+  f:figure "inside-task-water" ;
+  f:prompt "En partikel vand er ét iltatom og to brintatomer. Ilt har nummer 8, og brint har nummer 1. Hvor mange elektroner er der i alt i den?"@da ;
+  f:answer 10 ;
+  f:hint "Atomets nummer er antallet af protoner. Hvor mange elektroner hører der så til?"@da ;
+  f:because "Ilt har 8 elektroner, og de to brintatomer har 1 hver. Det er 10."@da .
+
+f:atomer-byg-helium a f:NumberTask ; f:exercises f:atomer ;
+  f:figure "atom-task-parts" ;
+  f:prompt "Et heliumatom har 2 protoner, 2 neutroner og 2 elektroner. Hvor mange hele heliumatomer kan du bygge af delene her?"@da ;
+  f:answer 4 ;
+  f:hint "Byg ét ad gangen. Hvad løber du først tør for?"@da ;
+  f:because "Efter 4 atomer er der kun 1 elektron tilbage. Der er også protoner og neutroner til overs."@da .
+
+f:atomer-guldfolie a f:SortTask ; f:exercises f:atomer ;
+  f:prompt "Den orange prik er kernen. En lille tung partikel, der er plus, flyver den vej, pilen peger. Hvad sker der?"@da ;
+  f:groups (
+    [ f:label "Flyver forbi kernen"@da ; f:cards ( f:guldskud-1 f:guldskud-3 f:guldskud-4 ) ]
+    [ f:label "Slår tilbage"@da ; f:cards ( f:guldskud-2 f:guldskud-5 ) ]
+  ) ;
+  f:hint "Forlæng pilen med fingeren. Hvad rammer den?"@da ;
+  f:because "Kun skud 2 og 5 rammer kernen, og to plus skubber hårdt til hinanden. Elektronen i skud 3 er så let, at den ikke kan stoppe partiklen."@da .
 
 f:atomer-guld a f:NumberTask ; f:exercises f:atomer ;
   f:figure "atom-gold-16" ;
@@ -88,32 +153,32 @@ f:atomer-guld a f:NumberTask ; f:exercises f:atomer ;
   f:hint "Dæk halvdelen af atomerne til med hånden. Hvor mange er der tilbage?"@da ;
   f:because "16 bliver til 8, 4, 2 og 1. Det er 4 gange. Det sidste atom er det mindste stykke guld, der findes."@da .
 
-f:atomer-kuldioxid a f:NumberTask ; f:exercises f:atomer ;
-  f:figure "atom-four-co2" ;
-  f:prompt "Her er 4 partikler af det, du puster ud. Det hedder kuldioxid. De sorte er kulstofatomer. De andre er iltatomer. Hvor mange iltatomer er der?"@da ;
-  f:answer 8 ;
-  f:hint "Spring de sorte over, når du tæller."@da ;
-  f:because "Der er 2 iltatomer i hver partikel. 2, 4, 6, 8."@da .
+f:atomer-stoerrelse a f:OrderTask ; f:exercises f:atomer ;
+  f:prompt "Læg dem i rækkefølge. Den største skal ligge først."@da ;
+  f:order ( "en bold" "et sandkorn" "et atom" "en atomkerne" "en proton" ) ;
+  f:hint "Hvad er bygget af hvad?"@da ;
+  f:because "Et sandkorn er bygget af atomer. Kernen er en lille del af atomet, og en proton er en del af kernen."@da .
 
-f:atomer-til-overs a f:NumberTask ; f:exercises f:atomer ;
-  f:figure "atom-loose-7-2" ;
-  f:prompt "Du har 7 brintatomer og 2 iltatomer. Du bygger så mange partikler vand, du kan. Hver får 2 brintatomer og 1 iltatom. Hvor mange atomer er til overs?"@da ;
-  f:answer 3 ;
-  f:hint "Hvor mange partikler er der ilt nok til?"@da ;
-  f:because "Der er ilt nok til 2 partikler. De bruger 4 brintatomer, og så er der 3 brintatomer til overs."@da .
-
-f:atomer-is a f:NumberTask ; f:exercises f:atomer ;
-  f:prompt "Der er 10 partikler vand i en lukket flaske. Du fryser dem til is og smelter dem igen. Hvor mange iltatomer er der i flasken til sidst?"@da ;
-  f:answer 10 ;
-  f:hint "Hvor mange iltatomer er der i én partikel vand? Kan nogen af dem slippe væk?"@da ;
-  f:because "Der er 1 iltatom i hver partikel, så der er 10. Atomerne er de samme, uanset om vandet er fast eller flydende."@da .
-
-f:atomtegning-1 a f:Card ; f:label "tegning 1"@da ; f:figure "atom-card-1" ; f:source <https://lex.dk/oxygen> .
-f:atomtegning-2 a f:Card ; f:label "tegning 2"@da ; f:figure "atom-card-2" ; f:source <https://lex.dk/vand> .
-f:atomtegning-3 a f:Card ; f:label "tegning 3"@da ; f:figure "atom-card-3" ; f:source <https://lex.dk/hydrogen> .
-f:atomtegning-4 a f:Card ; f:label "tegning 4"@da ; f:figure "atom-card-4" ; f:source <https://lex.dk/molekyle> .
-f:atomtegning-5 a f:Card ; f:label "tegning 5"@da ; f:figure "atom-card-5" ; f:source <https://lex.dk/metan> .
-f:atomtegning-6 a f:Card ; f:label "tegning 6"@da ; f:figure "atom-card-6" ; f:source <https://lex.dk/grundstof> .
+f:atomdel-proton a f:Card ; f:label "proton"@da ; f:figure "part-card-proton" ; f:source <https://lex.dk/proton> .
+f:atomdel-neutron a f:Card ; f:label "neutron"@da ; f:figure "part-card-neutron" ; f:source <https://lex.dk/neutron> .
+f:atomdel-elektron a f:Card ; f:label "elektron"@da ; f:figure "part-card-electron" ; f:source <https://lex.dk/elektron> .
+f:atomdel-kerne a f:Card ; f:label "atomkerne"@da ; f:figure "part-card-nucleus" ; f:source <https://lex.dk/atomkerne> .
+f:atomdel-atom a f:Card ; f:label "helt atom"@da ; f:figure "part-card-atom" ; f:source <https://lex.dk/atom> .
 f:ting-kat a f:Card ; f:label "kat"@da ; f:figure "thing-cat" ; f:source <https://lex.dk/atom> .
 f:ting-lys a f:Card ; f:label "lys"@da ; f:figure "thing-light" ; f:source <https://lex.dk/foton> .
 f:ting-skygge a f:Card ; f:label "skygge"@da ; f:figure "thing-shadow" ; f:source <https://lex.dk/foton> .
+f:del-proton-elektron a f:Card ; f:label "proton og elektron"@da ; f:figure "force-card-pe" ; f:source <https://lex.dk/elektrisk_ladning> .
+f:del-proton-proton a f:Card ; f:label "to protoner"@da ; f:figure "force-card-pp" ; f:source <https://lex.dk/kernefysik> .
+f:del-elektron-elektron a f:Card ; f:label "to elektroner"@da ; f:figure "force-card-ee" ; f:source <https://lex.dk/elektron> .
+f:del-neutron-elektron a f:Card ; f:label "neutron og elektron"@da ; f:figure "force-card-ne" ; f:source <https://lex.dk/kernefysik> .
+f:del-kerne-elektron a f:Card ; f:label "kerne og elektron"@da ; f:figure "force-card-nucleus" ; f:source <https://lex.dk/atom> .
+f:atom-ladning-1 a f:Card ; f:label "atom 1"@da ; f:figure "atom-charge-card-1" ; f:source <https://lex.dk/atom> .
+f:atom-ladning-2 a f:Card ; f:label "atom 2"@da ; f:figure "atom-charge-card-2" ; f:source <https://lex.dk/atom> .
+f:atom-ladning-3 a f:Card ; f:label "atom 3"@da ; f:figure "atom-charge-card-3" ; f:source <https://lex.dk/atom> .
+f:atom-ladning-4 a f:Card ; f:label "atom 4"@da ; f:figure "atom-charge-card-4" ; f:source <https://lex.dk/atom> .
+f:atom-ladning-5 a f:Card ; f:label "atom 5"@da ; f:figure "atom-charge-card-5" ; f:source <https://lex.dk/atom> .
+f:guldskud-1 a f:Card ; f:label "skud 1"@da ; f:figure "foil-card-1" ; f:source <https://en.wikipedia.org/wiki/Rutherford_scattering_experiments> .
+f:guldskud-2 a f:Card ; f:label "skud 2"@da ; f:figure "foil-card-2" ; f:source <https://en.wikipedia.org/wiki/Rutherford_scattering_experiments> .
+f:guldskud-3 a f:Card ; f:label "skud 3"@da ; f:figure "foil-card-3" ; f:source <https://en.wikipedia.org/wiki/Rutherford_scattering_experiments> .
+f:guldskud-4 a f:Card ; f:label "skud 4"@da ; f:figure "foil-card-4" ; f:source <https://en.wikipedia.org/wiki/Rutherford_scattering_experiments> .
+f:guldskud-5 a f:Card ; f:label "skud 5"@da ; f:figure "foil-card-5" ; f:source <https://en.wikipedia.org/wiki/Rutherford_scattering_experiments> .

@@ -81,9 +81,9 @@ f:nyt-stof a f:Concept ; f:label "Nyt stof eller samme stof?"@da ; f:subject f:K
 
 f:atomer a f:Concept ; f:label "Atomer"@da ; f:subject f:Kemi ;
   f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-2 ; f:gradeBand 6 ;
-  f:requires f:partikelmodel ;
-  f:related f:rent-stof ;
-  f:goal "Jeg kan forklare, at partikler er bygget af få slags atomer"@da .
+  f:requires f:partikelmodel, f:statisk-el ;
+  f:related f:rent-stof, f:naturmodeller ;
+  f:goal "Jeg kan tegne et atom med protoner, neutroner og elektroner"@da .
 
 f:syre-base a f:Concept ; f:label "Surt og basisk"@da ; f:subject f:Kemi ;
   f:strand f:kemi-strand-reaktioner ; f:stage f:kemi-stage-2 ; f:gradeBand 9 ;
@@ -107,8 +107,8 @@ f:mol a f:Concept ; f:label "Mol"@da ; f:subject f:Kemi ;
   f:goal "Jeg kan tælle atomer ved at veje dem og forklare, hvad 1 mol er"@da .
 
 f:molekyler a f:Concept ; f:label "Molekyler"@da ; f:subject f:Kemi ;
-  f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-3 ; f:gradeBand 6 ;
-  f:requires f:atomer ;
+  f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:elektronskaller ;
   f:goal "Jeg kan bygge vand, ilt og kuldioxid med kugler"@da .
 
 f:kemiske-symboler a f:Concept ; f:label "Kemiens alfabet"@da ; f:subject f:Kemi ;
@@ -116,15 +116,14 @@ f:kemiske-symboler a f:Concept ; f:label "Kemiens alfabet"@da ; f:subject f:Kemi
   f:requires f:grundstoffer, f:molekyler ;
   f:goal "Jeg kan læse og skrive formler som H₂O og CO₂"@da .
 
-f:atomets-opbygning a f:Concept ; f:label "Inde i atomet"@da ; f:subject f:Kemi ;
+f:atomets-opbygning a f:Concept ; f:label "Atomets kerne"@da ; f:subject f:Kemi ;
   f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-3 ; f:gradeBand 9 ;
-  f:requires f:atomer, f:statisk-el ;
-  f:related f:naturmodeller ;
-  f:goal "Jeg kan tegne et atom med protoner, neutroner og elektroner"@da .
+  f:requires f:atomer ;
+  f:goal "Jeg kan forudsige, om en kerne holder sammen"@da .
 
 f:elektronskaller a f:Concept ; f:label "Elektronskaller"@da ; f:subject f:Kemi ;
   f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-3 ; f:gradeBand 9 ;
-  f:requires f:atomets-opbygning ;
+  f:requires f:atomer ;
   f:goal "Jeg kan fordele elektronerne i de første 20 grundstoffer"@da .
 
 f:periodesystem a f:Concept ; f:label "Det periodiske system"@da ; f:subject f:Kemi ;
@@ -144,7 +143,7 @@ f:salte a f:Concept ; f:label "Salte"@da ; f:subject f:Kemi ;
 
 f:elektronparbinding a f:Concept ; f:label "Atomer, der deler elektroner"@da ; f:subject f:Kemi ;
   f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-3 ; f:gradeBand 9 ;
-  f:requires f:elektronskaller, f:molekyler ;
+  f:requires f:molekyler ;
   f:goal "Jeg kan tegne vand og metan med streger og prikker"@da .
 
 f:metaller a f:Concept ; f:label "Hvorfor metaller leder"@da ; f:subject f:Kemi ;
