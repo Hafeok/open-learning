@@ -484,12 +484,14 @@ html{zoom:var(--zoom)}
 .app-skill .f-pic{width:62px;height:62px}
 .app-skill .f-pic svg{width:100%;height:100%;color:var(--e)}
 .app-skill:is(.is-mastered,.is-known) .app-skill-tile{box-shadow:0 0 0 3px #fff}
-.app-skill.is-open .app-skill-tile{background:var(--t);border-color:var(--spoken);box-shadow:0 0 22px 7px color-mix(in srgb,var(--spoken) 65%,transparent)}
+/* What is next is a white tile with a play sign, so its glow is never taken for a subject that is yellow. */
+.app-skill.is-open .app-skill-tile{background:#fff;border-color:#fff;box-shadow:0 0 22px 7px color-mix(in srgb,var(--spoken) 65%,transparent)}
 .app-skill.is-later .app-skill-tile{background:#4a3b56;border:3px dashed #8c7f99}
 .app-skill.is-later .f-pic{filter:grayscale(1) brightness(1.8);opacity:.65}
 .app-skill.is-later>b{color:#c9bfd3;font-weight:400}
 .app-skill[aria-pressed=true] .app-skill-tile{outline:5px solid #fff;outline-offset:5px}
 .app-skill-badge{position:absolute;right:-14px;top:-14px;width:34px;height:34px;display:grid;place-items:center;border-radius:var(--radius-round);background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.app-skill-badge.is-next{background:var(--c);color:var(--on);border-color:#fff}
 .app-skill-badge.is-done{background:var(--correct);color:#fff;border-color:#fff}
 .app-skill-badge svg{width:22px;height:22px}
 .app-pips{display:flex;gap:3px;background:var(--sky);padding:2px 3px}
