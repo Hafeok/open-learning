@@ -1,8 +1,8 @@
 # Matematik til og med 9. klasse
 
-167 koncepter og 296 afhængigheder. Kilden er `matematik.ttl`. Denne fil er et kort over den.
+171 koncepter og 309 afhængigheder. Kilden er `matematik.ttl`. Denne fil er et kort over den.
 
-Tal og figurer herunder dækker de 121 koncepter fra skolens mål. De 46 koncepter uden for dem står i [Ud over skolens mål](#ud-over-skolens-mål).
+Tal og figurer herunder dækker de 122 koncepter fra skolens mål. De 49 koncepter uden for dem står i [Ud over skolens mål](#ud-over-skolens-mål).
 
 ## Helheden
 
@@ -667,6 +667,38 @@ flowchart BT
 | 4 | Kritisk blik på statistik | afsløre misvisende grafer og skelne sammenhæng fra årsag | Stikprøver, Sammenhæng mellem datasæt, Kvartiler og boksplot, Cirkeldiagram | 9 |
 | 5 | Sammensat sandsynlighed | beregne chancen for to seksere i træk | Udfald og sandsynlighed, Tælle kombinationer, Gange og dele med brøker | 9 |
 | 5 | Sandsynlighedsmodeller | bygge en model og afprøve den | Sammensat sandsynlighed, Teori mod forsøg | 9 |
+
+## Koblinger
+
+En kobling lærer ikke noget nyt fra sig. Den viser, hvad der bliver muligt, når kendte ting mødes (K1-K6 i `11-indholdsspecifikation.md`).
+
+```mermaid
+flowchart BT
+  pat[Potenser af ti] --> st([Store tal i hovedet])
+  d[Dele] --> st
+  g[Gange] --> st
+  gmt["Gange med 10, 100 og 1000"] --> sv([Smarte veje i gange])
+  pmg["Plus, minus og gange sammen"] --> sv
+  d --> sv
+  pot[Potenser] --> eg([Gange som i det gamle Egypten])
+  pog[Plus og gange sammen] --> eg
+  m[Minus] --> eg
+```
+
+| Kobling | Nemmere bliver | Eksempel |
+|---|---|---|
+| Smarte veje i gange | svære gangestykker i hovedet | 7 · 99 = 700 − 7 |
+| Store tal i hovedet | stykker med mange nuller | 3.000.000 · 20.000 = 6 · 10¹⁰ |
+| Gange som i det gamle Egypten | gange uden gangetabeller | 13 · 24 = 192 + 96 + 24 |
+
+Forslag til de næste, ikke lavet endnu:
+
+| Forslag | Sætter sammen |
+|---|---|
+| Hvor højt er træet? Mål det med din egen skygge | Forhold, Måle længde, Ubekendte |
+| Lav en ligning, som andre skal løse | Ligninger, Regnearternes rækkefølge, Dele i bidder |
+| Urets matematik (findes på kortet) | Dele med rest, Klokken og tid |
+| Fra milligram til megaton | Kilo, centi og milli, Potenser af ti, Måle vægt, Million, milliard, billion |
 
 ## Ud over skolens mål
 
