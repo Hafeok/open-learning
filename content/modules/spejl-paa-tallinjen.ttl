@@ -1,0 +1,127 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kobling: spejling og tallinjen sammen med plus, minus og dele.
+# Kontrol af facit: alle svar er regnet efter i et særskilt script.
+
+f:modul-spejl-paa-tallinjen a f:Module ;
+  f:teaches f:spejl-paa-tallinjen ;
+  f:question "Hvordan kan man lægge alle tal fra 1 til 100 sammen på et øjeblik?"@da ;
+  f:steps (
+    [ f:figure "flip-line" ;
+      f:text "Stil et spejl på tallinjen ved 10. {a:7} ligger 3 før spejlet. Så ligger dets {b:makker} 3 efter. Det er {b:13}. De to er spejltal."@da ]
+    [ f:figure "flip-find" ;
+      f:text "Find spejltallet til {a:4}. Fra 4 til spejlet er der 6. Gå 6 videre på den anden side. Så lander du på {b:16}."@da ]
+    [ f:figure "flip-sum" ;
+      f:text "Læg parrene sammen. {a:7} plus {b:13} er 20. {a:4} plus {b:16} er også 20. Når det ene tal bliver 1 mindre, bliver det andet 1 større. Derfor er summen altid 2 gange spejlets tal."@da ]
+    [ f:figure "flip-quick" ;
+      f:text "Det giver en genvej. Spejlet står ved 10, så summen er 20. Spejltallet til {a:4} er 20 minus 4. Du behøver ikke tælle."@da ]
+    [ f:figure "flip-middle" ;
+      f:text "Du kan også finde spejlet. {a:6} og {b:14} er 20 tilsammen. Spejlet står ved det halve, altså 10. Sådan finder du midten mellem to tal."@da ]
+    [ f:figure "flip-half" ;
+      f:text "Hvad er midt mellem {a:3} og {b:8}? Summen er 11, og den kan ikke deles i to hele tal. Spejlet står midt mellem 5 og 6. Et spejl må gerne stå mellem to streger."@da ]
+    [ f:figure "flip-turned" ;
+      f:text "1, 2, 3 bliver til 19, 18, 17. Rækkefølgen er vendt om. Det er det samme, der sker med b og d i et spejl. {a:Venstre} og {b:højre} bytter."@da ]
+    [ f:figure "flip-two" ;
+      f:text "Nu er der to spejle, ved 10 og ved 15. Spejl {a:7} i det første. Det giver 13. Spejl 13 i det andet. Det giver {b:17}. Tallet er rykket 10, og det er 2 gange afstanden mellem spejlene."@da ]
+    [ f:figure "flip-two-why" ;
+      f:text "Det sker for alle tal. 4 bliver til 16 og så til 14. Det er også 10 mere. Ét spejl vender rækkefølgen om. To spejle vender den tilbage igen, så tallene bare rykker."@da ]
+    [ f:figure "flip-times" ;
+      f:text "Gang spejltallene med hinanden. {a:9 gange 11} er 99. 8 gange 12 er 96. 7 gange 13 er 91. Der mangler 1, 4 og 9 op til 100. Det er 1 gange 1, 2 gange 2 og 3 gange 3."@da ]
+    [ f:figure "flip-hundred" ;
+      f:text "Nu til 1 til 100. {a:1} og {b:100} er 101. 2 og 99 er også 101. Der er 50 par. 50 gange 101 er 5050."@da ]
+    [ f:figure "flip-zero" ;
+      f:text "Hvad er spejltallet til 8, når spejlet står ved 3? Du skal 5 til venstre for 3, og der er kun 3 ned til 0. Der findes tal på den anden side af 0. De hedder negative tal, og dem lærer du senere."@da ]
+  ) ;
+  f:tasks (
+    f:spejl-paa-tallinjen-spejl-14
+    f:spejl-paa-tallinjen-spejl-80
+    f:spejl-paa-tallinjen-spejl-24
+    f:spejl-paa-tallinjen-find-spejlet
+    f:spejl-paa-tallinjen-sum-90
+    f:spejl-paa-tallinjen-orden
+    f:spejl-paa-tallinjen-to-spejle
+    f:spejl-paa-tallinjen-samme-spejl
+    f:spejl-paa-tallinjen-andet-spejl
+    f:spejl-paa-tallinjen-gange-94-106
+    f:spejl-paa-tallinjen-sum-1-9
+    f:spejl-paa-tallinjen-sum-1-20
+    f:spejl-paa-tallinjen-sum-1-1000
+  ) .
+
+f:spejl-paa-tallinjen-spejl-14 a f:NumberTask ; f:exercises f:spejl-paa-tallinjen ;
+  f:prompt "Spejlet står ved 10. Hvad er spejltallet til 14?"@da ;
+  f:answer 6 ;
+  f:hint "Hvor langt er der fra 14 til spejlet?"@da ;
+  f:because "14 ligger 4 efter spejlet. Så ligger spejltallet 4 før."@da .
+
+f:spejl-paa-tallinjen-spejl-80 a f:NumberTask ; f:exercises f:spejl-paa-tallinjen ;
+  f:prompt "Spejlet står ved 50. Hvad er spejltallet til 80?"@da ;
+  f:answer 20 ;
+  f:hint "Hvor langt er der fra 80 til spejlet?"@da ;
+  f:because "80 ligger 30 efter spejlet, og 20 ligger 30 før."@da .
+
+f:spejl-paa-tallinjen-spejl-24 a f:NumberTask ; f:exercises f:spejl-paa-tallinjen ;
+  f:prompt "Spejlet står ved 30. Hvad er spejltallet til 24?"@da ;
+  f:answer 36 ;
+  f:hint "Hvor langt er 24 fra spejlet?"@da ;
+  f:because "24 ligger 6 før. 30 plus 6 er 36."@da .
+
+f:spejl-paa-tallinjen-find-spejlet a f:NumberTask ; f:exercises f:spejl-paa-tallinjen ;
+  f:prompt "12 og 28 er spejltal. Hvor står spejlet?"@da ;
+  f:answer 20 ;
+  f:hint "Hvad er 12 plus 28?"@da ;
+  f:because "De er 40 tilsammen. Det halve er 20."@da .
+
+f:spejl-paa-tallinjen-sum-90 a f:NumberTask ; f:exercises f:spejl-paa-tallinjen ;
+  f:prompt "To tal er spejltal, og spejlet står ved 45. Det ene er 17. Hvad er det andet?"@da ;
+  f:answer 73 ;
+  f:hint "Hvad er summen af de to tal altid?"@da ;
+  f:because "Summen er 90. 90 minus 17 er 73."@da .
+
+f:spejl-paa-tallinjen-orden a f:OrderTask ; f:exercises f:spejl-paa-tallinjen ;
+  f:prompt "Spejlet står ved 10. Find spejltallet til hvert kort. Læg det kort først, der har det mindste spejltal."@da ;
+  f:order ( "19" "15" "12" "8" "4" ) ;
+  f:hint "Hvad sker der med rækkefølgen i et spejl?"@da ;
+  f:because "Spejltallene er 1, 5, 8, 12 og 16. Rækkefølgen er vendt om."@da .
+
+f:spejl-paa-tallinjen-to-spejle a f:NumberTask ; f:exercises f:spejl-paa-tallinjen ;
+  f:prompt "Spejl 3 i 10. Spejl så svaret i 20. Hvor lander du?"@da ;
+  f:answer 23 ;
+  f:hint "Find det første spejltal først."@da ;
+  f:because "3 bliver til 17, og 17 bliver til 23. Du er rykket 20, for der er 10 mellem spejlene."@da .
+
+f:spejl-paa-tallinjen-samme-spejl a f:NumberTask ; f:exercises f:spejl-paa-tallinjen ;
+  f:prompt "Spejl 8 i 10. Spejl så svaret i 10 én gang til. Hvor lander du?"@da ;
+  f:answer 8 ;
+  f:hint "Hvor går makkeren hen, når den bliver spejlet?"@da ;
+  f:because "8 bliver til 12, og 12 bliver til 8. Samme spejl to gange fører hjem igen."@da .
+
+f:spejl-paa-tallinjen-andet-spejl a f:NumberTask ; f:exercises f:spejl-paa-tallinjen ;
+  f:prompt "Du vil rykke alle tal 14 frem med to spejle. Det første spejl står ved 10. Hvor skal det andet stå?"@da ;
+  f:answer 17 ;
+  f:hint "Tallet rykker 2 gange afstanden mellem spejlene."@da ;
+  f:because "Det halve af 14 er 7. 10 plus 7 er 17."@da .
+
+f:spejl-paa-tallinjen-gange-94-106 a f:NumberTask ; f:exercises f:spejl-paa-tallinjen ;
+  f:prompt "94 og 106 er spejltal om 100. Hvor meget mindre end 100 gange 100 er 94 gange 106?"@da ;
+  f:answer 36 ;
+  f:hint "Hvor langt ligger de to tal fra spejlet? Kig på mønstret med 1, 4 og 9."@da ;
+  f:because "De ligger 6 fra spejlet. 6 gange 6 er 36."@da .
+
+f:spejl-paa-tallinjen-sum-1-9 a f:NumberTask ; f:exercises f:spejl-paa-tallinjen ;
+  f:prompt "Hvad er 1 plus 2 plus 3 og så videre helt op til 9?"@da ;
+  f:answer 45 ;
+  f:hint "5 står alene i midten. Hvad er 1 plus 9, og hvor mange par er der?"@da ;
+  f:because "Der er 4 par, der hver er 10, og så 5. Det er 45."@da .
+
+f:spejl-paa-tallinjen-sum-1-20 a f:NumberTask ; f:exercises f:spejl-paa-tallinjen ;
+  f:prompt "Hvad er 1 plus 2 plus 3 og så videre helt op til 20?"@da ;
+  f:answer 210 ;
+  f:hint "Hvad er 1 plus 20? Hvor mange par er der?"@da ;
+  f:because "Der er 10 par, der hver er 21. Det er 210."@da .
+
+f:spejl-paa-tallinjen-sum-1-1000 a f:NumberTask ; f:exercises f:spejl-paa-tallinjen ;
+  f:prompt "Hvad er 1 plus 2 plus 3 og så videre helt op til 1000?"@da ;
+  f:answer 500500 ;
+  f:hint "Hvert par er 1001. Hvor mange par er der?"@da ;
+  f:because "Der er 500 par. 500 gange 1001 er 500.500."@da .

@@ -1,0 +1,125 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kobling: at sortere data sammen med plus og gange.
+# Kontrol af facit: alle svar er regnet efter i et særskilt script, som tæller alle udfald. De 36 og 3600 slag på figurerne er lavet af en computer med tilfældige tal.
+
+f:modul-to-terninger a f:Module ;
+  f:teaches f:to-terninger ;
+  f:question "Hvorfor kommer 7 oftere end 12, når man slår med to terninger?"@da ;
+  f:steps (
+    [ f:figure "dice-sum" ;
+      f:text "Slå med {a:en orange} og {b:en blågrøn} terning. Læg øjnene sammen. Summen kan være alt fra 2 til 12. Men de 11 summer kommer ikke lige tit."@da ]
+    [ f:figure "dice-try" ;
+      f:text "En computer har slået 36 gange. Hver firkant er ét slag, og slagene er sorteret efter sum. Midten er fuld, og enderne er næsten tomme. Prøv selv med to terninger."@da ]
+    [ f:figure "dice-grid" ;
+      f:text "Hvor mange slag findes der? Den orange kan vise 6 tal. For hvert af dem kan den blågrønne også vise 6. Det er 6 rækker med 6, altså 36. De er alle lige lette at få."@da ]
+    [ f:figure "dice-seven" ;
+      f:text "Sortér nu de 36 slag efter sum. {a:Dem, der giver 7}, ligger på en skrå linje. Der er 6 af dem."@da ]
+    [ f:figure "dice-ends" ;
+      f:text "{a:2} kan kun laves på én måde, med to enere. {b:12} kan også kun laves på én måde, med to seksere. Derfor er de sjældne."@da ]
+    [ f:figure "dice-swap" ;
+      f:text "{a:2} og {b:5} er ikke det samme slag som {a:5} og {b:2}. Med to farver kan du se forskel. Begge giver 7, så de tæller som to måder."@da ]
+    [ f:figure "dice-stairs" ;
+      f:text "Læg måderne op som søjler. De går 1, 2, 3, 4, 5, {a:6} og så ned igen. Trappen er sit eget spejlbillede, med 7 i midten."@da ]
+    [ f:figure "dice-why" ;
+      f:text "Hvorfor lige 7? Slå {a:den orange} først. Lige meget hvad den viser, er der præcis ét tal på {b:den blågrønne}, der giver 7. Til 12 skal den orange være en sekser, ellers er det for sent."@da ]
+    [ f:figure "dice-memory" ;
+      f:text "7 kommer oftest, men ikke hver gang. Terningerne husker ikke, hvad du slog før. Selv efter ti slag uden 7 er chancen den samme i det næste."@da ]
+    [ f:figure "dice-many" ;
+      f:text "Slår du mange gange, begynder søjlerne at ligne trappen. Her er 3600 slag. Med få slag kan det se helt anderledes ud. Med mange bliver mønstret tydeligt."@da ]
+    [ f:figure "dice-times" ;
+      f:text "Hvad nu, hvis du ganger i stedet for at lægge sammen? Så er {a:6} og {b:12} de hyppigste. De kan laves på 4 måder hver. 7 kan slet ikke laves."@da ]
+  ) ;
+  f:tasks (
+    f:to-terninger-maader-4
+    f:to-terninger-maader-9
+    f:to-terninger-ens
+    f:to-terninger-orden
+    f:to-terninger-over-9
+    f:to-terninger-lige-sum
+    f:to-terninger-slag-360
+    f:to-terninger-terning-og-moent
+    f:to-terninger-tre-terninger
+    f:to-terninger-gange-12
+    f:to-terninger-fire-sider
+    f:to-terninger-forskel-1
+    f:to-terninger-tre-giver-4
+  ) .
+
+f:to-terninger-maader-4 a f:NumberTask ; f:exercises f:to-terninger ;
+  f:prompt "På hvor mange måder kan de to terninger give summen 4?"@da ;
+  f:answer 3 ;
+  f:hint "Hvad skal den blågrønne vise, når den orange viser 1? Og når den viser 2?"@da ;
+  f:because "1 og 3, 2 og 2, 3 og 1. Det er 3 måder."@da .
+
+f:to-terninger-maader-9 a f:NumberTask ; f:exercises f:to-terninger ;
+  f:prompt "På hvor mange måder kan de to terninger give summen 9?"@da ;
+  f:answer 4 ;
+  f:hint "Den orange kan ikke være 1 eller 2. Hvorfor ikke?"@da ;
+  f:because "3 og 6, 4 og 5, 5 og 4, 6 og 3. Det er 4 måder."@da .
+
+f:to-terninger-ens a f:NumberTask ; f:exercises f:to-terninger ;
+  f:prompt "Hvor mange af de 36 slag viser to ens tal?"@da ;
+  f:answer 6 ;
+  f:hint "Et af dem er to enere. Hvad er det næste?"@da ;
+  f:because "1 og 1, 2 og 2, og så videre til 6 og 6. Det er 6 slag."@da .
+
+f:to-terninger-orden a f:OrderTask ; f:exercises f:to-terninger ;
+  f:prompt "Læg den sum først, der kan laves på færrest måder."@da ;
+  f:order ( "12" "3" "10" "5" "8" "7" ) ;
+  f:hint "Kig på trappen i hovedet. Den topper ved 7."@da ;
+  f:because "De kan laves på 1, 2, 3, 4, 5 og 6 måder."@da .
+
+f:to-terninger-over-9 a f:NumberTask ; f:exercises f:to-terninger ;
+  f:prompt "Hvor mange af de 36 slag giver mere end 9?"@da ;
+  f:answer 6 ;
+  f:hint "Tæl måderne for 10, 11 og 12 hver for sig."@da ;
+  f:because "3 plus 2 plus 1 er 6."@da .
+
+f:to-terninger-lige-sum a f:NumberTask ; f:exercises f:to-terninger ;
+  f:prompt "Hvor mange af de 36 slag giver en af summerne 2, 4, 6, 8, 10 eller 12?"@da ;
+  f:answer 18 ;
+  f:hint "Læg måderne for de seks summer sammen."@da ;
+  f:because "1 plus 3 plus 5 plus 5 plus 3 plus 1 er 18. Det er præcis halvdelen."@da .
+
+f:to-terninger-slag-360 a f:NumberTask ; f:exercises f:to-terninger ;
+  f:prompt "Du slår 360 gange. Cirka hvor mange gange venter du at få 7?"@da ;
+  f:answer 60 ;
+  f:hint "Hvor mange gange 36 er der i 360?"@da ;
+  f:because "I 36 slag er der cirka 6 syvere. 10 gange 6 er 60."@da .
+
+f:to-terninger-terning-og-moent a f:NumberTask ; f:exercises f:to-terninger ;
+  f:prompt "Du slår med en terning og kaster en mønt. Hvor mange forskellige udfald er der?"@da ;
+  f:answer 12 ;
+  f:hint "For hvert tal på terningen kan mønten lande på to måder."@da ;
+  f:because "6 gange 2 er 12."@da .
+
+f:to-terninger-tre-terninger a f:NumberTask ; f:exercises f:to-terninger ;
+  f:prompt "Du slår med tre terninger i tre farver. Hvor mange forskellige slag findes der?"@da ;
+  f:answer 216 ;
+  f:hint "For hvert af de 36 slag kan den tredje terning vise 6 tal."@da ;
+  f:because "36 gange 6 er 216."@da .
+
+f:to-terninger-gange-12 a f:NumberTask ; f:exercises f:to-terninger ;
+  f:prompt "Du ganger de to terningers øjne med hinanden. På hvor mange måder kan du få 12?"@da ;
+  f:answer 4 ;
+  f:hint "Hvilke tal i 12 kan stå på en terning?"@da ;
+  f:because "2 og 6, 3 og 4, 4 og 3, 6 og 2. Det er 4 måder."@da .
+
+f:to-terninger-fire-sider a f:NumberTask ; f:exercises f:to-terninger ;
+  f:prompt "Der findes terninger med 4 sider, der viser 1, 2, 3 og 4. Du slår med to af dem. Hvilken sum kommer oftest?"@da ;
+  f:answer 5 ;
+  f:hint "Hvilken sum kan du altid nå, lige meget hvad den første viser?"@da ;
+  f:because "Viser den første 1, skal den anden vise 4. Der er altid ét tal, der passer til 5."@da .
+
+f:to-terninger-forskel-1 a f:NumberTask ; f:exercises f:to-terninger ;
+  f:prompt "Træk det mindste tal fra det største. Hvor mange af de 36 slag giver 1?"@da ;
+  f:answer 10 ;
+  f:hint "Tallene skal være naboer. Husk begge farver."@da ;
+  f:because "Der er 5 nabopar, fra 1 og 2 til 5 og 6. Hvert par kan vende på 2 måder. Det er 10."@da .
+
+f:to-terninger-tre-giver-4 a f:NumberTask ; f:exercises f:to-terninger ;
+  f:prompt "Du slår med tre terninger i tre farver. På hvor mange måder kan summen blive 4?"@da ;
+  f:answer 3 ;
+  f:hint "To af dem skal vise det samme tal."@da ;
+  f:because "Det er 1, 1 og 2. 2-tallet kan stå på hver af de tre terninger."@da .
