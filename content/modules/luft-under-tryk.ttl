@@ -8,6 +8,9 @@
 # - Alle regnestykker er regnet efter i et særskilt script. Sortering: kilden står på hvert kort som f:source.
 # - Cykeldæk 3-4 bar, racercykel 5-8 bar. Bildæk lidt over 2 bar er et almindeligt tal. Det rigtige står i bilen.
 # - Propan er flydende ved cirka 8 bar og 20 grader (Linde, datablad for propan).
+#
+# Halvkuglerne fra Magdeburg blev vist i 1654 og med heste i 1657 (https://en.wikipedia.org/wiki/Magdeburg_hemispheres). 1 bar svarer til cirka 1 kilo på hver kvadratcentimeter (https://lex.dk/lufttryk).
+# En fodbold er pumpet cirka 0,6 til 1,1 bar op over luften udenfor, altså cirka 2 bar i alt.
 
 f:modul-luft-under-tryk a f:Module ;
   f:teaches f:luft-under-tryk ;
@@ -19,10 +22,20 @@ f:modul-luft-under-tryk a f:Module ;
       f:text "Når du pumper, kommer der {a:flere partikler} ind på samme plads. Så er der flere stød. Trykket stiger, og dækket bliver hårdt nok til at bære en bil."@da ]
     [ f:figure "air-around-us" ;
       f:text "Luften omkring os trykker også. Det tryk er cirka 1 bar. Du mærker det ikke, for det trykker lige meget fra alle sider, og din krop trykker igen."@da ]
+    [ f:figure "press-column" ;
+      f:text "Hvor kommer den ene bar fra? Fra {a:luften over dig}. Den når mange kilometer op, og den vejer noget. Over en firkant så stor som en fingernegl står der cirka 1 kilo luft."@da ]
+    [ f:figure "press-straw" ;
+      f:text "Når du drikker med sugerør, suger du faktisk ikke saften op. Du tager luften ud af røret. Så trykker {a:luften udenfor} på saften i glasset, og {b:saften} bliver skubbet op til dig."@da ]
+    [ f:figure "press-magdeburg" ;
+      f:text "I 1657 satte Otto von Guericke to halvkugler sammen og pumpede luften ud. {b:16 heste} kunne ikke trække dem fra hinanden. Der var ingen lim. Det var kun {a:luften udenfor}, der trykkede dem sammen."@da ]
     [ f:figure "gauges" ;
       f:text "En måler på et dæk viser, hvor meget højere trykket er inde i dækket end udenfor. Et bildæk har lidt over 2 bar. En racercykel har cirka 7. Dens dæk er smalt, så der er kun lidt gummi til at bære."@da ]
     [ f:figure "half-space" ;
       f:text "Pres luften sammen, så den kun har den {a:halve plads}. Så rammer partiklerne siderne dobbelt så tit, og trykket bliver dobbelt så stort."@da ]
+    [ f:figure "press-curve" ;
+      f:text "Det bliver ved. Halv plads giver 2 bar, og en fjerdedel giver 4. Reglen hedder Boyles lov. Den er næsten helt præcis i en cykelpumpe. Ved meget store tryk passer den dårligere, for så fylder partiklerne selv noget."@da ]
+    [ f:figure "press-column" ;
+      f:text "Kør op ad et bjerg, eller flyv, og mærk dine ører. Der er mindre luft over dig, så trykket udenfor falder. Luften inde bag trommehinden trykker så udad. Når du synker eller gaber, slipper den ud, og det siger klik."@da ]
     [ f:figure "dive-tank" ;
       f:text "I en dykkers tank er der 200 bar. Tanken er ikke større end en rygsæk, men luften i den ville fylde cirka {a:12 badekar}, hvis den slap ud."@da ]
     [ f:figure "round-tank" ;
@@ -44,6 +57,9 @@ f:modul-luft-under-tryk a f:Module ;
     f:luft-under-tryk-dykker-tid
     f:luft-under-tryk-dybde
     f:luft-under-tryk-ballon
+    f:luft-under-tryk-en-ottendedel
+    f:luft-under-tryk-slippe-ud
+    f:luft-under-tryk-orden
   ) .
 
 f:luft-under-tryk-op-eller-ned a f:SortTask ; f:exercises f:luft-under-tryk ;
@@ -132,3 +148,21 @@ f:tryk-cykeldaek a f:Card ; f:label "cykeldæk"@da ; f:figure "thing-bike-tyre" 
 f:tryk-dykkertank a f:Card ; f:label "dykkertank"@da ; f:figure "thing-dive-tank" ; f:source <https://lex.dk/tryk_-_i_fysik> .
 f:tryk-flaske-med-laag a f:Card ; f:label "tom flaske"@da ; f:figure "thing-capped-bottle" ; f:source <https://lex.dk/tryk_-_i_fysik> .
 f:tryk-glas-med-laag a f:Card ; f:label "tomt glas"@da ; f:figure "thing-lidded-glass" ; f:source <https://lex.dk/tryk_-_i_fysik> .
+
+f:luft-under-tryk-en-ottendedel a f:NumberTask ; f:exercises f:luft-under-tryk ;
+  f:prompt "Luft ved 1 bar bliver presset sammen, så den kun fylder en ottendedel. Hvor mange bar bliver trykket?"@da ;
+  f:answer 8 ;
+  f:hint "Halv plads giver 2 gange så højt tryk. Hvad giver en ottendedel?"@da ;
+  f:because "Der er 8 gange så mange stød på siderne. Det bliver 8 bar."@da .
+
+f:luft-under-tryk-slippe-ud a f:NumberTask ; f:exercises f:luft-under-tryk ;
+  f:prompt "En ballon har 2 liter luft ved 1 bar. Den bliver taget med op på et bjerg, hvor trykket kun er halvt så stort. Hvor mange liter fylder luften i ballonen så, hvis gummiet er helt slapt?"@da ;
+  f:answer 4 ;
+  f:hint "Hvad sker der med pladsen, når der trykkes halvt så hårdt?"@da ;
+  f:because "Halvt tryk giver dobbelt plads. 2 gange 2 er 4 liter. Derfor bliver en chipspose tyk i et fly."@da .
+
+f:luft-under-tryk-orden a f:OrderTask ; f:exercises f:luft-under-tryk ;
+  f:prompt "Læg det laveste tryk først."@da ;
+  f:order ( "i rummet"@da "på et højt bjerg"@da "ved havet"@da "i en fodbold"@da "i en dykkertank"@da ) ;
+  f:hint "Hvor er der flest partikler, der støder?"@da ;
+  f:because "I rummet er der næsten 0 bar, på bjerget under 1, ved havet 1, i bolden cirka 2 og i tanken 200."@da .

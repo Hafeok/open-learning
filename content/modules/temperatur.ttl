@@ -6,6 +6,9 @@
 # - Svar er altid hele tal fra nul og op. Er det frost, spørges der om antal grader under nul.
 # - Sortering: et fakta. Kilden står på hvert kort som f:source.
 # Det absolutte nulpunkt er minus 273,15 grader. Vands frysepunkt og kogepunkt gælder ved almindeligt lufttryk.
+#
+# Rekorder: Vostok minus 89,2 og Death Valley 56,7, som nogle forskere tvivler på (https://en.wikipedia.org/wiki/List_of_weather_records). Danmark minus 31,2 i Hørsted 8. januar 1982 (https://en.wikipedia.org/wiki/1982_in_Denmark) og 37,0 den 27. juni 2026 (https://via.ritzau.dk/pressemeddelelse/15017689/varme-og-uvejr-ny-dansk-varmerekord-sat-i-bade-odum-og-beldringe).
+# Solen: https://lex.dk/Solen
 
 f:modul-temperatur a f:Module ;
   f:teaches f:temperatur ;
@@ -13,6 +16,8 @@ f:modul-temperatur a f:Module ;
   f:steps (
     [ f:figure "thermometer-20" ;
       f:text "Et termometer er en tallinje, der står op. {a:Søjlen} viser, hvor varmt det er. Her er det 20 grader."@da ]
+    [ f:figure "thermo-how" ;
+      f:text "Hvordan ved termometeret det? Der er væske i røret. {a:Varm væske} fylder lidt mere end {b:kold}. Røret er meget tyndt, så selv lidt mere væske stiger højt op."@da ]
     [ f:figure "thermometer-water" ;
       f:text "Skalaen hedder celsius efter svenskeren Anders Celsius. Den er lavet efter vand. Ved {b:0 grader} fryser vand, og ved {a:100 grader} koger det."@da ]
     [ f:figure "thermometer-below-zero" ;
@@ -21,8 +26,18 @@ f:modul-temperatur a f:Module ;
       f:text "Hvor langt er der fra minus 4 til 6? Gå først de {b:4 op til nul}. Gå så de {a:6 videre}. Det er 10 grader i alt."@da ]
     [ f:figure "thermometer-things" ;
       f:text "En fryser er cirka minus 18 grader. Et køleskab er cirka 5 grader. Din krop er cirka 37."@da ]
+    [ f:figure "thermo-records" ;
+      f:text "I Antarktis har man målt {b:minus 89 grader}. I en ørken i Amerika har man målt {a:57}. Danmark har haft {b:minus 31} i Thy i 1982 og {a:37} i 2026. Den slags rekorder kan blive slået."@da ]
+    [ f:figure "thermo-inside" ;
+      f:text "Hvad er temperatur egentlig? Alt er bygget af bittesmå dele, der bevæger sig. I noget {b:koldt} går det langsomt. I noget {a:varmt} går det hurtigt. Termometeret viser, hvor hurtigt."@da ]
     [ f:figure "thermometer-coldest" ;
       f:text "Der er en bund. Intet kan blive koldere end cirka {b:minus 273 grader}. Det kaldes det absolutte nulpunkt."@da ]
+    [ f:figure "thermo-inside" ;
+      f:text "Derfor er der en bund. Ved det absolutte nulpunkt er delene så stille, som de overhovedet kan blive. Der er ikke mere varme at tage væk. Ingen har nogensinde nået helt derned."@da ]
+    [ f:figure "thermo-hot" ;
+      f:text "Opad kender ingen en grænse. {a:Solens} overflade er cirka 5500 grader. Inde i midten er der cirka 15 millioner grader."@da ]
+    [ f:figure "thermo-fahrenheit" ;
+      f:text "I USA bruger de en anden skala. Den hedder fahrenheit. Vand fryser ved 32 og koger ved 212. Det er de samme temperaturer. De har bare fået andre tal. Så 90 grader i New York er en varm sommerdag."@da ]
   ) ;
   f:tasks (
     f:temperatur-aflaes-14
@@ -36,6 +51,9 @@ f:modul-temperatur a f:Module ;
     f:temperatur-timer
     f:temperatur-fryser-og-stue
     f:temperatur-krop-og-kogende
+    f:temperatur-danske-rekorder
+    f:temperatur-koldest-foerst
+    f:temperatur-to-skalaer
   ) .
 
 f:temperatur-aflaes-14 a f:NumberTask ; f:exercises f:temperatur ;
@@ -117,3 +135,21 @@ f:varmt-bad a f:Card ; f:label "badekar"@da ; f:figure "hot-bath" ; f:source <ht
 f:varmt-krop a f:Card ; f:label "krop"@da ; f:figure "hot-body" ; f:source <https://lex.dk/kropstemperatur> .
 f:varmt-ovn a f:Card ; f:label "bageovn"@da ; f:figure "hot-oven" ; f:source <https://lex.dk/temperatur_-_fysisk_begreb> .
 f:varmt-lava a f:Card ; f:label "lava"@da ; f:figure "hot-lava" ; f:source <https://lex.dk/lava> .
+
+f:temperatur-danske-rekorder a f:NumberTask ; f:exercises f:temperatur ;
+  f:prompt "Den koldeste dag i Danmark var der minus 31 grader. Den varmeste var der 37. Hvor mange grader er der imellem?"@da ;
+  f:answer 68 ;
+  f:hint "Gå først op til nul, og gå så videre."@da ;
+  f:because "Der er 31 grader op til nul og 37 videre. Det er 68 grader."@da .
+
+f:temperatur-koldest-foerst a f:OrderTask ; f:exercises f:temperatur ;
+  f:prompt "Læg det koldeste først."@da ;
+  f:order ( "det absolutte nulpunkt"@da "den koldeste dag i Antarktis"@da "en fryser"@da "is, der smelter"@da "din krop"@da "Solens overflade"@da ) ;
+  f:hint "Sæt dem på en lang tallinje. Hvem er længst nede under nul?"@da ;
+  f:because "De er cirka minus 273, minus 89, minus 18, 0, 37 og 5500 grader."@da .
+
+f:temperatur-to-skalaer a f:NumberTask ; f:exercises f:temperatur ;
+  f:prompt "I fahrenheit fryser vand ved 32 og koger ved 212. Hvor mange trin er der imellem?"@da ;
+  f:answer 180 ;
+  f:hint "Gå fra 32 op til 200, og gå så resten."@da ;
+  f:because "Fra 32 til 200 er der 168, og så 12 til. Det er 180 trin. I celsius er der 100 trin, så et trin i celsius er størst."@da .

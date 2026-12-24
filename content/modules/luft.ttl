@@ -6,6 +6,8 @@
 # - Vægt: tør luft vejer 1,29 gram pr. liter ved 0 grader (https://snl.no/luft) og cirka 1,2 ved 20 grader.
 #   En stue på 50 kubikmeter har derfor cirka 60 kilo luft. Bolden bliver tungere, fordi der bliver presset mere luft
 #   ind på næsten samme plads. En blød ballon ville ikke vise det, for den bliver også båret af luften omkring den.
+#
+# Luft er 78 procent kvælstof og 21 procent ilt: https://lex.dk/luft. Hammeren og fjeren på Månen, Apollo 15, 1971: https://en.wikipedia.org/wiki/Apollo_15
 
 f:modul-luft-er-noget a f:Module ;
   f:teaches f:luft-er-noget ;
@@ -13,16 +15,26 @@ f:modul-luft-er-noget a f:Module ;
   f:steps (
     [ f:figure "air-in-glass" ;
       f:text "Et tomt glas er ikke tomt. Det er fyldt med {a:luft}. Luften er der, selv om du ikke kan se den."@da ]
+    [ f:figure "air-hundred" ;
+      f:text "Hvad er luft så? Det er en blanding af gasser. Af 100 dele luft er {b:78 kvælstof} og {a:21 ilt}. Den sidste er flere slags gas. Det er ilten, din krop skal bruge, når du trækker vejret."@da ]
     [ f:figure "air-under-water" ;
       f:text "Vend glasset på hovedet, og tryk det lige ned i {b:vand}. Vandet kan næsten ikke komme ind, for {a:luften} er der allerede."@da ]
     [ f:figure "air-bubbles" ;
       f:text "Vip glasset lidt. Nu slipper {a:luften} ud som bobler, og {b:vandet} kommer ind. De bytter plads."@da ]
     [ f:figure "air-paper-dry" ;
       f:text "Prøv det selv. Klem et stykke papir fast i bunden af glasset, og tryk glasset lige ned i vand. Er papiret tørt bagefter?"@da ]
+    [ f:figure "air-wind" ;
+      f:text "Du kan mærke luften, når {a:den flytter sig}. Så hedder det vind. Vind kan bøje et træ og trække en møllevinge rundt. Vift med hånden, så laver du selv vind."@da ]
+    [ f:figure "air-parachute" ;
+      f:text "Når noget falder, skal det skubbe {a:luften} væk. En stor, let ting skal skubbe meget luft væk, så den daler langsomt. En sten er lille og tung, så luften bremser den kun lidt."@da ]
+    [ f:figure "air-parachute" ;
+      f:text "Hvad nu, hvis der ingen luft var? På Månen er der ingen. I 1971 slap en astronaut en hammer og en fjer på samme tid deroppe. De ramte jorden samtidig. Det er kun luften, der får fjer til at dale."@da ]
     [ f:figure "air-ball-heavier" ;
       f:text "Luft vejer også noget. Her er to ens bolde. Den ene er pumpet {a:hård}. Den har mere luft i sig, og derfor er den en lille smule tungere."@da ]
     [ f:figure "air-room" ;
       f:text "En liter luft vejer kun lidt over 1 gram. Men der er meget luft i en stue. Tilsammen vejer den omtrent lige så meget som en voksen."@da ]
+    [ f:figure "air-thinner" ;
+      f:text "Luften ligger tættest nede ved jorden, for {a:luften ovenover} trykker på den. Jo højere du kommer op, jo tyndere er den. På de højeste bjerge har mange ilt med på ryggen. Længere oppe er der næsten ingenting. Så er man i rummet."@da ]
   ) ;
   f:tasks (
     f:luft-er-noget-fyldt
@@ -34,6 +46,9 @@ f:modul-luft-er-noget a f:Module ;
     f:luft-er-noget-bytte-plads
     f:luft-er-noget-falde
     f:luft-er-noget-veje-bolden
+    f:luft-er-noget-hoejde
+    f:luft-er-noget-papir
+    f:luft-er-noget-maanen
   ) .
 
 f:luft-er-noget-fyldt a f:SortTask ; f:exercises f:luft-er-noget ;
@@ -119,3 +134,21 @@ f:ting-vandballon a f:Card ; f:label "vandballon"@da ; f:figure "thing-water-bal
 f:ting-glas-maelk a f:Card ; f:label "glas mælk"@da ; f:figure "thing-milk" ; f:source <https://lex.dk/tilstandsformer> .
 f:ting-sten a f:Card ; f:label "sten"@da ; f:figure "thing-stone" ; f:source <https://lex.dk/tilstandsformer> .
 f:ting-soem a f:Card ; f:label "søm"@da ; f:figure "thing-nail" ; f:source <https://lex.dk/tilstandsformer> .
+
+f:luft-er-noget-hoejde a f:OrderTask ; f:exercises f:luft-er-noget ;
+  f:prompt "Læg det sted først, hvor der er mest luft i en spand."@da ;
+  f:order ( "på stranden"@da "på toppen af et højt bjerg"@da "dér, hvor store fly flyver"@da "på Månen"@da ) ;
+  f:hint "Hvad sker der med luften, når man kommer højt op?"@da ;
+  f:because "Luften bliver tyndere og tyndere, jo højere man kommer. På Månen er der ingen."@da .
+
+f:luft-er-noget-papir a f:OrderTask ; f:exercises f:luft-er-noget ;
+  f:prompt "Du slipper fire stykker papir på samme tid. De er lige tunge. Læg det først, der lander først."@da ;
+  f:order ( "krøllet til en hård, lille kugle"@da "krøllet til en stor, løs kugle"@da "foldet på midten"@da "helt fladt"@da ) ;
+  f:hint "Hvilket papir skal skubbe mest luft væk?"@da ;
+  f:because "Papiret vejer det samme hver gang. Det er kun mængden af luft, det skal skubbe væk, der er ny."@da .
+
+f:luft-er-noget-maanen a f:NumberTask ; f:exercises f:luft-er-noget ;
+  f:prompt "På Månen slipper en astronaut en hammer, en fjer og et blad på samme tid fra samme højde. Hvor mange af dem rammer jorden samtidig?"@da ;
+  f:answer 3 ;
+  f:hint "Hvad er det, der plejer at bremse fjeren?"@da ;
+  f:because "Der er ingen luft til at bremse nogen af dem. Alle 3 lander samtidig."@da .

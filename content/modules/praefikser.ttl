@@ -3,6 +3,8 @@
 # Kontrol af facit: omregningerne er regnet efter i et script, og ormens længde er læst i svg-filen.
 # Kilo er 1000, centi er en hundrededel, milli er en tusindedel og mega er en million (https://lex.dk/SI-systemet).
 # Alle svar er hele tal, fordi decimaltal ikke er et krav. Kilosekund findes, men bruges næsten aldrig.
+#
+# Præfikserne: https://lex.dk/SI-systemet. Et hår er 50.000 til 100.000 nanometer tykt.
 
 f:modul-praefikser a f:Module ;
   f:teaches f:praefikser ;
@@ -16,6 +18,14 @@ f:modul-praefikser a f:Module ;
       f:text "Vil du fra en stor enhed til en lille, ganger du. Der skal flere til af de små. Vil du fra en lille til en stor, deler du."@da ]
     [ f:figure "prefix-any" ;
       f:text "De samme ord virker foran næsten alle enheder. {a:Milli} foran sekund er et millisekund. Der går 1000 af dem på et sekund."@da ]
+    [ f:figure "prefix-stairs" ;
+      f:text "Der er mange flere. Op fra {a:kilo} kommer {a:mega}, en million, og {a:giga}, tusind millioner. Ned fra {b:milli} kommer {b:mikro}, en milliontedel, og {b:nano}. Hvert trin på trappen er 1000 gange."@da ]
+    [ f:figure "prefix-nano" ;
+      f:text "Hvor lille er nano? En nanometer er en milliontedel af en millimeter. {a:Et hår} er cirka 80.000 nanometer tykt. De mindste dele i en computer er kun nogle få nanometer brede."@da ]
+    [ f:figure "prefix-letters" ;
+      f:text "Pas på bogstaverne. Et {b:lille m} foran er milli, og et {a:stort M} er mega. Det er 1000 millioner gange til forskel. Skriver man forkert på en medicin, kan det være livsfarligt."@da ]
+    [ f:figure "prefix-milli" ;
+      f:text "Centi og deci springer ud af trappen. {a:Centi} er en hundrededel, og deci er en tiendedel. En deciliter er en tiendedel liter. Dem bruger man mest i køkkenet og på linealen."@da ]
   ) ;
   f:tasks (
     f:praefikser-km-til-m
@@ -29,6 +39,11 @@ f:modul-praefikser a f:Module ;
     f:praefikser-millisekunder
     f:praefikser-km-til-cm
     f:praefikser-mega
+    f:praefikser-giga
+    f:praefikser-mikro
+    f:praefikser-deciliter
+    f:praefikser-trappen
+    f:praefikser-ris
   ) .
 
 f:praefikser-km-til-m a f:NumberTask ; f:exercises f:praefikser ;
@@ -97,3 +112,33 @@ f:praefikser-mega a f:NumberTask ; f:exercises f:praefikser ;
   f:answer 1000 ;
   f:hint "1 megameter er en million meter. Hvor mange tusinder er der i en million?"@da ;
   f:because "En million er tusind gange tusind. Det er 1000 kilometer."@da .
+
+f:praefikser-giga a f:NumberTask ; f:exercises f:praefikser ;
+  f:prompt "Giga er tusind gange så stort som mega. En film fylder 3 gigabyte. Hvor mange megabyte er det?"@da ;
+  f:answer 3000 ;
+  f:hint "Ét trin ned ad trappen er 1000 gange så mange."@da ;
+  f:because "3 gange 1000 er 3000 megabyte."@da .
+
+f:praefikser-mikro a f:NumberTask ; f:exercises f:praefikser ;
+  f:prompt "Der går 1000 mikrometer på 1 millimeter. Et støvkorn er 50 mikrometer. Hvor mange støvkorn skal der ligge på række for at nå 1 millimeter?"@da ;
+  f:answer 20 ;
+  f:hint "Hvor mange gange kan du tage 50 ud af 1000?"@da ;
+  f:because "1000 delt med 50 er 20 støvkorn."@da .
+
+f:praefikser-deciliter a f:NumberTask ; f:exercises f:praefikser ;
+  f:prompt "Der går 10 deciliter på 1 liter. Et glas rummer 2 deciliter. Hvor mange glas kan du fylde af 3 liter?"@da ;
+  f:answer 15 ;
+  f:hint "Hvor mange deciliter er 3 liter?"@da ;
+  f:because "3 gange 10 er 30 deciliter. 30 delt med 2 er 15 glas."@da .
+
+f:praefikser-trappen a f:OrderTask ; f:exercises f:praefikser ;
+  f:prompt "Læg den mindste først."@da ;
+  f:order ( "1 nanometer"@da "1 mikrometer"@da "1 millimeter"@da "1 centimeter"@da "1 megameter"@da ) ;
+  f:hint "Gå op ad trappen. Hvor ligger centi?"@da ;
+  f:because "Nano, mikro og milli er hver 1000 gange større end den før. En centimeter er 10 millimeter. En megameter er en million meter."@da .
+
+f:praefikser-ris a f:NumberTask ; f:exercises f:praefikser ;
+  f:prompt "En sæk ris vejer 2 kilogram. Til hver person skal der 50 gram. Hvor mange personer er der ris til?"@da ;
+  f:answer 40 ;
+  f:hint "Lav kilogram om til gram først. Hvor mange personer er der til 100 gram?"@da ;
+  f:because "2 kilogram er 2000 gram. 100 gram er til 2 personer, og der er 20 gange 100 gram. Det er 40."@da .

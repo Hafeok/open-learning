@@ -10,6 +10,9 @@
 # - De tre skåle er et kendt forsøg (John Locke 1690): https://fi.edu/node/3214
 # - Pattedyr og fugle holder selv varmen (https://lex.dk/homotermi). De fleste fisk og krebsdyr har næsten samme
 #   temperatur som vandet (https://lex.dk/poikiloterm). Tun og sværdfisk er undtagelser og er ikke med.
+#
+# Varme går af sig selv fra varmt til koldt: https://lex.dk/varme
+# Chili og mynte virker på de samme følere som varme og kulde (Nobelprisen i medicin 2021): https://www.nobelprize.org/prizes/medicine/2021/press-release/
 
 f:modul-varm-og-kold a f:Module ;
   f:teaches f:varm-og-kold ;
@@ -17,6 +20,10 @@ f:modul-varm-og-kold a f:Module ;
   f:steps (
     [ f:figure "cold-to-hot" ;
       f:text "Is er {b:koldt}. Vand fra hanen er varmere end is. Din krop er varmere end vandet, og te kan være endnu {a:varmere}. Man kan stille ting på række fra koldest til varmest."@da ]
+    [ f:figure "heat-flows" ;
+      f:text "Varme flytter sig altid fra det varme til det kolde. Læg {b:is} i saft. Isen sender ikke kulde ud. Det er {a:saftens varme}, der løber ind i isen. Kulde er bare, at der er mindre varme."@da ]
+    [ f:figure "heat-even" ;
+      f:text "En varm kop bliver kold helt af sig selv, for {a:varmen} løber ud i stuen. Når koppen og stuen er lige varme, stopper det. Koppen bliver aldrig koldere end stuen af at stå der."@da ]
     [ f:figure "hand-feels" ;
       f:text "Din hånd mærker forskellen. Er noget {b:koldere} end hånden, føles det koldt. Er det {a:varmere} end hånden, føles det varmt."@da ]
     [ f:figure "three-bowls" ;
@@ -27,8 +34,16 @@ f:modul-varm-og-kold a f:Module ;
       f:text "En ske af {b:metal} og en klods af {a:træ} har ligget i den samme stue. De er lige varme. Men metal tager hurtigt varmen fra din hånd, så metallet føles koldest."@da ]
     [ f:figure "warm-inside" ;
       f:text "Nogle dyr {a:laver selv varme}. En hval er varm indeni, også i iskoldt vand. En torsk er næsten lige så kold som {b:vandet}."@da ]
+    [ f:figure "hand-feels" ;
+      f:text "Hvordan mærker huden det? Der sidder bittesmå følere i den. Nogle melder {a:varmere}, og andre melder {b:koldere}. De melder mest, når noget ændrer sig. Derfor føles badevandet kun rigtig varmt i begyndelsen."@da ]
+    [ f:figure "heat-chili" ;
+      f:text "Din tunge kan også blive snydt. {a:Chili} føles brændende, og {b:mynte} føles kold. Men de er lige så varme som stuen. De har stoffer i sig, der tænder de samme følere, som varme og kulde gør."@da ]
     [ f:figure "hat-keeps-warm" ;
       f:text "Din krop laver også selv varme. En hue laver ingen varme. Den holder på {a:varmen fra kroppen}, så den ikke slipper væk."@da ]
+    [ f:figure "heat-rub" ;
+      f:text "Man kan også lave varme med bevægelse. {a:Gnid hænderne} hårdt mod hinanden, og tæl til tyve. De bliver varme. En hammer bliver også varm, når man slår mange gange."@da ]
+    [ f:figure "heat-sweat" ;
+      f:text "Bliver kroppen for varm, sveder du. Når {b:sveden} tørrer, tager den {a:varme} med sig væk fra huden. Slik på håndryggen, og pust. Kan du mærke det?"@da ]
   ) ;
   f:tasks (
     f:varm-og-kold-haanden
@@ -39,6 +54,9 @@ f:modul-varm-og-kold a f:Module ;
     f:varm-og-kold-lunkent-vand
     f:varm-og-kold-dyr-i-koldt-vand
     f:varm-og-kold-laver-selv-varme
+    f:varm-og-kold-hvilken-vej
+    f:varm-og-kold-kop-koeler-orden
+    f:varm-og-kold-tre-glas-orden
   ) .
 
 f:varm-og-kold-haanden a f:SortTask ; f:exercises f:varm-og-kold ;
@@ -149,3 +167,29 @@ f:laver-krop a f:Card ; f:label "krop"@da ; f:figure "hot-body" ; f:source <http
 f:laver-lys a f:Card ; f:label "tændt lys"@da ; f:figure "event-candle" ; f:source <https://lex.dk/flamme> .
 f:holder-dyne a f:Card ; f:label "dyne"@da ; f:figure "quilt" ; f:source <https://lex.dk/varmeisolering> .
 f:holder-hue a f:Card ; f:label "hue"@da ; f:figure "wool-hat" ; f:source <https://lex.dk/varmeisolering> .
+
+f:varm-og-kold-hvilken-vej a f:SortTask ; f:exercises f:varm-og-kold ;
+  f:prompt "Du holder om noget is, noget sne, en kop varm te og et varmt bad. Hvilken vej løber varmen?"@da ;
+  f:groups (
+    [ f:label "Ud af hånden"@da ; f:cards ( f:varme-is f:varme-sne ) ]
+    [ f:label "Ind i hånden"@da ; f:cards ( f:varme-te f:varme-bad ) ]
+  ) ;
+  f:hint "Varmen løber altid fra det varmeste til det koldeste. Hvad er varmest, hånden eller tingen?"@da ;
+  f:because "Hånden er varmere end is og sne, så varmen løber ud af den. Te og badevand er varmere end hånden, så dér løber varmen ind."@da .
+
+f:varm-og-kold-kop-koeler-orden a f:OrderTask ; f:exercises f:varm-og-kold ;
+  f:prompt "En kop te står på bordet hele dagen. Læg det, der sker, i rækkefølge."@da ;
+  f:order ( "teen koger"@da "teen er for varm at drikke"@da "teen er lige til at drikke"@da "teen er lige så varm som stuen"@da ) ;
+  f:hint "Varmen løber ud i stuen hele tiden. Hvornår stopper den?"@da ;
+  f:because "Teen giver varme til stuen, til de er lige varme. Så stopper det."@da .
+
+f:varm-og-kold-tre-glas-orden a f:OrderTask ; f:exercises f:varm-og-kold ;
+  f:prompt "Fire ens glas varmt vand står fire steder. Læg det glas først, der bliver koldt hurtigst."@da ;
+  f:order ( "ude i frostvejr"@da "i køleskabet"@da "i stuen"@da "i en varm sauna"@da ) ;
+  f:hint "Hvor er forskellen på vandet og stedet størst?"@da ;
+  f:because "Jo koldere stedet er, jo hurtigere løber varmen ud af vandet. I saunaen går det meget langsomt."@da .
+
+f:varme-is a f:Card ; f:label "is"@da ; f:figure "thing-ice" ; f:source <https://lex.dk/varme> .
+f:varme-sne a f:Card ; f:label "sne"@da ; f:figure "thing-snow" ; f:source <https://lex.dk/varme> .
+f:varme-te a f:Card ; f:label "varm te"@da ; f:figure "hot-tea" ; f:source <https://lex.dk/varme> .
+f:varme-bad a f:Card ; f:label "varmt bad"@da ; f:figure "hot-bath" ; f:source <https://lex.dk/varme> .

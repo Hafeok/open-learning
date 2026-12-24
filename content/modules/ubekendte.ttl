@@ -13,10 +13,20 @@ f:modul-ubekendte a f:Module ;
       f:text "Tag 3 klodser væk på begge sider. Så er der stadig balance. Nu står {a:posen} alene, og der ligger 7 på den anden side. Så er der 7 i posen."@da ]
     [ f:figure "unknown-with-numbers" ;
       f:text "Et tal, vi ikke kender endnu, hedder en {a:ubekendt}. Her er den tegnet som et spørgsmålstegn. Et tal plus 3 er 10."@da ]
+    [ f:figure "unknown-arrows" ;
+      f:text "Du kan finde tallet ved at gå baglæns. Er der lagt {b:2} til, så træk {a:2} fra. Er der ganget med {b:3}, så del med {a:3}. Begynd bagfra, ligesom når du tager sko og strømper af."@da ]
     [ f:figure "three-bags" ;
       f:text "Her er 3 ens poser. De vejer lige så meget som 12 klodser. Del de 12 klodser i 3 lige store bunker. Så er der 4 klodser til hver {a:pose}."@da ]
+    [ f:figure "three-bags" ;
+      f:text "Hvorfor må man gøre det på begge sider? Fordi siderne er lige store. Gør du det samme ved to lige store ting, er de stadig lige store. Gør du det kun på den ene side, tipper vægten."@da ]
     [ f:figure "unknown-checked" ;
       f:text "Du kan altid prøve efter. Sæt {a:4} ind i stedet for den ubekendte. 3 gange 4 er 12. Det passer."@da ]
+    [ f:figure "unknown-many" ;
+      f:text "Er der altid ét svar? Nej. Her er der to ubekendte. {a:Den ene} og {b:den anden} giver 6 tilsammen. Der er syv svar med hele tal. Man skal vide mere, før man kan vælge."@da ]
+    [ f:figure "unknown-none" ;
+      f:text "Nogle gange er der slet ikke noget svar. Et tal plus 5 er lig med tallet selv. Det kan aldrig passe. At sige, at der ikke er noget svar, er også et rigtigt svar."@da ]
+    [ f:figure "unknown-with-numbers" ;
+      f:text "En ubekendt er ikke et mystisk tal. Det har hele tiden været der. Det er kun dig, der ikke ved det endnu. En detektiv gør det samme: bruger det, man ved, til at finde det, man ikke ved."@da ]
   ) ;
   f:tasks (
     f:ubekendte-pose-og-seks
@@ -31,6 +41,9 @@ f:modul-ubekendte a f:Module ;
     f:ubekendte-sig-selv
     f:ubekendte-tre-i-traek
     f:ubekendte-hundrede
+    f:ubekendte-baglaens
+    f:ubekendte-hvor-mange-svar
+    f:ubekendte-to-spor
   ) .
 
 f:ubekendte-pose-og-seks a f:NumberTask ; f:exercises f:ubekendte ;
@@ -115,3 +128,21 @@ f:ubekendte-hundrede a f:NumberTask ; f:exercises f:ubekendte ;
   f:answer 20 ;
   f:hint "Del 100 i 5 lige store bunker."@da ;
   f:because "100 delt med 5 er 20. Prøv efter: 5 gange 20 er 100."@da .
+
+f:ubekendte-baglaens a f:NumberTask ; f:exercises f:ubekendte ;
+  f:prompt "Jeg tænker på et tal. Jeg ganger det med 4 og trækker 3 fra. Så får jeg 25. Hvilket tal tænker jeg på?"@da ;
+  f:answer 7 ;
+  f:hint "Gå baglæns. Hvad skal du gøre først for at komme tilbage?"@da ;
+  f:because "25 plus 3 er 28, og 28 delt med 4 er 7. Prøv efter: 7 gange 4 er 28, minus 3 er 25."@da .
+
+f:ubekendte-hvor-mange-svar a f:NumberTask ; f:exercises f:ubekendte ;
+  f:prompt "To hele tal lagt sammen giver 4. Rækkefølgen tæller med, og 0 er tilladt. Hvor mange svar er der?"@da ;
+  f:answer 5 ;
+  f:hint "Begynd med 0 plus noget. Skriv alle par ned i rækkefølge."@da ;
+  f:because "0 og 4, 1 og 3, 2 og 2, 3 og 1, 4 og 0. Det er 5."@da .
+
+f:ubekendte-to-spor a f:NumberTask ; f:exercises f:ubekendte ;
+  f:prompt "To tal er 10 tilsammen. Det ene er 4 større end det andet. Hvad er det største?"@da ;
+  f:answer 7 ;
+  f:hint "Prøv par, der giver 10. Hvor langt er der imellem dem?"@da ;
+  f:because "7 og 3 er 10, og 7 er 4 større end 3. To spor var nok til at finde ét svar."@da .

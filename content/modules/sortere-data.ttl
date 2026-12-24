@@ -13,12 +13,22 @@ f:modul-sortere-data a f:Module ;
       f:text "Du kan sortere efter form. Så får du {a:runde} og {b:firkantede}."@da ]
     [ f:figure "data-by-holes" ;
       f:text "Du kan også sortere de samme knapper efter huller. Så bliver grupperne nogle andre: {a:2 huller} og {b:4 huller}."@da ]
+    [ f:figure "data-both" ;
+      f:text "Du kan sortere efter to ting på én gang. Lav et skema med fire felter. {a:Runde} øverst og {b:firkantede} nederst. 2 huller til venstre og 4 til højre. Nu har hver knap præcis én plads."@da ]
     [ f:figure "data-counted" ;
       f:text "Hver knap skal ligge i præcis én gruppe. Tæl så hver gruppe: {a:8 runde} og {b:5 firkantede}."@da ]
+    [ f:figure "data-counted" ;
+      f:text "Hvad med noget, der ikke passer i nogen gruppe? Så laver du en gruppe, der hedder andet. Er der meget i den, har du nok valgt forkerte grupper. Tæl til sidst alle grupper sammen. Det skal give det samme som bunken."@da ]
     [ f:figure "data-tally" ;
       f:text "Biler kører væk, mens du tæller. Sæt en streg for hver bil. {a:Den femte streg} går på tværs."@da ]
     [ f:figure "data-tally-17" ;
       f:text "Nu kan du tælle bagefter. Tæl bundterne: {a:5, 10, 15}. Tæl så resten: {b:16, 17}. Der kom 17 biler."@da ]
+    [ f:figure "data-bars" ;
+      f:text "Stil det, du har talt, op i {a:søjler}. Så kan du se svaret uden at læse tallene. Der er flest hunde og færrest fisk. Søjlerne skal være lige brede, ellers snyder de øjet."@da ]
+    [ f:figure "data-asked" ;
+      f:text "Pas på, hvem du spørger. Spørger du kun børn på en fodboldbane, hvad de bedst kan lide, siger næsten alle fodbold. Du har talt rigtigt, men svaret gælder ikke for alle børn."@da ]
+    [ f:figure "data-pile" ;
+      f:text "Begynd altid med et spørgsmål. Hvad vil du vide? Så ved du, hvad du skal sortere efter. En læge, en butik og en fuglekender sorterer den samme verden på hver sin måde."@da ]
   ) ;
   f:tasks (
     f:sortere-data-firkantede
@@ -33,6 +43,9 @@ f:modul-sortere-data a f:Module ;
     f:sortere-data-abrakadabra
     f:sortere-data-hverken-eller
     f:sortere-data-mississippi
+    f:sortere-data-skema
+    f:sortere-data-bundter
+    f:sortere-data-glemt
   ) .
 
 f:sortere-data-firkantede a f:NumberTask ; f:exercises f:sortere-data ;
@@ -121,3 +134,22 @@ f:sortere-data-mississippi a f:NumberTask ; f:exercises f:sortere-data ;
   f:answer 4 ;
   f:hint "Lav en gruppe for hvert bogstav. Tæl grupperne, ikke bogstaverne."@da ;
   f:because "Der er grupperne m, i, s og p. Det er 4."@da .
+
+f:sortere-data-skema a f:NumberTask ; f:exercises f:sortere-data ;
+  f:figure "data-both" ;
+  f:prompt "Se på skemaet. Hvor mange knapper har 2 huller?"@da ;
+  f:answer 4 ;
+  f:hint "Find den rigtige side af skemaet. Tag både de øverste og de nederste med."@da ;
+  f:because "Der er 3 runde og 1 firkantet. Det er 4."@da .
+
+f:sortere-data-bundter a f:NumberTask ; f:exercises f:sortere-data ;
+  f:prompt "Du har sat streger for biler. Der er 6 hele bundter med 5 og 3 streger til sidst. Hvor mange biler er det?"@da ;
+  f:answer 33 ;
+  f:hint "Tæl 5 ad gangen for hvert bundt."@da ;
+  f:because "5, 10, 15, 20, 25, 30. Og så 31, 32, 33."@da .
+
+f:sortere-data-glemt a f:NumberTask ; f:exercises f:sortere-data ;
+  f:prompt "Der er 20 børn i en klasse. 8 kan bedst lide hunde, 6 kan bedst lide katte, og 3 kan bedst lide fisk. Resten er i gruppen andet. Hvor mange er det?"@da ;
+  f:answer 3 ;
+  f:hint "Tæl videre fra 8. Først 6 mere, så 3 mere. Hvor langt er der op til 20?"@da ;
+  f:because "8 og 6 er 14, og 3 mere er 17. 18, 19, 20: der er 3 i gruppen andet."@da .
