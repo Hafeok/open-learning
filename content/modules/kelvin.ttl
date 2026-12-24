@@ -1,0 +1,93 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: hvert stykke er regnet efter i et script med 273. Den nøjagtige forskel er 273,15 (https://lex.dk/kelvin).
+# Børnene bruger 273, og det siges i forklaringen. Svarene er de samme, når man runder af.
+# Flydende kvælstof koger ved 77 kelvin. Rummet langt fra stjerner er 2,7 kelvin, her "cirka 3".
+
+f:modul-kelvin a f:Module ;
+  f:teaches f:kelvin ;
+  f:question "Findes der en temperaturskala helt uden minus?"@da ;
+  f:steps (
+    [ f:figure "kelvin-zero-where" ;
+      f:text "I {b:celsius} er nul der, hvor vand fryser. Men det kan blive meget koldere. Den koldeste temperatur, der findes, er cirka minus 273 grader."@da ]
+    [ f:figure "kelvin-two-scales" ;
+      f:text "{a:Kelvin} begynder ved det koldeste. Der er nul. Derfor er der ingen minus i kelvin."@da ]
+    [ f:figure "kelvin-same-step" ;
+      f:text "Trinnene er lige store. Bliver det 10 grader varmere i {b:celsius}, bliver det også 10 varmere i {a:kelvin}. Kun begyndelsen er flyttet."@da ]
+    [ f:figure "kelvin-plus-273" ;
+      f:text "Fra {b:celsius} til {a:kelvin} lægger du 273 til. 20 grader celsius er 293 kelvin. Vil du den anden vej, trækker du 273 fra."@da ]
+    [ f:figure "kelvin-cold-space" ;
+      f:text "Man siger ikke grader om kelvin. Man siger bare 293 kelvin og skriver K. Langt ude i rummet er der cirka 3 kelvin."@da ]
+  ) ;
+  f:tasks (
+    f:kelvin-is
+    f:kelvin-koldest
+    f:kelvin-kogende
+    f:kelvin-sommerdag
+    f:kelvin-forskel
+    f:kelvin-fryser
+    f:kelvin-tilbage
+    f:kelvin-koldest-foerst
+    f:kelvin-under-nul
+    f:kelvin-kvaelstof
+  ) .
+
+f:kelvin-is a f:NumberTask ; f:exercises f:kelvin ;
+  f:prompt "Vand fryser ved 0 grader celsius. Hvor mange kelvin er det?"@da ;
+  f:answer 273 ;
+  f:hint "Læg 273 til."@da ;
+  f:because "0 plus 273 er 273 kelvin."@da .
+
+f:kelvin-koldest a f:NumberTask ; f:exercises f:kelvin ;
+  f:prompt "Hvor mange kelvin er den koldeste temperatur, der findes?"@da ;
+  f:answer 0 ;
+  f:hint "Hvor begynder kelvin?"@da ;
+  f:because "Kelvin begynder ved det koldeste. Det er 0 kelvin."@da .
+
+f:kelvin-kogende a f:NumberTask ; f:exercises f:kelvin ;
+  f:prompt "Vand koger ved 100 grader celsius. Hvor mange kelvin er det?"@da ;
+  f:answer 373 ;
+  f:hint "Læg 273 til 100."@da ;
+  f:because "100 plus 273 er 373 kelvin."@da .
+
+f:kelvin-sommerdag a f:NumberTask ; f:exercises f:kelvin ;
+  f:prompt "En varm sommerdag er 27 grader celsius. Hvor mange kelvin er det?"@da ;
+  f:answer 300 ;
+  f:hint "Læg 273 til."@da ;
+  f:because "27 plus 273 er 300 kelvin."@da .
+
+f:kelvin-forskel a f:NumberTask ; f:exercises f:kelvin ;
+  f:prompt "Badevandet er 15 grader celsius. Det bliver varmet op til 40 grader. Hvor mange kelvin varmere er det blevet?"@da ;
+  f:answer 25 ;
+  f:hint "Trinnene er lige store på de to skalaer."@da ;
+  f:because "Fra 15 til 40 er der 25 trin. Det er 25 i både celsius og kelvin."@da .
+
+f:kelvin-fryser a f:NumberTask ; f:exercises f:kelvin ;
+  f:prompt "I en fryser er der 250 kelvin. Hvor mange grader under nul er det i celsius?"@da ;
+  f:answer 23 ;
+  f:hint "Vand fryser ved 273 kelvin. Hvor langt er der derned?"@da ;
+  f:because "273 minus 250 er 23. Det er minus 23 grader celsius."@da .
+
+f:kelvin-tilbage a f:NumberTask ; f:exercises f:kelvin ;
+  f:prompt "En lampe er 310 kelvin varm. Hvor mange grader celsius er det?"@da ;
+  f:answer 37 ;
+  f:hint "Nu skal du den anden vej. Træk 273 fra."@da ;
+  f:because "310 minus 273 er 37 grader. Det er lige så varmt som din krop."@da .
+
+f:kelvin-koldest-foerst a f:OrderTask ; f:exercises f:kelvin ;
+  f:prompt "Pas på, her er både kelvin og grader celsius. Læg det koldeste først."@da ;
+  f:order ( "0 kelvin" "200 kelvin" "0 grader celsius" "300 kelvin" "100 grader celsius" ) ;
+  f:hint "Lav det hele om til kelvin."@da ;
+  f:because "0 grader celsius er 273 kelvin, og 100 grader celsius er 373 kelvin. Rækkefølgen er 0, 200, 273, 300 og 373."@da .
+
+f:kelvin-under-nul a f:NumberTask ; f:exercises f:kelvin ;
+  f:prompt "I en meget kold fryser er der minus 73 grader celsius. Hvor mange kelvin er det?"@da ;
+  f:answer 200 ;
+  f:hint "Begynd ved 273, og gå 73 ned."@da ;
+  f:because "273 minus 73 er 200 kelvin."@da .
+
+f:kelvin-kvaelstof a f:NumberTask ; f:exercises f:kelvin ;
+  f:prompt "Flydende kvælstof er 77 kelvin. Hvor mange grader under nul er det i celsius?"@da ;
+  f:answer 196 ;
+  f:hint "Hvor langt er der fra 77 op til 273?"@da ;
+  f:because "273 minus 77 er 196. Det er minus 196 grader celsius."@da .

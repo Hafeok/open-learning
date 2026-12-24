@@ -1,0 +1,157 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit:
+# - MirrorTask: spejlbilledet regnes ud af figuren (MirrorBoard.ImageCells). Hver plade er også set igennem som billede.
+# - Spejlvendte ord: tegningen er ordet selv, vendt om med en transform i svg-filen.
+# - Foldninger: rektangel 2, kvadrat 4, ligesidet trekant 3, S 0. Regnet efter ved at spejle hjørnerne i hver
+#   mulig akse gennem midten og se, om de falder oven i hinanden.
+
+f:modul-spejling a f:Module ;
+  f:teaches f:spejling ;
+  f:question "Hvorfor bliver b til d i et spejl?"@da ;
+  f:steps (
+    [ f:figure "mirror-b-and-d" ;
+      f:text "Her står et {a:b} ved et spejl. Inde i spejlet er det blevet til et {b:d}."@da ]
+    [ f:figure "mirror-distance" ;
+      f:text "Hver {a:prik} har en {b:makker} i spejlet. De to er altid lige langt fra spejlet."@da ]
+    [ f:cells ( "#..." "#..." "###." "#.#." "###." ) ; f:side "right" ;
+      f:text "Prøv spejlet. Tryk på et felt, og hold øje med den anden side."@da ]
+    [ f:figure "mirror-b-and-d" ;
+      f:text "Maven på {a:b} er tæt på spejlet. Det er den også inde i spejlet. Derfor vender maven den anden vej, og så er det et {b:d}."@da ]
+    [ f:figure "mirror-lake" ;
+      f:text "Et spejl kan også ligge ned, som vandet i en sø. Så bytter op og ned plads."@da ]
+    [ f:figure "mirror-butterfly" ;
+      f:text "En sommerfugl har sit spejlbillede på sig selv. Fold den på midten, og de to halvdele passer sammen. Folden hedder en symmetriakse."@da ]
+    [ f:figure "mirror-h-two-ways" ;
+      f:text "Et stort H kan foldes på to måder, så halvdelene passer. Det har to symmetriakser."@da ]
+    [ f:figure "mirror-by-paper" ;
+      f:text "Skriv TUT på et stykke papir, og skriv dit navn nedenunder. Stil et rigtigt spejl ved siden af. Hvad sker der med de to ord?"@da ]
+  ) ;
+  f:tasks (
+    f:spejling-trappe
+    f:spejling-b
+    f:spejling-ord-bil
+    f:spejling-langt-fra
+    f:spejling-sommerfugl
+    f:spejling-pil
+    f:spejling-fold-rektangel
+    f:spejling-baad
+    f:spejling-ord-bus
+    f:spejling-to
+    f:spejling-b-ned
+    f:spejling-fold-kvadrat
+    f:spejling-ord-mus
+    f:spejling-syv
+    f:spejling-fold-trekant
+    f:spejling-ord-ged
+    f:spejling-fold-s
+    f:spejling-svaer
+  ) .
+
+f:spejling-trappe a f:MirrorTask ; f:exercises f:spejling ;
+  f:prompt "Her er en trappe ved et spejl. Lav spejlbilledet på den anden side."@da ;
+  f:cells ( "#..." "##.." "###." "####" ) ; f:side "right" ;
+  f:hint "Tag en række ad gangen. Tæl, hvor langt der er til spejlet."@da ;
+  f:because "Den ene trappe går op mod venstre, og den anden går op mod højre."@da .
+
+f:spejling-b a f:MirrorTask ; f:exercises f:spejling ;
+  f:prompt "Her er et b. Lav det, man ser i spejlet."@da ;
+  f:cells ( "#.." "#.." "###" "#.#" "###" ) ; f:side "right" ;
+  f:hint "Den lange streg er længst væk fra spejlet. Det skal den også være på den anden side."@da ;
+  f:because "Du har lavet et d. Et b og et d er hinandens spejlbilleder."@da .
+
+f:spejling-langt-fra a f:MirrorTask ; f:exercises f:spejling ;
+  f:prompt "Den her figur står langt fra spejlet. Hvor er dens spejlbillede?"@da ;
+  f:cells ( "##.." "#..." "##.." "#..." ) ; f:side "right" ;
+  f:hint "Tæl de tomme felter mellem figuren og spejlet. Der skal være lige så mange på den anden side."@da ;
+  f:because "Når figuren er langt fra spejlet, er spejlbilledet det også."@da .
+
+f:spejling-sommerfugl a f:MirrorTask ; f:exercises f:spejling ;
+  f:prompt "Her er en halv sommerfugl. Lav den anden halvdel."@da ;
+  f:cells ( "..#." "##.#" "####" ".###" "##.#" ) ; f:side "right" ;
+  f:hint "Hvis du foldede den ved spejlet, skulle felterne lande oven på hinanden."@da ;
+  f:because "Nu er sommerfuglen hel, og spejlet står på dens symmetriakse."@da .
+
+f:spejling-pil a f:MirrorTask ; f:exercises f:spejling ;
+  f:prompt "Den her pil peger væk fra spejlet. Lav dens spejlbillede."@da ;
+  f:cells ( ".#.." "..#." "####" "..#." ".#.." ) ; f:side "left" ;
+  f:hint "Hvor er spidsen? Er den tæt på spejlet eller langt fra det?"@da ;
+  f:because "Spejlbilledet peger også væk fra spejlet. Derfor peger de to pile hver sin vej."@da .
+
+f:spejling-to a f:MirrorTask ; f:exercises f:spejling ;
+  f:prompt "Her er et 2-tal. Hvad bliver det til i spejlet?"@da ;
+  f:cells ( "###" "..#" "###" "#.." "###" ) ; f:side "right" ;
+  f:hint "Tag de korte rækker først. Hvilken af dem har et felt lige ved spejlet?"@da ;
+  f:because "Når et 2-tal er lavet af firkanter, ligner spejlbilledet et 5-tal."@da .
+
+f:spejling-baad a f:MirrorTask ; f:exercises f:spejling ;
+  f:prompt "Her er en båd på blankt vand. Vandet er et spejl, der ligger ned. Lav spejlbilledet."@da ;
+  f:cells ( "..#.." "..##." "#####" ".###." ) ; f:side "down" ;
+  f:hint "Bunden af båden er tættest på vandet. Begynd med den."@da ;
+  f:because "Båden står på hovedet i vandet, men sejlet er stadig i den samme side."@da .
+
+f:spejling-b-ned a f:MirrorTask ; f:exercises f:spejling ;
+  f:prompt "Her er et b igen. Nu ligger spejlet ned. Hvilket bogstav bliver det til?"@da ;
+  f:cells ( "#.." "###" "#.#" "###" ) ; f:side "down" ;
+  f:hint "Maven er tættest på spejlet. Den lange streg er i samme side som før."@da ;
+  f:because "Du har lavet et p. Med et spejl, der ligger ned, bliver b til p."@da .
+
+f:spejling-syv a f:MirrorTask ; f:exercises f:spejling ;
+  f:prompt "Nu ligger figuren under spejlet. Lav spejlbilledet ovenover."@da ;
+  f:cells ( "####" "...#" "..#." "..#." ) ; f:side "up" ;
+  f:hint "Den lange række er helt oppe ved spejlet. Hvor er den så i spejlbilledet?"@da ;
+  f:because "Den øverste række ligger ved spejlet. I spejlbilledet er den nederst."@da .
+
+f:spejling-svaer a f:MirrorTask ; f:exercises f:spejling ;
+  f:prompt "Den her figur ligner ikke noget. Kan du alligevel lave spejlbilledet?"@da ;
+  f:cells ( "#.#." "..##" "##.." "#..#" ".##." "#..." ) ; f:side "right" ;
+  f:hint "Tag en række ad gangen, og begynd helt inde ved spejlet."@da ;
+  f:because "Et spejl virker på alle figurer. Hvert felt har en makker lige langt fra spejlet."@da .
+
+f:spejling-ord-bil a f:BuildWordTask ; f:exercises f:spejling ;
+  f:prompt "Her er et ord, som det ser ud i et spejl. Hvad stod der på papiret? Læg bogstaverne."@da ;
+  f:figure "mirrored-car" ; f:word "bil" ; f:parts ( "b" "i" "l" ) ; f:distractors ( "d" ) ;
+  f:hint "Spejlet har byttet om på siderne. Det første bogstav er helt til højre, og hvert bogstav er også vendt om."@da ;
+  f:because "Der stod bil. I spejlet ligner det næsten ordet lid."@da .
+
+f:spejling-ord-bus a f:BuildWordTask ; f:exercises f:spejling ;
+  f:prompt "Hvad stod der, før ordet blev spejlvendt? Læg bogstaverne."@da ;
+  f:figure "mirrored-bus" ; f:word "bus" ; f:parts ( "b" "u" "s" ) ; f:distractors ( "d" ) ;
+  f:hint "Begynd fra højre. Hvilket bogstav ser sådan ud i et spejl?"@da ;
+  f:because "Der stod bus. Et b ser ud som et d i spejlet."@da .
+
+f:spejling-ord-mus a f:BuildWordTask ; f:exercises f:spejling ;
+  f:prompt "Hvad stod der, før ordet blev spejlvendt? Læg bogstaverne."@da ;
+  f:figure "mirrored-mouse" ; f:word "mus" ; f:parts ( "m" "u" "s" ) ; f:distractors ( "n" ) ;
+  f:hint "To af bogstaverne ligner næsten sig selv i spejlet. Rækkefølgen er stadig vendt om."@da ;
+  f:because "Der stod mus. I spejlet kommer det sidste bogstav først."@da .
+
+f:spejling-ord-ged a f:BuildWordTask ; f:exercises f:spejling ;
+  f:prompt "Hvad stod der, før ordet blev spejlvendt? Læg bogstaverne."@da ;
+  f:figure "mirrored-goat" ; f:word "ged" ; f:parts ( "g" "e" "d" ) ; f:distractors ( "b" ) ;
+  f:hint "Det, der ligner et b, er ikke et b. Hvad bliver til b i et spejl?"@da ;
+  f:because "Der stod ged. Et d ser ud som et b i spejlet."@da .
+
+f:spejling-fold-rektangel a f:NumberTask ; f:exercises f:spejling ;
+  f:prompt "På hvor mange måder kan rektanglet foldes, så de to halvdele passer præcis oven på hinanden?"@da ;
+  f:figure "fold-rectangle" ; f:answer 2 ;
+  f:hint "Fold et stykke papir på langs og på tværs. Prøv også fra hjørne til hjørne, og se godt efter."@da ;
+  f:because "Et rektangel har to symmetriakser. Fra hjørne til hjørne stikker papiret ud."@da .
+
+f:spejling-fold-kvadrat a f:NumberTask ; f:exercises f:spejling ;
+  f:prompt "Alle siderne i et kvadrat er lige lange. På hvor mange måder kan det foldes, så de to halvdele passer præcis?"@da ;
+  f:figure "fold-square" ; f:answer 4 ;
+  f:hint "Et kvadrat kan mere end et andet rektangel. Prøv også hjørnerne."@da ;
+  f:because "Et kvadrat har fire symmetriakser: på langs, på tværs og to fra hjørne til hjørne."@da .
+
+f:spejling-fold-trekant a f:NumberTask ; f:exercises f:spejling ;
+  f:prompt "I den her trekant er alle sider lige lange. Hvor mange symmetriakser har den?"@da ;
+  f:figure "fold-triangle" ; f:answer 3 ;
+  f:hint "Find én fold fra et hjørne. Drej så trekanten, og prøv det næste hjørne."@da ;
+  f:because "Der går en symmetriakse gennem hvert hjørne, og trekanten har tre hjørner."@da .
+
+f:spejling-fold-s a f:NumberTask ; f:exercises f:spejling ;
+  f:prompt "Her er et stort S. Hvor mange symmetriakser har det?"@da ;
+  f:figure "fold-s" ; f:answer 0 ;
+  f:hint "Prøv at folde det i tankerne på langs og på tværs. Lander bøjningerne oven på hinanden?"@da ;
+  f:because "S har ingen symmetriakser. Det ser ens ud, når man drejer det en halv omgang, men det er noget andet end at spejle."@da .

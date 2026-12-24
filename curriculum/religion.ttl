@@ -1,0 +1,177 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kilde til grafen for Religion. Se 08-fag.md.
+# gradeBand 3/6/9 = cirka efter hvilket klassetrin. Mangler den, ligger konceptet uden for skolens mål.
+# requires = kan ikke forstås uden. related = hænger sammen, men er ikke et krav.
+
+f:religion-stage-0 a f:Stage ; f:label "Fortællinger og fester"@da ; f:order 0 .
+f:religion-stage-1 a f:Stage ; f:label "Mennesker, der fortæller"@da ; f:order 1 .
+f:religion-stage-2 a f:Stage ; f:label "Religioner"@da ; f:order 2 .
+f:religion-stage-3 a f:Stage ; f:label "Sammenligne"@da ; f:order 3 .
+f:religion-stage-4 a f:Stage ; f:label "Religion i dag"@da ; f:order 4 .
+f:religion-strand-fortaellinger a f:Strand ; f:label "Fortællinger"@da .
+f:religion-strand-kristendom a f:Strand ; f:label "Kristendom"@da .
+f:religion-strand-verden a f:Strand ; f:label "Verdens religioner"@da .
+f:religion-strand-praksis a f:Strand ; f:label "Ritualer og symboler"@da .
+f:religion-strand-ikke-tro a f:Strand ; f:label "Tro, tvivl og livssyn"@da .
+
+f:hoejtider a f:Concept ; f:label "Hvorfor fejrer vi det?"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-praksis ; f:stage f:religion-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan fortælle historien bag en højtid"@da .
+
+f:skabelse a f:Concept ; f:label "Hvordan begyndte verden?"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-fortaellinger ; f:stage f:religion-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan genfortælle to skabelsesfortællinger"@da .
+
+f:nordiske-guder a f:Concept ; f:label "Odin, Thor og Loke"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-fortaellinger ; f:stage f:religion-stage-0 ;
+  f:goal "Jeg kan fortælle, hvorfor det tordner"@da .
+
+f:jesu-fortaellinger a f:Concept ; f:label "Fortællinger om Jesus"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-fortaellinger ; f:stage f:religion-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan genfortælle en lignelse og sige, hvad den handler om"@da .
+
+f:hellige-steder a f:Concept ; f:label "Hellige steder"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-praksis ; f:stage f:religion-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan beskrive et rum, hvor folk er stille, og sige hvorfor"@da .
+
+f:gamle-testamente a f:Concept ; f:label "Noa, Abraham og Moses"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-fortaellinger ; f:stage f:religion-stage-1 ; f:gradeBand 3 ;
+  f:requires f:skabelse ;
+  f:goal "Jeg kan fortælle om en, der stod over for et svært valg"@da .
+
+f:jul-og-paaske a f:Concept ; f:label "Jul og påske"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-kristendom ; f:stage f:religion-stage-1 ; f:gradeBand 3 ;
+  f:requires f:hoejtider, f:jesu-fortaellinger ;
+  f:goal "Jeg kan forbinde fortællingen med det, vi gør"@da .
+
+f:religioese-symboler a f:Concept ; f:label "Kors, stjerne og halvmåne"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-praksis ; f:stage f:religion-stage-1 ; f:gradeBand 3 ;
+  f:requires f:hellige-steder ;
+  f:goal "Jeg kan genkende symboler og sige, hvad de betyder"@da .
+
+f:graeske-guder a f:Concept ; f:label "Zeus og de andre"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-fortaellinger ; f:stage f:religion-stage-1 ;
+  f:requires f:nordiske-guder ;
+  f:goal "Jeg kan sammenligne græske og nordiske guder"@da .
+
+f:overgange a f:Concept ; f:label "Fødsel, voksen, bryllup, død"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-praksis ; f:stage f:religion-stage-1 ; f:gradeBand 6 ;
+  f:requires f:hoejtider ;
+  f:goal "Jeg kan sammenligne ritualer i to religioner"@da .
+
+f:kristendommens-grund a f:Concept ; f:label "Det, kristne tror på"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-kristendom ; f:stage f:religion-stage-1 ; f:gradeBand 6 ;
+  f:requires f:jesu-fortaellinger, f:gamle-testamente ;
+  f:goal "Jeg kan forklare tilgivelse, næstekærlighed og Guds rige"@da .
+
+f:joededom a f:Concept ; f:label "Jødedom"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-verden ; f:stage f:religion-stage-2 ; f:gradeBand 6 ;
+  f:requires f:gamle-testamente, f:religioese-symboler ;
+  f:goal "Jeg kan fortælle om sabbat, Tora og pagten"@da .
+
+f:kristendommens-udbredelse a f:Concept ; f:label "Fra Jerusalem til Danmark"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-kristendom ; f:stage f:religion-stage-2 ; f:gradeBand 6 ;
+  f:requires f:kristendommens-grund, f:verdensdele ;
+  f:goal "Jeg kan følge troens vej på et kort"@da .
+
+f:bibelens-tilblivelse a f:Concept ; f:label "Hvordan Bibelen blev til"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-kristendom ; f:stage f:religion-stage-2 ; f:gradeBand 6 ;
+  f:requires f:gamle-testamente, f:jesu-fortaellinger ;
+  f:goal "Jeg kan forklare, at Bibelen er mange bøger af mange forfattere"@da .
+
+f:islam a f:Concept ; f:label "Islam"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-verden ; f:stage f:religion-stage-2 ; f:gradeBand 9 ;
+  f:requires f:joededom, f:kristendommens-grund ;
+  f:goal "Jeg kan fortælle om de fem søjler og Muhammed"@da .
+
+f:hinduisme a f:Concept ; f:label "Hinduisme"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-verden ; f:stage f:religion-stage-2 ; f:gradeBand 9 ;
+  f:requires f:religioese-symboler, f:liv-og-doed ;
+  f:goal "Jeg kan forklare karma og genfødsel"@da .
+
+f:buddhisme a f:Concept ; f:label "Buddhisme"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-verden ; f:stage f:religion-stage-2 ; f:gradeBand 9 ;
+  f:requires f:hinduisme ;
+  f:goal "Jeg kan forklare vejen ud af lidelse"@da .
+
+f:naturreligioner a f:Concept ; f:label "Ånder i naturen"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-verden ; f:stage f:religion-stage-2 ;
+  f:requires f:hellige-steder ;
+  f:goal "Jeg kan fortælle om et folk, for hvem et bjerg er levende"@da .
+
+f:luther a f:Concept ; f:label "Luther og den danske kirke"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-kristendom ; f:stage f:religion-stage-2 ; f:gradeBand 6 ;
+  f:requires f:reformationen ;
+  f:goal "Jeg kan forklare, hvad der ændrede sig i kirkerummet"@da .
+
+f:helligt-og-profant a f:Concept ; f:label "Helligt og almindeligt"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-praksis ; f:stage f:religion-stage-2 ; f:gradeBand 9 ;
+  f:requires f:hellige-steder, f:overgange ;
+  f:goal "Jeg kan forklare, hvad der gør en ting hellig"@da .
+
+f:livssyn-uden-gud a f:Concept ; f:label "Livssyn uden gud"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-ikke-tro ; f:stage f:religion-stage-2 ; f:gradeBand 9 ;
+  f:requires f:store-spoergsmaal ;
+  f:goal "Jeg kan forklare, hvad en humanist bygger sit liv på"@da .
+
+f:abrahams-boern a f:Concept ; f:label "Tre religioner, samme stamfar"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-verden ; f:stage f:religion-stage-3 ; f:gradeBand 9 ;
+  f:requires f:islam ;
+  f:goal "Jeg kan sammenligne den samme fortælling i tre religioner"@da .
+
+f:kirkens-grene a f:Concept ; f:label "Katolsk, ortodoks og protestantisk"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-kristendom ; f:stage f:religion-stage-3 ; f:gradeBand 9 ;
+  f:requires f:luther, f:kristendommens-udbredelse ;
+  f:goal "Jeg kan kende tre kirker på deres rum og regler"@da .
+
+f:folkekirken a f:Concept ; f:label "Folkekirken i Danmark"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-kristendom ; f:stage f:religion-stage-3 ; f:gradeBand 9 ;
+  f:requires f:luther ;
+  f:related f:grundloven-1849 ;
+  f:goal "Jeg kan forklare, hvorfor Danmark har en folkekirke"@da .
+
+f:frelse a f:Concept ; f:label "Hvad er målet?"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-verden ; f:stage f:religion-stage-3 ; f:gradeBand 9 ;
+  f:requires f:buddhisme, f:abrahams-boern ;
+  f:goal "Jeg kan sammenligne, hvad fire religioner håber på"@da .
+
+f:religion-og-kunst a f:Concept ; f:label "Bibelen i kunsten"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-fortaellinger ; f:stage f:religion-stage-3 ; f:gradeBand 9 ;
+  f:requires f:jesu-fortaellinger, f:symboler ;
+  f:goal "Jeg kan finde en gammel fortælling gemt i en ny film"@da .
+
+f:gudsbeviser a f:Concept ; f:label "Kan man bevise Gud?"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-ikke-tro ; f:stage f:religion-stage-3 ;
+  f:requires f:slutninger, f:kristendommens-grund ;
+  f:goal "Jeg kan undersøge et gudsbevis og en indvending"@da .
+
+f:det-ondes-problem a f:Concept ; f:label "Hvorfor findes lidelse?"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-ikke-tro ; f:stage f:religion-stage-3 ; f:gradeBand 9 ;
+  f:requires f:gudsbeviser, f:godt-og-ondt ;
+  f:goal "Jeg kan forklare problemet og to svar"@da .
+
+f:minoriteter a f:Concept ; f:label "Religioner i Danmark"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-verden ; f:stage f:religion-stage-4 ; f:gradeBand 9 ;
+  f:requires f:abrahams-boern, f:ytringsfrihed ;
+  f:goal "Jeg kan fortælle, hvordan en minoritet lever sin tro her"@da .
+
+f:bibelkritik a f:Concept ; f:label "Læse Bibelen som kilde"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-kristendom ; f:stage f:religion-stage-4 ; f:gradeBand 9 ;
+  f:requires f:bibelens-tilblivelse, f:kildekritik-historie ;
+  f:goal "Jeg kan skelne mellem, hvad teksten siger, og hvad der skete"@da .
+
+f:religion-og-videnskab a f:Concept ; f:label "Tro og videnskab"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-ikke-tro ; f:stage f:religion-stage-4 ; f:gradeBand 9 ;
+  f:requires f:videnskabens-metode, f:skabelse, f:naturlig-udvaelgelse ;
+  f:goal "Jeg kan vise, hvornår de svarer på forskellige spørgsmål"@da .
+
+f:religion-og-magt a f:Concept ; f:label "Religion og magt"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-verden ; f:stage f:religion-stage-4 ; f:gradeBand 9 ;
+  f:requires f:helligt-og-profant, f:styreformer ;
+  f:goal "Jeg kan forklare, hvordan religion kan støtte og udfordre magten"@da .
+
+f:nye-religioner a f:Concept ; f:label "Nye religioner"@da ; f:subject f:Religion ;
+  f:strand f:religion-strand-ikke-tro ; f:stage f:religion-stage-4 ;
+  f:requires f:helligt-og-profant, f:grupper-og-pres ;
+  f:goal "Jeg kan beskrive en ny religion med religionsfaglige ord"@da .

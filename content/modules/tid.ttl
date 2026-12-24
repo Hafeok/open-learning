@@ -1,0 +1,105 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: viserne på hver figur er tegnet ud fra klokkeslættet, og et script regner tiden baglæns fra vinklerne.
+# Tidsforskelle og gangestykker er regnet efter i samme script. 60 kan deles med 2, 3, 4, 5 og 6, og det er det mindste tal, der kan.
+# 60-talssystemet kommer fra Mesopotamien (https://lex.dk/talsystemer). At 60 er let at dele, er en forklaring, ikke noget man ved med sikkerhed.
+
+f:modul-tid a f:Module ;
+  f:teaches f:tid ;
+  f:question "Hvorfor er der 60 minutter i en time og ikke 100?"@da ;
+  f:steps (
+    [ f:figure "clock-hands" ;
+      f:text "{a:Den korte viser} fortæller, hvilken time det er. {b:Den lange viser} fortæller minutterne. Her er klokken 4."@da ]
+    [ f:figure "clock-minutes" ;
+      f:text "Der er 5 minutter fra ét tal til det næste. Den lange viser peger på 4, og 4 gange 5 er {b:20 minutter}. Klokken er 20 minutter over 4."@da ]
+    [ f:figure "clock-units" ;
+      f:text "Et minut er 60 sekunder. En time er 60 minutter. Et døgn er en dag og en nat, og det er 24 timer."@da ]
+    [ f:figure "clock-elapsed" ;
+      f:text "Hvor lang tid går der fra 14.40 til 15.15? Gå først til den hele time. Det er {a:20 minutter}. Gå så {b:15 minutter} videre. Det er 35 minutter."@da ]
+    [ f:figure "clock-sixty" ;
+      f:text "60 er let at dele. Man kan dele 60 med 2, 3, 4, 5 og 6, uden at der bliver noget til overs. Det går ikke med 100."@da ]
+    [ f:figure "clock-hands" ;
+      f:text "At tælle med 60 begyndte i oldtidens Mesopotamien for flere tusind år siden. Vi har beholdt det på uret."@da ]
+  ) ;
+  f:tasks (
+    f:tid-minutter-over-3
+    f:tid-tre-minutter
+    f:tid-minutter-over-8
+    f:tid-film
+    f:tid-over-timen
+    f:tid-korteste-foerst
+    f:tid-to-doegn
+    f:tid-knaekket-ur
+    f:tid-eftermiddag
+    f:tid-lang-tur
+    f:tid-time-i-sekunder
+  ) .
+
+f:tid-minutter-over-3 a f:NumberTask ; f:exercises f:tid ;
+  f:figure "clock-read-320" ;
+  f:prompt "Klokken er lidt over 3. Hvor mange minutter over 3 er den?"@da ;
+  f:answer 20 ;
+  f:hint "Der er 5 minutter for hvert tal, den lange viser er kommet forbi."@da ;
+  f:because "Den lange viser peger på 4. 4 gange 5 er 20 minutter."@da .
+
+f:tid-tre-minutter a f:NumberTask ; f:exercises f:tid ;
+  f:prompt "Et æg koger i 3 minutter. Hvor mange sekunder er det?"@da ;
+  f:answer 180 ;
+  f:hint "Der er 60 sekunder i hvert minut."@da ;
+  f:because "60 sekunder tre gange er 180."@da .
+
+f:tid-minutter-over-8 a f:NumberTask ; f:exercises f:tid ;
+  f:figure "clock-read-845" ;
+  f:prompt "Den korte viser er næsten ved 9, men klokken er ikke 9 endnu. Hvor mange minutter over 8 er den?"@da ;
+  f:answer 45 ;
+  f:hint "Den lange viser peger på 9. Tæl 5 for hvert tal."@da ;
+  f:because "9 gange 5 er 45. Der mangler 15 minutter, før klokken er 9."@da .
+
+f:tid-film a f:NumberTask ; f:exercises f:tid ;
+  f:prompt "En film varer 100 minutter. Det er 1 time og nogle minutter mere. Hvor mange minutter mere?"@da ;
+  f:answer 40 ;
+  f:hint "Hvor mange minutter er der i 1 time?"@da ;
+  f:because "1 time er 60 minutter. 100 minus 60 er 40."@da .
+
+f:tid-over-timen a f:NumberTask ; f:exercises f:tid ;
+  f:prompt "Bussen kører klokken 14.50 og er fremme klokken 15.20. Hvor mange minutter tager turen?"@da ;
+  f:answer 30 ;
+  f:hint "Hvor længe er der til klokken 15? Og hvor længe derefter?"@da ;
+  f:because "Der er 10 minutter til klokken 15 og 20 minutter efter. Det er 30."@da .
+
+f:tid-korteste-foerst a f:OrderTask ; f:exercises f:tid ;
+  f:prompt "Læg den korteste tid først."@da ;
+  f:order ( "1 sekund" "1 minut" "1 time" "1 døgn" "1 uge" ) ;
+  f:hint "Hvor lang tid tager det at sige et ord? Og at sove en nat?"@da ;
+  f:because "60 sekunder er 1 minut, 60 minutter er 1 time, 24 timer er 1 døgn, og 7 døgn er 1 uge."@da .
+
+f:tid-to-doegn a f:NumberTask ; f:exercises f:tid ;
+  f:prompt "Hvor mange timer er der i 2 døgn?"@da ;
+  f:answer 48 ;
+  f:hint "Der er 24 timer i ét døgn."@da ;
+  f:because "24 plus 24 er 48."@da .
+
+f:tid-knaekket-ur a f:NumberTask ; f:exercises f:tid ;
+  f:figure "clock-read-only-hour" ;
+  f:prompt "Den lange viser er faldet af. Den korte viser står midt mellem 6 og 7. Hvor mange minutter over 6 er klokken?"@da ;
+  f:answer 30 ;
+  f:hint "Den korte viser flytter sig lidt hele tiden. Hvor langt er den kommet?"@da ;
+  f:because "Den er nået halvvejs til 7. En halv time er 30 minutter."@da .
+
+f:tid-eftermiddag a f:NumberTask ; f:exercises f:tid ;
+  f:prompt "Efter klokken 12 om dagen tæller mange videre til 13, 14 og 15. Hvilket tal peger den korte viser på, når klokken er 17?"@da ;
+  f:answer 5 ;
+  f:hint "Hvor mange timer er der gået siden klokken 12?"@da ;
+  f:because "17 minus 12 er 5. Den korte viser peger på 5."@da .
+
+f:tid-lang-tur a f:NumberTask ; f:exercises f:tid ;
+  f:prompt "Et tog kører klokken 9.15 og er fremme klokken 11.00. Hvor mange minutter tager turen?"@da ;
+  f:answer 105 ;
+  f:hint "Gå fra 9.15 til 10.00, og så en time mere."@da ;
+  f:because "45 minutter til klokken 10 og 60 minutter til klokken 11. Det er 105."@da .
+
+f:tid-time-i-sekunder a f:NumberTask ; f:exercises f:tid ;
+  f:prompt "Hvor mange sekunder er der i en hel time?"@da ;
+  f:answer 3600 ;
+  f:hint "60 minutter med 60 sekunder i hver. Regn først 6 gange 6."@da ;
+  f:because "60 gange 60 er 3600."@da .

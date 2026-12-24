@@ -1,0 +1,13 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Test data only: words to read, on a strand that carries every subject.
+f:test-ground a f:Strand ; f:label "Testgrund"@da ; f:order 1 ; f:isGround true .
+f:test-stage a f:Stage ; f:label "Testtrin"@da ; f:order 0 .
+f:test-laese a f:Concept ; f:label "Testlæsning"@da ; f:subject f:Sprog ; f:strand f:test-ground ; f:stage f:test-stage .
+f:modul-test-laese a f:Module ; f:teaches f:test-laese ; f:question "Hvad står der?"@da ;
+  f:steps ( [ f:text "Læs."@da ] ) ; f:tasks ( f:m1 ) .
+f:m1 a f:MatchWordsTask ; f:exercises f:test-laese ; f:prompt "Læg ordene ved tegningerne."@da ;
+  f:pictures (
+    [ f:word "sol" ; f:figure "test" ] [ f:word "mus" ; f:figure "test" ]
+    [ f:word "is" ; f:figure "test" ] [ f:word "ko" ; f:figure "test" ] ) ;
+  f:distractors ( "hus" ) ; f:hint "Vink m1."@da ; f:because "Fordi m1."@da .

@@ -1,0 +1,871 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kilde til matematikgrafen. gradeBand 3/6/9 = cirka efter hvilket klassetrin (Fælles Mål).
+# Mangler den, ligger konceptet uden for skolens mål. related = hænger sammen, men er ikke et krav.
+
+f:stage-0 a f:Stage ; f:label "Tal og former"@da ; f:order 0 .
+f:stage-1 a f:Stage ; f:label "Regnearter"@da ; f:order 1 .
+f:stage-2 a f:Stage ; f:label "Talområder og forhold"@da ; f:order 2 .
+f:stage-3 a f:Stage ; f:label "Algebra og formler"@da ; f:order 3 .
+f:stage-4 a f:Stage ; f:label "Sammenhænge"@da ; f:order 4 .
+f:stage-5 a f:Stage ; f:label "Modeller"@da ; f:order 5 .
+f:stage-6 a f:Stage ; f:label "Beviser og uendelighed"@da ; f:order 6 .
+f:strand-numbers a f:Strand ; f:label "Tal"@da .
+f:strand-algebra a f:Strand ; f:label "Algebra"@da .
+f:strand-geometry a f:Strand ; f:label "Geometri"@da .
+f:strand-measurement a f:Strand ; f:label "Måling"@da .
+f:strand-data a f:Strand ; f:label "Data og chance"@da .
+f:strand-logic a f:Strand ; f:label "Logik og strategi"@da .
+
+f:taelle a f:Concept ; f:label "Tælle"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan tælle en mængde og sige, hvor mange der er"@da .
+
+f:sammenligne-tal a f:Concept ; f:label "Større og mindre"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-0 ; f:gradeBand 3 ;
+  f:requires f:taelle ;
+  f:goal "Jeg kan afgøre, hvilket af to tal der er størst"@da .
+
+f:tallinje a f:Concept ; f:label "Tallinjen"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-0 ; f:gradeBand 3 ;
+  f:requires f:sammenligne-tal ;
+  f:goal "Jeg kan placere tal på en linje"@da .
+
+f:positionssystem a f:Concept ; f:label "Positionssystem"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-0 ; f:gradeBand 3 ;
+  f:requires f:taelle ;
+  f:goal "Jeg kan forklare, hvad hvert ciffer i 352 er værd"@da .
+
+f:store-tal a f:Concept ; f:label "Tusind og million"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-0 ; f:gradeBand 6 ;
+  f:requires f:positionssystem, f:sammenligne-tal ;
+  f:goal "Jeg kan læse, skrive og sammenligne tal op til en million"@da .
+
+f:plus a f:Concept ; f:label "Plus"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-1 ; f:gradeBand 3 ;
+  f:requires f:taelle ;
+  f:goal "Jeg kan lægge to mængder sammen"@da .
+
+f:minus a f:Concept ; f:label "Minus"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-1 ; f:gradeBand 3 ;
+  f:requires f:plus ;
+  f:goal "Jeg kan finde forskellen og se minus som det omvendte af plus"@da .
+
+f:gange a f:Concept ; f:label "Gange"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-1 ; f:gradeBand 3 ;
+  f:requires f:plus ;
+  f:goal "Jeg kan se gange som gentaget plus"@da .
+
+f:dele a f:Concept ; f:label "Dele"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-1 ; f:gradeBand 3 ;
+  f:requires f:gange ;
+  f:goal "Jeg kan dele lige og se dele som det omvendte af gange"@da .
+
+f:dele-i-bidder a f:Concept ; f:label "Dele i bidder"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-1 ; f:gradeBand 6 ;
+  f:requires f:dele ;
+  f:related f:gange-store-tal ;
+  f:goal "Jeg kan dele et stort tal ved at dele det i nemme bidder"@da .
+
+f:plus-og-minus a f:Concept ; f:label "Plus og minus sammen"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-1 ; f:gradeBand 3 ;
+  f:requires f:minus ;
+  f:goal "Jeg kan regne 9 − 4 + 3 fra venstre mod højre"@da .
+
+f:plus-og-gange a f:Concept ; f:label "Plus og gange sammen"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-1 ; f:gradeBand 9 ;
+  f:requires f:gange ;
+  f:goal "Jeg kan regne 2 + 3 · 4 og forklare, hvorfor gange kommer først"@da .
+
+f:plus-minus-gange a f:Concept ; f:label "Plus, minus og gange sammen"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-1 ; f:gradeBand 9 ;
+  f:requires f:plus-og-minus, f:plus-og-gange ;
+  f:related f:regneraekkefoelge ;
+  f:goal "Jeg kan regne 20 − 3 · 4 + 5"@da .
+
+f:regne-store-tal a f:Concept ; f:label "Plus og minus med store tal"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-1 ; f:gradeBand 3 ;
+  f:requires f:positionssystem, f:minus ;
+  f:goal "Jeg kan regne med flercifrede tal"@da .
+
+f:gange-store-tal a f:Concept ; f:label "Gange og dele store tal"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-1 ; f:gradeBand 6 ;
+  f:requires f:regne-store-tal, f:dele ;
+  f:goal "Jeg kan gange og dele flercifrede tal"@da .
+
+f:gange-med-ti a f:Concept ; f:label "Gange med 10, 100 og 1000"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-1 ; f:gradeBand 6 ;
+  f:requires f:store-tal, f:gange ;
+  f:goal "Jeg kan gange med 10, 100 og 1000 og forklare, hvor nullerne kommer fra"@da .
+
+f:afrunding a f:Concept ; f:label "Afrunding og overslag"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-1 ; f:gradeBand 6 ;
+  f:requires f:regne-store-tal, f:tallinje ;
+  f:goal "Jeg kan vurdere, om et resultat kan passe"@da .
+
+f:rest a f:Concept ; f:label "Dele med rest"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-1 ; f:gradeBand 6 ;
+  f:requires f:dele ;
+  f:goal "Jeg kan finde resten, når noget ikke går op"@da .
+
+f:regneraekkefoelge a f:Concept ; f:label "Regnearternes rækkefølge"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-1 ; f:gradeBand 9 ;
+  f:requires f:minus, f:dele ;
+  f:goal "Jeg kan regne 2 + 12 : 3 · 2 rigtigt"@da .
+
+f:broeker a f:Concept ; f:label "Brøker"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 6 ;
+  f:requires f:dele ;
+  f:goal "Jeg kan vise en brøk som en del af en helhed"@da .
+
+f:ligevaerdige-broeker a f:Concept ; f:label "Forlænge og forkorte"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 6 ;
+  f:requires f:broeker ;
+  f:goal "Jeg kan vise, at 1/2 og 2/4 er lige store"@da .
+
+f:plus-broeker a f:Concept ; f:label "Plus og minus med brøker"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 6 ;
+  f:requires f:ligevaerdige-broeker, f:minus ;
+  f:goal "Jeg kan finde fællesnævner og regne"@da .
+
+f:gange-broeker a f:Concept ; f:label "Gange og dele med brøker"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:ligevaerdige-broeker ;
+  f:goal "Jeg kan gange og dele med brøker"@da .
+
+f:decimaltal a f:Concept ; f:label "Decimaltal"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 6 ;
+  f:requires f:broeker, f:positionssystem ;
+  f:goal "Jeg kan se 0,7 som syv tiendedele"@da .
+
+f:regne-decimaltal a f:Concept ; f:label "Regne med decimaltal"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 6 ;
+  f:requires f:decimaltal, f:gange-store-tal ;
+  f:goal "Jeg kan bruge de fire regnearter på decimaltal"@da .
+
+f:negative-tal a f:Concept ; f:label "Negative tal"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 6 ;
+  f:requires f:minus, f:tallinje ;
+  f:goal "Jeg kan placere og sammenligne tal under nul"@da .
+
+f:regne-negative-tal a f:Concept ; f:label "Regne med negative tal"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:negative-tal, f:dele ;
+  f:goal "Jeg kan bruge de fire regnearter på negative tal"@da .
+
+f:forhold a f:Concept ; f:label "Forhold"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:dele ;
+  f:goal "Jeg kan sammenligne to størrelser som fx 3:1"@da .
+
+f:procent a f:Concept ; f:label "Procent"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 6 ;
+  f:requires f:decimaltal ;
+  f:goal "Jeg kan se procent som hundrededele og finde 25 % af noget"@da .
+
+f:broek-decimal-procent a f:Concept ; f:label "Brøk, decimaltal og procent"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:procent, f:ligevaerdige-broeker ;
+  f:goal "Jeg kan skifte frit mellem de tre skrivemåder"@da .
+
+f:procent-aendring a f:Concept ; f:label "Procentvis ændring"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:procent, f:regne-decimaltal ;
+  f:goal "Jeg kan lægge procent til og trække procent fra"@da .
+
+f:penge a f:Concept ; f:label "Penge og budget"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 6 ;
+  f:requires f:regne-decimaltal ;
+  f:goal "Jeg kan lave et enkelt budget"@da .
+
+f:rente a f:Concept ; f:label "Rente"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:procent-aendring ;
+  f:goal "Jeg kan beregne rente for ét år"@da .
+
+f:primtal a f:Concept ; f:label "Primtal og faktorer"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:rest ;
+  f:goal "Jeg kan opløse et tal i primfaktorer"@da .
+
+f:potenser a f:Concept ; f:label "Potenser"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 6 ;
+  f:requires f:gange ;
+  f:goal "Jeg kan se 2⁵ som gentaget gange"@da .
+
+f:potenser-af-ti a f:Concept ; f:label "Potenser af ti"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:potenser, f:gange-med-ti ;
+  f:goal "Jeg kan skrive en million som 10⁶"@da .
+
+f:talnavne a f:Concept ; f:label "Million, milliard, billion"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ;
+  f:requires f:potenser-af-ti ;
+  f:goal "Jeg kan sige, hvor mange nuller der er i en billion"@da .
+
+f:googol a f:Concept ; f:label "En googol"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ;
+  f:requires f:potenser-af-ti ;
+  f:related f:talnavne, f:atomer, f:uendelighed ;
+  f:goal "Jeg kan forklare, hvor stort et tal med 100 nuller er"@da .
+
+f:kvadratrod a f:Concept ; f:label "Kvadratrod"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:potenser, f:afrunding ;
+  f:goal "Jeg kan finde siden i et kvadrat, når arealet er kendt"@da .
+
+f:potensregler a f:Concept ; f:label "Potensregler"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-3 ; f:gradeBand 9 ;
+  f:requires f:potenser, f:udtryk, f:regne-negative-tal ;
+  f:goal "Jeg kan gange og dividere potenser med samme grundtal"@da .
+
+f:tierpotenser a f:Concept ; f:label "Meget store og små tal"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-3 ; f:gradeBand 9 ;
+  f:requires f:potensregler, f:decimaltal, f:potenser-af-ti ;
+  f:goal "Jeg kan skrive tal med tierpotenser"@da .
+
+f:irrationelle-tal a f:Concept ; f:label "Irrationelle og reelle tal"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-4 ; f:gradeBand 9 ;
+  f:requires f:kvadratrod, f:pi, f:broek-decimal-procent ;
+  f:goal "Jeg kan forklare, hvorfor nogle tal ikke kan skrives som brøk"@da .
+
+f:moenstre a f:Concept ; f:label "Mønstre"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan fortsætte et mønster og sige reglen"@da .
+
+f:talfoelger a f:Concept ; f:label "Talfølger"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-1 ; f:gradeBand 3 ;
+  f:requires f:moenstre, f:plus ;
+  f:goal "Jeg kan finde reglen i 3, 6, 9, 12"@da .
+
+f:lighedstegn a f:Concept ; f:label "Lighedstegnet"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-1 ; f:gradeBand 3 ;
+  f:requires f:plus, f:sammenligne-tal ;
+  f:goal "Jeg kan se = som balance, ikke som \"nu kommer svaret\""@da .
+
+f:regneregler a f:Concept ; f:label "Bytte om og samle"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-1 ; f:gradeBand 3 ;
+  f:requires f:gange ;
+  f:goal "Jeg kan bruge, at 3 · 5 = 5 · 3"@da .
+
+f:ubekendte a f:Concept ; f:label "Ubekendte"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-3 ; f:gradeBand 6 ;
+  f:requires f:lighedstegn, f:minus, f:dele ;
+  f:goal "Jeg kan finde det manglende tal i 3 · ? = 12"@da .
+
+f:variable a f:Concept ; f:label "Variable"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-3 ; f:gradeBand 6 ;
+  f:requires f:regneregler, f:lighedstegn, f:talfoelger ;
+  f:goal "Jeg kan bruge et bogstav om et tal, der kan ændre sig"@da .
+
+f:udtryk a f:Concept ; f:label "Udtryk med variable"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-3 ; f:gradeBand 9 ;
+  f:requires f:variable, f:regneraekkefoelge ;
+  f:goal "Jeg kan samle led som 2a + 3a"@da .
+
+f:formler a f:Concept ; f:label "Formler"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-3 ; f:gradeBand 9 ;
+  f:requires f:udtryk ;
+  f:goal "Jeg kan sætte tal ind i en formel"@da .
+
+f:parenteser a f:Concept ; f:label "Gange ind i parenteser"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-3 ; f:gradeBand 9 ;
+  f:requires f:udtryk, f:regne-negative-tal ;
+  f:goal "Jeg kan omskrive 3(a + 2)"@da .
+
+f:faktorisere a f:Concept ; f:label "Sætte uden for parentes"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-3 ; f:gradeBand 9 ;
+  f:requires f:parenteser, f:primtal ;
+  f:goal "Jeg kan omskrive 3a + 6 til 3(a + 2)"@da .
+
+f:ligninger a f:Concept ; f:label "Ligninger"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-3 ; f:gradeBand 9 ;
+  f:requires f:ubekendte ;
+  f:related f:udtryk, f:regneraekkefoelge, f:regne-negative-tal, f:broeker, f:vaegtstangsreglen ;
+  f:goal "Jeg kan løse 2x + 3 = 11 og begrunde hvert trin"@da .
+
+f:uligheder a f:Concept ; f:label "Uligheder"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-3 ; f:gradeBand 9 ;
+  f:requires f:ligninger, f:tallinje ;
+  f:goal "Jeg kan løse 2x < 10 og vise løsningen på tallinjen"@da .
+
+f:grafer a f:Concept ; f:label "Grafer"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-3 ; f:gradeBand 6 ;
+  f:requires f:koordinatsystem, f:variable ;
+  f:goal "Jeg kan aflæse og tegne en sammenhæng"@da .
+
+f:funktioner a f:Concept ; f:label "Funktioner"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-4 ; f:gradeBand 9 ;
+  f:requires f:grafer, f:formler ;
+  f:goal "Jeg kan se en funktion som en regel fra input til output"@da .
+
+f:proportionalitet a f:Concept ; f:label "Ligefrem proportionalitet"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-4 ; f:gradeBand 9 ;
+  f:requires f:funktioner, f:forhold ;
+  f:goal "Jeg kan genkende y = ax"@da .
+
+f:omvendt-proportionalitet a f:Concept ; f:label "Omvendt proportionalitet"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-4 ; f:gradeBand 9 ;
+  f:requires f:proportionalitet ;
+  f:goal "Jeg kan genkende, at x · y er konstant"@da .
+
+f:lineaere-funktioner a f:Concept ; f:label "Lineære funktioner"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-4 ; f:gradeBand 9 ;
+  f:requires f:proportionalitet, f:regne-negative-tal ;
+  f:goal "Jeg kan forklare a og b i y = ax + b"@da .
+
+f:ligningssystemer a f:Concept ; f:label "To ligninger med to ubekendte"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-4 ; f:gradeBand 9 ;
+  f:requires f:lineaere-funktioner, f:ligninger ;
+  f:goal "Jeg kan finde skæringspunktet mellem to linjer"@da .
+
+f:andengradsfunktioner a f:Concept ; f:label "Parabler"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-5 ; f:gradeBand 9 ;
+  f:requires f:lineaere-funktioner, f:potenser ;
+  f:goal "Jeg kan undersøge grafen for y = x²"@da .
+
+f:eksponentiel-vaekst a f:Concept ; f:label "Eksponentiel vækst"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-5 ; f:gradeBand 9 ;
+  f:requires f:lineaere-funktioner, f:procent-aendring, f:potenser ;
+  f:goal "Jeg kan sammenligne fast tilvækst med fast procent"@da .
+
+f:renters-rente a f:Concept ; f:label "Renters rente, lån og opsparing"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-5 ; f:gradeBand 9 ;
+  f:requires f:rente, f:eksponentiel-vaekst ;
+  f:goal "Jeg kan beregne opsparing og lån over flere år"@da .
+
+f:plane-figurer a f:Concept ; f:label "Plane figurer"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan genkende figurer på sider og hjørner"@da .
+
+f:rumlige-figurer a f:Concept ; f:label "Rumlige figurer"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-0 ; f:gradeBand 3 ;
+  f:requires f:plane-figurer ;
+  f:goal "Jeg kan genkende kasse, kugle og cylinder"@da .
+
+f:spejling a f:Concept ; f:label "Spejling og symmetri"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-0 ; f:gradeBand 3 ;
+  f:related f:lys-spejl ;
+  f:goal "Jeg kan lave et spejlbillede og finde symmetriakser"@da .
+
+f:placering a f:Concept ; f:label "Placering i gitter"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-0 ; f:gradeBand 3 ;
+  f:requires f:taelle ;
+  f:goal "Jeg kan finde et felt som B3"@da .
+
+f:vinkler a f:Concept ; f:label "Vinkler"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-1 ; f:gradeBand 6 ;
+  f:requires f:plane-figurer ;
+  f:goal "Jeg kan kende spids, ret og stump vinkel"@da .
+
+f:maale-vinkler a f:Concept ; f:label "Måle vinkler"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-1 ; f:gradeBand 6 ;
+  f:requires f:vinkler, f:regne-store-tal ;
+  f:goal "Jeg kan måle og tegne vinkler i grader"@da .
+
+f:linjer a f:Concept ; f:label "Parallelle og vinkelrette linjer"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-1 ; f:gradeBand 6 ;
+  f:requires f:vinkler ;
+  f:goal "Jeg kan genkende og tegne dem"@da .
+
+f:polygoner a f:Concept ; f:label "Polygoner"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-1 ; f:gradeBand 6 ;
+  f:requires f:linjer, f:maale-vinkler ;
+  f:goal "Jeg kan sortere trekanter og firkanter efter egenskaber"@da .
+
+f:flytninger a f:Concept ; f:label "Flytninger"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-1 ; f:gradeBand 6 ;
+  f:requires f:spejling, f:maale-vinkler ;
+  f:goal "Jeg kan spejle, parallelforskyde og dreje en figur"@da .
+
+f:cirkel a f:Concept ; f:label "Cirklen"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-1 ; f:gradeBand 6 ;
+  f:requires f:laengde, f:plane-figurer ;
+  f:goal "Jeg kan bruge centrum, radius og diameter"@da .
+
+f:polyedre a f:Concept ; f:label "Polyedre og cylindre"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-1 ; f:gradeBand 6 ;
+  f:requires f:rumlige-figurer, f:polygoner, f:cirkel ;
+  f:goal "Jeg kan beskrive flader, kanter og hjørner"@da .
+
+f:koordinatsystem a f:Concept ; f:label "Koordinatsystemet"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-2 ; f:gradeBand 6 ;
+  f:requires f:placering, f:negative-tal ;
+  f:goal "Jeg kan afsætte punkter i alle fire kvadranter"@da .
+
+f:vinkler-ved-linjer a f:Concept ; f:label "Vinkler ved linjer"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:linjer, f:maale-vinkler ;
+  f:goal "Jeg kan bruge topvinkler og ensliggende vinkler"@da .
+
+f:vinkelsum a f:Concept ; f:label "Vinkelsum"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:polygoner, f:vinkler-ved-linjer ;
+  f:goal "Jeg kan begrunde, at en trekant har 180 grader"@da .
+
+f:linjer-i-trekanter a f:Concept ; f:label "Linjer i trekanter"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:polygoner ;
+  f:goal "Jeg kan tegne højde, median og vinkelhalveringslinje"@da .
+
+f:linjer-i-cirkler a f:Concept ; f:label "Linjer i cirkler"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:cirkel, f:linjer ;
+  f:goal "Jeg kan kende korde og tangent"@da .
+
+f:konstruktion a f:Concept ; f:label "Præcise konstruktioner"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:linjer-i-trekanter, f:linjer-i-cirkler ;
+  f:goal "Jeg kan konstruere en figur ud fra givne mål"@da .
+
+f:tegne-rum a f:Concept ; f:label "Tegne rum på papir"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:polyedre ;
+  f:goal "Jeg kan tegne en kasse isometrisk og i perspektiv"@da .
+
+f:kongruens a f:Concept ; f:label "Kongruens"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:flytninger, f:polygoner ;
+  f:goal "Jeg kan afgøre, om to figurer er helt ens"@da .
+
+f:ligedannethed a f:Concept ; f:label "Ligedannethed"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-4 ; f:gradeBand 9 ;
+  f:requires f:forhold, f:vinkelsum, f:kongruens, f:ligninger ;
+  f:goal "Jeg kan finde en ukendt side med skalafaktor"@da .
+
+f:pythagoras a f:Concept ; f:label "Pythagoras"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-4 ; f:gradeBand 9 ;
+  f:requires f:kvadratrod, f:areal-figurer, f:ligninger ;
+  f:goal "Jeg kan finde en side i en retvinklet trekant"@da .
+
+f:afstand a f:Concept ; f:label "Afstand mellem punkter"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-4 ; f:gradeBand 9 ;
+  f:requires f:pythagoras, f:koordinatsystem ;
+  f:goal "Jeg kan beregne afstanden i et koordinatsystem"@da .
+
+f:trigonometri a f:Concept ; f:label "Trigonometri"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-5 ; f:gradeBand 9 ;
+  f:requires f:pythagoras, f:ligedannethed ;
+  f:goal "Jeg kan bruge sinus, cosinus og tangens i retvinklede trekanter"@da .
+
+f:laengde a f:Concept ; f:label "Måle længde"@da ; f:subject f:Matematik ;
+  f:strand f:strand-measurement ; f:stage f:stage-0 ; f:gradeBand 3 ;
+  f:requires f:taelle ;
+  f:goal "Jeg kan måle med cm og m"@da .
+
+f:vaegt a f:Concept ; f:label "Måle vægt"@da ; f:subject f:Matematik ;
+  f:strand f:strand-measurement ; f:stage f:stage-0 ; f:gradeBand 3 ;
+  f:requires f:sammenligne-tal ;
+  f:goal "Jeg kan veje med g og kg"@da .
+
+f:tid a f:Concept ; f:label "Klokken og tid"@da ; f:subject f:Matematik ;
+  f:strand f:strand-measurement ; f:stage f:stage-1 ; f:gradeBand 3 ;
+  f:requires f:gange, f:minus ;
+  f:goal "Jeg kan aflæse uret og finde, hvor lang tid der er gået"@da .
+
+f:omkreds a f:Concept ; f:label "Omkreds"@da ; f:subject f:Matematik ;
+  f:strand f:strand-measurement ; f:stage f:stage-1 ; f:gradeBand 3 ;
+  f:requires f:laengde, f:plus, f:plane-figurer ;
+  f:goal "Jeg kan måle hele vejen rundt om en figur"@da .
+
+f:areal a f:Concept ; f:label "Areal med tern"@da ; f:subject f:Matematik ;
+  f:strand f:strand-measurement ; f:stage f:stage-1 ; f:gradeBand 3 ;
+  f:requires f:laengde, f:gange, f:plane-figurer ;
+  f:goal "Jeg kan tælle og beregne tern i et rektangel"@da .
+
+f:areal-figurer a f:Concept ; f:label "Areal af trekanter og firkanter"@da ; f:subject f:Matematik ;
+  f:strand f:strand-measurement ; f:stage f:stage-2 ; f:gradeBand 6 ;
+  f:requires f:areal, f:polygoner ;
+  f:goal "Jeg kan forklare, at en trekant er et halvt parallelogram"@da .
+
+f:rumfang-kasse a f:Concept ; f:label "Rumfang af kasser"@da ; f:subject f:Matematik ;
+  f:strand f:strand-measurement ; f:stage f:stage-2 ; f:gradeBand 6 ;
+  f:requires f:areal, f:rumlige-figurer ;
+  f:goal "Jeg kan tælle og beregne terninger i en kasse"@da .
+
+f:pi a f:Concept ; f:label "Pi og cirklens omkreds"@da ; f:subject f:Matematik ;
+  f:strand f:strand-measurement ; f:stage f:stage-2 ; f:gradeBand 6 ;
+  f:requires f:cirkel, f:omkreds, f:regne-decimaltal ;
+  f:goal "Jeg kan finde pi ved at måle runde ting"@da .
+
+f:praefikser a f:Concept ; f:label "Kilo, centi og milli"@da ; f:subject f:Matematik ;
+  f:strand f:strand-measurement ; f:stage f:stage-1 ; f:gradeBand 6 ;
+  f:requires f:laengde, f:vaegt, f:gange-med-ti, f:dele ;
+  f:related f:si-enheder, f:potenser-af-ti ;
+  f:goal "Jeg kan bruge kilo, centi og milli foran alle enheder og regne om mellem dem"@da .
+
+f:enheder a f:Concept ; f:label "Omregne enheder"@da ; f:subject f:Matematik ;
+  f:strand f:strand-measurement ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:praefikser, f:regne-decimaltal, f:rumfang-kasse ;
+  f:goal "Jeg kan omregne mm, km, m² og liter"@da .
+
+f:maalestok a f:Concept ; f:label "Målestoksforhold"@da ; f:subject f:Matematik ;
+  f:strand f:strand-measurement ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:forhold, f:enheder ;
+  f:goal "Jeg kan bruge 1:100 på en tegning"@da .
+
+f:sammensatte-enheder a f:Concept ; f:label "Sammensatte enheder"@da ; f:subject f:Matematik ;
+  f:strand f:strand-measurement ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:enheder, f:forhold, f:tid ;
+  f:goal "Jeg kan regne med km/t og kr./kg"@da .
+
+f:cirkel-areal a f:Concept ; f:label "Cirklens areal"@da ; f:subject f:Matematik ;
+  f:strand f:strand-measurement ; f:stage f:stage-3 ; f:gradeBand 9 ;
+  f:requires f:pi, f:areal-figurer, f:potenser, f:formler ;
+  f:goal "Jeg kan forklare og bruge πr²"@da .
+
+f:overfladeareal a f:Concept ; f:label "Overfladeareal"@da ; f:subject f:Matematik ;
+  f:strand f:strand-measurement ; f:stage f:stage-3 ; f:gradeBand 9 ;
+  f:requires f:cirkel-areal, f:polyedre ;
+  f:goal "Jeg kan folde en figur ud og finde arealet"@da .
+
+f:rumfang-prisme a f:Concept ; f:label "Rumfang af prismer og cylindre"@da ; f:subject f:Matematik ;
+  f:strand f:strand-measurement ; f:stage f:stage-3 ; f:gradeBand 9 ;
+  f:requires f:cirkel-areal, f:rumfang-kasse, f:polyedre ;
+  f:goal "Jeg kan bruge grundflade gange højde"@da .
+
+f:rumfang-spids a f:Concept ; f:label "Rumfang af kegler, pyramider og kugler"@da ; f:subject f:Matematik ;
+  f:strand f:strand-measurement ; f:stage f:stage-3 ; f:gradeBand 9 ;
+  f:requires f:rumfang-prisme, f:gange-broeker ;
+  f:goal "Jeg kan bruge formlerne og sammenligne med prismer og cylindre"@da .
+
+f:skalering a f:Concept ; f:label "Længde-, areal- og rumfangsforhold"@da ; f:subject f:Matematik ;
+  f:strand f:strand-measurement ; f:stage f:stage-4 ; f:gradeBand 9 ;
+  f:requires f:ligedannethed, f:rumfang-prisme ;
+  f:goal "Jeg kan forklare, hvorfor dobbelt længde giver otte gange rumfang"@da .
+
+f:sortere-data a f:Concept ; f:label "Sortere og tælle data"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-0 ; f:gradeBand 3 ;
+  f:requires f:taelle ;
+  f:goal "Jeg kan sortere ting i grupper og tælle dem"@da .
+
+f:tabel-diagram a f:Concept ; f:label "Tabeller og søjlediagrammer"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-0 ; f:gradeBand 3 ;
+  f:requires f:sortere-data, f:sammenligne-tal ;
+  f:goal "Jeg kan vise data og aflæse dem igen"@da .
+
+f:chance a f:Concept ; f:label "Chance"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan sige, hvad der er mest og mindst sandsynligt"@da .
+
+f:chance-forsoeg a f:Concept ; f:label "Chanceforsøg"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-1 ; f:gradeBand 3 ;
+  f:requires f:chance, f:tabel-diagram ;
+  f:goal "Jeg kan slå med en terning og notere resultatet"@da .
+
+f:undersoegelse a f:Concept ; f:label "Egen undersøgelse"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-1 ; f:gradeBand 6 ;
+  f:requires f:tabel-diagram ;
+  f:goal "Jeg kan stille et spørgsmål og samle data om det"@da .
+
+f:median a f:Concept ; f:label "Median, typetal og variationsbredde"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-1 ; f:gradeBand 6 ;
+  f:requires f:tabel-diagram, f:minus ;
+  f:goal "Jeg kan beskrive et datasæt med få tal"@da .
+
+f:middeltal a f:Concept ; f:label "Gennemsnit"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-1 ; f:gradeBand 6 ;
+  f:requires f:tabel-diagram, f:dele ;
+  f:goal "Jeg kan forklare gennemsnit som at dele lige"@da .
+
+f:frekvens a f:Concept ; f:label "Hyppighed og frekvens"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-2 ; f:gradeBand 6 ;
+  f:requires f:procent, f:tabel-diagram ;
+  f:goal "Jeg kan vise en andel i procent"@da .
+
+f:cirkeldiagram a f:Concept ; f:label "Cirkeldiagram"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-2 ; f:gradeBand 6 ;
+  f:requires f:frekvens, f:cirkel, f:maale-vinkler ;
+  f:goal "Jeg kan omsætte procent til vinkler"@da .
+
+f:simulering a f:Concept ; f:label "Simulere chance"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-2 ; f:gradeBand 6 ;
+  f:requires f:frekvens, f:chance-forsoeg ;
+  f:goal "Jeg kan se frekvensen falde til ro efter mange forsøg"@da .
+
+f:boksplot a f:Concept ; f:label "Kvartiler og boksplot"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:median, f:broeker ;
+  f:goal "Jeg kan sammenligne to datasæt"@da .
+
+f:grupperede-data a f:Concept ; f:label "Grupperede data"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:frekvens ;
+  f:goal "Jeg kan inddele data i intervaller og tegne histogram"@da .
+
+f:sumkurve a f:Concept ; f:label "Sumkurver"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:grupperede-data, f:koordinatsystem ;
+  f:goal "Jeg kan aflæse kvartiler på en sumkurve"@da .
+
+f:stikproever a f:Concept ; f:label "Stikprøver"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:undersoegelse, f:simulering ;
+  f:goal "Jeg kan vurdere, om en stikprøve er repræsentativ"@da .
+
+f:punktdiagram a f:Concept ; f:label "Sammenhæng mellem datasæt"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-4 ; f:gradeBand 9 ;
+  f:requires f:lineaere-funktioner, f:middeltal ;
+  f:goal "Jeg kan tegne punkter og vurdere en tendens"@da .
+
+f:kritisk-statistik a f:Concept ; f:label "Kritisk blik på statistik"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-4 ; f:gradeBand 9 ;
+  f:requires f:stikproever, f:punktdiagram, f:boksplot, f:cirkeldiagram ;
+  f:goal "Jeg kan afsløre misvisende grafer og skelne sammenhæng fra årsag"@da .
+
+f:udfaldsrum a f:Concept ; f:label "Udfald og sandsynlighed"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:chance-forsoeg, f:broeker ;
+  f:goal "Jeg kan beregne gunstige ud af mulige"@da .
+
+f:kombinatorik a f:Concept ; f:label "Tælle kombinationer"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:gange ;
+  f:goal "Jeg kan bruge tælletræ og gangeprincip"@da .
+
+f:teori-og-forsoeg a f:Concept ; f:label "Teori mod forsøg"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-2 ; f:gradeBand 9 ;
+  f:requires f:udfaldsrum, f:simulering ;
+  f:goal "Jeg kan sammenligne beregnet og målt sandsynlighed"@da .
+
+f:sammensat-chance a f:Concept ; f:label "Sammensat sandsynlighed"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-5 ; f:gradeBand 9 ;
+  f:requires f:udfaldsrum, f:kombinatorik, f:gange-broeker ;
+  f:goal "Jeg kan beregne chancen for to seksere i træk"@da .
+
+f:chancemodeller a f:Concept ; f:label "Sandsynlighedsmodeller"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-5 ; f:gradeBand 9 ;
+  f:requires f:sammensat-chance, f:teori-og-forsoeg ;
+  f:goal "Jeg kan bygge en model og afprøve den"@da .
+
+# Ud over skolens mål
+
+f:nim a f:Concept ; f:label "Vind hver gang"@da ; f:subject f:Matematik ;
+  f:strand f:strand-logic ; f:stage f:stage-0 ;
+  f:requires f:taelle ;
+  f:goal "Jeg kan finde ud af, hvorfor den ene altid kan vinde et spil med tændstikker"@da .
+
+f:labyrinter a f:Concept ; f:label "Labyrinter"@da ; f:subject f:Matematik ;
+  f:strand f:strand-logic ; f:stage f:stage-0 ;
+  f:requires f:placering ;
+  f:related f:flowdiagram, f:korteste-vej ;
+  f:goal "Jeg kan finde en metode, der kan løse mange labyrinter"@da .
+
+f:sandhed-og-loegn a f:Concept ; f:label "Riddere og løgnere"@da ; f:subject f:Matematik ;
+  f:strand f:strand-logic ; f:stage f:stage-0 ;
+  f:goal "Jeg kan finde ud af, hvem der taler sandt"@da .
+
+f:tangram a f:Concept ; f:label "Samle former"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-0 ;
+  f:requires f:plane-figurer ;
+  f:goal "Jeg kan bygge én figur af mange og se, at arealet er det samme"@da .
+
+f:magiske-kvadrater a f:Concept ; f:label "Magiske kvadrater"@da ; f:subject f:Matematik ;
+  f:strand f:strand-logic ; f:stage f:stage-1 ;
+  f:requires f:talfoelger ;
+  f:goal "Jeg kan lave et kvadrat, hvor alle rækker giver det samme"@da .
+
+f:figurtal a f:Concept ; f:label "Trekanttal og kvadrattal"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-1 ;
+  f:requires f:talfoelger, f:gange ;
+  f:goal "Jeg kan se tal som figurer og forudsige det næste"@da .
+
+f:fibonacci a f:Concept ; f:label "Kaninernes tal"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-1 ;
+  f:requires f:talfoelger ;
+  f:goal "Jeg kan finde Fibonaccis tal i en kogle"@da .
+
+f:koenigsberg a f:Concept ; f:label "Broerne i Königsberg"@da ; f:subject f:Matematik ;
+  f:strand f:strand-logic ; f:stage f:stage-1 ;
+  f:requires f:taelle, f:moenstre ;
+  f:goal "Jeg kan afgøre, om man kan tegne en figur uden at løfte blyanten"@da .
+
+f:kortfarvning a f:Concept ; f:label "Fire farver er nok"@da ; f:subject f:Matematik ;
+  f:strand f:strand-logic ; f:stage f:stage-1 ;
+  f:requires f:koenigsberg ;
+  f:goal "Jeg kan farve et kort, så naboer aldrig ligner hinanden"@da .
+
+f:fliser a f:Concept ; f:label "Mønstre, der dækker gulvet"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-1 ;
+  f:requires f:polygoner, f:flytninger ;
+  f:goal "Jeg kan finde ud af, hvilke figurer der kan dække et gulv"@da .
+
+f:foldning a f:Concept ; f:label "Foldning"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-1 ;
+  f:requires f:spejling, f:vinkler ;
+  f:goal "Jeg kan forudsige, hvor klippet lander, når papiret foldes ud"@da .
+
+f:gittertaarne a f:Concept ; f:label "Gemte klodser"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-1 ;
+  f:requires f:rumlige-figurer, f:gange ;
+  f:goal "Jeg kan tegne et bygværk fra tre sider og finde de gemte klodser"@da .
+
+f:skak-strategi a f:Concept ; f:label "Tænke flere træk frem"@da ; f:subject f:Matematik ;
+  f:strand f:strand-logic ; f:stage f:stage-1 ;
+  f:requires f:placering, f:nim ;
+  f:goal "Jeg kan planlægge tre træk og se modstanderens bedste svar"@da .
+
+f:sandhedstabeller a f:Concept ; f:label "Og, eller, ikke"@da ; f:subject f:Matematik ;
+  f:strand f:strand-logic ; f:stage f:stage-1 ;
+  f:requires f:sandhed-og-loegn, f:tabel-diagram ;
+  f:goal "Jeg kan afgøre, hvornår et sammensat udsagn er sandt"@da .
+
+f:andre-talsystemer a f:Concept ; f:label "Tal på andre måder"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-1 ;
+  f:requires f:positionssystem, f:gange ;
+  f:goal "Jeg kan skrive mit eget tal med babyloniske eller maya-tegn"@da .
+
+f:modulo a f:Concept ; f:label "Urets matematik"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ;
+  f:requires f:rest, f:tid ;
+  f:goal "Jeg kan regne med tal, der går i ring"@da .
+
+f:delelighed a f:Concept ; f:label "Tricks med delelighed"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ;
+  f:requires f:primtal, f:positionssystem ;
+  f:goal "Jeg kan se på tværsummen, om 9 går op, og forklare hvorfor"@da .
+
+f:moebius a f:Concept ; f:label "Papiret med kun én side"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-2 ;
+  f:requires f:foldning ;
+  f:goal "Jeg kan forudsige, hvad der sker, når man klipper båndet midt over"@da .
+
+f:euler-formel a f:Concept ; f:label "Hjørner, kanter og flader"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-2 ;
+  f:requires f:polyedre ;
+  f:goal "Jeg kan finde det tal, der altid kommer ud"@da .
+
+f:platoniske-legemer a f:Concept ; f:label "De fem perfekte legemer"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-2 ;
+  f:requires f:polyedre, f:vinkelsum ;
+  f:related f:krystaller ;
+  f:goal "Jeg kan forklare, hvorfor der kun er fem"@da .
+
+f:spilteori a f:Concept ; f:label "Spil med to vindere"@da ; f:subject f:Matematik ;
+  f:strand f:strand-logic ; f:stage f:stage-2 ;
+  f:requires f:nim, f:tabel-diagram ;
+  f:related f:forhold ;
+  f:goal "Jeg kan finde ud af, hvornår det kan betale sig at samarbejde"@da .
+
+f:korteste-vej a f:Concept ; f:label "Den korteste vej"@da ; f:subject f:Matematik ;
+  f:strand f:strand-logic ; f:stage f:stage-2 ;
+  f:requires f:koenigsberg, f:plus ;
+  f:goal "Jeg kan finde den hurtigste rute gennem et netværk"@da .
+
+f:skuffeprincip a f:Concept ; f:label "Der må være to ens"@da ; f:subject f:Matematik ;
+  f:strand f:strand-logic ; f:stage f:stage-2 ;
+  f:requires f:rest ;
+  f:goal "Jeg kan bevise, at to i en storby har lige mange hår"@da .
+
+f:pascals-trekant a f:Concept ; f:label "Pascals trekant"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-2 ;
+  f:requires f:kombinatorik, f:talfoelger ;
+  f:goal "Jeg kan finde mindst tre mønstre og forklare ét af dem"@da .
+
+f:taltricks a f:Concept ; f:label "Hvorfor virker tricket?"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-3 ;
+  f:requires f:parenteser ;
+  f:goal "Jeg kan afsløre et tænk-på-et-tal-trick med bogstaver"@da .
+
+f:gauss-sum a f:Concept ; f:label "Læg 1 til 100 sammen"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-3 ;
+  f:requires f:formler, f:figurtal ;
+  f:goal "Jeg kan finde summen på få sekunder og forklare hvorfor"@da .
+
+f:gyldne-snit a f:Concept ; f:label "Det gyldne snit"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-4 ;
+  f:requires f:fibonacci, f:forhold ;
+  f:related f:proportionalitet, f:kvadratrod ;
+  f:goal "Jeg kan finde tallet i en femkant og skille myte fra matematik"@da .
+
+f:fraktaler a f:Concept ; f:label "Fraktaler"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-4 ;
+  f:requires f:polygoner, f:potenser ;
+  f:related f:ligedannethed, f:fraktaler-i-kode ;
+  f:goal "Jeg kan tegne en figur med uendelig lang kant om et lille areal"@da .
+
+f:andengradsligninger a f:Concept ; f:label "Andengradsligninger"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-5 ;
+  f:requires f:andengradsfunktioner, f:faktorisere ;
+  f:goal "Jeg kan finde de to steder, hvor parablen rammer nul"@da .
+
+f:forventet-vaerdi a f:Concept ; f:label "Kan spillet betale sig?"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-5 ;
+  f:requires f:sammensat-chance, f:middeltal ;
+  f:goal "Jeg kan beregne, hvem der vinder i længden"@da .
+
+f:fjerde-dimension a f:Concept ; f:label "Den fjerde dimension"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-5 ;
+  f:requires f:koordinatsystem, f:rumlige-figurer ;
+  f:related f:platoniske-legemer, f:skalering ;
+  f:goal "Jeg kan gå fra punkt til linje til kvadrat til terning og ét skridt til"@da .
+
+f:haeldning a f:Concept ; f:label "Hvor stejl er kurven lige her?"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-5 ;
+  f:requires f:andengradsfunktioner, f:fart-graf ;
+  f:goal "Jeg kan finde farten i et øjeblik"@da .
+
+f:bevis a f:Concept ; f:label "Et bevis"@da ; f:subject f:Matematik ;
+  f:strand f:strand-logic ; f:stage f:stage-6 ;
+  f:requires f:sandhedstabeller, f:plus ;
+  f:related f:udtryk, f:slutninger ;
+  f:goal "Jeg kan forklare, hvorfor ulige plus ulige altid er lige"@da .
+
+f:modeksempel a f:Concept ; f:label "Ét modeksempel er nok"@da ; f:subject f:Matematik ;
+  f:strand f:strand-logic ; f:stage f:stage-6 ;
+  f:requires f:bevis ;
+  f:goal "Jeg kan vælte en påstand med ét eksempel"@da .
+
+f:modstrid a f:Concept ; f:label "Bevis ved modstrid"@da ; f:subject f:Matematik ;
+  f:strand f:strand-logic ; f:stage f:stage-6 ;
+  f:requires f:bevis ;
+  f:goal "Jeg kan antage det modsatte og vise, at det går galt"@da .
+
+f:uendeligt-mange-primtal a f:Concept ; f:label "Der er altid et primtal mere"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-6 ;
+  f:requires f:modstrid, f:primtal ;
+  f:goal "Jeg kan gentage Euklids bevis med mine egne ord"@da .
+
+f:roden-af-to a f:Concept ; f:label "Tallet, der ikke er en brøk"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-6 ;
+  f:requires f:modstrid, f:irrationelle-tal, f:pythagoras ;
+  f:goal "Jeg kan bevise, at kvadratroden af 2 ikke kan skrives som brøk"@da .
+
+f:bevis-pythagoras a f:Concept ; f:label "Bevis for Pythagoras"@da ; f:subject f:Matematik ;
+  f:strand f:strand-geometry ; f:stage f:stage-6 ;
+  f:requires f:bevis, f:pythagoras, f:parenteser ;
+  f:goal "Jeg kan bevise sætningen ved at flytte rundt på fire trekanter"@da .
+
+f:induktionsbevis a f:Concept ; f:label "Dominobeviset"@da ; f:subject f:Matematik ;
+  f:strand f:strand-logic ; f:stage f:stage-6 ;
+  f:requires f:bevis, f:figurtal ;
+  f:related f:gauss-sum ;
+  f:goal "Jeg kan bevise noget for alle tal ved at vælte den første brik"@da .
+
+f:uendelighed a f:Concept ; f:label "Hilberts hotel"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-6 ;
+  f:requires f:talfoelger ;
+  f:goal "Jeg kan give plads til en gæst mere på et fuldt hotel"@da .
+
+f:uendelige-raekker a f:Concept ; f:label "En halv plus en kvart plus"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-6 ;
+  f:requires f:uendelighed, f:broeker ;
+  f:related f:fraktaler ;
+  f:goal "Jeg kan forklare, hvordan uendeligt mange tal kan blive til 1"@da .
+
+f:stoerre-uendeligheder a f:Concept ; f:label "Større end uendelig"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-6 ;
+  f:requires f:uendelighed, f:decimaltal, f:modstrid ;
+  f:related f:irrationelle-tal ;
+  f:goal "Jeg kan forklare, hvorfor der er flere decimaltal end hele tal"@da .
+
+f:grupper a f:Concept ; f:label "Symmetriens regning"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-6 ;
+  f:requires f:flytninger, f:modulo ;
+  f:related f:bevis ;
+  f:goal "Jeg kan lægge drejninger og spejlinger sammen som tal"@da .
+
+f:komplekse-tal a f:Concept ; f:label "Et tal, der ganget med sig selv giver minus 1"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-6 ;
+  f:requires f:andengradsligninger, f:flytninger ;
+  f:goal "Jeg kan forstå i som en kvart drejning"@da .

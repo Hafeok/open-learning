@@ -1,0 +1,11 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Test data only: a number line, and tiles to put in order.
+f:modul-tallinje a f:Module ; f:teaches f:tallinje ; f:question "Hvor bor tallene?"@da ;
+  f:steps ( [ f:text "Se på linjen."@da ] ) ; f:tasks ( f:l1 f:o1 f:o2 ) .
+f:l1 a f:LineTask ; f:exercises f:tallinje ; f:prompt "Sæt 70 på linjen."@da ;
+  f:answer 70 ; f:from 0 ; f:to 100 ; f:step 5 ; f:marks ( 0 100 ) ; f:hint "Vink l1."@da ; f:because "Fordi l1."@da .
+f:o1 a f:OrderTask ; f:exercises f:tallinje ; f:prompt "Læg det mindste først."@da ;
+  f:order ( "8" "19" "80" "91" ) ; f:hint "Vink o1."@da ; f:because "Fordi o1."@da .
+f:o2 a f:OrderTask ; f:exercises f:tallinje ; f:prompt "Læg det korteste først."@da ;
+  f:order ( "ti" "ti gange ti" "ti gange ti gange ti" "ti gange ti gange ti gange ti" ) ; f:hint "Vink o2."@da ; f:because "Fordi o2."@da .

@@ -1,0 +1,85 @@
+@page "/dyr"
+@inherits ProfilePage
+@inject Device Device
+
+@if (HasProfile && State.Tree is { } tree)
+{
+    <AnimalFigures />
+    <div class="f-app">
+        <header class="f-top label">
+            <Trail />
+            <label class="app-search">
+                <span>Find et dyr</span>
+                <input type="search" autocomplete="off" spellcheck="false" @bind="text" @bind:event="oninput" />
+            </label>
+            <ActionButton Icon="map" Name="Hele træet" Href="@($"stamtrae/{tree.Top.Name}")" />
+        </header>
+        <main class="app-shelves">
+            @if (string.IsNullOrWhiteSpace(text))
+            {
+                @* One picture for each group, so the child jumps instead of scrolling. *@
+                <nav class="app-jump label" aria-label="Grupper">
+                    @foreach ((int i, Shelf shelf) in shelves.Index())
+                    {
+                        <button class="f-btn" @onclick="@(() => Device.JumpAsync($"gruppe-{i}"))">
+                            <AnimalFigure Name="@shelf.Animals.Select(a => a.OwnFigure).FirstOrDefault(f => f is not null)" /><span>@AnimalText.Sentence(shelf.Label)</span>
+                        </button>
+                    }
+                </nav>
+                @foreach ((int i, Shelf shelf) in shelves.Index())
+                {
+                    <section id="@($"gruppe-{i}")">
+                        <h2 class="label">@AnimalText.Sentence(shelf.Label)</h2>
+                        <div class="app-animals">
+                            @foreach (Taxon animal in shelf.Animals)
+                            {
+                                <a class="app-animalcard label" href="@($"stamtrae/{tree.PathOf(animal)}")">
+                                    <AnimalFigure Name="@animal.OwnFigure" /><span>@AnimalText.Title(animal)</span>
+                                </a>
+                            }
+                        </div>
+                    </section>
+                }
+            }
+            else if (found.Count > 0)
+            {
+                <div class="app-animals">
+                    @foreach (Taxon animal in found)
+                    {
+                        <a @key="animal.Name" class="app-animalcard label @(animal.Figure is null ? "is-plain" : "")" href="@($"stamtrae/{tree.PathOf(animal)}")">
+                            <AnimalFigure Name="@animal.Figure" /><span>@AnimalText.Title(animal)</span><i lang="la">@AnimalText.Scientific(animal)</i>
+                        </a>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="read-medium">Det dyr har vi ikke et dansk navn til endnu. Prøv et andet, eller gå ind i træet.</p>
+            }
+        </main>
+    </div>
+}
+else if (HasProfile)
+{
+    <NotFound />
+}
+
+@code {
+    private const int MaxFound = 24;
+
+    private IReadOnlyList<Shelf> shelves = [];
+    private IReadOnlyList<Taxon> found = [];
+    private string search = "";
+
+    private string text
+    {
+        get => search;
+        set
+        {
+            search = value;
+            found = State.Tree!.Search(value).Take(MaxFound).ToList();
+        }
+    }
+
+    protected override void OnParametersSet() => shelves = HasProfile ? State.Tree?.Shelves() ?? [] : [];
+}

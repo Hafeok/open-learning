@@ -1,0 +1,58 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Barnet vælger selv talstørrelsen (sizes). Ingen tal i et stykke er større, heller ikke svaret.
+# Kontrol af facit: det regnes ud af calculation, og testene regner efter med en anden regnemaskine.
+# Skabelonerne går fra gange over ting til det rene stykke.
+
+f:modul-dele a f:Module ;
+  f:teaches f:dele ;
+  f:question "Hvordan kan man dele 12 kort, så ingen bliver snydt?"@da ;
+  f:steps (
+    [ f:figure "share-cards" ;
+      f:text "Her er {a:12 kort} og 3 børn. Alle skal have lige mange."@da ]
+    [ f:figure "share-dealt" ;
+      f:text "Giv hver ét kort ad gangen, til der ikke er flere. Hver får {b:4}."@da ]
+    [ f:figure "share-sign" ;
+      f:text "12 delt med {a:3} er {b:4}. Tegnet for at dele er to prikker."@da ]
+    [ f:figure "share-jumps" ;
+      f:text "Du kan også spørge: Hvor mange gange kan jeg tage {a:3} ud af 12? Det kan du 4 gange."@da ]
+    [ f:figure "share-backwards" ;
+      f:text "Dele er gange baglæns. {a:3} gange {b:4} er 12. Derfor er 12 delt med 3 lig med 4."@da ]
+    [ f:figure "share-check" ;
+      f:text "Så kan du altid kontrollere dit svar. Gang tilbage, og se, om du får 12 igen."@da ]
+  ) ;
+  f:sizes ( 10 20 50 100 200 500 1000 2000 ) ;
+  f:templates (
+    f:dele-gange-tilbage
+    f:dele-kort
+    f:dele-taarne
+    f:dele-stykke
+  ) .
+
+f:dele-gange-tilbage a f:CalculationTemplate ; f:exercises f:dele ;
+  f:calculation "{a · b} : {a}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 10 ] ) ;
+  f:prompt "Hvad skal du gange {a} med for at få {a · b}?"@da ;
+  f:hint "10 gange {a} er {10 · a}. Sammenlign med {a · b}, og prøv dig frem."@da ;
+  f:because "{a} · {svar} = {a · b}. Derfor er {stykke} = {svar}."@da .
+
+f:dele-kort a f:CalculationTemplate ; f:exercises f:dele ;
+  f:calculation "{a · b} : {a}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 10 ] ) ;
+  f:prompt "{a} børn deler {a · b} kort, så alle får lige mange. Hvor mange får hver?"@da ;
+  f:hint "Giv hver lidt ad gangen. Hvis hver får 2, er der brugt {2 · a} kort."@da ;
+  f:because "{stykke} = {svar}, for {a} · {b} = {a · b}."@da .
+
+f:dele-taarne a f:CalculationTemplate ; f:exercises f:dele ;
+  f:calculation "{a · b} : {a}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 10 ] ) ;
+  f:prompt "Et tårn bruger {a} klodser. Hvor mange tårne kan du bygge af {a · b} klodser?"@da ;
+  f:hint "Hvor mange gange kan du tage {a} ud af {a · b}?"@da ;
+  f:because "{stykke} = {svar}, for {a} · {b} = {a · b}."@da .
+
+f:dele-stykke a f:CalculationTemplate ; f:exercises f:dele ;
+  f:calculation "{a · b} : {a}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 10 ] ) ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Vend det om. Hvad skal du gange {a} med for at få {a · b}?"@da ;
+  f:because "{stykke} = {svar}, for {a} · {b} = {a · b}."@da .

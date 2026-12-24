@@ -1,0 +1,70 @@
+@using Varve.Store
+@implements IDisposable
+@inject AppState State
+@inject NavigationManager Navigation
+@inject ILogger<App> Logger
+
+@switch (status)
+{
+    case Status.Ready:
+        <ButtonVoice />
+        <Router AppAssembly="@typeof(App).Assembly" NotFoundPage="typeof(Pages.NotFound)">
+            <Found Context="routeData">
+                <RouteView RouteData="@routeData" />
+            </Found>
+        </Router>
+        break;
+    case Status.Starting:
+        <p class="app-message read-large">Åbner …</p>
+        break;
+    default:
+        <div class="app-message f-stack" role="alert">
+            <h1 class="title">@(status == Status.OpenElsewhere ? "Fundament er allerede åbent" : "Fundament kunne ikke åbne")</h1>
+            <p class="read-large f-measure">
+                @(status == Status.OpenElsewhere
+                    ? "Der er et andet vindue. Luk det her, og fortsæt i det andet."
+                    : "Prøv igen, eller hent en voksen.")
+            </p>
+            <ActionButton Icon="retry" Name="Prøv igen" IsMain OnClick="StartAsync" />
+        </div>
+        break;
+}
+
+@code {
+    private enum Status { Starting, Ready, OpenElsewhere, Failed }
+
+    private Status status;
+
+    private IDisposable? beforeNavigation;
+
+    protected override Task OnInitializedAsync()
+    {
+        beforeNavigation = Navigation.RegisterLocationChangingHandler(_ =>
+        {
+            State.SwitchToNewContent();
+            return ValueTask.CompletedTask;
+        });
+        return StartAsync();
+    }
+
+    public void Dispose() => beforeNavigation?.Dispose();
+
+    private async Task StartAsync()
+    {
+        status = Status.Starting;
+        try
+        {
+            await State.StartAsync();
+            status = Status.Ready;
+        }
+        catch (DatasetLeasedException)
+        {
+            status = Status.OpenElsewhere;
+        }
+        catch (Exception e)
+        {
+            Logger.LogError(e, "Fundament could not start");
+            status = Status.Failed;
+        }
+    }
+}

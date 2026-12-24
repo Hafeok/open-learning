@@ -1,0 +1,37 @@
+@implements IDisposable
+@inject AppState State
+@inject Device Device
+
+@* A drawing can be a riddle. A finger or a mouse that rests on a button hears its name, and the button is not pressed. *@
+
+@code {
+    private DotNetObjectReference<ButtonVoice>? self;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            self = DotNetObjectReference.Create(this);
+            await Device.EnableNamesAsync(self);
+        }
+    }
+
+    [JSInvokable]
+    public async Task Say(string name)
+    {
+        if (State.RecordingOf(name) is { } recording && await Device.PlayAsync(recording))
+        {
+            return;
+        }
+
+        if (Device.Voice is not null)
+        {
+            await Device.SpeakAsync(name, self!);
+        }
+    }
+
+    [JSInvokable]
+    public Task OnWord(int index) => Task.CompletedTask;
+
+    public void Dispose() => self?.Dispose();
+}

@@ -1,0 +1,65 @@
+@page "/foraeldre"
+@page "/foraeldre/{Tab}"
+@inject AppState State
+
+<div class="f-app">
+    <header class="f-top f-parent">
+        <nav class="f-row label" aria-label="For forældre">
+            <a class="f-btn" href="foraeldre" aria-current="@Current(null)">Overblik</a>
+            <a class="f-btn" href="foraeldre/startniveau" aria-current="@Current(StartLevel)">Startniveau</a>
+            <a class="f-btn" href="foraeldre/backup" aria-current="@Current(Backup)">Backup</a>
+        </nav>
+        <a class="f-btn label" href="">Luk</a>
+    </header>
+    <main class="f-parentmain adult">
+        @if (Tab == Backup)
+        {
+            <BackupPanel />
+        }
+        else
+        {
+            <div class="f-row label" role="group" aria-label="Profil">
+                @foreach (string choice in State.ProfilesHere)
+                {
+                    <button class="f-btn" aria-pressed="@(choice == profile ? "true" : "false")" @onclick="() => profile = choice">@State.NameOf(choice)</button>
+                }
+                @if (Tab != StartLevel)
+                {
+                    <button class="f-btn" @onclick="AddAsync">Tilføj profil</button>
+                }
+            </div>
+            @if (profile == added)
+            {
+                <p class="f-measure2" role="status">
+                    @State.NameOf(profile) er tilføjet. Giv den et navn og en alder her, og sæt så startniveauet.
+                    Har barnet allerede en profil på en anden enhed, så hent den i stedet under Backup.
+                </p>
+            }
+            @if (Tab == StartLevel)
+            {
+                <StartLevelPanel @key="profile" Profile="@profile" />
+            }
+            else
+            {
+                <OverviewPanel @key="profile" Profile="@profile" Renamed="StateHasChanged" />
+            }
+        }
+    </main>
+</div>
+
+@code {
+    private const string StartLevel = "startniveau";
+    private const string Backup = "backup";
+
+    private string profile = "";
+    private string? added;
+
+    [Parameter] public string? Tab { get; set; }
+
+    // An import can replace the empty profile of a new device.
+    protected override void OnParametersSet() => profile = State.ProfilesHere.Contains(profile) ? profile : State.ProfilesHere[0];
+
+    private async Task AddAsync() => profile = added = await State.AddProfileAsync();
+
+    private string? Current(string? tab) => Tab == tab ? "page" : null;
+}

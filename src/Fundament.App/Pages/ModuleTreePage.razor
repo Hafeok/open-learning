@@ -1,0 +1,171 @@
+@page "/mit-trae"
+@inherits ProfilePage
+@using System.Globalization
+@inject Device Device
+
+@if (HasProfile)
+{
+    <div class="f-app app-skills">
+        <header class="f-top">
+            <Trail />
+            <h1 class="title">Mit træ</h1>
+            <ActionButton Icon="map" Name="Hele træet" OnClick="ToggleWholeAsync" aria-pressed="@(isWhole ? "true" : "false")" />
+        </header>
+        <main>
+            <div class="app-canvas" @ref="canvas">
+                <div class="app-canvas-inner" style="@Px($"width:{Width}px;height:{Height}px")">
+                    <svg viewBox="@Px($"0 0 {Width} {Height}")" aria-hidden="true">
+                        @* The chosen way last, so it lies on top of the others. *@
+                        @foreach (SkillEdge edge in tree.Edges.OrderBy(IsOnWay))
+                        {
+                            <path class="@(IsOnWay(edge) ? "is-way" : IsCarrying(edge.From) ? "is-lit" : "")" d="@Path(edge)" />
+                        }
+                    </svg>
+                    @foreach (SkillNode node in tree.Nodes)
+                    {
+                        <SkillTile @key="node.Concept.Id" Id="@node.Concept.Id" Status="StatusOf(node.Concept.Id)" IsChosen="chosen == node.Concept.Id"
+                                   Style="@Px($"left:{node.X * Column}px;top:{Top(node.Tier)}px")" OnClick="ChooseAsync" />
+                    }
+                </div>
+            </div>
+            @if (chosen is not null && State.ModuleFor(chosen) is { } module)
+            {
+                <aside class="app-chosen" aria-label="@State.Graph[chosen].Label" @key="chosen">
+                    <ModulePicture Module="module" />
+                    <div class="app-chosen-text">
+                        <h2 class="label">@State.Graph[chosen].Label</h2>
+                        <p class="read-medium">@module.Question</p>
+                    </div>
+                    @if (StatusOf(chosen) == ConceptState.Known)
+                    {
+                        <p class="label">Det her kan du allerede.</p>
+                    }
+                    else
+                    {
+                        <MasteryTrack Correct="State.Progress.CorrectCount(chosen)" />
+                    }
+                    @if (missing.Count > 0)
+                    {
+                        <div class="app-first">
+                            <span class="label">Først</span>
+                            @foreach (string need in missing)
+                            {
+                                <ConceptNode @key="need" Id="@need" OnClick="ChooseAsync" />
+                            }
+                        </div>
+                    }
+                    <div class="app-chosen-buttons">
+                        <ActionButton Icon="play" Name="Gå i gang" IsMain="missing.Count == 0" Href="@($"modul/{chosen}")" />
+                        <SpeechButton Text="@module.Question" Label="@($"Læs op: {module.Question}")" />
+                        @if (State.Progress.Goal != chosen && StatusOf(chosen) is ConceptState.Open or ConceptState.Later)
+                        {
+                            <ActionButton Icon="goal" Name="Vælg som mål" OnClick="() => State.ChooseGoalAsync(chosen)" />
+                        }
+                    </div>
+                </aside>
+            }
+        </main>
+    </div>
+}
+
+@code {
+    // Pixels in the tree before it is made smaller. The tile is 88 high and its name has up to three lines.
+    private const int Column = 128;
+    private const int Row = 190;
+    private const int Margin = 24;
+    private const int Tile = 88;
+
+    private SkillTree tree = null!;
+    private ILookup<string, string> needs = null!;
+    private IReadOnlyList<string> missing = [];
+    private HashSet<string> way = [];
+    private string? chosen;
+    private bool isWhole;
+    private ElementReference canvas;
+
+    private double Width => tree.Width * Column;
+
+    private int Height => Margin + (tree.Tiers * Row);
+
+    protected override void OnParametersSet()
+    {
+        if (!HasProfile)
+        {
+            return;
+        }
+
+        tree = new SkillTree(State.Graph, c => State.ModuleFor(c) is not null);
+        needs = tree.Edges.ToLookup(e => e.To.Concept.Id, e => e.From.Concept.Id);
+        Choose(State.Onward() ?? tree.Nodes.FirstOrDefault()?.Concept.Id);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && chosen is not null)
+        {
+            await Device.EnablePanAsync(canvas);
+            await Device.ShowInTreeAsync(canvas, TileId(chosen));
+        }
+    }
+
+    private static string TileId(string concept) => $"trae-{concept}";
+
+    private void Choose(string? concept)
+    {
+        chosen = concept;
+        way = concept is null ? [] : [concept, .. State.Graph.Foundation(concept)];
+        missing = concept is null ? [] : needs[concept].Where(n => !IsCarrying(n)).ToList();
+    }
+
+    private async Task ChooseAsync(string concept)
+    {
+        Choose(concept);
+        isWhole = false;
+        await Device.ShowInTreeAsync(canvas, TileId(concept));
+    }
+
+    private async Task ToggleWholeAsync()
+    {
+        isWhole = !isWhole;
+        await Device.ShowInTreeAsync(canvas, isWhole || chosen is null ? null : TileId(chosen));
+    }
+
+    private bool IsCarrying(SkillNode node) => IsCarrying(node.Concept.Id);
+
+    private bool IsCarrying(string concept) => State.Progress.State(concept) is ConceptState.Known or ConceptState.Mastered;
+
+    // Open as soon as no module is missing. What has no module yet is nothing the child can do anything about.
+    private ConceptState StatusOf(string concept) =>
+        IsCarrying(concept) ? State.Progress.State(concept)
+        : needs[concept].All(IsCarrying) ? ConceptState.Open
+        : ConceptState.Later;
+
+    private bool IsOnWay(SkillEdge edge) => way.Contains(edge.To.Concept.Id);
+
+    private static int Top(int tier) => Margin + (tier * Row);
+
+    private static string Path(SkillEdge edge)
+    {
+        // From the bottom of one tile to the top of the next. Past the tiers between, it runs straight beside the tiles.
+        double x = edge.From.X * Column;
+        double y = Top(edge.From.Tier) + Tile;
+        string path = Px($"M{x:0.#} {y:0.#}");
+        foreach ((double nextX, int tier) in edge.Through.Append((edge.To.X, edge.To.Tier)))
+        {
+            double toX = nextX * Column;
+            double toY = Top(tier);
+            double middle = (y + toY + Tile) / 2 - (Tile / 2);
+            path += Px($"C{x:0.#} {middle + 40:0.#} {toX:0.#} {middle:0.#} {toX:0.#} {toY:0.#}");
+            if (tier != edge.To.Tier)
+            {
+                path += Px($"V{toY + Tile:0.#}");
+            }
+
+            (x, y) = (toX, toY + Tile);
+        }
+
+        return path;
+    }
+
+    private static string Px(FormattableString text) => text.ToString(CultureInfo.InvariantCulture);
+}

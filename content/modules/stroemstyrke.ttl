@@ -1,0 +1,104 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: tallene på hver tegning er lagt sammen af et script. Det, der løber ind i et knudepunkt, løber også ud (https://lex.dk/ampere).
+# Strømmen til apparaterne: under 0,5 ampere til en oplader og en LED-pære, cirka 9 til en elkedel på 2000 watt ved 230 volt.
+# Kilde til apparaterne er engelsk (Electrical Safety First). Spændingen er den samme som i Danmark, 230 volt.
+# En rigtig sikring kan holde til lidt for meget strøm i kort tid. Det er udeladt.
+
+f:modul-stroemstyrke a f:Module ;
+  f:teaches f:stroemstyrke ;
+  f:question "Bliver strømmen brugt op i pæren?"@da ;
+  f:steps (
+    [ f:figure "ampere-moving" ;
+      f:text "Strøm er {b:små ladninger}, der bevæger sig rundt i ledningen. De er der hele tiden. Batteriet sætter dem i gang."@da ]
+    [ f:figure "ampere-same" ;
+      f:text "Ampere fortæller, hvor meget strøm der løber forbi et sted. Man skriver A. Her løber der {b:2 ampere} før pæren og 2 ampere efter."@da ]
+    [ f:figure "ampere-same" ;
+      f:text "Strømmen bliver altså ikke brugt op. Det er ligesom kæden på en cykel. Hele kæden kører rundt, og den afleverer energi, men der bliver ikke mindre kæde."@da ]
+    [ f:figure "ampere-split" ;
+      f:text "Deler ledningen sig, så deler strømmen sig også. Der løber {b:5 ampere} ind. 2 går den ene vej og 3 den anden. Bagefter er der 5 igen."@da ]
+    [ f:figure "ampere-numbers" ;
+      f:text "En oplader til en telefon bruger under 1 ampere fra stikkontakten. {a:En elkedel} bruger cirka 9."@da ]
+    [ f:figure "ampere-fuse" ;
+      f:text "For meget strøm gør ledninger varme. Derfor sidder der sikringer i huset. En sikring på 10 ampere slår fra, når der løber mere end 10."@da ]
+  ) ;
+  f:tasks (
+    f:stroemstyrke-efter-paeren
+    f:stroemstyrke-to-paerer
+    f:stroemstyrke-samles
+    f:stroemstyrke-mangler
+    f:stroemstyrke-under-over
+    f:stroemstyrke-tre-veje
+    f:stroemstyrke-plads-paa-sikringen
+    f:stroemstyrke-for-meget
+    f:stroemstyrke-deler-sig-igen
+  ) .
+
+f:stroemstyrke-efter-paeren a f:NumberTask ; f:exercises f:stroemstyrke ;
+  f:figure "ampere-task-same" ;
+  f:prompt "Der løber 4 ampere hen til pæren. Hvor mange ampere løber der væk fra den?"@da ;
+  f:answer 4 ;
+  f:hint "Bliver strømmen brugt op?"@da ;
+  f:because "Den strøm, der løber ind i pæren, løber også ud. Det er 4 ampere."@da .
+
+f:stroemstyrke-to-paerer a f:NumberTask ; f:exercises f:stroemstyrke ;
+  f:figure "ampere-task-row" ;
+  f:prompt "To pærer sidder efter hinanden i samme ring. Hvor mange ampere løber der mellem dem?"@da ;
+  f:answer 3 ;
+  f:hint "Der er kun én vej rundt."@da ;
+  f:because "I en ring med én vej er strømmen den samme overalt. Det er 3 ampere."@da .
+
+f:stroemstyrke-samles a f:NumberTask ; f:exercises f:stroemstyrke ;
+  f:figure "ampere-task-sum" ;
+  f:prompt "Der løber 2 ampere den ene vej og 4 ampere den anden. Hvor mange ampere løber der ind, før ledningen deler sig?"@da ;
+  f:answer 6 ;
+  f:hint "De to veje får hver sin del af strømmen."@da ;
+  f:because "2 plus 4 er 6 ampere."@da .
+
+f:stroemstyrke-mangler a f:NumberTask ; f:exercises f:stroemstyrke ;
+  f:figure "ampere-task-missing" ;
+  f:prompt "Der løber 7 ampere ind, og 3 af dem går den øverste vej. Hvor mange ampere går den nederste vej?"@da ;
+  f:answer 4 ;
+  f:hint "Resten må gå den anden vej."@da ;
+  f:because "7 minus 3 er 4 ampere."@da .
+
+f:stroemstyrke-under-over a f:SortTask ; f:exercises f:stroemstyrke ;
+  f:prompt "Hvad bruger under 1 ampere fra stikkontakten, og hvad bruger over 5?"@da ;
+  f:groups (
+    [ f:label "Under 1 ampere"@da ; f:cards ( f:ampere-oplader f:ampere-led ) ]
+    [ f:label "Over 5 ampere"@da ; f:cards ( f:ampere-elkedel f:ampere-haartoerrer f:ampere-ovn ) ]
+  ) ;
+  f:hint "Hvad skal lave meget varme?"@da ;
+  f:because "Det kræver meget strøm at lave varme. Elkedlen, hårtørreren og ovnen gør noget meget varmt."@da .
+
+f:stroemstyrke-tre-veje a f:NumberTask ; f:exercises f:stroemstyrke ;
+  f:figure "ampere-task-three" ;
+  f:prompt "Der løber 9 ampere ind, og ledningen deler sig i tre. To af vejene får 2 og 4 ampere. Hvor mange ampere får den sidste?"@da ;
+  f:answer 3 ;
+  f:hint "Læg de to kendte sammen først."@da ;
+  f:because "2 plus 4 er 6, og 9 minus 6 er 3 ampere."@da .
+
+f:stroemstyrke-plads-paa-sikringen a f:NumberTask ; f:exercises f:stroemstyrke ;
+  f:prompt "En sikring kan klare 10 ampere. Elkedlen bruger 9. Hvor mange ampere er der plads til endnu?"@da ;
+  f:answer 1 ;
+  f:hint "Hvor langt er der fra 9 til 10?"@da ;
+  f:because "10 minus 9 er 1 ampere. Der er plads til en lampe, men ikke til en hårtørrer."@da .
+
+f:stroemstyrke-for-meget a f:NumberTask ; f:exercises f:stroemstyrke ;
+  f:prompt "En brødrister bruger 4 ampere, en støvsuger 3 og en hårtørrer 8. De er tændt på samme tid på en sikring på 10 ampere. Hvor mange ampere er det for meget?"@da ;
+  f:answer 5 ;
+  f:hint "Læg de tre tal sammen først."@da ;
+  f:because "4 plus 3 plus 8 er 15. Det er 5 mere end 10, så sikringen slår fra."@da .
+
+f:stroemstyrke-deler-sig-igen a f:NumberTask ; f:exercises f:stroemstyrke ;
+  f:figure "ampere-task-tree" ;
+  f:prompt "Strømmen deler sig først i to, og den nederste vej deler sig igen. Hvor mange ampere løber der der, hvor spørgsmålstegnet står?"@da ;
+  f:answer 2 ;
+  f:hint "Find først tallet i den tomme cirkel."@da ;
+  f:because "10 minus 3 er 7 i den tomme cirkel. 7 minus 5 er 2 ampere."@da .
+
+f:ampere-oplader a f:Card ; f:label "oplader"@da ; f:figure "use-phone" ; f:source <https://www.electricalsafetyfirst.org.uk/guidance/safety-around-the-home/home-appliances-ratings> .
+f:ampere-led a f:Card ; f:label "LED-pære"@da ; f:figure "use-led" ; f:source <https://www.electricalsafetyfirst.org.uk/guidance/safety-around-the-home/home-appliances-ratings> .
+f:ampere-elkedel a f:Card ; f:label "elkedel"@da ; f:figure "use-kettle" ; f:source <https://www.electricalsafetyfirst.org.uk/guidance/safety-around-the-home/home-appliances-ratings> .
+f:ampere-haartoerrer a f:Card ; f:label "hårtørrer"@da ; f:figure "use-dryer" ; f:source <https://www.electricalsafetyfirst.org.uk/guidance/safety-around-the-home/home-appliances-ratings> .
+f:ampere-ovn a f:Card ; f:label "bageovn"@da ; f:figure "use-oven" ; f:source <https://www.electricalsafetyfirst.org.uk/guidance/safety-around-the-home/home-appliances-ratings> .

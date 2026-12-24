@@ -1,0 +1,42 @@
+@* The whole strip above and below a tick belongs to it. The two arrows move one tick, for a finger that hit the one beside. *@
+<div class="f-stack app-line">
+    <div class="app-ticks label" role="group" aria-label="Tallinje">
+        @for (int i = 0; i < Task.Ticks.Count; i++)
+        {
+            int tick = i;
+            int number = Task.Ticks[tick];
+            bool isMarked = Task.Marks.Contains(number);
+            <button class="app-tick @(isMarked ? "is-marked" : "")" disabled="@Disabled" aria-pressed="@(tick == chosen ? "true" : "false")"
+                    aria-label="@(isMarked ? $"Stregen ved {number}" : $"Streg {tick + 1}")" @onclick="() => ChooseAsync(tick)">
+                <span class="app-flag">@(tick == chosen ? Task.Answer : null)</span>
+                <span class="app-under">@(isMarked ? number : null)</span>
+            </button>
+        }
+    </div>
+    <div class="f-row" hidden="@Disabled">
+        <button class="f-btn f-btn--round" aria-label="En streg til venstre" disabled="@(chosen is null or 0)" @onclick="() => ChooseAsync(chosen!.Value - 1)"><Icon Name="back" /></button>
+        <button class="f-btn f-btn--round app-ahead" aria-label="En streg til højre" disabled="@(chosen is null || chosen == Task.Ticks.Count - 1)" @onclick="() => ChooseAsync(chosen!.Value + 1)"><Icon Name="back" /></button>
+    </div>
+</div>
+
+@code {
+    private int? chosen;
+
+    [Parameter, EditorRequired] public LineTask Task { get; set; } = null!;
+
+    /// <summary>The wrong answer from the last attempt, to be put right.</summary>
+    [Parameter] public string? Initial { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>The number at the tick the child chose.</summary>
+    [Parameter] public EventCallback<string?> AnswerChanged { get; set; }
+
+    protected override void OnInitialized() =>
+        chosen = Task.Ticks.Index().Where(t => LineTask.Format(t.Item) == Initial).Select(t => (int?)t.Index).FirstOrDefault();
+
+    private Task ChooseAsync(int tick)
+    {
+        chosen = tick;
+        return AnswerChanged.InvokeAsync(LineTask.Format(Task.Ticks[tick]));
+    }
+}

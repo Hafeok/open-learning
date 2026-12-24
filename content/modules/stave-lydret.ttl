@@ -1,0 +1,118 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: ordet står i den danske Hunspell-ordbog (Ubuntu-pakken hunspell-da), har lige så
+# mange lyde som bogstaver i den danske lydskrift i espeak-ng, og bogstaverne samlet skal give ordet;
+# det kontrolleres af testene. Ingen anden rækkefølge af brikkerne giver det, tegningen viser.
+# Saks er ikke med, for to ens brikker kan ikke kendes fra hinanden.
+
+f:modul-stave-lydret a f:Module ;
+  f:teaches f:stave-lydret ;
+  f:question "Hvordan kan man skrive et ord, man aldrig har set skrevet?"@da ;
+  f:steps (
+    [ f:figure "block-for-each-sound" ;
+      f:text "Sig ordet langsomt, og hør, hvor mange lyde der er. I mus er der tre."@da ]
+    [ f:figure "letter-for-each-sound" ;
+      f:text "Find et bogstav til hver lyd. Skriv dem i den rækkefølge, du hører dem."@da ]
+    [ f:figure "k-after-s" ;
+      f:text "Lyt til sko. Efter s lyder det næsten som et g, men man skriver k. Det samme sker med t, som lyder næsten som et d."@da ]
+    [ f:figure "read-it-back" ;
+      f:text "Læs til sidst det, du har skrevet. Så kan du selv høre, om det passer."@da ]
+  ) ;
+  f:tasks (
+    f:stave-lydret-is
+    f:stave-lydret-sol
+    f:stave-lydret-ko
+    f:stave-lydret-bil
+    f:stave-lydret-hat
+    f:stave-lydret-hus
+    f:stave-lydret-pil
+    f:stave-lydret-bus
+    f:stave-lydret-kat
+    f:stave-lydret-stol
+    f:stave-lydret-gris
+    f:stave-lydret-blomst
+  ) .
+
+f:stave-lydret-is a f:BuildWordTask ; f:exercises f:stave-lydret ;
+  f:prompt "Hvad ser du? Byg ordet, ét bogstav for hver lyd."@da ;
+  f:figure "word-ice" ;
+  f:word "is" ; f:parts ( "i" "s" ) ; f:distractors ( "a" "e" ) ;
+  f:hint "Der er to lyde. Træk den første langt ud."@da ;
+  f:because "Is har to lyde og to bogstaver."@da .
+
+f:stave-lydret-sol a f:BuildWordTask ; f:exercises f:stave-lydret ;
+  f:prompt "Hvad ser du? Byg ordet, ét bogstav for hver lyd."@da ;
+  f:figure "word-sun" ;
+  f:word "sol" ; f:parts ( "s" "o" "l" ) ; f:distractors ( "f" "u" ) ;
+  f:hint "Der er tre lyde. Hvad gør din mund ved den i midten?"@da ;
+  f:because "Sol har tre lyde og tre bogstaver."@da .
+
+f:stave-lydret-ko a f:BuildWordTask ; f:exercises f:stave-lydret ;
+  f:prompt "Hvad ser du? Byg ordet, ét bogstav for hver lyd."@da ;
+  f:figure "word-cow" ;
+  f:word "ko" ; f:parts ( "k" "o" ) ; f:distractors ( "g" "u" ) ;
+  f:hint "Der er to lyde. Hvilken kommer først?"@da ;
+  f:because "Ko har to lyde og to bogstaver."@da .
+
+f:stave-lydret-bil a f:BuildWordTask ; f:exercises f:stave-lydret ;
+  f:prompt "Hvad ser du? Byg ordet, ét bogstav for hver lyd."@da ;
+  f:figure "word-car" ;
+  f:word "bil" ; f:parts ( "b" "i" "l" ) ; f:distractors ( "p" "e" ) ;
+  f:hint "Der er tre lyde. Hold godt øje med den første."@da ;
+  f:because "Bil skriver man, præcis som det lyder."@da .
+
+f:stave-lydret-hat a f:BuildWordTask ; f:exercises f:stave-lydret ;
+  f:prompt "Hvad ser du? Byg ordet, ét bogstav for hver lyd."@da ;
+  f:figure "word-hat" ;
+  f:word "hat" ; f:parts ( "h" "a" "t" ) ; f:distractors ( "i" "e" ) ;
+  f:hint "Der er tre lyde. Den første er næsten kun luft."@da ;
+  f:because "Hat har tre lyde og tre bogstaver."@da .
+
+f:stave-lydret-hus a f:BuildWordTask ; f:exercises f:stave-lydret ;
+  f:prompt "Hvad ser du? Byg ordet, ét bogstav for hver lyd."@da ;
+  f:figure "word-house" ;
+  f:word "hus" ; f:parts ( "h" "u" "s" ) ; f:distractors ( "b" "o" ) ;
+  f:hint "Der er tre lyde. Træk den i midten langt ud."@da ;
+  f:because "Hus har tre lyde og tre bogstaver."@da .
+
+f:stave-lydret-pil a f:BuildWordTask ; f:exercises f:stave-lydret ;
+  f:prompt "Hvad ser du? Byg ordet, ét bogstav for hver lyd."@da ;
+  f:figure "word-arrow" ;
+  f:word "pil" ; f:parts ( "p" "i" "l" ) ; f:distractors ( "b" "e" ) ;
+  f:hint "Der er tre lyde. Mærk luften på din hånd, når du siger den første."@da ;
+  f:because "Pil og bil lyder næsten ens. Der kommer mere luft ud, når du siger pil."@da .
+
+f:stave-lydret-bus a f:BuildWordTask ; f:exercises f:stave-lydret ;
+  f:prompt "Hvad ser du? Byg ordet, ét bogstav for hver lyd."@da ;
+  f:figure "word-bus" ;
+  f:word "bus" ; f:parts ( "b" "u" "s" ) ; f:distractors ( "p" "o" ) ;
+  f:hint "Der er tre lyde. Sig ordet langsomt, og læg et bogstav for hver."@da ;
+  f:because "Bus har tre lyde og tre bogstaver."@da .
+
+f:stave-lydret-kat a f:BuildWordTask ; f:exercises f:stave-lydret ;
+  f:prompt "Hvad ser du? Byg ordet, ét bogstav for hver lyd."@da ;
+  f:figure "word-cat" ;
+  f:word "kat" ; f:parts ( "k" "a" "t" ) ; f:distractors ( "e" "g" ) ;
+  f:hint "Der er tre lyde. Sig ordet langsomt, og læg et bogstav for hver."@da ;
+  f:because "Kat har tre lyde og tre bogstaver."@da .
+
+f:stave-lydret-stol a f:BuildWordTask ; f:exercises f:stave-lydret ;
+  f:prompt "Hvad ser du? Byg ordet, ét bogstav for hver lyd."@da ;
+  f:figure "word-chair" ;
+  f:word "stol" ; f:parts ( "s" "t" "o" "l" ) ; f:distractors ( "d" "u" ) ;
+  f:hint "Der er fire lyde. Husk, hvad man skriver efter s i starten af et ord."@da ;
+  f:because "I stol skriver man et t efter s, selv om det lyder næsten som et d."@da .
+
+f:stave-lydret-gris a f:BuildWordTask ; f:exercises f:stave-lydret ;
+  f:prompt "Hvad ser du? Byg ordet, ét bogstav for hver lyd."@da ;
+  f:figure "word-pig" ;
+  f:word "gris" ; f:parts ( "g" "r" "i" "s" ) ; f:distractors ( "k" "e" ) ;
+  f:hint "Der er fire lyde. De to første kommer hurtigt efter hinanden."@da ;
+  f:because "Gris har fire lyde og fire bogstaver."@da .
+
+f:stave-lydret-blomst a f:BuildWordTask ; f:exercises f:stave-lydret ;
+  f:prompt "Hvad ser du? Byg ordet, ét bogstav for hver lyd."@da ;
+  f:figure "word-flower" ;
+  f:word "blomst" ; f:parts ( "b" "l" "o" "m" "s" "t" ) ; f:distractors ( "p" "n" "k" ) ;
+  f:hint "Der er seks lyde. Tag dem to ad gangen."@da ;
+  f:because "Blomst har seks lyde og seks bogstaver. Det er et langt ord at stave."@da .

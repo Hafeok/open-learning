@@ -1,0 +1,72 @@
+@inject AppState State
+
+@if (OnClick.HasDelegate)
+{
+    <button class="f-node label @css" style="@Style" aria-label="@label" aria-pressed="@(IsRinged ? "true" : "false")" @onclick="() => OnClick.InvokeAsync(Id)">@content</button>
+}
+else if (Progress is not null)
+{
+    <span class="f-node label @css" style="@Style" role="img" aria-label="@label">@content</span>
+}
+else
+{
+    <a class="f-node label @css" style="@Style" aria-label="@label" href="@Href">@content</a>
+}
+
+@code {
+    private Concept concept = null!;
+    private ConceptState state;
+    private bool hasModule;
+    private string css = "";
+    private string label = "";
+    private RenderFragment content = null!;
+
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+    [Parameter] public string? Style { get; set; }
+
+    /// <summary>The concept the child came from, so there is a way back up.</summary>
+    [Parameter] public string? From { get; set; }
+
+    /// <summary>Goes straight to the module when the child can start on it.</summary>
+    [Parameter] public bool Direct { get; set; }
+
+    /// <summary>Whose progress to show on the parents' side. There a node leads nowhere.</summary>
+    [Parameter] public Progress? Progress { get; set; }
+
+    /// <summary>Overrides the state, to show a choice that is not saved.</summary>
+    [Parameter] public ConceptState? Shown { get; set; }
+
+    [Parameter] public bool IsRinged { get; set; }
+
+    [Parameter] public EventCallback<string> OnClick { get; set; }
+
+    private string Href =>
+        Direct && hasModule && state == ConceptState.Open ? $"modul/{Id}"
+        : From is null ? $"koncept/{Id}"
+        : $"koncept/{Id}?fra={From}";
+
+    // Without a module there is nothing to do here yet, but it can still be visited.
+    private bool IsUnbuilt => Shown is null && !hasModule && state is (ConceptState.Open or ConceptState.Later);
+
+    protected override void OnParametersSet()
+    {
+        Progress progress = Progress ?? State.Progress;
+        concept = State.Package.Graph[Id];
+        state = Shown ?? progress.State(Id);
+        hasModule = State.Package.ModuleFor(Id) is not null;
+        bool isGoal = Progress is null && progress.Goal == Id;
+
+        (string stateClass, string text) = state switch
+        {
+            _ when IsUnbuilt => ("is-unbuilt", "på tegnebrættet"),
+            ConceptState.Mastered => ("is-mastered", "mestret"),
+            ConceptState.Known => ("is-known", "kendt"),
+            ConceptState.Open => ("is-open", "åben"),
+            _ => ("is-later", "står på noget nyt"),
+        };
+        css = $"f-node--{SubjectColour.Of(concept.Subject)} {stateClass} {(isGoal || IsRinged ? "is-goal" : "")}";
+        label = $"{concept.Label}, {text}{(isGoal ? ", dit mål" : "")}";
+        string icon = IsUnbuilt ? "pencil" : state == ConceptState.Mastered ? "check" : concept.Subject.Id;
+        content = @<text><Icon Name="@icon" /><span>@concept.Label</span></text>;
+    }
+}

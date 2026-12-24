@@ -1,0 +1,124 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit:
+# - Protoner, neutroner og elektroner på figurerne er tegnet af et script og talt efter i svg-filerne.
+# - Numrene er de samme som i content/elements/elements.table.
+# - Kernen er cirka 20.000 gange mindre end atomet (guld: 14 fm og 0,29 nm). En bane på 100 meter giver cirka 5 mm, en ært.
+# - Kernen: https://lex.dk/kernefysik. Bly til guld: ALICE-forsøget på CERN, https://home.cern/alice-detects-conversion-lead-gold-lhc/
+
+f:modul-atomets-opbygning a f:Module ;
+  f:teaches f:atomets-opbygning ;
+  f:question "Hvad er der inde i et atom?"@da ;
+  f:steps (
+    [ f:figure "inside-atom" ;
+      f:text "Et atom har også dele. I midten sidder kernen. Rundt om den er der {b:elektroner}."@da ]
+    [ f:figure "inside-nucleus" ;
+      f:text "Kernen er bygget af to slags. {a:Protoner} er plus. Neutroner er neutrale."@da ]
+    [ f:figure "inside-pull" ;
+      f:text "{b:Elektroner} er minus. Plus og minus trækker i hinanden. Derfor holder kernen fast på sine elektroner."@da ]
+    [ f:figure "inside-neutral" ;
+      f:text "Et atom har normalt lige mange {a:protoner} og {b:elektroner}. Så er det neutralt."@da ]
+    [ f:figure "inside-number" ;
+      f:text "Antallet af {a:protoner} bestemmer, hvilken slags atom det er. Med 6 er det kulstof, og med 8 er det ilt. Det tal er atomets nummer."@da ]
+    [ f:figure "inside-stadium" ;
+      f:text "Var et atom så stort som en fodboldbane, ville kernen være på størrelse med {a:en ært}. Næsten hele atomet er tomt."@da ]
+    [ f:figure "inside-glue" ;
+      f:text "{a:Protonerne} i kernen er alle plus, så de skubber til hinanden. En anden og meget stærkere kraft holder kernen sammen. Den virker kun helt tæt på."@da ]
+    [ f:figure "inside-cloud" ;
+      f:text "Vi tegner tit {b:elektroner} på en ring. Men de kører ikke rundt som planeter. Man kan kun sige, hvor de oftest er."@da ]
+  ) ;
+  f:tasks (
+    f:atomets-opbygning-elektroner
+    f:atomets-opbygning-traek-skub
+    f:atomets-opbygning-kulstof
+    f:atomets-opbygning-natrium
+    f:atomets-opbygning-neutrale
+    f:atomets-opbygning-skjulte
+    f:atomets-opbygning-vand
+    f:atomets-opbygning-stoerrelse
+    f:atomets-opbygning-guld
+  ) .
+
+f:atomets-opbygning-elektroner a f:NumberTask ; f:exercises f:atomets-opbygning ;
+  f:figure "inside-task-lithium" ;
+  f:prompt "Her er kernen i et neutralt atom. Hvor mange elektroner er der uden om den?"@da ;
+  f:answer 3 ;
+  f:hint "Hvilke af kuglerne er plus? Tæl kun dem."@da ;
+  f:because "Der er 3 protoner, så der er 3 elektroner. De 4 neutroner tæller ikke med."@da .
+
+f:atomets-opbygning-traek-skub a f:SortTask ; f:exercises f:atomets-opbygning ;
+  f:prompt "Tænk på plus og minus. Hvad trækker i hinanden, hvad skubber, og hvad gør ingen af delene?"@da ;
+  f:groups (
+    [ f:label "Trækker"@da ; f:cards ( f:del-proton-elektron f:del-kerne-elektron ) ]
+    [ f:label "Skubber"@da ; f:cards ( f:del-proton-proton f:del-elektron-elektron ) ]
+    [ f:label "Ingen af delene"@da ; f:cards ( f:del-neutron-elektron ) ]
+  ) ;
+  f:hint "Hvilken del er neutral?"@da ;
+  f:because "Protoner og kerner er plus, og elektroner er minus. Forskellige trækker, og ens skubber. Neutronen er hverken plus eller minus."@da .
+
+f:atomets-opbygning-kulstof a f:SortTask ; f:exercises f:atomets-opbygning ;
+  f:prompt "Her er 5 kerner. Kulstof har nummer 6. Hvilke kerner er kulstof?"@da ;
+  f:groups (
+    [ f:label "Kulstof"@da ; f:cards ( f:kerne-1 f:kerne-3 f:kerne-5 ) ]
+    [ f:label "Ikke kulstof"@da ; f:cards ( f:kerne-2 f:kerne-4 ) ]
+  ) ;
+  f:hint "Nummeret er antallet af protoner. Neutronerne bestemmer ikke, hvilken slags det er."@da ;
+  f:because "Kerne 1, 3 og 5 har 6 protoner. De har bare ikke lige mange neutroner. Kerne 2 har 7 protoner, og kerne 4 har 5."@da .
+
+f:atomets-opbygning-natrium a f:NumberTask ; f:exercises f:atomets-opbygning ;
+  f:prompt "Et atom natrium har 11 protoner og 12 neutroner. Det er neutralt. Hvor mange elektroner har det?"@da ;
+  f:answer 11 ;
+  f:hint "Der skal være lige meget plus og minus. Hvad er plus?"@da ;
+  f:because "11 protoner er 11 plus. Så skal der være 11 elektroner."@da .
+
+f:atomets-opbygning-neutrale a f:SortTask ; f:exercises f:atomets-opbygning ;
+  f:prompt "Et atom kan miste en elektron eller få en for meget. Tæl plus og minus. Hvordan er de 5 atomer her?"@da ;
+  f:groups (
+    [ f:label "Mest plus"@da ; f:cards ( f:atom-ladning-2 f:atom-ladning-5 ) ]
+    [ f:label "Neutralt"@da ; f:cards ( f:atom-ladning-1 f:atom-ladning-4 ) ]
+    [ f:label "Mest minus"@da ; f:cards ( f:atom-ladning-3 ) ]
+  ) ;
+  f:hint "Lad hver elektron finde en proton."@da ;
+  f:because "Atom 1 og 4 har lige mange protoner og elektroner. Atom 2 og 5 mangler en elektron. Atom 3 har en for meget."@da .
+
+f:atomets-opbygning-skjulte a f:NumberTask ; f:exercises f:atomets-opbygning ;
+  f:figure "inside-task-hidden" ;
+  f:prompt "Atomet er neutralt. Kernen har 13 dele, men du kan ikke se, hvilke der er protoner. Hvor mange af dem er neutroner?"@da ;
+  f:answer 7 ;
+  f:hint "Tæl elektronerne. Hvad fortæller de om protonerne?"@da ;
+  f:because "Der er 6 elektroner, så der er 6 protoner. Resten af de 13 er neutroner, og det er 7."@da .
+
+f:atomets-opbygning-vand a f:NumberTask ; f:exercises f:atomets-opbygning ;
+  f:figure "inside-task-water" ;
+  f:prompt "En partikel vand er ét iltatom og to brintatomer. Ilt har nummer 8, og brint har nummer 1. Hvor mange elektroner er der i alt i den?"@da ;
+  f:answer 10 ;
+  f:hint "Atomets nummer er antallet af protoner. Hvor mange elektroner hører der så til?"@da ;
+  f:because "Ilt har 8 elektroner, og de to brintatomer har 1 hver. Det er 10."@da .
+
+f:atomets-opbygning-stoerrelse a f:OrderTask ; f:exercises f:atomets-opbygning ;
+  f:prompt "Læg dem i rækkefølge. Den største skal ligge først."@da ;
+  f:order ( "en bold" "et sandkorn" "et atom" "en atomkerne" "en proton" ) ;
+  f:hint "Hvad er bygget af hvad?"@da ;
+  f:because "Et sandkorn er bygget af atomer. Kernen er en lille del af atomet, og en proton er en del af kernen."@da .
+
+f:atomets-opbygning-guld a f:NumberTask ; f:exercises f:atomets-opbygning ;
+  f:prompt "Bly har nummer 82, og guld har nummer 79. Hvor mange protoner skal du fjerne fra en blykerne, før den er guld?"@da ;
+  f:answer 3 ;
+  f:hint "Tæl ned fra 82 til 79."@da ;
+  f:because "81, 80, 79. Det er 3 protoner. Forskere har gjort det, men det guld, de fik, var alt for lidt til at se."@da .
+
+f:del-proton-elektron a f:Card ; f:label "proton og elektron"@da ; f:figure "force-card-pe" ; f:source <https://lex.dk/elektrisk_ladning> .
+f:del-proton-proton a f:Card ; f:label "to protoner"@da ; f:figure "force-card-pp" ; f:source <https://lex.dk/kernefysik> .
+f:del-elektron-elektron a f:Card ; f:label "to elektroner"@da ; f:figure "force-card-ee" ; f:source <https://lex.dk/elektron> .
+f:del-neutron-elektron a f:Card ; f:label "neutron og elektron"@da ; f:figure "force-card-ne" ; f:source <https://lex.dk/kernefysik> .
+f:del-kerne-elektron a f:Card ; f:label "kerne og elektron"@da ; f:figure "force-card-nucleus" ; f:source <https://lex.dk/atom> .
+f:kerne-1 a f:Card ; f:label "kerne 1"@da ; f:figure "nucleus-card-1" ; f:source <https://lex.dk/kernefysik> .
+f:kerne-2 a f:Card ; f:label "kerne 2"@da ; f:figure "nucleus-card-2" ; f:source <https://lex.dk/kernefysik> .
+f:kerne-3 a f:Card ; f:label "kerne 3"@da ; f:figure "nucleus-card-3" ; f:source <https://lex.dk/kernefysik> .
+f:kerne-4 a f:Card ; f:label "kerne 4"@da ; f:figure "nucleus-card-4" ; f:source <https://lex.dk/kernefysik> .
+f:kerne-5 a f:Card ; f:label "kerne 5"@da ; f:figure "nucleus-card-5" ; f:source <https://lex.dk/kernefysik> .
+f:atom-ladning-1 a f:Card ; f:label "atom 1"@da ; f:figure "atom-charge-card-1" ; f:source <https://lex.dk/atom> .
+f:atom-ladning-2 a f:Card ; f:label "atom 2"@da ; f:figure "atom-charge-card-2" ; f:source <https://lex.dk/atom> .
+f:atom-ladning-3 a f:Card ; f:label "atom 3"@da ; f:figure "atom-charge-card-3" ; f:source <https://lex.dk/atom> .
+f:atom-ladning-4 a f:Card ; f:label "atom 4"@da ; f:figure "atom-charge-card-4" ; f:source <https://lex.dk/atom> .
+f:atom-ladning-5 a f:Card ; f:label "atom 5"@da ; f:figure "atom-charge-card-5" ; f:source <https://lex.dk/atom> .

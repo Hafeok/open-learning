@@ -1,0 +1,54 @@
+<div class="f-row">
+    @* Read-only, so there is no screen keyboard and no cursor to misplace. The keys of a real keyboard work as the pad. *@
+    <input class="f-answer number" @ref="field" value="@NumberTask.Show(number)" readonly disabled="@Disabled"
+           aria-label="Dit svar" @onkeydown="KeyAsync" />
+    <button class="f-btn f-btn--round" aria-label="Slet" disabled="@Disabled" hidden="@Disabled" @onclick="DeleteAsync"><Icon Name="delete" /></button>
+</div>
+<div class="f-pad label" hidden="@Disabled">
+    @foreach (char digit in "1234567890")
+    {
+        <button class="f-btn" @onclick="() => SetAsync(number + digit)">@digit</button>
+    }
+</div>
+
+@code {
+    private const int MaxDigits = 9;
+
+    private string number = "";
+    private ElementReference field;
+
+    /// <summary>The wrong answer from the last attempt, to be put right.</summary>
+    [Parameter] public string? Initial { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>The number, or null when there is none.</summary>
+    [Parameter] public EventCallback<string?> AnswerChanged { get; set; }
+
+    [Parameter] public EventCallback Submitted { get; set; }
+
+    protected override void OnInitialized() => number = Initial ?? "";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await field.FocusAsync(preventScroll: true);
+        }
+    }
+
+    private Task DeleteAsync() => SetAsync(number.Length == 0 ? number : number[..^1]);
+
+    private Task SetAsync(string text)
+    {
+        number = text.Length > MaxDigits ? number : text;
+        return AnswerChanged.InvokeAsync(number.Length == 0 ? null : number);
+    }
+
+    private Task KeyAsync(KeyboardEventArgs e) => e.Key switch
+    {
+        [var digit] when char.IsAsciiDigit(digit) => SetAsync(number + digit),
+        "Backspace" => DeleteAsync(),
+        "Enter" => Submitted.InvokeAsync(),
+        _ => Task.CompletedTask,
+    };
+}

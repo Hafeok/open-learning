@@ -1,0 +1,18 @@
+@inject AppState State
+
+<TileSlots Tiles="Task.Tiles" Initial="Task.Read(Initial)" Count="Task.Pictures.Count" Disabled="@Disabled" Above="Picture"
+           Style="@(Task.Tiles.Any(t => t.Contains(' ')) ? "app-match is-sentences" : "app-match")"
+           Filled="words => AnswerChanged.InvokeAsync(words is null ? null : Task.Format(words))" />
+
+@code {
+    [Parameter, EditorRequired] public MatchWordsTask Task { get; set; } = null!;
+
+    /// <summary>An answer the child gave before, to be put right.</summary>
+    [Parameter] public string? Initial { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>The answer when every picture has a word, otherwise null.</summary>
+    [Parameter] public EventCallback<string?> AnswerChanged { get; set; }
+
+    private RenderFragment<int> Picture => index => @<text>@((MarkupString)(State.FigureMarkup(Task.Pictures[index].Figure) ?? ""))</text>;
+}

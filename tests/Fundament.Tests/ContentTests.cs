@@ -1,0 +1,368 @@
+using System.Text;
+using System.Text.RegularExpressions;
+using Fundament.Domain.Content;
+using Fundament.Domain.Elements;
+using Fundament.Domain.Rdf;
+using Fundament.Domain.Tree;
+using Varve.Rdf;
+using Varve.Shacl;
+using Varve.Shacl.Model;
+using Varve.Shacl.Sparql;
+
+namespace Fundament.Tests;
+
+/// <summary>The gate for content: shapes, answers and references. Runs over whatever is in content/.</summary>
+public class ContentTests
+{
+    private static readonly string[] TaskTypes =
+    [
+        "BuildWordTask", "SplitWordTask", "NumberTask", "GridTask", "LineTask", "OrderTask", "GearTask", "MirrorTask",
+        "SortTask", "MatchWordsTask", "FillSentencesTask", "CalculationTemplate",
+    ];
+
+    private static readonly string[] DescribedTypes = [.. TaskTypes, "Concept", "Module", "Card"];
+
+    /// <summary>Enough to show that a rule catches a mistake, and much faster to check than everything.</summary>
+    private static readonly string Mathematics = ContentFiles.Read("curriculum/matematik.ttl");
+
+    private static readonly RdfGraph ContentGraph = RdfGraph.Parse(string.Join('\n', ContentFiles.Turtle));
+
+    [Fact]
+    public void Content_conforms_to_the_shapes() => Assert.Empty(Violations(string.Join('\n', ContentFiles.Turtle)));
+
+    [Fact]
+    public void A_cycle_is_refused() =>
+        Assert.Contains(
+            Violations(Mathematics + "\nf:plus f:requires f:gange ."),
+            m => m.Contains("kræver sig selv"));
+
+    [Fact]
+    public void A_requirement_on_a_higher_stage_is_refused() =>
+        Assert.Contains(
+            Violations(Mathematics + "\nf:plus f:requires f:forhold ."),
+            m => m.Contains("højere trin"));
+
+    [Theory]
+    [InlineData("f:minAgee 12", "minAgee")]
+    [InlineData("f:goal \"Lær at regne\"@da", "Jeg kan")]
+    [InlineData("f:gradeBand 7", "gradeBand")]
+    public void A_concept_with_a_mistake_in_a_field_is_refused(string field, string expected) =>
+        Assert.Contains(
+            Violations($"@prefix f: <https://example.org/fundament#> . f:test a f:Concept ; {field} ."),
+            m => m.Contains(expected));
+
+    [Fact]
+    public void A_task_or_a_step_with_an_unknown_field_is_refused()
+    {
+        List<string> violations = Violations("""
+            @prefix f: <https://example.org/fundament#> .
+            f:test-opgave a f:NumberTask ; f:figur "gears-two" .
+            f:modul-test a f:Module ; f:steps ( [ f:text "To hjul."@da ; f:figur "gears-two" ] ) .
+            """);
+        Assert.Contains(violations, m => m.StartsWith("https://example.org/fundament#test-opgave") && m.Contains("figur"));
+        Assert.Contains(violations, m => m.Contains("Et trin har kun"));
+    }
+
+    [Fact]
+    public void Everything_is_described_in_one_file_only() =>
+        Assert.Empty(ContentFiles.Turtle.Select(file => RdfGraph.Parse(file))
+            .SelectMany(file => DescribedTypes.SelectMany(file.SubjectsOfType).Select(s => s.Value()).Distinct())
+            .GroupBy(id => id)
+            .Where(g => g.Count() > 1)
+            .Select(g => g.Key));
+
+    [Fact]
+    public void An_id_can_stand_in_an_address() =>
+        Assert.All(
+            DescribedTypes.SelectMany(ContentGraph.SubjectsOfType).Select(s => s.LocalName()!),
+            id => Assert.Matches("^[a-z0-9]+(-[a-z0-9]+)*$", id));
+
+    [Fact]
+    public void Every_module_says_how_its_answers_were_checked() =>
+        Assert.All(
+            ContentFiles.Paths.Where(p => p.StartsWith("modules/", StringComparison.Ordinal)),
+            path => Assert.Contains("Kontrol af facit", ContentFiles.Read(path)));
+
+    [Fact]
+    public void Every_task_belongs_to_one_module()
+    {
+        IEnumerable<string> listed = ContentGraph.SubjectsOfType("Module")
+            .SelectMany(m => ContentGraph.List(m, "tasks").Concat(ContentGraph.List(m, "templates")))
+            .Select(t => t.LocalName()!);
+        IEnumerable<string> written = TaskTypes.SelectMany(ContentGraph.SubjectsOfType).Select(t => t.LocalName()!);
+        Assert.Equal(written.Order(StringComparer.Ordinal), listed.Order(StringComparer.Ordinal));
+    }
+
+    /// <summary>
+    /// A figure is put into the page as it is. It takes its colours from the design system, and a figure that
+    /// stands alone says what it shows. The names of cards and words are written beside theirs.
+    /// </summary>
+    [Fact]
+    public void Figures_are_safe_and_follow_the_design_system()
+    {
+        Assert.All(ContentFiles.Paths.Where(p => p.StartsWith("figures/", StringComparison.Ordinal)), path =>
+        {
+            string svg = ContentFiles.Read(path);
+            Assert.DoesNotMatch(@"<(script|style|foreignObject|image|animate|filter|a)\b|\son\w+=|href=""(?!#)", svg);
+            Assert.DoesNotMatch(@"(fill|stroke)=""(?!none""|var\(--|currentColor"")", svg);
+        });
+        Assert.All(
+            ContentFiles.Package.Modules.SelectMany(m => m.Steps.Select(s => s.Figure).Concat(m.Tasks.Select(t => t.Figure)))
+                .OfType<string>().Distinct(),
+            figure => Assert.Matches("^<svg [^>]*aria-label=\"[^\"]+\"", ContentFiles.Read($"figures/{figure}.svg")));
+    }
+
+    /// <summary>The specification is what a module is written from, so it must name every kind and field the shapes know.</summary>
+    [Fact]
+    public void The_specification_names_every_field_the_shapes_know()
+    {
+        string specification = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "11-indholdsspecifikation.md"));
+        IEnumerable<string> known = Regex.Matches(
+                ContentFiles.Read("shapes/fundament-shapes.ttl"),
+                @"sh:targetClass f:(\w+) ;\s+sh:closed true ;\s+sh:ignoredProperties \( ([^)]*) \)")
+            .SelectMany(m => m.Groups[2].Value.Split(' ').Where(f => f.StartsWith("f:", StringComparison.Ordinal))
+                .Select(f => f[2..]).Append(m.Groups[1].Value))
+            .Distinct();
+        Assert.NotEmpty(known);
+        Assert.All(known, name => Assert.Matches($"`(f:)?{name}`", specification));
+    }
+
+    [Fact]
+    public void Each_file_parses_on_its_own() =>
+        Assert.All(ContentFiles.Turtle, file => RdfGraph.Parse(file));
+
+    [Fact]
+    public void Every_module_teaches_a_concept_that_exists() =>
+        Assert.All(ContentFiles.Package.Modules, m => Assert.True(ContentFiles.Package.Graph.Contains(m.ConceptId)));
+
+    [Fact]
+    public void Every_figure_is_in_the_package() =>
+        Assert.All(
+            ContentFiles.Package.Modules.SelectMany(m => m.Steps).Select(s => s.Figure)
+                .Concat(ContentFiles.Package.Modules.SelectMany(m => m.Tasks).Select(t => t.Figure))
+                .Concat(MatchTasks.SelectMany(t => t.Pictures).Select(p => p.Figure))
+                .Concat(SortTasks.SelectMany(t => t.Cards).Select(c => c.Figure))
+                .OfType<string>(),
+            figure => Assert.Contains($"figures/{figure}.svg", ContentFiles.Paths));
+
+    [Fact]
+    public void Parts_give_the_word() =>
+        Assert.All(WordTasks, t => Assert.Equal(t.Word, string.Concat(t.Parts)));
+
+    [Fact]
+    public void Tiles_are_distinct_so_two_equal_tiles_cannot_be_confused() =>
+        Assert.All(WordTasks.OfType<BuildWordTask>(), t => Assert.Equal(t.Tiles.Count, t.Tiles.Distinct().Count()));
+
+    [Fact]
+    public void A_word_is_split_in_exactly_two() =>
+        Assert.All(WordTasks.OfType<SplitWordTask>(), t => Assert.Equal(2, t.Parts.Count));
+
+    [Fact]
+    public void A_grid_task_can_be_solved_on_the_board() =>
+        Assert.All(ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<GridTask>(), t => Assert.True(t.IsPossible));
+
+    [Fact]
+    public void A_number_line_has_a_tick_for_the_answer_and_does_not_show_it() =>
+        Assert.All(ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<LineTask>(), t => Assert.True(t.IsPossible, t.Id));
+
+    [Fact]
+    public void Tiles_to_order_are_distinct_and_do_not_lie_in_order_already() =>
+        Assert.All(ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<OrderTask>(), t =>
+        {
+            Assert.Equal(t.Order.Count, t.Order.Distinct().Count());
+            Assert.NotEqual(t.Order, t.Tiles);
+            Assert.NotEqual(t.Order.Reverse(), t.Tiles);
+        });
+
+    [Fact]
+    public void A_mirror_fits_on_the_screen_and_the_figure_cannot_just_be_copied()
+    {
+        Assert.All(MirrorTasks.Select(t => t.Board).Concat(ContentFiles.Package.Modules.SelectMany(m => m.Steps).Select(s => s.Mirror).OfType<MirrorBoard>()), b =>
+        {
+            Assert.All(b.Figure, row => Assert.Equal(b.Columns, row.Length));
+            Assert.InRange(b.IsUpright ? b.Columns : b.Rows, 1, MirrorBoard.MaxDepth);
+            Assert.InRange(b.IsUpright ? b.Rows : b.Columns, 1, MirrorBoard.MaxLength);
+        });
+        Assert.All(MirrorTasks, t => Assert.NotEqual(MirrorBoard.Format(t.Board.FigureCells), MirrorBoard.Format(t.Board.ImageCells)));
+    }
+
+    [Fact]
+    public void A_row_of_gears_is_too_long_to_guess() =>
+        Assert.All(ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<GearTask>(), t => Assert.True(t.Teeth.Count >= 5));
+
+    [Fact]
+    public void Neither_prompt_nor_hint_gives_away_a_word_to_build() =>
+        Assert.All(WordTasks.OfType<BuildWordTask>(), t => Assert.DoesNotContain(
+            t.Word, $"{t.Prompt} {t.Hint}".Split(' ', '.', ',', '?'), StringComparer.OrdinalIgnoreCase));
+
+    [Fact]
+    public void Words_to_match_are_distinct_and_never_given_away() =>
+        Assert.All(MatchTasks, t =>
+        {
+            Assert.Equal(t.Tiles.Count, t.Tiles.Distinct().Count());
+            Assert.NotEqual(t.Pictures.Select(p => p.Word), t.Tiles.Where(w => !t.Distractors.Contains(w)));
+            Assert.Empty(t.Tiles.Intersect($"{t.Prompt} {t.Hint}".Split(' ', '.', ',', '?'), StringComparer.OrdinalIgnoreCase));
+        });
+
+    [Fact]
+    public void Words_for_sentences_are_distinct_and_never_given_away() =>
+        Assert.All(ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<FillSentencesTask>(), t =>
+        {
+            Assert.Equal(t.Tiles.Count, t.Tiles.Distinct().Count());
+            Assert.NotEqual(t.Sentences.Select(s => s.Word), t.Tiles.Where(w => !t.Distractors.Contains(w)));
+        });
+
+    [Fact]
+    public void A_card_belongs_to_one_group() =>
+        Assert.All(SortTasks, t => Assert.Equal(t.Cards.Count, t.Cards.Select(c => c.Id).Distinct().Count()));
+
+    [Fact]
+    public void A_combination_of_one_thing_or_of_something_not_below_it_is_refused()
+    {
+        List<string> violations = Violations("""
+            @prefix f: <https://example.org/fundament#> .
+            f:a a f:Concept . f:b a f:Concept . f:c a f:Concept ; f:requires f:a .
+            f:one a f:Concept ; f:requires f:c ; f:combines f:a .
+            f:beside a f:Concept ; f:requires f:c ; f:combines f:a, f:b .
+            f:good a f:Concept ; f:requires f:b, f:c ; f:combines f:a, f:b .
+            """);
+        Assert.Contains(violations, m => m.Contains("#one") && m.Contains("mindst to"));
+        Assert.Contains(violations, m => m.Contains("#beside") && m.Contains("ikke ligger under"));
+        Assert.DoesNotContain(violations, m => m.Contains("#good") && (m.Contains("mindst to") || m.Contains("ikke ligger under")));
+    }
+
+    [Fact]
+    public void A_card_without_a_source_is_refused() =>
+        Assert.Contains(
+            Violations("""
+                @prefix f: <https://example.org/fundament#> .
+                f:dyr-and a f:Card ; f:label "and" ; f:figure "duck" .
+                """),
+            m => m.Contains("kilde"));
+
+    [Fact]
+    public void Every_recording_is_of_a_text_the_app_reads_aloud() =>
+        Assert.Empty(ContentFiles.Paths.Where(p => p.StartsWith(Speech.Folder, StringComparison.Ordinal))
+            .Except(ContentFiles.Package.SpokenTexts.Concat(AnimalTexts()).Concat(SubstanceTexts()).Select(Speech.PathOf)));
+
+    /// <summary>A button with a drawing says its name, so a name that is not in the list would never get a recording.</summary>
+    [Fact]
+    public void Every_fixed_name_of_a_button_is_in_the_list_of_names()
+    {
+        string root = AppContext.BaseDirectory;
+        while (!File.Exists(Path.Combine(root, "Fundament.slnx")))
+        {
+            root = Path.GetDirectoryName(root)!;
+        }
+
+        IEnumerable<string> names = Directory
+            .EnumerateFiles(Path.Combine(root, "src", "Fundament.App"), "*.razor", SearchOption.AllDirectories)
+            .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
+            .SelectMany(f => System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(f), "<ActionButton[^>]*? Name=\"(?<name>[^\"@]+)\""))
+            .Select(m => m.Groups["name"].Value);
+
+        Assert.Empty(names.Except(ButtonNames.Fixed));
+    }
+
+    [Fact]
+    public void The_ways_between_concepts_with_a_module_are_among_the_names()
+    {
+        Assert.Contains("Videre til Plus", ContentFiles.Package.ButtonTexts);
+        Assert.Contains("Gå et skridt ned: Tælle", ContentFiles.Package.SpokenTexts);
+    }
+
+    private static IEnumerable<string> AnimalTexts() =>
+        AnimalTree.Read(TextsIn("tree/"))?.Chosen.SelectMany(AnimalText.Spoken) ?? [];
+
+    private static IEnumerable<string> SubstanceTexts() =>
+        SubstanceTable.Read(TextsIn("elements/"))?.Substances.Select(SubstanceText.About) ?? [];
+
+    private static Dictionary<string, string> TextsIn(string folder) =>
+        ContentFiles.Paths.Where(p => p.StartsWith(folder, StringComparison.Ordinal)).ToDictionary(p => p, ContentFiles.Read);
+
+    [Fact]
+    public void A_recording_is_found_by_the_text_without_marks()
+    {
+        Assert.Equal(Speech.PathOf("En husbåd."), Speech.PathOf("En {a:hus}{b:båd}."));
+        Assert.NotEqual(Speech.PathOf("En husbåd."), Speech.PathOf("En husbåd?"));
+        Assert.NotEqual(Speech.PathOf("/s/"), Speech.PathOf("s"));
+    }
+
+    /// <summary>
+    /// The gate for templates: at every size, each one makes calculations whose answer a calculator agrees with,
+    /// and whose numbers the child can read in the prompt.
+    /// </summary>
+    [Fact]
+    public void Templates_make_correct_calculations_at_every_size()
+    {
+        Random random = new(1);
+        using System.Data.DataTable calculator = new();
+        foreach (Module module in ContentFiles.Package.Modules.Where(m => m.Templates.Count > 0))
+        {
+            Assert.Equal(module.Sizes.Order().Distinct(), module.Sizes);
+            foreach (NumberSize size in module.Sizes.Select(module.SizeUpTo))
+            {
+                HashSet<string> different = [];
+                foreach (CalculationTemplate template in module.Templates)
+                {
+                    for (int i = 0; i < 40; i++)
+                    {
+                        NumberTask? task = template.Create(size, random);
+                        Assert.True(task is not null, $"{template.Id} has no calculation up to {size.UpTo}");
+                        different.Add(task.Id);
+
+                        string calculation = template.CalculationOf(task.Id)!;
+                        object result = calculator.Compute(calculation.Replace('−', '-').Replace('·', '*').Replace(':', '/'), null);
+                        Assert.Equal(Convert.ToDouble(result), task.Answer);
+
+                        string[] shown = Numbers(calculation);
+                        Assert.True(shown.All(Numbers(task.Prompt).Contains), $"{task.Prompt} does not show {calculation}");
+                        Assert.InRange(task.Answer, 1, 999_999);
+                        Assert.Equal(task, module.FindTask(task.Id));
+                    }
+                }
+
+                Assert.True(different.Count >= 8, $"{module.ConceptId} has only {different.Count} calculations up to {size.UpTo}");
+            }
+        }
+
+        static string[] Numbers(string text) => Regex.Matches(text, "[0-9]+").Select(m => m.Value).ToArray();
+    }
+
+    [Fact]
+    public void A_module_with_too_few_tasks_and_no_templates_is_refused() =>
+        Assert.Contains(
+            Violations("""
+                @prefix f: <https://example.org/fundament#> .
+                f:modul-test a f:Module ; f:teaches f:procent ; f:question "?" ; f:steps ( [ f:text "." ] ) ; f:templates () .
+                """),
+            m => m.Contains("mindst 8 opgaver"));
+
+    private static IEnumerable<MirrorTask> MirrorTasks =>
+        ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<MirrorTask>();
+
+    private static IEnumerable<SortTask> SortTasks =>
+        ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<SortTask>();
+
+    private static IEnumerable<MatchWordsTask> MatchTasks =>
+        ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<MatchWordsTask>();
+
+    private static IEnumerable<WordTask> WordTasks =>
+        ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<WordTask>();
+
+    private static List<string> Violations(string turtle)
+    {
+        ShaclOptions options = new() { Extensions = [SparqlConstraints.Extension()] };
+        ShapesLoad shapes = ShapesGraph.Load(
+            RdfGraph.Parse(ContentFiles.Read("shapes/fundament-shapes.ttl")).Source, GraphPattern.DefaultGraph, options);
+        Assert.True(shapes.Succeeded, string.Join('\n', shapes.Problems.Select(p => p.Message)));
+
+        ValidationOutcome outcome = ShaclValidator.Validate(
+            shapes.Shapes!, RdfGraph.Parse(turtle).Source, GraphPattern.DefaultGraph, options);
+        Assert.True(outcome.Succeeded, string.Join('\n', outcome.Problems.Select(p => p.Message)));
+
+        return outcome.Report!.Results
+            .Select(r => $"{r.FocusNode.Value()} {r.Path?.LocalName()}: {string.Join(' ', r.Messages.Select(m => Encoding.UTF8.GetString(m.Lexical)))}")
+            .ToList();
+    }
+}

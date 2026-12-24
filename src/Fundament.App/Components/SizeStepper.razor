@@ -1,0 +1,17 @@
+@* How large the numbers are. The child turns it alone, and it never changes on its own. *@
+<div class="f-row app-size label" role="group" aria-label="Talstørrelse">
+    <button class="f-btn f-btn--round" aria-label="Mindre tal" disabled="@(Index == 0)" @onclick="() => TurnAsync(-1)"><Icon Name="smaller" /></button>
+    <span role="status">Tal op til <b>@Size</b></span>
+    <button class="f-btn f-btn--round" aria-label="Større tal" disabled="@(Index == Sizes.Count - 1)" @onclick="() => TurnAsync(1)"><Icon Name="larger" /></button>
+</div>
+
+@code {
+    /// <summary>The sizes to choose from, smallest first.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<int> Sizes { get; set; } = [];
+    [Parameter, EditorRequired] public int Size { get; set; }
+    [Parameter] public EventCallback<int> SizeChanged { get; set; }
+
+    private int Index => Sizes.Index().First(s => s.Item == Size).Index;
+
+    private Task TurnAsync(int by) => SizeChanged.InvokeAsync(Sizes[Index + by]);
+}

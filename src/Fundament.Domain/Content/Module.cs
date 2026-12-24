@@ -1,0 +1,30 @@
+namespace Fundament.Domain.Content;
+
+/// <summary>One tap in an explanation: a figure and the sentence that goes with it.</summary>
+public sealed record ExplanationStep(string? Figure, string Text)
+{
+    /// <summary>A mirror to try out, in place of a figure. What the child does on one side happens on the other.</summary>
+    public MirrorBoard? Mirror { get; init; }
+}
+
+/// <summary>What teaches a concept. Its tasks are either written one by one or made from templates.</summary>
+public sealed record Module(
+    string ConceptId,
+    string Question,
+    IReadOnlyList<ExplanationStep> Steps,
+    IReadOnlyList<LearningTask> Tasks)
+{
+    public IReadOnlyList<CalculationTemplate> Templates { get; init; } = [];
+
+    /// <summary>The largest number of the calculations, for the child to choose from, smallest first. Empty without templates.</summary>
+    public IReadOnlyList<int> Sizes { get; init; } = [];
+
+    /// <summary>The task with this id, also when it was made from a template.</summary>
+    public LearningTask? FindTask(string id) =>
+        Tasks.FirstOrDefault(t => t.Id == id) ?? Templates.Select(t => t.Find(id)).FirstOrDefault(t => t is not null);
+
+    /// <summary>
+    /// The numbers of a size start where the size below it ends, so a larger size always gives larger numbers.
+    /// </summary>
+    public NumberSize SizeUpTo(int upTo) => new(Sizes.LastOrDefault(s => s < upTo), upTo);
+}

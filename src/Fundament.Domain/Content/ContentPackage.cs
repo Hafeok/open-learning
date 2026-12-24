@@ -1,0 +1,141 @@
+using System.Globalization;
+using Fundament.Domain.Curriculum;
+using Fundament.Domain.Rdf;
+using Varve.Rdf;
+
+namespace Fundament.Domain.Content;
+
+/// <summary>Everything that is published to the devices: the concepts and their modules.</summary>
+public sealed class ContentPackage
+{
+    private readonly Dictionary<string, Module> modules;
+
+    private ContentPackage(ConceptGraph graph, IEnumerable<Module> modules)
+    {
+        Graph = graph;
+        this.modules = modules.ToDictionary(m => m.ConceptId);
+    }
+
+    public ConceptGraph Graph { get; }
+
+    public IReadOnlyCollection<Module> Modules => modules.Values;
+
+    /// <summary>Every text in the modules that the app can read aloud, without marks.</summary>
+    public IEnumerable<string> ModuleTexts => Modules
+        .SelectMany(m => m.Steps.Select(s => s.Text)
+            .Prepend(m.Question)
+            .Concat(m.Tasks.SelectMany(t => new[] { t.Prompt, t.WhenCorrect, t.WhenWrong }))
+            .Concat(m.Tasks.OfType<FillSentencesTask>().SelectMany(t => t.Sentences.Select(s => s.Whole))))
+        .Select(MarkedText.Plain)
+        .Distinct();
+
+    /// <summary>The names of the buttons, said when a press rests on one.</summary>
+    public IEnumerable<string> ButtonTexts => ButtonNames.In(this);
+
+    /// <summary>Everything the app can read aloud: the modules, the goals of the concepts, and the names of the buttons.</summary>
+    public IEnumerable<string> SpokenTexts => ModuleTexts
+        .Concat(Graph.Concepts.Select(c => c.Goal).OfType<string>().Select(MarkedText.Plain))
+        .Concat(ButtonTexts)
+        .Distinct();
+
+    /// <summary>The module that teaches the concept, or null when none is approved yet.</summary>
+    public Module? ModuleFor(string conceptId) => modules.GetValueOrDefault(conceptId);
+
+    /// <summary>
+    /// Reads the package from its Turtle files. They are parsed as one document, because blank node labels
+    /// are only unique within a document. Their IRIs are checked by the tests, before they are published.
+    /// </summary>
+    public static ContentPackage Read(IEnumerable<string> turtleFiles)
+    {
+        RdfGraph graph = RdfGraph.Parse(string.Join('\n', turtleFiles), validateIris: false);
+        return new ContentPackage(
+            ConceptGraph.Read(graph),
+            graph.SubjectsOfType("Module").Select(t => ReadModule(graph, t)).ToList());
+    }
+
+    private static Module ReadModule(RdfGraph graph, RdfTerm module) => new(
+        graph.Objects(module, "teaches").First().LocalName()!,
+        graph.RequiredText(module, "question"),
+        graph.List(module, "steps")
+            .Select(s => new ExplanationStep(graph.Text(s, "figure"), graph.RequiredText(s, "text"))
+            {
+                Mirror = graph.List(s, "cells").Count > 0 ? ReadMirror(graph, s) : null,
+            })
+            .ToList(),
+        graph.List(module, "tasks").Select(t => ReadTask(graph, t)).ToList())
+    {
+        Templates = graph.List(module, "templates").Select(t => ReadTemplate(graph, t)).ToList(),
+        Sizes = graph.List(module, "sizes").Select(s => Number(s.Value())).ToList(),
+    };
+
+    private static CalculationTemplate ReadTemplate(RdfGraph graph, RdfTerm template) => new(
+        template.LocalName()!,
+        graph.Objects(template, "exercises").First().LocalName()!,
+        graph.RequiredText(template, "calculation"),
+        graph.RequiredText(template, "prompt"),
+        graph.RequiredText(template, "hint"),
+        graph.RequiredText(template, "because"),
+        graph.List(template, "numbers").ToDictionary(
+            n => graph.RequiredText(n, "letter").Single(),
+            n => new NumberRange(Number(graph.RequiredText(n, "from")), Number(graph.RequiredText(n, "to")))));
+
+    private static MirrorBoard ReadMirror(RdfGraph graph, RdfTerm subject) => new(
+        graph.List(subject, "cells").Select(r => r.Value()).ToList(),
+        Enum.Parse<MirrorSide>(graph.RequiredText(subject, "side"), ignoreCase: true));
+
+    private static int Number(string text) => int.Parse(text, CultureInfo.InvariantCulture);
+
+    private static LearningTask ReadTask(RdfGraph graph, RdfTerm task)
+    {
+        string id = task.LocalName()!;
+        string type = graph.Objects(task, Vocabulary.Type).First().LocalName()!;
+        string concept = graph.Objects(task, "exercises").First().LocalName()!;
+        string prompt = graph.RequiredText(task, "prompt");
+        string hint = graph.RequiredText(task, "hint");
+        string because = graph.RequiredText(task, "because");
+
+        LearningTask read = type switch
+        {
+            "BuildWordTask" => new BuildWordTask(
+                id, concept, prompt, hint, because, graph.RequiredText(task, "word"), Texts("parts"), Texts("distractors")),
+            "SplitWordTask" => new SplitWordTask(
+                id, concept, prompt, hint, because, graph.RequiredText(task, "word"), Texts("parts")),
+            "NumberTask" => new NumberTask(
+                id, concept, prompt, hint, because, Number(graph.RequiredText(task, "answer")), graph.Text(task, "build")),
+            "GridTask" => new GridTask(id, concept, prompt, hint, because, Number(graph.RequiredText(task, "cells"))),
+            "LineTask" => new LineTask(
+                id, concept, prompt, hint, because, Number(graph.RequiredText(task, "answer")),
+                Number(graph.RequiredText(task, "from")), Number(graph.RequiredText(task, "to")),
+                Number(graph.RequiredText(task, "step")), Texts("marks").Select(Number).ToList()),
+            "OrderTask" => new OrderTask(id, concept, prompt, hint, because, Texts("order")),
+            "GearTask" => new GearTask(id, concept, prompt, hint, because, Texts("teeth").Select(Number).ToList()),
+            "MirrorTask" => new MirrorTask(id, concept, prompt, hint, because, ReadMirror(graph, task)),
+            "SortTask" => new SortTask(
+                id, concept, prompt, hint, because, graph.List(task, "groups").Select(ReadGroup).ToList()),
+            "MatchWordsTask" => new MatchWordsTask(
+                id, concept, prompt, hint, because,
+                graph.List(task, "pictures")
+                    .Select(p => new WordPicture(graph.RequiredText(p, "word"), graph.RequiredText(p, "figure")))
+                    .ToList(),
+                Texts("distractors")),
+            "FillSentencesTask" => new FillSentencesTask(
+                id, concept, prompt, hint, because,
+                graph.List(task, "sentences")
+                    .Select(s => new GapSentence(
+                        graph.RequiredText(s, "text"), graph.RequiredText(s, "word"), graph.RequiredText(s, "figure")))
+                    .ToList(),
+                Texts("distractors")),
+            _ => throw new FormatException($"Unknown task type {type}"),
+        };
+        return read with { Figure = graph.Text(task, "figure") };
+
+        List<string> Texts(string localName) => graph.List(task, localName).Select(t => t.Value()).ToList();
+
+        SortGroup ReadGroup(RdfTerm group) => new(
+            graph.RequiredText(group, "label"),
+            graph.List(group, "cards")
+                .Select(c => new PictureCard(
+                    c.LocalName()!, graph.RequiredText(c, "label"), graph.RequiredText(c, "figure")))
+                .ToList());
+    }
+}

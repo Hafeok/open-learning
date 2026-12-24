@@ -1,0 +1,166 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kilde til grafen for Håndværk og design. Se 08-fag.md.
+# gradeBand 3/6/9 = cirka efter hvilket klassetrin. Mangler den, ligger konceptet uden for skolens mål.
+# requires = kan ikke forstås uden. related = hænger sammen, men er ikke et krav.
+
+f:haandvaerk-stage-0 a f:Stage ; f:label "Prøve materialer"@da ; f:order 0 .
+f:haandvaerk-stage-1 a f:Stage ; f:label "Grundteknikker"@da ; f:order 1 .
+f:haandvaerk-stage-2 a f:Stage ; f:label "Samle"@da ; f:order 2 .
+f:haandvaerk-stage-3 a f:Stage ; f:label "Designe"@da ; f:order 3 .
+f:haandvaerk-stage-4 a f:Stage ; f:label "Mester"@da ; f:order 4 .
+f:haandvaerk-strand-trae a f:Strand ; f:label "Træ"@da .
+f:haandvaerk-strand-tekstil a f:Strand ; f:label "Tekstil"@da .
+f:haandvaerk-strand-metal a f:Strand ; f:label "Metal og andre materialer"@da .
+f:haandvaerk-strand-konstruere a f:Strand ; f:label "Tegne og konstruere"@da .
+f:haandvaerk-strand-kultur a f:Strand ; f:label "Ting og mennesker"@da .
+
+f:maerke-materialer a f:Concept ; f:label "Mærke materialer"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-kultur ; f:stage f:haandvaerk-stage-0 ; f:gradeBand 3 ;
+  f:requires f:materialer ;
+  f:goal "Jeg kan sige, hvad et materiale er godt til, ved at røre ved det"@da .
+
+f:sikker-vaerksted a f:Concept ; f:label "Sikkert værksted"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-konstruere ; f:stage f:haandvaerk-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan bruge værktøj uden at nogen kommer til skade"@da .
+
+f:flette a f:Concept ; f:label "Flette og knytte"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-tekstil ; f:stage f:haandvaerk-stage-0 ; f:gradeBand 3 ;
+  f:requires f:moenstre ;
+  f:goal "Jeg kan flette med tre tråde og forklare mønstret"@da .
+
+f:papir-konstruktion a f:Concept ; f:label "Stærkt papir"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-konstruere ; f:stage f:haandvaerk-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan få et stykke papir til at bære en bog"@da .
+
+f:maale-og-streg a f:Concept ; f:label "Måle to gange"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-konstruere ; f:stage f:haandvaerk-stage-1 ; f:gradeBand 3 ;
+  f:requires f:laengde, f:sikker-vaerksted ;
+  f:goal "Jeg kan måle og tegne op, så delene passer"@da .
+
+f:save-og-file a f:Concept ; f:label "Save, file og slibe"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-trae ; f:stage f:haandvaerk-stage-1 ; f:gradeBand 3 ;
+  f:requires f:maale-og-streg ;
+  f:goal "Jeg kan save lige efter en streg"@da .
+
+f:snitte a f:Concept ; f:label "Snitte"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-trae ; f:stage f:haandvaerk-stage-1 ; f:gradeBand 3 ;
+  f:requires f:sikker-vaerksted ;
+  f:goal "Jeg kan snitte med årerne og forklare hvorfor"@da .
+
+f:sy-i-haanden a f:Concept ; f:label "Sy i hånden"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-tekstil ; f:stage f:haandvaerk-stage-1 ; f:gradeBand 3 ;
+  f:requires f:sikker-vaerksted ;
+  f:goal "Jeg kan sy en knap i, så den holder"@da .
+
+f:vaeve a f:Concept ; f:label "Væve"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-tekstil ; f:stage f:haandvaerk-stage-1 ; f:gradeBand 3 ;
+  f:requires f:flette ;
+  f:goal "Jeg kan væve et stykke stof på en paprulle"@da .
+
+f:knob a f:Concept ; f:label "Knob"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-tekstil ; f:stage f:haandvaerk-stage-1 ;
+  f:requires f:flette ;
+  f:goal "Jeg kan vælge et knob, der holder, og et, der kan løsnes"@da .
+
+f:samle-trae a f:Concept ; f:label "Søm, skruer og lim"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-trae ; f:stage f:haandvaerk-stage-2 ; f:gradeBand 6 ;
+  f:requires f:save-og-file ;
+  f:goal "Jeg kan vælge den samling, der holder bedst"@da .
+
+f:symaskine a f:Concept ; f:label "Symaskinen"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-tekstil ; f:stage f:haandvaerk-stage-2 ; f:gradeBand 6 ;
+  f:requires f:sy-i-haanden ;
+  f:goal "Jeg kan sy en lige søm og en pose"@da .
+
+f:strikke a f:Concept ; f:label "Strikke og hækle"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-tekstil ; f:stage f:haandvaerk-stage-2 ; f:gradeBand 6 ;
+  f:requires f:flette ;
+  f:goal "Jeg kan lave stof af én tråd med løkker"@da .
+
+f:metaltraad a f:Concept ; f:label "Bøje og forme metal"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-metal ; f:stage f:haandvaerk-stage-2 ; f:gradeBand 6 ;
+  f:requires f:sikker-vaerksted, f:metal-foeles ;
+  f:goal "Jeg kan forme en ting i tråd og tynd plade"@da .
+
+f:metal-foeles a f:Concept ; f:label "Metallers karakter"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-metal ; f:stage f:haandvaerk-stage-2 ; f:gradeBand 6 ;
+  f:requires f:maerke-materialer, f:magneter ;
+  f:goal "Jeg kan kende kobber, jern og aluminium fra hinanden"@da .
+
+f:arbejdstegning a f:Concept ; f:label "Arbejdstegning"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-konstruere ; f:stage f:haandvaerk-stage-2 ; f:gradeBand 6 ;
+  f:requires f:maale-og-streg, f:polygoner ;
+  f:goal "Jeg kan tegne en ting fra tre sider, så en anden kan bygge den"@da .
+
+f:staerke-former a f:Concept ; f:label "Stærke former"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-konstruere ; f:stage f:haandvaerk-stage-2 ; f:gradeBand 6 ;
+  f:requires f:papir-konstruktion, f:broer ;
+  f:goal "Jeg kan forklare, hvorfor trekanter holder"@da .
+
+f:dekoration a f:Concept ; f:label "Mønster og pynt"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-kultur ; f:stage f:haandvaerk-stage-2 ; f:gradeBand 6 ;
+  f:requires f:flytninger, f:maerke-materialer ;
+  f:goal "Jeg kan lave et mønster, der passer til tingen"@da .
+
+f:traesamlinger a f:Concept ; f:label "Samle uden søm"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-trae ; f:stage f:haandvaerk-stage-3 ; f:gradeBand 6 ;
+  f:requires f:samle-trae, f:arbejdstegning ;
+  f:goal "Jeg kan lave en samling, der holder af sig selv"@da .
+
+f:snitmoenster a f:Concept ; f:label "Snitmønster"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-tekstil ; f:stage f:haandvaerk-stage-3 ; f:gradeBand 6 ;
+  f:requires f:symaskine, f:polyedre ;
+  f:goal "Jeg kan gøre fladt stof til en rund ting"@da .
+
+f:form-foelger-funktion a f:Concept ; f:label "Form og funktion"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-kultur ; f:stage f:haandvaerk-stage-3 ; f:gradeBand 6 ;
+  f:requires f:designproces, f:dekoration ;
+  f:goal "Jeg kan forklare, hvorfor en stol ser ud, som den gør"@da .
+
+f:bruger-i-centrum a f:Concept ; f:label "Lave noget til en anden"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-konstruere ; f:stage f:haandvaerk-stage-3 ; f:gradeBand 6 ;
+  f:requires f:designproces, f:maale-og-streg ;
+  f:goal "Jeg kan måle og spørge og lave noget, der passer til én bestemt"@da .
+
+f:reparere a f:Concept ; f:label "Reparere"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-kultur ; f:stage f:haandvaerk-stage-3 ; f:gradeBand 6 ;
+  f:requires f:samle-trae, f:sy-i-haanden ;
+  f:goal "Jeg kan vurdere, om noget kan reddes, og gøre det"@da .
+
+f:bevaegelige-ting a f:Concept ; f:label "Ting, der bevæger sig"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-metal ; f:stage f:haandvaerk-stage-3 ;
+  f:requires f:knastaksel, f:samle-trae ;
+  f:goal "Jeg kan bygge en figur, der bevæger sig, når man drejer"@da .
+
+f:lodning a f:Concept ; f:label "Lodde"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-metal ; f:stage f:haandvaerk-stage-3 ;
+  f:requires f:metaltraad, f:kredsloeb ;
+  f:goal "Jeg kan lodde en lille lampe"@da .
+
+f:materialers-liv a f:Concept ; f:label "Et materiales liv"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-kultur ; f:stage f:haandvaerk-stage-4 ; f:gradeBand 6 ;
+  f:requires f:genanvendelse ;
+  f:related f:raastof-til-produkt ;
+  f:goal "Jeg kan følge en ting fra råstof til affald og gøre rejsen længere"@da .
+
+f:holdbart-design a f:Concept ; f:label "Design, der holder"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-kultur ; f:stage f:haandvaerk-stage-4 ; f:gradeBand 6 ;
+  f:requires f:reparere, f:form-foelger-funktion ;
+  f:related f:materialers-liv ;
+  f:goal "Jeg kan lave en ting, der kan skilles ad og repareres"@da .
+
+f:automat a f:Concept ; f:label "Automaten"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-konstruere ; f:stage f:haandvaerk-stage-4 ;
+  f:requires f:bevaegelige-ting, f:udveksling, f:designproces ;
+  f:goal "Jeg kan bygge en maskine med mindst tre slags bevægelse"@da .
+
+f:kopi-af-fortiden a f:Concept ; f:label "Lave det, som de gjorde"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-kultur ; f:stage f:haandvaerk-stage-4 ; f:gradeBand 6 ;
+  f:requires f:arkaeologi, f:snitte ;
+  f:goal "Jeg kan genskabe en gammel ting med tidens værktøj"@da .
+
+f:digital-fabrikation a f:Concept ; f:label "Laserskærer og 3D-printer"@da ; f:subject f:Haandvaerk ;
+  f:strand f:haandvaerk-strand-konstruere ; f:stage f:haandvaerk-stage-4 ;
+  f:requires f:tegne-i-3d, f:arbejdstegning ;
+  f:goal "Jeg kan lave dele, der klikker sammen"@da .

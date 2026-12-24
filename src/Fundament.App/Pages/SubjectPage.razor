@@ -1,0 +1,77 @@
+@page "/fag/{Id}"
+@inherits ProfilePage
+
+@if (HasProfile && subject is not null)
+{
+    <div class="f-app">
+        <header class="f-top">
+            <Trail><ActionButton Icon="whole" Name="Alle fag" Href="fag" /></Trail>
+            <h1 class="title">@(strand?.Label ?? subject.Label)</h1>
+            <ActionButton Icon="map" Name="Hele kortet" Href="@($"fag/{Id}/kort{(strand is null ? "" : $"?spor={strand.Id}")}")" />
+        </header>
+        <main class="app-shelves">
+            @if (shelves.Count == 0)
+            {
+                <p class="read-large">Her er vi ikke færdige endnu. Du kan se på kortet, hvad der kommer.</p>
+            }
+            @foreach ((string title, List<Module> modules) in shelves)
+            {
+                <section @key="title">
+                    <h2 class="label">@title</h2>
+                    <div class="app-modules">
+                        @foreach (Module module in modules)
+                        {
+                            <ModuleCard @key="module.ConceptId" Module="module" />
+                        }
+                    </div>
+                </section>
+            }
+        </main>
+    </div>
+}
+else if (HasProfile)
+{
+    <NotFound />
+}
+
+@code {
+    private const string First = "Begynd her";
+    private const string Afterwards = "Bagefter";
+    private const string Done = "Det kan du";
+
+    private Subject? subject;
+    private Strand? strand;
+    private List<(string Title, List<Module> Modules)> shelves = [];
+
+    [Parameter] public string Id { get; set; } = "";
+
+    /// <summary>Shows one strand of the subject only.</summary>
+    [SupplyParameterFromQuery(Name = "spor")] public string? OnlyStrand { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        subject = HasProfile ? State.Graph.Subjects.FirstOrDefault(s => s.Id == Id) : null;
+        if (subject is null)
+        {
+            return;
+        }
+
+        strand = State.Graph.Concepts.Select(c => c.Strand).FirstOrDefault(s => s is not null && s.Id == OnlyStrand);
+        ILookup<string, Module> modules = State.Ready
+            .Where(c => c.Subject == subject && (strand is null || c.Strand == strand))
+            .OrderByDescending(c => State.Progress.CorrectCount(c.Id) > 0)
+            .ThenBy(c => State.Graph.Depth(c.Id))
+            .ThenBy(c => c.Id, StringComparer.Ordinal)
+            .ToLookup(c => ShelfOf(c.Id), c => State.ModuleFor(c.Id)!);
+        shelves = new[] { First, Afterwards, Done }
+            .Where(modules.Contains)
+            .Select(t => (t, modules[t].ToList()))
+            .ToList();
+    }
+
+    // Nothing is locked: the second shelf only says that something else comes first.
+    private string ShelfOf(string concept) =>
+        State.Progress.State(concept) is ConceptState.Known or ConceptState.Mastered ? Done
+        : State.CanBegin(concept) ? First
+        : Afterwards;
+}

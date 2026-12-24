@@ -1,0 +1,8 @@
+@* A symbol, drawn as the phase it is in: a full block, liquid at the bottom, or loose dots. *@
+<span class="app-element is-@Phase.ToString().ToLowerInvariant()" aria-hidden="true">@ChildContent</span>
+
+@code {
+    [Parameter, EditorRequired] public Phase Phase { get; set; }
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

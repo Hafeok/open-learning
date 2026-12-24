@@ -1,0 +1,327 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kilde til grafen for Teknologi. Se 08-fag.md.
+# gradeBand 3/6/9 = cirka efter hvilket klassetrin. Mangler den, ligger konceptet uden for skolens mål.
+# requires = kan ikke forstås uden. related = hænger sammen, men er ikke et krav.
+
+f:teknologi-stage-0 a f:Stage ; f:label "Trin og regler"@da ; f:order 0 .
+f:teknologi-stage-1 a f:Stage ; f:label "De første programmer"@da ; f:order 1 .
+f:teknologi-stage-2 a f:Stage ; f:label "Styring"@da ; f:order 2 .
+f:teknologi-stage-3 a f:Stage ; f:label "Data og maskiner"@da ; f:order 3 .
+f:teknologi-stage-4 a f:Stage ; f:label "Netværk og design"@da ; f:order 4 .
+f:teknologi-stage-5 a f:Stage ; f:label "Teknologi og samfund"@da ; f:order 5 .
+f:teknologi-strand-algoritmer a f:Strand ; f:label "Algoritmer og kode"@da .
+f:teknologi-strand-data a f:Strand ; f:label "Data"@da .
+f:teknologi-strand-maskiner a f:Strand ; f:label "Computere og robotter"@da .
+f:teknologi-strand-design a f:Strand ; f:label "Opfinde og designe"@da .
+f:teknologi-strand-samfund a f:Strand ; f:label "Teknologi og mennesker"@da .
+
+f:opskrift-i-trin a f:Concept ; f:label "En opskrift i trin"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan forklare noget så præcist, at en robot kunne gøre det"@da .
+
+f:hvad-er-teknologi a f:Concept ; f:label "Hvad er teknologi?"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-samfund ; f:stage f:teknologi-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan finde ting, mennesker har opfundet for at løse et problem"@da .
+
+f:mekanismer a f:Concept ; f:label "Åbne, lukke, dreje"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-maskiner ; f:stage f:teknologi-stage-0 ; f:gradeBand 3 ;
+  f:requires f:skubbe-traekke ;
+  f:goal "Jeg kan undersøge, hvordan en lås, en saks eller et hængsel virker"@da .
+
+f:finde-behov a f:Concept ; f:label "Et problem, der er værd at løse"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-design ; f:stage f:teknologi-stage-0 ; f:gradeBand 3 ;
+  f:requires f:undre-spoergsmaal ;
+  f:goal "Jeg kan spørge nogen, hvad der driller dem, og finde på en hjælp"@da .
+
+f:hemmelige-koder a f:Concept ; f:label "Hemmelige koder"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-data ; f:stage f:teknologi-stage-0 ; f:gradeBand 3 ;
+  f:requires f:taelle, f:moenstre ;
+  f:related f:runer ;
+  f:goal "Jeg kan skrive en besked, kun min bror kan læse"@da .
+
+f:sekvens a f:Concept ; f:label "Rækkefølgen betyder noget"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:opskrift-i-trin ;
+  f:goal "Jeg kan styre en figur med kommandoer i rigtig rækkefølge"@da .
+
+f:fejlfinding a f:Concept ; f:label "Finde fejlen"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:sekvens ;
+  f:goal "Jeg kan finde og rette den kommando, der er forkert"@da .
+
+f:loekke a f:Concept ; f:label "Gentagelser"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:sekvens, f:moenstre ;
+  f:goal "Jeg kan gøre et langt program kort med en løkke"@da .
+
+f:prototype a f:Concept ; f:label "Prototyper"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-design ; f:stage f:teknologi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:finde-behov ;
+  f:goal "Jeg kan bygge en hurtig model og lade andre prøve den"@da .
+
+f:input-output a f:Concept ; f:label "Ind og ud"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-maskiner ; f:stage f:teknologi-stage-1 ; f:gradeBand 6 ;
+  f:requires f:hvad-er-teknologi, f:opskrift-i-trin ;
+  f:goal "Jeg kan finde, hvad en maskine mærker, og hvad den gør"@da .
+
+f:kodeord a f:Concept ; f:label "Gode kodeord"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-samfund ; f:stage f:teknologi-stage-1 ; f:gradeBand 6 ;
+  f:requires f:hemmelige-koder ;
+  f:goal "Jeg kan lave et kodeord, der er svært at gætte og let at huske"@da .
+
+f:forsyning a f:Concept ; f:label "Vand, varme og strøm til huset"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-samfund ; f:stage f:teknologi-stage-1 ; f:gradeBand 6 ;
+  f:requires f:hvad-er-teknologi, f:vandets-kredsloeb ;
+  f:goal "Jeg kan følge vandet fra vandværk til hane og videre"@da .
+
+f:flowdiagram a f:Concept ; f:label "Tegne en algoritme"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-1 ;
+  f:requires f:opskrift-i-trin ;
+  f:goal "Jeg kan tegne en beslutning som et kort med pile"@da .
+
+f:betingelse a f:Concept ; f:label "Hvis, så"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:sekvens, f:input-output ;
+  f:goal "Jeg kan få et program til at vælge mellem to ting"@da .
+
+f:haendelser a f:Concept ; f:label "Når noget sker"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:loekke, f:input-output ;
+  f:goal "Jeg kan få et program til at reagere på et klik eller en lyd"@da .
+
+f:variabel-i-kode a f:Concept ; f:label "Variable i kode"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:loekke, f:plus ;
+  f:goal "Jeg kan lade et program huske og ændre point"@da .
+
+f:opdeling a f:Concept ; f:label "Dele et problem op"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:fejlfinding ;
+  f:goal "Jeg kan dele et stort problem i små, der kan løses hver for sig"@da .
+
+f:sensorer a f:Concept ; f:label "Sensorer"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-maskiner ; f:stage f:teknologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:input-output, f:kredsloeb, f:temperatur ;
+  f:goal "Jeg kan få en maskine til at måle lys, lyd eller varme"@da .
+
+f:robot a f:Concept ; f:label "Bygge en robot"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-maskiner ; f:stage f:teknologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:sensorer, f:betingelse, f:tandhjul ;
+  f:goal "Jeg kan bygge en robot, der undgår forhindringer"@da .
+
+f:designproces a f:Concept ; f:label "Fra idé til færdig ting"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-design ; f:stage f:teknologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:prototype, f:respons ;
+  f:goal "Jeg kan forbedre en ting i flere runder"@da .
+
+f:binaere-tal a f:Concept ; f:label "Tal med 0 og 1"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-data ; f:stage f:teknologi-stage-2 ; f:gradeBand 9 ;
+  f:requires f:positionssystem, f:hemmelige-koder ;
+  f:goal "Jeg kan tælle på fingrene til 31 og forklare, hvordan computeren gemmer tal"@da .
+
+f:sande-udsagn a f:Concept ; f:label "Sandt og falsk"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:betingelse ;
+  f:goal "Jeg kan bruge og, eller og ikke i en regel"@da .
+
+f:logiske-porte a f:Concept ; f:label "Logiske porte"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-maskiner ; f:stage f:teknologi-stage-2 ;
+  f:requires f:sande-udsagn, f:kredsloeb ;
+  f:goal "Jeg kan bygge og, eller og ikke med kontakter eller dominobrikker"@da .
+
+f:cellulaere-automater a f:Concept ; f:label "Livets spil"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-2 ;
+  f:requires f:betingelse, f:moenstre ;
+  f:goal "Jeg kan få noget, der ligner liv, til at opstå af tre regler"@da .
+
+f:fraktaler-i-kode a f:Concept ; f:label "Tegne med gentagelser"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-2 ;
+  f:requires f:loekke, f:polygoner ;
+  f:goal "Jeg kan programmere en skildpadde til at tegne et snefnug"@da .
+
+f:funktion-i-kode a f:Concept ; f:label "Lave sine egne kommandoer"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:opdeling, f:variabel-i-kode ;
+  f:goal "Jeg kan samle kode i en blok, der kan bruges igen"@da .
+
+f:lister a f:Concept ; f:label "Lister"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:variabel-i-kode, f:sortere-data ;
+  f:goal "Jeg kan gemme mange ting og gå dem igennem"@da .
+
+f:datatyper a f:Concept ; f:label "Tal, tekst og sandt/falsk"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:variabel-i-kode, f:sande-udsagn ;
+  f:goal "Jeg kan vælge den rigtige type til det, der skal gemmes"@da .
+
+f:tekst-og-billeder-som-tal a f:Concept ; f:label "Billeder, lyd og tekst som tal"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-data ; f:stage f:teknologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:binaere-tal, f:koordinatsystem ;
+  f:goal "Jeg kan lave et billede ud fra en liste af tal"@da .
+
+f:datagoerelse a f:Concept ; f:label "Verden som data"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-data ; f:stage f:teknologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:datatyper, f:undersoegelse, f:naturmodeller ;
+  f:goal "Jeg kan vælge, hvad der skal måles, og sige, hvad der går tabt"@da .
+
+f:computerens-dele a f:Concept ; f:label "Inde i computeren"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-maskiner ; f:stage f:teknologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:input-output, f:binaere-tal ;
+  f:related f:elektronik, f:regnemaskine-af-porte ;
+  f:goal "Jeg kan forklare, hvad processor, hukommelse og lager gør"@da .
+
+f:spil-design a f:Concept ; f:label "Lave et spil"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-design ; f:stage f:teknologi-stage-3 ; f:gradeBand 6 ;
+  f:requires f:haendelser, f:variabel-i-kode, f:betingelse, f:designproces ;
+  f:goal "Jeg kan lave et spil med regler, point og en udfordring, der passer"@da .
+
+f:simulering-i-kode a f:Concept ; f:label "Simulere virkeligheden"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:variabel-i-kode, f:betingelse, f:simulering ;
+  f:goal "Jeg kan lave et program, der efterligner terninger, dyr eller trafik"@da .
+
+f:brugerundersoegelse a f:Concept ; f:label "Se, hvordan andre bruger det"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-design ; f:stage f:teknologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:designproces, f:undersoegelse ;
+  f:goal "Jeg kan finde forskellen på det, jeg troede, og det, brugeren gør"@da .
+
+f:skaermvaner a f:Concept ; f:label "Hvem styrer din opmærksomhed?"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-samfund ; f:stage f:teknologi-stage-3 ; f:gradeBand 6 ;
+  f:requires f:hvad-er-teknologi, f:trivsel ;
+  f:goal "Jeg kan finde de tricks, der får mig til at blive på en app"@da .
+
+f:rekursion a f:Concept ; f:label "Noget, der kalder på sig selv"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-3 ;
+  f:requires f:funktion-i-kode, f:fraktaler-i-kode ;
+  f:goal "Jeg kan løse Hanois tårn ved at løse et mindre tårn"@da .
+
+f:regnemaskine-af-porte a f:Concept ; f:label "En maskine, der lægger sammen"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-maskiner ; f:stage f:teknologi-stage-3 ;
+  f:requires f:logiske-porte, f:binaere-tal ;
+  f:goal "Jeg kan bygge en lille lommeregner af porte"@da .
+
+f:soege-og-sortere a f:Concept ; f:label "Søge og sortere"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:lister, f:betingelse ;
+  f:goal "Jeg kan finde et navn i en liste med færrest mulige gæt"@da .
+
+f:programmere-i-tekst a f:Concept ; f:label "Kode som tekst"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:funktion-i-kode, f:datatyper ;
+  f:goal "Jeg kan skrive og rette et lille program i et tekstsprog"@da .
+
+f:algoritmers-fart a f:Concept ; f:label "Hvor hurtig er en algoritme?"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:soege-og-sortere, f:grafer ;
+  f:goal "Jeg kan sammenligne, hvad der sker, når listen bliver dobbelt så lang"@da .
+
+f:internettet a f:Concept ; f:label "Internettet"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-maskiner ; f:stage f:teknologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:input-output, f:binaere-tal ;
+  f:related f:computerens-dele, f:traadloes ;
+  f:goal "Jeg kan følge en besked fra min skærm til en andens"@da .
+
+f:databaser a f:Concept ; f:label "Databaser"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-data ; f:stage f:teknologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:lister, f:datagoerelse ;
+  f:goal "Jeg kan stille et spørgsmål til mange data på én gang"@da .
+
+f:kryptering a f:Concept ; f:label "Kryptering"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-data ; f:stage f:teknologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:hemmelige-koder, f:primtal ;
+  f:related f:internettet ;
+  f:goal "Jeg kan forklare, hvordan man kan sende en hemmelighed gennem en åben kanal"@da .
+
+f:digital-sikkerhed a f:Concept ; f:label "Svindel og sikkerhed"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-samfund ; f:stage f:teknologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:kodeord ;
+  f:related f:internettet, f:kryptering ;
+  f:goal "Jeg kan opdage en falsk besked og vide, hvad man gør"@da .
+
+f:robotstyring a f:Concept ; f:label "Styring, der retter sig selv"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-maskiner ; f:stage f:teknologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:robot, f:variabel-i-kode ;
+  f:goal "Jeg kan få en maskine til at holde en kurs eller en temperatur"@da .
+
+f:tegne-i-3d a f:Concept ; f:label "Tegne til 3D-print"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-design ; f:stage f:teknologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:tegne-rum, f:designproces, f:maalestok ;
+  f:goal "Jeg kan tegne en reservedel og printe den"@da .
+
+f:komprimering a f:Concept ; f:label "Gøre filer mindre"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-data ; f:stage f:teknologi-stage-4 ;
+  f:requires f:tekst-og-billeder-som-tal, f:frekvens ;
+  f:goal "Jeg kan skrive den samme besked med færre tegn"@da .
+
+f:fejlrettende-koder a f:Concept ; f:label "Koder, der retter sig selv"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-data ; f:stage f:teknologi-stage-4 ;
+  f:requires f:binaere-tal ;
+  f:related f:internettet ;
+  f:goal "Jeg kan finde den forkerte bit med et korttrick"@da .
+
+f:kode-knaekning a f:Concept ; f:label "Knække en kode"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-data ; f:stage f:teknologi-stage-4 ;
+  f:requires f:hemmelige-koder, f:frekvens ;
+  f:related f:kryptering ;
+  f:goal "Jeg kan knække en hemmelig besked ved at tælle bogstaver"@da .
+
+f:turing a f:Concept ; f:label "Hvad kan en computer ikke?"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-4 ;
+  f:requires f:paradokser, f:betingelse ;
+  f:related f:algoritmers-fart ;
+  f:goal "Jeg kan forklare et spørgsmål, ingen maskine kan svare på"@da .
+
+f:maskinlaering a f:Concept ; f:label "Maskiner, der lærer"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-data ; f:stage f:teknologi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:datagoerelse, f:frekvens ;
+  f:related f:databaser, f:punktdiagram ;
+  f:goal "Jeg kan træne en model og forklare, hvorfor den tager fejl"@da .
+
+f:generativ-ai a f:Concept ; f:label "AI, der skriver og tegner"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-data ; f:stage f:teknologi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:maskinlaering, f:chance ;
+  f:related f:udfaldsrum, f:sprog-og-tanke ;
+  f:goal "Jeg kan forklare, hvorfor en AI kan lyde sikker og alligevel tage fejl"@da .
+
+f:kode-med-ai a f:Concept ; f:label "Kode sammen med en AI"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:programmere-i-tekst, f:generativ-ai ;
+  f:goal "Jeg kan kontrollere kode, jeg ikke selv har skrevet"@da .
+
+f:bias a f:Concept ; f:label "Skæve data"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-samfund ; f:stage f:teknologi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:maskinlaering, f:stikproever ;
+  f:goal "Jeg kan finde ud af, hvem data har glemt"@da .
+
+f:persondata a f:Concept ; f:label "Hvem ved hvad om dig?"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-samfund ; f:stage f:teknologi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:databaser, f:digitale-spor ;
+  f:goal "Jeg kan forklare, hvad der gemmes, og hvilke rettigheder jeg har"@da .
+
+f:teknologiens-foelger a f:Concept ; f:label "Opfindelser med følger"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-samfund ; f:stage f:teknologi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:teknologi-historie, f:etisk-dilemma ;
+  f:goal "Jeg kan vurdere en opfindelses gode og dårlige følger"@da .
+
+f:teknologi-historie a f:Concept ; f:label "Opfindelser, der ændrede verden"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-samfund ; f:stage f:teknologi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:hvad-er-teknologi, f:aarhundreder ;
+  f:related f:industrialisering, f:bogtryk, f:dampmaskine ;
+  f:goal "Jeg kan sammenligne trykpresse, dampmaskine og internet"@da .
+
+f:fremtidsteknologi a f:Concept ; f:label "Forestille sig fremtiden"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-design ; f:stage f:teknologi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:teknologiens-foelger, f:brugerundersoegelse ;
+  f:goal "Jeg kan designe en ting til år 2076 og forsvare den"@da .
+
+f:neurale-net a f:Concept ; f:label "Neurale netværk"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-data ; f:stage f:teknologi-stage-5 ;
+  f:requires f:maskinlaering, f:nervesystem ;
+  f:goal "Jeg kan regne et lille netværk igennem i hånden"@da .
+
+f:kvantecomputer a f:Concept ; f:label "Kvantecomputere"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-maskiner ; f:stage f:teknologi-stage-5 ;
+  f:requires f:binaere-tal, f:kvanter ;
+  f:related f:algoritmers-fart ;
+  f:goal "Jeg kan forklare, hvorfor den er god til nogle opgaver og ikke til andre"@da .

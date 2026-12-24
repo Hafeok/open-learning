@@ -1,0 +1,149 @@
+@page "/modul/{Id}"
+@inherits ProfilePage
+
+@if (HasProfile && module is not null)
+{
+    <div class="f-screen">
+        <header>
+            <div class="f-row label">
+                <Trail Subject="State.Graph[Id].Subject" />
+                @if (showTasks)
+                {
+                    <ActionButton Icon="look" Name="Se hvordan" OnClick="Explain" />
+                }
+                else if (step >= 0)
+                {
+                    <ActionButton Icon="try" Name="Til opgaven" OnClick="() => showTasks = true" />
+                }
+            </div>
+            <div class="f-row">
+                @if (showTasks && hasBothForms)
+                {
+                    <div class="f-switch label" role="group" aria-label="Svar med">
+                        <ActionButton Icon="number" Name="Tal" aria-pressed="@Pressed(AnswerForm.Number)" OnClick="() => ChooseFormAsync(AnswerForm.Number)" />
+                        <ActionButton Icon="figure" Name="Figur" aria-pressed="@Pressed(AnswerForm.Figure)" OnClick="() => ChooseFormAsync(AnswerForm.Figure)" />
+                    </div>
+                }
+                @if (showTasks && module.Sizes.Count > 0)
+                {
+                    <SizeStepper Sizes="module.Sizes" Size="size" SizeChanged="ChooseSizeAsync" />
+                }
+                <MasteryTrack Correct="State.Progress.CorrectCount(Id)" />
+            </div>
+        </header>
+        @if (showTasks)
+        {
+            <TaskPlayer @key="practice" ConceptId="@Id" Practice="practice" Answered="StateHasChanged" />
+        }
+        else if (step < 0)
+        {
+            <main class="is-single">
+                <div class="f-stack">
+                    <ReadAloud Text="@module.Question" Style="title" />
+                    <div class="f-row label">
+                        <ActionButton Icon="look" Name="Se hvordan" IsMain OnClick="() => step = 0" />
+                        <ActionButton Icon="try" Name="Til opgaven" OnClick="() => showTasks = true" />
+                    </div>
+                </div>
+            </main>
+        }
+        else
+        {
+            string? figure = State.FigureMarkup(module.Steps[step].Figure);
+            MirrorBoard? mirror = module.Steps[step].Mirror;
+            bool isLast = step + 1 == module.Steps.Count;
+            <main class="@(mirror is not null ? "is-grid" : figure is null ? "is-single" : "is-step")">
+                @if (mirror is not null)
+                {
+                    <MirrorAnswer @key="step" Board="mirror" IsLive />
+                }
+                @if (figure is not null && mirror is null)
+                {
+                    <div class="app-figure">@((MarkupString)figure)</div>
+                }
+                <div class="f-stack">
+                    <ReadAloud @key="step" Text="@module.Steps[step].Text" />
+                    <div class="f-row label">
+                        <ActionButton Icon="back" Name="Tilbage" OnClick="() => step--" />
+                        <ActionButton Icon="@(isLast ? "try" : "next")" Name="@(isLast ? "Prøv selv" : "Næste")" IsMain OnClick="Forward" />
+                    </div>
+                </div>
+            </main>
+        }
+        <FoundationBar Id="@Id" From="@Id" />
+    </div>
+}
+else if (HasProfile)
+{
+    <NotFound />
+}
+
+@code {
+    private Module? module;
+    private IPractice practice = null!;
+    private int size;
+    private bool showTasks;
+    private bool hasBothForms;
+    private int step = -1;
+
+    [Parameter] public string Id { get; set; } = "";
+
+    protected override void OnParametersSet()
+    {
+        if (!HasProfile)
+        {
+            return;
+        }
+
+        module = State.ModuleFor(Id);
+        hasBothForms = module?.Tasks.Select(t => t.Form).OfType<AnswerForm>().Distinct().Count() > 1;
+
+        // The explanation is for what is new. The child can always open it again.
+        showTasks = State.Progress.CorrectCount(Id) > 0 || State.CurrentTask(Id) is not null;
+        step = -1;
+        size = State.SizeFor(Id);
+        SetPractice();
+    }
+
+    // Kept between renders, so a calculation does not change while the child solves it.
+    private void SetPractice() => practice = module is not { Templates.Count: > 0 }
+        ? new TaskList(module?.Tasks.Where(IsInForm).ToList() ?? [])
+        : new Calculations(module.Templates, module.SizeUpTo(size), Random.Shared);
+
+    private async Task ChooseFormAsync(AnswerForm form)
+    {
+        await State.ChooseFormAsync(form);
+        SetPractice();
+    }
+
+    private async Task ChooseSizeAsync(int chosen)
+    {
+        await State.ChooseSizeAsync(Id, chosen);
+        size = chosen;
+        SetPractice();
+    }
+
+    private AnswerForm? Form => hasBothForms ? State.AnswerForm : null;
+
+    private bool IsInForm(LearningTask task) => Form is null || task.Form is null || task.Form == Form;
+
+    private string Pressed(AnswerForm form) => State.AnswerForm == form ? "true" : "false";
+
+    private void Explain()
+    {
+        showTasks = false;
+        step = 0;
+    }
+
+    private void Forward()
+    {
+        if (step + 1 < module!.Steps.Count)
+        {
+            step++;
+        }
+        else
+        {
+            showTasks = true;
+        }
+    }
+}

@@ -1,0 +1,102 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: alle stykker er regnet efter i et script, og boldenes afstand er målt i svg-filerne.
+# Gepardens topfart er cirka 100 kilometer i timen, og kun over korte strækninger (https://lex.dk/gepard). I danske byer er grænsen 50.
+# km/t er ikke en ren SI-enhed. m/s er. Begge er med, fordi skilte og speedometre bruger km/t.
+
+f:modul-fart a f:Module ;
+  f:teaches f:fart ;
+  f:question "Kunne en gepard følge med en bil i byen?"@da ;
+  f:steps (
+    [ f:figure "speed-race" ;
+      f:text "To løbere har løbet i 1 sekund. Den ene er nået 3 meter, og den anden er nået 6 meter. Den, der når længst på samme tid, har størst fart."@da ]
+    [ f:figure "speed-per-second" ;
+      f:text "{a:Bolden} kommer 4 meter længere for hvert sekund. Dens fart er 4 meter i sekundet."@da ]
+    [ f:figure "speed-sign" ;
+      f:text "Du finder farten ved at dele {a:vejen} med {b:tiden}. 20 meter på 5 sekunder er 4 meter for hvert sekund. Man skriver m/s. Stregen betyder: for hver."@da ]
+    [ f:figure "speed-kmh" ;
+      f:text "Biler måler man i kilometer i timen. 1 kilometer er 1000 meter. Skiltet siger, at man højst må køre så hurtigt, at man når 50 kilometer på en time."@da ]
+    [ f:figure "speed-city-cheetah" ;
+      f:text "En {a:gepard} kan løbe cirka 100 kilometer i timen. {b:En bil i byen} må køre 50. Geparden kunne overhale, men den kan kun holde farten i kort tid."@da ]
+  ) ;
+  f:tasks (
+    f:fart-loeb-20
+    f:fart-bold-3
+    f:fart-sprint
+    f:fart-to-timer-tog
+    f:fart-langsomst-foerst
+    f:fart-to-bolde
+    f:fart-cykel-8
+    f:fart-hvor-lang-tid
+    f:fart-bil-3-timer
+    f:fart-minut-til-sekund
+    f:fart-hvem-vinder
+  ) .
+
+f:fart-loeb-20 a f:NumberTask ; f:exercises f:fart ;
+  f:prompt "Du løber 20 meter på 4 sekunder. Hvor mange meter når du i hvert sekund?"@da ;
+  f:answer 5 ;
+  f:hint "Del vejen med tiden."@da ;
+  f:because "20 delt med 4 er 5. Farten er 5 meter i sekundet."@da .
+
+f:fart-bold-3 a f:NumberTask ; f:exercises f:fart ;
+  f:figure "speed-ball-3" ;
+  f:prompt "Bolden er tegnet én gang for hvert sekund. Der er 1 meter mellem stregerne. Hvor mange meter i sekundet er farten?"@da ;
+  f:answer 3 ;
+  f:hint "Hvor mange meter er der fra én bold til den næste?"@da ;
+  f:because "Der er 3 meter mellem boldene. Farten er 3 meter i sekundet."@da .
+
+f:fart-sprint a f:NumberTask ; f:exercises f:fart ;
+  f:prompt "En løber løber 100 meter på 10 sekunder. Hvor mange meter i sekundet er det?"@da ;
+  f:answer 10 ;
+  f:hint "Del 100 med 10."@da ;
+  f:because "100 delt med 10 er 10. Det er næsten så hurtigt, som et menneske kan løbe."@da .
+
+f:fart-to-timer-tog a f:NumberTask ; f:exercises f:fart ;
+  f:prompt "Et tog kører 120 kilometer i timen. Hvor mange kilometer når det på 2 timer?"@da ;
+  f:answer 240 ;
+  f:hint "Det når 120 kilometer i den første time. Og i den næste?"@da ;
+  f:because "2 gange 120 er 240 kilometer."@da .
+
+f:fart-langsomst-foerst a f:OrderTask ; f:exercises f:fart ;
+  f:prompt "Hvem er langsomst? Læg den langsomste først."@da ;
+  f:order ( "en snegl" "et barn, der går" "en cykel" "en bil på motorvejen" "et passagerfly" ) ;
+  f:hint "Hvem overhaler hvem?"@da ;
+  f:because "Sneglen når nogle få millimeter i sekundet. At gå er cirka 1 meter i sekundet, en cykel cirka 5, bilen cirka 30 og flyet over 200."@da .
+
+f:fart-to-bolde a f:NumberTask ; f:exercises f:fart ;
+  f:figure "speed-two-balls" ;
+  f:prompt "Boldene er tegnet for hvert sekund. Hvor mange meter i sekundet er B hurtigere end A?"@da ;
+  f:answer 1 ;
+  f:hint "Find først farten for hver bold."@da ;
+  f:because "A har farten 2 meter i sekundet, og B har 3. Forskellen er 1."@da .
+
+f:fart-cykel-8 a f:NumberTask ; f:exercises f:fart ;
+  f:prompt "Du cykler 5 meter i sekundet. Hvor mange meter når du på 8 sekunder?"@da ;
+  f:answer 40 ;
+  f:hint "5 meter for hvert sekund. Hvor mange sekunder?"@da ;
+  f:because "8 gange 5 er 40 meter."@da .
+
+f:fart-hvor-lang-tid a f:NumberTask ; f:exercises f:fart ;
+  f:prompt "Der er 30 kilometer til stranden. Du cykler 15 kilometer i timen. Hvor mange timer tager turen?"@da ;
+  f:answer 2 ;
+  f:hint "Hvor langt er du efter 1 time?"@da ;
+  f:because "Efter 1 time er du halvvejs. 30 delt med 15 er 2 timer."@da .
+
+f:fart-bil-3-timer a f:NumberTask ; f:exercises f:fart ;
+  f:prompt "En bil kører 180 kilometer på 3 timer. Hvor mange kilometer i timen kører den, hvis farten er den samme hele vejen?"@da ;
+  f:answer 60 ;
+  f:hint "Del vejen med tiden."@da ;
+  f:because "180 delt med 3 er 60 kilometer i timen."@da .
+
+f:fart-minut-til-sekund a f:NumberTask ; f:exercises f:fart ;
+  f:prompt "En and svømmer 60 meter på 1 minut. Hvor mange meter i sekundet er det?"@da ;
+  f:answer 1 ;
+  f:hint "Hvor mange sekunder er 1 minut?"@da ;
+  f:because "1 minut er 60 sekunder. 60 meter delt med 60 sekunder er 1 meter i sekundet."@da .
+
+f:fart-hvem-vinder a f:NumberTask ; f:exercises f:fart ;
+  f:prompt "Mia løber 24 meter på 4 sekunder. Bo løber 25 meter på 5 sekunder. Hvor mange meter i sekundet løber den hurtigste?"@da ;
+  f:answer 6 ;
+  f:hint "Find farten for dem begge. Den længste vej er ikke altid den største fart."@da ;
+  f:because "Mia løber 6 meter i sekundet, og Bo løber 5. Mia er hurtigst, selv om Bo nåede længst."@da .

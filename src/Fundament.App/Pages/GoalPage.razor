@@ -1,0 +1,60 @@
+@page "/maal"
+@inherits ProfilePage
+
+@if (HasProfile)
+{
+    <div class="f-app">
+        <header class="f-top">
+            <Trail />
+            @if (modules.Count > Shown)
+            {
+                <ActionButton Icon="die" Name="Vis andre" OnClick="() => first = (first + Shown) % modules.Count" />
+            }
+        </header>
+        <main class="f-goals">
+            <h1 class="title">Hvad vil du finde ud af?</h1>
+            @foreach (Module module in modules.Concat(modules).Skip(first).Take(Math.Min(Shown, modules.Count)))
+            {
+                <div class="app-goal" @key="module.ConceptId">
+                    <button class="f-goal" @onclick="() => ChooseAsync(module.ConceptId)">
+                        <ModulePicture Module="module" />
+                        <span class="read-medium"><b>@module.Question</b></span>
+                    </button>
+                    <SpeechButton Text="@module.Question" Label="@($"Læs op: {module.Question}")" />
+                </div>
+            }
+            <a class="f-goal" href="fag">
+                <span class="f-pic"><Icon Name="map" /></span>
+                <span class="read-medium"><b>Find selv et mål på kortet</b></span>
+            </a>
+        </main>
+    </div>
+}
+
+@code {
+    private const int Shown = 5;
+
+    private List<Module> modules = [];
+    private int first;
+
+    protected override void OnParametersSet()
+    {
+        if (HasProfile)
+        {
+            modules = State.Graph.Concepts.Select(c => c.Id)
+                .Where(c => State.Progress.State(c) is ConceptState.Open or ConceptState.Later)
+                .OrderByDescending(State.Progress.State)
+                .ThenBy(State.Graph.Depth)
+                .ThenBy(c => c, StringComparer.Ordinal)
+                .Select(State.ModuleFor)
+                .OfType<Module>()
+                .ToList();
+        }
+    }
+
+    private async Task ChooseAsync(string concept)
+    {
+        await State.ChooseGoalAsync(concept);
+        Navigation.NavigateTo("kort");
+    }
+}

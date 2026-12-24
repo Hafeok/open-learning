@@ -1,0 +1,56 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Barnet vælger selv talstørrelsen (sizes). Ingen tal i et stykke er større, heller ikke svaret.
+# Kontrol af facit: det regnes ud af calculation, og testene regner efter med en anden regnemaskine.
+# Skabelonerne går fra ét manglende skridt til, at han selv vælger bidderne.
+
+f:modul-dele-i-bidder a f:Module ;
+  f:teaches f:dele-i-bidder ;
+  f:question "Hvordan kan man dele 84 med 4 i hovedet?"@da ;
+  f:steps (
+    [ f:figure "chunks-whole" ;
+      f:text "84 er et stort tal at dele. Men du må gerne dele det i bidder først."@da ]
+    [ f:figure "chunks-split" ;
+      f:text "84 er {a:80} og {b:4}. De to bidder er nemme at dele med 4."@da ]
+    [ f:figure "chunks-each" ;
+      f:text "{a:80 delt med 4 er 20}. {b:4 delt med 4 er 1}. Læg de to svar sammen. Det er 21."@da ]
+    [ f:figure "chunks-choose" ;
+      f:text "Vælg bidder, der passer til det, du deler med. 72 delt med 4: Tag {a:40} og {b:32}, for de går begge op i 4-tabellen."@da ]
+    [ f:figure "chunks-chosen" ;
+      f:text "{a:40 delt med 4 er 10}. {b:32 delt med 4 er 8}. Svaret er 18."@da ]
+  ) ;
+  f:sizes ( 50 100 200 500 1000 2000 ) ;
+  f:templates (
+    f:bidder-den-sidste
+    f:bidder-to
+    f:bidder-ark
+    f:bidder-stykke
+  ) .
+
+f:bidder-den-sidste a f:CalculationTemplate ; f:exercises f:dele-i-bidder ;
+  f:calculation "{a · (10 · t + e)} : {a}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 9 ] [ f:letter "t" ; f:from 1 ; f:to 30 ] [ f:letter "e" ; f:from 1 ; f:to 9 ] ) ;
+  f:prompt "Del {a · (10 · t + e)} i {a · 10 · t} og {a · e}. {a · 10 · t} : {a} er {10 · t}. Hvad er {a · (10 · t + e)} : {a}?"@da ;
+  f:hint "Nu mangler du kun bidden {a · e}. Del den med {a}, og læg svaret til {10 · t}."@da ;
+  f:because "{10 · t} + {e} = {svar}. Kontrol: {a} · {svar} = {a · (10 · t + e)}."@da .
+
+f:bidder-to a f:CalculationTemplate ; f:exercises f:dele-i-bidder ;
+  f:calculation "{a · (10 · t + e)} : {a}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 9 ] [ f:letter "t" ; f:from 1 ; f:to 30 ] [ f:letter "e" ; f:from 1 ; f:to 9 ] ) ;
+  f:prompt "Del {a · (10 · t + e)} i {a · 10 · t} og {a · e}. Hvad er {a · (10 · t + e)} : {a}?"@da ;
+  f:hint "Del hver bid med {a}. Læg de to svar sammen."@da ;
+  f:because "{10 · t} + {e} = {svar}. Kontrol: {a} · {svar} = {a · (10 · t + e)}."@da .
+
+f:bidder-ark a f:CalculationTemplate ; f:exercises f:dele-i-bidder ;
+  f:calculation "{a · (10 · t + e)} : {a}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 9 ] [ f:letter "t" ; f:from 1 ; f:to 30 ] [ f:letter "e" ; f:from 1 ; f:to 9 ] ) ;
+  f:prompt "{a · (10 · t + e)} klistermærker skal på {a} ark med lige mange på hvert. Hvor mange er der på hvert ark?"@da ;
+  f:hint "Prøv med bidderne {a · 10 · t} og {a · e}."@da ;
+  f:because "{10 · t} + {e} = {svar}. Kontrol: {a} · {svar} = {a · (10 · t + e)}."@da .
+
+f:bidder-stykke a f:CalculationTemplate ; f:exercises f:dele-i-bidder ;
+  f:calculation "{a · (10 · t + e)} : {a}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 9 ] [ f:letter "t" ; f:from 1 ; f:to 30 ] [ f:letter "e" ; f:from 1 ; f:to 9 ] ) ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Prøv med bidderne {a · 10 · t} og {a · e}."@da ;
+  f:because "{10 · t} + {e} = {svar}. Kontrol: {a} · {svar} = {a · (10 · t + e)}."@da .

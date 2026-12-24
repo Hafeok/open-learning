@@ -1,0 +1,217 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = "==3.11.*"
+# dependencies = ["chatterbox-tts==0.1.7", "setuptools<80", "num2words", "soundfile"]
+# ///
+"""Records the texts that have no recording, in one voice: Nic from Røst v3.
+
+  uv run tools/speech.py             the texts in the modules
+  uv run tools/speech.py --animals   other options are passed on to tools/speech.cs
+
+The model runs on this machine and only gets the text. Each sentence is read up to TAKES times,
+and a speech recogniser picks the reading closest to the text. Sentences that never came close
+are listed at the end, so a person can listen to them.
+Once the models are downloaded, HF_HUB_OFFLINE=1 saves asking Hugging Face about them. Finished sentences are
+kept in ~/.cache/fundament-speech, so a run that was stopped carries on where it left off.
+Needs dotnet, ffmpeg and about 8 GB of memory. The jobs share the models, one job per processor core.
+"""
+import argparse
+import difflib
+import hashlib
+import multiprocessing
+import os
+import re
+import subprocess
+from pathlib import Path
+
+VOICE_MODEL = "CoRal-project/roest-v3-chatterbox-500m"
+VOICE_SAMPLE = "audio_samples/00_nic_00_t0.8_p0.95_e0.5_c0.5_m0.05_r2.0.wav"
+LISTENER = "CoRal-project/roest-v3-wav2vec2-315m"
+TAKES = 5
+CLOSE_ENOUGH = 0.9
+NEARLY = 0.8  # enough from the third reading on, but still listed
+PAUSE = 0.3
+LARGE = [(18, "trillion"), (15, "billiard"), (12, "billion"), (9, "milliard"), (6, "million"), (3, "tusind"), (2, "hundrede")]
+os.environ.setdefault("TQDM_DISABLE", "1")
+# Latin names, with the spelling that makes the voice say them as they are said in Danish.
+NAMES = dict(line.split("\t") for line in Path(__file__).with_name("speech-names.tsv").read_text("utf-8").splitlines())
+CACHE = Path.home() / ".cache" / "fundament-speech"
+
+
+def spoken(text: str) -> str:
+    """The text as it is said: numbers and abbreviations written out."""
+    from num2words import num2words
+
+    if text in NAMES:
+        name = NAMES[text]
+        return f"{name[0].upper()}{name[1:]}."  # the full stop keeps the voice from trailing off
+    for name, said in NAMES.items():
+        text = re.sub(rf"\b{name}\b", said, text)
+    text = re.sub(r"\b\d{1,3}(?:\.\d{3})+\b", lambda m: m[0].replace(".", ""), text)  # 98.999 is one number
+    # 14.40 is a time: "fjorten fyrre". 10.00 is just "ti".
+    text = re.sub(r"\b(\d{1,2})\.([0-5])(\d)\b(?![\d.]*\d)",
+                  lambda m: m[1] if m[2] + m[3] == "00" else f"{m[1]} {'0 ' if m[2] == '0' else m[2]}{m[3]}", text)
+    text = re.sub(r"\bkr\.(?=\s+[A-ZÆØÅ]|$)", "kroner.", text)
+    text = re.sub(r"\b1 kr\.", "en krone", text)
+    text = re.sub(r"\bkr\.", "kroner", text)
+    # "1 bolle" is "en bolle", but "rest 1" and "1 plus 2" are "et". A noun with "et" needs its own rule.
+    text = re.sub(r"\b1 (?!(?:og|er|plus|minus|gange|delt|med|i|til|fra|mere)\b)(?=[a-zæøå])", "en ", text)
+
+    def number(n: int) -> str:
+        """Large numbers in separate words: the voice stumbles over "ettusindeogfemhundrede"."""
+        if n < 100:
+            return num2words(n, lang="da").replace(" ", "")
+        zeros, name = next((z, name) for z, name in LARGE if n >= 10 ** z)
+        count, rest = divmod(n, 10 ** zeros)
+        if zeros < 6:
+            head = f"{'et' if count == 1 else number(count)} {name}"
+        else:
+            head = f"en {name}" if count == 1 else f"{number(count)} {name}er"
+        return head if not rest else f"{head} {'og ' if rest < 100 else ''}{number(rest)}"
+
+    text = re.sub(r"(\d+),(\d+)", lambda m: f"{m[1]} komma {' '.join(m[2])}", text)
+    return re.sub(r"\d+", lambda m: number(int(m.group())), text)
+
+
+def sentences(text: str) -> list[str]:
+    return [s for s in re.split(r"(?<=[.?!])\s+", spoken(text).strip()) if s]
+
+
+def cached(sentence: str) -> Path:
+    key = hashlib.sha256(f"{VOICE_SAMPLE}\n{sentence}".encode()).hexdigest()[:16]
+    return CACHE / f"{key}.wav"
+
+
+def letters(text: str) -> str:
+    """The letters, with spellings that sound alike written alike, so Latin names can be compared."""
+    text = text.lower().replace("é", "e")
+    for spelling, sound in (("ph", "f"), ("th", "t"), ("ch", "k"), ("hv", "v"), ("x", "ks"), ("c", "k"), ("ü", "y")):
+        text = text.replace(spelling, sound)
+    return re.sub(r"(.)\1", r"\1", re.sub(r"[^a-zæøå]", "", text))
+
+
+def load() -> None:
+    global torch, voice, listener, listener_tokens, listener_input
+    import torch
+    from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+    from huggingface_hub import hf_hub_download, snapshot_download
+    from transformers import Wav2Vec2CTCTokenizer, Wav2Vec2FeatureExtractor, Wav2Vec2ForCTC
+
+    torch.set_num_threads(1)  # the jobs are forked, and forking is only safe without threads
+    folder = snapshot_download(VOICE_MODEL, allow_patterns=["*.pt", "t3_mtl23ls_v2.safetensors", "*.json"])
+    voice = ChatterboxMultilingualTTS.from_local(folder, "cpu")
+    voice.prepare_conditionals(hf_hub_download(VOICE_MODEL, VOICE_SAMPLE))
+    listener = Wav2Vec2ForCTC.from_pretrained(LISTENER).float().eval()
+    listener_tokens = Wav2Vec2CTCTokenizer.from_pretrained(LISTENER)
+    listener_input = Wav2Vec2FeatureExtractor.from_pretrained(LISTENER)
+
+
+def hear(audio) -> str:
+    import torchaudio
+
+    audio = torchaudio.functional.resample(audio, voice.sr, 16000)
+    audio = torch.nn.functional.pad(audio, (4000, 4000))
+    values = listener_input(audio.numpy(), sampling_rate=16000, return_tensors="pt").input_values
+    with torch.no_grad():
+        return listener_tokens.decode(listener(values).logits.argmax(-1)[0])
+
+
+def record(sentence: str) -> tuple[str, float, str]:
+    import soundfile
+
+    best = (-1.0, "", None)
+    for take in range(TAKES):
+        torch.manual_seed(take)
+        try:
+            audio = voice.generate(sentence, language_id="da", temperature=0.6, top_p=0.95).squeeze(0)
+        except IndexError:  # the model stopped before it said anything
+            continue
+        heard = hear(audio)
+        score = difflib.SequenceMatcher(None, letters(spoken(heard)), letters(sentence), autojunk=False).ratio()
+        print(f"  take {take + 1} {score:.2f} {len(audio) / voice.sr:.1f}s {heard}", flush=True)
+        if score > best[0]:
+            best = (score, heard, audio)
+        if best[0] >= (CLOSE_ENOUGH if take < 2 else NEARLY):
+            break
+    score, heard, audio = best
+    if audio is None:
+        return sentence, 0.0, ""
+    target = cached(sentence)
+    partial = target.with_suffix(".part")
+    soundfile.write(partial, audio.numpy(), voice.sr, format="WAV")
+    partial.with_suffix(".txt").write_text(f"{score:.2f}\t{sentence}\t{heard}\n")
+    partial.rename(target)
+    return sentence, score, heard
+
+
+def join(parts: list[Path], target: Path) -> None:
+    """Trims each sentence, sets a pause between them, and evens out the loudness."""
+    import numpy
+    import soundfile
+
+    pieces = []
+    for part in parts:
+        audio, rate = soundfile.read(part, dtype="float32")
+        loud = numpy.flatnonzero(numpy.abs(audio) > 0.006)
+        margin = int(0.05 * rate)
+        pieces += [audio[max(0, loud[0] - margin):loud[-1] + margin], numpy.zeros(int(PAUSE * rate), "float32")]
+    target.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "-",
+         "-af", "loudnorm=I=-18:TP=-2", "-ar", "24000", "-b:a", "48k", "-map_metadata", "-1", str(target)],
+        input=numpy.concatenate(pieces).tobytes(), check=True)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
+    parser.add_argument("--finished", action="store_true", help="only make files from sentences already recorded")
+    parser.add_argument("--first", default="", help="modules to record before the others, such as laese-ord,taelle")
+    options, passed_on = parser.parse_known_args()
+
+    # Without --no-cache, a build from before the domain library changed is used again.
+    listing = subprocess.run(["dotnet", "run", "--no-cache", "tools/speech.cs", "--", *passed_on],
+                             check=True, capture_output=True, text=True).stdout
+    missing = [line.split("\t", 1) for line in listing.splitlines() if line.startswith("content/speech/")]
+    # A single sound, such as /s/, has to be recorded by a person.
+    missing = [(file, text) for file, text in missing if not re.fullmatch(r"/.+/", text.strip())]
+    def texts_of(modules: list[Path]) -> str:
+        return re.sub(r"\s+", " ", " ".join(m.read_text("utf-8") for m in modules))
+
+    first = texts_of([Path(f"content/modules/{name}.ttl") for name in options.first.split(",") if name])
+    everything = texts_of(list(Path("content/modules").glob("*.ttl")))
+    # The app puts "Ja." and the like in front of some texts, so a text is known by its last sentence.
+    # Texts outside the modules, such as the names of the buttons, are met on every page.
+    last = {text: re.split(r"(?<=[.?!])\s+", text.strip())[-1] for _, text in missing}
+    missing.sort(key=lambda m: 0 if last[m[1]] in first or last[m[1]] not in everything else 1)
+
+    CACHE.mkdir(parents=True, exist_ok=True)
+    todo = [s for s in dict.fromkeys(s for _, text in missing for s in sentences(text)) if not cached(s).exists()]
+    print(f"{len(missing)} texts, {len(todo)} sentences to record", flush=True)
+
+    if todo and not options.finished:
+        load()
+        # The model keeps some memory for every sentence, so each job starts afresh now and then.
+        with multiprocessing.get_context("fork").Pool(options.jobs, maxtasksperchild=20) as pool:
+            for n, (sentence, score, heard) in enumerate(pool.imap_unordered(record, todo), 1):
+                print(f"{n}/{len(todo)} {score:.2f} {sentence} | {heard}", flush=True)
+
+    unsure, waiting = {}, 0
+    for file, text in missing:
+        parts = [cached(s) for s in sentences(text)]
+        if not all(p.exists() for p in parts):
+            waiting += 1
+            continue
+        join(parts, Path(file))
+        for part in parts:
+            score, sentence, heard = part.with_suffix(".txt").read_text().rstrip("\n").split("\t")
+            if float(score) < CLOSE_ENOUGH:
+                unsure[sentence] = (float(score), heard, file)
+    print(f"{len(missing) - waiting} files made, {waiting} texts still without")
+    print(f"\n{len(unsure)} sentences to listen to:")
+    for sentence, (score, heard, file) in sorted(unsure.items(), key=lambda x: x[1]):
+        print(f"{score:.2f}\t{file}\t{sentence}\t{heard}")
+
+
+if __name__ == "__main__":
+    main()

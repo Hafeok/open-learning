@@ -1,0 +1,1041 @@
+import { expect, test } from '@playwright/test';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+
+const hashed = (path, body) => ({ path, sha256: createHash('sha256').update(body).digest('hex') });
+const figure = '<svg viewBox="0 0 10 10" role="img" aria-label="Testfigur"><path d="M0 0h10v10z"/></svg>';
+const manifest = JSON.parse(await readFile(new URL('../../src/Fundament.App/wwwroot/content/manifest.json', import.meta.url), 'utf8'));
+const heavy = await readFile(new URL('./age.ttl', import.meta.url), 'utf8');
+const forms = await readFile(new URL('./forms.ttl', import.meta.url), 'utf8');
+const animals = await readFile(new URL('./animals.tree', import.meta.url), 'utf8');
+const silhouettes = '<svg><symbol id="tree-lion" viewBox="0 0 512 512"><path d="M0 0h512v512z"/></symbol></svg>';
+const tree = {
+    'figures/tree.svg': silhouettes,
+    'tree/animals.tree': animals,
+    'tree/species.index': '01 1 Mammalia\n',
+    'tree/species/01.tree': 'Mammalia\n Muridae\n  Mus\n   musculus\n',
+};
+const elements = await readFile(new URL('./elements.table', import.meta.url), 'utf8');
+const sizes = await readFile(new URL('./sizes.ttl', import.meta.url), 'utf8');
+const match = await readFile(new URL('./match.ttl', import.meta.url), 'utf8');
+const line = await readFile(new URL('./line.ttl', import.meta.url), 'utf8');
+const fill = await readFile(new URL('./fill.ttl', import.meta.url), 'utf8');
+const mirror = await readFile(new URL('./mirror.ttl', import.meta.url), 'utf8');
+const module = await readFile(new URL('./module.ttl', import.meta.url), 'utf8');
+
+test.beforeEach(async ({ page, context }) => {
+    // Nothing may leave the device: any request to another origin fails the test.
+    context.on('request', r => {
+        if (!/^(http:\/\/localhost:5080|data:|blob:)/.test(r.url())) {
+            throw new Error(`Request to another origin: ${r.url()}`);
+        }
+    });
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/'))
+        .concat(hashed('curriculum/age.ttl', heavy), hashed('modules/test.ttl', module), hashed('figures/test.svg', figure),
+            ...Object.entries(tree).map(([path, body]) => hashed(path, body)));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, files } }));
+    await context.route('**/content/curriculum/age.ttl', route => route.fulfill({ body: heavy }));
+    await context.route('**/content/modules/test.ttl', route => route.fulfill({ body: module }));
+    await context.route('**/content/figures/test.svg', route => route.fulfill({ body: figure }));
+    for (const [path, body] of Object.entries(tree)) {
+        await context.route(`**/content/${path}`, route => route.fulfill({ body }));
+    }
+    await page.goto('/');
+});
+
+const chooseProfile = async (page, name = 'Profil 1') => {
+    await page.getByRole('button', { name }).click();
+    await expect(page.getByRole('heading', { level: 1 })).not.toHaveText('Hvem er du?');
+};
+
+const openConcept = async (page, subject, concept) => {
+    await page.locator(`a[href="fag/${subject}"]`).click(); // By id: a label can change, an id never does.
+    await page.getByRole('link', { name: 'Hele kortet' }).click();
+    await page.getByRole('link', { name: concept }).click();
+};
+
+const openTasks = async page => {
+    await page.goto('/');
+    await chooseProfile(page);
+    await openConcept(page, 'Sprog', /^Sammensatte ord/);
+    await page.getByRole('link', { name: 'Gå i gang' }).click();
+};
+
+const place = async (page, tile, slot) => {
+    await page.getByRole('button', { name: tile, exact: true }).click();
+    await page.getByRole('button', { name: new RegExp(`^Felt ${slot}:`) }).click();
+};
+
+// After a wrong answer the tiles stay where the child put them. A tap on a slot takes its tile out.
+const empty = async (page, count) => {
+    for (let slot = 1; slot <= count; slot++) {
+        await expect(page.getByRole('button', { name: `Felt ${slot}: tomt` })).toHaveCount(0);
+        await page.getByRole('button', { name: new RegExp(`^Felt ${slot}:`) }).click();
+        await expect(page.getByRole('button', { name: `Felt ${slot}: tomt` })).toBeVisible();
+    }
+};
+
+const cut = async (page, first) => {
+    await page.getByRole('button', { name: `Det første ord holder op efter ${first}`, exact: true }).click();
+    await page.getByRole('button', { name: 'Svar' }).click();
+};
+
+// Everything between the header and the footer is seen at once, and neither lies on top of it.
+const expectAllOnScreen = async page => {
+    for (const part of ['header', 'main', 'footer']) {
+        await expect(page.locator(`.f-screen > ${part}`)).toBeInViewport({ ratio: 1 });
+    }
+    const [header, content, footer] = await Promise.all(
+        ['header', 'main > .f-stack', 'footer'].map(part => page.locator(`.f-screen > ${part}`).boundingBox()));
+    expect(content.y).toBeGreaterThanOrEqual(header.y + header.height);
+    expect(content.y + content.height).toBeLessThanOrEqual(footer.y);
+};
+
+const answer = page => page.getByRole('button', { name: 'Svar' }).click();
+const next = page => page.getByRole('button', { name: 'Næste opgave' }).click();
+
+test('explanation, wrong answer, foundation and back, mastery @touch', async ({ page }) => {
+    await openTasks(page);
+    await expect(page.getByText('Et spørgsmål?')).toBeVisible();
+    // Not everyone reads yet, so a button is a drawing with a name for the screen reader.
+    await expect(page.locator('main .f-btn--icon')).toHaveCount(2);
+    await expect(page.locator('main .f-btn--icon')).toHaveText(['', '']);
+    await page.getByRole('button', { name: 'Se hvordan' }).click();
+    await expect(page.getByRole('img', { name: 'Testfigur' })).toBeVisible();
+    await page.getByRole('button', { name: 'Næste', exact: true }).click();
+    await page.getByRole('button', { name: 'Prøv selv' }).click();
+
+    // Wrong order: a hint, no answer given away, and a step down that leads back to the same task.
+    await place(page, 'båd', 1);
+    await place(page, 'hus', 2);
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ikke endnu. Vink 1.');
+    await page.getByRole('link', { name: 'Gå et skridt ned: Læse ord' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Læse ord');
+    await page.getByRole('link', { name: 'Tilbage til Sammensatte ord' }).click();
+
+    await place(page, 'hus', 1);
+    await place(page, 'båd', 2);
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi 1.');
+    await expect(page.getByRole('img', { name: '1 af 5 rigtige' })).toBeVisible();
+    await next(page);
+
+    for (const first of ['brand', 'is', 'sol']) {
+        await cut(page, first);
+        await next(page);
+    }
+
+    await cut(page, 'sne');
+    await page.getByRole('button', { name: 'Se, hvad du har bygget' }).click();
+    await expect(page.getByRole('status')).toContainText('Nu kan du bygge videre på Sammensatte ord.');
+    await expect(page.getByRole('link', { name: 'Videre til Maskinord' })).toBeVisible();
+
+    await page.goto('/foraeldre');
+    const months = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'];
+    const today = await page.evaluate(() => { const d = new Date(); return [d.getDate(), d.getMonth(), d.getFullYear()]; });
+    await expect(page.locator('section').filter({ has: page.getByRole('heading', { name: 'Mestret' }) }))
+        .toContainText(`${today[0]}. ${months[today[1]]} ${today[2]}`);
+});
+
+test('the child goes back to an answer and makes it again @touch', async ({ page }) => {
+    await openTasks(page);
+    await page.getByRole('button', { name: 'Til opgaven' }).click();
+    const back = page.getByRole('button', { name: 'Tilbage', exact: true });
+    const forward = page.getByRole('button', { name: 'Næste', exact: true });
+    await expect(page.getByRole('button', { name: 'Svar' })).toBeVisible();
+    await expect(back).toHaveCount(0);
+
+    // A wrong answer the child left is there with its tiles, and so is the right one after it.
+    await place(page, 'båd', 1);
+    await place(page, 'hus', 2);
+    await answer(page);
+    await page.getByRole('button', { name: 'Prøv igen' }).click();
+    await page.getByRole('button', { name: 'En anden opgave' }).click();
+    await cut(page, 'brand');
+    await next(page);
+    await expect(page.getByRole('img', { name: '1 af 5 rigtige' })).toBeVisible();
+
+    await back.click();
+    await expect(page.getByRole('button', { name: 'Det første ord holder op efter brand', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await back.click();
+    await expect(page.getByRole('button', { name: 'Felt 1: båd' })).toBeVisible();
+    await expect(back).toHaveCount(0);
+    for (const button of [forward, page.getByRole('button', { name: 'Svar' })]) {
+        await expect(button).toBeInViewport({ ratio: 1 });
+    }
+
+    // Made again, it counts. The answer that was right already does not count twice.
+    await empty(page, 2);
+    await place(page, 'hus', 1);
+    await place(page, 'båd', 2);
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi 1.');
+    await expect(page.getByRole('img', { name: '2 af 5 rigtige' })).toBeVisible();
+    await next(page);
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja.');
+    await expect(page.getByRole('img', { name: '2 af 5 rigtige' })).toBeVisible();
+
+    // The way forward ends at the task the child came from.
+    await next(page);
+    await expect(forward).toHaveCount(0);
+    await cut(page, 'is');
+    await expect(page.getByRole('img', { name: '3 af 5 rigtige' })).toBeVisible();
+});
+
+test('a tile can be dragged to a slot', async ({ page }) => {
+    await openTasks(page);
+    await page.getByRole('button', { name: 'Til opgaven' }).click();
+    for (const [tile, slot] of [['hus', 1], ['båd', 2]]) {
+        const target = await page.getByRole('button', { name: new RegExp(`^Felt ${slot}:`) }).boundingBox();
+        await page.getByRole('button', { name: tile, exact: true }).hover();
+        await page.mouse.down();
+        await page.mouse.move(target.x + 20, target.y + 20, { steps: 5 });
+        await page.mouse.up();
+        await expect(page.getByRole('button', { name: `Felt ${slot}: ${tile}` })).toBeVisible();
+    }
+
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja.');
+});
+
+test('answers with a number or a figure, by choice @touch', async ({ page, context }) => {
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/'))
+        .concat(hashed('modules/forms.ttl', forms), hashed('figures/test.svg', figure));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'forms', files } }));
+    await context.route('**/content/modules/forms.ttl', route => route.fulfill({ body: forms }));
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Hvem er du?' })).toBeVisible();
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: forms')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page);
+    await page.getByRole('link', { name: 'Hvor mange er der? Gange' }).click();
+    await page.getByRole('button', { name: 'Til opgaven' }).click();
+
+    // A wrong number stays, so it can be put right. The pad and a real keyboard both work.
+    const field = page.getByLabel('Dit svar');
+    await expect(page.getByRole('img', { name: 'Testfigur' })).toBeVisible();
+
+    // Every key of the pad is on the screen beside the figure, also on an iPad held sideways.
+    const { width, height } = page.viewportSize();
+    await page.setViewportSize({ width: 1080, height: 810 });
+    for (const digit of '1234567890') {
+        await expect(page.getByRole('button', { name: digit, exact: true })).toBeInViewport({ ratio: 1 });
+    }
+    await page.setViewportSize({ width, height });
+
+    // A long number is shown in groups, all of it, and it stops at nine digits.
+    await field.pressSequentially('1234567890');
+    await expect(field).toHaveValue('123.456.789');
+    expect(await field.evaluate(input => input.scrollWidth <= input.clientWidth)).toBe(true);
+    for (let i = 0; i < 9; i++) {
+        await field.press('Backspace');
+    }
+    await expect(field).toHaveValue('');
+    await page.getByRole('button', { name: '1', exact: true }).click();
+    await page.getByRole('button', { name: '3', exact: true }).click();
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ikke endnu. Vink n1.');
+    await page.getByRole('button', { name: 'Prøv igen' }).click();
+    await expect(field).toHaveValue('13');
+    await page.getByRole('button', { name: 'Slet' }).click();
+    await field.press('2');
+    await field.press('Enter');
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi n1.');
+    await next(page);
+    await expect(page.getByText('Byg et tårn med to klodser')).toBeVisible();
+
+    // The choice is the child's, and it is remembered. Both forms count.
+    await page.getByRole('button', { name: 'Figur' }).click();
+    await expect(page.getByText('Fyld 12 felter.')).toBeVisible();
+    await page.getByRole('button', { name: '2 rækker med 5' }).click();
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Vink g1.');
+    await page.getByRole('button', { name: 'Prøv igen' }).click();
+    const from = await page.getByRole('button', { name: '1 række med 1' }).boundingBox();
+    const to = await page.getByRole('button', { name: '4 rækker med 3' }).boundingBox();
+    await page.mouse.move(from.x + 20, from.y + 20);
+    await page.mouse.down();
+    await page.mouse.move(to.x + 20, to.y + 20, { steps: 8 });
+    await page.mouse.up();
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi g1.');
+    await expect(page.getByRole('img', { name: '2 af 5 rigtige' })).toBeVisible();
+    await page.goto('/');
+    await chooseProfile(page);
+    await page.getByRole('link', { name: 'Hvor mange er der? Gange' }).click();
+    await expect(page.getByRole('button', { name: 'Figur' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('a mirror follows what the child does, and the child makes the image alone @touch', async ({ page, context }) => {
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('modules/mirror.ttl', mirror));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'mirror', files } }));
+    await context.route('**/content/modules/mirror.ttl', route => route.fulfill({ body: mirror }));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: mirror')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page);
+    await page.getByRole('link', { name: 'Hvad gør et spejl? Spejling og symmetri' }).click();
+    const figureCell = (row, column) => page.getByRole('button', { name: `Figur: række ${row}, felt ${column}` });
+    const imageCell = (row, column) => page.getByRole('button', { name: `Spejlbillede: række ${row}, felt ${column}` });
+
+    // In the explanation both sides follow each other.
+    await page.getByRole('button', { name: 'Se hvordan' }).click();
+    await expect(imageCell(1, 3)).toHaveAttribute('aria-pressed', 'true');
+    await figureCell(1, 2).click();
+    await expect(imageCell(1, 2)).toHaveAttribute('aria-pressed', 'true');
+    await imageCell(1, 3).click();
+    await expect(figureCell(1, 1)).toHaveAttribute('aria-pressed', 'false');
+
+    // In a task the figure stays as it is. A copy is wrong, and it stays, so it can be put right.
+    await page.getByRole('button', { name: 'Prøv selv' }).click();
+    await expect(figureCell(1, 1)).toHaveCount(0);
+    for (const [row, column] of [[1, 1], [2, 1], [2, 2]]) {
+        await imageCell(row, column).click();
+    }
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ikke endnu. Vink m1.');
+    await page.getByRole('button', { name: 'Prøv igen' }).click();
+    for (const [row, column] of [[1, 1], [2, 1], [1, 3], [2, 3]]) {
+        await imageCell(row, column).click();
+    }
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi m1.');
+    await next(page);
+
+    // The tallest board fits on an iPad held sideways, with the button beside it.
+    const { width, height } = page.viewportSize();
+    await page.setViewportSize({ width: 1080, height: 810 });
+    await expect(imageCell(4, 5)).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('button', { name: 'Svar', exact: true })).toBeInViewport({ ratio: 1 });
+    await page.setViewportSize({ width, height });
+    for (const [row, column] of [[1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [2, 1], [3, 1], [4, 1]]) {
+        await imageCell(row, column).click();
+    }
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi m2.');
+    await expect(page.getByRole('img', { name: '2 af 5 rigtige' })).toBeVisible();
+});
+
+test('the child turns up the size of the numbers, and it is remembered @touch', async ({ page, context }) => {
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('modules/sizes.ttl', sizes));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'sizes', files } }));
+    await context.route('**/content/modules/sizes.ttl', route => route.fulfill({ body: sizes }));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: sizes')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    const open = async () => {
+        await chooseProfile(page);
+        await page.getByRole('link', { name: 'Hvor mange i alt? Plus' }).click();
+    };
+    const numbers = async () => (await page.getByText(/^(Hvad er|Læg) /).innerText()).match(/\d+/g).map(Number);
+    const write = async number => {
+        await page.getByLabel('Dit svar').pressSequentially(`${number}`);
+        await answer(page);
+    };
+    const size = page.getByRole('group', { name: 'Talstørrelse' });
+
+    await open();
+    await page.getByRole('button', { name: 'Til opgaven' }).click();
+    await expect(size).toContainText('Tal op til 10');
+    await expect(size.getByRole('button', { name: 'Mindre tal' })).toBeDisabled();
+    const [a, b] = await numbers();
+    expect(a + b).toBeLessThanOrEqual(10);
+
+    // The same calculation stays after a wrong answer.
+    await write(99);
+    await expect(page.getByRole('status').last()).toContainText(`Ikke endnu. Start med ${a}.`);
+    await page.getByRole('button', { name: 'Prøv igen' }).click();
+    expect(await numbers()).toEqual([a, b]);
+
+    await size.getByRole('button', { name: 'Større tal' }).click();
+    await size.getByRole('button', { name: 'Større tal' }).click();
+    await expect(size).toContainText('Tal op til 2000');
+    await expect(size.getByRole('button', { name: 'Større tal' })).toBeDisabled();
+    for (let solved = 1; solved <= 5; solved++) {
+        const [c, d] = await numbers();
+        expect(c + d).toBeGreaterThan(50);
+        expect(c + d).toBeLessThanOrEqual(2000);
+        await write(c + d);
+        await expect(page.getByRole('status').last()).toContainText(`Ja. ${c} + ${d} = ${c + d}.`);
+        await expect(page.getByRole('img', { name: `${solved} af 5 rigtige` })).toBeVisible();
+        if (solved < 5) {
+            await next(page);
+        }
+    }
+
+    // It never runs out, and the size is there the next time.
+    await page.getByRole('button', { name: 'Se, hvad du har bygget' }).click();
+    await page.getByRole('button', { name: 'En opgave til' }).click();
+    await expect(page.getByLabel('Dit svar')).toBeVisible();
+    await page.goto('/');
+    await chooseProfile(page);
+    await page.getByRole('link', { name: 'Matematik', exact: true }).click();
+    await page.getByRole('link', { name: 'Hvor mange i alt? Plus' }).click();
+    await expect(size).toContainText('Tal op til 2000');
+});
+
+test('Enter goes on without the mouse, and home leads on from what the child mastered', async ({ page, context }) => {
+    const minus = `@prefix f: <https://example.org/fundament#> .
+f:modul-minus a f:Module ; f:teaches f:minus ; f:question "Hvor mange er tilbage?"@da ;
+  f:steps ( [ f:text "Træk fra."@da ] ) ; f:sizes ( 10 ) ; f:templates ( f:m1 ) .
+f:m1 a f:CalculationTemplate ; f:exercises f:minus ; f:calculation "{a} + {b}" ;
+  f:prompt "Hvad er {stykke}?"@da ; f:hint "Start med {a}."@da ; f:because "{stykke} = {svar}."@da .
+`;
+    // The mirror lies lower than minus, so only where the child left off can put minus first.
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/'))
+        .concat(hashed('modules/sizes.ttl', sizes), hashed('modules/mirror.ttl', mirror), hashed('modules/minus.ttl', minus));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'onward', files } }));
+    await context.route('**/content/modules/sizes.ttl', route => route.fulfill({ body: sizes }));
+    await context.route('**/content/modules/mirror.ttl', route => route.fulfill({ body: mirror }));
+    await context.route('**/content/modules/minus.ttl', route => route.fulfill({ body: minus }));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: onward')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page);
+    await page.evaluate(() => Blazor.navigateTo('modul/plus'));
+    await page.getByRole('button', { name: 'Til opgaven' }).click();
+
+    for (let right = 1; right <= 5; right++) {
+        const [a, b] = (await page.getByText(/^(Hvad er|Læg) /).innerText()).match(/\d+/g).map(Number);
+        await expect(page.getByLabel('Dit svar')).toBeFocused();
+        await page.keyboard.type(`${a + b}`);
+        await page.keyboard.press('Enter');
+        await expect(page.getByRole('img', { name: `${right} af 5 rigtige` })).toBeVisible();
+        await expect(page.getByRole('button', { name: right < 5 ? 'Næste opgave' : 'Se, hvad du har bygget' })).toBeFocused();
+        await page.keyboard.press('Enter');
+    }
+
+    const onward = page.getByRole('link', { name: 'Videre til Minus' });
+    await expect(onward).toBeFocused();
+    await page.getByRole('link', { name: 'Hjem', exact: true }).click();
+    await expect(page.locator('.app-onward .app-module a')).toHaveAttribute('href', 'modul/minus');
+});
+
+test('the child chooses an animal and a shape for their own door @touch', async ({ page }) => {
+    await chooseProfile(page);
+    await page.getByRole('link', { name: 'Vælg dit dyr' }).click();
+    await page.getByRole('button', { name: 'Løve' }).click();
+    await page.getByRole('button', { name: 'Rød bue' }).click();
+    await page.getByRole('link', { name: 'Færdig' }).click();
+    await page.reload();
+
+    // It is kept on the device, and it is how the child finds alone without reading.
+    const door = page.getByRole('button', { name: 'Profil 1' });
+    await expect(door).toHaveClass(/f-who--language/);
+    await expect(door.locator('use')).toHaveAttribute('href', '#tree-lion');
+});
+
+test('a press that rests on a button asks for its name and does not press it', async ({ page }) => {
+    await openTasks(page);
+    const explain = page.getByRole('button', { name: 'Se hvordan' });
+    const box = await explain.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.waitForTimeout(800);
+    await page.mouse.up();
+    await expect(explain).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Næste', exact: true })).toBeHidden();
+
+    await explain.click();
+    await expect(page.getByRole('button', { name: 'Næste', exact: true })).toBeVisible();
+});
+
+test('gears stand still until the prediction is right @touch', async ({ page, context }) => {
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('modules/forms.ttl', forms));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'gears', files } }));
+    await context.route('**/content/modules/forms.ttl', route => route.fulfill({ body: forms }));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: gears')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page);
+    await page.getByRole('link', { name: 'Find et mål' }).click();
+    await page.getByRole('button', { name: 'Hvem drejer hvem?' }).click();
+    await page.getByRole('link', { name: /^Tandhjul/ }).click();
+    await page.getByRole('link', { name: 'Gå i gang' }).click();
+    await page.getByRole('button', { name: 'Til opgaven' }).click();
+
+    const gear = n => page.getByRole('button', { name: new RegExp(`^Hjul ${n},`) });
+    for (const n of [2, 3, 4, 5]) {
+        await gear(n).click();
+    }
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ikke endnu. Vink h1.');
+    await expect(page.locator('.turn[style*=rotate]')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Prøv igen' }).click();
+    await gear(2).click();
+    await gear(4).press('Enter');
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi h1.');
+    await expect(page.locator('.turn[style*=rotate]')).toHaveCount(5);
+});
+
+test('words are read and put at their pictures, from the ground under all subjects @touch', async ({ page, context, isMobile }) => {
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/'))
+        .concat(hashed('modules/match.ttl', match), hashed('figures/test.svg', figure));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'match', files } }));
+    await context.route('**/content/modules/match.ttl', route => route.fulfill({ body: match }));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: match')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page);
+    await page.getByRole('link', { name: 'Alle fag' }).click();
+    await page.getByRole('link', { name: 'Testgrund' }).click();
+    await page.getByRole('link', { name: /Testlæsning$/ }).click();
+    await page.getByRole('button', { name: 'Til opgaven' }).click();
+    await expect(page.getByRole('img', { name: 'Testfigur' })).toHaveCount(4);
+    if (isMobile) {
+        await expectAllOnScreen(page);
+    }
+
+    await place(page, 'mus', 1);
+    await place(page, 'sol', 2);
+    await place(page, 'is', 3);
+    await expect(page.getByRole('button', { name: 'Svar' })).toHaveAttribute('aria-disabled', 'true');
+    await place(page, 'ko', 4);
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ikke endnu. Vink m1.');
+    await page.getByRole('button', { name: 'Prøv igen' }).click();
+    await expect(page.getByRole('button', { name: 'Felt 1: mus' })).toBeVisible();
+    await empty(page, 4);
+
+    if (isMobile) {
+        await place(page, 'sol', 1);
+    } else {
+        const from = await page.getByRole('button', { name: 'sol', exact: true }).boundingBox();
+        const to = await page.getByRole('button', { name: 'Felt 1: tomt' }).boundingBox();
+        await page.mouse.move(from.x + 20, from.y + 20);
+        await page.mouse.down();
+        await page.mouse.move(to.x + 20, to.y + 20, { steps: 5 });
+        await page.mouse.up();
+        await expect(page.getByRole('button', { name: 'Felt 1: sol' })).toBeVisible();
+    }
+    await place(page, 'mus', 2);
+    await place(page, 'is', 3);
+    await place(page, 'ko', 4);
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi m1.');
+    if (isMobile) {
+        await expectAllOnScreen(page);
+    }
+});
+
+test('a word goes into the gap of each sentence @touch', async ({ page, context, isMobile }) => {
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/'))
+        .concat(hashed('modules/fill.ttl', fill), hashed('figures/test.svg', figure));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'fill', files } }));
+    await context.route('**/content/modules/fill.ttl', route => route.fulfill({ body: fill }));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: fill')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page);
+    await openConcept(page, 'Sprog', /^Testsætning/);
+    await page.getByRole('link', { name: 'Gå i gang' }).click();
+    await page.getByRole('button', { name: 'Til opgaven' }).click();
+    await expect(page.locator('.app-slot').first()).toHaveText(/Det\s+en ko\./);
+    if (isMobile) {
+        await expectAllOnScreen(page);
+    }
+
+    await place(page, 'og', 1);
+    await place(page, 'er', 2);
+    await expect(page.getByRole('button', { name: 'Svar' })).toHaveAttribute('aria-disabled', 'true');
+    await place(page, 'jeg', 3);
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ikke endnu. Vink s1.');
+    await page.getByRole('button', { name: 'Prøv igen' }).click();
+    await expect(page.getByRole('button', { name: 'Felt 2: er' })).toBeVisible();
+    await empty(page, 3);
+
+    await place(page, 'er', 1);
+    await place(page, 'og', 2);
+    await place(page, 'jeg', 3);
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi s1.');
+});
+
+test('cards are sorted into boxes by tapping and dragging @touch', async ({ page, isMobile }) => {
+    await page.goto('/');
+    await chooseProfile(page);
+    await openConcept(page, 'Matematik', /^Tælle,/);
+    await page.getByRole('link', { name: 'Gå i gang' }).click();
+    await page.getByRole('button', { name: 'Til opgaven' }).click();
+    const card = name => page.getByRole('button', { name, exact: true });
+    const box = name => page.getByRole('group', { name });
+
+    for (const [name, group] of [['and', 'Fugle'], ['ugle', 'Fugle'], ['ko', 'Fugle']]) {
+        await card(name).click();
+        await page.getByRole('button', { name: `Læg i ${group}` }).click();
+        await expect(box(group).getByRole('button', { name, exact: true })).toBeVisible();
+    }
+
+    // Not ready until every card lies somewhere, and a card can be moved from one box to another.
+    await expect(page.getByRole('button', { name: 'Svar' })).toHaveAttribute('aria-disabled', 'true');
+    await card('hund').click();
+    await page.getByRole('button', { name: 'Læg i Pattedyr' }).click();
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ikke endnu. Vink s1.');
+    await page.getByRole('button', { name: 'Prøv igen' }).click();
+    await expect(box('Fugle').getByRole('button', { name: 'ko', exact: true })).toBeVisible();
+
+    for (const [name, group] of [['and', 'Pattedyr'], ['ugle', 'Fugle'], ['ko', 'Pattedyr'], ['hund', 'Pattedyr'], ['and', 'Fugle']]) {
+        if (isMobile) {
+            await card(name).click();
+            await box(group).click({ position: { x: 12, y: 12 } });
+        } else {
+            const target = await box(group).boundingBox();
+            await card(name).hover();
+            await page.mouse.down();
+            await page.mouse.move(target.x + 30, target.y + 30, { steps: 5 });
+            await page.mouse.up();
+        }
+
+        await expect(box(group).getByRole('button', { name, exact: true })).toBeVisible();
+    }
+
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi s1.');
+});
+
+test('answers survive a reload, export and import', async ({ page, browser }) => {
+    await openTasks(page);
+    await page.getByRole('button', { name: 'Til opgaven' }).click();
+    await place(page, 'hus', 1);
+    await place(page, 'båd', 2);
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja.');
+
+    await page.goto('/foraeldre');
+    await expect(page.getByRole('img', { name: '1 af 5 rigtige' })).toBeVisible();
+    await page.getByLabel('Navn på denne enhed').fill('Testnavn');
+    await page.getByLabel('Navn på denne enhed').blur();
+    await expect(page.getByRole('button', { name: 'Testnavn' })).toBeVisible();
+    await page.getByRole('link', { name: 'Backup' }).click();
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Gem fil' }).click();
+    const file = await (await download).path();
+    const exported = await readFile(file, 'utf8');
+    expect(exported).toContain('hus+båd');
+    expect(exported).toContain('Testnavn');
+
+    // Another device: its own storage, empty until the file is imported. Twice does no harm.
+    const other = await (await browser.newContext()).newPage();
+    await other.goto('http://localhost:5080/foraeldre/backup');
+    for (const message of ['Testnavn er kommet med, og 1 nye hændelser er lagt til.', 'Alt i filen var her allerede.']) {
+        await other.getByLabel('Vælg fil').setInputFiles({ name: 'f.ttl', mimeType: 'text/turtle', buffer: Buffer.from(exported) });
+        await expect(other.getByRole('status')).toHaveText(message);
+    }
+    await other.getByLabel('Vælg fil').setInputFiles({ name: 'x.ttl', mimeType: 'text/turtle', buffer: Buffer.from('not turtle') });
+    await expect(other.getByRole('status')).toContainText('Intet er ændret.');
+    await other.getByRole('link', { name: 'Overblik' }).click();
+    await expect(other.getByRole('img', { name: '1 af 5 rigtige' })).toBeVisible();
+});
+
+test('start level and goal shape the map @touch', async ({ page }) => {
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await page.getByRole('button', { name: 'Tilføj profil' }).click();
+    await page.getByRole('link', { name: 'Startniveau' }).click();
+    await expect(page.getByRole('button', { name: 'Profil 2' })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByText('Fag uden opgaver endnu').click();
+    const ladder = page.getByRole('region', { name: 'Matematik' });
+    await expect(ladder.getByRole('button', { name: /^Tal og former/ })).toHaveAttribute('aria-pressed', 'true');
+    await ladder.getByRole('button', { name: /^Talområder og forhold/ }).click();
+    await expect(ladder.getByRole('button', { pressed: true })).toHaveText(/^Talområder og forhold/);
+
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page, 'Profil 2');
+    await page.getByRole('link', { name: 'Find et mål' }).click();
+    await page.getByRole('link', { name: 'Find selv et mål på kortet' }).click();
+    await page.getByRole('link', { name: 'Fysik', exact: true }).click();
+    await page.getByRole('button', { name: /^Sammenhænge, Kræfter og maskiner/ }).click();
+    await page.getByRole('link', { name: /^Udveksling/ }).click();
+    await page.getByRole('button', { name: 'Vælg som mål' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Vejen til Udveksling');
+    await expect(page.getByRole('link', { name: 'Dele, kendt' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Udveksling, på tegnebrættet, dit mål' })).toBeVisible();
+    await page.getByRole('link', { name: 'Hjem' }).click();
+    await expect(page.getByRole('link', { name: 'Næste sten på vejen: Sammensatte ord' })).toBeVisible();
+});
+
+const profiles = page => page.locator('.f-who');
+
+test('there is one profile until the parents add another @touch', async ({ page }) => {
+    await expect(profiles(page)).toHaveText(['Profil 1']);
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await page.getByRole('button', { name: 'Tilføj profil' }).click();
+    await expect(page.getByRole('status')).toContainText('Profil 2 er tilføjet.');
+    await page.getByLabel('Navn på denne enhed').fill('Testnavn');
+    await page.getByLabel('Navn på denne enhed').blur();
+    await page.getByRole('button', { name: 'Tilføj profil' }).click();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await expect(profiles(page)).toHaveText(['Profil 1', 'Testnavn', 'Profil 3']);
+    await page.reload();
+    await expect(profiles(page)).toHaveText(['Profil 1', 'Testnavn', 'Profil 3']);
+});
+
+// The app until 2026-12-23: a profile was only a number, and so was everything kept about it.
+const numbered = (number, id, device) => `@prefix f: <https://example.org/fundament#> .
+    <urn:uuid:00000000-0000-0000-0000-00000000000${id}> a f:GoalChosen ; f:profile f:profil-${number} ; f:device "${device}" ;
+        f:at "2026-12-22T12:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ; f:concept f:gange .`;
+
+const importFile = async (page, body) => {
+    await page.goto('/foraeldre/backup');
+    await page.getByLabel('Vælg fil').setInputFiles({ name: 'f.ttl', mimeType: 'text/turtle', buffer: Buffer.from(body) });
+    await expect(page.getByRole('status')).toBeVisible();
+};
+
+for (const list of [null, 'profil-1;profil-3']) {
+    test(`a device with numbered profiles keeps those in use, ${list ? 'listed' : 'unlisted'}`, async ({ page }) => {
+        await expect(profiles(page)).toHaveText(['Profil 1']);
+        await page.evaluate(list => {
+            localStorage.removeItem('fundament.profiles');
+            if (list) {
+                localStorage.setItem('fundament.profiles', list);
+            }
+            localStorage.setItem('fundament.name.profil-1', 'Testnavn');
+            localStorage.setItem('fundament.name.profil-3', 'Prøvenavn');
+            localStorage.setItem('fundament.mark.profil-3', 'owl;math');
+            localStorage.setItem('fundament.age.profil-3', '8');
+        }, list);
+        for (let i = 0; i < 2; i++) {
+            await page.reload();
+            await expect(profiles(page)).toHaveText(['Testnavn', 'Prøvenavn']);
+            await expect(profiles(page).nth(1).locator('use')).toHaveAttribute('href', '#tree-owl');
+        }
+        await page.getByRole('link', { name: 'Forældre' }).click();
+        await page.getByRole('button', { name: 'Prøvenavn' }).click();
+        await expect(page.getByLabel('Alder på denne enhed')).toHaveValue('8');
+        expect(await page.evaluate(() => localStorage.getItem('fundament.profiles'))).not.toMatch(/profil-\d(;|$)/);
+    });
+}
+
+test('a backup brings its profile in beside the others', async ({ page }) => {
+    // The child here has a name, so the profile is in use. Both children were number 1 on their own device.
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await page.getByLabel('Navn på denne enhed').fill('Testnavn');
+    await page.getByLabel('Navn på denne enhed').blur();
+    await expect(page.getByRole('button', { name: 'Testnavn' })).toBeVisible();
+    await importFile(page, numbered(1, 1, 'ipad-b'));
+    await expect(page.getByRole('status')).toHaveText('Profil 2 er kommet med, og 1 nye hændelser er lagt til.');
+    await importFile(page, numbered(1, 1, 'ipad-b'));
+    await expect(page.getByRole('status')).toHaveText('Alt i filen var her allerede.');
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await expect(profiles(page)).toHaveText(['Testnavn', 'Profil 2']);
+});
+
+test('a new device takes over the profile of a backup, with its animal', async ({ page, browser }) => {
+    await importFile(page, numbered(1, 1, 'ipad-b'));
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await expect(profiles(page)).toHaveText(['Profil 1']);
+    await page.evaluate(() => localStorage.setItem(`fundament.mark.${localStorage.getItem('fundament.profiles')}`, 'owl;physics'));
+    await page.reload(); // The app of 2026-12-23 kept the child's animal as a setting. It becomes an event at the start.
+    await expect(profiles(page)).toHaveClass(/f-who--physics/);
+    await page.goto('/foraeldre');
+    await page.getByLabel('Navn på denne enhed').fill('Testnavn');
+    await page.getByLabel('Alder på denne enhed').fill('8');
+    await page.getByLabel('Alder på denne enhed').blur();
+    await expect(page.getByText('Emner med en højere aldersgrænse er skjult.')).toBeVisible();
+    await page.getByRole('link', { name: 'Backup' }).click();
+    const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Gem fil' }).click()]);
+    const exported = await readFile(await download.path(), 'utf8');
+
+    const other = await (await browser.newContext()).newPage();
+    await other.goto('http://localhost:5080/foraeldre/backup');
+    await other.getByLabel('Vælg fil').setInputFiles({ name: 'f.ttl', mimeType: 'text/turtle', buffer: Buffer.from(exported) });
+    await expect(other.getByRole('status')).toHaveText('Testnavn er kommet med, og 2 nye hændelser er lagt til.');
+    await other.getByRole('link', { name: 'Overblik' }).click();
+    await expect(other.getByLabel('Alder på denne enhed')).toHaveValue('8');
+    await other.getByRole('link', { name: 'Luk' }).click();
+    await expect(profiles(other)).toHaveText(['Testnavn']);
+    await expect(profiles(other)).toHaveClass(/f-who--physics/);
+});
+
+test('concepts chosen one by one before the ladders are kept', async ({ page }) => {
+    const old = `@prefix f: <https://example.org/fundament#> .
+        <urn:uuid:00000000-0000-0000-0000-000000000001> a f:StartLevelSet ; f:profile f:profil-1 ; f:device "pi" ;
+            f:at "2026-12-22T12:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> ; f:concept f:gange .`;
+    await page.goto('/foraeldre/backup');
+    await page.getByLabel('Vælg fil').setInputFiles({ name: 'f.ttl', mimeType: 'text/turtle', buffer: Buffer.from(old) });
+    await expect(page.getByRole('status')).toBeVisible();
+
+    await page.getByRole('link', { name: 'Startniveau' }).click();
+    const ladder = page.getByRole('region', { name: 'Matematik' });
+    await expect(ladder).toContainText('Valgt tidligere og stadig kendt: Gange.');
+    await expect(ladder.getByRole('button', { pressed: true })).toHaveCount(0);
+    await ladder.getByRole('button', { name: /^Regnearter/ }).click();
+    await expect(ladder.getByRole('button', { pressed: true })).toHaveText(/^Regnearter/);
+    await expect(ladder).toContainText('Valgt tidligere og stadig kendt: Gange.');
+});
+
+test('a question can be the goal, and the parents see where the child is stuck', async ({ page }) => {
+    await chooseProfile(page);
+    await page.getByRole('link', { name: 'Find et mål' }).click();
+    await page.getByRole('button', { name: 'Et spørgsmål?' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Vejen til Sammensatte ord');
+    await page.getByRole('link', { name: 'Hjem' }).click();
+    await page.getByRole('link', { name: /^Et spørgsmål\?/ }).click();
+    await page.getByRole('button', { name: 'Til opgaven' }).click();
+    for (let i = 0; i < 5; i++) {
+        await place(page, 'båd', 1);
+        await place(page, 'hus', 2);
+        await answer(page);
+        await page.getByRole('button', { name: 'Prøv igen' }).click();
+        await empty(page, 2);
+    }
+
+    await page.goto('/foraeldre');
+    await expect(page.locator('section').filter({ hasText: 'Sidder måske fast' }))
+        .toContainText('5 forkerte i træk på Sammensatte ord. De sidste to: »Byg t1.« blev til »båd+hus«');
+});
+
+test('a second window is told that the app is already open', async ({ page, context }) => {
+    await expect(page.getByRole('heading', { name: 'Hvem er du?' })).toBeVisible();
+    const second = await context.newPage();
+    await second.goto('/');
+    await expect(second.getByRole('alert')).toContainText('Fundament er allerede åbent');
+    await page.close();
+    await second.getByRole('button', { name: 'Prøv igen' }).click();
+    await expect(second.getByRole('heading', { name: 'Hvem er du?' })).toBeVisible();
+});
+
+test('a heavy concept is gone until the parents set an age', async ({ page }) => {
+    const heavy = page.getByRole('link', { name: /tungt|tunge/i });
+    const openReading = async () => {
+        await chooseProfile(page);
+        await openConcept(page, 'Sprog', /^Sammensatte ord/);
+        await page.getByRole('link', { name: /^Læse ord/ }).click();
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText('Læse ord');
+        await page.getByRole('button', { name: /på tegnebrættet$/ }).click();
+    };
+
+    await openReading();
+    await expect(page.getByRole('link', { name: /^Sammensatte ord/ })).toBeVisible();
+    await expect(heavy).toHaveCount(0);
+
+    await page.goto('/foraeldre');
+    const field = page.getByLabel('Alder på denne enhed');
+    await field.fill('13');
+    await field.blur();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await openReading();
+    await expect(heavy).toHaveCount(1);
+});
+
+test('the animals: from a picture, down to the branch, and out to a species @touch', async ({ page }) => {
+    const here = page.getByRole('region', { name: 'Her er du' });
+    await chooseProfile(page);
+    await page.getByRole('link', { name: 'Dyrenes stamtræ' }).click();
+    await page.getByRole('link', { name: 'Løve' }).click();
+    await expect(here).toContainText('Panthera leo');
+    await expect(page.getByRole('link', { name: 'Tiger' })).toBeVisible();
+
+    await page.getByRole('contentinfo').getByRole('link', { name: 'Pattedyr' }).click();
+    await expect(here).toContainText('3 arter');
+    await page.getByRole('link', { name: 'Muridae' }).click();
+    await page.getByRole('link', { name: 'Mus' }).click();
+    await page.getByRole('link', { name: 'Mus musculus' }).click();
+    await expect(here).toContainText('Mus musculus');
+
+    await page.getByRole('link', { name: 'Alle dyr' }).click();
+    await page.getByLabel('Find et dyr').fill('tig');
+    await page.getByRole('link', { name: 'Tiger' }).click();
+    await expect(here).toContainText('Panthera tigris');
+    await page.goBack();
+    await page.getByRole('link', { name: 'Hele træet' }).click();
+    await expect(here).toContainText('Forskerne er uenige.');
+});
+
+test('the periodic table: turn up the heat and see what melts and boils @touch', async ({ page, context }) => {
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('elements/elements.table', elements));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'elements', files } }));
+    await context.route('**/content/elements/elements.table', route => route.fulfill({ body: elements }));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: elements')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page);
+    await page.getByRole('link', { name: 'Det periodiske system' }).click();
+    const chosen = page.getByRole('region', { name: 'Det valgte stof' });
+    await expect(chosen).toContainText('Vand');
+    await expect(chosen.getByRole('status')).toHaveText('Flydende');
+
+    // Both arrows stop where something changes, and show what it was.
+    await page.getByRole('button', { name: 'Koldere, til det næste stof skifter' }).click();
+    await expect(chosen.getByRole('status')).toHaveText('Fast');
+    await page.getByRole('button', { name: 'Koldere, til det næste stof skifter' }).click();
+    await expect(chosen).toContainText('Kviksølv');
+    await expect(page.getByRole('button', { name: 'Kviksølv: fast' })).toBeVisible();
+    await page.getByRole('button', { name: '100° Vand koger' }).click();
+    await expect(page.getByRole('button', { name: 'Vand: gas' })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Jern: fast' }).click();
+    await page.getByRole('button', { name: 'Smelter 1538°' }).click();
+    await expect(chosen.getByRole('status')).toHaveText('Flydende');
+    await page.getByLabel('Temperatur').press('End');
+    await expect(page.getByRole('button', { name: 'Jern: gas' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Koger 2861°' })).toBeInViewport({ ratio: 1 });
+});
+
+test('a concept about animals leads into the tree', async ({ page }) => {
+    await chooseProfile(page);
+    await page.getByRole('link', { name: 'Alle fag' }).click();
+    await page.getByRole('link', { name: 'Biologi', exact: true }).click();
+    await page.getByRole('button', { name: /^Se og sortere, Natur og økosystemer/ }).click();
+    await page.getByRole('link', { name: /^Dyregrupper/ }).click();
+    await page.getByRole('link', { name: 'Dyrenes stamtræ' }).click();
+    await expect(page.getByRole('heading', { name: 'Pattedyr' })).toBeVisible();
+});
+
+test('what is ready comes first, and home is always one step away @touch', async ({ page }) => {
+    await chooseProfile(page);
+    const home = page.getByRole('link', { name: 'Hjem', exact: true });
+    const subjects = page.getByRole('navigation', { name: 'Fag' });
+
+    // Only subjects with something to do are on the home screen. The others are on the page with all of them.
+    await expect(subjects.getByRole('link').locator('span')).toHaveText(['Dansk', 'Matematik', 'Alle fag']);
+    await subjects.getByRole('link', { name: 'Dansk' }).click();
+    await expect(page.getByRole('heading', { name: 'Begynd her' })).toBeVisible();
+    await page.getByRole('link', { name: 'Et spørgsmål? Sammensatte ord' }).click();
+    await expect(page.getByRole('button', { name: 'Se hvordan' })).toBeVisible();
+    await page.getByRole('link', { name: 'Se på kortet' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sammensatte ord');
+    await home.click();
+
+    // The die never lands on a concept without a module.
+    await page.getByRole('link', { name: 'Alle fag' }).click();
+    await page.getByRole('button', { name: 'Vis mig noget nyt' }).click();
+    await expect(page.getByRole('button', { name: 'Til opgaven' })).toBeVisible();
+    await home.click();
+
+    for (const path of ['maal', 'fag', 'fag/Sprog', 'fag/Sprog/kort', 'koncept/plus', 'modul/taelle', 'dyr', 'stamtrae', 'mit-trae']) {
+        await page.evaluate(to => Blazor.navigateTo(to), path);
+        await expect(page).toHaveURL(new RegExp(`/${path}$`));
+        await expect(home).toBeInViewport({ ratio: 1 });
+    }
+});
+
+test('puts a number on a line and tiles in order @touch', async ({ page, context }) => {
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('modules/line.ttl', line));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'line', files } }));
+    await context.route('**/content/modules/line.ttl', route => route.fulfill({ body: line }));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: line')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page);
+    await page.getByRole('link', { name: 'Hvor bor tallene? Tallinjen' }).click();
+    await page.getByRole('button', { name: 'Til opgaven' }).click();
+
+    // A wrong place stays, so it can be put right with the arrows. The ends say their number, the rest do not.
+    await expect(page.getByRole('button', { name: 'Stregen ved 100' })).toBeVisible();
+    const tick = number => page.getByRole('button', { name: `Streg ${number}`, exact: true });
+    await tick(14).click();
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ikke endnu. Vink l1.');
+    await page.getByRole('button', { name: 'Prøv igen' }).click();
+    await expect(tick(14)).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'En streg til højre' }).click();
+    await expect(tick(15)).toHaveAttribute('aria-pressed', 'true');
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi l1.');
+    await next(page);
+
+    for (const [slot, tile] of ['8', '19', '80', '91'].entries()) {
+        await place(page, tile, slot + 1);
+    }
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi o1.');
+    await next(page);
+
+    // A long text is never cut off in its slot.
+    for (const [slot, tile] of ['ti', 'ti gange ti', 'ti gange ti gange ti', 'ti gange ti gange ti gange ti'].entries()) {
+        await place(page, tile, slot + 1);
+    }
+    for (const slot of await page.locator('.f-slot').all()) {
+        expect(await slot.evaluate(e => e.scrollHeight <= e.clientHeight + 1 && e.scrollWidth <= e.clientWidth)).toBe(true);
+    }
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi o2.');
+});
+
+test('the tree begins at the top, and what the child masters lights the way down @touch', async ({ page, context }) => {
+    const tasks = { taelle: 5, plus: 1, minus: 1, gange: 1 };
+    const body = Object.entries(tasks).map(([id, count]) => {
+        const ids = Array.from({ length: count }, (_, i) => `f:${id}-${i + 1}`);
+        return `f:modul-${id} a f:Module ; f:teaches f:${id} ; f:question "Hvad er ${id}?"@da ;
+  f:steps ( [ f:text "Se her."@da ] ) ; f:tasks ( ${ids.join(' ')} ) .
+${ids.map(task => `${task} a f:NumberTask ; f:exercises f:${id} ; f:prompt "Skriv 3."@da ; f:answer 3 ; f:hint "3"@da ; f:because "3"@da .`).join('\n')}`;
+    }).join('\n');
+    const modules = `@prefix f: <https://example.org/fundament#> .\n${body}`;
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('modules/steps.ttl', modules));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'tree', files } }));
+    await context.route('**/content/modules/steps.ttl', route => route.fulfill({ body: modules }));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: tree')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page);
+    await page.getByRole('link', { name: 'Mit træ' }).click();
+
+    const tile = (name, state) => page.locator('.app-canvas').getByRole('button', { name: `${name}, ${state}` });
+    const chosen = page.getByRole('complementary');
+    await expect(tile('Tælle', 'åben')).toHaveAttribute('aria-pressed', 'true');
+    const [start, next, last] = await Promise.all([tile('Tælle', 'åben'), tile('Plus', 'står på noget nyt'), tile('Minus', 'står på noget nyt')].map(t => t.boundingBox()));
+    expect(start.y + start.height).toBeLessThan(next.y);
+    expect(next.y + next.height).toBeLessThan(last.y);
+
+    // A module further down tells what comes first, and that leads back up.
+    await tile('Minus', 'står på noget nyt').click();
+    await expect(chosen.getByText('Hvad er minus?')).toBeVisible();
+    await chosen.getByRole('button', { name: /^Plus,/ }).click();
+    await chosen.getByRole('button', { name: /^Tælle,/ }).click();
+    await expect(tile('Tælle', 'åben')).toBeInViewport({ ratio: 0.9 });
+
+    await page.getByRole('button', { name: 'Hele træet' }).click();
+    for (const each of await page.locator('.app-skill').all()) {
+        await expect(each).toBeInViewport({ ratio: 1 });
+    }
+
+    await chosen.getByRole('link', { name: 'Gå i gang' }).click();
+    await page.getByRole('button', { name: 'Til opgaven' }).click();
+    for (let right = 1; right <= 5; right++) {
+        await page.getByLabel('Dit svar').pressSequentially('3');
+        await answer(page);
+        await page.getByRole('button', { name: right < 5 ? 'Næste opgave' : 'Se, hvad du har bygget' }).click();
+    }
+    await page.getByRole('link', { name: 'Hjem', exact: true }).click();
+    await page.getByRole('link', { name: 'Mit træ' }).click();
+    await expect(tile('Tælle', 'mestret')).toBeVisible();
+    await expect(tile('Plus', 'åben')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('a mouse drags the tree without choosing what it lets go over', async ({ page }) => {
+    await page.setViewportSize({ width: 700, height: 500 });
+    const files = manifest.files.filter(f => /^(curriculum|modules)\//.test(f.path) || (f.path.startsWith('figures/') && !(f.path in tree)));
+    await page.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'all', files } }));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: all')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page);
+    await page.getByRole('link', { name: 'Mit træ' }).click();
+    const canvas = page.locator('.app-canvas');
+    await page.locator('#trae-taelle').click();
+    await expect(page.locator('#trae-taelle')).toBeInViewport({ ratio: 0.9 });
+    await page.waitForTimeout(600); // The tree glides into place.
+    const [before, box] = [await canvas.evaluate(c => c.scrollLeft), await page.locator('#trae-taelle').boundingBox()];
+    await page.mouse.move(box.x + 60, box.y + 40);
+    await page.mouse.down();
+    await page.mouse.move(box.x - 40, box.y + 40, { steps: 4 });
+    await page.mouse.up();
+    expect(await canvas.evaluate(c => c.scrollLeft)).toBe(before + 100);
+    await expect(page.locator('#trae-taelle')).toHaveAttribute('aria-pressed', 'true');
+});

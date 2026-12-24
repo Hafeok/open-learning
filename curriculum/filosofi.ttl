@@ -1,0 +1,198 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kilde til grafen for Filosofi. Se 08-fag.md.
+# gradeBand 3/6/9 = cirka efter hvilket klassetrin. Mangler den, ligger konceptet uden for skolens mål.
+# requires = kan ikke forstås uden. related = hænger sammen, men er ikke et krav.
+
+f:filosofi-stage-0 a f:Stage ; f:label "Undre sig"@da ; f:order 0 .
+f:filosofi-stage-1 a f:Stage ; f:label "Tænke sammen"@da ; f:order 1 .
+f:filosofi-stage-2 a f:Stage ; f:label "Tænke skarpt"@da ; f:order 2 .
+f:filosofi-stage-3 a f:Stage ; f:label "Store tanker"@da ; f:order 3 .
+f:filosofi-stage-4 a f:Stage ; f:label "De svære spørgsmål"@da ; f:order 4 .
+f:filosofi-strand-tanke a f:Strand ; f:label "Tænke klart"@da .
+f:filosofi-strand-viden a f:Strand ; f:label "Hvad kan vi vide?"@da .
+f:filosofi-strand-verden a f:Strand ; f:label "Hvad er virkeligt?"@da .
+f:filosofi-strand-etik a f:Strand ; f:label "Hvad er rigtigt?"@da .
+f:filosofi-strand-menneske a f:Strand ; f:label "At være menneske"@da .
+
+f:store-spoergsmaal a f:Concept ; f:label "Spørgsmål uden facit"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-tanke ; f:stage f:filosofi-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan kende forskel på et spørgsmål, man kan slå op, og et, man må tænke over"@da .
+
+f:retfaerdigt a f:Concept ; f:label "Er det fair?"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-etik ; f:stage f:filosofi-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan finde flere måder at dele på og sige, hvad der gør dem fair"@da .
+
+f:virkeligt-eller-ej a f:Concept ; f:label "Drømmer jeg?"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-verden ; f:stage f:filosofi-stage-0 ; f:gradeBand 3 ;
+  f:requires f:store-spoergsmaal ;
+  f:goal "Jeg kan finde grunde til, at jeg er vågen"@da .
+
+f:godt-og-ondt a f:Concept ; f:label "Godt og ondt"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-etik ; f:stage f:filosofi-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan fortælle om et valg og sige, hvorfor det var godt eller dårligt"@da .
+
+f:liv-og-doed a f:Concept ; f:label "Liv og død"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-menneske ; f:stage f:filosofi-stage-0 ; f:gradeBand 3 ;
+  f:requires f:store-spoergsmaal ;
+  f:goal "Jeg kan tale om, hvad der gør livet værdifuldt"@da .
+
+f:gode-grunde a f:Concept ; f:label "Gode og dårlige grunde"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-tanke ; f:stage f:filosofi-stage-1 ;
+  f:requires f:store-spoergsmaal, f:samtale ;
+  f:goal "Jeg kan sige, om en grund passer til det, man påstår"@da .
+
+f:definition a f:Concept ; f:label "Hvad mener vi med det?"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-tanke ; f:stage f:filosofi-stage-1 ;
+  f:requires f:store-spoergsmaal ;
+  f:goal "Jeg kan finde en regel for, hvad der er en stol, og et eksempel, der driller"@da .
+
+f:samme-skib a f:Concept ; f:label "Theseus' skib"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-verden ; f:stage f:filosofi-stage-1 ;
+  f:requires f:virkeligt-eller-ej, f:definition ;
+  f:goal "Jeg kan afgøre, om et skib er det samme, når alle planker er skiftet"@da .
+
+f:venskab a f:Concept ; f:label "Hvad er en ven?"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-menneske ; f:stage f:filosofi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:definition ;
+  f:goal "Jeg kan sige, hvad der skal til, for at nogen er en ven"@da .
+
+f:ansvar a f:Concept ; f:label "Ansvar"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-etik ; f:stage f:filosofi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:godt-og-ondt ;
+  f:goal "Jeg kan forklare, hvornår noget er min skyld"@da .
+
+f:lykke a f:Concept ; f:label "Lykke"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-menneske ; f:stage f:filosofi-stage-1 ; f:gradeBand 6 ;
+  f:requires f:venskab, f:liv-og-doed ;
+  f:goal "Jeg kan kende forskel på at have det sjovt og at have et godt liv"@da .
+
+f:etisk-dilemma a f:Concept ; f:label "Når begge valg gør ondt"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-etik ; f:stage f:filosofi-stage-1 ; f:gradeBand 6 ;
+  f:requires f:ansvar, f:gode-grunde ;
+  f:goal "Jeg kan vælge i et dilemma og forsvare det"@da .
+
+f:slutninger a f:Concept ; f:label "Hvis det er sandt, så"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-tanke ; f:stage f:filosofi-stage-2 ;
+  f:requires f:gode-grunde, f:sandhed-og-loegn ;
+  f:goal "Jeg kan se, om en konklusion følger af det, man ved"@da .
+
+f:tankefejl a f:Concept ; f:label "Tankefejl"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-tanke ; f:stage f:filosofi-stage-2 ;
+  f:requires f:slutninger, f:argument ;
+  f:goal "Jeg kan opdage et angreb på personen i stedet for sagen"@da .
+
+f:paradokser a f:Concept ; f:label "Paradokser"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-tanke ; f:stage f:filosofi-stage-2 ;
+  f:requires f:slutninger ;
+  f:goal "Jeg kan forklare, hvorfor sætningen Jeg lyver lige nu driller"@da .
+
+f:kan-man-vide a f:Concept ; f:label "Hvordan ved du det?"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-viden ; f:stage f:filosofi-stage-2 ;
+  f:requires f:virkeligt-eller-ej, f:gode-grunde ;
+  f:goal "Jeg kan kende forskel på at tro, at mene og at vide"@da .
+
+f:tid-filosofi a f:Concept ; f:label "Hvad er tid?"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-verden ; f:stage f:filosofi-stage-2 ;
+  f:requires f:virkeligt-eller-ej, f:tid ;
+  f:goal "Jeg kan forklare, hvorfor det er svært at sige, hvor i går er"@da .
+
+f:regler-og-moral a f:Concept ; f:label "Er alt lovligt i orden?"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-etik ; f:stage f:filosofi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:ansvar, f:regler-og-love ;
+  f:goal "Jeg kan finde en regel, det kunne være rigtigt at bryde"@da .
+
+f:kunst-hvad-er a f:Concept ; f:label "Hvad er kunst?"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-menneske ; f:stage f:filosofi-stage-2 ;
+  f:requires f:definition ;
+  f:goal "Jeg kan vælge ting ud til en udstilling og forsvare valget"@da .
+
+f:ensomhed-faellesskab a f:Concept ; f:label "Alene og sammen"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-menneske ; f:stage f:filosofi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:venskab ;
+  f:goal "Jeg kan forklare forskellen på at være alene og at være ensom"@da .
+
+f:pligtetik a f:Concept ; f:label "Pligtetik"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-etik ; f:stage f:filosofi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:etisk-dilemma, f:regler-og-moral ;
+  f:goal "Jeg kan bruge reglen: Hvad nu, hvis alle gjorde det?"@da .
+
+f:nytteetik a f:Concept ; f:label "Nytteetik"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-etik ; f:stage f:filosofi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:etisk-dilemma, f:plus ;
+  f:goal "Jeg kan vælge det, der giver mest godt til flest, og finde et problem ved det"@da .
+
+f:dydsetik a f:Concept ; f:label "Dydsetik"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-etik ; f:stage f:filosofi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:etisk-dilemma, f:lykke ;
+  f:goal "Jeg kan spørge, hvad et modigt og klogt menneske ville gøre"@da .
+
+f:skepsis a f:Concept ; f:label "Kan alt være en illusion?"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-viden ; f:stage f:filosofi-stage-3 ;
+  f:requires f:kan-man-vide, f:paradokser ;
+  f:goal "Jeg kan følge Descartes, til der kun er én sikker ting tilbage"@da .
+
+f:videnskabens-metode a f:Concept ; f:label "Hvornår er noget videnskab?"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-viden ; f:stage f:filosofi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:kan-man-vide, f:hypotese ;
+  f:goal "Jeg kan sige, hvad der skulle til for at vise, at en idé er forkert"@da .
+
+f:antikkens-filosoffer a f:Concept ; f:label "Sokrates, Platon og Aristoteles"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-tanke ; f:stage f:filosofi-stage-3 ;
+  f:requires f:kan-man-vide ;
+  f:related f:demokrati-athen ;
+  f:goal "Jeg kan stille spørgsmål som Sokrates"@da .
+
+f:sjael-og-krop a f:Concept ; f:label "Krop og bevidsthed"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-verden ; f:stage f:filosofi-stage-3 ;
+  f:requires f:samme-skib, f:sanser ;
+  f:goal "Jeg kan forklare, hvorfor det er svært at vide, om andre ser den samme røde"@da .
+
+f:menneskesyn a f:Concept ; f:label "Hvad er et menneske?"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-menneske ; f:stage f:filosofi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:definition, f:ansvar ;
+  f:goal "Jeg kan sammenligne to syn på, hvad et menneske er"@da .
+
+f:natursyn a f:Concept ; f:label "Har naturen rettigheder?"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-etik ; f:stage f:filosofi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:etisk-dilemma ;
+  f:related f:baeredygtighed ;
+  f:goal "Jeg kan sammenligne naturen som ressource og naturen som værdi i sig selv"@da .
+
+f:fri-vilje a f:Concept ; f:label "Har vi fri vilje?"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-verden ; f:stage f:filosofi-stage-4 ;
+  f:requires f:ansvar, f:sjael-og-krop, f:slutninger ;
+  f:goal "Jeg kan forklare, hvad der ville ændre sig, hvis alt var bestemt på forhånd"@da .
+
+f:retfaerdigt-samfund a f:Concept ; f:label "Et retfærdigt samfund"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-etik ; f:stage f:filosofi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:nytteetik, f:pligtetik ;
+  f:related f:ulighed ;
+  f:goal "Jeg kan lave regler for et land uden at vide, hvem jeg selv er i det"@da .
+
+f:kan-maskiner-taenke a f:Concept ; f:label "Kan maskiner tænke?"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-verden ; f:stage f:filosofi-stage-4 ;
+  f:requires f:sjael-og-krop ;
+  f:related f:generativ-ai, f:turing ;
+  f:goal "Jeg kan vurdere en test, der skal vise, om en maskine tænker"@da .
+
+f:dyreetik a f:Concept ; f:label "Hvad skylder vi dyrene?"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-etik ; f:stage f:filosofi-stage-4 ;
+  f:requires f:nytteetik, f:pligtetik, f:dyreadfaerd ;
+  f:goal "Jeg kan bruge to slags etik på samme spørgsmål"@da .
+
+f:eksistens a f:Concept ; f:label "At vælge sit liv"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-menneske ; f:stage f:filosofi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:fri-vilje, f:menneskesyn ;
+  f:goal "Jeg kan forklare, hvad det vil sige at give sit liv mening"@da .
+
+f:hvorfor-er-der-noget a f:Concept ; f:label "Hvorfor er der noget og ikke ingenting?"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-verden ; f:stage f:filosofi-stage-4 ;
+  f:requires f:skepsis ;
+  f:related f:big-bang ;
+  f:goal "Jeg kan skelne mellem det, fysik kan svare på, og det, den ikke kan"@da .
+
+f:sprog-og-tanke a f:Concept ; f:label "Kan man tænke uden ord?"@da ; f:subject f:Filosofi ;
+  f:strand f:filosofi-strand-viden ; f:stage f:filosofi-stage-4 ;
+  f:requires f:sjael-og-krop, f:sproghistorie ;
+  f:goal "Jeg kan finde en tanke, jeg ikke har et ord for"@da .

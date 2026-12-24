@@ -1,0 +1,40 @@
+@using System.Globalization
+@inject AppState State
+
+<div class="app-scroll">
+    <div class="f-map" style="--rows:@map.Rows;min-width:@(map.Columns * 170)px">
+        <svg viewBox="0 0 100 @Math.Max(map.Rows - 1, 1)" preserveAspectRatio="none" aria-hidden="true">
+            @foreach (MapEdge edge in map.Edges)
+            {
+                <path class="edge @(IsOnPath(edge) ? "on-path" : "")" d="@Path(edge)" />
+            }
+        </svg>
+        @foreach (MapNode node in map.Nodes.OrderByDescending(n => n.Row).ThenBy(n => n.X))
+        {
+            <ConceptNode @key="node.Concept.Id" Id="@node.Concept.Id" Direct="true" Style="@NodeStyle(node)" />
+        }
+    </div>
+</div>
+
+@code {
+    private MapLayout map = null!;
+
+    [Parameter, EditorRequired] public IReadOnlyList<string> Concepts { get; set; } = [];
+
+    protected override void OnParametersSet() => map = new MapLayout(State.Graph, Concepts);
+
+    private bool IsOnPath(MapEdge edge) =>
+        State.Progress.Goal is { } goal
+        && (edge.To.Concept.Id == goal || State.Graph.Foundation(goal).Contains(edge.To.Concept.Id));
+
+    private string NodeStyle(MapNode node) => string.Create(CultureInfo.InvariantCulture,
+        $"--x:{node.X:0.##};--d:{node.Row};width:min(204px,{90.0 / map.Columns:0.##}%)");
+
+    private string Path(MapEdge edge)
+    {
+        double from = map.Rows - 1 - edge.From.Row;
+        double to = map.Rows - 1 - edge.To.Row;
+        return string.Create(CultureInfo.InvariantCulture,
+            $"M{edge.From.X:0.##} {from}C{edge.From.X:0.##} {from - 0.5} {edge.To.X:0.##} {to + 0.5} {edge.To.X:0.##} {to}");
+    }
+}

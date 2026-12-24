@@ -1,0 +1,120 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Målet for første version. Konceptet kræver Tandhjul og Forhold.
+# Cyklen har en kæde mellem hjulene. Her bruges kun, at tænderne stadig følges ad. Resten hører til Kæde, rem og cykelgear.
+# De to rumlige opgaver er tand-nummer og mærkerne, der mødes (beslutning 25).
+#
+# Kontrol af facit: et særskilt script tæller tænderne på hvert tandhjul i SVG-filerne og drejer hjulene tand for tand.
+# Omdrejningerne står i omvendt forhold til antallet af tænder (https://lex.dk/gear).
+
+f:modul-udveksling a f:Module ;
+  f:teaches f:udveksling ;
+  f:question "Hvorfor kører cyklen hurtigere i et højt gear?"@da ;
+  f:steps (
+    [ f:figure "ratio-gears-24-8" ;
+      f:text "{a:Det store hjul} har 24 tænder. {b:Det lille hjul} har 8. Tænderne følges ad, så når det store flytter sig 1 tand, flytter det lille sig også 1 tand."@da ]
+    [ f:figure "ratio-gears-three-times" ;
+      f:text "{a:Det store} drejer 1 omgang. Så er 24 tænder gået forbi. {b:Det lille} har brugt 8 tænder på hver omgang. 24 delt med 8 er 3, så det lille har drejet 3 omgange."@da ]
+    [ f:figure "ratio-gears-back" ;
+      f:text "Det kaldes udveksling. Den er 3 til 1 her. Drejer du i stedet {b:det lille hjul}, skal det dreje 3 omgange, før {a:det store} har drejet 1."@da ]
+    [ f:figure "ratio-bike-low" ;
+      f:text "På en cykel sidder der en kæde imellem, men tænderne følges stadig ad. Her er et lavt gear med {a:36 tænder} og {b:36 tænder}. Når pedalerne drejer 1 omgang, drejer baghjulet 1 omgang."@da ]
+    [ f:figure "ratio-bike-high" ;
+      f:text "I et højt gear ligger kæden på et lille tandhjul ved baghjulet: {a:36 tænder} og {b:12 tænder}. Nu drejer baghjulet 3 omgange, hver gang pedalerne drejer 1. Træder du lige så hurtigt som før, kører cyklen 3 gange så hurtigt."@da ]
+    [ f:figure "ratio-bike-low" ;
+      f:text "Du får det ikke gratis. Et højt gear er tungere at træde. Derfor skifter man til et lavt gear op ad bakke."@da ]
+  ) ;
+  f:tasks (
+    f:udveksling-30-og-10
+    f:udveksling-to-omgange
+    f:udveksling-det-lille-driver
+    f:udveksling-cyklen
+    f:udveksling-halv-omgang
+    f:udveksling-taender-paa-det-lille
+    f:udveksling-hoejeste-gear
+    f:udveksling-hjulet-imellem
+    f:udveksling-seks-taender
+    f:udveksling-byg
+    f:udveksling-maerker
+    f:udveksling-samme-aksel
+  ) .
+
+f:udveksling-30-og-10 a f:NumberTask ; f:exercises f:udveksling ;
+  f:figure "ratio-gears-30-10" ;
+  f:prompt "Det store hjul har 30 tænder, og det lille har 10. Det store drejer 1 omgang. Hvor mange omgange drejer det lille?"@da ;
+  f:answer 3 ;
+  f:hint "30 tænder går forbi. Hvor mange gange kan du tage 10 ud af 30?"@da ;
+  f:because "30 delt med 10 er 3. Det lille hjul drejer 3 omgange."@da .
+
+f:udveksling-to-omgange a f:NumberTask ; f:exercises f:udveksling ;
+  f:prompt "Et hjul med 40 tænder drejer et hjul med 8 tænder. Det store drejer 2 omgange. Hvor mange omgange drejer det lille?"@da ;
+  f:answer 10 ;
+  f:hint "Find først ud af, hvor mange omgange det lille drejer, når det store drejer 1."@da ;
+  f:because "40 delt med 8 er 5. 2 gange 5 er 10."@da .
+
+f:udveksling-det-lille-driver a f:NumberTask ; f:exercises f:udveksling ;
+  f:figure "ratio-gears-24-8" ;
+  f:prompt "Nu drejer du det lille hjul. Det har 8 tænder, og det store har 24. Det lille drejer 6 omgange. Hvor mange omgange drejer det store?"@da ;
+  f:answer 2 ;
+  f:hint "Det lille skal dreje 3 omgange, før det store har drejet 1."@da ;
+  f:because "6 delt med 3 er 2. Det store hjul drejer langsommere."@da .
+
+f:udveksling-cyklen a f:NumberTask ; f:exercises f:udveksling ;
+  f:prompt "En cykel har 48 tænder ved pedalerne og 16 tænder ved baghjulet. Du træder pedalerne 10 omgange. Hvor mange omgange drejer baghjulet?"@da ;
+  f:answer 30 ;
+  f:hint "Hvor mange gange går 16 op i 48? Så mange omgange drejer baghjulet, når pedalerne drejer 1."@da ;
+  f:because "48 delt med 16 er 3, og 10 gange 3 er 30."@da .
+
+f:udveksling-halv-omgang a f:NumberTask ; f:exercises f:udveksling ;
+  f:figure "ratio-gears-numbered" ;
+  f:prompt "Pilen peger på tand 1 på det lille hjul. Det store hjul har 24 tænder og drejer en halv omgang. Hvilken tand peger pilen på nu?"@da ;
+  f:answer 5 ;
+  f:hint "En halv omgang er 12 tænder. Det lille hjul har 8. Hvor meget drejer det mere end 1 hel omgang?"@da ;
+  f:because "12 tænder er 1 hel omgang og 4 tænder til. 4 tænder er en halv omgang for det lille hjul, så tand 5 er ud for pilen."@da .
+
+f:udveksling-taender-paa-det-lille a f:NumberTask ; f:exercises f:udveksling ;
+  f:prompt "Et hjul med 36 tænder drejer et lille hjul. Når det store drejer 1 omgang, drejer det lille 4 omgange. Hvor mange tænder har det lille hjul?"@da ;
+  f:answer 9 ;
+  f:hint "36 tænder skal række til 4 omgange."@da ;
+  f:because "36 delt med 4 er 9. 4 omgange med 9 tænder er 36 tænder."@da .
+
+f:udveksling-hoejeste-gear a f:OrderTask ; f:exercises f:udveksling ;
+  f:prompt "Her er fire gear. Det første tal er tænderne ved pedalerne, og det andet er tænderne ved baghjulet. Læg det gear først, hvor baghjulet drejer flest omgange, når du træder 1 omgang."@da ;
+  f:order ( "36 og 9" "30 og 10" "40 og 20" "24 og 24" ) ;
+  f:hint "Del det første tal med det andet i hvert gear."@da ;
+  f:because "Baghjulet drejer 4, 3, 2 og 1 omgange. Det er forholdet, der tæller, ikke hvor mange tænder der er i alt."@da .
+
+f:udveksling-hjulet-imellem a f:NumberTask ; f:exercises f:udveksling ;
+  f:figure "ratio-gears-idler" ;
+  f:prompt "Hjulet med 24 tænder drejer 1 omgang. Hvor mange omgange drejer hjulet med 8 tænder?"@da ;
+  f:answer 3 ;
+  f:hint "24 tænder skubber til hjulet i midten. Hvor mange tænder skubber det så videre?"@da ;
+  f:because "Hjulet i midten sender bare de 24 tænder videre. 24 delt med 8 er 3. Det ændrer kun, hvilken vej det sidste hjul drejer."@da .
+
+f:udveksling-seks-taender a f:NumberTask ; f:exercises f:udveksling ;
+  f:figure "ratio-gears-numbered" ;
+  f:prompt "Pilen peger på tand 1 på det lille hjul. Det store hjul drejer 6 tænder med uret. Hvilken tand peger pilen på nu?"@da ;
+  f:answer 7 ;
+  f:hint "Det lille hjul drejer mod uret. Hvilken tand kommer hen til pilen, når det har flyttet sig 1 tand?"@da ;
+  f:because "Når det lille hjul drejer mod uret, kommer tand 2 hen til pilen, så tand 3 og videre. Efter 6 tænder er det tand 7."@da .
+
+f:udveksling-byg a f:NumberTask ; f:exercises f:udveksling ;
+  f:prompt "Et hjul med 40 tænder drejer et hjul med 8 tænder. Du vil have det lille hjul til at dreje 20 omgange. Hvor mange omgange skal du dreje det store?"@da ;
+  f:build "Har du tandhjul til dine klodser, så prøv med et hjul med 40 tænder og et med 8. Sæt et mærke på det lille, og tæl."@da ;
+  f:answer 4 ;
+  f:hint "Det lille drejer 5 omgange, hver gang det store drejer 1."@da ;
+  f:because "20 delt med 5 er 4."@da .
+
+f:udveksling-maerker a f:NumberTask ; f:exercises f:udveksling ;
+  f:figure "ratio-gears-marks" ;
+  f:prompt "Det store hjul har 12 tænder, og det lille har 8. De to mærker er lige ud for hinanden. Hvor mange omgange skal det store hjul dreje, før mærkerne mødes igen?"@da ;
+  f:answer 2 ;
+  f:hint "Efter 1 omgang er 12 tænder gået forbi. Har det lille hjul så drejet et helt antal omgange?"@da ;
+  f:because "Efter 12 tænder er det lille hjul halvvejs i en omgang. Efter 24 tænder har det store drejet 2 omgange og det lille 3, og så er begge mærker tilbage."@da .
+
+f:udveksling-samme-aksel a f:NumberTask ; f:exercises f:udveksling ;
+  f:figure "ratio-gears-axle" ;
+  f:prompt "I midten sidder et lille hjul fast på et stort, så de to drejer sammen. Det første hjul drejer 1 omgang. Hvor mange omgange drejer det sidste lille hjul?"@da ;
+  f:answer 9 ;
+  f:hint "Hvor mange omgange drejer de to hjul, der sidder sammen? Hver af dem giver flere omgange til det sidste."@da ;
+  f:because "De to hjul, der sidder sammen, drejer 3 omgange. Hver af dem giver 3 omgange til det sidste. 3 gange 3 er 9."@da .

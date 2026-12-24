@@ -1,0 +1,125 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: hvert antal på en figur er talt op i selve SVG-filen med et særskilt script.
+# Skjulte klodser og snore er regnet efter ud fra stablernes højder og alle par af børn.
+
+f:modul-taelle a f:Module ;
+  f:teaches f:taelle ;
+  f:question "Hvordan tæller man 100 stjerner uden at tabe tråden?"@da ;
+  f:steps (
+    [ f:figure "count-point" ;
+      f:text "Peg på én sten ad gangen, og sig ét tal for hver. {a:Hver sten får præcis ét tal.}"@da ]
+    [ f:figure "count-last" ;
+      f:text "{a:Det sidste tal}, du siger, er svaret. Der er 7 sten."@da ]
+    [ f:figure "count-moved" ;
+      f:text "Flyt rundt på de 7 sten. Der er stadig 7. Ingen er kommet til, og ingen er forsvundet."@da ]
+    [ f:figure "count-ring" ;
+      f:text "I en ring kan man komme til at tælle den samme to gange. Sæt et mærke, der hvor du {a:starter}. Stop, før du når dertil igen."@da ]
+    [ f:figure "count-tens" ;
+      f:text "Er der mange, så lav bunker med 10. Tæl bunkerne: {a:10, 20, 30}. Tæl så resten én ad gangen: 31, 32, 33, {b:34}."@da ]
+    [ f:figure "count-hundred" ;
+      f:text "100 stjerner er 10 bunker med 10. Taber du tråden, skal du kun tælle én bunke om."@da ]
+  ) ;
+  f:tasks (
+    f:taelle-sten
+    f:taelle-stjerner
+    f:taelle-perler
+    f:taelle-naeste-30
+    f:taelle-skubbe
+    f:taelle-aeg
+    f:taelle-klodser
+    f:taelle-ugler
+    f:taelle-hegn
+    f:taelle-ned
+    f:taelle-trappe
+    f:taelle-naeste-110
+    f:taelle-snore
+  ) .
+
+f:taelle-sten a f:NumberTask ; f:exercises f:taelle ;
+  f:figure "count-8-stones" ;
+  f:prompt "Hvor mange sten er der?"@da ;
+  f:answer 8 ;
+  f:hint "Peg på hver sten, og sig ét tal for hver."@da ;
+  f:because "Der er 8 sten. Det er det sidste tal, du siger, når du tæller dem."@da .
+
+f:taelle-stjerner a f:NumberTask ; f:exercises f:taelle ;
+  f:figure "count-stars-circles" ;
+  f:prompt "Tæl kun stjernerne. Hvor mange er der?"@da ;
+  f:answer 9 ;
+  f:hint "Spring cirklerne over. Begynd i den ene side, og gå mod den anden."@da ;
+  f:because "Der er 9 stjerner. Cirklerne skulle ikke tælles med."@da .
+
+f:taelle-perler a f:NumberTask ; f:exercises f:taelle ;
+  f:figure "count-12-beads" ;
+  f:prompt "Hvor mange perler er der i kæden?"@da ;
+  f:answer 12 ;
+  f:hint "Hold en finger på den perle, du begynder med."@da ;
+  f:because "Der er 12 perler. Det er lige meget, hvor du begynder."@da .
+
+f:taelle-naeste-30 a f:NumberTask ; f:exercises f:taelle ;
+  f:prompt "Du tæller 27, 28, 29. Hvilket tal kommer nu?"@da ;
+  f:answer 30 ;
+  f:hint "Efter 9 kommer der en ny tier."@da ;
+  f:because "Efter 29 kommer 30."@da .
+
+f:taelle-skubbe a f:NumberTask ; f:exercises f:taelle ;
+  f:figure "count-9-spread" ;
+  f:prompt "Knapperne bliver skubbet helt tæt sammen. Hvor mange knapper er der så?"@da ;
+  f:answer 9 ;
+  f:hint "Kommer der nogen til? Forsvinder der nogen?"@da ;
+  f:because "Der er 9 knapper før og 9 knapper efter. De har bare flyttet sig."@da .
+
+f:taelle-aeg a f:NumberTask ; f:exercises f:taelle ;
+  f:figure "count-eggs" ;
+  f:prompt "Der er 10 æg i hver fyldt bakke. Hvor mange æg er der i alt?"@da ;
+  f:answer 46 ;
+  f:hint "Tæl bakkerne: 10, 20 og videre. Tæl så de løse æg."@da ;
+  f:because "10, 20, 30, 40. Så kommer de løse: 41, 42, 43, 44, 45, 46."@da .
+
+f:taelle-klodser a f:NumberTask ; f:exercises f:taelle ;
+  f:figure "count-blocks-few" ;
+  f:prompt "Ingen klods svæver. Hvor mange klodser er der i alt?"@da ;
+  f:answer 6 ; f:build "Skil det ad, og tæl dem." ;
+  f:hint "Tæl ét tårn ad gangen. Der ligger klodser under dem, der er højt oppe."@da ;
+  f:because "Tårnene er 3, 2 og 1 klodser høje. Det er 6 klodser."@da .
+
+f:taelle-ugler a f:NumberTask ; f:exercises f:taelle ;
+  f:figure "count-no-owls" ;
+  f:prompt "Hvor mange ugler er der på tegningen?"@da ;
+  f:answer 0 ;
+  f:hint "Hvad hedder tallet, når der ikke er nogen?"@da ;
+  f:because "Der er ænder og hunde, men ingen ugler. Det antal hedder nul."@da .
+
+f:taelle-hegn a f:NumberTask ; f:exercises f:taelle ;
+  f:figure "count-fence" ;
+  f:prompt "Et hegn har 7 pæle. Hvor mange mellemrum er der mellem pælene?"@da ;
+  f:answer 6 ;
+  f:hint "Sæt en finger i hvert hul i stedet for på pælene."@da ;
+  f:because "Der er 6 mellemrum. Efter den sidste pæl kommer der ikke noget mellemrum."@da .
+
+f:taelle-ned a f:NumberTask ; f:exercises f:taelle ;
+  f:prompt "En raket skal af sted. Du tæller ned: 23, 22, 21. Hvilket tal kommer nu?"@da ;
+  f:answer 20 ;
+  f:hint "Når du tæller ned, bliver tallet 1 mindre hver gang."@da ;
+  f:because "Efter 21 kommer 20, når man tæller ned."@da .
+
+f:taelle-trappe a f:NumberTask ; f:exercises f:taelle ;
+  f:figure "count-blocks-many" ;
+  f:prompt "Her gemmer nogle af klodserne sig. Hvor mange er der i alt?"@da ;
+  f:answer 10 ; f:build "Byg i et hjørne." ;
+  f:hint "Tæl ét lag ad gangen. Der er flest i det nederste."@da ;
+  f:because "Der er 1 klods øverst, 3 i midten og 6 nederst. Det er 10."@da .
+
+f:taelle-naeste-110 a f:NumberTask ; f:exercises f:taelle ;
+  f:prompt "Du tæller 107, 108, 109. Hvilket tal kommer nu?"@da ;
+  f:answer 110 ;
+  f:hint "Hvad kommer efter 9? Sig så hundrede foran."@da ;
+  f:because "Efter 109 kommer 110. Det går ligesom 9 og 10."@da .
+
+f:taelle-snore a f:NumberTask ; f:exercises f:taelle ;
+  f:figure "count-strings" ;
+  f:prompt "5 børn står i en rundkreds. Der er en snor mellem hver to børn. Hvor mange snore er der?"@da ;
+  f:answer 10 ;
+  f:hint "Tæl snorene fra ét barn. Gå til det næste barn, og tæl kun de snore, du ikke har talt."@da ;
+  f:because "Første barn har 4 snore. Så er der 3 nye, så 2 og så 1. Det er 10."@da .

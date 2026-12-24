@@ -1,0 +1,51 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Barnet vælger selv talstørrelsen (sizes). Ingen tal i et stykke er større, heller ikke svaret.
+# Kontrol af facit: det regnes ud af calculation, og testene regner efter med en anden regnemaskine.
+
+f:modul-plus-minus-gange a f:Module ;
+  f:teaches f:plus-minus-gange ;
+  f:question "Hvordan kan et helt indkøb stå i ét regnestykke?"@da ;
+  f:steps (
+    [ f:figure "shop-buy" ;
+      f:text "Du har 20 kr. og køber {b:3 æbler til 4 kr.} stykket. Det er 20 minus 3 gange 4."@da ]
+    [ f:figure "shop-times" ;
+      f:text "Gange først. 3 gange 4 er {b:12}. Nu står der 20 minus 12."@da ]
+    [ f:figure "shop-all" ;
+      f:text "Så får du {a:5 kr.} af en ven. Plus og minus tager du fra venstre mod højre. 20 minus 12 er {b:8}, og 8 plus 5 er 13."@da ]
+  ) ;
+  f:sizes ( 10 20 50 100 200 500 1000 2000 ) ;
+  f:templates (
+    f:minus-saa-gange
+    f:gange-plus-minus
+    f:minus-gange-plus-indkoeb
+    f:plus-gange-minus
+  ) .
+
+f:minus-saa-gange a f:CalculationTemplate ; f:exercises f:plus-minus-gange ;
+  f:calculation "{c} − {a} · {b}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 10 ] ) ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Gange først. Hvad er {a} · {b}?"@da ;
+  f:because "{a} · {b} = {a · b}, og {c} − {a · b} = {svar}."@da .
+
+f:gange-plus-minus a f:CalculationTemplate ; f:exercises f:plus-minus-gange ;
+  f:calculation "{a} · {b} + {c} − {d}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 10 ] ) ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Regn {a} · {b} først. Gå så fra venstre mod højre."@da ;
+  f:because "{a · b} + {c} = {a · b + c}, og {a · b + c} − {d} = {svar}."@da .
+
+f:minus-gange-plus-indkoeb a f:CalculationTemplate ; f:exercises f:plus-minus-gange ;
+  f:calculation "{c} − {a} · {b} + {d}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 10 ] ) ;
+  f:prompt "Du har {c} kr. og køber {a} æsker klodser til {b} kr. stykket. Så får du {d} kr. Hvor mange kr. har du nu?"@da ;
+  f:hint "Find først ud af, hvad de {a} æsker koster."@da ;
+  f:because "{a} · {b} = {a · b}. {c} − {a · b} = {c − a · b}, og {c − a · b} + {d} = {svar}."@da .
+
+f:plus-gange-minus a f:CalculationTemplate ; f:exercises f:plus-minus-gange ;
+  f:calculation "{c} + {a} · {b} − {d}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 10 ] ) ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Gange først, selv om det står i midten. Hvad er {a} · {b}?"@da ;
+  f:because "{c} + {a · b} = {c + a · b}, og {c + a · b} − {d} = {svar}."@da .

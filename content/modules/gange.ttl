@@ -1,0 +1,43 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Barnet vælger selv talstørrelsen (sizes). Ingen tal i et stykke er større, heller ikke svaret.
+# Kontrol af facit: det regnes ud af calculation, og testene regner efter med en anden regnemaskine.
+
+f:modul-gange a f:Module ;
+  f:teaches f:gange ;
+  f:question "Hvordan kan man vide, at der er 28 vinduer, uden at tælle dem ét for ét?"@da ;
+  f:steps (
+    [ f:figure "times-rows" ;
+      f:text "Her er 4 rækker med {a:7} vinduer. 7 plus 7 plus 7 plus 7 er 28."@da ]
+    [ f:figure "times-sign" ;
+      f:text "Når du lægger det samme tal til igen og igen, er det gange. 4 gange 7 er 28."@da ]
+    [ f:figure "times-split" ;
+      f:text "Et stort stykke kan deles. 4 gange 13 er {a:4 gange 10} og {b:4 gange 3}. 40 plus 12 er 52."@da ]
+  ) ;
+  f:sizes ( 10 20 50 100 200 500 1000 2000 ) ;
+  f:templates (
+    f:gange-stykke
+    f:gange-raekker
+    f:gange-poser
+  ) .
+
+f:gange-stykke a f:CalculationTemplate ; f:exercises f:gange ;
+  f:calculation "{a} · {b}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 10 ] ) ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Del {b} i to bidder. Gang hver bid med {a}, og læg sammen."@da ;
+  f:because "{stykke} = {svar}."@da .
+
+f:gange-raekker a f:CalculationTemplate ; f:exercises f:gange ;
+  f:calculation "{a} · {b}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 10 ] ) ;
+  f:prompt "Der er {a} rækker med {b} stole i hver. Hvor mange stole er der?"@da ;
+  f:hint "Det er {b} igen og igen, {a} gange."@da ;
+  f:because "{stykke} = {svar}."@da .
+
+f:gange-poser a f:CalculationTemplate ; f:exercises f:gange ;
+  f:calculation "{a} · {b}" ;
+  f:numbers ( [ f:letter "a" ; f:from 3 ; f:to 10 ] ) ;
+  f:prompt "Der er {b} kugler i en pose. Hvor mange kugler er der i {a} poser?"@da ;
+  f:hint "2 poser har {2 · b} kugler. Byg videre derfra."@da ;
+  f:because "{stykke} = {svar}."@da .

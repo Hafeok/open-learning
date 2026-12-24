@@ -1,0 +1,37 @@
+<div class="app-letters question" role="group" aria-label="@Task.Word">
+    @for (int i = 0; i < Task.Word.Length; i++)
+    {
+        int letter = i;
+        string css = cut is null ? "letter" : letter <= cut ? "letter is-a" : "letter is-b";
+        @if (letter == Task.Word.Length - 1)
+        {
+            <span class="@css">@Task.Word[letter]</span>
+        }
+        else
+        {
+            <button class="@css @(cut == letter ? "is-cut" : "")" disabled="@Disabled"
+                    aria-label="@($"Det første ord holder op efter {Task.Word[..(letter + 1)]}")"
+                    aria-pressed="@(cut == letter ? "true" : "false")"
+                    @onclick="() => CutAsync(letter)">@Task.Word[letter]</button>
+        }
+    }
+</div>
+
+@code {
+    private int? cut;
+
+    [Parameter, EditorRequired] public SplitWordTask Task { get; set; } = null!;
+
+    /// <summary>An answer the child gave before, to be put right.</summary>
+    [Parameter] public string? Initial { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public EventCallback<string?> AnswerChanged { get; set; }
+
+    protected override void OnInitialized() => cut = Task.Read(Initial) is [var first, _] ? first.Length - 1 : null;
+
+    private Task CutAsync(int letter)
+    {
+        cut = letter;
+        return AnswerChanged.InvokeAsync(WordTask.Format([Task.Word[..(letter + 1)], Task.Word[(letter + 1)..]]));
+    }
+}

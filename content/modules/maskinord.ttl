@@ -1,0 +1,127 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Bygger på Sammensatte ord: det sidste led siger, hvad det er, og det første siger, hvilken slags.
+# Det nye er at bruge reglen på ord, man ikke kender, og at første led kan sige flere ting:
+# hvad delen har, hvad maskinen gør, eller hvad den bruger.
+#
+# Kontrol af facit: hvert ord står som selvstændigt opslag i den danske Hunspell-ordbog (hunspell-da),
+# og ingen anden rækkefølge af brikkerne passer til spørgsmålet. Delene samlet skal give ordet; det kontrolleres af testene.
+
+f:modul-maskinord a f:Module ;
+  f:teaches f:maskinord ;
+  f:question "Hvorfor har et tandhjul tænder, når det ikke kan spise?"@da ;
+  f:steps (
+    [ f:figure "mach-gear" ;
+      f:text "Her er et {a:tand}{b:hjul}. Del ordet, så forklarer det sig selv. Det sidste ord siger, hvad det er: et {b:hjul}."@da ]
+    [ f:figure "mach-teeth" ;
+      f:text "Det første ord siger, hvilken slags hjul. Det er et hjul med {a:tænder}. De hedder sådan, fordi de ligner tænder."@da ]
+    [ f:figure "mach-grip" ;
+      f:text "Tænderne bider heller ikke. De griber ind i {b:det næste hjul}, så hjulene ikke glider."@da ]
+    [ f:figure "mach-digger" ;
+      f:text "I andre ord siger det første ord, hvad maskinen gør. En {a:grave}{b:maskine} er en maskine, der graver."@da ]
+    [ f:figure "mach-mills" ;
+      f:text "Du må også tænke dig om. En {a:vand}{b:mølle} bliver drejet af vand. Men en {a:kaffe}{b:mølle} bliver ikke drejet af kaffe. Den maler kaffe."@da ]
+    [ f:figure "mach-hovercraft" ;
+      f:text "Er ordet langt, så begynd bagfra. En {a:luftpude}{b:båd} er en båd. Hvilken slags? En, der sejler på en pude af luft."@da ]
+  ) ;
+  f:tasks (
+    f:maskinord-tandhjul
+    f:maskinord-gravemaskine
+    f:maskinord-skruenoegle
+    f:maskinord-billeder
+    f:maskinord-vandmoelle
+    f:maskinord-kaffemoelle
+    f:maskinord-er-det-et-hjul
+    f:maskinord-gearkasse
+    f:maskinord-svinghjul
+    f:maskinord-tandrem
+    f:maskinord-damplokomotiv
+    f:maskinord-luftpudebaad
+  ) .
+
+f:maskinord-tandhjul a f:BuildWordTask ; f:exercises f:maskinord ;
+  f:prompt "Byg ordet for et hjul, der har tænder hele vejen rundt."@da ;
+  f:word "tandhjul" ; f:parts ( "tand" "hjul" ) ; f:distractors ( "mund" "rem" ) ;
+  f:hint "Er det en slags tand eller en slags hjul? Det ord skal stå sidst."@da ;
+  f:because "Et tandhjul er et hjul. Det har tænder."@da .
+
+f:maskinord-gravemaskine a f:BuildWordTask ; f:exercises f:maskinord ;
+  f:prompt "Byg ordet for en maskine, der kan grave et stort hul."@da ;
+  f:word "gravemaskine" ; f:parts ( "grave" "maskine" ) ; f:distractors ( "hul" "bore" ) ;
+  f:hint "Det første ord siger, hvad maskinen gør. Hvad gør den?"@da ;
+  f:because "En gravemaskine er en maskine. Den graver."@da .
+
+f:maskinord-skruenoegle a f:SplitWordTask ; f:exercises f:maskinord ;
+  f:prompt "Her er to ord sat sammen. Tryk på det sidste bogstav i det første ord."@da ;
+  f:word "skruenøgle" ; f:parts ( "skrue" "nøgle" ) ;
+  f:hint "Det sidste ord siger, hvad det er. Hvad kan man bruge til at låse op med?"@da ;
+  f:because "Skrue og nøgle. En skruenøgle låser ikke noget op. Den drejer skruer og møtrikker."@da .
+
+f:maskinord-billeder a f:MatchWordsTask ; f:exercises f:maskinord ;
+  f:prompt "Læs ordene, og del dem i to. Læg hvert ord ved den tegning, det passer til."@da ;
+  f:pictures (
+    [ f:word "vindmølle" ; f:figure "mach-pic-wind" ]
+    [ f:word "tandrem" ; f:figure "mach-pic-belt" ]
+    [ f:word "kædesav" ; f:figure "mach-pic-saw" ]
+    [ f:word "tandhjul" ; f:figure "mach-pic-gear" ]
+  ) ;
+  f:distractors ( "vindjakke" ) ;
+  f:hint "Begynd med det sidste ord. En rem er et langt bånd. Kan du se et bånd på en tegning?"@da ;
+  f:because "En vindmølle er en mølle, en kædesav er en sav, og et tandhjul er et hjul. En tandrem er en rem med tænder."@da .
+
+f:maskinord-vandmoelle a f:BuildWordTask ; f:exercises f:maskinord ;
+  f:prompt "Byg ordet for en mølle, som en å får til at dreje."@da ;
+  f:word "vandmølle" ; f:parts ( "vand" "mølle" ) ; f:distractors ( "vind" "kaffe" ) ;
+  f:hint "Hvad er der i en å, som kan skubbe til møllen?"@da ;
+  f:because "En vandmølle er en mølle. Vandet får den til at dreje."@da .
+
+f:maskinord-kaffemoelle a f:BuildWordTask ; f:exercises f:maskinord ;
+  f:prompt "Byg ordet for en mølle, der maler brune bønner til pulver, så de voksne kan få noget varmt at drikke."@da ;
+  f:word "kaffemølle" ; f:parts ( "kaffe" "mølle" ) ; f:distractors ( "vand" "kop" ) ;
+  f:hint "Her siger det første ord, hvad møllen maler."@da ;
+  f:because "En kaffemølle er en mølle. Den bliver ikke drejet af kaffe, den maler kaffe."@da .
+
+f:maskinord-er-det-et-hjul a f:SortTask ; f:exercises f:maskinord ;
+  f:prompt "Der er hjul i alle ordene. Men hvilke af tingene er en slags hjul, og hvilke er noget andet?"@da ;
+  f:groups (
+    [ f:label "En slags hjul"@da ; f:cards ( f:hjulord-tandhjul f:hjulord-skovlhjul f:hjulord-cykelhjul ) ]
+    [ f:label "Noget andet"@da ; f:cards ( f:hjulord-hjulspor f:hjulord-hjuldamper ) ]
+  ) ;
+  f:hint "Kig på det sidste ord. Det siger, hvad tingen er."@da ;
+  f:because "Et hjulspor er et spor, og en hjuldamper er et skib med damp og store hjul. Når hjul står sidst, er det et hjul."@da .
+
+f:maskinord-gearkasse a f:SplitWordTask ; f:exercises f:maskinord ;
+  f:prompt "Her er to ord sat sammen. Tryk på det sidste bogstav i det første ord."@da ;
+  f:word "gearkasse" ; f:parts ( "gear" "kasse" ) ;
+  f:hint "Tingen er en slags kasse. Hvor begynder det ord?"@da ;
+  f:because "Gear og kasse. En gearkasse er en kasse med tandhjul i. Den sidder i en bil, og med den kan man skifte gear."@da .
+
+f:maskinord-svinghjul a f:BuildWordTask ; f:exercises f:maskinord ;
+  f:prompt "I nogle maskiner sidder der et tungt hjul, som bliver ved med at svinge rundt. Byg ordet for det."@da ;
+  f:word "svinghjul" ; f:parts ( "sving" "hjul" ) ; f:distractors ( "tand" "dør" ) ;
+  f:hint "Hvad er det for en ting? Og hvad gør den?"@da ;
+  f:because "Et svinghjul er et hjul. Det er så tungt, at det bliver ved med at svinge rundt."@da .
+
+f:maskinord-tandrem a f:SplitWordTask ; f:exercises f:maskinord ;
+  f:prompt "Her er to ord sat sammen. Tryk på det sidste bogstav i det første ord."@da ;
+  f:word "tandrem" ; f:parts ( "tand" "rem" ) ;
+  f:hint "En rem er et langt bånd. Hvor begynder det ord?"@da ;
+  f:because "Tand og rem. En tandrem er en rem med tænder, så den ikke glider."@da .
+
+f:maskinord-damplokomotiv a f:SplitWordTask ; f:exercises f:maskinord ;
+  f:prompt "Her er to ord sat sammen. Tryk på det sidste bogstav i det første ord."@da ;
+  f:word "damplokomotiv" ; f:parts ( "damp" "lokomotiv" ) ;
+  f:hint "Et lokomotiv trækker et tog. Hvad kommer der ud af skorstenen på et gammelt lokomotiv?"@da ;
+  f:because "Damp og lokomotiv. Et damplokomotiv er et lokomotiv, som damp får til at køre."@da .
+
+f:maskinord-luftpudebaad a f:BuildWordTask ; f:exercises f:maskinord ;
+  f:prompt "En stor blæser puster luft ned under en båd, så den svæver på en pude. Byg ordet for den. Du skal bruge tre brikker."@da ;
+  f:word "luftpudebåd" ; f:parts ( "luft" "pude" "båd" ) ; f:distractors ( "vand" "seng" ) ;
+  f:hint "Begynd bagfra. Hvad er det? Hvad svæver den på? Hvad er puden lavet af?"@da ;
+  f:because "En luftpudebåd er en båd. Den svæver på en pude af luft."@da .
+
+f:hjulord-tandhjul a f:Card ; f:label "tandhjul"@da ; f:figure "mach-card-gear" ; f:source <https://lex.dk/tandhjul> .
+f:hjulord-skovlhjul a f:Card ; f:label "skovlhjul"@da ; f:figure "mach-card-paddle" ; f:source <https://ordnet.dk/ddo/ordbog/skovlhjul> .
+f:hjulord-cykelhjul a f:Card ; f:label "cykelhjul"@da ; f:figure "mach-card-bike" ; f:source <https://lex.dk/cykel> .
+f:hjulord-hjulspor a f:Card ; f:label "hjulspor"@da ; f:figure "mach-card-tracks" ; f:source <https://ordnet.dk/ddo/ordbog?query=hjulspor> .
+f:hjulord-hjuldamper a f:Card ; f:label "hjuldamper"@da ; f:figure "mach-card-steamer" ; f:source <https://lex.dk/hjuldamper> .

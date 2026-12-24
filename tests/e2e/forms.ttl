@@ -1,0 +1,15 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Test data only: the forms that answer with a number or a figure.
+f:modul-gange a f:Module ; f:teaches f:gange ; f:question "Hvor mange er der?"@da ;
+  f:steps ( [ f:text "Se på rækkerne."@da ] ) ; f:tasks ( f:n1 f:n2 f:g1 ) .
+f:n1 a f:NumberTask ; f:exercises f:gange ; f:prompt "Tre rækker med fire."@da ; f:answer 12 ; f:figure "test" ;
+  f:hint "Vink n1."@da ; f:because "Fordi n1."@da .
+f:n2 a f:NumberTask ; f:exercises f:gange ; f:prompt "Hvor mange klodser brugte du?"@da ; f:answer 8 ;
+  f:build "Byg et tårn med to klodser i hvert af fire lag."@da ; f:hint "Vink n2."@da ; f:because "Fordi n2."@da .
+f:g1 a f:GridTask ; f:exercises f:gange ; f:prompt "Fyld 12 felter."@da ; f:cells 12 ;
+  f:hint "Vink g1."@da ; f:because "Fordi g1."@da .
+f:modul-tandhjul a f:Module ; f:teaches f:tandhjul ; f:question "Hvem drejer hvem?"@da ;
+  f:steps ( [ f:text "Se på tænderne."@da ] ) ; f:tasks ( f:h1 ) .
+f:h1 a f:GearTask ; f:exercises f:tandhjul ; f:prompt "Hvilken vej drejer de andre?"@da ; f:teeth ( 12 10 14 10 12 ) ;
+  f:hint "Vink h1."@da ; f:because "Fordi h1."@da .

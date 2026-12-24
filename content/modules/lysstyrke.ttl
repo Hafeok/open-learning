@@ -1,0 +1,89 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: felterne er talt i svg-filerne. Regnereglen er, at lyset breder sig over afstand gange afstand felter.
+# Et stearinlys lyser med cirka 1 candela (https://lex.dk/lysstyrke_-_fx_fra_en_lampe). Candela gælder i én retning og ændrer sig ikke med afstanden.
+# Lyset på en flade måles i lux. Ordet nævnes ikke, men opgaverne holder de to ting adskilt.
+# Afstandsreglen gælder for en lille lampe uden spejl eller linse. Læselampe og fyrtårn er skøn. Billygter er mellem 18.000 og 75.000 candela. Der er mindst ti gange imellem lyskilderne.
+
+f:modul-lysstyrke a f:Module ;
+  f:teaches f:lysstyrke ;
+  f:question "Hvorfor bliver der mørkere, når du går væk fra lampen?"@da ;
+  f:steps (
+    [ f:figure "candela-one" ;
+      f:text "{a:Et stearinlys} lyser med cirka 1 candela. Candela er latin og betyder netop stearinlys. Man skriver cd."@da ]
+    [ f:figure "candela-focus" ;
+      f:text "Candela måler, hvor stærkt lyset er i én retning. {a:En pære} lyser til alle sider. Sætter man et spejl bagved, samles lyset, og der bliver mange flere candela fremad."@da ]
+    [ f:figure "candela-side" ;
+      f:text "Lyset breder sig, når det kommer længere væk. {b:Pladen} 2 meter væk skal være dobbelt så høj og dobbelt så bred for at fange det samme lys."@da ]
+    [ f:figure "candela-spread" ;
+      f:text "1 meter væk rammer lyset 1 felt. 2 meter væk er det samme lys delt mellem {a:2 gange 2 felter}. 3 meter væk er det delt mellem 3 gange 3."@da ]
+    [ f:figure "candela-same-lamp" ;
+      f:text "{a:Lampen} bliver ikke svagere. Den lyser med 20 candela, uanset hvor du står. Men jo længere væk du er, jo mindre af lyset rammer dig."@da ]
+  ) ;
+  f:tasks (
+    f:lysstyrke-syv-lys
+    f:lysstyrke-som-stearinlys
+    f:lysstyrke-fire-meter
+    f:lysstyrke-svagest-foerst
+    f:lysstyrke-gaar-vaek
+    f:lysstyrke-fem-meter
+    f:lysstyrke-lige-saa-lyst
+    f:lysstyrke-ti-meter
+    f:lysstyrke-hvor-langt
+  ) .
+
+f:lysstyrke-syv-lys a f:NumberTask ; f:exercises f:lysstyrke ;
+  f:figure "candela-candles-7" ;
+  f:prompt "Et stearinlys lyser med cirka 1 candela. Cirka hvor mange candela lyser alle lysene med tilsammen?"@da ;
+  f:answer 7 ;
+  f:hint "Tæl flammerne."@da ;
+  f:because "Der er 7 lys med 1 candela hver. Det er 7 candela."@da .
+
+f:lysstyrke-som-stearinlys a f:NumberTask ; f:exercises f:lysstyrke ;
+  f:prompt "En lampe lyser med 60 candela. Cirka hvor mange stearinlys lyser lige så stærkt?"@da ;
+  f:answer 60 ;
+  f:hint "Hvor mange candela er ét stearinlys?"@da ;
+  f:because "Hvert stearinlys er cirka 1 candela, så der skal 60 til."@da .
+
+f:lysstyrke-fire-meter a f:NumberTask ; f:exercises f:lysstyrke ;
+  f:figure "candela-task-4" ;
+  f:prompt "1 meter væk rammer lyset 1 felt. Hvor mange felter bliver det samme lys delt imellem 4 meter væk?"@da ;
+  f:answer 16 ;
+  f:hint "Det bliver 4 gange så bredt og 4 gange så højt."@da ;
+  f:because "4 gange 4 er 16 felter."@da .
+
+f:lysstyrke-svagest-foerst a f:OrderTask ; f:exercises f:lysstyrke ;
+  f:prompt "Hvad lyser svagest? Læg det svageste først."@da ;
+  f:order ( "stearinlys" "læselampe" "billygte" "fyrtårn" "Solen" ) ;
+  f:hint "Hvor langt væk kan man se det?"@da ;
+  f:because "Et stearinlys er 1 candela, en læselampe cirka hundrede, en billygte mange tusinde og et stort fyrtårn kan nå over en million. Solen er langt stærkere end dem alle."@da .
+
+f:lysstyrke-gaar-vaek a f:NumberTask ; f:exercises f:lysstyrke ;
+  f:prompt "En lampe lyser med 20 candela. Du går dobbelt så langt væk. Hvor mange candela lyser lampen med nu?"@da ;
+  f:answer 20 ;
+  f:hint "Er det lampen eller afstanden, der har ændret sig?"@da ;
+  f:because "Lampen er den samme, så den lyser stadig med 20 candela. Det er kun lyset, der rammer dig, der er blevet mindre."@da .
+
+f:lysstyrke-fem-meter a f:NumberTask ; f:exercises f:lysstyrke ;
+  f:prompt "Hvor mange felter bliver lyset delt imellem 5 meter væk, når det rammer 1 felt 1 meter væk?"@da ;
+  f:answer 25 ;
+  f:hint "Hvor bredt og hvor højt bliver det?"@da ;
+  f:because "5 gange 5 er 25 felter."@da .
+
+f:lysstyrke-lige-saa-lyst a f:NumberTask ; f:exercises f:lysstyrke ;
+  f:prompt "Du læser ved et stearinlys, der står 1 meter væk. Nu flytter du dig, så der er 2 meter. Hvor mange stearinlys skal der til for at give lige så meget lys på bogen?"@da ;
+  f:answer 4 ;
+  f:hint "Hvor mange felter skal lyset fra ét stearinlys deles mellem?"@da ;
+  f:because "Lyset fra ét stearinlys bliver delt mellem 2 gange 2 felter. Derfor skal der 4 til."@da .
+
+f:lysstyrke-ti-meter a f:NumberTask ; f:exercises f:lysstyrke ;
+  f:prompt "Og hvis du sidder 10 meter væk i stedet for 1 meter? Hvor mange stearinlys skal der til for at give lige så meget lys på bogen?"@da ;
+  f:answer 100 ;
+  f:hint "Regn afstanden gange sig selv."@da ;
+  f:because "10 gange 10 er 100 stearinlys."@da .
+
+f:lysstyrke-hvor-langt a f:NumberTask ; f:exercises f:lysstyrke ;
+  f:prompt "Lyset fra en lampe rammer 1 felt 1 meter væk. Et andet sted er det delt mellem 36 felter. Hvor mange meter væk er det?"@da ;
+  f:answer 6 ;
+  f:hint "Hvilket tal gange sig selv giver 36?"@da ;
+  f:because "6 gange 6 er 36, så det er 6 meter væk."@da .

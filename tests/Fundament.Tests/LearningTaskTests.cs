@@ -1,0 +1,161 @@
+using Fundament.Domain.Content;
+
+namespace Fundament.Tests;
+
+public class LearningTaskTests
+{
+    [Theory]
+    [InlineData("12", true)]
+    [InlineData("012", true)]
+    [InlineData("13", false)]
+    [InlineData("-12", false)]
+    [InlineData("", false)]
+    public void A_number_is_judged_by_its_value(string answer, bool correct) =>
+        Assert.Equal(correct, new NumberTask("t", "gange", "", "", "", 12).IsCorrect(answer));
+
+    [Theory]
+    [InlineData("", "")]
+    [InlineData("2000", "2000")]
+    [InlineData("25000", "25.000")]
+    [InlineData("100000", "100.000")]
+    [InlineData("1000000", "1.000.000")]
+    public void Long_numbers_are_shown_in_groups_of_three(string digits, string shown) =>
+        Assert.Equal(shown, NumberTask.Show(digits));
+
+    [Theory]
+    [InlineData(2, 6, true)]
+    [InlineData(3, 4, true)]
+    [InlineData(4, 3, true)]
+    [InlineData(3, 5, false)]
+    [InlineData(1, 12, false)]
+    public void Every_shape_on_the_board_with_the_right_number_of_cells_is_correct(int rows, int columns, bool correct) =>
+        Assert.Equal(correct, new GridTask("t", "gange", "", "", "", 12).IsCorrect(GridTask.Format(rows, columns)));
+
+    [Theory]
+    [InlineData(12, true)]
+    [InlineData(24, true)]
+    [InlineData(7, false)]
+    [InlineData(22, false)]
+    public void A_grid_task_must_fit_on_the_board(int cells, bool possible) =>
+        Assert.Equal(possible, new GridTask("t", "gange", "", "", "", cells).IsPossible);
+
+    [Theory]
+    [InlineData(70, 0, 100, 10, true)]
+    [InlineData(75, 0, 100, 10, false)] // No tick
+    [InlineData(100, 0, 100, 10, false)] // Written there already
+    [InlineData(70, 0, 105, 10, false)] // The line does not end at a tick
+    [InlineData(50, 0, 100, 25, false)] // Too few ticks
+    [InlineData(7, 0, 100, 1, false)] // Too many
+    [InlineData(7, 0, 100, 0, false)]
+    public void A_number_line_must_have_a_tick_for_its_answer(int answer, int from, int to, int step, bool possible) =>
+        Assert.Equal(possible, new LineTask("t", "tallinje", "", "", "", answer, from, to, step, [from, to]).IsPossible);
+
+    [Theory]
+    [InlineData("70", true)]
+    [InlineData("7", false)]
+    [InlineData("", false)]
+    public void A_place_on_the_line_is_judged_by_its_number(string answer, bool correct) =>
+        Assert.Equal(correct, new LineTask("t", "tallinje", "", "", "", 70, 0, 100, 10, [0, 100]).IsCorrect(answer));
+
+    [Fact]
+    public void Tiles_to_order_are_the_same_tiles_in_an_order_that_does_not_change()
+    {
+        OrderTask task = new("t", "sammenligne-tal", "", "", "", ["8", "19", "80", "91"]);
+        Assert.Equal(task.Order.Order(), task.Tiles.Order());
+        Assert.Equal(task.Tiles, new OrderTask("t", "sammenligne-tal", "", "", "", ["8", "19", "80", "91"]).Tiles);
+        Assert.True(task.IsCorrect("8, 19, 80, 91"));
+        Assert.False(task.IsCorrect("91, 80, 19, 8"));
+        Assert.False(task.IsCorrect("8, 19, 80"));
+    }
+
+    [Theory]
+    [InlineData("mod uret, med uret, mod uret, med uret", true)]
+    [InlineData("med uret, mod uret, med uret, mod uret", false)]
+    [InlineData("mod uret, med uret, mod uret", false)]
+    public void Gears_that_touch_turn_opposite_ways(string answer, bool correct) =>
+        Assert.Equal(correct, new GearTask("t", "tandhjul", "", "", "", [12, 10, 14, 10, 12]).IsCorrect(answer));
+
+    [Theory]
+    [InlineData("sol: sol, mus: mus", true)]
+    [InlineData("sol: mus, mus: sol", false)]
+    [InlineData("sol: sol, mus: hus", false)]
+    [InlineData("sol: sol", false)]
+    public void Every_picture_needs_its_own_word(string answer, bool correct) =>
+        Assert.Equal(
+            correct,
+            new MatchWordsTask("t", "laese-ord", "", "", "", [new("sol", "sun"), new("mus", "mouse")], ["hus"]).IsCorrect(answer));
+
+    [Theory]
+    [InlineData("Det er en ko. En kat og en mus.", true)]
+    [InlineData("Det og en ko. En kat er en mus.", false)]
+    [InlineData("Det er en ko.", false)]
+    public void Every_sentence_needs_its_own_word(string answer, bool correct)
+    {
+        FillSentencesTask task = new(
+            "t", "smaa-ord", "", "", "", [new("Det _ en ko.", "er", "cow"), new("En kat _ en mus.", "og", "cat")], ["i"]);
+        Assert.Equal(correct, task.IsCorrect(answer));
+        Assert.Equal(["er", "i", "og"], task.Tiles);
+        Assert.Equal(("Det", "en ko."), (task.Sentences[0].Before, task.Sentences[0].After));
+    }
+
+    [Theory]
+    [InlineData(MirrorSide.Right, "..#/###")]
+    [InlineData(MirrorSide.Left, "..#/###")]
+    [InlineData(MirrorSide.Down, "###/#..")]
+    [InlineData(MirrorSide.Up, "###/#..")]
+    public void A_mirror_turns_the_figure_across_itself(MirrorSide side, string image)
+    {
+        MirrorTask task = new("t", "spejling", "", "", "", new MirrorBoard(["#..", "###"], side));
+        Assert.True(task.IsCorrect(image));
+        Assert.False(task.IsCorrect("#../###"));
+        Assert.Equal(image, MirrorBoard.Format(task.Board.Parse(image)));
+    }
+
+    [Fact]
+    public void An_answer_from_another_board_is_not_shown_again() =>
+        Assert.DoesNotContain(true, new MirrorBoard(["#..", "###"], MirrorSide.Right).Parse("##/##").Cast<bool>());
+
+    /// <summary>The child can go back to an answer, so every form must be able to lay out what the log keeps.</summary>
+    [Fact]
+    public void Every_answer_in_the_content_can_be_shown_again() =>
+        Assert.All(ContentFiles.Package.Modules.SelectMany(m => m.Tasks), task =>
+        {
+            string answer = task switch
+            {
+                WordTask t => WordTask.Format(t.Parts),
+                NumberTask t => $"{t.Answer}",
+                GridTask => GridTask.Format(1, 1),
+                LineTask t => LineTask.Format(t.Answer),
+                OrderTask t => OrderTask.Format(t.Order),
+                GearTask t => GearTask.Format(Enumerable.Range(1, t.Teeth.Count - 1).Select(GearTask.TurnsClockwise)),
+                MirrorTask t => MirrorBoard.Format(t.Board.ImageCells),
+                SortTask t => t.Format(c => t.Groups.Index().First(g => g.Item.Cards.Contains(c)).Index),
+                MatchWordsTask t => t.Format(t.Pictures.Select(p => p.Word)),
+                FillSentencesTask t => t.Format(t.Sentences.Select(s => s.Word)),
+                _ => throw new InvalidOperationException($"No answer for {task.GetType().Name}"),
+            };
+            Assert.True(task.CanShow(answer), $"{task.Id}: {answer}");
+        });
+
+    [Fact]
+    public void A_wrong_answer_is_read_back_as_he_gave_it()
+    {
+        SortTask sort = new("t", "dyregrupper", "", "", "",
+            [new("Fugle", [new("a", "and", ""), new("u", "ugle", "")]), new("Pattedyr", [new("k", "ko", "")])]);
+        MatchWordsTask match = new("t", "laese-ord", "", "", "", [new("sol", ""), new("mus", "")], ["hus"]);
+        FillSentencesTask fill = new("t", "smaa-ord", "", "", "",
+            [new("Må jeg få _ is?", "en", ""), new("Det _ en ko.", "er", "")], ["en is"]);
+
+        Assert.Equal([1, 1, 1], sort.Read(sort.Format(_ => 1)));
+        Assert.Equal(["hus", "sol"], match.Read(match.Format(["hus", "sol"])));
+        Assert.Equal(["er", "en"], fill.Read(fill.Format(["er", "en"])));
+    }
+
+    [Theory]
+    [InlineData("bi+hus")]
+    [InlineData("hus+hus")]
+    [InlineData("hus")]
+    [InlineData("")]
+    public void An_answer_to_a_task_that_has_changed_is_not_shown(string answer) =>
+        Assert.False(new BuildWordTask("t", "sammensatte-ord", "", "", "", "husbåd", ["hus", "båd"], ["sol"]).CanShow(answer));
+}

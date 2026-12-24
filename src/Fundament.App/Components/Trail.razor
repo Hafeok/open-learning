@@ -1,0 +1,18 @@
+@* The way back. It stands in the same corner of every screen, and home always comes first. *@
+<nav class="app-trail label" aria-label="Vejen tilbage">
+    <a class="f-btn f-btn--main" href="hjem" aria-label="Hjem"><Icon Name="home" /></a>
+    @if (Subject is not null)
+    {
+        <a class="f-node f-node--@SubjectColour.Of(Subject) is-place" href="@($"fag/{Subject.Id}")" aria-label="@Subject.Label">
+            <Icon Name="@Subject.Id" /><span>@Subject.Label</span>
+        </a>
+    }
+    @ChildContent
+</nav>
+
+@code {
+    /// <summary>The subject the screen belongs to.</summary>
+    [Parameter] public Subject? Subject { get; set; }
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

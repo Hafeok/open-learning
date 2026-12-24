@@ -1,0 +1,309 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kilde til grafen for Kemi. Se 08-fag.md.
+# gradeBand 3/6/9 = cirka efter hvilket klassetrin. Mangler den, ligger konceptet uden for skolens mål.
+# requires = kan ikke forstås uden. related = hænger sammen, men er ikke et krav.
+
+f:kemi-stage-0 a f:Stage ; f:label "Materialer"@da ; f:order 0 .
+f:kemi-stage-1 a f:Stage ; f:label "Blande og skille"@da ; f:order 1 .
+f:kemi-stage-2 a f:Stage ; f:label "Partikler"@da ; f:order 2 .
+f:kemi-stage-3 a f:Stage ; f:label "Atomer og grundstoffer"@da ; f:order 3 .
+f:kemi-stage-4 a f:Stage ; f:label "Reaktioner"@da ; f:order 4 .
+f:kemi-stage-5 a f:Stage ; f:label "Kemi i verden"@da ; f:order 5 .
+f:kemi-strand-stoffer a f:Strand ; f:label "Stoffer og materialer"@da .
+f:kemi-strand-atomer a f:Strand ; f:label "Atomer og bindinger"@da .
+f:kemi-strand-reaktioner a f:Strand ; f:label "Reaktioner"@da .
+f:kemi-strand-verden a f:Strand ; f:label "Kemi i verden"@da .
+
+f:materialer a f:Concept ; f:label "Hvad er det lavet af?"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-stoffer ; f:stage f:kemi-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan kende forskel på træ, metal, plast, glas og sten"@da .
+
+f:materialers-egenskaber a f:Concept ; f:label "Materialers egenskaber"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-stoffer ; f:stage f:kemi-stage-0 ; f:gradeBand 3 ;
+  f:requires f:materialer, f:sortere-data ;
+  f:goal "Jeg kan vælge det bedste materiale til en opgave"@da .
+
+f:oploese a f:Concept ; f:label "Opløse"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-stoffer ; f:stage f:kemi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:materialer ;
+  f:goal "Jeg kan vise, at sukkeret stadig er i vandet, selv om det er væk"@da .
+
+f:blandinger a f:Concept ; f:label "Blandinger"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-stoffer ; f:stage f:kemi-stage-1 ; f:gradeBand 6 ;
+  f:requires f:oploese ;
+  f:goal "Jeg kan kende forskel på en blanding og ét stof"@da .
+
+f:skille-blandinger a f:Concept ; f:label "Skille blandinger ad"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-stoffer ; f:stage f:kemi-stage-1 ; f:gradeBand 6 ;
+  f:requires f:blandinger, f:tilstandsformer ;
+  f:goal "Jeg kan få salt og sand hver for sig igen"@da .
+
+f:ild a f:Concept ; f:label "Ild"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-reaktioner ; f:stage f:kemi-stage-1 ; f:gradeBand 6 ;
+  f:requires f:materialers-egenskaber, f:luft-er-noget ;
+  f:goal "Jeg kan slukke et lys på tre måder og forklare hvorfor"@da .
+
+f:sikkerhed-i-lab a f:Concept ; f:label "Sikkert i laboratoriet"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-stoffer ; f:stage f:kemi-stage-1 ; f:gradeBand 6 ;
+  f:requires f:materialer ;
+  f:goal "Jeg kan aflæse faresymboler og arbejde sikkert"@da .
+
+f:genanvendelse a f:Concept ; f:label "Sortere og genbruge"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-verden ; f:stage f:kemi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:materialers-egenskaber ;
+  f:goal "Jeg kan sortere affald og forklare, hvad det bliver til"@da .
+
+f:krystaller a f:Concept ; f:label "Krystaller"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-stoffer ; f:stage f:kemi-stage-1 ;
+  f:requires f:oploese, f:rumlige-figurer ;
+  f:goal "Jeg kan dyrke en krystal og se, at formen gentager sig"@da .
+
+f:farvestoffer a f:Concept ; f:label "Farvernes hemmelighed"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-stoffer ; f:stage f:kemi-stage-1 ;
+  f:requires f:blandinger ;
+  f:goal "Jeg kan dele en sort tusch op i alle dens farver"@da .
+
+f:rent-stof a f:Concept ; f:label "Rene stoffer"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-stoffer ; f:stage f:kemi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:skille-blandinger, f:partikelmodel ;
+  f:goal "Jeg kan forklare rent stof som ens partikler"@da .
+
+f:stoffers-kendetegn a f:Concept ; f:label "Stoffers fingeraftryk"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-stoffer ; f:stage f:kemi-stage-2 ; f:gradeBand 9 ;
+  f:requires f:rent-stof, f:faseovergange, f:massefylde ;
+  f:goal "Jeg kan genkende et stof på smeltepunkt, kogepunkt og massefylde"@da .
+
+f:nyt-stof a f:Concept ; f:label "Nyt stof eller samme stof?"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-reaktioner ; f:stage f:kemi-stage-2 ; f:gradeBand 9 ;
+  f:requires f:rent-stof ;
+  f:goal "Jeg kan kende forskel på at smelte et lys og at brænde det"@da .
+
+f:atomer a f:Concept ; f:label "Atomer"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:partikelmodel ;
+  f:related f:rent-stof ;
+  f:goal "Jeg kan forklare, at partikler er bygget af få slags atomer"@da .
+
+f:syre-base a f:Concept ; f:label "Surt og basisk"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-reaktioner ; f:stage f:kemi-stage-2 ; f:gradeBand 9 ;
+  f:requires f:oploese, f:sikkerhed-i-lab ;
+  f:goal "Jeg kan bruge rødkål til at finde ud af, hvad der er surt"@da .
+
+f:vandrensning a f:Concept ; f:label "Rent vand"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-verden ; f:stage f:kemi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:skille-blandinger ;
+  f:goal "Jeg kan bygge et filter og forklare, hvad et vandværk og et rensningsanlæg gør"@da .
+
+f:grundstoffer a f:Concept ; f:label "Grundstoffer"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:atomer ;
+  f:goal "Jeg kan kende forskel på et grundstof og en kemisk forbindelse"@da .
+
+f:mol a f:Concept ; f:label "Mol"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:atomer, f:vaegt, f:dele ;
+  f:related f:molekyler ;
+  f:goal "Jeg kan tælle atomer ved at veje dem og forklare, hvad 1 mol er"@da .
+
+f:molekyler a f:Concept ; f:label "Molekyler"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-3 ; f:gradeBand 6 ;
+  f:requires f:atomer ;
+  f:goal "Jeg kan bygge vand, ilt og kuldioxid med kugler"@da .
+
+f:kemiske-symboler a f:Concept ; f:label "Kemiens alfabet"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:grundstoffer, f:molekyler ;
+  f:goal "Jeg kan læse og skrive formler som H₂O og CO₂"@da .
+
+f:atomets-opbygning a f:Concept ; f:label "Inde i atomet"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:atomer, f:statisk-el ;
+  f:related f:naturmodeller ;
+  f:goal "Jeg kan tegne et atom med protoner, neutroner og elektroner"@da .
+
+f:elektronskaller a f:Concept ; f:label "Elektronskaller"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:atomets-opbygning ;
+  f:goal "Jeg kan fordele elektronerne i de første 20 grundstoffer"@da .
+
+f:periodesystem a f:Concept ; f:label "Det periodiske system"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:grundstoffer, f:elektronskaller ;
+  f:goal "Jeg kan forudsige et grundstofs opførsel ud fra dets plads"@da .
+
+f:ioner a f:Concept ; f:label "Ioner"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:elektronskaller, f:negative-tal ;
+  f:goal "Jeg kan forklare, hvorfor et atom afgiver eller optager elektroner"@da .
+
+f:salte a f:Concept ; f:label "Salte"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:ioner, f:periodesystem ;
+  f:goal "Jeg kan finde formlen for et salt, så ladningerne går op"@da .
+
+f:elektronparbinding a f:Concept ; f:label "Atomer, der deler elektroner"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:elektronskaller, f:molekyler ;
+  f:goal "Jeg kan tegne vand og metan med streger og prikker"@da .
+
+f:metaller a f:Concept ; f:label "Hvorfor metaller leder"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:periodesystem, f:ledere ;
+  f:goal "Jeg kan forklare metallers egenskaber med frie elektroner"@da .
+
+f:luftens-stoffer a f:Concept ; f:label "Hvad er luft lavet af?"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-verden ; f:stage f:kemi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:molekyler, f:procent ;
+  f:goal "Jeg kan vise luftens sammensætning i et diagram"@da .
+
+f:grundstoffernes-historie a f:Concept ; f:label "Jagten på grundstofferne"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-3 ;
+  f:requires f:periodesystem ;
+  f:goal "Jeg kan forklare, hvordan man kunne forudsige et stof, ingen havde set"@da .
+
+f:massebevarelse a f:Concept ; f:label "Intet forsvinder"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-reaktioner ; f:stage f:kemi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:nyt-stof, f:atomer, f:vaegt ;
+  f:goal "Jeg kan vise, at stofferne vejer det samme før og efter"@da .
+
+f:reaktionsskema a f:Concept ; f:label "Reaktionsskemaer"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-reaktioner ; f:stage f:kemi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:kemiske-symboler, f:massebevarelse, f:lighedstegn ;
+  f:goal "Jeg kan afstemme et skema, så der er lige mange atomer på begge sider"@da .
+
+f:forbraending a f:Concept ; f:label "Forbrænding"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-reaktioner ; f:stage f:kemi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:ild, f:reaktionsskema ;
+  f:goal "Jeg kan skrive skemaet for forbrænding af kul og metan"@da .
+
+f:varme-i-reaktioner a f:Concept ; f:label "Reaktioner med varme"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-reaktioner ; f:stage f:kemi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:nyt-stof, f:energiformer, f:temperatur ;
+  f:goal "Jeg kan undersøge, om en reaktion giver eller tager varme"@da .
+
+f:reaktionshastighed a f:Concept ; f:label "Hurtige og langsomme reaktioner"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-reaktioner ; f:stage f:kemi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:nyt-stof, f:fair-forsoeg ;
+  f:goal "Jeg kan få en reaktion til at gå hurtigere og forklare det med partikler"@da .
+
+f:koncentration a f:Concept ; f:label "Koncentration"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-stoffer ; f:stage f:kemi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:oploese, f:procent, f:enheder ;
+  f:goal "Jeg kan blande en opløsning med en bestemt styrke"@da .
+
+f:ph-skala a f:Concept ; f:label "pH-skalaen"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-reaktioner ; f:stage f:kemi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:syre-base, f:ioner, f:koncentration ;
+  f:goal "Jeg kan måle pH og forklare den med hydrogenioner"@da .
+
+f:neutralisation a f:Concept ; f:label "Syre møder base"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-reaktioner ; f:stage f:kemi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:ph-skala, f:salte, f:reaktionsskema ;
+  f:goal "Jeg kan få en syre og en base til at blive til salt og vand"@da .
+
+f:redox a f:Concept ; f:label "Rust og redox"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-reaktioner ; f:stage f:kemi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:ioner, f:reaktionsskema ;
+  f:goal "Jeg kan forklare rust som elektroner, der flytter sig"@da .
+
+f:vandmolekylet a f:Concept ; f:label "Vand er mærkeligt"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:elektronparbinding, f:faseovergange ;
+  f:goal "Jeg kan forklare, hvorfor is flyder, og hvorfor vand opløser salt"@da .
+
+f:kulbrinter a f:Concept ; f:label "Kulbrinter"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:elektronparbinding, f:kemiske-symboler ;
+  f:goal "Jeg kan bygge metan, propan og oktan og sammenligne dem"@da .
+
+f:kemisk-analyse a f:Concept ; f:label "Kemisk detektiv"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-stoffer ; f:stage f:kemi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:stoffers-kendetegn, f:ioner ;
+  f:goal "Jeg kan påvise et ukendt stof med flammefarve og fældning"@da .
+
+f:kulstofs-former a f:Concept ; f:label "Diamant og grafit"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-4 ;
+  f:requires f:elektronparbinding, f:materialers-egenskaber ;
+  f:goal "Jeg kan forklare, hvordan samme atom kan give det hårdeste og det bløde"@da .
+
+f:kemisk-ligevaegt a f:Concept ; f:label "Reaktioner begge veje"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-reaktioner ; f:stage f:kemi-stage-4 ;
+  f:requires f:reaktionshastighed, f:koncentration ;
+  f:goal "Jeg kan forklare, hvordan noget kan stå stille, mens alt bevæger sig"@da .
+
+f:fyrvaerkeri a f:Concept ; f:label "Fyrværkeri"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-reaktioner ; f:stage f:kemi-stage-4 ;
+  f:requires f:forbraending, f:kemisk-analyse ;
+  f:goal "Jeg kan forklare, hvor farverne og braget kommer fra"@da .
+
+f:katalysator a f:Concept ; f:label "Katalysator"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-reaktioner ; f:stage f:kemi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:reaktionshastighed ;
+  f:goal "Jeg kan forklare, hvordan noget kan hjælpe uden selv at blive brugt"@da .
+
+f:batteri a f:Concept ; f:label "Batteri"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-reaktioner ; f:stage f:kemi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:redox, f:stroem-og-spaending ;
+  f:goal "Jeg kan bygge et batteri af en citron og to metaller"@da .
+
+f:elektrolyse a f:Concept ; f:label "Elektrolyse"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-reaktioner ; f:stage f:kemi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:batteri, f:salte ;
+  f:goal "Jeg kan dele vand i brint og ilt med strøm"@da .
+
+f:alkoholer-og-syrer a f:Concept ; f:label "Alkoholer og organiske syrer"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-atomer ; f:stage f:kemi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:kulbrinter, f:syre-base ;
+  f:goal "Jeg kan kende forskel på sprit og eddike på deres opbygning"@da .
+
+f:plast a f:Concept ; f:label "Plast"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-verden ; f:stage f:kemi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:kulbrinter ;
+  f:goal "Jeg kan forklare plast som lange kæder og vurdere, hvorfor det er svært at nedbryde"@da .
+
+f:madens-molekyler a f:Concept ; f:label "Madens molekyler"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-verden ; f:stage f:kemi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:alkoholer-og-syrer ;
+  f:goal "Jeg kan kende forskel på kulhydrat, fedt og protein som molekyler"@da .
+
+f:carbonkredsloeb a f:Concept ; f:label "Kulstoffets kredsløb"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-verden ; f:stage f:kemi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:forbraending, f:fotosyntese, f:respiration ;
+  f:goal "Jeg kan følge et kulstofatom gennem luft, plante, dyr og jord"@da .
+
+f:nitrogenkredsloeb a f:Concept ; f:label "Kvælstoffets kredsløb"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-verden ; f:stage f:kemi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:luftens-stoffer, f:ioner, f:nedbrydere ;
+  f:goal "Jeg kan følge kvælstof fra luft til plante og tilbage"@da .
+
+f:goedning a f:Concept ; f:label "Gødning"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-verden ; f:stage f:kemi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:nitrogenkredsloeb, f:salte, f:plantevaekst ;
+  f:goal "Jeg kan forklare, hvad planter mangler, og hvad der sker, når de får for meget"@da .
+
+f:drivhusgasser a f:Concept ; f:label "Drivhusgasser"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-verden ; f:stage f:kemi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:carbonkredsloeb, f:em-spektrum ;
+  f:goal "Jeg kan forklare, hvilke gasser der holder på varmen, og hvor de kommer fra"@da .
+
+f:raastof-til-produkt a f:Concept ; f:label "Fra råstof til produkt"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-verden ; f:stage f:kemi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:redox, f:metaller, f:raastoffer ;
+  f:goal "Jeg kan følge jern fra malm til cykel"@da .
+
+f:ozonlag a f:Concept ; f:label "Ozonlaget"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-verden ; f:stage f:kemi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:luftens-stoffer, f:em-spektrum ;
+  f:goal "Jeg kan forklare forskellen på ozonlaget og drivhuseffekten"@da .
+
+f:smarte-materialer a f:Concept ; f:label "Materialer, der husker"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-verden ; f:stage f:kemi-stage-5 ;
+  f:requires f:metaller, f:plast ;
+  f:goal "Jeg kan undersøge et materiale, der ændrer sig med varme eller lys"@da .
+
+f:stjernestoev a f:Concept ; f:label "Vi er lavet af stjerner"@da ; f:subject f:Kemi ;
+  f:strand f:kemi-strand-verden ; f:stage f:kemi-stage-5 ;
+  f:requires f:grundstoffer ;
+  f:related f:stjerners-liv, f:periodesystem ;
+  f:goal "Jeg kan forklare, hvor jernet i mit blod blev til"@da .

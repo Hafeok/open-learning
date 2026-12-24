@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <PackageReference Include="Varve.Shacl.Sparql" Version="$(VarveVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <ProjectReference Include="../../src/Fundament.Domain/Fundament.Domain.csproj" />
+    <Content Include="../../content/**" LinkBase="content" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../curriculum/**" LinkBase="content/curriculum" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../matematik.ttl" Link="content/curriculum/matematik.ttl" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../11-indholdsspecifikation.md" Link="11-indholdsspecifikation.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

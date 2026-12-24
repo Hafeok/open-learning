@@ -1,0 +1,119 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit:
+# - Aflæsning: søjlen på hver figur er tegnet ud fra facit, så figur og svar ikke kan være uenige.
+# - Regnestykker: regnet efter som afstande på en tallinje i et særskilt script.
+# - Svar er altid hele tal fra nul og op. Er det frost, spørges der om antal grader under nul.
+# - Sortering: et fakta. Kilden står på hvert kort som f:source.
+# Det absolutte nulpunkt er minus 273,15 grader. Vands frysepunkt og kogepunkt gælder ved almindeligt lufttryk.
+
+f:modul-temperatur a f:Module ;
+  f:teaches f:temperatur ;
+  f:question "Kan noget være koldere end nul?"@da ;
+  f:steps (
+    [ f:figure "thermometer-20" ;
+      f:text "Et termometer er en tallinje, der står op. {a:Søjlen} viser, hvor varmt det er. Her er det 20 grader."@da ]
+    [ f:figure "thermometer-water" ;
+      f:text "Skalaen hedder celsius efter svenskeren Anders Celsius. Den er lavet efter vand. Ved {b:0 grader} fryser vand, og ved {a:100 grader} koger det."@da ]
+    [ f:figure "thermometer-below-zero" ;
+      f:text "Det kan sagtens være koldere end nul. Så tæller man videre nedad. {b:Minus 5} er 5 grader under nul. Minus 10 er endnu koldere."@da ]
+    [ f:figure "thermometer-across-zero" ;
+      f:text "Hvor langt er der fra minus 4 til 6? Gå først de {b:4 op til nul}. Gå så de {a:6 videre}. Det er 10 grader i alt."@da ]
+    [ f:figure "thermometer-things" ;
+      f:text "En fryser er cirka minus 18 grader. Et køleskab er cirka 5 grader. Din krop er cirka 37."@da ]
+    [ f:figure "thermometer-coldest" ;
+      f:text "Der er en bund. Intet kan blive koldere end cirka {b:minus 273 grader}. Det kaldes det absolutte nulpunkt."@da ]
+  ) ;
+  f:tasks (
+    f:temperatur-aflaes-14
+    f:temperatur-under-nul
+    f:temperatur-aflaes-26
+    f:temperatur-koldest
+    f:temperatur-op-over-nul
+    f:temperatur-ned-under-nul
+    f:temperatur-hvor-varmt
+    f:temperatur-aflaes-35
+    f:temperatur-timer
+    f:temperatur-fryser-og-stue
+    f:temperatur-krop-og-kogende
+  ) .
+
+f:temperatur-aflaes-14 a f:NumberTask ; f:exercises f:temperatur ;
+  f:figure "read-14" ;
+  f:prompt "Hvor mange grader viser termometeret? Hver lille streg er 1 grad."@da ;
+  f:answer 14 ;
+  f:hint "Find 10, og tæl de små streger opad."@da ;
+  f:because "Søjlen når 4 streger over 10. Det er 14 grader."@da .
+
+f:temperatur-under-nul a f:NumberTask ; f:exercises f:temperatur ;
+  f:figure "read-minus-7" ;
+  f:prompt "Her er det frost. Hvor mange grader under nul er det? Hver lille streg er 1 grad."@da ;
+  f:answer 7 ;
+  f:hint "Begynd ved nul, og tæl de små streger nedad til toppen af søjlen."@da ;
+  f:because "Søjlen slutter 7 streger under nul. Det er minus 7 grader."@da .
+
+f:temperatur-aflaes-26 a f:NumberTask ; f:exercises f:temperatur ;
+  f:figure "read-26" ;
+  f:prompt "Pas på, her er der færre streger. Hver lille streg er 2 grader. Hvor mange grader viser termometeret?"@da ;
+  f:answer 26 ;
+  f:hint "Find 20, og tæl 2 ad gangen."@da ;
+  f:because "Søjlen når 3 streger over 20. Hver streg er 2 grader, så det er 26."@da .
+
+f:temperatur-koldest a f:NumberTask ; f:exercises f:temperatur ;
+  f:prompt "I går var det minus 7 grader. I dag er det minus 12 grader. Hvor mange grader koldere er det blevet?"@da ;
+  f:answer 5 ;
+  f:hint "Hvor mange streger er der på termometeret fra minus 7 ned til minus 12?"@da ;
+  f:because "Fra 7 under nul til 12 under nul er der 5 grader."@da .
+
+f:temperatur-op-over-nul a f:NumberTask ; f:exercises f:temperatur ;
+  f:prompt "Om morgenen er det minus 3 grader. Midt på dagen er det 8 grader. Hvor mange grader er det steget?"@da ;
+  f:answer 11 ;
+  f:hint "Gå først op til nul. Gå så videre til 8."@da ;
+  f:because "Der er 3 grader op til nul og 8 videre. Det er 11."@da .
+
+f:temperatur-ned-under-nul a f:NumberTask ; f:exercises f:temperatur ;
+  f:prompt "Det er 4 grader. Om natten falder temperaturen 10 grader. Hvor mange grader under nul bliver det?"@da ;
+  f:answer 6 ;
+  f:hint "De første 4 grader går ned til nul. Hvor mange er der tilbage?"@da ;
+  f:because "4 grader ned til nul og 6 videre. Det bliver minus 6 grader."@da .
+
+f:temperatur-hvor-varmt a f:SortTask ; f:exercises f:temperatur ;
+  f:prompt "Her er en bageovn med brød i, et badekar, en fryser, en krop og glødende lava. Hvor varmt er der?"@da ;
+  f:groups (
+    [ f:label "Under 0"@da ; f:cards ( f:varmt-fryser ) ]
+    [ f:label "Fra 0 til 100"@da ; f:cards ( f:varmt-bad f:varmt-krop ) ]
+    [ f:label "Over 100"@da ; f:cards ( f:varmt-ovn f:varmt-lava ) ]
+  ) ;
+  f:hint "Hvor ville vand fryse? Hvor ville det koge væk?"@da ;
+  f:because "Fryseren er cirka minus 18. Badevand er knap 40, og kroppen er 37. Ovnen er cirka 200, og lava er cirka 1000."@da .
+
+f:temperatur-aflaes-35 a f:NumberTask ; f:exercises f:temperatur ;
+  f:figure "read-35" ;
+  f:prompt "Her står der kun 0, 50 og 100, og der er 10 streger på hver 50. Hvor mange grader viser termometeret?"@da ;
+  f:answer 35 ;
+  f:hint "10 streger er 50 grader. Hvor meget er 1 streg?"@da ;
+  f:because "Hver streg er 5 grader. Tæl op med 5, til du når søjlens top: 5, 10, 15, 20, 25, 30, 35."@da .
+
+f:temperatur-timer a f:NumberTask ; f:exercises f:temperatur ;
+  f:prompt "Klokken 18 er det 6 grader. Hver time falder temperaturen 2 grader. Hvor mange timer går der, til det er minus 4 grader?"@da ;
+  f:answer 5 ;
+  f:hint "Hvor mange grader er der i alt fra 6 ned til minus 4?"@da ;
+  f:because "Der er 10 grader fra 6 til minus 4. Med 2 grader i timen tager det 5 timer."@da .
+
+f:temperatur-fryser-og-stue a f:NumberTask ; f:exercises f:temperatur ;
+  f:prompt "I fryseren er det minus 18 grader. I stuen er det 21 grader. Hvor mange grader varmere er der i stuen?"@da ;
+  f:answer 39 ;
+  f:hint "Hvor langt er der fra minus 18 til nul? Og fra nul til 21?"@da ;
+  f:because "18 grader op til nul og 21 videre er 39."@da .
+
+f:temperatur-krop-og-kogende a f:NumberTask ; f:exercises f:temperatur ;
+  f:prompt "Din krop er 37 grader. Kogende vand er 100 grader. Hvor mange grader varmere er det kogende vand?"@da ;
+  f:answer 63 ;
+  f:hint "Gå fra 37 til 40, og så videre til 100."@da ;
+  f:because "Der er 3 grader op til 40 og 60 videre. Det er 63."@da .
+
+f:varmt-fryser a f:Card ; f:label "fryser"@da ; f:figure "event-freezer" ; f:source <https://lex.dk/frysepunkt> .
+f:varmt-bad a f:Card ; f:label "badekar"@da ; f:figure "hot-bath" ; f:source <https://lex.dk/temperatur_-_fysisk_begreb> .
+f:varmt-krop a f:Card ; f:label "krop"@da ; f:figure "hot-body" ; f:source <https://lex.dk/kropstemperatur> .
+f:varmt-ovn a f:Card ; f:label "bageovn"@da ; f:figure "hot-oven" ; f:source <https://lex.dk/temperatur_-_fysisk_begreb> .
+f:varmt-lava a f:Card ; f:label "lava"@da ; f:figure "hot-lava" ; f:source <https://lex.dk/lava> .

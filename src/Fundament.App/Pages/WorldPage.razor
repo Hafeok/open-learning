@@ -1,0 +1,48 @@
+@page "/fag"
+@inherits ProfilePage
+
+@if (HasProfile)
+{
+    <div class="f-app">
+        <header class="f-top">
+            <Trail />
+            <h1 class="title">Alle fag</h1>
+            <SurpriseButton />
+        </header>
+        <main class="f-fill">
+            <div class="f-world">
+                @foreach (var family in State.Graph.Subjects.GroupBy(s => s.Family).OrderBy(g => g.Key?.Order ?? int.MaxValue))
+                {
+                    <section>
+                        @if (family.Key is not null)
+                        {
+                            <h2 class="label">@family.Key.Label</h2>
+                        }
+                        @foreach (Subject subject in family)
+                        {
+                            bool isReady = ready.Contains(subject);
+                            <a class="f-node f-node--@SubjectColour.Of(subject) @(isReady ? "is-place" : "is-unbuilt") label"
+                               href="@($"fag/{subject.Id}{(isReady ? "" : "/kort")}")">
+                                <Icon Name="@(isReady ? subject.Id : "pencil")" /><span>@subject.Label</span>
+                            </a>
+                        }
+                    </section>
+                }
+            </div>
+            @foreach (var ground in State.Graph.Concepts.Where(c => c.Strand is { IsGround: true }).GroupBy(c => (c.Subject, c.Strand)))
+            {
+                <a class="f-node f-node--@SubjectColour.Of(ground.Key.Subject) is-place label app-ground"
+                   href="@($"fag/{ground.Key.Subject.Id}?spor={ground.Key.Strand!.Id}")">
+                    <Icon Name="@ground.Key.Subject.Id" /><span>@ground.Key.Strand.Label</span>
+                </a>
+            }
+        </main>
+        <footer class="f-base label"><span class="app-legend"><Icon Name="pencil" />er på tegnebrættet. Du kan kigge, men ikke øve endnu.</span></footer>
+    </div>
+}
+
+@code {
+    private HashSet<Subject> ready = [];
+
+    protected override void OnParametersSet() => ready = HasProfile ? State.Ready.Select(c => c.Subject).ToHashSet() : [];
+}

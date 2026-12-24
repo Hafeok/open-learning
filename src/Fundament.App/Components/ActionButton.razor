@@ -1,0 +1,29 @@
+@* A button for the children. Some of them do not read yet, so it shows a drawing. The name is for screen readers, for a mouse that rests on it, and for a finger that rests on it: then it is said aloud (ButtonVoice). *@
+@if (Href is not null)
+{
+    <a class="@Css" href="@Href" aria-label="@Name" title="@Name" data-say="@Name" @attributes="Others"><Icon Name="@Icon" />@ChildContent</a>
+}
+else
+{
+    <button class="@Css" aria-label="@Name" title="@Name" data-say="@Name" @onclick="OnClick" @attributes="Others"><Icon Name="@Icon" />@ChildContent</button>
+}
+
+@code {
+    /// <summary>The same action has the same drawing everywhere. The list is in the README of the design system.</summary>
+    [Parameter, EditorRequired] public string Icon { get; set; } = "";
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+
+    /// <summary>The next thing to do. At most one on a screen.</summary>
+    [Parameter] public bool IsMain { get; set; }
+
+    /// <summary>Makes it a link.</summary>
+    [Parameter] public string? Href { get; set; }
+    [Parameter] public EventCallback OnClick { get; set; }
+
+    /// <summary>What a drawing cannot say: a number, or the name of a concept.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)] public IReadOnlyDictionary<string, object>? Others { get; set; }
+
+    private string Css => $"f-btn {(ChildContent is null ? "f-btn--icon" : "label")} {(IsMain ? "f-btn--main" : "")}";
+}

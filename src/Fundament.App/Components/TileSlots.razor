@@ -1,0 +1,91 @@
+@implements IDisposable
+@inject Device Device
+
+<div class="f-stack @Style" @ref="root">
+    <div class="f-slots">
+        @for (int i = 0; i < slots.Length; i++)
+        {
+            int slot = i;
+            <div class="app-slot">
+                @Above?.Invoke(slot)
+                <button class="f-slot label @(slots[slot] is null ? "" : "is-full")" data-slot="@slot" disabled="@Disabled"
+                        aria-label="@($"Felt {slot + 1}: {(slots[slot] is { } t ? Tiles[t] : "tomt")}")"
+                        @onclick="() => TapSlot(slot)">
+                    @(slots[slot] is { } tile ? Tiles[tile] : "")
+                </button>
+                @After?.Invoke(slot)
+            </div>
+        }
+    </div>
+    @* After an answer the tiles only take up room from the reply. *@
+    <div class="f-tiles label" hidden="@Disabled">
+        @for (int i = 0; i < Tiles.Count; i++)
+        {
+            int tile = i;
+            <button class="f-tile @(picked == tile ? "is-picked" : "") @(slots.Contains(tile) ? "is-used" : "")"
+                    data-tile="@tile" disabled="@Disabled" aria-pressed="@(picked == tile ? "true" : "false")"
+                    @onclick="() => picked = picked == tile ? null : tile">@Tiles[tile]</button>
+        }
+    </div>
+</div>
+
+@code {
+    private int?[] slots = [];
+    private int? picked;
+    private ElementReference root;
+    private DotNetObjectReference<TileSlots>? self;
+
+    [Parameter, EditorRequired] public IReadOnlyList<string> Tiles { get; set; } = [];
+    [Parameter, EditorRequired] public int Count { get; set; }
+
+    /// <summary>The tiles that lie in the slots from the start, all of them or none.</summary>
+    [Parameter] public IReadOnlyList<string>? Initial { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public string Style { get; set; } = "";
+
+    /// <summary>What stands above a slot, such as the picture its word belongs to.</summary>
+    [Parameter] public RenderFragment<int>? Above { get; set; }
+
+    /// <summary>What follows a slot, such as the rest of its sentence.</summary>
+    [Parameter] public RenderFragment<int>? After { get; set; }
+
+    /// <summary>The tiles in their slots when every slot is full, otherwise null.</summary>
+    [Parameter] public EventCallback<IReadOnlyList<string>?> Filled { get; set; }
+
+    protected override void OnInitialized()
+    {
+        slots = new int?[Count];
+        foreach ((int slot, string text) in (Initial ?? []).Index())
+        {
+            // Two tiles can say the same, such as the letters of a word.
+            slots[slot] = Tiles.Index().Where(t => t.Item == text && !slots.Contains(t.Index)).Select(t => (int?)t.Index).FirstOrDefault();
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            self = DotNetObjectReference.Create(this);
+            await Device.EnableDragAsync(root, self);
+        }
+    }
+
+    [JSInvokable]
+    public async Task OnDropped(int tile, int slot)
+    {
+        await PlaceAsync(tile, slot);
+        StateHasChanged();
+    }
+
+    private Task TapSlot(int slot) => picked is { } tile ? PlaceAsync(tile, slot) : PlaceAsync(null, slot);
+
+    private Task PlaceAsync(int? tile, int slot)
+    {
+        slots[slot] = tile;
+        picked = null;
+        return Filled.InvokeAsync(slots.All(s => s is not null) ? slots.Select(s => Tiles[s!.Value]).ToList() : null);
+    }
+
+    public void Dispose() => self?.Dispose();
+}

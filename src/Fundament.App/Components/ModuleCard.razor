@@ -1,0 +1,33 @@
+@inject AppState State
+
+@* The whole card is the link. The speaker lies above it, so a question can be heard before it is opened. *@
+<article class="app-module f-node--@SubjectColour.Of(concept.Subject) @(IsMain ? "is-main" : "")">
+    <a href="@($"modul/{Module.ConceptId}")">
+        <span class="@(IsMain ? "question" : "read-medium")">@Module.Question</span>
+        <span class="label">@Prefix@concept.Label</span>
+    </a>
+    <ModulePicture Module="Module" />
+    <SpeechButton Text="@Module.Question" Label="@($"Læs op: {Module.Question}")" />
+    @if (correct > 0)
+    {
+        <MasteryTrack Correct="correct" />
+    }
+</article>
+
+@code {
+    private Concept concept = null!;
+    private int correct;
+
+    [Parameter, EditorRequired] public Module Module { get; set; } = null!;
+
+    /// <summary>The one large card on the home screen.</summary>
+    [Parameter] public bool IsMain { get; set; }
+
+    [Parameter] public string? Prefix { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        concept = State.Graph[Module.ConceptId];
+        correct = State.Progress.CorrectCount(Module.ConceptId);
+    }
+}

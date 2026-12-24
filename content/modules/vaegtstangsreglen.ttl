@@ -1,0 +1,112 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: hver opgave er skrevet om til et regnestykke og prøvet med alle hele tal fra 0 til 1000. Præcis ét tal passer.
+# Teksterne siger regnestykket med ord, så de også virker læst højt. Figuren viser det med tegn.
+# Reglen, kraft gange afstand til omdrejningspunktet, er vægtstangsprincippet. Vippens egen vægt er lige stor på begge sider og går ud.
+
+f:modul-vaegtstangsreglen a f:Module ;
+  f:teaches f:vaegtstangsreglen ;
+  f:question "Hvordan kan et barn løfte en voksen på en vippe?"@da ;
+  f:steps (
+    [ f:figure "seesaw-equal" ;
+      f:text "Her er en vippe med pladser fra 1 til 6 på hver side. Der ligger {a:1 klods} på plads 3 og {b:1 klods} på plads 3. Vippen er i balance."@da ]
+    [ f:figure "seesaw-further-out" ;
+      f:text "Flyt {b:den ene klods} ud på plads 5. Den er ikke blevet tungere, men nu går den side ned. Jo længere ude den ligger, jo mere trækker den."@da ]
+    [ f:figure "seesaw-two-and-one" ;
+      f:text "{a:2 klodser} på plads 2 holder balancen med {b:1 klods} på plads 4. Halvt så meget vægt, men dobbelt så langt ude."@da ]
+    [ f:figure "seesaw-rule" ;
+      f:text "Der er en regel. Gang antallet af klodser med pladsen. {a:2 gange 2} er 4, og {b:1 gange 4} er også 4. Når tallene er ens, er vippen i balance."@da ]
+    [ f:figure "seesaw-find-place" ;
+      f:text "Så kan du regne ud, hvor {a:2 klodser} skal ligge. På den anden side er der 3 gange 2, altså 6. 2 gange pladsen skal også være 6. Så er det plads 3."@da ]
+    [ f:figure "seesaw-child-and-adult" ;
+      f:text "{b:Den voksne} vejer 3 gange så meget som {a:barnet}. Når barnet sidder 3 gange så langt ude, er de i balance. Sidder barnet lidt længere ude, går den voksne op."@da ]
+  ) ;
+  f:tasks (
+    f:vaegtstangsreglen-fire-klodser
+    f:vaegtstangsreglen-seks-klodser
+    f:vaegtstangsreglen-hvor-mange
+    f:vaegtstangsreglen-lineal
+    f:vaegtstangsreglen-fem-klodser
+    f:vaegtstangsreglen-to-bunker
+    f:vaegtstangsreglen-voksen-og-barn
+    f:vaegtstangsreglen-en-mere
+    f:vaegtstangsreglen-fyld-op
+    f:vaegtstangsreglen-stenen
+    f:vaegtstangsreglen-tre-bunker
+  ) .
+
+f:vaegtstangsreglen-fire-klodser a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
+  f:figure "seesaw-4-at-2" ;
+  f:prompt "Der ligger 4 klodser på plads 2. Du har 2 klodser. På hvilken plads skal de ligge på den anden side, så vippen er i balance?"@da ;
+  f:answer 4 ;
+  f:hint "Hvad er 4 gange 2? 2 gange pladsen skal give det samme."@da ;
+  f:because "4 gange 2 er 8, og 2 gange 4 er også 8."@da .
+
+f:vaegtstangsreglen-seks-klodser a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
+  f:figure "seesaw-6-at-1" ;
+  f:prompt "Der ligger 6 klodser på plads 1. Du har 2 klodser. På hvilken plads skal de ligge på den anden side, så vippen er i balance?"@da ;
+  f:answer 3 ;
+  f:hint "Hvad er 6 gange 1? 2 gange pladsen skal give det samme."@da ;
+  f:because "6 gange 1 er 6, og 2 gange 3 er også 6."@da .
+
+f:vaegtstangsreglen-hvor-mange a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
+  f:figure "seesaw-3-at-4" ;
+  f:prompt "Der ligger 3 klodser på plads 4. Hvor mange klodser skal der ligge på plads 6 på den anden side, så vippen er i balance?"@da ;
+  f:answer 2 ;
+  f:hint "Hvad er 3 gange 4? Hvor mange gange 6 giver det samme?"@da ;
+  f:because "3 gange 4 er 12, og 2 gange 6 er også 12."@da .
+
+f:vaegtstangsreglen-lineal a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
+  f:prompt "Du lægger 2 ens mønter 6 centimeter fra midten af en lineal. Hvor mange centimeter fra midten skal du lægge 3 af de samme mønter på den anden side?"@da ;
+  f:build "Læg en lineal på tværs af en blyant, så den er i balance. Stil mønterne i to stakke, og prøv dig frem."@da ;
+  f:answer 4 ;
+  f:hint "2 gange 6 er 12. 3 gange afstanden skal også være 12."@da ;
+  f:because "3 gange 4 er 12. Flere mønter skal ligge tættere på midten."@da .
+
+f:vaegtstangsreglen-fem-klodser a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
+  f:figure "seesaw-5-at-2" ;
+  f:prompt "Der ligger 5 klodser på plads 2. Hvor mange klodser skal der ligge på plads 5 på den anden side, så vippen er i balance?"@da ;
+  f:answer 2 ;
+  f:hint "Hvad er 5 gange 2? Hvor mange gange 5 giver det samme?"@da ;
+  f:because "5 gange 2 er 10, og 2 gange 5 er også 10."@da .
+
+f:vaegtstangsreglen-to-bunker a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
+  f:figure "seesaw-two-piles" ;
+  f:prompt "Der ligger 2 klodser på plads 3 og 1 klods på plads 2. Du har 2 klodser. På hvilken plads skal de ligge på den anden side?"@da ;
+  f:answer 4 ;
+  f:hint "Regn hver bunke ud for sig, og læg de to tal sammen."@da ;
+  f:because "2 gange 3 er 6, og 1 gange 2 er 2. Det er 8 i alt, og 2 gange 4 er også 8."@da .
+
+f:vaegtstangsreglen-voksen-og-barn a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
+  f:prompt "En voksen vejer 75 kilo og sidder 50 centimeter fra midten af en vippe. Et barn vejer 25 kilo. Hvor mange centimeter fra midten skal barnet sidde, så vippen er i balance?"@da ;
+  f:answer 150 ;
+  f:hint "Hvor mange gange tungere end barnet er den voksne?"@da ;
+  f:because "Den voksne er 3 gange så tung, så barnet skal sidde 3 gange så langt ude. 3 gange 50 er 150."@da .
+
+f:vaegtstangsreglen-en-mere a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
+  f:figure "seesaw-one-more" ;
+  f:prompt "Der ligger 3 klodser på plads 4. På den anden side ligger der 2 klodser på plads 3. Du har 1 klods mere til den side. På hvilken plads skal den ligge?"@da ;
+  f:answer 6 ;
+  f:hint "Hvor meget mangler der, før de to sider er ens?"@da ;
+  f:because "3 gange 4 er 12, og 2 gange 3 er 6. Der mangler 6, og 1 gange 6 er 6."@da .
+
+f:vaegtstangsreglen-fyld-op a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
+  f:figure "seesaw-fill-up" ;
+  f:prompt "Der ligger 4 klodser på plads 3. På den anden side ligger der 2 klodser på plads 5. Hvor mange klodser skal du lægge på plads 2 på den side, så vippen er i balance?"@da ;
+  f:answer 1 ;
+  f:hint "Regn begge sider ud. Hvor meget mangler der? Hver klods på plads 2 tæller for 2."@da ;
+  f:because "4 gange 3 er 12, og 2 gange 5 er 10. Der mangler 2, og 1 gange 2 er 2."@da .
+
+f:vaegtstangsreglen-stenen a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
+  f:figure "lever-and-stone" ;
+  f:prompt "Du løfter en sten på 60 kilo med en lang stang. Stenen ligger 10 centimeter fra støtten. Du trykker 100 centimeter fra støtten. Hvor mange kilo skal du trykke med for at holde balancen?"@da ;
+  f:answer 6 ;
+  f:hint "60 gange 10 er 600. Hvor mange gange 100 giver det samme?"@da ;
+  f:because "6 gange 100 er 600. Du er 10 gange så langt fra støtten, så du behøver kun en tiendedel."@da .
+
+f:vaegtstangsreglen-tre-bunker a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
+  f:figure "seesaw-three-piles" ;
+  f:prompt "Der ligger 1 klods på plads 6, 2 klodser på plads 3 og 2 klodser på plads 1. Du har 7 klodser. På hvilken plads skal de ligge på den anden side?"@da ;
+  f:answer 2 ;
+  f:hint "Regn de tre bunker ud hver for sig, og læg tallene sammen."@da ;
+  f:because "6 plus 6 plus 2 er 14, og 7 gange 2 er også 14."@da .

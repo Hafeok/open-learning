@@ -1,0 +1,169 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: hvert af de fem ord er prøvet i hvert hul og gennemgået af Claude. I hver opgave er
+# der kun én måde at lægge dem på, så alle tre sætninger er rigtige og passer til tegningen. Ordene står i den danske
+# Hunspell-ordbog (Ubuntu-pakken hunspell-da). Udtalen i forklaringerne er sammenlignet med den danske
+# lydskrift i espeak-ng, som skriver nogle af ordene, som de lyder, når de siges alene og tydeligt.
+# Hele sætningen må læses højt, for opgaven er at kende det skrevne ord. Brikkerne må ikke.
+
+f:modul-smaa-ord a f:Module ;
+  f:teaches f:smaa-ord ;
+  f:question "Hvorfor lyder nogle ord ikke, som de skrives?"@da ;
+  f:steps (
+    [ f:figure "word-sounds-otherwise" ;
+      f:text "Læs bogstaverne ét for ét, og sig så ordet {b:jeg}. Du siger jaj, men sådan skriver man det ikke."@da ]
+    [ f:figure "sound-lost-over-time" ;
+      f:text "Engang lød mange ord næsten, som de skrives. Så ændrede folk langsomt den måde, de talte på. Bogstaverne blev stående."@da ]
+    [ f:figure "small-words-everywhere" ;
+      f:text "De små ord står næsten overalt. Kender du dem, lige når du ser dem, kan du bruge kræfterne på de andre ord."@da ]
+    [ f:figure "only-one-letter-odd" ;
+      f:text "Du skal ikke lære hele ordet udenad. I {b:det} lyder de to første bogstaver næsten, som de plejer. Du skal kun huske det sidste."@da ]
+    [ f:figure "and-or-to" ;
+      f:text "Nogle små ord lyder ens: kat {a:og} mus, let {b:at} hoppe. Her må du se på, hvad ordet gør i sætningen."@da ]
+  ) ;
+  f:tasks (
+    f:smaa-ord-01-er-og-jeg
+    f:smaa-ord-02-det-paa-ikke
+    f:smaa-ord-03-med-i-mig
+    f:smaa-ord-04-til-hvad-er
+    f:smaa-ord-05-og-at-det
+    f:smaa-ord-06-dig-det-de
+    f:smaa-ord-07-ikke-af-har
+    f:smaa-ord-08-med-jeg-og
+    f:smaa-ord-09-til-paa-i
+    f:smaa-ord-10-hvad-du-mig
+    f:smaa-ord-11-har-af-er
+    f:smaa-ord-12-ikke-at-dig
+  ) .
+
+f:smaa-ord-01-er-og-jeg a f:FillSentencesTask ; f:exercises f:smaa-ord ;
+  f:prompt "Læg et lille ord i hvert hul. To er for meget."@da ;
+  f:sentences (
+    [ f:text "Det _ en ko."@da ; f:word "er" ; f:figure "word-cow" ]
+    [ f:text "En kat _ en mus."@da ; f:word "og" ; f:figure "scene-cat-and-mouse" ]
+    [ f:text "Må _ få en is?"@da ; f:word "jeg" ; f:figure "word-ice" ]
+  ) ;
+  f:distractors ( "hvad" "mig" ) ;
+  f:hint "Sig sætningen højt med et ord i hullet. Lyder det rigtigt?"@da ;
+  f:because "Du siger jaj, men du skriver jeg. Kun det første bogstav lyder, som det plejer."@da .
+
+f:smaa-ord-02-det-paa-ikke a f:FillSentencesTask ; f:exercises f:smaa-ord ;
+  f:prompt "Læg et lille ord i hvert hul. To er for meget."@da ;
+  f:sentences (
+    [ f:text "Er _ en bus?"@da ; f:word "det" ; f:figure "word-bus" ]
+    [ f:text "En kat _ en stol."@da ; f:word "på" ; f:figure "scene-cat-on-chair" ]
+    [ f:text "En ko er _ en gris."@da ; f:word "ikke" ; f:figure "word-cow" ]
+  ) ;
+  f:distractors ( "af" "mig" ) ;
+  f:hint "Prøv hvert ord i hullet, og se på tegningen. Passer de sammen?"@da ;
+  f:because "I ordet det kan man ikke høre det sidste bogstav."@da .
+
+f:smaa-ord-03-med-i-mig a f:FillSentencesTask ; f:exercises f:smaa-ord ;
+  f:prompt "Læg et lille ord i hvert hul. To er for meget."@da ;
+  f:sentences (
+    [ f:text "En ko _ to horn."@da ; f:word "med" ; f:figure "word-cow" ]
+    [ f:text "En mus _ en sko."@da ; f:word "i" ; f:figure "scene-mouse-in-shoe" ]
+    [ f:text "Kan du se _?"@da ; f:word "mig" ; f:figure "animal-owl" ]
+  ) ;
+  f:distractors ( "er" "jeg" ) ;
+  f:hint "Se på tegningerne. Hvor er musen, og hvad har koen på hovedet?"@da ;
+  f:because "Mig lyder som måneden maj. Dig og sig skriver man på samme måde."@da .
+
+f:smaa-ord-04-til-hvad-er a f:FillSentencesTask ; f:exercises f:smaa-ord ;
+  f:prompt "Læg et lille ord i hvert hul. To er for meget."@da ;
+  f:sentences (
+    [ f:text "En nøgle _ et hus."@da ; f:word "til" ; f:figure "word-key" ]
+    [ f:text "Ved du, _ det er?"@da ; f:word "hvad" ; f:figure "scene-hidden" ]
+    [ f:text "En mus _ lille."@da ; f:word "er" ; f:figure "word-mouse" ]
+  ) ;
+  f:distractors ( "af" "det" ) ;
+  f:hint "Læs sætningen helt til enden, før du vælger."@da ;
+  f:because "I ordet hvad kan man hverken høre det første eller det sidste bogstav."@da .
+
+f:smaa-ord-05-og-at-det a f:FillSentencesTask ; f:exercises f:smaa-ord ;
+  f:prompt "Læg et lille ord i hvert hul. To er for meget."@da ;
+  f:sentences (
+    [ f:text "En kat _ en mus."@da ; f:word "og" ; f:figure "scene-cat-and-mouse" ]
+    [ f:text "Er det let _ hoppe?"@da ; f:word "at" ; f:figure "animal-frog" ]
+    [ f:text "Er _ en bil?"@da ; f:word "det" ; f:figure "word-car" ]
+  ) ;
+  f:distractors ( "af" "mig" ) ;
+  f:hint "To af ordene kan lyde ens. Det ene lægger to ting sammen. Det andet står foran noget, man gør."@da ;
+  f:because "Og lægger katten og musen sammen. At står foran hoppe, for det er noget, man gør."@da .
+
+f:smaa-ord-06-dig-det-de a f:FillSentencesTask ; f:exercises f:smaa-ord ;
+  f:prompt "Læg et lille ord i hvert hul. To er for meget."@da ;
+  f:sentences (
+    [ f:text "Den is er til _."@da ; f:word "dig" ; f:figure "word-ice" ]
+    [ f:text "Er _ en hat?"@da ; f:word "det" ; f:figure "word-hat" ]
+    [ f:text "Se _ to mus."@da ; f:word "de" ; f:figure "scene-two-mice" ]
+  ) ;
+  f:distractors ( "er" "og" ) ;
+  f:hint "Tre af ordene begynder ens. Se på, hvordan de ender."@da ;
+  f:because "De, det og dig begynder ens. Enden viser, hvilket ord det er."@da .
+
+f:smaa-ord-07-ikke-af-har a f:FillSentencesTask ; f:exercises f:smaa-ord ;
+  f:prompt "Læg et lille ord i hvert hul. To er for meget."@da ;
+  f:sentences (
+    [ f:text "En sko er _ en hat."@da ; f:word "ikke" ; f:figure "word-shoe" ]
+    [ f:text "En mus _ ost."@da ; f:word "af" ; f:figure "scene-cheese-mouse" ]
+    [ f:text "Nu _ jeg en is."@da ; f:word "har" ; f:figure "word-ice" ]
+  ) ;
+  f:distractors ( "hvad" "mig" ) ;
+  f:hint "Prøv ordene ét ad gangen, og se godt på musen. Den er ikke som andre mus."@da ;
+  f:because "Af skriver man med f, men tit siger man bare a."@da .
+
+f:smaa-ord-08-med-jeg-og a f:FillSentencesTask ; f:exercises f:smaa-ord ;
+  f:prompt "Læg et lille ord i hvert hul. To er for meget."@da ;
+  f:sentences (
+    [ f:text "En gris _ hat på."@da ; f:word "med" ; f:figure "scene-pig-in-hat" ]
+    [ f:text "Må _ se en mus?"@da ; f:word "jeg" ; f:figure "word-mouse" ]
+    [ f:text "En sol _ en måne."@da ; f:word "og" ; f:figure "scene-sun-and-moon" ]
+  ) ;
+  f:distractors ( "at" "dig" ) ;
+  f:hint "Sig sætningen højt. Hvem er det, der spørger om lov?"@da ;
+  f:because "I ordet med lyder det sidste bogstav blødt, ligesom i mad."@da .
+
+f:smaa-ord-09-til-paa-i a f:FillSentencesTask ; f:exercises f:smaa-ord ;
+  f:prompt "Læg et lille ord i hvert hul. To er for meget."@da ;
+  f:sentences (
+    [ f:text "En ost _ en mus."@da ; f:word "til" ; f:figure "scene-cheese-to-mouse" ]
+    [ f:text "En kat _ en stol."@da ; f:word "på" ; f:figure "scene-cat-on-chair" ]
+    [ f:text "En mus _ en sko."@da ; f:word "i" ; f:figure "scene-mouse-in-shoe" ]
+  ) ;
+  f:distractors ( "er" "at" ) ;
+  f:hint "Se på tegningerne. Hvor er katten, hvor er musen, og hvor skal osten hen?"@da ;
+  f:because "De tre små ord fortæller, hvor tingene er, og hvor de skal hen. Byt dem om, så bliver det en helt anden tegning."@da .
+
+f:smaa-ord-10-hvad-du-mig a f:FillSentencesTask ; f:exercises f:smaa-ord ;
+  f:prompt "Læg et lille ord i hvert hul. To er for meget."@da ;
+  f:sentences (
+    [ f:text "Se, _ jeg har."@da ; f:word "hvad" ; f:figure "word-ring" ]
+    [ f:text "Kan _ se en bi?"@da ; f:word "du" ; f:figure "word-bee" ]
+    [ f:text "Er den is til _?"@da ; f:word "mig" ; f:figure "word-ice" ]
+  ) ;
+  f:distractors ( "af" "og" ) ;
+  f:hint "Hvem er det, der taler, og hvem taler de til?"@da ;
+  f:because "Når jeg siger du, mener jeg dig. Når du siger mig, mener du dig selv."@da .
+
+f:smaa-ord-11-har-af-er a f:FillSentencesTask ; f:exercises f:smaa-ord ;
+  f:prompt "Læg et lille ord i hvert hul. To er for meget."@da ;
+  f:sentences (
+    [ f:text "En ko _ to horn."@da ; f:word "har" ; f:figure "word-cow" ]
+    [ f:text "Et hus _ is."@da ; f:word "af" ; f:figure "scene-ice-house" ]
+    [ f:text "Det _ en sko."@da ; f:word "er" ; f:figure "word-shoe" ]
+  ) ;
+  f:distractors ( "de" "jeg" ) ;
+  f:hint "Se på tegningerne. Hvad er det for et hus?"@da ;
+  f:because "I har og er hører man næsten ikke det sidste bogstav."@da .
+
+f:smaa-ord-12-ikke-at-dig a f:FillSentencesTask ; f:exercises f:smaa-ord ;
+  f:prompt "Læg et lille ord i hvert hul. To er for meget."@da ;
+  f:sentences (
+    [ f:text "En bi er _ en bil."@da ; f:word "ikke" ; f:figure "word-bee" ]
+    [ f:text "Er det let _ svømme?"@da ; f:word "at" ; f:figure "word-fish" ]
+    [ f:text "Kan jeg se _?"@da ; f:word "dig" ; f:figure "animal-owl" ]
+  ) ;
+  f:distractors ( "er" "og" ) ;
+  f:hint "Læs hele sætningen, og prøv ordene ét ad gangen. Er det sandt, det du siger?"@da ;
+  f:because "Ikke er et stærkt ord. Uden det ville en bi være en bil."@da .

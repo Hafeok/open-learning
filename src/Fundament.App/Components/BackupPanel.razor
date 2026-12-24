@@ -1,0 +1,56 @@
+@inject AppState State
+@inject Device Device
+
+<section>
+    <h2 class="question">Gem en kopi</h2>
+    <p class="f-measure2">Filen indeholder alle profiler med navn, alder, svar, mål, startniveau, dyr og farve. Den viser altså, hvem den handler om. Den bliver på enheden, til du selv flytter den. Læg den ikke i iCloud Drive eller en anden sky.</p>
+    <button class="f-btn f-btn--main label" @onclick="ExportAsync">Gem fil</button>
+    <p class="f-note">Sidst gemt: @(lastExport ?? "aldrig").</p>
+</section>
+<section>
+    <h2 class="question">Hent fra en anden enhed</h2>
+    <p class="f-measure2">En profil, der ikke er her, kommer ind ved siden af de andre. Er den her allerede, får den kun de svar, den mangler. Intet bliver slettet eller overskrevet, og den samme fil kan hentes to gange uden skade.</p>
+    <label class="f-btn label">Vælg fil <InputFile OnChange="ImportAsync" accept=".ttl" /></label>
+    @if (message is not null)
+    {
+        <p role="status"><b>@message</b></p>
+    }
+</section>
+
+@code {
+    private const long MaxImportBytes = 50_000_000;
+
+    private string? lastExport;
+    private string? message;
+
+    protected override async Task OnInitializedAsync() => lastExport = await Device.ReadLastExportAsync();
+
+    private async Task ExportAsync()
+    {
+        await State.ExportAsync();
+        lastExport = await Device.ReadLastExportAsync();
+    }
+
+    private async Task ImportAsync(InputFileChangeEventArgs e)
+    {
+        try
+        {
+            using StreamReader reader = new(e.File.OpenReadStream(MaxImportBytes));
+            (int events, IReadOnlyList<string> profiles) = await State.ImportAsync(await reader.ReadToEndAsync());
+            message = (events, profiles.Count) switch
+            {
+                (0, 0) => "Alt i filen var her allerede.",
+                (_, 0) => $"{events} nye hændelser er lagt til.",
+                _ => $"{string.Join(" og ", profiles.Select(State.NameOf))} er kommet med, og {events} nye hændelser er lagt til.",
+            };
+        }
+        catch (FormatException)
+        {
+            message = "Filen er ikke en eksport fra Fundament. Intet er ændret.";
+        }
+        catch (IOException)
+        {
+            message = "Filen kunne ikke læses eller gemmes. Intet er ændret.";
+        }
+    }
+}

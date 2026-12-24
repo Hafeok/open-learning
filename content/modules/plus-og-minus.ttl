@@ -1,0 +1,49 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Barnet vælger selv talstørrelsen (sizes). Ingen tal i et stykke er større, heller ikke svaret.
+# Kontrol af facit: det regnes ud af calculation, og testene regner efter med en anden regnemaskine.
+
+f:modul-plus-og-minus a f:Module ;
+  f:teaches f:plus-og-minus ;
+  f:question "Er 9 minus 4 plus 3 det samme som 9 minus 7?"@da ;
+  f:steps (
+    [ f:figure "mix-back" ;
+      f:text "Gå fra venstre mod højre, ét tegn ad gangen. 9 {a:minus 4} er 5."@da ]
+    [ f:figure "mix-forward" ;
+      f:text "Så kommer {b:plus 3}. 5 plus 3 er 8."@da ]
+    [ f:figure "mix-signs" ;
+      f:text "9 minus 7 er kun 2. Så det er ikke det samme. Tegnet foran et tal hører til det tal. {a:4 skal væk}, men {b:3 skal lægges til}."@da ]
+    [ f:figure "mix-swapped" ;
+      f:text "Du må gerne bytte om, når tegnet følger med. 9 {b:plus 3} {a:minus 4} er også 8."@da ]
+  ) ;
+  f:sizes ( 10 20 50 100 200 500 1000 2000 ) ;
+  f:templates (
+    f:plus-saa-minus
+    f:minus-saa-plus
+    f:plus-minus-tog
+    f:minus-saa-minus
+  ) .
+
+f:plus-saa-minus a f:CalculationTemplate ; f:exercises f:plus-og-minus ;
+  f:calculation "{a} + {b} − {c}" ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Regn {a} + {b} først. Så minus {c}."@da ;
+  f:because "{a} + {b} = {a + b}, og {a + b} − {c} = {svar}."@da .
+
+f:minus-saa-plus a f:CalculationTemplate ; f:exercises f:plus-og-minus ;
+  f:calculation "{a} − {b} + {c}" ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Regn {a} − {b} først. {c} skal lægges til."@da ;
+  f:because "{a} − {b} = {a − b}, og {a − b} + {c} = {svar}."@da .
+
+f:plus-minus-tog a f:CalculationTemplate ; f:exercises f:plus-og-minus ;
+  f:calculation "{a} − {b} + {c}" ;
+  f:prompt "Der er {a} i toget. {b} står af, og {c} står på. Hvor mange er der nu?"@da ;
+  f:hint "Tag det i samme rækkefølge som i toget."@da ;
+  f:because "{a} − {b} = {a − b}, og {a − b} + {c} = {svar}."@da .
+
+f:minus-saa-minus a f:CalculationTemplate ; f:exercises f:plus-og-minus ;
+  f:calculation "{a} − {b} − {c}" ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Begge tal skal væk. Tag ét ad gangen."@da ;
+  f:because "{a} − {b} = {a − b}, og {a − b} − {c} = {svar}."@da .

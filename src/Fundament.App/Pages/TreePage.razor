@@ -1,0 +1,144 @@
+@page "/stamtrae/{*Path}"
+@inherits ProfilePage
+
+@if (HasProfile && here is not null)
+{
+    <AnimalFigures />
+    <div class="f-app">
+        <header class="f-top label">
+            <Trail><ActionButton Icon="animals" Name="Alle dyr" Href="dyr" /></Trail>
+        </header>
+        <main class="app-tree">
+            <section class="app-trunk" aria-label="Her er du">
+                <AnimalFigure Name="@here.Figure" />
+                <div>
+                    <ReadAloud @key="here" Text="@AnimalText.Title(here)" Style="question" />
+                    @if (AnimalText.Scientific(here) is { } scientific)
+                    {
+                        <p class="read-medium" lang="la">@scientific</p>
+                    }
+                    @if (AnimalText.Count(here) is { } count)
+                    {
+                        <p class="label">@count i træet her</p>
+                    }
+                </div>
+                @if (AnimalText.Extinct(here) is { } extinct)
+                {
+                    <ReadAloud @key="@($"{here.Name} extinct")" Text="@extinct" Style="read-medium" />
+                }
+                @if (here.Dispute is { } dispute)
+                {
+                    <div class="app-dispute">
+                        <ReadAloud @key="dispute" Text="@dispute.Text" Style="read-medium" />
+                    </div>
+                }
+            </section>
+            <section aria-label="@(isEnd ? "Dem ved siden af" : "Grenene herfra")">
+                @if (isEnd)
+                {
+                    <h2 class="label">@(shown.Count == 0 ? "Den står alene på sin gren" : "Dem på grenen ved siden af")</h2>
+                }
+                <ul class="@(isEnd ? "app-siblings" : "app-branches")">
+                    @foreach (Taxon branch in shown.Take(limit))
+                    {
+                        <li @key="branch">
+                            <a class="app-branch @(branch.Figure is null ? "is-plain" : "")" href="@Address(branch)">
+                                @if (branch.Figure is not null)
+                                {
+                                    <AnimalFigure Name="@branch.Figure" />
+                                }
+                                <span class="label">@AnimalText.Title(branch)@if (branch.Extinction != Extinction.None)
+                                {
+                                    <small> uddød</small>
+                                }</span>
+                                <span class="app-latin">@if (AnimalText.Scientific(branch) is { } name)
+                                {
+                                    <i lang="la">@name</i>
+                                } @AnimalText.Count(branch)</span>
+                                <span class="app-inside" aria-hidden="true">
+                                    @foreach (string figure in branch.FiguresInside().Take(MaxInside))
+                                    {
+                                        <AnimalFigure Name="@figure" />
+                                    }
+                                </span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+                @if (shown.Count > limit)
+                {
+                    <ActionButton Icon="more" Name="@($"Vis flere. Der er {shown.Count - limit} til")" OnClick="() => limit += Page">@(shown.Count - limit)</ActionButton>
+                }
+            </section>
+        </main>
+        <footer class="f-base label">
+            @if (here.Parent is null)
+            {
+                <span>Her begynder alle dyrene</span>
+            }
+            else
+            {
+                <span>Hører til</span>
+                @foreach (Taxon branch in roots)
+                {
+                    <a class="f-btn" href="@Address(branch)">@AnimalText.Title(branch)</a>
+                }
+            }
+        </footer>
+    </div>
+}
+else if (HasProfile && isRead)
+{
+    <NotFound />
+}
+
+@code {
+    private const int Page = 40;
+    private const int MaxRoots = 3;
+    private const int MaxInside = 4;
+
+    private Taxon? here;
+    private bool isRead;
+    private bool isEnd;
+    private int limit;
+    private IReadOnlyList<Taxon> shown = [];
+    private IReadOnlyList<Taxon> roots = [];
+
+    [Parameter] public string? Path { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (!HasProfile || State.Tree is null)
+        {
+            isRead = true;
+            return;
+        }
+
+        string path = Path ?? State.Tree.Top.Name;
+        Taxon? found = await State.FindTaxonAsync(path);
+        if (path != (Path ?? State.Tree.Top.Name))
+        {
+            return; // The child went on while the species were read.
+        }
+
+        here = found;
+        isRead = true;
+        limit = Page;
+        if (here is null)
+        {
+            return;
+        }
+
+        isEnd = here.Children.Count == 0;
+        shown = (isEnd ? here.Parent!.Children.Where(c => c != here) : here.Children)
+            .OrderBy(c => c.Figure is null)
+            .ThenBy(c => c.Danish is null)
+            .ToList();
+
+        // The closest branch is always there. Of the rest, only those with a Danish name.
+        roots = here.Ancestors().Where((t, i) => i == 0 || t.Danish is not null).Take(MaxRoots).ToList();
+    }
+
+    private string Address(Taxon taxon) =>
+        $"stamtrae/{string.Join('/', State.Tree!.PathOf(taxon).Split('/').Select(Uri.EscapeDataString))}";
+}

@@ -1,0 +1,70 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test
+      - run: shellcheck server/fundament.sh
+
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+        working-directory: tests/e2e
+      - run: npx playwright install --with-deps chromium
+        working-directory: tests/e2e
+      - run: dotnet publish src/Fundament.App -o artifacts/site
+      - run: dotnet build src/Fundament.App
+      - run: npm test
+        working-directory: tests/e2e
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: site
+          path: artifacts/site/wwwroot
+          retention-days: 1
+
+  # The home server fetches this branch. It only ever holds the newest site that passed every test.
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: [test, browser]
+    runs-on: ubuntu-24.04
+    concurrency: publish
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+      - name: Replace the published branch
+        run: |
+          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then
+            echo "main has moved on. The newer run publishes."
+            exit 0
+          fi
+          git switch --orphan published
+          git --work-tree=site add --all --force
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit --quiet --message "Site from $GITHUB_SHA"
+          git push --force origin published

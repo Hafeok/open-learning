@@ -1,0 +1,14 @@
+@inject AppState State
+@inject NavigationManager Navigation
+
+<ActionButton Icon="die" Name="Vis mig noget nyt" OnClick="Go" />
+
+@code {
+    private void Go()
+    {
+        if (State.Surprise() is { } concept)
+        {
+            Navigation.NavigateTo($"modul/{concept}");
+        }
+    }
+}

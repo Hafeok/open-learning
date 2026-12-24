@@ -1,0 +1,99 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: omregningerne er regnet efter i et script, og ormens længde er læst i svg-filen.
+# Kilo er 1000, centi er en hundrededel, milli er en tusindedel og mega er en million (https://lex.dk/SI-systemet).
+# Alle svar er hele tal, fordi decimaltal ikke er et krav. Kilosekund findes, men bruges næsten aldrig.
+
+f:modul-praefikser a f:Module ;
+  f:teaches f:praefikser ;
+  f:question "Hvad har en kilometer og et kilogram til fælles?"@da ;
+  f:steps (
+    [ f:figure "prefix-kilo" ;
+      f:text "Der står {a:kilo} foran i begge ord. Kilo betyder tusind. En kilometer er 1000 meter, og et kilogram er 1000 gram."@da ]
+    [ f:figure "prefix-milli" ;
+      f:text "Man kan også gå den anden vej. Der går 100 {a:centimeter} på en meter. Der går 1000 {b:millimeter} på en meter. Derfor er der 10 millimeter i hver centimeter."@da ]
+    [ f:figure "prefix-ladder" ;
+      f:text "Vil du fra en stor enhed til en lille, ganger du. Der skal flere til af de små. Vil du fra en lille til en stor, deler du."@da ]
+    [ f:figure "prefix-any" ;
+      f:text "De samme ord virker foran næsten alle enheder. {a:Milli} foran sekund er et millisekund. Der går 1000 af dem på et sekund."@da ]
+  ) ;
+  f:tasks (
+    f:praefikser-km-til-m
+    f:praefikser-kilobanan
+    f:praefikser-korteste-foerst
+    f:praefikser-orm
+    f:praefikser-m-til-cm
+    f:praefikser-g-til-kg
+    f:praefikser-mm-i-m
+    f:praefikser-blandet
+    f:praefikser-millisekunder
+    f:praefikser-km-til-cm
+    f:praefikser-mega
+  ) .
+
+f:praefikser-km-til-m a f:NumberTask ; f:exercises f:praefikser ;
+  f:prompt "Der er 3 kilometer til stranden. Hvor mange meter er det?"@da ;
+  f:answer 3000 ;
+  f:hint "Hvad betyder kilo?"@da ;
+  f:because "Kilo er tusind. 3 gange 1000 er 3000 meter."@da .
+
+f:praefikser-kilobanan a f:NumberTask ; f:exercises f:praefikser ;
+  f:prompt "Hvis kilo også kunne bruges om bananer, hvor mange bananer var der så i 2 kilobananer?"@da ;
+  f:answer 2000 ;
+  f:hint "Det er ligesom med kilogram."@da ;
+  f:because "1 kilobanan var 1000 bananer. 2 gange 1000 er 2000."@da .
+
+f:praefikser-korteste-foerst a f:OrderTask ; f:exercises f:praefikser ;
+  f:prompt "Læg den korteste længde først."@da ;
+  f:order ( "1 millimeter" "1 centimeter" "1 meter" "1 kilometer" ) ;
+  f:hint "Find de to på en lineal først."@da ;
+  f:because "10 millimeter er 1 centimeter, 100 centimeter er 1 meter, og 1000 meter er 1 kilometer."@da .
+
+f:praefikser-orm a f:NumberTask ; f:exercises f:praefikser ;
+  f:figure "prefix-worm" ;
+  f:prompt "Hver lille streg er 1 millimeter. Tallene er centimeter. Hvor mange millimeter lang er ormen?"@da ;
+  f:answer 34 ;
+  f:hint "Der er 10 millimeter for hver hel centimeter. Tæl de små streger bagefter."@da ;
+  f:because "3 hele centimeter er 30 millimeter, og så er der 4 små streger. Det er 34."@da .
+
+f:praefikser-m-til-cm a f:NumberTask ; f:exercises f:praefikser ;
+  f:prompt "Et værelse er 5 meter langt. Hvor mange centimeter er det?"@da ;
+  f:answer 500 ;
+  f:hint "Hvor mange centimeter går der på 1 meter?"@da ;
+  f:because "5 gange 100 er 500 centimeter."@da .
+
+f:praefikser-g-til-kg a f:NumberTask ; f:exercises f:praefikser ;
+  f:prompt "En kat vejer 4000 gram. Hvor mange kilogram er det?"@da ;
+  f:answer 4 ;
+  f:hint "Nu skal du fra en lille enhed til en stor. Så deler du."@da ;
+  f:because "Der er 1000 gram i hvert kilogram. 4000 delt med 1000 er 4."@da .
+
+f:praefikser-mm-i-m a f:NumberTask ; f:exercises f:praefikser ;
+  f:prompt "Hvor mange millimeter er der i 2 meter?"@da ;
+  f:answer 2000 ;
+  f:hint "Hvor mange millimeter går der på 1 meter?"@da ;
+  f:because "2 gange 1000 er 2000 millimeter."@da .
+
+f:praefikser-blandet a f:OrderTask ; f:exercises f:praefikser ;
+  f:prompt "Pas på, enhederne er ikke ens. Læg den korteste længde først."@da ;
+  f:order ( "300 millimeter" "90 centimeter" "1 meter" "2000 millimeter" ) ;
+  f:hint "Lav dem alle om til millimeter."@da ;
+  f:because "90 centimeter er 900 millimeter, og 1 meter er 1000. Rækkefølgen er 300, 900, 1000 og 2000 millimeter."@da .
+
+f:praefikser-millisekunder a f:NumberTask ; f:exercises f:praefikser ;
+  f:prompt "Der går 1000 millisekunder på et sekund. Et blink med øjet tager 200 millisekunder. Hvor mange blink er der plads til på 1 sekund?"@da ;
+  f:answer 5 ;
+  f:hint "Hvor mange gange går 200 op i 1000?"@da ;
+  f:because "1000 delt med 200 er 5 blink."@da .
+
+f:praefikser-km-til-cm a f:NumberTask ; f:exercises f:praefikser ;
+  f:prompt "Hvor mange centimeter er der i 1 kilometer?"@da ;
+  f:answer 100000 ;
+  f:hint "Gå først til meter, og så videre til centimeter."@da ;
+  f:because "1 kilometer er 1000 meter, og hver meter er 100 centimeter. 1000 gange 100 er 100.000."@da .
+
+f:praefikser-mega a f:NumberTask ; f:exercises f:praefikser ;
+  f:prompt "Mega betyder en million. Hvor mange kilometer er der i 1 megameter?"@da ;
+  f:answer 1000 ;
+  f:hint "1 megameter er en million meter. Hvor mange tusinder er der i en million?"@da ;
+  f:because "En million er tusind gange tusind. Det er 1000 kilometer."@da .

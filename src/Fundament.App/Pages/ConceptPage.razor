@@ -1,0 +1,126 @@
+@page "/koncept/{Id}"
+@inherits ProfilePage
+
+@if (HasProfile && State.Graph.Contains(Id))
+{
+    <div class="f-app"><div class="f-near">
+        <header class="f-top label">
+            <Trail Subject="State.Graph[Id].Subject">
+                @if (cameFrom is not null)
+                {
+                    <ActionButton Icon="back" Name="@ButtonNames.BackTo(cameFrom.Label)" IsMain Href="@($"modul/{cameFrom.Id}")" />
+                }
+            </Trail>
+        </header>
+        <section>
+            @if (carries.Count + drafts.Count > 0)
+            {
+                <h2 class="label">Bygger videre på den</h2>
+                <div class="f-row">
+                    @foreach (string concept in carries)
+                    {
+                        <ConceptNode @key="concept" Id="@concept" From="@From" />
+                    }
+                    @if (drafts.Count > 0)
+                    {
+                        <ActionButton Icon="pencil" Name="@($"Vis {drafts.Count} på tegnebrættet")" OnClick="ShowDrafts">+@drafts.Count</ActionButton>
+                    }
+                </div>
+            }
+        </section>
+        <section class="f-here">
+            <div class="label">
+                <h1 class="title">@State.Graph[Id].Label</h1>
+                @if (hasModule)
+                {
+                    <ActionButton Icon="play" Name="Gå i gang" IsMain="cameFrom is null" Href="@($"modul/{Id}")" />
+                }
+                else
+                {
+                    <p class="f-draft"><Icon Name="pencil" />På tegnebrættet</p>
+                }
+                @if (State.Tree?.Concepts.Contains(Id) == true)
+                {
+                    <ActionButton Icon="animals" Name="Dyrenes stamtræ" Href="dyr" />
+                }
+                @if (State.Elements?.Concepts.Contains(Id) == true)
+                {
+                    <ActionButton Icon="Kemi" Name="Det periodiske system" Href="grundstoffer" />
+                }
+                @if (State.Progress.Goal == Id)
+                {
+                    <span>Det er dit mål.</span>
+                }
+                else
+                {
+                    <ActionButton Icon="goal" Name="Vælg som mål" OnClick="ChooseGoalAsync" />
+                }
+            </div>
+            @if (State.Graph[Id].Goal is { } goal)
+            {
+                <ReadAloud @key="Id" Text="@goal" />
+            }
+            @if (state == ConceptState.Known)
+            {
+                <p class="read-medium">Det her kan du allerede.</p>
+            }
+            else if (hasModule)
+            {
+                <MasteryTrack Correct="State.Progress.CorrectCount(Id)" />
+            }
+        </section>
+        <section class="f-under">
+            <h2 class="label">@(State.Graph[Id].Requires.Count == 0 ? "Den er en grundsten" : "Den står på")</h2>
+            <div class="f-row">
+                @foreach (string concept in State.Graph[Id].Requires)
+                {
+                    <ConceptNode @key="concept" Id="@concept" From="@From" />
+                }
+            </div>
+        </section>
+    </div></div>
+}
+else if (HasProfile)
+{
+    <NotFound />
+}
+
+@code {
+    private IReadOnlyList<string> carries = [];
+    private IReadOnlyList<string> drafts = [];
+    private ConceptState state;
+    private Concept? cameFrom;
+    private bool hasModule;
+
+    [Parameter] public string Id { get; set; } = "";
+
+    [SupplyParameterFromQuery(Name = "fra")] public string? From { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (!HasProfile || !State.Graph.Contains(Id))
+        {
+            return;
+        }
+
+        // What the child can work on comes first. The rest would bury it.
+        ILookup<bool, string> above = State.Graph.Carries(Id).ToLookup(c => State.ModuleFor(c) is not null);
+        carries = above[true].ToList();
+        drafts = above[false].ToList();
+        state = State.Progress.State(Id);
+        cameFrom = From is not null && State.Graph.Contains(From) ? State.Graph[From] : null;
+        hasModule = State.ModuleFor(Id) is not null;
+    }
+
+    private void ShowDrafts()
+    {
+        carries = [.. carries, .. drafts];
+        drafts = [];
+    }
+
+    private async Task ChooseGoalAsync()
+    {
+        await State.ChooseGoalAsync(Id);
+        Navigation.NavigateTo("kort");
+    }
+}

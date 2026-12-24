@@ -1,0 +1,120 @@
+@using System.Globalization
+
+<svg class="f-chain" viewBox="@Invariant($"0 0 {width} {height}")" role="group" aria-label="@($"{Task.Teeth.Count} tandhjul på række")">
+    @foreach (GearShape gear in gears)
+    {
+        int index = gear.Index;
+        <g class="f-gear @(index == 0 ? "f-gear--a" : "f-gear--b")" data-dir="@Direction(index)" transform="@Invariant($"translate({gear.X} {height / 2})")"
+           role="@(index == 0 ? "img" : "button")" tabindex="@(index == 0 || Disabled ? null : "0")" aria-label="@Label(index)"
+           @onclick="() => TurnAsync(index)" @onkeydown="e => KeyAsync(e, index)">
+            <g class="turn" style="@(IsTurning ? Invariant($"transform:rotate({Degrees(index)}deg)") : "")">
+                <path transform="@Invariant($"rotate({gear.Phase})")" d="@gear.Outline" />
+            </g>
+            <g class="cw"><path d="M-24 8A25 25 0 1 1 20 16" /><path d="M32 8L19 18L15 2" /></g>
+            <g class="ccw"><path d="M24 8A25 25 0 1 0 -20 16" /><path d="M-32 8L-19 18L-15 2" /></g>
+            <text y="9" text-anchor="middle">?</text>
+        </g>
+    }
+</svg>
+
+@code {
+    // One tooth takes the same room on every gear, so any two of them mesh.
+    private const double RadiusPerTooth = 6;
+    private const double Tip = 11.4;
+    private const double Root = 13.2;
+    private const double Margin = 9;
+
+    private readonly List<GearShape> gears = [];
+    private bool?[] clockwise = [];
+    private double width;
+    private double height;
+
+    [Parameter, EditorRequired] public GearTask Task { get; set; } = null!;
+    [Parameter] public string? Initial { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>Only after a correct answer: movement before it would give the answer away.</summary>
+    [Parameter] public bool IsTurning { get; set; }
+
+    /// <summary>The answer when every gear has a way to turn, otherwise null.</summary>
+    [Parameter] public EventCallback<string?> AnswerChanged { get; set; }
+
+    protected override void OnInitialized()
+    {
+        clockwise = new bool?[Task.Teeth.Count];
+        clockwise[0] = GearTask.TurnsClockwise(0);
+        foreach ((int index, string way) in (Initial?.Split(", ") ?? []).Index())
+        {
+            clockwise[index + 1] = way == GearTask.Format([true]);
+        }
+
+        double x = 0;
+        double phase = 0;
+        foreach ((int index, int teeth) in Task.Teeth.Index())
+        {
+            double step = 360.0 / teeth;
+            if (index == 0)
+            {
+                x = teeth * RadiusPerTooth + Tip + Margin;
+            }
+            else
+            {
+                // Where the last gear has a tooth at the point of contact, this one has a gap.
+                int before = Task.Teeth[index - 1];
+                x += (before + teeth) * RadiusPerTooth;
+                phase = 180 - step * (0.5 + phase / (360.0 / before));
+            }
+
+            gears.Add(new GearShape(index, x, phase, Outline(teeth)));
+        }
+
+        double largest = Task.Teeth.Max() * RadiusPerTooth + Tip + Margin;
+        width = x + Task.Teeth[^1] * RadiusPerTooth + Tip + Margin;
+        height = 2 * largest;
+    }
+
+    private static string Outline(int teeth)
+    {
+        double root = teeth * RadiusPerTooth - Root;
+        double tip = teeth * RadiusPerTooth + Tip;
+        IEnumerable<string> points = Enumerable.Range(0, teeth).SelectMany(tooth =>
+        {
+            double middle = 360.0 * tooth / teeth;
+            return new[]
+            {
+                Point(root, middle - 90.0 / teeth), Point(tip, middle - 43.0 / teeth),
+                Point(tip, middle + 43.0 / teeth), Point(root, middle + 90.0 / teeth),
+            };
+        });
+        return $"M{string.Join('L', points)}Z";
+    }
+
+    private static string Point(double radius, double degrees) =>
+        Invariant($"{radius * Math.Cos(degrees * Math.PI / 180):0.0} {radius * Math.Sin(degrees * Math.PI / 180):0.0}");
+
+    private static string Invariant(FormattableString text) => text.ToString(CultureInfo.InvariantCulture);
+
+    private string Direction(int gear) => clockwise[gear] switch { true => "cw", false => "ccw", null => "" };
+
+    private string Label(int gear) =>
+        $"Hjul {gear + 1}, {(clockwise[gear] is { } way ? GearTask.Format([way]) : "retning ikke valgt")}";
+
+    // The first gear goes round a whole number of times in the same time as the others go their share.
+    private double Degrees(int gear) => (GearTask.TurnsClockwise(gear) ? 360.0 : -360.0) * Task.Teeth[0] / Task.Teeth[gear];
+
+    private async System.Threading.Tasks.Task TurnAsync(int gear)
+    {
+        if (gear == 0 || Disabled)
+        {
+            return;
+        }
+
+        clockwise[gear] = clockwise[gear] is not true;
+        await AnswerChanged.InvokeAsync(clockwise.All(c => c is not null) ? GearTask.Format(clockwise.Skip(1).Select(c => c!.Value)) : null);
+    }
+
+    private System.Threading.Tasks.Task KeyAsync(KeyboardEventArgs e, int gear) =>
+        e.Key is "Enter" or " " ? TurnAsync(gear) : System.Threading.Tasks.Task.CompletedTask;
+
+    private sealed record GearShape(int Index, double X, double Phase, string Outline);
+}

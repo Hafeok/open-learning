@@ -1,0 +1,118 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: antal på figurerne er talt op i SVG-filen med et særskilt script.
+# Rækkefølger er sorteret efter af scriptet, og opgaver om tal imellem er prøvet med alle hele tal fra 0 til 1000.
+
+f:modul-sammenligne-tal a f:Module ;
+  f:teaches f:sammenligne-tal ;
+  f:question "Hvordan kan man se, hvad der er flest af, uden at tælle?"@da ;
+  f:steps (
+    [ f:figure "compare-mixed" ;
+      f:text "Er der flest {a:kopper} eller {b:boller}? Du kan finde ud af det uden at tælle."@da ]
+    [ f:figure "compare-paired" ;
+      f:text "Giv hver {a:kop} én {b:bolle}. Den sidste kop får ingen. Så er der flest kopper."@da ]
+    [ f:figure "compare-rows" ;
+      f:text "{a:Den øverste række} er længst, men der er flest i {b:den nederste}. De ligger bare tættere. Lang er ikke det samme som mange."@da ]
+    [ f:figure "compare-stairs" ;
+      f:text "Når du tæller, bliver tallet 1 større hver gang. {a:7} kommer før {b:10}. Derfor er 7 mindre end 10."@da ]
+    [ f:figure "compare-sign" ;
+      f:text "Man kan skrive det med et tegn. Den åbne side vender altid mod det største tal. {a:4} er mindre end {b:7}."@da ]
+    [ f:figure "compare-digits" ;
+      f:text "De tegn, man skriver tal med, hedder cifre. {a:99} er det sidste tal med to cifre. Så kommer {b:100}. Et helt tal med tre cifre er altid større end et med to."@da ]
+  ) ;
+  f:tasks (
+    f:sammenligne-tal-raekker
+    f:sammenligne-tal-orden-smaa
+    f:sammenligne-tal-taarne
+    f:sammenligne-tal-imellem-14-16
+    f:sammenligne-tal-orden-byttet
+    f:sammenligne-tal-tegn
+    f:sammenligne-tal-efter-29
+    f:sammenligne-tal-orden-stoerst
+    f:sammenligne-tal-hvor-mange
+    f:sammenligne-tal-hunde
+    f:sammenligne-tal-to-cifre
+    f:sammenligne-tal-taenker
+    f:sammenligne-tal-orden-hundrede
+  ) .
+
+f:sammenligne-tal-raekker a f:NumberTask ; f:exercises f:sammenligne-tal ;
+  f:figure "compare-rows-task" ;
+  f:prompt "Hvor mange prikker er der i den række, der har flest?"@da ;
+  f:answer 9 ;
+  f:hint "Lad være med at se på, hvor lang rækken er. Tæl begge rækker."@da ;
+  f:because "Den nederste række har 9 prikker. Den øverste har kun 8, selv om den er længere."@da .
+
+f:sammenligne-tal-orden-smaa a f:OrderTask ; f:exercises f:sammenligne-tal ;
+  f:prompt "Læg tallene i rækkefølge. Det mindste skal ligge først."@da ;
+  f:order ( "3" "8" "11" "15" ) ;
+  f:hint "Hvilket af tallene siger du først, når du tæller?"@da ;
+  f:because "Når du tæller, kommer 3 først, så 8, så 11 og til sidst 15."@da .
+
+f:sammenligne-tal-taarne a f:NumberTask ; f:exercises f:sammenligne-tal ;
+  f:figure "compare-towers" ;
+  f:prompt "Hvor mange klodser er der i det næsthøjeste tårn?"@da ;
+  f:answer 7 ;
+  f:hint "Find først det højeste. Hvilket er så højest af resten?"@da ;
+  f:because "Det højeste tårn har 9 klodser. Det næsthøjeste har 7."@da .
+
+f:sammenligne-tal-imellem-14-16 a f:NumberTask ; f:exercises f:sammenligne-tal ;
+  f:prompt "Hvilket helt tal er større end 14 og mindre end 16?"@da ;
+  f:answer 15 ;
+  f:hint "Tæl videre fra 14."@da ;
+  f:because "15 kommer efter 14 og før 16."@da .
+
+f:sammenligne-tal-orden-byttet a f:OrderTask ; f:exercises f:sammenligne-tal ;
+  f:prompt "Læg tallene i rækkefølge. Det mindste skal ligge først."@da ;
+  f:order ( "8" "19" "80" "91" ) ;
+  f:hint "Hvor langt skal du tælle for at nå til hvert tal?"@da ;
+  f:because "8 er mindst. Så kommer 19. Der er langt til 80, og 91 er størst."@da .
+
+f:sammenligne-tal-tegn a f:NumberTask ; f:exercises f:sammenligne-tal ;
+  f:figure "compare-between" ;
+  f:prompt "Begge tegn skal passe. Hvilket helt tal skal stå i feltet?"@da ;
+  f:answer 6 ;
+  f:hint "Tallet skal være større end 5 og mindre end 7."@da ;
+  f:because "5 er mindre end 6, og 6 er mindre end 7."@da .
+
+f:sammenligne-tal-efter-29 a f:NumberTask ; f:exercises f:sammenligne-tal ;
+  f:prompt "Hvad er det mindste hele tal, der er større end 29?"@da ;
+  f:answer 30 ;
+  f:hint "Hvilket tal kommer lige efter 29?"@da ;
+  f:because "30 er større end 29, og der er ingen hele tal imellem."@da .
+
+f:sammenligne-tal-orden-stoerst a f:OrderTask ; f:exercises f:sammenligne-tal ;
+  f:prompt "Nu omvendt. Læg tallene i rækkefølge med det største først."@da ;
+  f:order ( "102" "99" "90" "19" "9" ) ;
+  f:hint "Et tal med tre cifre er større end alle tal med to."@da ;
+  f:because "102 har tre cifre og er størst. Så kommer 99, 90 og 19, og 9 er mindst."@da .
+
+f:sammenligne-tal-hvor-mange a f:NumberTask ; f:exercises f:sammenligne-tal ;
+  f:prompt "Hvor mange hele tal er større end 6 og mindre end 11?"@da ;
+  f:answer 4 ;
+  f:hint "Sig dem højt, og tæl på fingrene. 6 og 11 skal ikke med."@da ;
+  f:because "Det er 7, 8, 9 og 10. Det er 4 tal."@da .
+
+f:sammenligne-tal-hunde a f:OrderTask ; f:exercises f:sammenligne-tal ;
+  f:prompt "Fire hunde står på række. Luna er større end Plet. Basse er større end Luna. Nuser er mindre end Plet. Læg dem i rækkefølge med den største først."@da ;
+  f:order ( "Basse" "Luna" "Plet" "Nuser" ) ;
+  f:hint "Læg Luna og Plet først. Hvor skal Basse så ligge?"@da ;
+  f:because "Basse er større end Luna, Luna er større end Plet, og Plet er større end Nuser."@da .
+
+f:sammenligne-tal-to-cifre a f:NumberTask ; f:exercises f:sammenligne-tal ;
+  f:prompt "Hvad er det største hele tal, man kan skrive med to cifre?"@da ;
+  f:answer 99 ;
+  f:hint "Hvilket tal kommer lige før 100?"@da ;
+  f:because "Efter 99 kommer 100, og det har tre cifre."@da .
+
+f:sammenligne-tal-taenker a f:NumberTask ; f:exercises f:sammenligne-tal ;
+  f:prompt "Jeg tænker på et helt tal. Det er større end 20 og mindre end 30. Du siger det, når du tæller 5, 10, 15 og videre. Hvilket tal er det?"@da ;
+  f:answer 25 ;
+  f:hint "Tæl 5 ad gangen, til du er kommet over 20."@da ;
+  f:because "5, 10, 15, 20, 25, 30. Kun 25 ligger mellem 20 og 30."@da .
+
+f:sammenligne-tal-orden-hundrede a f:OrderTask ; f:exercises f:sammenligne-tal ;
+  f:prompt "Læg tallene i rækkefølge. Det mindste skal ligge først."@da ;
+  f:order ( "99" "100" "101" "110" "111" ) ;
+  f:hint "Begynd med det tal, der kun har to cifre. Tæl så videre."@da ;
+  f:because "99, 100, 101. Lidt senere kommer 110 og 111."@da .

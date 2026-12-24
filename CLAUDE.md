@@ -1,0 +1,16 @@
+# Working in this repository
+
+Fundament is a learning platform in the browser. Start with `README.md`, then `02-beslutninger.md`. All content follows `11-indholdsspecifikation.md`.
+
+- Content is in Danish. Code, comments and commits are in English.
+- Content (`content/`, `curriculum/`, `matematik.ttl`) goes in a pull request of its own, and a human merges it. Code and documentation need green tests.
+
+## This repository is public
+
+Everything pushed here is visible at once, and copies cannot be called back.
+
+- Write about children and parents in general. Never about a particular child, family or home: no names, ages, interests, quotes or addresses. This goes for files, comments, commits, branches and pull requests.
+- Pull requests and commits say what changed and why, not who asked. Leave out a "Requested by" line and links to private projects, threads and sessions.
+- Commit as `Claude <noreply@anthropic.com>` or with a GitHub noreply address.
+- A merge made on GitHub is signed with the name on the account. So Claude merges code locally, with the identity above, and pushes `main`.
+- Progress exported from the app never enters the repository.

@@ -1,0 +1,9 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Test data only: a mirror to try out, and one to answer with.
+f:modul-spejling a f:Module ; f:teaches f:spejling ; f:question "Hvad gør et spejl?"@da ;
+  f:steps ( [ f:cells ( "#.." "###" ) ; f:side "right" ; f:text "Prøv spejlet."@da ] ) ; f:tasks ( f:m1 f:m2 ) .
+f:m1 a f:MirrorTask ; f:exercises f:spejling ; f:prompt "Lav spejlbilledet."@da ; f:cells ( "#.." "##." ) ; f:side "right" ;
+  f:hint "Vink m1."@da ; f:because "Fordi m1."@da .
+f:m2 a f:MirrorTask ; f:exercises f:spejling ; f:prompt "Spejlet ligger ned."@da ; f:side "down" ;
+  f:cells ( "#...." "#...." "#...." "#####" ) ; f:hint "Vink m2."@da ; f:because "Fordi m2."@da .

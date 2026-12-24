@@ -1,0 +1,63 @@
+@inject AppState State
+
+<section class="app-ladder" aria-label="@Subject.Label">
+    <h2 class="label"><Icon Name="@Subject.Id" />@Subject.Label</h2>
+    @if (earlier.Count > 0)
+    {
+        <p>Valgt tidligere og stadig kendt: @string.Join(", ", earlier).</p>
+    }
+    <div class="app-rungs">
+        @foreach (Stage stage in stages.Reverse())
+        {
+            <button @key="stage.Id" class="app-rung @(stage.Order < current?.Order ? "is-below" : "")"
+                    aria-pressed="@(stage == current ? "true" : "false")" @onclick="() => ChooseAsync(stage)">
+                <b>@stage.Label</b>
+                <span>@examples[stage.Id]</span>
+            </button>
+        }
+    </div>
+</section>
+
+@code {
+    private IReadOnlyList<Stage> stages = [];
+    private Dictionary<string, string> examples = [];
+    private IReadOnlyList<string> earlier = [];
+    private Stage? current;
+
+    [Parameter, EditorRequired] public string Profile { get; set; } = "";
+    [Parameter, EditorRequired] public Subject Subject { get; set; } = null!;
+
+    protected override void OnInitialized()
+    {
+        ConceptGraph graph = State.GraphOf(Profile);
+        stages = graph.Stages(Subject.Id);
+
+        // Concepts with a module first: they are the ones the child meets. Then those most others stand on, like fractions.
+        examples = graph.Concepts
+            .Where(c => c.Subject == Subject && c.Stage is not null)
+            .GroupBy(c => c.Stage!.Id)
+            .ToDictionary(g => g.Key, g => string.Join(", ", g
+                .OrderBy(c => State.Package.ModuleFor(c.Id) is null)
+                .ThenByDescending(c => graph.Carries(c.Id).Count())
+                .ThenBy(c => c.Id, StringComparer.Ordinal)
+                .Take(3)
+                .Select(c => c.Label)));
+        Update();
+    }
+
+    private async Task ChooseAsync(Stage stage)
+    {
+        await State.SetLevelAsync(Profile, Subject.Id, stage.Id);
+        Update();
+    }
+
+    private void Update()
+    {
+        ConceptGraph graph = State.GraphOf(Profile);
+        Progress progress = State.ProgressOf(Profile);
+        earlier = progress.StartLevel.Where(c => graph[c].Subject == Subject).Select(c => graph[c].Label).ToList();
+
+        // Nothing chosen means the child starts at the bottom. Concepts chosen one by one fit no single rung.
+        current = stages.FirstOrDefault(s => s.Id == progress.Level(Subject.Id)) ?? (earlier.Count == 0 ? stages[0] : null);
+    }
+}

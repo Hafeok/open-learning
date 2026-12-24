@@ -1,0 +1,49 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Barnet vælger selv talstørrelsen (sizes). Ingen tal i et stykke er større, heller ikke svaret.
+# Kontrol af facit: det regnes ud af calculation, og testene regner efter med en anden regnemaskine.
+
+f:modul-minus a f:Module ;
+  f:teaches f:minus ;
+  f:question "Hvorfor bliver 52 minus 48 så lidt, når tallene er så store?"@da ;
+  f:steps (
+    [ f:figure "minus-away" ;
+      f:text "Minus er at tage væk. 8 klodser minus {b:3} klodser er {a:5} klodser."@da ]
+    [ f:figure "minus-difference" ;
+      f:text "Minus er også forskellen på to tal. {a:52} er 4 mere end {b:48}."@da ]
+    [ f:figure "minus-up" ;
+      f:text "Du kan finde forskellen ved at gå op. Fra 48 til 50 er der {a:2}. Fra 50 til 52 er der {b:2}. Det er 4 i alt."@da ]
+    [ f:figure "minus-backwards" ;
+      f:text "Minus er plus baglæns. {b:48} plus {a:4} er 52. Derfor er 52 minus 48 lig med 4."@da ]
+  ) ;
+  f:sizes ( 10 20 50 100 200 500 1000 2000 ) ;
+  f:templates (
+    f:minus-stykke
+    f:minus-penge
+    f:minus-forskel
+    f:minus-op
+  ) .
+
+f:minus-stykke a f:CalculationTemplate ; f:exercises f:minus ;
+  f:calculation "{a + b} − {a}" ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Start ved {a}, og gå op til {a + b}. Hvor langt er der?"@da ;
+  f:because "{stykke} = {svar}, for {a} + {b} = {a + b}."@da .
+
+f:minus-penge a f:CalculationTemplate ; f:exercises f:minus ;
+  f:calculation "{a + b} − {a}" ;
+  f:prompt "Du har {a + b} kr. og bruger {a} kr. Hvor mange kr. har du tilbage?"@da ;
+  f:hint "Du skal have mindre, end du begyndte med. Tag {a} væk i bidder."@da ;
+  f:because "{stykke} = {svar}, for {a} + {b} = {a + b}."@da .
+
+f:minus-forskel a f:CalculationTemplate ; f:exercises f:minus ;
+  f:calculation "{a + b} − {a}" ;
+  f:prompt "Et tårn har {a + b} klodser. Et andet har {a} klodser. Hvor mange flere er der i det høje?"@da ;
+  f:hint "Find forskellen. Hvor mange mangler det lave tårn for at blive lige så højt?"@da ;
+  f:because "{stykke} = {svar}, for {a} + {b} = {a + b}."@da .
+
+f:minus-op a f:CalculationTemplate ; f:exercises f:minus ;
+  f:calculation "{a + b} − {a}" ;
+  f:prompt "Hvad skal du lægge til {a} for at få {a + b}?"@da ;
+  f:hint "Gå op fra {a} i bidder, til du når {a + b}. Tæl bidderne sammen."@da ;
+  f:because "{stykke} = {svar}, for {a} + {b} = {a + b}."@da .

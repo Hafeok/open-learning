@@ -1,0 +1,11 @@
+<footer class="f-base label">
+    <span>@(Concepts.Count == 0 ? "Her begynder dit fundament" : "Du står på")</span>
+    @foreach (string concept in Concepts)
+    {
+        <ConceptNode @key="concept" Id="@concept" />
+    }
+</footer>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<string> Concepts { get; set; } = [];
+}

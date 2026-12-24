@@ -1,0 +1,326 @@
+@inject AppState State
+@inject NavigationManager Navigation
+@inject Device Device
+
+@if (task is null)
+{
+    <main class="is-single">
+        <div class="f-stack">
+            <h1 class="title">Du har løst alle opgaverne her.</h1>
+            <div class="f-row label">
+                @if (CanGoBack)
+                {
+                    <ActionButton Icon="back" Name="Tilbage" OnClick="GoBack" />
+                }
+                <ActionButton Icon="home" Name="Hjem" IsMain Href="hjem" />
+            </div>
+        </div>
+    </main>
+}
+else if (showMastery)
+{
+    string? onward = State.Graph.Onward(opened, c => State.ModuleFor(c) is not null).FirstOrDefault();
+    <main class="is-single">
+        <div class="f-stack f-done" role="status" @ref="done">
+            <div class="f-raise">
+                @if (onward is not null)
+                {
+                    <ConceptNode Id="@onward" />
+                }
+                <ConceptNode Id="@ConceptId" />
+            </div>
+            <MasteryTrack Correct="Progress.CorrectToMaster" />
+            <p class="read-large f-measure">Nu kan du bygge videre på <b>@State.Graph[ConceptId].Label</b>.</p>
+            <div class="f-row label">
+                @if (onward is not null)
+                {
+                    <ActionButton Icon="up" Name="@ButtonNames.Onward(State.Graph[onward].Label)" IsMain Href="@(State.ModuleFor(onward) is null ? $"koncept/{onward}" : $"modul/{onward}")" />
+                }
+                <ActionButton Icon="die" Name="En opgave til" OnClick="Next" />
+            </div>
+        </div>
+    </main>
+}
+else
+{
+    string? figure = State.FigureMarkup(task.Figure);
+    <main class="@(task is GridTask or MirrorTask ? "is-grid" : figure is null ? "is-single" : "is-step")" @key="(task.Id, attempt)">
+        @if (figure is not null)
+        {
+            <div class="app-figure">@((MarkupString)figure)</div>
+        }
+        @if (task is GridTask)
+        {
+            <GridAnswer Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
+        }
+        @if (task is MirrorTask mirror)
+        {
+            <MirrorAnswer Board="mirror.Board" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
+        }
+        <div class="f-stack">
+            <ReadAloud Text="@task.Prompt" />
+            @if (task is NumberTask { Build: { } instruction })
+            {
+                <div class="app-build"><Icon Name="Matematik" /><p class="read-medium"><b>Byg det med klodser først.</b> @instruction</p></div>
+            }
+            @switch (task)
+            {
+                case BuildWordTask build:
+                    <BuildWordAnswer Task="build" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
+                    break;
+                case SplitWordTask split:
+                    <SplitWordAnswer Task="split" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
+                    break;
+                case NumberTask:
+                    <NumberAnswer Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" Submitted="AnswerAsync" />
+                    break;
+                case GearTask gears:
+                    <GearAnswer Task="gears" Initial="@previous" Disabled="@(correct is not null)" IsTurning="@(correct == true)" AnswerChanged="a => answer = a" />
+                    break;
+                case MatchWordsTask match:
+                    <MatchWordsAnswer Task="match" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
+                    break;
+                case FillSentencesTask fill:
+                    <FillSentencesAnswer Task="fill" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
+                    break;
+                case LineTask line:
+                    <LineAnswer Task="line" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
+                    break;
+                case OrderTask order:
+                    <OrderAnswer Task="order" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
+                    break;
+                case SortTask sort:
+                    <SortAnswer Task="sort" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
+                    break;
+            }
+
+            @if (failed)
+            {
+                <p class="read-medium" role="alert">Svaret blev ikke gemt. Prøv en gang til, eller hent en voksen.</p>
+            }
+
+            @if (correct is null)
+            {
+                <div class="f-row label">
+                    @if (CanGoBack)
+                    {
+                        <ActionButton Icon="back" Name="Tilbage" OnClick="GoBack" />
+                    }
+                    <ActionButton Icon="check" Name="Svar" IsMain aria-disabled="@(answer is null ? "true" : "false")" OnClick="AnswerAsync" />
+                    @if (lookingAt is not null)
+                    {
+                        <ActionButton Icon="next" Name="Næste" OnClick="GoForward" data-aside />
+                    }
+                    else if (Practice.HasOthers)
+                    {
+                        <ActionButton Icon="die" Name="En anden opgave" OnClick="Next" data-aside />
+                    }
+                </div>
+            }
+            else if (correct.Value)
+            {
+                <div class="f-feedback f-feedback--correct" role="status" @ref="reply">
+                    <Icon Name="check" />
+                    <ReadAloud Text="@task.WhenCorrect" />
+                    <div class="f-row label">
+                        @if (justMastered)
+                        {
+                            <ActionButton Icon="built" Name="Se, hvad du har bygget" IsMain OnClick="ShowMastery" />
+                        }
+                        else
+                        {
+                            <ActionButton Icon="next" Name="Næste opgave" IsMain OnClick="Next" />
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="f-feedback" role="status" @ref="reply">
+                    <Icon Name="not-yet" />
+                    <ReadAloud Text="@task.WhenWrong" />
+                    <div class="f-row label">
+                        <ActionButton Icon="retry" Name="Prøv igen" IsMain OnClick="Retry" />
+                        @foreach (string required in State.Graph[ConceptId].Requires)
+                        {
+                            string label = State.Graph[required].Label;
+                            <ActionButton @key="required" Icon="down" Name="@ButtonNames.StepDown(label)" Href="@($"koncept/{required}?fra={ConceptId}")">@label</ActionButton>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </main>
+}
+
+@code {
+    private LearningTask? task;
+    private string? answer;
+    private string? previous;
+    private bool? correct;
+    private bool failed;
+    private bool saving;
+    private bool justMastered;
+    private bool showMastery;
+    private IReadOnlyList<string> opened = [];
+    private int attempt;
+    private bool hasNewReply;
+    private bool hasNewMastery;
+    private ElementReference reply;
+    private ElementReference done;
+
+    // The child's own answers before the task the child has come to, and which of them the child is looking at, if any.
+    private IReadOnlyList<TaskAnswered> earlier = [];
+    private int? lookingAt;
+    private LearningTask? current;
+    private string? currentAnswer;
+
+    [Parameter, EditorRequired] public string ConceptId { get; set; } = "";
+    [Parameter, EditorRequired] public IPractice Practice { get; set; } = null!;
+    [Parameter] public EventCallback Answered { get; set; }
+
+    protected override void OnInitialized()
+    {
+        current = State.CurrentTask(ConceptId) is { } id ? Practice.Find(id) : null;
+        ShowCurrent(current is null || IsSolved(current) ? Practice.Next(null, IsSolved) : current);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // The reply holds the button onward, so it must not end below the screen.
+        if (hasNewReply && correct is not null)
+        {
+            hasNewReply = false;
+            await Device.RevealAsync(reply);
+        }
+
+        if (hasNewMastery && showMastery)
+        {
+            hasNewMastery = false;
+            await Device.RevealAsync(done);
+            await Device.CelebrateAsync();
+        }
+    }
+
+    private bool IsSolved(LearningTask t) => State.Progress.HasSolved(ConceptId, t.Id);
+
+    private bool CanGoBack => (lookingAt ?? earlier.Count) > 0;
+
+    private void ShowCurrent(LearningTask? next, string? kept = null)
+    {
+        current = next;
+        lookingAt = null;
+        earlier = [.. State.Progress.LastAnswers(ConceptId).Where(a => a.Task != next?.Id && Find(a)?.CanShow(a.Answer) == true)];
+        Show(next, kept);
+        if (next is not null)
+        {
+            State.RememberTask(ConceptId, next.Id);
+        }
+    }
+
+    // From the module and not the practice: the child can have chosen other numbers or another form since.
+    private LearningTask? Find(TaskAnswered given) => State.ModuleFor(ConceptId)?.FindTask(given.Task);
+
+    private void GoBack()
+    {
+        if (lookingAt is null)
+        {
+            currentAnswer = answer;
+        }
+
+        LookAt((lookingAt ?? earlier.Count) - 1);
+    }
+
+    private void GoForward()
+    {
+        if (lookingAt + 1 < earlier.Count)
+        {
+            LookAt(lookingAt!.Value + 1);
+        }
+        else
+        {
+            ShowCurrent(current, currentAnswer);
+        }
+    }
+
+    private void LookAt(int index)
+    {
+        lookingAt = index;
+        Show(Find(earlier[index]), earlier[index].Answer);
+    }
+
+    private void Show(LearningTask? next, string? kept)
+    {
+        task = next;
+        attempt++;
+        answer = previous = kept;
+        correct = null;
+        failed = false;
+        justMastered = false;
+        showMastery = false;
+    }
+
+    // The child's answer stays, so it can be put right.
+    private void Retry() => Show(task, answer);
+
+    private void Next()
+    {
+        if (lookingAt is null)
+        {
+            ShowCurrent(Practice.Next(current, IsSolved));
+        }
+        else
+        {
+            GoForward();
+        }
+    }
+
+    private void ShowMastery() => showMastery = hasNewMastery = true;
+
+    private async Task AnswerAsync()
+    {
+        if (answer is null || saving)
+        {
+            return;
+        }
+
+        // Looking at an old answer is not a new one.
+        if (lookingAt is { } index && answer == earlier[index].Answer)
+        {
+            correct = task!.IsCorrect(answer);
+            hasNewReply = true;
+            return;
+        }
+
+        saving = true;
+        failed = false;
+        ILookup<ConceptState, string> before = StatesAbove();
+        bool wasMastered = State.Progress.State(ConceptId) == ConceptState.Mastered;
+        try
+        {
+            await State.AnswerAsync(task!, answer);
+        }
+        catch (Exception)
+        {
+            failed = true;
+            return;
+        }
+        finally
+        {
+            saving = false;
+        }
+
+        correct = task!.IsCorrect(answer);
+        hasNewReply = true;
+        if (lookingAt is { } changed)
+        {
+            earlier = [.. earlier.Select((given, i) => i == changed ? given with { Answer = answer } : given)];
+        }
+
+        justMastered = !wasMastered && State.Progress.State(ConceptId) == ConceptState.Mastered;
+        opened = StatesAbove()[ConceptState.Open].Except(before[ConceptState.Open]).ToList();
+        await Answered.InvokeAsync();
+    }
+
+    private ILookup<ConceptState, string> StatesAbove() => State.Graph.Carries(ConceptId).ToLookup(State.Progress.State);
+}

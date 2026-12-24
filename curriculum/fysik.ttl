@@ -1,0 +1,679 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kilde til grafen for Fysik. Se 08-fag.md.
+# gradeBand 3/6/9 = cirka efter hvilket klassetrin. Mangler den, ligger konceptet uden for skolens mål.
+# requires = kan ikke forstås uden. related = hænger sammen, men er ikke et krav.
+
+f:fysik-stage-0 a f:Stage ; f:label "Opdage"@da ; f:order 0 .
+f:fysik-stage-1 a f:Stage ; f:label "Måle og forudsige"@da ; f:order 1 .
+f:fysik-stage-2 a f:Stage ; f:label "Sammenhænge"@da ; f:order 2 .
+f:fysik-stage-3 a f:Stage ; f:label "Love"@da ; f:order 3 .
+f:fysik-stage-4 a f:Stage ; f:label "Det usynlige"@da ; f:order 4 .
+f:fysik-stage-5 a f:Stage ; f:label "Store systemer"@da ; f:order 5 .
+f:fysik-strand-maskiner a f:Strand ; f:label "Kræfter og maskiner"@da .
+f:fysik-strand-stof a f:Strand ; f:label "Stof og varme"@da .
+f:fysik-strand-energi a f:Strand ; f:label "Energi og elektricitet"@da .
+f:fysik-strand-boelger a f:Strand ; f:label "Lyd, lys og stråling"@da .
+f:fysik-strand-rum a f:Strand ; f:label "Rummet"@da .
+f:fysik-strand-undersoege a f:Strand ; f:label "Undersøge"@da .
+
+f:skubbe-traekke a f:Concept ; f:label "Skubbe og trække"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan få noget til at starte, stoppe eller skifte retning med et skub eller et træk"@da .
+
+f:tyngde a f:Concept ; f:label "Ting falder ned"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-0 ; f:gradeBand 3 ;
+  f:requires f:skubbe-traekke ;
+  f:goal "Jeg kan forklare, at Jorden trækker i alting"@da .
+
+f:balance a f:Concept ; f:label "Balance"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-0 ; f:gradeBand 3 ;
+  f:requires f:skubbe-traekke, f:sammenligne-tal ;
+  f:goal "Jeg kan få en vippe til at stå lige og forudsige, hvilken side der går ned"@da .
+
+f:omdrejning a f:Concept ; f:label "Omdrejning"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-0 ; f:gradeBand 3 ;
+  f:requires f:taelle ;
+  f:goal "Jeg kan tælle, hvor mange gange et hjul drejer rundt"@da .
+
+f:flyde-synke a f:Concept ; f:label "Flyde eller synke"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-stof ; f:stage f:fysik-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan forudsige, om en ting flyder, og prøve det"@da .
+
+f:luft-er-noget a f:Concept ; f:label "Luft er også noget"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-stof ; f:stage f:fysik-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan vise, at luft fylder og vejer, selv om man ikke kan se den"@da .
+
+f:varm-og-kold a f:Concept ; f:label "Varm og kold"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-stof ; f:stage f:fysik-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan mærke og sortere, hvad der er varmest"@da .
+
+f:magneter a f:Concept ; f:label "Magneter"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-0 ; f:gradeBand 3 ;
+  f:requires f:skubbe-traekke ;
+  f:goal "Jeg kan finde ud af, hvad en magnet trækker i, og hvornår to magneter skubber"@da .
+
+f:lyd a f:Concept ; f:label "Lyd er noget, der ryster"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan få en lyd frem og mærke det, der ryster"@da .
+
+f:lys-og-skygge a f:Concept ; f:label "Lys og skygge"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan forudsige, hvor skyggen falder"@da .
+
+f:dag-og-nat a f:Concept ; f:label "Dag og nat"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-rum ; f:stage f:fysik-stage-0 ; f:gradeBand 3 ;
+  f:requires f:lys-og-skygge, f:omdrejning ;
+  f:goal "Jeg kan vise med en lampe og en bold, hvorfor det bliver nat"@da .
+
+f:undre-spoergsmaal a f:Concept ; f:label "Et spørgsmål, man kan undersøge"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-undersoege ; f:stage f:fysik-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan lave noget, jeg undrer mig over, om til noget, jeg kan prøve"@da .
+
+f:tandhjul a f:Concept ; f:label "Tandhjul"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-1 ; f:gradeBand 3 ;
+  f:requires f:omdrejning, f:maskinord ;
+  f:goal "Jeg kan forudsige, hvilken vej det næste hjul drejer"@da .
+
+f:hjul-og-aksel a f:Concept ; f:label "Hjul og aksel"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-1 ; f:gradeBand 3 ;
+  f:requires f:omdrejning, f:skubbe-traekke ;
+  f:goal "Jeg kan forklare, hvorfor det er lettere at rulle end at slæbe"@da .
+
+f:friktion a f:Concept ; f:label "Gnidning"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-1 ; f:gradeBand 6 ;
+  f:requires f:skubbe-traekke ;
+  f:goal "Jeg kan finde ud af, hvad der bremser, og hvordan man får mere eller mindre af det"@da .
+
+f:skraaplan a f:Concept ; f:label "Skråplan"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-1 ; f:gradeBand 3 ;
+  f:requires f:tyngde, f:laengde ;
+  f:goal "Jeg kan vise, at en lang rampe gør det lettere at komme op"@da .
+
+f:vaegtstang a f:Concept ; f:label "Vægtstang"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-1 ; f:gradeBand 3 ;
+  f:requires f:balance, f:laengde ;
+  f:goal "Jeg kan løfte noget tungt med en lang pind"@da .
+
+f:trisse a f:Concept ; f:label "Trisse og talje"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-1 ; f:gradeBand 6 ;
+  f:requires f:hjul-og-aksel, f:tyngde ;
+  f:goal "Jeg kan bygge en talje, der gør det lettere at løfte"@da .
+
+f:kraft-maaling a f:Concept ; f:label "Måle kræfter"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-1 ; f:gradeBand 6 ;
+  f:requires f:tyngde, f:friktion, f:tallinje ;
+  f:goal "Jeg kan måle en kraft i newton og tegne den som en pil"@da .
+
+f:tilstandsformer a f:Concept ; f:label "Fast, flydende og gas"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-stof ; f:stage f:fysik-stage-1 ; f:gradeBand 3 ;
+  f:requires f:luft-er-noget ;
+  f:related f:varm-og-kold ;
+  f:goal "Jeg kan finde de tre former hos vand og andre stoffer"@da .
+
+f:temperatur a f:Concept ; f:label "Måle temperatur"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-stof ; f:stage f:fysik-stage-1 ; f:gradeBand 3 ;
+  f:requires f:varm-og-kold, f:tallinje ;
+  f:goal "Jeg kan aflæse et termometer, også under nul"@da .
+
+f:energi a f:Concept ; f:label "Hvad er energi?"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-1 ; f:gradeBand 6 ;
+  f:requires f:skubbe-traekke, f:varm-og-kold ;
+  f:goal "Jeg kan pege på det, der får noget til at ske"@da .
+
+f:statisk-el a f:Concept ; f:label "Statisk elektricitet"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-1 ; f:gradeBand 6 ;
+  f:requires f:skubbe-traekke, f:taelle ;
+  f:goal "Jeg kan få en ballon til at hænge på væggen og forklare hvorfor"@da .
+
+f:kompas a f:Concept ; f:label "Kompasset"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-1 ; f:gradeBand 6 ;
+  f:requires f:magneter ;
+  f:goal "Jeg kan bruge et kompas og forklare, at Jorden selv er en magnet"@da .
+
+f:kredsloeb a f:Concept ; f:label "Elektrisk kredsløb"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-1 ; f:gradeBand 6 ;
+  f:related f:undre-spoergsmaal ;
+  f:goal "Jeg kan få en pære til at lyse og finde det sted, hvor kredsen er brudt"@da .
+
+f:ledere a f:Concept ; f:label "Ledere og isolatorer"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-1 ; f:gradeBand 6 ;
+  f:requires f:kredsloeb ;
+  f:goal "Jeg kan undersøge, hvad strøm kan løbe igennem"@da .
+
+f:toner-svingninger a f:Concept ; f:label "Høje og dybe toner"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-1 ; f:gradeBand 6 ;
+  f:requires f:lyd ;
+  f:goal "Jeg kan forudsige, hvilken streng der giver den dybeste tone"@da .
+
+f:lys-spejl a f:Concept ; f:label "Lys og spejle"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-1 ; f:gradeBand 6 ;
+  f:requires f:lys-og-skygge, f:vinkler ;
+  f:goal "Jeg kan sende en lysstråle derhen, hvor jeg vil, med spejle"@da .
+
+f:solsystem a f:Concept ; f:label "Solsystemet"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-rum ; f:stage f:fysik-stage-1 ; f:gradeBand 6 ;
+  f:requires f:dag-og-nat ;
+  f:goal "Jeg kan bygge en model af Solen og planeterne"@da .
+
+f:maanefaser a f:Concept ; f:label "Månens former"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-rum ; f:stage f:fysik-stage-1 ; f:gradeBand 6 ;
+  f:requires f:dag-og-nat ;
+  f:goal "Jeg kan vise, hvorfor Månen ser ud til at skifte form"@da .
+
+f:hypotese a f:Concept ; f:label "Gæt med en grund"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-undersoege ; f:stage f:fysik-stage-1 ; f:gradeBand 3 ;
+  f:requires f:undre-spoergsmaal ;
+  f:goal "Jeg kan gætte, hvad der sker, og sige hvorfor, før jeg prøver"@da .
+
+f:snurretop a f:Concept ; f:label "Hvorfor falder snurretoppen ikke?"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-1 ;
+  f:requires f:omdrejning, f:balance ;
+  f:goal "Jeg kan undersøge, hvorfor noget, der drejer hurtigt, bliver stående"@da .
+
+f:svingninger a f:Concept ; f:label "Gynger og penduler"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-1 ;
+  f:requires f:tyngde, f:tid ;
+  f:goal "Jeg kan forudsige, hvad der får et pendul til at svinge langsommere"@da .
+
+f:udveksling a f:Concept ; f:label "Udveksling"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-2 ; f:gradeBand 9 ;
+  f:requires f:tandhjul, f:forhold ;
+  f:goal "Jeg kan beregne, hvor mange gange det lille hjul drejer"@da .
+
+f:kaedetraek a f:Concept ; f:label "Kæde, rem og cykelgear"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-2 ; f:gradeBand 9 ;
+  f:requires f:udveksling, f:hjul-og-aksel ;
+  f:goal "Jeg kan vælge det gear, der passer til en bakke, og forklare valget"@da .
+
+f:masse-og-tyngdekraft a f:Concept ; f:label "Masse og tyngdekraft"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-2 ; f:gradeBand 9 ;
+  f:requires f:kraft-maaling, f:vaegt, f:gange ;
+  f:goal "Jeg kan forklare, hvorfor jeg vejer mindre på Månen, men er lige så stor"@da .
+
+f:fart a f:Concept ; f:label "Fart"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-2 ; f:gradeBand 6 ;
+  f:requires f:laengde, f:tid, f:dele ;
+  f:goal "Jeg kan beregne fart ud fra vej og tid"@da .
+
+f:massefylde a f:Concept ; f:label "Massefylde"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-stof ; f:stage f:fysik-stage-2 ; f:gradeBand 9 ;
+  f:requires f:flyde-synke, f:vaegt, f:rumfang-kasse, f:dele ;
+  f:goal "Jeg kan sammenligne, hvor tungt stof er, når det fylder lige meget"@da .
+
+f:kelvin a f:Concept ; f:label "Kelvin"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-stof ; f:stage f:fysik-stage-2 ; f:gradeBand 9 ;
+  f:requires f:temperatur, f:minus ;
+  f:related f:luft-under-tryk ;
+  f:goal "Jeg kan regne om mellem celsius og kelvin og forklare, hvorfor kelvin ikke har minus"@da .
+
+f:partikelmodel a f:Concept ; f:label "Alt består af små partikler"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-stof ; f:stage f:fysik-stage-2 ; f:gradeBand 6 ;
+  f:requires f:tilstandsformer, f:plus ;
+  f:goal "Jeg kan forklare is, vand og damp med partikler, der bevæger sig"@da .
+
+f:faseovergange a f:Concept ; f:label "Smelte og koge"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-stof ; f:stage f:fysik-stage-2 ; f:gradeBand 6 ;
+  f:requires f:partikelmodel, f:temperatur ;
+  f:goal "Jeg kan forklare, hvorfor vand bliver ved 100 grader, mens det koger"@da .
+
+f:luft-under-tryk a f:Concept ; f:label "Luft under tryk"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-stof ; f:stage f:fysik-stage-2 ; f:gradeBand 9 ;
+  f:requires f:partikelmodel, f:dele ;
+  f:related f:faseovergange, f:tryk, f:lufttryk ;
+  f:goal "Jeg kan forklare, hvorfor et dæk bliver hårdt, og regne ud, hvad der sker, når luft bliver presset sammen"@da .
+
+f:varmetransport a f:Concept ; f:label "Varme flytter sig"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-stof ; f:stage f:fysik-stage-2 ; f:gradeBand 6 ;
+  f:requires f:partikelmodel, f:temperatur ;
+  f:goal "Jeg kan forklare tre måder, varme flytter sig på"@da .
+
+f:varmeudvidelse a f:Concept ; f:label "Varme får ting til at fylde mere"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-stof ; f:stage f:fysik-stage-2 ; f:gradeBand 9 ;
+  f:requires f:partikelmodel, f:temperatur ;
+  f:goal "Jeg kan forklare, hvorfor der er sprækker i en bro"@da .
+
+f:energiformer a f:Concept ; f:label "Energiformer"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-2 ; f:gradeBand 6 ;
+  f:requires f:energi ;
+  f:goal "Jeg kan finde bevægelse, varme, lys, el og kemisk energi omkring mig"@da .
+
+f:energikaeder a f:Concept ; f:label "Energikæder"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-2 ; f:gradeBand 6 ;
+  f:requires f:energiformer ;
+  f:goal "Jeg kan følge energien fra Solen til en cykeltur"@da .
+
+f:energikilder a f:Concept ; f:label "Energikilder"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-2 ; f:gradeBand 6 ;
+  f:requires f:energikaeder ;
+  f:goal "Jeg kan sortere kilder i dem, der slipper op, og dem, der ikke gør"@da .
+
+f:magnetfelt a f:Concept ; f:label "Magnetfelter"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-2 ; f:gradeBand 9 ;
+  f:requires f:kompas ;
+  f:goal "Jeg kan tegne det usynlige felt omkring en magnet"@da .
+
+f:stroemstyrke a f:Concept ; f:label "Ampere"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-2 ; f:gradeBand 9 ;
+  f:requires f:kredsloeb, f:minus ;
+  f:related f:serie-parallel ;
+  f:goal "Jeg kan bruge ampere til at sige, hvor meget strøm der løber, også når ledningen deler sig"@da .
+
+f:serie-parallel a f:Concept ; f:label "Serie og parallel"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-2 ; f:gradeBand 6 ;
+  f:requires f:ledere ;
+  f:goal "Jeg kan forudsige, hvilke pærer der går ud, når én bliver skruet af"@da .
+
+f:lysstyrke a f:Concept ; f:label "Candela"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-2 ; f:gradeBand 9 ;
+  f:requires f:lys-og-skygge, f:laengde, f:gange ;
+  f:goal "Jeg kan bruge candela og forklare, hvorfor lyset bliver svagere langt væk"@da .
+
+f:farver-i-lys a f:Concept ; f:label "Farver i lyset"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-2 ; f:gradeBand 6 ;
+  f:requires f:lys-og-skygge ;
+  f:goal "Jeg kan dele hvidt lys i farver og forklare regnbuen"@da .
+
+f:aarstider-forklaret a f:Concept ; f:label "Hvorfor vi har årstider"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-rum ; f:stage f:fysik-stage-2 ; f:gradeBand 6 ;
+  f:requires f:solsystem, f:vinkler ;
+  f:goal "Jeg kan vise med en skæv globus, at årstider ikke handler om afstand til Solen"@da .
+
+f:formoerkelser a f:Concept ; f:label "Formørkelser"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-rum ; f:stage f:fysik-stage-2 ; f:gradeBand 6 ;
+  f:requires f:maanefaser ;
+  f:goal "Jeg kan bygge en sol- og en måneformørkelse med en lampe"@da .
+
+f:fair-forsoeg a f:Concept ; f:label "Et fair forsøg"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-undersoege ; f:stage f:fysik-stage-2 ; f:gradeBand 6 ;
+  f:requires f:hypotese ;
+  f:goal "Jeg kan ændre én ting ad gangen og holde resten ens"@da .
+
+f:si-enheder a f:Concept ; f:label "De syv SI-enheder"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-undersoege ; f:stage f:fysik-stage-2 ; f:gradeBand 9 ;
+  f:requires f:fart, f:kelvin, f:stroemstyrke, f:mol, f:lysstyrke ;
+  f:related f:enheder ;
+  f:goal "Jeg kan vælge den rigtige af de syv enheder og bygge fart af to af dem"@da .
+
+f:naturmodeller a f:Concept ; f:label "Modeller af virkeligheden"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-undersoege ; f:stage f:fysik-stage-2 ; f:gradeBand 6 ;
+  f:requires f:undre-spoergsmaal ;
+  f:goal "Jeg kan sige, hvad en model viser, og hvad den ikke viser"@da .
+
+f:knastaksel a f:Concept ; f:label "Knaster og krumtap"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-2 ;
+  f:requires f:hjul-og-aksel, f:mekanismer ;
+  f:goal "Jeg kan lave drejning om til op og ned"@da .
+
+f:remtraek-retning a f:Concept ; f:label "Snekke, kegle og tandstang"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-2 ;
+  f:requires f:tandhjul, f:linjer ;
+  f:goal "Jeg kan vælge det gear, der skifter retning på bevægelsen"@da .
+
+f:broer a f:Concept ; f:label "Broer, der holder"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-2 ;
+  f:requires f:polygoner, f:balance ;
+  f:goal "Jeg kan bygge en bro af papir og vise, hvor den trækkes og trykkes"@da .
+
+f:urvaerk a f:Concept ; f:label "Urværket"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-2 ;
+  f:requires f:svingninger, f:udveksling ;
+  f:goal "Jeg kan forklare, hvordan et ur kan gå lige hurtigt hele tiden"@da .
+
+f:kraefter-i-balance a f:Concept ; f:label "Kræfter i ligevægt"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:kraft-maaling ;
+  f:goal "Jeg kan tegne kræfterne på en ting, der står stille eller kører jævnt"@da .
+
+f:arbejde a f:Concept ; f:label "Arbejde"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:kraft-maaling, f:energiformer, f:laengde, f:gange ;
+  f:goal "Jeg kan beregne kraft gange vej"@da .
+
+f:vaegtstangsreglen a f:Concept ; f:label "Vægtstangsreglen"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:vaegtstang, f:ubekendte ;
+  f:related f:kraft-maaling ;
+  f:goal "Jeg kan beregne, hvor jeg skal sidde på vippen for at holde balancen"@da .
+
+f:maskiners-gyldne-regel a f:Concept ; f:label "Maskinernes gyldne regel"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:arbejde, f:vaegtstangsreglen, f:skraaplan, f:trisse, f:udveksling ;
+  f:goal "Jeg kan forklare, at det, man sparer i kraft, betaler man i vej"@da .
+
+f:tryk a f:Concept ; f:label "Tryk"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:kraft-maaling, f:areal ;
+  f:goal "Jeg kan forklare, hvorfor man ikke synker i med ski på"@da .
+
+f:opdrift a f:Concept ; f:label "Hvorfor skibe flyder"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:massefylde, f:kraefter-i-balance ;
+  f:goal "Jeg kan bygge en båd af modellervoks og forklare, hvorfor den flyder"@da .
+
+f:fart-graf a f:Concept ; f:label "Grafer over bevægelse"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:fart, f:grafer ;
+  f:goal "Jeg kan fortælle en rejse ud fra en graf"@da .
+
+f:energibevarelse a f:Concept ; f:label "Energi forsvinder ikke"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:energikaeder, f:varmetransport ;
+  f:goal "Jeg kan gøre rede for, hvor energien blev af"@da .
+
+f:effekt a f:Concept ; f:label "Effekt"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:arbejde, f:sammensatte-enheder ;
+  f:goal "Jeg kan sammenligne, hvor hurtigt to maskiner bruger energi"@da .
+
+f:vedvarende-energi a f:Concept ; f:label "Sol, vind og vand"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:energikilder, f:fair-forsoeg ;
+  f:goal "Jeg kan bygge og forbedre en lille vindmølle"@da .
+
+f:stroem-og-spaending a f:Concept ; f:label "Strøm og spænding"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:serie-parallel, f:energiformer, f:stroemstyrke ;
+  f:goal "Jeg kan måle ampere og volt og forklare forskellen"@da .
+
+f:elektromagnet a f:Concept ; f:label "Elektromagnet"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:magnetfelt, f:stroem-og-spaending ;
+  f:goal "Jeg kan bygge en magnet, der kan slukkes"@da .
+
+f:linser a f:Concept ; f:label "Linser og brydning"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:lys-spejl, f:maale-vinkler ;
+  f:goal "Jeg kan forudsige, hvordan lys knækker i vand og glas"@da .
+
+f:boelger a f:Concept ; f:label "Bølger"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:toner-svingninger, f:laengde ;
+  f:goal "Jeg kan finde bølgelængde, højde og frekvens på en bølge"@da .
+
+f:lydens-fart a f:Concept ; f:label "Lydens fart"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:lyd, f:fart, f:partikelmodel ;
+  f:goal "Jeg kan beregne, hvor langt væk lynet slog ned"@da .
+
+f:tidevand a f:Concept ; f:label "Tidevand"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-rum ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:maanefaser, f:masse-og-tyngdekraft ;
+  f:goal "Jeg kan forklare, hvorfor vandet stiger to gange i døgnet"@da .
+
+f:verdensbilleder-rum a f:Concept ; f:label "Fra Jorden i midten til Solen i midten"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-rum ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:solsystem, f:naturmodeller ;
+  f:goal "Jeg kan forklare, hvilke iagttagelser der ændrede billedet af verden"@da .
+
+f:afledte-enheder a f:Concept ; f:label "Enheder bygget af enheder"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-undersoege ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:si-enheder, f:areal, f:kraft-maaling ;
+  f:related f:arbejde, f:effekt, f:sammensatte-enheder ;
+  f:goal "Jeg kan bygge kvadratmeter, newton og joule af de syv SI-enheder"@da .
+
+f:maaleusikkerhed a f:Concept ; f:label "Hvor præcist måler vi?"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-undersoege ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:fair-forsoeg, f:middeltal ;
+  f:goal "Jeg kan gentage en måling og vurdere, hvor meget den svinger"@da .
+
+f:konklusion a f:Concept ; f:label "Konkludere ud fra data"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-undersoege ; f:stage f:fysik-stage-3 ; f:gradeBand 9 ;
+  f:requires f:fair-forsoeg, f:tabel-diagram, f:argument ;
+  f:goal "Jeg kan sige, hvad et forsøg viser, og hvad det ikke viser"@da .
+
+f:hydraulik a f:Concept ; f:label "Hydraulik"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-3 ;
+  f:requires f:tryk, f:udveksling ;
+  f:goal "Jeg kan bygge en gravearm med sprøjter og beregne kraften"@da .
+
+f:flyvning a f:Concept ; f:label "Hvorfor flyver et fly?"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-3 ;
+  f:requires f:kraefter-i-balance ;
+  f:related f:tryk ;
+  f:goal "Jeg kan ændre en papirflyvers vinge og forudsige, hvad der sker"@da .
+
+f:dampmaskine a f:Concept ; f:label "Dampmaskinen"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-3 ;
+  f:requires f:faseovergange, f:tryk, f:knastaksel ;
+  f:goal "Jeg kan forklare, hvordan ild kan få et hjul til at dreje"@da .
+
+f:differentiale a f:Concept ; f:label "Differentialet"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-3 ;
+  f:requires f:remtraek-retning, f:udveksling, f:fart ;
+  f:goal "Jeg kan forklare, hvordan en bils hjul kan dreje forskelligt i et sving"@da .
+
+f:resonans a f:Concept ; f:label "Resonans"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-3 ;
+  f:requires f:svingninger, f:boelger ;
+  f:goal "Jeg kan få noget til at svinge voldsomt med små skub"@da .
+
+f:acceleration a f:Concept ; f:label "Acceleration"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-4 ; f:gradeBand 9 ;
+  f:requires f:fart-graf, f:lineaere-funktioner ;
+  f:goal "Jeg kan beregne, hvor hurtigt farten ændrer sig"@da .
+
+f:newtons-love a f:Concept ; f:label "Newtons love"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-4 ; f:gradeBand 9 ;
+  f:requires f:acceleration, f:kraefter-i-balance, f:masse-og-tyngdekraft ;
+  f:goal "Jeg kan forudsige en bevægelse ud fra kraft og masse"@da .
+
+f:bevaegelsesenergi a f:Concept ; f:label "Beliggenheds- og bevægelsesenergi"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-4 ; f:gradeBand 9 ;
+  f:requires f:energibevarelse, f:arbejde, f:fart, f:formler, f:potenser ;
+  f:goal "Jeg kan beregne farten i bunden af en rutsjebane"@da .
+
+f:varmekapacitet a f:Concept ; f:label "Hvor meget varme skal der til?"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-stof ; f:stage f:fysik-stage-4 ; f:gradeBand 9 ;
+  f:requires f:energibevarelse, f:formler ;
+  f:goal "Jeg kan beregne energien, der skal til for at varme vand op"@da .
+
+f:nyttevirkning a f:Concept ; f:label "Nyttevirkning"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-4 ; f:gradeBand 9 ;
+  f:requires f:effekt, f:energibevarelse, f:procent ;
+  f:goal "Jeg kan beregne, hvor stor en del af energien der bliver brugt til det, man ville"@da .
+
+f:ohms-lov a f:Concept ; f:label "Ohms lov"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-4 ; f:gradeBand 9 ;
+  f:requires f:stroem-og-spaending, f:proportionalitet ;
+  f:goal "Jeg kan beregne modstand, strøm eller spænding"@da .
+
+f:el-effekt a f:Concept ; f:label "Watt og kilowatt-timer"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-4 ; f:gradeBand 9 ;
+  f:requires f:stroem-og-spaending, f:effekt, f:formler ;
+  f:goal "Jeg kan beregne, hvad det koster at bruge en maskine en time"@da .
+
+f:elektronik a f:Concept ; f:label "Elektroniske komponenter"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-4 ; f:gradeBand 9 ;
+  f:requires f:ohms-lov ;
+  f:goal "Jeg kan bygge en kreds, der reagerer på lys eller varme"@da .
+
+f:elmotor a f:Concept ; f:label "Elmotor"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-4 ; f:gradeBand 9 ;
+  f:requires f:elektromagnet, f:hjul-og-aksel ;
+  f:goal "Jeg kan bygge en motor og forklare, hvorfor den drejer"@da .
+
+f:induktion a f:Concept ; f:label "Induktion"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-4 ; f:gradeBand 9 ;
+  f:requires f:elektromagnet ;
+  f:goal "Jeg kan lave strøm ved at bevæge en magnet"@da .
+
+f:vekselstroem a f:Concept ; f:label "Vekselstrøm"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-4 ; f:gradeBand 9 ;
+  f:requires f:induktion, f:boelger ;
+  f:goal "Jeg kan forklare, hvad 50 hertz betyder i en stikkontakt"@da .
+
+f:kraftvaerk a f:Concept ; f:label "Fra energikilde til stikkontakt"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-4 ; f:gradeBand 9 ;
+  f:requires f:energikilder, f:induktion, f:energibevarelse ;
+  f:goal "Jeg kan følge energien gennem kedel, turbine og generator"@da .
+
+f:boelgeligningen a f:Concept ; f:label "Bølgeligningen"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-4 ; f:gradeBand 9 ;
+  f:requires f:boelger, f:fart, f:omvendt-proportionalitet ;
+  f:goal "Jeg kan beregne bølgelængde, når frekvensen er kendt"@da .
+
+f:em-spektrum a f:Concept ; f:label "Usynligt lys"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-4 ; f:gradeBand 9 ;
+  f:requires f:boelger, f:farver-i-lys ;
+  f:goal "Jeg kan ordne radiobølger, varme, lys, UV og røntgen på én skala"@da .
+
+f:isotoper a f:Concept ; f:label "Isotoper"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-4 ; f:gradeBand 9 ;
+  f:requires f:atomets-opbygning ;
+  f:goal "Jeg kan aflæse protoner og neutroner i en kerne"@da .
+
+f:radioaktivitet a f:Concept ; f:label "Radioaktivitet"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-4 ; f:gradeBand 9 ;
+  f:requires f:isotoper ;
+  f:goal "Jeg kan kende forskel på alfa-, beta- og gammastråling"@da .
+
+f:galakser a f:Concept ; f:label "Galakser og lysår"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-rum ; f:stage f:fysik-stage-4 ; f:gradeBand 9 ;
+  f:requires f:solsystem, f:fart ;
+  f:related f:tierpotenser ;
+  f:goal "Jeg kan forklare, hvorfor vi ser ud i fortiden, når vi kigger på stjerner"@da .
+
+f:tyngdekraft-i-rummet a f:Concept ; f:label "Hvorfor planeter bliver i deres bane"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-rum ; f:stage f:fysik-stage-4 ; f:gradeBand 9 ;
+  f:requires f:solsystem, f:masse-og-tyngdekraft ;
+  f:related f:newtons-love ;
+  f:goal "Jeg kan forklare en bane som et fald, der aldrig rammer"@da .
+
+f:nordlys a f:Concept ; f:label "Jordens magnetfelt og nordlys"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-rum ; f:stage f:fysik-stage-4 ; f:gradeBand 9 ;
+  f:requires f:magnetfelt, f:solsystem ;
+  f:goal "Jeg kan forklare, hvordan Jordens magnetfelt beskytter os"@da .
+
+f:forbraendingsmotor a f:Concept ; f:label "Motoren i en bil"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-4 ;
+  f:requires f:knastaksel, f:ild ;
+  f:related f:forbraending, f:tryk ;
+  f:goal "Jeg kan vise de fire takter og sige, hvad der sker i hver"@da .
+
+f:entropi a f:Concept ; f:label "Hvorfor går tiden kun én vej?"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-4 ;
+  f:requires f:energibevarelse, f:chance-forsoeg ;
+  f:goal "Jeg kan forklare, hvorfor rod opstår af sig selv, og orden ikke gør"@da .
+
+f:kaos a f:Concept ; f:label "Kaos"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-undersoege ; f:stage f:fysik-stage-4 ;
+  f:requires f:svingninger, f:naturmodeller ;
+  f:related f:grafer ;
+  f:goal "Jeg kan vise, at en lillebitte forskel kan ændre alt"@da .
+
+f:interferens a f:Concept ; f:label "Bølger, der lægger sammen"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-4 ;
+  f:requires f:boelger, f:plus ;
+  f:goal "Jeg kan få lyd plus lyd til at blive til stilhed"@da .
+
+f:transformator a f:Concept ; f:label "Transformator"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-5 ; f:gradeBand 9 ;
+  f:requires f:vekselstroem, f:forhold ;
+  f:goal "Jeg kan beregne spændingen ud fra antal vindinger"@da .
+
+f:energilagring a f:Concept ; f:label "Gemme energi"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-5 ; f:gradeBand 9 ;
+  f:requires f:vedvarende-energi, f:energibevarelse, f:batteri ;
+  f:goal "Jeg kan sammenligne batteri, varme, pumpet vand og brint"@da .
+
+f:energisystem a f:Concept ; f:label "Danmarks energiforsyning"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-5 ; f:gradeBand 9 ;
+  f:requires f:kraftvaerk, f:transformator, f:energilagring, f:nyttevirkning ;
+  f:goal "Jeg kan vurdere, hvordan et land kan få strøm, når det er vindstille"@da .
+
+f:traadloes a f:Concept ; f:label "Trådløs kommunikation"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-5 ; f:gradeBand 9 ;
+  f:requires f:em-spektrum, f:boelgeligningen, f:binaere-tal ;
+  f:goal "Jeg kan forklare, hvordan en besked bliver til bølger og tilbage igen"@da .
+
+f:halveringstid a f:Concept ; f:label "Halveringstid"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-5 ; f:gradeBand 9 ;
+  f:requires f:radioaktivitet, f:grafer, f:broeker, f:chance-forsoeg ;
+  f:goal "Jeg kan bruge en henfaldskurve til at finde en alder"@da .
+
+f:ioniserende-straaling a f:Concept ; f:label "Stråling, der skader og helbreder"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-5 ; f:gradeBand 9 ;
+  f:requires f:radioaktivitet, f:em-spektrum, f:ioner ;
+  f:goal "Jeg kan forklare, hvordan man beskytter sig, og hvordan stråling bruges på sygehuse"@da .
+
+f:fission a f:Concept ; f:label "Kernespaltning"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-5 ; f:gradeBand 9 ;
+  f:requires f:radioaktivitet, f:energibevarelse ;
+  f:goal "Jeg kan bygge en kædereaktion med dominobrikker og forklare den"@da .
+
+f:fusion a f:Concept ; f:label "Kernesammensmeltning"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-5 ; f:gradeBand 9 ;
+  f:requires f:isotoper, f:energibevarelse ;
+  f:goal "Jeg kan forklare, hvor Solens energi kommer fra"@da .
+
+f:kernekraft a f:Concept ; f:label "Kernekraft"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-5 ; f:gradeBand 9 ;
+  f:requires f:fission, f:kraftvaerk, f:halveringstid ;
+  f:goal "Jeg kan forklare fordele, risici og affald"@da .
+
+f:stjerners-liv a f:Concept ; f:label "Stjerners liv"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-rum ; f:stage f:fysik-stage-5 ; f:gradeBand 9 ;
+  f:requires f:tyngdekraft-i-rummet ;
+  f:related f:fusion ;
+  f:goal "Jeg kan forklare, hvordan en stjerne fødes og dør"@da .
+
+f:satellitter a f:Concept ; f:label "Satellitter og rumfart"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-rum ; f:stage f:fysik-stage-5 ; f:gradeBand 9 ;
+  f:requires f:tyngdekraft-i-rummet ;
+  f:related f:em-spektrum ;
+  f:goal "Jeg kan forklare, hvad satellitter måler, og hvad der skal til for at forlade Jorden"@da .
+
+f:big-bang a f:Concept ; f:label "Big Bang"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-rum ; f:stage f:fysik-stage-5 ; f:gradeBand 9 ;
+  f:requires f:galakser ;
+  f:related f:em-spektrum ;
+  f:goal "Jeg kan forklare de spor, der viser, at Universet udvider sig"@da .
+
+f:liv-i-rummet a f:Concept ; f:label "Liv andre steder?"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-rum ; f:stage f:fysik-stage-5 ; f:gradeBand 9 ;
+  f:requires f:solsystem, f:livsbetingelser ;
+  f:related f:em-spektrum, f:galakser ;
+  f:goal "Jeg kan vurdere, hvor det giver mening at lede efter liv"@da .
+
+f:impuls a f:Concept ; f:label "Raketter og sammenstød"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-maskiner ; f:stage f:fysik-stage-5 ;
+  f:requires f:masse-og-tyngdekraft, f:fart ;
+  f:related f:newtons-love ;
+  f:goal "Jeg kan beregne, hvad der sker, når to vogne støder sammen"@da .
+
+f:relativitet a f:Concept ; f:label "Tiden går ikke lige hurtigt"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-rum ; f:stage f:fysik-stage-5 ;
+  f:requires f:galakser ;
+  f:related f:pythagoras ;
+  f:goal "Jeg kan forklare, hvorfor et ur i fart går langsommere"@da .
+
+f:sorte-huller a f:Concept ; f:label "Sorte huller"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-rum ; f:stage f:fysik-stage-5 ;
+  f:requires f:tyngdekraft-i-rummet ;
+  f:related f:stjerners-liv ;
+  f:goal "Jeg kan forklare, hvorfor lyset ikke kan slippe ud"@da .
+
+f:krumt-rum a f:Concept ; f:label "Tyngdekraft som krumt rum"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-rum ; f:stage f:fysik-stage-5 ;
+  f:requires f:tyngdekraft-i-rummet ;
+  f:related f:relativitet ;
+  f:goal "Jeg kan bruge et udspændt lagen som model og sige, hvor modellen halter"@da .
+
+f:kvanter a f:Concept ; f:label "Bølge og partikel på én gang"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-5 ;
+  f:requires f:interferens, f:chance ;
+  f:related f:atomets-opbygning, f:em-spektrum ;
+  f:goal "Jeg kan beskrive forsøget med to spalter og det mærkelige i det"@da .
+
+f:elementarpartikler a f:Concept ; f:label "Mindre end atomet"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-boelger ; f:stage f:fysik-stage-5 ;
+  f:requires f:atomets-opbygning ;
+  f:related f:kvanter ;
+  f:goal "Jeg kan sortere kvarker, elektroner og kraftpartikler"@da .
+
+f:superledning a f:Concept ; f:label "Superledere"@da ; f:subject f:Fysik ;
+  f:strand f:fysik-strand-energi ; f:stage f:fysik-stage-5 ;
+  f:requires f:ledere, f:magnetfelt ;
+  f:related f:ohms-lov ;
+  f:goal "Jeg kan forklare, hvorfor en magnet kan svæve over en kold leder"@da .

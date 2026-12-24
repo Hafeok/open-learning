@@ -1,0 +1,127 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Konceptet kræver Omdrejning og Maskinord. Det kræver ikke gange eller dele. Derfor handler det om retning,
+# og om at tænderne følges ad én for én. Hvor mange omgange det bliver til, kommer i Udveksling.
+#
+# Kontrol af facit: et særskilt script finder på tegningerne, hvilke tandhjul der rører hinanden, og farver dem skiftevis.
+# Kan det ikke lade sig gøre, sidder de fast. To tandhjul, der griber ind i hinanden, drejer hver sin vej (https://lex.dk/tandhjul).
+
+f:modul-tandhjul a f:Module ;
+  f:teaches f:tandhjul ;
+  f:question "Hvorfor sidder tre tandhjul fast, når de alle tre rører hinanden?"@da ;
+  f:steps (
+    [ f:figure "gears-two" ;
+      f:text "Tænderne på {a:det ene hjul} sidder i hullerne på {b:det andet}. Når det ene drejer, må det andet følge med."@da ]
+    [ f:figure "gears-turn" ;
+      f:text "Der, hvor hjulene mødes, skal tænderne samme vej. Derfor drejer hjulene hver sin vej: {a:med uret} og {b:mod uret}."@da ]
+    [ f:figure "gears-three" ;
+      f:text "Sæt et hjul mere på. Det drejer {a:med uret} igen. På en række skifter det hver gang: {a:med}, {b:mod}, {a:med}."@da ]
+    [ f:figure "gears-one-tooth" ;
+      f:text "Hjulene behøver ikke være lige store. Når {a:det store} flytter sig 1 tand, flytter {b:det lille} sig også 1 tand. Tænderne følges altid ad."@da ]
+    [ f:figure "gears-ring-three" ;
+      f:text "Nu rører alle tre hinanden. {a:Det første} vil have det sidste til at dreje mod uret. {b:Det andet} vil have det til at dreje med uret. Det kan ikke begge dele, så alle sidder fast."@da ]
+    [ f:figure "gears-ring-four" ;
+      f:text "Med fire i en ring går det godt. {a:Med}, {b:mod}, {a:med}, {b:mod}, og så passer det igen med det første."@da ]
+  ) ;
+  f:tasks (
+    f:tandhjul-raekke-5
+    f:tandhjul-sidste-hjul
+    f:tandhjul-tand-for-tand
+    f:tandhjul-store-og-smaa
+    f:tandhjul-ni-hjul
+    f:tandhjul-ringe
+    f:tandhjul-navet
+    f:tandhjul-raekke-7
+    f:tandhjul-grene
+    f:tandhjul-byg-seks
+    f:tandhjul-syv-i-ring
+  ) .
+
+f:tandhjul-raekke-5 a f:GearTask ; f:exercises f:tandhjul ;
+  f:prompt "Det første hjul drejer med uret. Hvilken vej drejer de andre? Tryk på dem."@da ;
+  f:teeth ( 9 9 9 9 9 ) ;
+  f:hint "Tag ét hjul ad gangen. Det drejer modsat det hjul, der står lige før."@da ;
+  f:because "To hjul, der rører hinanden, drejer hver sin vej. Derfor skifter det hele vejen."@da .
+
+f:tandhjul-sidste-hjul a f:SortTask ; f:exercises f:tandhjul ;
+  f:prompt "Hjulet med pilen drejer med uret. Hvilken vej drejer hjulet med spørgsmålstegnet?"@da ;
+  f:groups (
+    [ f:label "Med uret"@da ; f:cards ( f:hjulraekke-2 f:hjulraekke-4 f:hjulraekke-5 ) ]
+    [ f:label "Mod uret"@da ; f:cards ( f:hjulraekke-1 f:hjulraekke-3 f:hjulraekke-6 ) ]
+  ) ;
+  f:hint "Sig det højt for hvert hjul: med, mod, med. Hvad siger du ved det sidste?"@da ;
+  f:because "I række 2, 4 og 5 er der 3 eller 5 hjul, så det sidste drejer som det første. I de andre er der 2, 4 eller 6."@da .
+
+f:tandhjul-tand-for-tand a f:NumberTask ; f:exercises f:tandhjul ;
+  f:figure "gears-four-sizes" ;
+  f:prompt "Du drejer det første hjul, til det har flyttet sig 3 tænder. Hvor mange tænder har hjul 4 så flyttet sig?"@da ;
+  f:answer 3 ;
+  f:hint "Hver gang en tand skubber, flytter det næste hjul sig 1 tand. Følg det fra hjul til hjul."@da ;
+  f:because "Tænderne følges ad hele vejen. Hjulenes størrelse gør ingen forskel."@da .
+
+f:tandhjul-store-og-smaa a f:GearTask ; f:exercises f:tandhjul ;
+  f:prompt "Her er hjulene ikke lige store. Det første drejer med uret. Hvilken vej drejer de andre?"@da ;
+  f:teeth ( 12 9 9 14 10 ) ;
+  f:hint "Betyder størrelsen noget for, hvilken vej tænderne skubber?"@da ;
+  f:because "Store og små hjul gør det samme. Hvert hjul drejer modsat det, det rører."@da .
+
+f:tandhjul-ni-hjul a f:NumberTask ; f:exercises f:tandhjul ;
+  f:prompt "9 tandhjul står på en lang række. Det første drejer med uret. Hvor mange af de 9 hjul drejer med uret?"@da ;
+  f:answer 5 ;
+  f:hint "Tegn 9 streger, og skriv med og mod på skift. Husk at tælle det første hjul med."@da ;
+  f:because "Hjul 1, 3, 5, 7 og 9 drejer med uret. Det er 5 hjul."@da .
+
+f:tandhjul-ringe a f:SortTask ; f:exercises f:tandhjul ;
+  f:prompt "Du vil dreje et af hjulene. Hvor kan alle hjulene dreje, og hvor sidder de fast?"@da ;
+  f:groups (
+    [ f:label "Kan dreje"@da ; f:cards ( f:hjulring-1 f:hjulring-4 ) ]
+    [ f:label "Sidder fast"@da ; f:cards ( f:hjulring-2 f:hjulring-3 f:hjulring-5 ) ]
+  ) ;
+  f:hint "Gå rundt i ringen, og sig med, mod, med, mod. Passer det, når du er tilbage ved starten?"@da ;
+  f:because "Med 4 eller 6 i ringen passer det. Med 3 eller 5 skal ét hjul dreje to veje på én gang. I nummer 5 er der også en ring med 3."@da .
+
+f:tandhjul-navet a f:NumberTask ; f:exercises f:tandhjul ;
+  f:figure "gears-hub" ;
+  f:prompt "Hjulet i midten drejer med uret. De andre hjul rører kun hjulet i midten. Hvor mange hjul drejer mod uret?"@da ;
+  f:answer 5 ;
+  f:hint "Hvert af de yderste hjul rører hjulet i midten. Hvilken vej må de så dreje?"@da ;
+  f:because "Alle 5 hjul rundt om rører hjulet i midten. Derfor drejer de alle 5 modsat det."@da .
+
+f:tandhjul-raekke-7 a f:GearTask ; f:exercises f:tandhjul ;
+  f:prompt "Nu er der 7 hjul. Det første drejer med uret. Hvilken vej drejer de andre?"@da ;
+  f:teeth ( 9 11 9 12 9 10 9 ) ;
+  f:hint "Hjul nummer 3 drejer som det første. Hvad med nummer 5 og 7?"@da ;
+  f:because "Hvert andet hjul drejer samme vej. Hjul 1, 3, 5 og 7 drejer med uret."@da .
+
+f:tandhjul-grene a f:NumberTask ; f:exercises f:tandhjul ;
+  f:figure "gears-branch" ;
+  f:prompt "Her går hjulene ud til flere sider. Hjulet med pilen drejer med uret. Hvor mange hjul drejer med uret i alt?"@da ;
+  f:answer 3 ;
+  f:hint "Begynd ved pilen, og gå ud ad én gren ad gangen. Skift mellem med og mod."@da ;
+  f:because "Hjulet med pilen, hjulet midt i det hele til højre og det yderste hjul til højre drejer med uret. De andre 5 drejer mod uret."@da .
+
+f:tandhjul-byg-seks a f:NumberTask ; f:exercises f:tandhjul ;
+  f:prompt "6 tandhjul står på en række. Hvor mange af dem drejer modsat det første?"@da ;
+  f:build "Har du tandhjul til dine klodser, så sæt 6 på en række, og drej det første. Ellers kan du tegne dem."@da ;
+  f:answer 3 ;
+  f:hint "Hjul nummer 2 drejer modsat det første. Hvad gør nummer 3?"@da ;
+  f:because "Hjul 2, 4 og 6 drejer modsat det første. Det er 3 hjul."@da .
+
+f:tandhjul-syv-i-ring a f:NumberTask ; f:exercises f:tandhjul ;
+  f:figure "gears-seven-ring" ;
+  f:prompt "7 tandhjul står i en ring og sidder fast. Hvor mange hjul skal du mindst tage væk, så resten kan dreje?"@da ;
+  f:answer 1 ;
+  f:hint "Hvad sker der med ringen, når du tager ét hjul væk?"@da ;
+  f:because "Tager du 1 hjul væk, er ringen brudt. Så er det en række, og en række kan altid dreje."@da .
+
+f:hjulraekke-1 a f:Card ; f:label "række 1"@da ; f:figure "gears-last-a" ; f:source <https://lex.dk/tandhjul> .
+f:hjulraekke-2 a f:Card ; f:label "række 2"@da ; f:figure "gears-last-b" ; f:source <https://lex.dk/tandhjul> .
+f:hjulraekke-3 a f:Card ; f:label "række 3"@da ; f:figure "gears-last-c" ; f:source <https://lex.dk/tandhjul> .
+f:hjulraekke-4 a f:Card ; f:label "række 4"@da ; f:figure "gears-last-d" ; f:source <https://lex.dk/tandhjul> .
+f:hjulraekke-5 a f:Card ; f:label "række 5"@da ; f:figure "gears-last-e" ; f:source <https://lex.dk/tandhjul> .
+f:hjulraekke-6 a f:Card ; f:label "række 6"@da ; f:figure "gears-last-f" ; f:source <https://lex.dk/tandhjul> .
+f:hjulring-1 a f:Card ; f:label "nummer 1"@da ; f:figure "gears-ring-card-a" ; f:source <https://lex.dk/tandhjul> .
+f:hjulring-2 a f:Card ; f:label "nummer 2"@da ; f:figure "gears-ring-card-b" ; f:source <https://lex.dk/tandhjul> .
+f:hjulring-3 a f:Card ; f:label "nummer 3"@da ; f:figure "gears-ring-card-c" ; f:source <https://lex.dk/tandhjul> .
+f:hjulring-4 a f:Card ; f:label "nummer 4"@da ; f:figure "gears-ring-card-d" ; f:source <https://lex.dk/tandhjul> .
+f:hjulring-5 a f:Card ; f:label "nummer 5"@da ; f:figure "gears-ring-card-e" ; f:source <https://lex.dk/tandhjul> .

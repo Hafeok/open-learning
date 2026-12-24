@@ -1,0 +1,146 @@
+@implements IDisposable
+@inject AppState State
+@inject Device Device
+
+<section>
+    <div class="f-row">
+        <label>Navn på denne enhed <input type="text" value="@State.NameOf(Profile)" maxlength="20" @onchange="RenameAsync" /></label>
+        <label>Alder på denne enhed <input type="number" min="1" max="99" value="@State.AgeOf(Profile)" @onchange="SetAgeAsync" /></label>
+    </div>
+    <p class="f-measure2">
+        @(State.AgeOf(Profile) is null ? "Uden en alder er alle emner med en aldersgrænse skjult." : "Emner med en højere aldersgrænse er skjult.")
+        @(hidden > 0 ? $"Lige nu er det {hidden}." : "")
+        Navn og alder bliver på enheden og kommer kun med i den backup, du selv gemmer.
+    </p>
+</section>
+
+@foreach (Concept concept in stuck)
+{
+    <section class="f-stuck">
+        <h2 class="label">Sidder måske fast</h2>
+        <div class="f-row">
+            <ConceptNode Id="@concept.Id" Progress="progress" />
+            <p class="f-measure2"><b>@progress.WrongInARow(concept.Id).Count forkerte i træk på @concept.Label.</b> @LastWrong(concept.Id)</p>
+        </div>
+    </section>
+}
+
+<section>
+    <h2 class="label">Mestret</h2>
+    @if (mastered.Count == 0)
+    {
+        <p>Ikke noget endnu.</p>
+    }
+    <div class="f-row">
+        @foreach (Concept concept in mastered)
+        {
+            <div class="app-mastered" @key="concept.Id">
+                <ConceptNode Id="@concept.Id" Progress="progress" />
+                <span class="f-note">@Date(progress.MasteredAt(concept.Id)!.Value)</span>
+            </div>
+        }
+    </div>
+</section>
+
+<section>
+    <h2 class="label">@(progress.Goal is { } goal ? $"På vej mod {graph[goal].Label}" : "I gang")</h2>
+    @if (started.Count == 0)
+    {
+        <p>Ikke begyndt på noget endnu.</p>
+    }
+    @foreach (Concept concept in started)
+    {
+        <div class="f-row" @key="concept.Id">
+            <ConceptNode Id="@concept.Id" Progress="progress" />
+            <MasteryTrack Correct="progress.CorrectCount(concept.Id)" />
+        </div>
+    }
+</section>
+
+<section>
+    <h2 class="label">Enheden</h2>
+    @if (State.Tree is not null)
+    {
+        <p class="f-measure2">
+            Dyrenes stamtræ bygger på NCBI Taxonomy. Silhuetterne er fra game-icons.net (Lorc, Delapouite m.fl., CC BY 3.0), og nogle er vores egne.
+        </p>
+    }
+    @if (State.Elements is not null)
+    {
+        <p class="f-measure2">Smelte- og kogepunkterne i det periodiske system er fra CRC Handbook of Chemistry and Physics.</p>
+    }
+    <p>Indhold: @State.ContentVersion, med @State.Package.Modules.Count af @State.Package.Graph.Concepts.Count koncepter klar til at øve. @(State.ContentCheck switch
+    {
+        ContentCheck.UpToDate => "Det er det nyeste.",
+        ContentCheck.Ready => "Nyt indhold er hentet og bruges fra næste skærm.",
+        ContentCheck.Unreachable => "Der er ikke forbindelse, så app'en bruger det, der ligger her.",
+        ContentCheck.Rejected => "Det nyeste passer ikke til denne udgave af app'en. Luk den helt, og åbn den igen.",
+        _ => "Ser efter nyt …",
+    })</p>
+    <p>Lager: @(Device.IsPersistent ? "browseren har lovet ikke at slette det." : "browseren kan slette det, hvis disken bliver fuld. Gem en kopi jævnligt.")</p>
+    <p>Oplæsning: @speech.Recorded af @speech.All tekster i modulerne er indtalt. @(Device.Voice is { } voice ? $"Resten læses af enhedens stemme, {voice}." : "Enheden har ingen dansk stemme, så højttaleren er skjult ved resten.")</p>
+</section>
+
+@code {
+    private ConceptGraph graph = null!;
+    private Progress progress = null!;
+    private int hidden;
+    private (int Recorded, int All) speech;
+    private List<Concept> stuck = [];
+    private List<Concept> mastered = [];
+    private List<Concept> started = [];
+
+    [Parameter, EditorRequired] public string Profile { get; set; } = "";
+
+    [Parameter] public EventCallback Renamed { get; set; }
+
+    protected override void OnInitialized() => State.ContentChecked += StateHasChanged;
+
+    protected override void OnParametersSet()
+    {
+        graph = State.GraphOf(Profile);
+        progress = State.ProgressOf(Profile);
+        hidden = State.Package.Graph.Concepts.Count - graph.Concepts.Count;
+        speech = State.SpeechCoverage();
+        stuck = Those(progress.IsStuck);
+        mastered = [.. Those(c => progress.State(c) == ConceptState.Mastered).OrderByDescending(c => progress.MasteredAt(c.Id))];
+        started = Those(c => progress.CorrectCount(c) is > 0 and < Progress.CorrectToMaster);
+    }
+
+    private List<Concept> Those(Func<string, bool> predicate) => graph.Concepts
+        .Where(c => predicate(c.Id))
+        .OrderBy(c => c.Subject.Order)
+        .ThenBy(c => graph.Depth(c.Id))
+        .ToList();
+
+    // The app runs without the cultures of the browser, so the months are written here.
+    private static readonly string[] Months =
+        ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"];
+
+    private static string Date(DateTimeOffset at) =>
+        at.ToLocalTime() is var local ? $"{local.Day}. {Months[local.Month - 1]} {local.Year}" : "";
+
+    private string LastWrong(string concept)
+    {
+        IEnumerable<string> answers = progress.WrongInARow(concept).TakeLast(2).Select(a =>
+            State.Package.ModuleFor(concept)?.FindTask(a.Task) is { } task
+                ? $"»{MarkedText.Plain(task.Prompt)}« blev til »{a.Answer}«"
+                : $"»{a.Answer}«");
+        string standsOn = string.Join(" og ", graph[concept].Requires.Select(r => graph[r].Label));
+        return $"De sidste to: {string.Join(", og ", answers)}.{(standsOn.Length == 0 ? "" : $" {graph[concept].Label} står på {standsOn}.")}";
+    }
+
+    private async Task RenameAsync(ChangeEventArgs e)
+    {
+        await State.RenameAsync(Profile, e.Value?.ToString() ?? "");
+        await Renamed.InvokeAsync();
+    }
+
+    private async Task SetAgeAsync(ChangeEventArgs e)
+    {
+        await State.SetAgeAsync(Profile, int.TryParse(e.Value?.ToString(), out int age) ? age : null);
+        OnParametersSet();
+    }
+
+    public void Dispose() => State.ContentChecked -= StateHasChanged;
+}

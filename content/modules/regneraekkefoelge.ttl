@@ -1,0 +1,61 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Barnet vælger selv talstørrelsen (sizes). Ingen tal i et stykke er større, heller ikke svaret.
+# Kontrol af facit: det regnes ud af calculation, og testene regner efter med en anden regnemaskine.
+
+f:modul-regneraekkefoelge a f:Module ;
+  f:teaches f:regneraekkefoelge ;
+  f:question "Hvordan ved man, hvad man skal regne først, når alle fire regnearter er i samme stykke?"@da ;
+  f:steps (
+    [ f:figure "layers" ;
+      f:text "Der er to lag. {a:Gange og dele} kommer først. {b:Plus og minus} kommer bagefter."@da ]
+    [ f:figure "layers-find" ;
+      f:text "Her er 2 plus {a:12 delt med 3 gange 2}. Begynd med det, der har gange og dele."@da ]
+    [ f:figure "layers-left" ;
+      f:text "I samme lag går du fra venstre mod højre. {a:12 delt med 3 er 4}, og {a:4 gange 2 er 8}."@da ]
+    [ f:figure "layers-last" ;
+      f:text "Nu er der kun plus tilbage. 2 plus {a:8} er 10."@da ]
+  ) ;
+  f:sizes ( 10 20 50 100 200 500 1000 2000 ) ;
+  f:templates (
+    f:plus-saa-dele
+    f:dele-saa-gange
+    f:dele-plus-lommepenge
+    f:gange-minus-dele
+    f:alle-fire
+  ) .
+
+f:plus-saa-dele a f:CalculationTemplate ; f:exercises f:regneraekkefoelge ;
+  f:calculation "{a} + {b · c} : {c}" ;
+  f:numbers ( [ f:letter "c" ; f:from 2 ; f:to 10 ] ) ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Dele kommer før plus. Hvad er {b · c} : {c}?"@da ;
+  f:because "{b · c} : {c} = {b}, og {a} + {b} = {svar}."@da .
+
+f:dele-saa-gange a f:CalculationTemplate ; f:exercises f:regneraekkefoelge ;
+  f:calculation "{a · b} : {a} · {c}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 10 ] [ f:letter "c" ; f:from 2 ; f:to 10 ] ) ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Dele og gange er i samme lag. Gå fra venstre mod højre."@da ;
+  f:because "{a · b} : {a} = {b}, og {b} · {c} = {svar}."@da .
+
+f:dele-plus-lommepenge a f:CalculationTemplate ; f:exercises f:regneraekkefoelge ;
+  f:calculation "{a} + {b · c} : {c}" ;
+  f:numbers ( [ f:letter "c" ; f:from 2 ; f:to 10 ] ) ;
+  f:prompt "Du har {a} kr. {c} børn deler {b · c} kr. lige, og du er et af dem. Hvor mange kr. har du så?"@da ;
+  f:hint "Find først ud af, hvor mange kr. hvert barn får."@da ;
+  f:because "{b · c} : {c} = {b}, og {a} + {b} = {svar}."@da .
+
+f:gange-minus-dele a f:CalculationTemplate ; f:exercises f:regneraekkefoelge ;
+  f:calculation "{a} · {b} − {c · d} : {c}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 6 ] [ f:letter "c" ; f:from 2 ; f:to 6 ] ) ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Gange og dele først. Regn de to stykker hver for sig."@da ;
+  f:because "{a · b} − {d} = {svar}."@da .
+
+f:alle-fire a f:CalculationTemplate ; f:exercises f:regneraekkefoelge ;
+  f:calculation "{a} · {b} + {c · d} : {c} − {e}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 6 ] [ f:letter "c" ; f:from 2 ; f:to 6 ] ) ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Gange og dele først. Gå så fra venstre mod højre med plus og minus."@da ;
+  f:because "{a} · {b} = {a · b}, og {c · d} : {c} = {d}. {a · b} + {d} − {e} = {svar}."@da .

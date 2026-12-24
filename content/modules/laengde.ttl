@@ -1,0 +1,112 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: længder på figurerne er målt i SVG-filen med et særskilt script.
+# A4 er 21,0 gange 29,7 centimeter (ISO 216, https://www.iso.org/standard/36631.html). 1 meter er 100 centimeter.
+# Dyrekortene ligger i dyregrupper.ttl. Der er valgt dyr, der er langt fra 1 meter som udvoksne.
+# Figurerne er tegnet i det rigtige forhold, men ikke i rigtig størrelse på skærmen.
+
+f:modul-laengde a f:Module ;
+  f:teaches f:laengde ;
+  f:question "Hvorfor kan man ikke bare måle med sin egen fod?"@da ;
+  f:steps (
+    [ f:figure "length-feet" ;
+      f:text "Et bord bliver målt med fødder. Med {a:små fødder} er det 6 langt. Med {b:store fødder} er det 4. Bordet er det samme, men tallene passer ikke sammen."@da ]
+    [ f:figure "length-centimetre" ;
+      f:text "Derfor har man aftalt et mål, der er ens i hele verden. {a:En centimeter} er cirka så bred som din lillefinger. Man skriver cm."@da ]
+    [ f:figure "length-ruler" ;
+      f:text "Læg nul på linealen ud for {a:blyantens} ene ende. Tallet ud for den anden ende er længden. Blyanten er 7 cm lang."@da ]
+    [ f:figure "length-gaps" ;
+      f:text "Begynder {a:ormen} ikke ved nul, så tæl {b:mellemrummene}. Fra 3 til 8 er der 5 mellemrum. Ormen er 5 cm lang."@da ]
+    [ f:figure "length-metre" ;
+      f:text "Til store ting er der {a:en meter}. Den er lige så lang som {b:100 centimeter}. Man skriver m."@da ]
+    [ f:figure "length-choose" ;
+      f:text "Vælg et mål, der passer til tingen. En mariehøne måler man i {a:centimeter} og et hus i {b:meter}."@da ]
+  ) ;
+  f:tasks (
+    f:laengde-blyant
+    f:laengde-orm
+    f:laengde-pinde
+    f:laengde-under-over-meter
+    f:laengde-snegl
+    f:laengde-meter
+    f:laengde-knaekket
+    f:laengde-papir
+    f:laengde-skridt
+    f:laengde-doer
+    f:laengde-korteste-vej
+  ) .
+
+f:laengde-blyant a f:NumberTask ; f:exercises f:laengde ;
+  f:figure "length-pencil-9" ;
+  f:prompt "Hvor mange centimeter er blyanten på linealen?"@da ;
+  f:answer 9 ;
+  f:hint "Den ene ende ligger ved nul. Hvor er spidsen?"@da ;
+  f:because "Blyanten går fra 0 til 9. Den er 9 centimeter."@da .
+
+f:laengde-orm a f:NumberTask ; f:exercises f:laengde ;
+  f:figure "length-worm-6" ;
+  f:prompt "Ormen begynder ikke ved nul. Hvor mange centimeter lang er den?"@da ;
+  f:answer 6 ;
+  f:hint "Tæl mellemrummene fra den ene ende af ormen til den anden."@da ;
+  f:because "Fra 2 til 8 er der 6 mellemrum. Ormen er 6 centimeter."@da .
+
+f:laengde-pinde a f:NumberTask ; f:exercises f:laengde ;
+  f:figure "length-sticks" ;
+  f:prompt "En lang pind er lige så lang som 2 korte. Hvor mange korte pinde er bordet?"@da ;
+  f:answer 8 ;
+  f:hint "Læg to korte pinde under hver lang, og tæl dem."@da ;
+  f:because "Bordet er 4 lange pinde. Der er 2 korte for hver. 2, 4, 6, 8."@da .
+
+f:laengde-under-over-meter a f:SortTask ; f:exercises f:laengde ;
+  f:prompt "Her er en bi, en frø, en hval, en ko og en krokodille. Tænk på et rigtigt, udvokset dyr. Er det kortere eller længere end 1 meter?"@da ;
+  f:groups (
+    [ f:label "Kortere end 1 m"@da ; f:cards ( f:dyr-bi f:dyr-froe ) ]
+    [ f:label "Længere end 1 m"@da ; f:cards ( f:dyr-hval f:dyr-ko f:dyr-krokodille ) ]
+  ) ;
+  f:hint "Et skridt fra en voksen er cirka 1 meter."@da ;
+  f:because "Bien og frøen er meget kortere end 1 meter. Koen, krokodillen og hvalen er længere."@da .
+
+f:laengde-snegl a f:NumberTask ; f:exercises f:laengde ;
+  f:figure "length-snail-trail" ;
+  f:prompt "Hver side i en tern er 1 centimeter. Hvor mange centimeter er sneglens vej?"@da ;
+  f:answer 10 ;
+  f:hint "Følg stregen med en finger, og tæl hver lille side."@da ;
+  f:because "Der er 10 små sider på vejen. Den er 10 centimeter lang."@da .
+
+f:laengde-meter a f:NumberTask ; f:exercises f:laengde ;
+  f:prompt "Hvor mange centimeter er 1 meter?"@da ;
+  f:answer 100 ;
+  f:hint "Det er 10 bunker med 10."@da ;
+  f:because "1 meter er 100 centimeter."@da .
+
+f:laengde-knaekket a f:NumberTask ; f:exercises f:laengde ;
+  f:figure "length-broken-ruler" ;
+  f:prompt "Linealen er knækket, så nul mangler. Hvor mange centimeter er blyanten?"@da ;
+  f:answer 7 ;
+  f:hint "Du behøver ikke nul. Tæl mellemrummene fra 5."@da ;
+  f:because "Fra 5 til 12 er der 7 mellemrum. Blyanten er 7 centimeter."@da .
+
+f:laengde-papir a f:NumberTask ; f:exercises f:laengde ;
+  f:prompt "Find et almindeligt ark printerpapir og en lineal. Mål den korteste side. Hvor mange centimeter er den?"@da ;
+  f:answer 21 ;
+  f:hint "Læg nul lige ud for papirets kant. Er linealen for kort, så sæt et mærke, og mål videre derfra."@da ;
+  f:because "Et ark, der hedder A4, er 21 centimeter på den korte side."@da .
+
+f:laengde-skridt a f:OrderTask ; f:exercises f:laengde ;
+  f:prompt "En mus, en kat, en ko og en elefant går hver for sig over den samme mark. De tæller deres skridt. Læg den, der tæller til flest, først."@da ;
+  f:order ( "mus" "kat" "ko" "elefant" ) ;
+  f:hint "Hvem tager de korteste skridt?"@da ;
+  f:because "Jo kortere skridt, jo flere skal der til. Derfor kan man ikke måle med skridt, der ikke er ens."@da .
+
+f:laengde-doer a f:NumberTask ; f:exercises f:laengde ;
+  f:prompt "En dør er 2 meter høj. Hvor mange centimeter er det?"@da ;
+  f:answer 200 ;
+  f:hint "Tæl 100 for hver meter."@da ;
+  f:because "100 centimeter for den første meter og 100 for den næste. Det er 200."@da .
+
+f:laengde-korteste-vej a f:NumberTask ; f:exercises f:laengde ;
+  f:figure "length-snail-shortest" ;
+  f:prompt "Sneglen skal følge stregerne. Hver side i en tern er 1 centimeter. Hvor mange centimeter er den korteste vej fra prik til prik?"@da ;
+  f:answer 7 ;
+  f:hint "Gå aldrig væk fra bladet. Tæl hver lille side."@da ;
+  f:because "Den skal 4 til højre og 3 op. Der er mange korteste veje, og de er alle 7 centimeter."@da .

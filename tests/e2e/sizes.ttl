@@ -1,0 +1,9 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Test data only: calculations made from templates, with a size the child chooses.
+f:modul-plus a f:Module ; f:teaches f:plus ; f:question "Hvor mange i alt?"@da ;
+  f:steps ( [ f:text "Læg sammen."@da ] ) ; f:sizes ( 10 50 2000 ) ; f:templates ( f:p1 f:p2 ) .
+f:p1 a f:CalculationTemplate ; f:exercises f:plus ; f:calculation "{a} + {b}" ;
+  f:prompt "Hvad er {stykke}?"@da ; f:hint "Start med {a}."@da ; f:because "{stykke} = {svar}."@da .
+f:p2 a f:CalculationTemplate ; f:exercises f:plus ; f:calculation "{a} + {b}" ;
+  f:prompt "Læg {a} og {b} sammen."@da ; f:hint "Start med {a}."@da ; f:because "{stykke} = {svar}."@da .

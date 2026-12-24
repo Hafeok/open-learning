@@ -1,0 +1,122 @@
+@page "/fag/{Id}/kort"
+@inherits ProfilePage
+
+@if (HasProfile && subject is not null)
+{
+    string colour = SubjectColour.Of(subject);
+    <div class="f-app">
+        <header class="f-top">
+            <Trail Subject="subject" />
+            <h1 class="title">Hele kortet</h1>
+        </header>
+        <main class="f-subject" style="@($"--c:var(--{colour});--e:var(--{colour}-edge);--t:var(--{colour}-tint)")">
+            <div class="f-strata" style="--cols:@strands.Count">
+                @if (strands.Count > 1)
+                {
+                    <span></span>
+                    @foreach (Strand? strand in strands)
+                    {
+                        <span class="label">@(strand?.Label ?? "Andet")</span>
+                    }
+                }
+                @foreach (Stage? stage in stages)
+                {
+                    <span class="label f-stage">@(stage?.Label ?? "Andet")</span>
+                    @foreach (Strand? strand in strands)
+                    {
+                        List<Concept> area = areas[(stage, strand)].ToList();
+                        if (area.Count == 0)
+                        {
+                            <span class="f-area is-empty"></span>
+                        }
+                        else
+                        {
+                            <button class="f-area @(here == (stage, strand) ? "is-here" : "")" aria-pressed="@(here == (stage, strand) ? "true" : "false")"
+                                    aria-label="@AreaLabel(stage, strand, area)" @onclick="() => here = (stage, strand)">
+                                @foreach (Concept concept in area)
+                                {
+                                    <i class="@StateClass(concept.Id)"></i>
+                                }
+                                @* The names of what the child can practise now, so the map tells where to go without a press. *@
+                                @foreach (Concept concept in area.Where(c => ready.Contains(c.Id)).Take(MaxNames))
+                                {
+                                    <b>@concept.Label</b>
+                                }
+                            </button>
+                        }
+                    }
+                }
+            </div>
+        </main>
+        <section class="f-here app-area" aria-label="Koncepter">
+            <div>
+                @foreach (Concept concept in areas[here])
+                {
+                    <ConceptNode @key="concept.Id" Id="@concept.Id" />
+                }
+            </div>
+        </section>
+    </div>
+}
+else if (HasProfile)
+{
+    <NotFound />
+}
+
+@code {
+    private Subject? subject;
+    private List<Stage?> stages = [];
+    private List<Strand?> strands = [];
+    private ILookup<(Stage?, Strand?), Concept> areas = null!;
+    private (Stage?, Strand?) here;
+    private HashSet<string> ready = [];
+    private const int MaxNames = 2;
+
+    [Parameter] public string Id { get; set; } = "";
+
+    /// <summary>The strand to open on.</summary>
+    [SupplyParameterFromQuery(Name = "spor")] public string? OpensOn { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        subject = HasProfile ? State.Graph.Subjects.FirstOrDefault(s => s.Id == Id) : null;
+        if (subject is null)
+        {
+            return;
+        }
+
+        List<Concept> concepts = State.Graph.Concepts
+            .Where(c => c.Subject == subject)
+            .OrderBy(c => c.Stage?.Order ?? int.MaxValue)
+            .ThenBy(c => State.Graph.Depth(c.Id))
+            .ThenBy(c => c.Id, StringComparer.Ordinal)
+            .ToList();
+        areas = concepts.ToLookup(c => (c.Stage, c.Strand));
+        strands = concepts.Select(c => c.Strand).Distinct().OrderBy(s => s?.Order ?? int.MaxValue).ToList();
+
+        // The first stage is what the others stand on, so it lies at the bottom.
+        stages = concepts.Select(c => c.Stage).Distinct().Reverse().ToList();
+
+        // Opens where there is something to do.
+        HashSet<string> toDo = [.. State.ToDo()];
+        ready = [.. concepts.Select(c => c.Id).Where(c => State.ModuleFor(c) is not null && State.Progress.State(c) == ConceptState.Open)];
+        List<Concept> choices = concepts.FindAll(c => OpensOn is null || c.Strand?.Id == OpensOn);
+        Concept start = choices.Find(c => toDo.Contains(c.Id)) ?? choices.FirstOrDefault() ?? concepts[0];
+        here = (start.Stage, start.Strand);
+    }
+
+    private string StateClass(string concept) => State.Progress.State(concept) switch
+    {
+        ConceptState.Mastered => "is-mastered",
+        ConceptState.Known => "is-known",
+        _ when State.ModuleFor(concept) is null => "is-unbuilt",
+        ConceptState.Open => "is-open",
+        _ => "is-later",
+    };
+
+    private string AreaLabel(Stage? stage, Strand? strand, List<Concept> area)
+    {
+        string name = string.Join(", ", new[] { stage?.Label, strands.Count > 1 ? strand?.Label : null }.OfType<string>());
+        return $"{(name.Length == 0 ? "Andet" : name)}: {area.Count} koncepter";
+    }
+}

@@ -1,0 +1,119 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit:
+# - Tegningerne er lavet af et script. Kuglerne er talt efter i svg-filerne.
+# - Vand er 1 ilt og 2 brint (https://lex.dk/vand). Kuldioxid er 1 kulstof og 2 ilt (https://lex.dk/molekyle).
+# - 118 kendte slags atomer. Kilderne siger mellem 90 og 94 i naturen, derfor "cirka 90" (https://lex.dk/grundstof).
+# - Et hår er cirka 0,05 til 0,1 mm, og et kulstofatom er 0,15 til 0,3 nm. Det giver 170.000 til 670.000 på række.
+# - Kulstof og ilt er lavet i stjerner og brint kort efter Big Bang, før Jorden blev til. "Næsten alle", fordi nogle få
+#   atomer er dannet senere, fx kulstof-14.
+# "En partikel af vand" får navnet molekyle i det næste modul. Farverne: brint er orange, ilt blågrøn, kulstof sort.
+
+f:modul-atomer a f:Module ;
+  f:teaches f:atomer ;
+  f:question "Hvordan kan hele verden være bygget af cirka 90 slags klodser?"@da ;
+  f:steps (
+    [ f:figure "atom-in-water" ;
+      f:text "Vand består af små partikler. Kunne du se helt tæt på én af dem, ville du se tre dele, der sidder sammen. Hver del er et atom."@da ]
+    [ f:figure "atom-water-named" ;
+      f:text "I vand er der to slags atomer. Der er to små {a:brintatomer} og ét større {b:iltatom}."@da ]
+    [ f:figure "atom-kinds" ;
+      f:text "Vi kender 118 slags atomer. Cirka 90 af dem findes i naturen. Sten, luft, dyr og dig selv er bygget af dem."@da ]
+    [ f:figure "atom-gold" ;
+      f:text "I rent guld er alle atomerne guldatomer. Deler du guldet igen og igen, ender du med ét guldatom. Deler du også det, er det ikke guld mere."@da ]
+    [ f:figure "atom-letters" ;
+      f:text "Hvordan kan så få slags blive til så meget? Det er ligesom med bogstaver. L, A og T kan blive til både tal og alt. Atomer kan også sættes sammen på mange måder."@da ]
+    [ f:figure "atom-hair" ;
+      f:text "Atomer er meget små. På tværs af et hår er der plads til flere hundrede tusinde på række."@da ]
+    [ f:figure "atom-ice-to-steam" ;
+      f:text "Is kan smelte og blive til damp, men atomerne er de samme. De bliver ikke slidt. Næsten alle atomerne i dig er ældre end Jorden."@da ]
+    [ f:figure "atom-model" ;
+      f:text "Rigtige atomer har ingen farve, og de er ikke hårde kugler. Vi giver hver slags sin egen farve, så vi kan kende dem på tegningen."@da ]
+  ) ;
+  f:tasks (
+    f:atomer-fem-vand
+    f:atomer-en-slags
+    f:atomer-hvor-mange-slags
+    f:atomer-ikke-atomer
+    f:atomer-byg-vand
+    f:atomer-guld
+    f:atomer-kuldioxid
+    f:atomer-til-overs
+    f:atomer-is
+  ) .
+
+f:atomer-fem-vand a f:NumberTask ; f:exercises f:atomer ;
+  f:figure "atom-five-water" ;
+  f:prompt "Her er 5 partikler vand. Hvor mange atomer er der i alt?"@da ;
+  f:answer 15 ;
+  f:hint "Hver kugle er et atom. Hvor mange er der i én partikel?"@da ;
+  f:because "Der er 3 atomer i hver partikel, og der er 5 partikler. Det er 15 atomer."@da .
+
+f:atomer-en-slags a f:SortTask ; f:exercises f:atomer ;
+  f:prompt "Her er 6 tegninger af atomer, der sidder sammen. Hvor er der kun én slags atomer, og hvor er der flere slags?"@da ;
+  f:groups (
+    [ f:label "Én slags"@da ; f:cards ( f:atomtegning-1 f:atomtegning-3 f:atomtegning-6 ) ]
+    [ f:label "Flere slags"@da ; f:cards ( f:atomtegning-2 f:atomtegning-4 f:atomtegning-5 ) ]
+  ) ;
+  f:hint "Det handler ikke om, hvor mange kugler der er. Se på farve og størrelse."@da ;
+  f:because "Tegning 1 er kun ilt, tegning 3 er kun brint, og tegning 6 er kun guld. I de andre sidder forskellige atomer sammen."@da .
+
+f:atomer-hvor-mange-slags a f:NumberTask ; f:exercises f:atomer ;
+  f:figure "atom-how-many-kinds" ;
+  f:prompt "Her ligger 13 atomer. Hvor mange slags er der?"@da ;
+  f:answer 5 ;
+  f:hint "To atomer med samme farve og størrelse er samme slags. Tæl hver slags én gang."@da ;
+  f:because "Der er brint, kulstof, ilt, kvælstof og jern. Det er 5 slags."@da .
+
+f:atomer-ikke-atomer a f:SortTask ; f:exercises f:atomer ;
+  f:prompt "Her er en kat, luft, lyset fra en lygte, en skygge og en sten. Hvad er bygget af atomer?"@da ;
+  f:groups (
+    [ f:label "Bygget af atomer"@da ; f:cards ( f:ting-kat f:stof-luft f:ting-sten ) ]
+    [ f:label "Ikke atomer"@da ; f:cards ( f:ting-lys f:ting-skygge ) ]
+  ) ;
+  f:hint "Hvad kunne du fylde i en pose og veje?"@da ;
+  f:because "Katten, luften og stenen er stof, og alt stof er bygget af atomer. Lys er ikke et stof. En skygge er bare et sted, hvor der mangler lys."@da .
+
+f:atomer-byg-vand a f:NumberTask ; f:exercises f:atomer ;
+  f:figure "atom-loose-6-5" ;
+  f:prompt "Du har 6 brintatomer og 5 iltatomer. Til én partikel vand skal du bruge 2 brintatomer og 1 iltatom. Hvor mange partikler vand kan du bygge?"@da ;
+  f:answer 3 ;
+  f:hint "Byg én ad gangen. Hvad løber du først tør for?"@da ;
+  f:because "Efter 3 partikler er alle 6 brintatomer brugt. Der er 2 iltatomer til overs."@da .
+
+f:atomer-guld a f:NumberTask ; f:exercises f:atomer ;
+  f:figure "atom-gold-16" ;
+  f:prompt "Her er 16 guldatomer. Du deler guldet i to og gemmer den ene halvdel. Den deler du igen. Hvor mange gange kan du dele, før du har ét atom?"@da ;
+  f:answer 4 ;
+  f:hint "Dæk halvdelen af atomerne til med hånden. Hvor mange er der tilbage?"@da ;
+  f:because "16 bliver til 8, 4, 2 og 1. Det er 4 gange. Det sidste atom er det mindste stykke guld, der findes."@da .
+
+f:atomer-kuldioxid a f:NumberTask ; f:exercises f:atomer ;
+  f:figure "atom-four-co2" ;
+  f:prompt "Her er 4 partikler af det, du puster ud. Det hedder kuldioxid. De sorte er kulstofatomer. De andre er iltatomer. Hvor mange iltatomer er der?"@da ;
+  f:answer 8 ;
+  f:hint "Spring de sorte over, når du tæller."@da ;
+  f:because "Der er 2 iltatomer i hver partikel. 2, 4, 6, 8."@da .
+
+f:atomer-til-overs a f:NumberTask ; f:exercises f:atomer ;
+  f:figure "atom-loose-7-2" ;
+  f:prompt "Du har 7 brintatomer og 2 iltatomer. Du bygger så mange partikler vand, du kan. Hver får 2 brintatomer og 1 iltatom. Hvor mange atomer er til overs?"@da ;
+  f:answer 3 ;
+  f:hint "Hvor mange partikler er der ilt nok til?"@da ;
+  f:because "Der er ilt nok til 2 partikler. De bruger 4 brintatomer, og så er der 3 brintatomer til overs."@da .
+
+f:atomer-is a f:NumberTask ; f:exercises f:atomer ;
+  f:prompt "Der er 10 partikler vand i en lukket flaske. Du fryser dem til is og smelter dem igen. Hvor mange iltatomer er der i flasken til sidst?"@da ;
+  f:answer 10 ;
+  f:hint "Hvor mange iltatomer er der i én partikel vand? Kan nogen af dem slippe væk?"@da ;
+  f:because "Der er 1 iltatom i hver partikel, så der er 10. Atomerne er de samme, uanset om vandet er fast eller flydende."@da .
+
+f:atomtegning-1 a f:Card ; f:label "tegning 1"@da ; f:figure "atom-card-1" ; f:source <https://lex.dk/oxygen> .
+f:atomtegning-2 a f:Card ; f:label "tegning 2"@da ; f:figure "atom-card-2" ; f:source <https://lex.dk/vand> .
+f:atomtegning-3 a f:Card ; f:label "tegning 3"@da ; f:figure "atom-card-3" ; f:source <https://lex.dk/hydrogen> .
+f:atomtegning-4 a f:Card ; f:label "tegning 4"@da ; f:figure "atom-card-4" ; f:source <https://lex.dk/molekyle> .
+f:atomtegning-5 a f:Card ; f:label "tegning 5"@da ; f:figure "atom-card-5" ; f:source <https://lex.dk/metan> .
+f:atomtegning-6 a f:Card ; f:label "tegning 6"@da ; f:figure "atom-card-6" ; f:source <https://lex.dk/grundstof> .
+f:ting-kat a f:Card ; f:label "kat"@da ; f:figure "thing-cat" ; f:source <https://lex.dk/atom> .
+f:ting-lys a f:Card ; f:label "lys"@da ; f:figure "thing-light" ; f:source <https://lex.dk/foton> .
+f:ting-skygge a f:Card ; f:label "skygge"@da ; f:figure "thing-shadow" ; f:source <https://lex.dk/foton> .

@@ -1,0 +1,152 @@
+@page "/grundstoffer/{Symbol?}"
+@inherits ProfilePage
+
+@if (HasProfile && State.Elements is { } table && chosen is not null)
+{
+    <div class="f-app app-elements">
+        <header class="f-top label">
+            <Trail />
+            <h1 class="label">Det periodiske system</h1>
+            <ul class="app-phases" aria-label="Grundstofferne lige nu">
+                @foreach (Phase phase in Enum.GetValues<Phase>())
+                {
+                    <li><ElementCell Phase="phase">@table.Substances.Count(s => s.Number is not null && s.PhaseAt(temperature) == phase)</ElementCell>@SubstanceText.Name(phase)</li>
+                }
+            </ul>
+        </header>
+        <main>
+            <div class="app-periodic">
+                <section class="app-substance" aria-label="Det valgte stof">
+                    <div class="f-row">
+                        <SpeechButton @key="chosen" Text="@SubstanceText.About(chosen)" />
+                        <div>
+                            <h2>@SubstanceText.Title(chosen) <span>@chosen.Symbol</span></h2>
+                            <p>@(chosen.Number is { } number ? $"Nummer {number}" : "Lavet af flere grundstoffer")@(chosen.Term is { } term ? $", {term}" : "")</p>
+                        </div>
+                        <p class="app-now" role="status">@SubstanceText.Name(chosen.PhaseAt(temperature))</p>
+                    </div>
+                    <div class="app-span" aria-hidden="true">
+                        @foreach ((Phase phase, double width) in Spans(chosen))
+                        {
+                            <span @key="phase" style="@Css($"width:{width}%")"><ElementCell Phase="phase" /></span>
+                        }
+                        <b style="@Css($"left:{position / 10.0}%")"></b>
+                    </div>
+                    @if (chosen is { Boils: not null, IsNeverSolid: false })
+                    {
+                        <div class="f-row">
+                            <button class="f-btn" aria-label="@($"Smelter {SubstanceText.Degrees(chosen.Melts!.Value)}")" @onclick="() => TurnTo(chosen.Melts!.Value)"><ElementCell Phase="Phase.Liquid" />@SubstanceText.Degrees(chosen.Melts!.Value)</button>
+                            <button class="f-btn" aria-label="@($"Koger {SubstanceText.Degrees(chosen.Boils.Value)}")" @onclick="() => TurnTo(chosen.Boils.Value)"><ElementCell Phase="Phase.Gas" />@SubstanceText.Degrees(chosen.Boils.Value)</button>
+                        </div>
+                    }
+                    else
+                    {
+                        <p>@SubstanceText.About(chosen)</p>
+                    }
+                </section>
+                <span class="app-below" style="grid-area:6/3">57–71</span>
+                <span class="app-below" style="grid-area:7/3">89–103</span>
+                @foreach (Substance substance in table.Substances.Where(s => s.Number is not null))
+                {
+                    (int row, int column) = SubstanceTable.PlaceOf(substance.Number!.Value);
+                    @Cell(substance, $"grid-area:{(row > 7 ? row + 1 : row)}/{column}")
+                }
+            </div>
+            <div class="app-others">
+                @foreach (Substance substance in table.Substances.Where(s => s.Number is null))
+                {
+                    @Cell(substance, null)
+                }
+                <p>Temperaturerne gælder ved det lufttryk, vi har omkring os.</p>
+            </div>
+        </main>
+        <footer class="label">
+            <div class="app-heat">
+                <output class="number">@SubstanceText.Degrees(temperature)</output>
+                <button class="f-btn f-btn--round" aria-label="Koldere, til det næste stof skifter" disabled="@(table.BeforeLastChange(temperature) is null)" @onclick="Colder"><Icon Name="down" /></button>
+                <input type="range" min="0" max="@TemperatureScale.Length" value="@position" aria-label="Temperatur"
+                       aria-valuetext="@SubstanceText.Degrees(temperature)" @oninput="Drag" />
+                <button class="f-btn f-btn--round" aria-label="Varmere, til det næste stof skifter" disabled="@(table.NextChange(temperature) is null)" @onclick="Warmer"><Icon Name="up" /></button>
+            </div>
+            <div class="app-landmarks">
+                @foreach (Landmark landmark in table.Landmarks)
+                {
+                    <button aria-pressed="@(landmark.Temperature == temperature ? "true" : "false")" @onclick="() => TurnTo(landmark.Temperature)"><b>@SubstanceText.Degrees(landmark.Temperature)</b> @landmark.Label</button>
+                }
+            </div>
+        </footer>
+    </div>
+}
+else if (HasProfile)
+{
+    <NotFound />
+}
+
+@code {
+    private const int Room = 20;
+    private const string First = "H₂O";
+
+    private Substance? chosen;
+    private int temperature;
+    private int position;
+
+    /// <summary>The substance to open on.</summary>
+    [Parameter] public string? Symbol { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        chosen = HasProfile ? State.Elements?.Find(Symbol ?? First) ?? State.Elements?.Substances[0] : null;
+        TurnTo(Room);
+    }
+
+    private RenderFragment Cell(Substance substance, string? place) =>
+        @<button @key="substance" class="app-pick" style="@place" aria-pressed="@(substance == chosen ? "true" : "false")"
+                 aria-label="@($"{SubstanceText.Title(substance)}: {SubstanceText.Name(substance.PhaseAt(temperature)).ToLowerInvariant()}")"
+                 @onclick="() => chosen = substance">
+            <ElementCell Phase="substance.PhaseAt(temperature)">@substance.Symbol</ElementCell>
+        </button>;
+
+    private void TurnTo(int degrees)
+    {
+        temperature = degrees;
+        position = (int)Math.Round(TemperatureScale.PositionOf(degrees));
+    }
+
+    // The position is kept as the child left it. Worked out again from whole degrees, the handle could jump a step.
+    private void Drag(ChangeEventArgs e)
+    {
+        position = int.Parse(e.Value!.ToString()!);
+        temperature = TemperatureScale.TemperatureAt(position);
+    }
+
+    private void Warmer()
+    {
+        TurnTo(State.Elements!.NextChange(temperature)!.Value);
+        ShowChanged(temperature);
+    }
+
+    private void Colder()
+    {
+        TurnTo(State.Elements!.BeforeLastChange(temperature)!.Value);
+        ShowChanged(temperature + 1);
+    }
+
+    private void ShowChanged(int at)
+    {
+        if (!chosen!.Changes.Contains(at))
+        {
+            chosen = State.Elements!.Substances.First(s => s.Changes.Contains(at));
+        }
+    }
+
+    /// <summary>The phases of a substance along the thermometer, and how many percent of it each one takes.</summary>
+    private static IEnumerable<(Phase Phase, double Width)> Spans(Substance substance)
+    {
+        int[] edges = [TemperatureScale.Coldest, .. substance.Changes, TemperatureScale.Warmest];
+        return edges.Zip(edges.Skip(1), (from, to) => (
+            substance.PhaseAt(from),
+            (TemperatureScale.PositionOf(to) - TemperatureScale.PositionOf(from)) * 100 / TemperatureScale.Length));
+    }
+
+    private static string Css(FormattableString style) => FormattableString.Invariant(style);
+}

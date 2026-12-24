@@ -1,0 +1,45 @@
+@inject AppState State
+
+<p class="f-measure2">
+    Tryk på det trin, @State.NameOf(Profile) er på nu. Alt på trinnene under regnes som kendt og skal ikke øves.
+    Er du i tvivl, så vælg det laveste. Valget gemmes med det samme, og du kan altid ændre det.
+</p>
+<div class="app-ladders">
+    @foreach (Subject subject in inUse)
+    {
+        <LevelLadder @key="subject.Id" Profile="@Profile" Subject="subject" />
+    }
+</div>
+@if (later.Count > 0)
+{
+    <details class="app-later">
+        <summary class="label">Fag uden opgaver endnu (@later.Count)</summary>
+        <div class="app-ladders">
+            @foreach (Subject subject in later)
+            {
+                <LevelLadder @key="subject.Id" Profile="@Profile" Subject="subject" />
+            }
+        </div>
+    </details>
+}
+
+@code {
+    private IReadOnlyList<Subject> inUse = [];
+    private IReadOnlyList<Subject> later = [];
+
+    [Parameter, EditorRequired] public string Profile { get; set; } = "";
+
+    // Sorted once, so a ladder does not move when it is used.
+    protected override void OnInitialized()
+    {
+        ConceptGraph graph = State.GraphOf(Profile);
+        Progress progress = State.ProgressOf(Profile);
+        HashSet<string> chosen = [.. progress.StartLevel.Select(c => graph[c].Subject.Id)];
+        HashSet<string> taught = [.. graph.Concepts.Where(c => State.Package.ModuleFor(c.Id) is not null).Select(c => c.Subject.Id)];
+        ILookup<bool, Subject> subjects = graph.Subjects
+            .Where(s => graph.Stages(s.Id).Count > 0)
+            .ToLookup(s => taught.Contains(s.Id) || chosen.Contains(s.Id) || progress.Level(s.Id) is not null);
+        inUse = [.. subjects[true]];
+        later = [.. subjects[false]];
+    }
+}

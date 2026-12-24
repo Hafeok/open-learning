@@ -1,0 +1,136 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Konceptet kræver ingenting. Derfor er der ingen tal i opgaverne.
+# Kontrol af facit: et script læser, hvor Solen, pælen og hånden står på hver tegning, og regner ud, hvor en ret linje gennem toppen rammer.
+# Tegningerne er ikke i rigtigt forhold: Solen er i virkeligheden meget længere væk.
+
+f:modul-lys-og-skygge a f:Module ;
+  f:teaches f:lys-og-skygge ;
+  f:question "Hvorfor er din skygge lang om morgenen og kort midt på dagen?"@da ;
+  f:steps (
+    [ f:figure "shadow-blocks" ;
+      f:text "Lys går lige ud. Når {a:solstrålerne} rammer en pæl, kan de ikke komme igennem. Bag pælen er der mørkere. Det er skyggen."@da ]
+    [ f:figure "shadow-opposite" ;
+      f:text "Skyggen falder altid væk fra lyset. Her kommer {a:lyset} fra højre, så skyggen falder til venstre."@da ]
+    [ f:figure "shadow-low-high" ;
+      f:text "Når {a:Solen} står lavt, når lyset langt forbi toppen, før det rammer jorden. Så er skyggen lang. Når Solen står højt, er skyggen kort."@da ]
+    [ f:figure "shadow-near-far" ;
+      f:text "Hold {a:en hånd} foran en lampe. Tæt på lampen spærrer den for meget af lyset, og skyggen bliver stor. Tæt på væggen er skyggen lille."@da ]
+    [ f:figure "shadow-moon" ;
+      f:text "Månen laver ikke selv lys. {a:Lyset} kommer fra Solen, rammer Månen og fortsætter ned til dit øje."@da ]
+    [ f:figure "shadow-low-high" ;
+      f:text "Så er svaret: {a:Solen} står lavt om morgenen og højest midt på dagen. Gå ud, og se din egen skygge begge gange."@da ]
+  ) ;
+  f:tasks (
+    f:lys-og-skygge-hvilken-side
+    f:lys-og-skygge-laver-selv-lys
+    f:lys-og-skygge-lang-eller-kort
+    f:lys-og-skygge-gennem
+    f:lys-og-skygge-kan-den-passe
+    f:lys-og-skygge-stor-eller-lille
+    f:lys-og-skygge-hele-formiddagen
+    f:lys-og-skygge-daase
+  ) .
+
+f:lys-og-skygge-hvilken-side a f:SortTask ; f:exercises f:lys-og-skygge ;
+  f:prompt "Solen skinner på en pæl. Til hvilken side falder skyggen?"@da ;
+  f:groups (
+    [ f:label "Til venstre"@da ; f:cards ( f:skygge-side-2 f:skygge-side-4 f:skygge-side-5 ) ]
+    [ f:label "Til højre"@da ; f:cards ( f:skygge-side-1 f:skygge-side-3 ) ]
+  ) ;
+  f:hint "Hvor kommer lyset fra? Skyggen er på den anden side."@da ;
+  f:because "Står Solen til venstre, falder skyggen til højre. Står den til højre, falder skyggen til venstre."@da .
+
+f:lys-og-skygge-laver-selv-lys a f:SortTask ; f:exercises f:lys-og-skygge ;
+  f:prompt "Hvad laver selv lys, og hvad gør ikke?"@da ;
+  f:groups (
+    [ f:label "Laver selv lys"@da ; f:cards ( f:lyskilde-sol f:lyskilde-stearinlys f:lyskilde-lygte ) ]
+    [ f:label "Laver ikke selv lys"@da ; f:cards ( f:lyskilde-maane f:lyskilde-spejl ) ]
+  ) ;
+  f:hint "Tænk på et helt mørkt rum. Hvad kunne stadig lyse?"@da ;
+  f:because "Solen, det tændte lys og lygten laver lys. Månen og spejlet sender kun lys videre."@da .
+
+f:lys-og-skygge-lang-eller-kort a f:SortTask ; f:exercises f:lys-og-skygge ;
+  f:prompt "Solen skinner på en pæl. Er skyggen lang eller kort?"@da ;
+  f:groups (
+    [ f:label "Lang"@da ; f:cards ( f:skygge-laengde-1 f:skygge-laengde-3 ) ]
+    [ f:label "Kort"@da ; f:cards ( f:skygge-laengde-2 f:skygge-laengde-4 f:skygge-laengde-5 ) ]
+  ) ;
+  f:hint "Tegn med fingeren en lige streg fra Solen forbi toppen af pælen og ned til jorden."@da ;
+  f:because "Når Solen står lavt, er skyggen lang. Når den står næsten over pælen, er skyggen kort."@da .
+
+f:lys-og-skygge-gennem a f:SortTask ; f:exercises f:lys-og-skygge ;
+  f:prompt "Hvad går det meste af lyset lige igennem, og hvad giver en mørk skygge?"@da ;
+  f:groups (
+    [ f:label "Lyset går igennem"@da ; f:cards ( f:lyskilde-glas f:lyskilde-vand ) ]
+    [ f:label "Mørk skygge"@da ; f:cards ( f:lyskilde-sten f:lyskilde-klods f:lyskilde-noegle ) ]
+  ) ;
+  f:hint "Hvad kan du se igennem?"@da ;
+  f:because "Lys går igennem glas og rent vand. En sten, en træklods og en nøgle spærrer for det."@da .
+
+f:lys-og-skygge-kan-den-passe a f:SortTask ; f:exercises f:lys-og-skygge ;
+  f:prompt "Nogen har tegnet skyggerne. Hvilke tegninger kan passe?"@da ;
+  f:groups (
+    [ f:label "Kan passe"@da ; f:cards ( f:skygge-tegning-1 f:skygge-tegning-3 ) ]
+    [ f:label "Kan ikke passe"@da ; f:cards ( f:skygge-tegning-2 f:skygge-tegning-4 f:skygge-tegning-5 ) ]
+  ) ;
+  f:hint "Se først på siden. Se så på, om skyggen er lang eller kort."@da ;
+  f:because "På tegning 2 og 5 falder skyggen hen mod Solen. På tegning 4 står Solen højt, men skyggen er lang."@da .
+
+f:lys-og-skygge-stor-eller-lille a f:SortTask ; f:exercises f:lys-og-skygge ;
+  f:prompt "En lampe lyser på en hånd. Er håndens skygge på væggen stor eller lille?"@da ;
+  f:groups (
+    [ f:label "Stor skygge"@da ; f:cards ( f:skygge-vaeg-1 f:skygge-vaeg-3 ) ]
+    [ f:label "Lille skygge"@da ; f:cards ( f:skygge-vaeg-2 f:skygge-vaeg-4 ) ]
+  ) ;
+  f:hint "Hvornår spærrer hånden for mest af lyset?"@da ;
+  f:because "Tæt på lampen spærrer hånden for meget lys, og skyggen bliver stor. Tæt på væggen er den kun lidt større end hånden."@da .
+
+f:lys-og-skygge-hele-formiddagen a f:OrderTask ; f:exercises f:lys-og-skygge ;
+  f:prompt "Du ser på din skygge fra morgen til midt på dagen. Læg tidspunktet med den længste skygge først."@da ;
+  f:order ( "lige efter solopgang" "tidligt på formiddagen" "sent på formiddagen" "midt på dagen" ) ;
+  f:hint "Hvornår står Solen lavest?"@da ;
+  f:because "Solen stiger hele formiddagen. Derfor bliver skyggen kortere og kortere."@da .
+
+f:lys-og-skygge-daase a f:SortTask ; f:exercises f:lys-og-skygge ;
+  f:prompt "Du drejer en dåse foran en lampe. Hvilke former kan dens skygge have?"@da ;
+  f:groups (
+    [ f:label "Kan"@da ; f:cards ( f:skygge-cirkel f:skygge-firkant ) ]
+    [ f:label "Kan ikke"@da ; f:cards ( f:skygge-trekant f:skygge-stjerne ) ]
+  ) ;
+  f:hint "Lys på dåsen forfra. Lys så på bunden. Prøv med en rigtig dåse."@da ;
+  f:because "Lyser du på bunden, er skyggen en cirkel. Lyser du på siden, er den en firkant. En dåse har ingen spidser som en stjerne."@da .
+
+f:skygge-side-1 a f:Card ; f:label "pæl 1"@da ; f:figure "shadow-side-a" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-side-2 a f:Card ; f:label "pæl 2"@da ; f:figure "shadow-side-b" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-side-3 a f:Card ; f:label "pæl 3"@da ; f:figure "shadow-side-c" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-side-4 a f:Card ; f:label "pæl 4"@da ; f:figure "shadow-side-d" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-side-5 a f:Card ; f:label "pæl 5"@da ; f:figure "shadow-side-e" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-laengde-1 a f:Card ; f:label "pæl 1"@da ; f:figure "shadow-length-a" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-laengde-2 a f:Card ; f:label "pæl 2"@da ; f:figure "shadow-length-b" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-laengde-3 a f:Card ; f:label "pæl 3"@da ; f:figure "shadow-length-c" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-laengde-4 a f:Card ; f:label "pæl 4"@da ; f:figure "shadow-length-d" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-laengde-5 a f:Card ; f:label "pæl 5"@da ; f:figure "shadow-length-e" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-tegning-1 a f:Card ; f:label "tegning 1"@da ; f:figure "shadow-true-a" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-tegning-2 a f:Card ; f:label "tegning 2"@da ; f:figure "shadow-true-b" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-tegning-3 a f:Card ; f:label "tegning 3"@da ; f:figure "shadow-true-c" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-tegning-4 a f:Card ; f:label "tegning 4"@da ; f:figure "shadow-true-d" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-tegning-5 a f:Card ; f:label "tegning 5"@da ; f:figure "shadow-true-e" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-vaeg-1 a f:Card ; f:label "væg 1"@da ; f:figure "shadow-wall-a" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-vaeg-2 a f:Card ; f:label "væg 2"@da ; f:figure "shadow-wall-b" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-vaeg-3 a f:Card ; f:label "væg 3"@da ; f:figure "shadow-wall-c" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-vaeg-4 a f:Card ; f:label "væg 4"@da ; f:figure "shadow-wall-d" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-cirkel a f:Card ; f:label "cirkel"@da ; f:figure "shape-circle" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-firkant a f:Card ; f:label "firkant"@da ; f:figure "shape-rect" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-trekant a f:Card ; f:label "trekant"@da ; f:figure "shape-triangle" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-stjerne a f:Card ; f:label "stjerne"@da ; f:figure "shape-star" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:lyskilde-sol a f:Card ; f:label "Solen"@da ; f:figure "light-sun" ; f:source <https://lex.dk/lys_-_fysisk_begreb> .
+f:lyskilde-maane a f:Card ; f:label "Månen"@da ; f:figure "light-moon" ; f:source <https://lex.dk/lys_-_fysisk_begreb> .
+f:lyskilde-spejl a f:Card ; f:label "spejl"@da ; f:figure "light-mirror" ; f:source <https://lex.dk/lys_-_fysisk_begreb> .
+f:lyskilde-stearinlys a f:Card ; f:label "tændt lys"@da ; f:figure "event-candle" ; f:source <https://lex.dk/lys_-_fysisk_begreb> .
+f:lyskilde-lygte a f:Card ; f:label "tændt lygte"@da ; f:figure "light-torch" ; f:source <https://lex.dk/lys_-_fysisk_begreb> .
+f:lyskilde-glas a f:Card ; f:label "glas"@da ; f:figure "thing-empty-glass" ; f:source <https://lex.dk/lys_-_fysisk_begreb> .
+f:lyskilde-vand a f:Card ; f:label "rent vand"@da ; f:figure "thing-water" ; f:source <https://lex.dk/lys_-_fysisk_begreb> .
+f:lyskilde-sten a f:Card ; f:label "sten"@da ; f:figure "thing-stone" ; f:source <https://lex.dk/lys_-_fysisk_begreb> .
+f:lyskilde-klods a f:Card ; f:label "klods af træ"@da ; f:figure "wood-block" ; f:source <https://lex.dk/lys_-_fysisk_begreb> .
+f:lyskilde-noegle a f:Card ; f:label "nøgle"@da ; f:figure "key" ; f:source <https://lex.dk/lys_-_fysisk_begreb> .

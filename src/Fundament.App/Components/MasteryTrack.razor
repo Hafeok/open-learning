@@ -1,0 +1,17 @@
+<div class="f-track @(IsComplete ? "is-complete" : "")" role="img" aria-label="@($"{Laid} af {Progress.CorrectToMaster} rigtige")">
+    <ol>
+        @for (int i = 0; i < Progress.CorrectToMaster; i++)
+        {
+            <li class="@(i < Laid ? "is-laid" : "")"></li>
+        }
+    </ol>
+    <span class="label">@(IsComplete ? "Mestret" : $"{Laid} af {Progress.CorrectToMaster}")</span>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public int Correct { get; set; }
+
+    private int Laid => Math.Min(Correct, Progress.CorrectToMaster);
+
+    private bool IsComplete => Laid == Progress.CorrectToMaster;
+}

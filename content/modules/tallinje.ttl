@@ -1,0 +1,143 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: pilens plads på hver figur er regnet om til et tal ud fra SVG-filen med et særskilt script.
+# LineTask kontrolleres af testene: facit har sin egen streg, og tallet står der ikke i forvejen.
+
+f:modul-tallinje a f:Module ;
+  f:teaches f:tallinje ;
+  f:question "Har tallene en ende?"@da ;
+  f:steps (
+    [ f:figure "line-places" ;
+      f:text "På en tallinje har hvert tal sin egen plads. Der er lige langt fra hvert tal til {a:det næste}."@da ]
+    [ f:figure "line-left-right" ;
+      f:text "Jo længere til højre, jo større er tallet. {a:8} ligger til højre for {b:3}. Derfor er 8 større end 3."@da ]
+    [ f:figure "line-ticks" ;
+      f:text "Man behøver ikke skrive alle tallene. Find et tal, du kender, og tæl stregerne derfra. Her er det 5, 6, {a:7}."@da ]
+    [ f:figure "line-tens" ;
+      f:text "Stregerne kan også springe. Her er der 10 mellem dem. Så tæller du 10, 20, 30 og videre til {a:70}."@da ]
+    [ f:figure "line-window" ;
+      f:text "En tallinje behøver ikke begynde ved 0. Her ser du kun et lille stykke, fra 40 til 50. Pilen står ved {a:43}."@da ]
+    [ f:figure "line-endless" ;
+      f:text "Pilen for enden betyder, at linjen fortsætter. Sig det største tal, du kan. Der er altid et, der er 1 større. Tallene har ingen ende."@da ]
+  ) ;
+  f:tasks (
+    f:tallinje-saet-7
+    f:tallinje-laes-6
+    f:tallinje-saet-60
+    f:tallinje-laes-80
+    f:tallinje-saet-16
+    f:tallinje-laes-13
+    f:tallinje-saet-47
+    f:tallinje-laes-96
+    f:tallinje-saet-35
+    f:tallinje-laes-65
+    f:tallinje-saet-700
+    f:tallinje-midt-10
+    f:tallinje-saet-18
+    f:tallinje-midt-6-12
+    f:tallinje-saet-120
+    f:tallinje-folde
+  ) .
+
+f:tallinje-saet-7 a f:LineTask ; f:exercises f:tallinje ;
+  f:prompt "Sæt 7 på linjen."@da ;
+  f:answer 7 ; f:from 0 ; f:to 10 ; f:step 1 ; f:marks ( 0 5 10 ) ;
+  f:hint "Begynd ved 5, og tæl stregerne."@da ;
+  f:because "7 ligger to streger til højre for 5."@da .
+
+f:tallinje-laes-6 a f:NumberTask ; f:exercises f:tallinje ;
+  f:figure "line-read-6" ;
+  f:prompt "Hvilket tal peger pilen på?"@da ;
+  f:answer 6 ;
+  f:hint "Begynd ved 0, og tæl stregerne til pilen."@da ;
+  f:because "Pilen står seks streger efter 0."@da .
+
+f:tallinje-saet-60 a f:LineTask ; f:exercises f:tallinje ;
+  f:prompt "Sæt 60 på linjen."@da ;
+  f:answer 60 ; f:from 0 ; f:to 100 ; f:step 10 ; f:marks ( 0 50 100 ) ;
+  f:hint "Der er 10 mellem stregerne. Hvad kommer efter 50?"@da ;
+  f:because "60 er den første streg efter 50."@da .
+
+f:tallinje-laes-80 a f:NumberTask ; f:exercises f:tallinje ;
+  f:figure "line-read-80" ;
+  f:prompt "Hvilket tal peger pilen på?"@da ;
+  f:answer 80 ;
+  f:hint "Der er 10 mellem stregerne. Du kan også tælle baglæns fra 100."@da ;
+  f:because "Fra 100 går du to streger tilbage: 90, 80."@da .
+
+f:tallinje-saet-16 a f:LineTask ; f:exercises f:tallinje ;
+  f:prompt "Sæt 16 på linjen."@da ;
+  f:answer 16 ; f:from 0 ; f:to 20 ; f:step 1 ; f:marks ( 0 10 20 ) ;
+  f:hint "Begynd ved 10, og tæl videre."@da ;
+  f:because "16 ligger seks streger efter 10."@da .
+
+f:tallinje-laes-13 a f:NumberTask ; f:exercises f:tallinje ;
+  f:figure "line-read-13" ;
+  f:prompt "Hvilket tal peger pilen på?"@da ;
+  f:answer 13 ;
+  f:hint "Begynd ved 10, og tæl videre."@da ;
+  f:because "Pilen står tre streger efter 10."@da .
+
+f:tallinje-saet-47 a f:LineTask ; f:exercises f:tallinje ;
+  f:prompt "Her er kun et stykke af linjen. Sæt 47."@da ;
+  f:answer 47 ; f:from 40 ; f:to 50 ; f:step 1 ; f:marks ( 40 50 ) ;
+  f:hint "Den første streg er 40, ikke 0."@da ;
+  f:because "Fra 40 er der syv streger til 47."@da .
+
+f:tallinje-laes-96 a f:NumberTask ; f:exercises f:tallinje ;
+  f:figure "line-read-96" ;
+  f:prompt "Hvilket tal peger pilen på?"@da ;
+  f:answer 96 ;
+  f:hint "Linjen begynder ved 90."@da ;
+  f:because "Pilen står seks streger efter 90."@da .
+
+f:tallinje-saet-35 a f:LineTask ; f:exercises f:tallinje ;
+  f:prompt "Sæt 35 på linjen."@da ;
+  f:answer 35 ; f:from 0 ; f:to 100 ; f:step 5 ; f:marks ( 0 50 100 ) ;
+  f:hint "Tæl stregerne fra 0 til 50. Hvor meget er der mellem to streger?"@da ;
+  f:because "Der er 5 mellem stregerne. 35 ligger syv streger efter 0."@da .
+
+f:tallinje-laes-65 a f:NumberTask ; f:exercises f:tallinje ;
+  f:figure "line-read-65" ;
+  f:prompt "Hvilket tal peger pilen på?"@da ;
+  f:answer 65 ;
+  f:hint "Der er ti streger fra 50 til 100. Hvor meget er der så mellem to streger?"@da ;
+  f:because "Der er 5 mellem stregerne. Fra 50 går du 55, 60, 65."@da .
+
+f:tallinje-saet-700 a f:LineTask ; f:exercises f:tallinje ;
+  f:prompt "Sæt 700 på linjen."@da ;
+  f:answer 700 ; f:from 0 ; f:to 1000 ; f:step 100 ; f:marks ( 0 1000 ) ;
+  f:hint "Der er ti spring fra 0 til 1000. Hvor stort er ét spring?"@da ;
+  f:because "Hvert spring er 100. 700 ligger syv spring efter 0."@da .
+
+f:tallinje-midt-10 a f:NumberTask ; f:exercises f:tallinje ;
+  f:prompt "Hvilket tal ligger midt mellem 0 og 10?"@da ;
+  f:answer 5 ;
+  f:hint "Gå ét skridt ind fra hver ende. Bliv ved, til de mødes."@da ;
+  f:because "Der er 5 skridt fra 0 til 5 og 5 skridt fra 5 til 10."@da .
+
+f:tallinje-saet-18 a f:LineTask ; f:exercises f:tallinje ;
+  f:prompt "Sæt 18 på linjen."@da ;
+  f:answer 18 ; f:from 0 ; f:to 30 ; f:step 3 ; f:marks ( 0 30 ) ;
+  f:hint "Stregerne springer ikke 1, 5 eller 10. Prøv dig frem, til det passer med 30."@da ;
+  f:because "Der er 3 mellem stregerne: 3, 6, 9, 12, 15, 18."@da .
+
+f:tallinje-midt-6-12 a f:NumberTask ; f:exercises f:tallinje ;
+  f:figure "line-middle" ;
+  f:prompt "Hvilket tal ligger midt mellem 6 og 12?"@da ;
+  f:answer 9 ;
+  f:hint "Gå ét skridt ind fra 6 og ét skridt ind fra 12. Bliv ved, til de mødes."@da ;
+  f:because "Der er 3 skridt fra 6 til 9 og 3 skridt fra 9 til 12."@da .
+
+f:tallinje-saet-120 a f:LineTask ; f:exercises f:tallinje ;
+  f:prompt "Sæt 120 på linjen."@da ;
+  f:answer 120 ; f:from 90 ; f:to 190 ; f:step 10 ; f:marks ( 90 190 ) ;
+  f:hint "Der er 10 mellem stregerne. Hvad kommer efter 90?"@da ;
+  f:because "Fra 90 går du 100, 110, 120."@da .
+
+f:tallinje-folde a f:NumberTask ; f:exercises f:tallinje ;
+  f:figure "line-fold" ;
+  f:prompt "Skriv tallene fra 0 til 10 på en strimmel papir med lige langt imellem. Fold den, så 4 rammer 10. Hvilket tal sidder i folden?"@da ;
+  f:answer 7 ;
+  f:hint "Folden er lige langt fra 4 og fra 10."@da ;
+  f:because "Der er 3 skridt fra 4 til 7 og 3 skridt fra 7 til 10."@da .

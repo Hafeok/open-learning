@@ -1,0 +1,54 @@
+@page "/mig"
+@inherits ProfilePage
+
+@* Here the child chooses how their own door looks. Some do not read their name yet, but they know their animal. *@
+@if (HasProfile)
+{
+    ProfileMark mark = State.MarkOf(State.Profile!);
+    <div class="f-app">
+        <header class="f-top">
+            <Trail />
+            <h1 class="title">Vælg dit dyr</h1>
+            <ActionButton Icon="check" Name="Færdig" IsMain Href="hjem" />
+        </header>
+        <main class="app-me">
+            <AnimalFigures />
+            <div class="app-me-shapes" role="group" aria-label="Form og farve">
+                @foreach (string shape in ProfileMark.Shapes)
+                {
+                    <button class="f-who f-who--@shape" aria-label="@ShapeNames[shape]" aria-pressed="@(mark.Shape == shape ? "true" : "false")"
+                            @onclick="() => State.ChooseMarkAsync(mark with { Shape = shape })">
+                        <AnimalFigure Name="@mark.Animal" />
+                    </button>
+                }
+            </div>
+            <div class="app-animals label" role="group" aria-label="Dyr">
+                @foreach (string animal in animals)
+                {
+                    <button class="app-animalcard" aria-label="@ProfileMark.AnimalNames[animal]" title="@ProfileMark.AnimalNames[animal]" data-say="@ProfileMark.AnimalNames[animal]" aria-pressed="@(mark.Animal == animal ? "true" : "false")"
+                            @onclick="() => State.ChooseMarkAsync(mark with { Animal = animal })">
+                        <AnimalFigure Name="@animal" />
+                    </button>
+                }
+            </div>
+        </main>
+    </div>
+}
+
+@code {
+    private static readonly Dictionary<string, string> ShapeNames = new()
+    {
+        ["math"] = "Blå firkant", ["language"] = "Rød bue", ["physics"] = "Gult blad",
+    };
+
+    private IReadOnlyList<string> animals = [];
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        // Only the animals this content has a drawing of.
+        string drawings = State.FigureMarkup("tree") ?? "";
+        animals = ProfileMark.Animals.Where(a => drawings.Contains($"id=\"tree-{a}\"", StringComparison.Ordinal)).ToList();
+    }
+}

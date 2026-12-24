@@ -1,0 +1,63 @@
+@* Two halves with a mirror between them. The figure's half is only for looking at, unless the mirror is live. *@
+<div class="app-mirror @(Board.IsUpright ? "is-upright" : "is-lying")" role="group" aria-label="Plade med et spejl i midten">
+    @Half(Board.IsFigureFirst)
+    <div class="app-glass" role="img" aria-label="Spejl"></div>
+    @Half(!Board.IsFigureFirst)
+</div>
+
+@code {
+    private bool[,] figure = new bool[0, 0];
+    private bool[,] image = new bool[0, 0];
+
+    [Parameter, EditorRequired] public MirrorBoard Board { get; set; } = null!;
+
+    /// <summary>To try out: the child fills cells on both sides, and the other side follows.</summary>
+    [Parameter] public bool IsLive { get; set; }
+
+    [Parameter] public string? Initial { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>The image when a cell is filled, otherwise null.</summary>
+    [Parameter] public EventCallback<string?> AnswerChanged { get; set; }
+
+    protected override void OnInitialized()
+    {
+        figure = Board.FigureCells;
+        image = IsLive ? Board.ImageCells : Board.Parse(Initial);
+    }
+
+    private RenderFragment Half(bool isFigure) =>
+        @<div class="app-half @(isFigure ? "is-figure" : "is-image")" style="--cols:@Board.Columns">
+            @for (int r = 0; r < Board.Rows; r++)
+            {
+                @for (int c = 0; c < Board.Columns; c++)
+                {
+                    (int row, int column) = (r, c);
+                    bool isOn = (isFigure ? figure : image)[row, column];
+                    @if (isFigure && !IsLive)
+                    {
+                        <span class="app-pixel @(isOn ? "is-on" : "")"></span>
+                    }
+                    else
+                    {
+                        <button class="app-pixel @(isOn ? "is-on" : "")" disabled="@Disabled" aria-pressed="@(isOn ? "true" : "false")"
+                                aria-label="@($"{(isFigure ? "Figur" : "Spejlbillede")}: række {row + 1}, felt {column + 1}")"
+                                @onclick="() => TapAsync(isFigure, row, column)"></button>
+                    }
+                }
+            }
+        </div>;
+
+    private Task TapAsync(bool isFigure, int row, int column)
+    {
+        bool[,] tapped = isFigure ? figure : image;
+        tapped[row, column] = !tapped[row, column];
+        if (IsLive)
+        {
+            (int r, int c) = Board.Across(row, column);
+            (isFigure ? image : figure)[r, c] = tapped[row, column];
+        }
+
+        return AnswerChanged.InvokeAsync(image.Cast<bool>().Any(on => on) ? MirrorBoard.Format(image) : null);
+    }
+}

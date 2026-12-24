@@ -1,0 +1,105 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: potenser og nuller er regnet efter med hele tal af vilkårlig længde i et særskilt script.
+
+f:modul-potenser-af-ti a f:Module ;
+  f:teaches f:potenser-af-ti ;
+  f:question "Hvordan kan man skrive en million med kun tre cifre?"@da ;
+  f:steps (
+    [ f:figure "ten-ladder" ;
+      f:text "Når du ganger 10-taller sammen, sker der noget smart. {b:Det lille tal} er det samme som antallet af {b:nuller}."@da ]
+    [ f:figure "ten-million" ;
+      f:text "10 i {b:sjette} er {a:1} med {b:6 nuller}. Det er en million, skrevet med cifrene 1, 0 og 6."@da ]
+    [ f:figure "ten-times" ;
+      f:text "Du kan gange uden at regne. {a:10 i anden} har 2 nuller, og {b:10 i tredje} har 3. Tilsammen er det 5 nuller, altså 10 i femte."@da ]
+    [ f:figure "ten-four-million" ;
+      f:text "Andre store tal kan også skrives kort. 4 millioner er 4 gange {a:10} i {b:sjette}."@da ]
+  ) ;
+  f:tasks (
+    f:potenser-af-ti-10-i-4
+    f:potenser-af-ti-nuller-9
+    f:potenser-af-ti-100000
+    f:potenser-af-ti-2-og-4
+    f:potenser-af-ti-10-i-7
+    f:potenser-af-ti-orden
+    f:potenser-af-ti-naeste
+    f:potenser-af-ti-3-10-5
+    f:potenser-af-ti-cifre-8
+    f:potenser-af-ti-3-og-3
+    f:potenser-af-ti-hvor-meget-stoerre
+    f:potenser-af-ti-tre-tusinder
+  ) .
+
+f:potenser-af-ti-10-i-4 a f:NumberTask ; f:exercises f:potenser-af-ti ;
+  f:prompt "Skriv 10 i fjerde som et helt tal."@da ;
+  f:answer 10000 ;
+  f:hint "Skriv 1 først. Hvor mange nuller skal der så være?"@da ;
+  f:because "10 i fjerde er 1 med 4 nuller: 10.000."@da .
+
+f:potenser-af-ti-nuller-9 a f:NumberTask ; f:exercises f:potenser-af-ti ;
+  f:prompt "Hvor mange nuller er der i 10 i niende, når du skriver hele tallet ud?"@da ;
+  f:answer 9 ;
+  f:hint "10 i anden er 100. Hvor mange nuller er der dér?"@da ;
+  f:because "Det lille tal er det samme som antallet af nuller."@da .
+
+f:potenser-af-ti-100000 a f:NumberTask ; f:exercises f:potenser-af-ti ;
+  f:figure "ten-task-100000" ;
+  f:prompt "Hvilket lille tal skal stå i feltet?"@da ;
+  f:answer 5 ;
+  f:hint "Tæl nullerne i 100.000."@da ;
+  f:because "100.000 har 5 nuller. Det er 10 i femte."@da .
+
+f:potenser-af-ti-2-og-4 a f:NumberTask ; f:exercises f:potenser-af-ti ;
+  f:figure "ten-task-times" ;
+  f:prompt "Hvilket lille tal skal stå i feltet?"@da ;
+  f:answer 6 ;
+  f:hint "Skriv begge tal ud. Hvor mange nuller er der i alt?"@da ;
+  f:because "100 gange 10.000 er 1.000.000. 2 nuller og 4 nuller er 6 nuller."@da .
+
+f:potenser-af-ti-10-i-7 a f:NumberTask ; f:exercises f:potenser-af-ti ;
+  f:prompt "Skriv 10 i syvende som et helt tal."@da ;
+  f:answer 10000000 ;
+  f:hint "1 med 7 nuller. Punktummerne kommer af sig selv."@da ;
+  f:because "Det er 10.000.000, altså 10 millioner."@da .
+
+f:potenser-af-ti-orden a f:OrderTask ; f:exercises f:potenser-af-ti ;
+  f:prompt "Læg tallene i rækkefølge. Det mindste skal ligge først."@da ;
+  f:order ( "10 i anden" "999" "10 i fjerde" "50.000" "10 i sjette" ) ;
+  f:hint "Skriv potenserne ud som hele tal først."@da ;
+  f:because "Tallene er 100, 999, 10.000, 50.000 og 1.000.000."@da .
+
+f:potenser-af-ti-naeste a f:NumberTask ; f:exercises f:potenser-af-ti ;
+  f:prompt "Du ganger 10 i ottende med 10. Svaret er også 10 med et lille tal. Hvilket lille tal er det?"@da ;
+  f:answer 9 ;
+  f:hint "Der kommer ét 10-tal mere."@da ;
+  f:because "Otte 10-taller og ét til er ni. Det er 10 i niende."@da .
+
+f:potenser-af-ti-3-10-5 a f:NumberTask ; f:exercises f:potenser-af-ti ;
+  f:prompt "Hvad er 3 gange 10 i femte? Skriv det som et helt tal."@da ;
+  f:answer 300000 ;
+  f:hint "Skriv 10 i femte ud. Gang så med 3."@da ;
+  f:because "10 i femte er 100.000. 3 gange 100.000 er 300.000."@da .
+
+f:potenser-af-ti-cifre-8 a f:NumberTask ; f:exercises f:potenser-af-ti ;
+  f:prompt "Du skriver 10 i ottende ud som et helt tal. Hvor mange cifre har det i alt?"@da ;
+  f:answer 9 ;
+  f:hint "Tæl både 1-tallet og nullerne."@da ;
+  f:because "Der er 8 nuller og ét 1-tal. Det er 9 cifre."@da .
+
+f:potenser-af-ti-3-og-3 a f:NumberTask ; f:exercises f:potenser-af-ti ;
+  f:prompt "Hvad er 10 i tredje gange 10 i tredje? Skriv det som et helt tal."@da ;
+  f:answer 1000000 ;
+  f:hint "Hvor mange 10-taller er ganget sammen i alt?"@da ;
+  f:because "3 nuller og 3 nuller er 6 nuller. Tusind gange tusind er en million."@da .
+
+f:potenser-af-ti-hvor-meget-stoerre a f:NumberTask ; f:exercises f:potenser-af-ti ;
+  f:prompt "Hvilket tal skal du gange 10 i fjerde med for at få 10 i sjette?"@da ;
+  f:answer 100 ;
+  f:hint "Hvor mange nuller mangler der? Hvilket tal har så mange nuller?"@da ;
+  f:because "Der mangler 2 nuller. 100 har 2 nuller."@da .
+
+f:potenser-af-ti-tre-tusinder a f:NumberTask ; f:exercises f:potenser-af-ti ;
+  f:prompt "Hvor mange nuller er der i svaret, når du ganger tusind med tusind og så med tusind igen?"@da ;
+  f:answer 9 ;
+  f:hint "Hvert tusind har 3 nuller."@da ;
+  f:because "3 nuller, 3 nuller og 3 nuller er 9 nuller. Det er 10 i niende."@da .

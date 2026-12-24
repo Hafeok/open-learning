@@ -1,0 +1,133 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Konceptet kræver Skubbe og trække, Større og mindre og dermed Tælle. Det kræver ikke plus og minus.
+# Derfor kan alle talopgaver løses ved at tælle på figuren eller sammenligne to tal.
+#
+# Kontrol af facit: et særskilt script læser tal, pladser og hældning på tegningerne og regner facit ud med
+# vægtstangsprincippet (https://lex.dk/vægtstangsprincippet). Vippens egen vægt er lige stor på begge sider.
+# Her bliver længere ude kun sammenlignet for klodser, der er lige tunge. Reglen med gange kommer i Vægtstangsreglen.
+
+f:modul-balance a f:Module ;
+  f:teaches f:balance ;
+  f:question "Hvordan får man en vippe til at stå helt lige?"@da ;
+  f:steps (
+    [ f:figure "balance-tips" ;
+      f:text "Klodserne er lige tunge. Her ligger {a:5 klodser} på den ene side og {b:3 klodser} på den anden. Siden med flest går ned."@da ]
+    [ f:figure "balance-level" ;
+      f:text "Nu ligger der {a:4 klodser} og {b:4 klodser}. Ingen af siderne går ned. Vippen står lige, og det hedder balance."@da ]
+    [ f:figure "balance-push" ;
+      f:text "Klodserne skubber vippen nedad. Er {a:skubbet på den ene side} og {b:skubbet på den anden} lige store, bliver vippen stående."@da ]
+    [ f:figure "balance-size" ;
+      f:text "Stor og tung er ikke det samme. {a:Ballonen} er størst, men stenen er tungest. Derfor går stenen ned."@da ]
+    [ f:figure "balance-place" ;
+      f:text "Det betyder også noget, hvor klodserne ligger. {b:Klodsen på plads 5} ligger længere ude end {a:klodsen på plads 2}. Derfor går dens side ned, selv om de er lige tunge."@da ]
+    [ f:figure "balance-ruler" ;
+      f:text "Så er svaret: læg lige meget på hver side, lige langt fra midten. Prøv med en lineal, en rund blyant og nogle ens mønter."@da ]
+  ) ;
+  f:tasks (
+    f:balance-hvilken-side
+    f:balance-lige-mange
+    f:balance-posen
+    f:balance-laeg-til
+    f:balance-hvor-langt-ude
+    f:balance-hvilken-plads
+    f:balance-tag-vaek
+    f:balance-vej-posen
+    f:balance-fire-poser
+    f:balance-lineal-og-moenter
+  ) .
+
+f:balance-hvilken-side a f:SortTask ; f:exercises f:balance ;
+  f:prompt "Vipperne bliver holdt fast. Tallet på en kasse er antallet af klodser i den. Hvad sker der, når du slipper?"@da ;
+  f:groups (
+    [ f:label "Venstre går ned"@da ; f:cards ( f:vippe-1 f:vippe-5 ) ]
+    [ f:label "Balance"@da ; f:cards ( f:vippe-2 f:vippe-4 ) ]
+    [ f:label "Højre går ned"@da ; f:cards ( f:vippe-3 ) ]
+  ) ;
+  f:hint "Hvilket af de to tal er størst? Den side er tungest."@da ;
+  f:because "5 er større end 3, og 9 er større end 2, så venstre går ned. 8 er større end 6, så højre går ned. Er tallene ens, er der balance."@da .
+
+f:balance-lige-mange a f:NumberTask ; f:exercises f:balance ;
+  f:figure "balance-copy-7" ;
+  f:prompt "Vippen bliver holdt fast. Hvor mange klodser skal du lægge på højre side, så den bliver i balance?"@da ;
+  f:answer 7 ;
+  f:hint "Tæl klodserne til venstre. Der skal være lige mange på begge sider."@da ;
+  f:because "Der ligger 7 klodser til venstre, så der skal også ligge 7 til højre."@da .
+
+f:balance-posen a f:SortTask ; f:exercises f:balance ;
+  f:prompt "På hver vippe ligger der en pose og en kasse, lige langt fra midten. Hvad er tungest?"@da ;
+  f:groups (
+    [ f:label "Posen er tungest"@da ; f:cards ( f:pose-vippe-1 f:pose-vippe-4 ) ]
+    [ f:label "Lige tunge"@da ; f:cards ( f:pose-vippe-3 ) ]
+    [ f:label "Kassen er tungest"@da ; f:cards ( f:pose-vippe-2 f:pose-vippe-5 ) ]
+  ) ;
+  f:hint "Den tungeste side er altid nede."@da ;
+  f:because "Hvor posen er nede, er posen tungest. Hvor kassen er nede, er kassen tungest. Står vippen lige, er de lige tunge."@da .
+
+f:balance-laeg-til a f:NumberTask ; f:exercises f:balance ;
+  f:figure "balance-8-5" ;
+  f:prompt "Der ligger 8 klodser til venstre og 5 klodser til højre. Hvor mange klodser skal du lægge til på højre side, før vippen er i balance?"@da ;
+  f:answer 3 ;
+  f:hint "Begynd ved 5, og læg én klods på ad gangen: 6, 7 og så videre. Stop, når du når til 8."@da ;
+  f:because "5, og så 6, 7, 8. Det er 3 klodser mere."@da .
+
+f:balance-hvor-langt-ude a f:SortTask ; f:exercises f:balance ;
+  f:prompt "Klodserne er lige tunge, men de ligger ikke altid lige langt ude. Vipperne bliver holdt fast. Hvad sker der, når du slipper?"@da ;
+  f:groups (
+    [ f:label "Venstre går ned"@da ; f:cards ( f:plads-vippe-1 ) ]
+    [ f:label "Balance"@da ; f:cards ( f:plads-vippe-2 f:plads-vippe-4 ) ]
+    [ f:label "Højre går ned"@da ; f:cards ( f:plads-vippe-3 f:plads-vippe-5 ) ]
+  ) ;
+  f:hint "Hvilken af de to klodser ligger længst fra midten?"@da ;
+  f:because "Når klodserne er lige tunge, går den side ned, hvor klodsen ligger længst ude. Ligger de lige langt ude, er der balance."@da .
+
+f:balance-hvilken-plads a f:NumberTask ; f:exercises f:balance ;
+  f:figure "balance-place-4" ;
+  f:prompt "Der ligger 1 klods på plads 4 til venstre. Du har 1 klods, der er lige så tung. På hvilken plads til højre skal den ligge, så der er balance?"@da ;
+  f:answer 4 ;
+  f:hint "De to klodser skal ligge lige langt fra midten."@da ;
+  f:because "Klodserne er lige tunge, så de skal ligge lige langt ude. Det er plads 4 på begge sider."@da .
+
+f:balance-tag-vaek a f:NumberTask ; f:exercises f:balance ;
+  f:figure "balance-4-9" ;
+  f:prompt "Der ligger 4 klodser til venstre og 9 klodser til højre. Hvor mange klodser skal du tage væk fra højre side, før vippen er i balance?"@da ;
+  f:answer 5 ;
+  f:hint "Tag én klods væk ad gangen, og tæl dem. Stop, når der er 4 tilbage."@da ;
+  f:because "Når du tager 5 klodser væk fra de 9, er der 4 tilbage. Så er der lige mange på hver side."@da .
+
+f:balance-vej-posen a f:NumberTask ; f:exercises f:balance ;
+  f:figure "balance-weigh-sack" ;
+  f:prompt "Posen er tungere end 5 klodser, men lettere end 7 klodser. Den vejer det samme som et helt antal klodser. Hvor mange?"@da ;
+  f:answer 6 ;
+  f:hint "Hvilket tal ligger mellem 5 og 7?"@da ;
+  f:because "6 er større end 5 og mindre end 7. Lægger du 6 klodser på, er vippen i balance."@da .
+
+f:balance-fire-poser a f:NumberTask ; f:exercises f:balance ;
+  f:figure "balance-four-sacks" ;
+  f:prompt "Se på de tre vipper. Hvor mange af de andre poser er tungere end pose 4?"@da ;
+  f:answer 3 ;
+  f:hint "Pose 1 er tungere end pose 4. Og pose 2 er tungere end pose 1. Hvad så med pose 3?"@da ;
+  f:because "Pose 1 er tungere end pose 4. Pose 2 er tungere end pose 1, og pose 3 vejer det samme som pose 2. Så alle 3 er tungere end pose 4."@da .
+
+f:balance-lineal-og-moenter a f:NumberTask ; f:exercises f:balance ;
+  f:prompt "Der ligger 5 ens mønter helt ude i den ene ende af linealen. Hvor mange af de samme mønter skal du lægge helt ude i den anden ende?"@da ;
+  f:build "Læg en lineal på tværs af en rund blyant, så den er i balance. Læg så mønterne på."@da ;
+  f:answer 5 ;
+  f:hint "Linealen er i balance, når der er lige meget på hver side."@da ;
+  f:because "5 mønter på hver side vejer lige meget, og de ligger lige langt fra midten."@da .
+
+f:vippe-1 a f:Card ; f:label "vippe 1"@da ; f:figure "seesaw-card-a" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:vippe-2 a f:Card ; f:label "vippe 2"@da ; f:figure "seesaw-card-b" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:vippe-3 a f:Card ; f:label "vippe 3"@da ; f:figure "seesaw-card-c" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:vippe-4 a f:Card ; f:label "vippe 4"@da ; f:figure "seesaw-card-d" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:vippe-5 a f:Card ; f:label "vippe 5"@da ; f:figure "seesaw-card-e" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:pose-vippe-1 a f:Card ; f:label "vippe 1"@da ; f:figure "sack-card-a" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:pose-vippe-2 a f:Card ; f:label "vippe 2"@da ; f:figure "sack-card-b" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:pose-vippe-3 a f:Card ; f:label "vippe 3"@da ; f:figure "sack-card-c" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:pose-vippe-4 a f:Card ; f:label "vippe 4"@da ; f:figure "sack-card-d" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:pose-vippe-5 a f:Card ; f:label "vippe 5"@da ; f:figure "sack-card-e" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:plads-vippe-1 a f:Card ; f:label "vippe 1"@da ; f:figure "place-card-a" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:plads-vippe-2 a f:Card ; f:label "vippe 2"@da ; f:figure "place-card-b" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:plads-vippe-3 a f:Card ; f:label "vippe 3"@da ; f:figure "place-card-c" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:plads-vippe-4 a f:Card ; f:label "vippe 4"@da ; f:figure "place-card-d" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:plads-vippe-5 a f:Card ; f:label "vippe 5"@da ; f:figure "place-card-e" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .

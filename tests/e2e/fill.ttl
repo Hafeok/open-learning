@@ -1,0 +1,12 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Test data only: words to put into sentences.
+f:test-fyld a f:Concept ; f:label "Testsætning"@da ; f:subject f:Sprog ; f:strand f:sprog-strand-laese ; f:stage f:sprog-stage-0 .
+f:modul-test-fyld a f:Module ; f:teaches f:test-fyld ; f:question "Hvad mangler?"@da ;
+  f:steps ( [ f:text "Læs."@da ] ) ; f:tasks ( f:s1 ) .
+f:s1 a f:FillSentencesTask ; f:exercises f:test-fyld ; f:prompt "Læg et ord i hver sætning."@da ;
+  f:sentences (
+    [ f:text "Det _ en ko."@da ; f:word "er" ; f:figure "test" ]
+    [ f:text "En kat _ en mus."@da ; f:word "og" ; f:figure "test" ]
+    [ f:text "Må _ få en is?"@da ; f:word "jeg" ; f:figure "test" ] ) ;
+  f:distractors ( "hvad" "mig" ) ; f:hint "Vink s1."@da ; f:because "Fordi s1."@da .

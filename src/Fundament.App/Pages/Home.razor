@@ -1,0 +1,29 @@
+@page "/"
+@inject AppState State
+@inject NavigationManager Navigation
+
+<div class="f-app">
+    <main class="f-mid">
+        <h1 class="title">Hvem er du?</h1>
+        <AnimalFigures />
+        <div class="f-whos">
+            @foreach (string profile in State.ProfilesHere)
+            {
+                ProfileMark mark = State.MarkOf(profile);
+                <button class="f-who f-who--@mark.Shape" @onclick="() => Choose(profile)">
+                    <AnimalFigure Name="@mark.Animal" />
+                    <span class="title">@State.NameOf(profile)</span>
+                </button>
+            }
+        </div>
+    </main>
+    <footer class="f-base label"><a class="f-btn" href="foraeldre">Forældre</a></footer>
+</div>
+
+@code {
+    private void Choose(string profile)
+    {
+        State.Profile = profile;
+        Navigation.NavigateTo("hjem");
+    }
+}

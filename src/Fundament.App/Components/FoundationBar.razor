@@ -1,0 +1,26 @@
+@inject AppState State
+
+<footer class="f-base label">
+    @if (concept.Requires.Count == 0)
+    {
+        <span>@concept.Label er en grundsten</span>
+    }
+    else
+    {
+        <span>@concept.Label står på</span>
+        @foreach (string required in concept.Requires)
+        {
+            <ConceptNode @key="required" Id="@required" From="@From" />
+        }
+    }
+    <div class="app-tomap"><ActionButton Icon="map" Name="Se på kortet" Href="@($"koncept/{Id}")" /></div>
+</footer>
+
+@code {
+    private Concept concept = null!;
+
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+    [Parameter] public string? From { get; set; }
+
+    protected override void OnParametersSet() => concept = State.Graph[Id];
+}

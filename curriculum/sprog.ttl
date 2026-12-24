@@ -1,0 +1,738 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kilde til sproggrafen (dansk). Samme form som matematik.ttl, plus f:answerKind.
+# gradeBand 3/6/9 = cirka efter hvilket klassetrin (Fælles Mål).
+# isGround: sporet vises som fundament under alle fag, men spærrer aldrig. Kun requires spærrer.
+# answerKind siger, hvordan et svar kan kontrolleres. Se 07-sprog.md.
+
+f:sprog-stage-0 a f:Stage ; f:label "Lyd, ord og fortælling"@da ; f:order 0 .
+f:sprog-stage-1 a f:Stage ; f:label "Læse og stave"@da ; f:order 1 .
+f:sprog-stage-2 a f:Stage ; f:label "Ordets og sætningens dele"@da ; f:order 2 .
+f:sprog-stage-3 a f:Stage ; f:label "Tekst"@da ; f:order 3 .
+f:sprog-stage-4 a f:Stage ; f:label "Tolkning og argument"@da ; f:order 4 .
+f:sprog-stage-5 a f:Stage ; f:label "Sprog om sprog"@da ; f:order 5 .
+f:sprog-strand-laese a f:Strand ; f:label "Læse og skrive"@da ; f:order 1 ; f:isGround true .
+f:sprog-strand-lyd a f:Strand ; f:label "Lyd og skrift"@da .
+f:sprog-strand-ord a f:Strand ; f:label "Ord"@da .
+f:sprog-strand-saetning a f:Strand ; f:label "Sætning"@da .
+f:sprog-strand-fortaelling a f:Strand ; f:label "Fortælling og tolkning"@da .
+f:sprog-strand-tekst a f:Strand ; f:label "Tekster"@da .
+f:sprog-strand-brug a f:Strand ; f:label "Sprog i brug"@da .
+f:answer-rule a f:AnswerKind ; f:label "Regel"@da .
+f:answer-convention a f:AnswerKind ; f:label "Aftale"@da .
+f:answer-evidence a f:AnswerKind ; f:label "Belæg"@da .
+f:answer-creation a f:AnswerKind ; f:label "Skabelse"@da .
+
+f:rim a f:Concept ; f:label "Rim"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-lyd ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-rule ;
+  f:goal "Jeg kan høre, at hus og mus rimer"@da .
+
+f:stavelser a f:Concept ; f:label "Stavelser"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-lyd ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-rule ;
+  f:goal "Jeg kan klappe stavelserne i et ord"@da .
+
+f:lyde-i-ord a f:Concept ; f:label "Lydene i et ord"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-laese ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-rule ;
+  f:related f:rim ;
+  f:goal "Jeg kan høre, at sol har tre lyde"@da .
+
+f:lyd-og-bogstav a f:Concept ; f:label "Lyd og bogstav"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-laese ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-convention ;
+  f:goal "Jeg kan sige, hvilken lyd et bogstav plejer at have"@da .
+
+f:ordbetydning a f:Concept ; f:label "Hvad ord betyder"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-ord ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-convention ;
+  f:goal "Jeg kan forklare et ord med andre ord"@da .
+
+f:synonymer-og-modsaetninger a f:Concept ; f:label "Synonymer og modsætninger"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-ord ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-convention ;
+  f:requires f:ordbetydning ;
+  f:goal "Jeg kan finde et ord, der betyder næsten det samme, og et, der betyder det modsatte"@da .
+
+f:overbegreber a f:Concept ; f:label "Overbegreber"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-ord ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:ordbetydning ;
+  f:goal "Jeg kan sige, at en hammer er et værktøj, men at et værktøj ikke altid er en hammer"@da .
+
+f:flertydige-ord a f:Concept ; f:label "Ord med to betydninger"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-ord ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-convention ;
+  f:requires f:ordbetydning ;
+  f:goal "Jeg kan finde to betydninger af ordet bakke"@da .
+
+f:foerst-saa-til-sidst a f:Concept ; f:label "Først, så, til sidst"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-rule ;
+  f:goal "Jeg kan lægge en histories billeder i rækkefølge"@da .
+
+f:genfortaelle a f:Concept ; f:label "Genfortælle"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:foerst-saa-til-sidst, f:lytte ;
+  f:goal "Jeg kan genfortælle det vigtigste i en historie, jeg har hørt"@da .
+
+f:hvad-foeler-personen a f:Concept ; f:label "Hvad føler personen?"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:genfortaelle ;
+  f:goal "Jeg kan sige, hvad en person føler, og hvad der viser det"@da .
+
+f:hvad-vil-personen a f:Concept ; f:label "Hvad vil personen?"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:hvad-foeler-personen ;
+  f:goal "Jeg kan forklare, hvorfor en person gør, som han gør"@da .
+
+f:regne-det-ud a f:Concept ; f:label "Regne ud, hvad der ikke bliver sagt"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:genfortaelle, f:begrunde ;
+  f:goal "Jeg kan regne ud, at det regner, når Bo kommer ind med en våd paraply"@da .
+
+f:virkelig-eller-opdigtet a f:Concept ; f:label "Virkelig eller opdigtet"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:genfortaelle ;
+  f:goal "Jeg kan afgøre, om en tekst fortæller om noget virkeligt, og sige hvorfor"@da .
+
+f:fortaelle a f:Concept ; f:label "Fortælle"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-creation ;
+  f:requires f:foerst-saa-til-sidst ;
+  f:goal "Jeg kan fortælle om noget, så en, der ikke var med, forstår det"@da .
+
+f:begrunde a f:Concept ; f:label "Sige hvorfor"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-evidence ;
+  f:goal "Jeg kan give en grund til det, jeg mener"@da .
+
+f:lytte a f:Concept ; f:label "Lytte efter"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-evidence ;
+  f:goal "Jeg kan høre en besked og gøre det, den siger"@da .
+
+f:samtale a f:Concept ; f:label "Samtale"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-creation ;
+  f:requires f:lytte ;
+  f:goal "Jeg kan svare på det, den anden lige har sagt"@da .
+
+f:laese-ord a f:Concept ; f:label "Læse ord"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-laese ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:lyde-i-ord, f:lyd-og-bogstav ;
+  f:related f:stave-lydret ;
+  f:goal "Jeg kan sætte lydene sammen til et ord"@da .
+
+f:stave-lydret a f:Concept ; f:label "Stave efter lyden"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-laese ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:lyde-i-ord, f:lyd-og-bogstav ;
+  f:goal "Jeg kan stave et ord, der skrives, som det lyder"@da .
+
+f:smaa-ord a f:Concept ; f:label "Små ord, du møder hele tiden"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-laese ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-convention ;
+  f:requires f:laese-ord ;
+  f:goal "Jeg kan læse jeg, det og er med det samme, selv om de ikke lyder, som de skrives"@da .
+
+f:laese-en-saetning a f:Concept ; f:label "Læse en sætning"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-laese ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:smaa-ord ;
+  f:goal "Jeg kan læse en hel sætning og vise, hvad der sker i den"@da .
+
+f:vokaler-og-konsonanter a f:Concept ; f:label "Vokaler og konsonanter"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-lyd ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-convention ;
+  f:requires f:lyd-og-bogstav ;
+  f:goal "Jeg kan dele bogstaverne i vokaler og konsonanter"@da .
+
+f:alfabetisk-orden a f:Concept ; f:label "Alfabetisk orden"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-lyd ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:lyd-og-bogstav ;
+  f:goal "Jeg kan sætte ord i alfabetisk orden"@da .
+
+f:bogstaver-der-skifter-lyd a f:Concept ; f:label "Bogstaver, der skifter lyd"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-lyd ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:laese-ord, f:vokaler-og-konsonanter ;
+  f:goal "Jeg kan forklare, hvorfor d lyder forskelligt i dag og mad"@da .
+
+f:stumme-bogstaver a f:Concept ; f:label "Stumme bogstaver"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-lyd ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-convention ;
+  f:requires f:laese-ord ;
+  f:goal "Jeg kan stave hjul og hvid, selv om h ikke kan høres"@da .
+
+f:dobbelt-konsonant a f:Concept ; f:label "Dobbelt konsonant"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-lyd ; f:stage f:sprog-stage-1 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:vokaler-og-konsonanter, f:stave-lydret ;
+  f:goal "Jeg kan forklare forskellen på læse og læsse"@da .
+
+f:saetning a f:Concept ; f:label "Hvad er en sætning?"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:laese-ord ;
+  f:goal "Jeg kan finde, hvor en sætning starter og slutter"@da .
+
+f:punktum a f:Concept ; f:label "Punktum og stort bogstav"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:saetning ;
+  f:goal "Jeg kan sætte punktum og stort bogstav i en tekst uden tegn"@da .
+
+f:spoergsmaal-og-udraab a f:Concept ; f:label "Spørgsmål og udråb"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:punktum ;
+  f:goal "Jeg kan vælge mellem punktum, spørgsmålstegn og udråbstegn"@da .
+
+f:historiens-problem a f:Concept ; f:label "Historiens problem"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:hvad-vil-personen ;
+  f:goal "Jeg kan finde det, der står i vejen for personen"@da .
+
+f:eventyr a f:Concept ; f:label "Eventyr"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:historiens-problem, f:virkelig-eller-opdigtet ;
+  f:goal "Jeg kan finde det, som mange eventyr har til fælles"@da .
+
+f:laese-med-forstaaelse a f:Concept ; f:label "Læse med forståelse"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-laese ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:laese-en-saetning, f:saetning, f:genfortaelle, f:ordbetydning ;
+  f:goal "Jeg kan læse en kort tekst selv og fortælle, hvad der stod"@da .
+
+f:skrive-en-saetning a f:Concept ; f:label "Skrive en sætning"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-laese ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-creation ;
+  f:requires f:stave-lydret, f:punktum ;
+  f:goal "Jeg kan skrive en sætning, som en anden kan læse"@da .
+
+f:hemmelig-kode a f:Concept ; f:label "Hemmelig kode"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:lyd-og-bogstav ;
+  f:goal "Jeg kan knække en kode, hvor bogstaverne er byttet ud"@da .
+
+f:argument a f:Concept ; f:label "Påstand og belæg"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:begrunde ;
+  f:goal "Jeg kan skille det, nogen påstår, fra det, der viser det"@da .
+
+f:respons a f:Concept ; f:label "Give respons"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-creation ;
+  f:requires f:samtale, f:begrunde ;
+  f:goal "Jeg kan sige, hvad der virker, og komme med ét forslag"@da .
+
+f:soege-information a f:Concept ; f:label "Søge information"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-creation ;
+  f:requires f:laese-ord, f:overbegreber ;
+  f:goal "Jeg kan vælge søgeord og finde noget, jeg kan bruge"@da .
+
+f:digitale-spor a f:Concept ; f:label "Digitale spor"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
+  f:answerKind f:answer-convention ;
+  f:requires f:samtale ;
+  f:goal "Jeg kan forklare, hvem der kan se det, jeg skriver på nettet"@da .
+
+f:sammensatte-ord a f:Concept ; f:label "Sammensatte ord"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-ord ; f:stage f:sprog-stage-2 ; f:gradeBand 3 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:laese-ord ;
+  f:goal "Jeg kan dele et langt ord i de ord, det er bygget af"@da .
+
+f:maskinord a f:Concept ; f:label "Maskinord"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-ord ; f:stage f:sprog-stage-2 ; f:gradeBand 3 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:sammensatte-ord ;
+  f:goal "Jeg kan regne ud, hvad tandhjul betyder, ud fra ordets dele"@da .
+
+f:sidste-led-bestemmer a f:Concept ; f:label "Sidste led bestemmer"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-ord ; f:stage f:sprog-stage-2 ; f:gradeBand 3 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:sammensatte-ord, f:overbegreber ;
+  f:goal "Jeg kan forklare forskellen på et hundehus og en hushund"@da .
+
+f:ordets-dele a f:Concept ; f:label "Stamme og endelse"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-ord ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:laese-ord ;
+  f:goal "Jeg kan dele biler i bil og er"@da .
+
+f:forstavelser a f:Concept ; f:label "Forstavelser"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-ord ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:ordets-dele ;
+  f:goal "Jeg kan forklare, hvad u gør i uklar"@da .
+
+f:nye-ord-med-endelser a f:Concept ; f:label "Nye ord med endelser"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-ord ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:ordets-dele, f:ordklasser ;
+  f:goal "Jeg kan lave ven om til venlig og venlighed"@da .
+
+f:ordfamilier a f:Concept ; f:label "Ordfamilier"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-ord ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:ordets-dele, f:stumme-bogstaver ;
+  f:goal "Jeg kan finde d'et i rundt ved at tænke på rund"@da .
+
+f:ordbog a f:Concept ; f:label "Slå op i ordbogen"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-ord ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-convention ;
+  f:requires f:alfabetisk-orden, f:laese-ord ;
+  f:goal "Jeg kan slå et ord op og finde stavemåde og betydning"@da .
+
+f:laaneord a f:Concept ; f:label "Låneord"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-ord ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-convention ;
+  f:requires f:bogstaver-der-skifter-lyd, f:ordbog ;
+  f:goal "Jeg kan se på et ords stavemåde, at det er lånt fra et andet sprog"@da .
+
+f:fagord a f:Concept ; f:label "Fagord fra græsk og latin"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-ord ; f:stage f:sprog-stage-2 ; f:gradeBand 9 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:forstavelser, f:laaneord, f:sammensatte-ord ;
+  f:goal "Jeg kan regne ud, hvad termometer betyder, ud fra ordets dele"@da .
+
+f:faste-udtryk a f:Concept ; f:label "Faste udtryk"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-ord ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-convention ;
+  f:requires f:flertydige-ord ;
+  f:goal "Jeg kan forklare, hvad det vil sige at have is i maven"@da .
+
+f:navneord a f:Concept ; f:label "Navneord"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 3 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:saetning ;
+  f:goal "Jeg kan finde navneord ved at sætte en eller et foran"@da .
+
+f:udsagnsord a f:Concept ; f:label "Udsagnsord"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 3 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:saetning ;
+  f:goal "Jeg kan finde udsagnsord ved at sætte at foran"@da .
+
+f:tillaegsord a f:Concept ; f:label "Tillægsord"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 3 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:navneord ;
+  f:goal "Jeg kan finde det ord, der fortæller, hvordan en ting er"@da .
+
+f:ordklasser a f:Concept ; f:label "Ordklasser"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:udsagnsord, f:tillaegsord ;
+  f:goal "Jeg kan vise, at et ord kan skifte ordklasse fra sætning til sætning"@da .
+
+f:stedord a f:Concept ; f:label "Stedord"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:navneord ;
+  f:goal "Jeg kan vise, hvilket ord han, den og det peger tilbage på"@da .
+
+f:forholdsord a f:Concept ; f:label "Forholdsord"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-convention ;
+  f:requires f:navneord ;
+  f:goal "Jeg kan bruge på, i og under til at vise, hvor noget er"@da .
+
+f:bindeord a f:Concept ; f:label "Bindeord"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:saetning ;
+  f:goal "Jeg kan sætte to sætninger sammen med og, men eller fordi"@da .
+
+f:en-eller-et a f:Concept ; f:label "En eller et"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-convention ;
+  f:requires f:navneord ;
+  f:goal "Jeg kan finde ud af, om et ord er en-ord eller et-ord"@da .
+
+f:navneords-boejning a f:Concept ; f:label "Navneords bøjning"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:en-eller-et, f:ordets-dele ;
+  f:goal "Jeg kan bøje bil: en bil, bilen, biler, bilerne"@da .
+
+f:tillaegsords-boejning a f:Concept ; f:label "Tillægsords bøjning"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:tillaegsord, f:en-eller-et, f:ordets-dele ;
+  f:goal "Jeg kan forklare, hvorfor det hedder en rød bil, men et rødt hus"@da .
+
+f:verbets-tider a f:Concept ; f:label "Nutid og datid"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:udsagnsord, f:ordets-dele ;
+  f:goal "Jeg kan ændre en sætning fra nutid til datid"@da .
+
+f:nutids-r a f:Concept ; f:label "Nutids-r"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:verbets-tider ;
+  f:goal "Jeg kan afgøre, om der skal r på, ved at bytte med spise og spiser"@da .
+
+f:uregelmaessige-udsagnsord a f:Concept ; f:label "Udsagnsord, der skifter vokal"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-convention ;
+  f:requires f:verbets-tider ;
+  f:goal "Jeg kan bøje synge: synger, sang, sunget"@da .
+
+f:bydeform a f:Concept ; f:label "Bydeform"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:udsagnsord, f:ordets-dele ;
+  f:goal "Jeg kan lave et udsagnsord om til en ordre"@da .
+
+f:udsagnsled a f:Concept ; f:label "Grundled og udsagnsled"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:navneord, f:udsagnsord ;
+  f:goal "Jeg kan finde, hvem der gør noget, og hvad de gør"@da .
+
+f:genstandsled a f:Concept ; f:label "Genstandsled"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:udsagnsled ;
+  f:goal "Jeg kan finde det, der bliver gjort noget ved"@da .
+
+f:udsagnsleddets-plads a f:Concept ; f:label "Udsagnsleddets faste plads"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:udsagnsled ;
+  f:goal "Jeg kan flytte rundt på en sætning og se, at udsagnsleddet bliver på plads nummer to"@da .
+
+f:ledsaetning a f:Concept ; f:label "Hovedsætning og ledsætning"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:udsagnsleddets-plads, f:bindeord ;
+  f:goal "Jeg kan bruge ordet ikke til at afgøre, om det er en hovedsætning eller en ledsætning"@da .
+
+f:komma a f:Concept ; f:label "Komma"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:ledsaetning, f:punktum ;
+  f:goal "Jeg kan sætte komma mellem sætninger"@da .
+
+f:direkte-tale a f:Concept ; f:label "Direkte tale"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:spoergsmaal-og-udraab ;
+  f:goal "Jeg kan vise med tegn, hvad en person siger"@da .
+
+f:sammenligninger a f:Concept ; f:label "Stærk som en bjørn"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-2 ; f:gradeBand 3 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:ordbetydning, f:tillaegsord ;
+  f:goal "Jeg kan forklare, hvad to ting har til fælles i en sammenligning"@da .
+
+f:rytme-i-digte a f:Concept ; f:label "Rytme i digte"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:rim, f:stavelser ;
+  f:goal "Jeg kan finde de tunge og lette stavelser i en verslinje"@da .
+
+f:beskrive a f:Concept ; f:label "Beskrive en ting"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-tekst ; f:stage f:sprog-stage-2 ; f:gradeBand 3 ;
+  f:answerKind f:answer-creation ;
+  f:requires f:skrive-en-saetning, f:tillaegsord ;
+  f:goal "Jeg kan beskrive en ting, så en anden kan gætte den"@da .
+
+f:ukendt-sprog a f:Concept ; f:label "Knæk et ukendt sprog"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:ordets-dele ;
+  f:goal "Jeg kan finde reglerne i et sprog, jeg aldrig har set før"@da .
+
+f:fremlaeggelse a f:Concept ; f:label "Fremlægge"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-2 ; f:gradeBand 6 ;
+  f:answerKind f:answer-creation ;
+  f:requires f:fortaelle, f:respons ;
+  f:goal "Jeg kan forklare noget for andre og svare på deres spørgsmål"@da .
+
+f:ord-ud-fra-sammenhaengen a f:Concept ; f:label "Ord ud fra sammenhængen"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-ord ; f:stage f:sprog-stage-3 ; f:gradeBand 6 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:flertydige-ord, f:laese-med-forstaaelse ;
+  f:goal "Jeg kan regne ud, hvad et ukendt ord betyder, og pege på det, der viser det"@da .
+
+f:fortaelling-opbygning a f:Concept ; f:label "Historiens form"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-3 ; f:gradeBand 6 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:historiens-problem, f:laese-med-forstaaelse ;
+  f:goal "Jeg kan tegne en histories spændingskurve"@da .
+
+f:tid-og-sted a f:Concept ; f:label "Tid og sted"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-3 ; f:gradeBand 6 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:laese-mellem-linjerne ;
+  f:goal "Jeg kan finde ud af, hvor og hvornår en historie foregår"@da .
+
+f:fortaeller a f:Concept ; f:label "Hvem fortæller?"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-3 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:laese-med-forstaaelse, f:stedord ;
+  f:goal "Jeg kan se, om fortælleren er med i historien eller står udenfor"@da .
+
+f:sprogbilleder a f:Concept ; f:label "Metafor"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-3 ; f:gradeBand 6 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:sammenligninger, f:flertydige-ord, f:laese-med-forstaaelse ;
+  f:goal "Jeg kan forklare et billede i sproget, hvor ordet som mangler"@da .
+
+f:finde-oplysninger a f:Concept ; f:label "Finde oplysninger i en tekst"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-tekst ; f:stage f:sprog-stage-3 ; f:gradeBand 6 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:laese-med-forstaaelse ;
+  f:goal "Jeg kan finde svaret i en tekst og pege på linjen"@da .
+
+f:laese-mellem-linjerne a f:Concept ; f:label "Læse mellem linjerne"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-tekst ; f:stage f:sprog-stage-3 ; f:gradeBand 6 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:laese-med-forstaaelse, f:regne-det-ud ;
+  f:goal "Jeg kan regne ud, hvad teksten mener uden at skrive det"@da .
+
+f:afsnit a f:Concept ; f:label "Afsnit"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-tekst ; f:stage f:sprog-stage-3 ; f:gradeBand 6 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:laese-med-forstaaelse ;
+  f:goal "Jeg kan dele en tekst i afsnit og sige, hvad hvert afsnit handler om"@da .
+
+f:ord-der-binder-tekst a f:Concept ; f:label "Ord, der binder teksten sammen"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-tekst ; f:stage f:sprog-stage-3 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:bindeord, f:stedord, f:afsnit ;
+  f:goal "Jeg kan sætte en rodet tekst i rækkefølge ved at følge små ord"@da .
+
+f:kort-fortalt a f:Concept ; f:label "Kort fortalt"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-tekst ; f:stage f:sprog-stage-3 ; f:gradeBand 6 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:afsnit, f:finde-oplysninger ;
+  f:goal "Jeg kan gøre en lang tekst kort uden at miste det vigtigste"@da .
+
+f:teksttyper a f:Concept ; f:label "Teksttyper"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-tekst ; f:stage f:sprog-stage-3 ; f:gradeBand 6 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:virkelig-eller-opdigtet, f:afsnit ;
+  f:goal "Jeg kan se på en tekst, om den vil fortælle, forklare eller overtale"@da .
+
+f:skrive-en-vejledning a f:Concept ; f:label "Skrive en vejledning"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-tekst ; f:stage f:sprog-stage-3 ; f:gradeBand 6 ;
+  f:answerKind f:answer-creation ;
+  f:requires f:beskrive, f:bydeform, f:foerst-saa-til-sidst ;
+  f:goal "Jeg kan skrive en vejledning, som en anden kan følge uden at spørge"@da .
+
+f:skrive-en-historie a f:Concept ; f:label "Skrive en historie"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-tekst ; f:stage f:sprog-stage-3 ; f:gradeBand 6 ;
+  f:answerKind f:answer-creation ;
+  f:requires f:skrive-en-saetning, f:fortaelling-opbygning ;
+  f:goal "Jeg kan skrive en historie, hvor en person har et problem"@da .
+
+f:skrive-til-en-laeser a f:Concept ; f:label "Skrive til en bestemt læser"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-tekst ; f:stage f:sprog-stage-3 ; f:gradeBand 6 ;
+  f:answerKind f:answer-creation ;
+  f:requires f:beskrive, f:afsender-og-modtager ;
+  f:goal "Jeg kan lave en tekst om, så den passer til en anden læser"@da .
+
+f:fagtekst a f:Concept ; f:label "Skrive en fagtekst"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-tekst ; f:stage f:sprog-stage-3 ; f:gradeBand 9 ;
+  f:answerKind f:answer-creation ;
+  f:requires f:ord-der-binder-tekst, f:skrive-til-en-laeser ;
+  f:goal "Jeg kan forklare noget svært i en tekst, der hænger sammen"@da .
+
+f:rette-sin-egen-tekst a f:Concept ; f:label "Rette sin egen tekst"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-tekst ; f:stage f:sprog-stage-3 ; f:gradeBand 9 ;
+  f:answerKind f:answer-creation ;
+  f:requires f:fagtekst, f:komma, f:ordbog ;
+  f:goal "Jeg kan gøre min egen tekst bedre og sige, hvad jeg ændrede og hvorfor"@da .
+
+f:afsender-og-modtager a f:Concept ; f:label "Afsender og modtager"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-3 ; f:gradeBand 6 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:laese-med-forstaaelse ;
+  f:goal "Jeg kan sige, hvem en tekst er fra, hvem den er til, og hvad den vil"@da .
+
+f:norsk-og-svensk a f:Concept ; f:label "Norsk og svensk"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-3 ; f:gradeBand 6 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:ordfamilier, f:laese-med-forstaaelse ;
+  f:goal "Jeg kan gætte svenske og norske ord ved at finde mønstre"@da .
+
+f:ords-farve a f:Concept ; f:label "Ords farve"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-ord ; f:stage f:sprog-stage-4 ; f:gradeBand 6 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:synonymer-og-modsaetninger, f:ord-ud-fra-sammenhaengen ;
+  f:goal "Jeg kan forklare, hvorfor hus og hjem ikke føles ens"@da .
+
+f:aktiv-og-passiv a f:Concept ; f:label "Aktiv og passiv"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-4 ; f:gradeBand 9 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:genstandsled, f:verbets-tider ;
+  f:goal "Jeg kan vise, hvem der forsvinder, når ruden bare bliver knust"@da .
+
+f:synsvinkel a f:Concept ; f:label "Synsvinkel"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-4 ; f:gradeBand 9 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:fortaeller, f:laese-mellem-linjerne ;
+  f:goal "Jeg kan vise, hvis øjne vi ser historien med"@da .
+
+f:stemning a f:Concept ; f:label "Stemning"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-4 ; f:gradeBand 6 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:ords-farve, f:tid-og-sted ;
+  f:goal "Jeg kan pege på de ord, der gør en tekst uhyggelig"@da .
+
+f:tema a f:Concept ; f:label "Hvad handler det egentlig om?"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-4 ; f:gradeBand 6 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:fortaelling-opbygning, f:laese-mellem-linjerne ;
+  f:goal "Jeg kan finde et tema og pege på tre steder, der viser det"@da .
+
+f:symboler a f:Concept ; f:label "Symbol"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-4 ; f:gradeBand 9 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:sprogbilleder, f:tema ;
+  f:goal "Jeg kan forklare, hvad en ting i historien står for, og hvad der viser det"@da .
+
+f:laese-et-digt a f:Concept ; f:label "Læse et digt"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-4 ; f:gradeBand 9 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:rytme-i-digte, f:sprogbilleder, f:stemning ;
+  f:goal "Jeg kan vise, hvordan et digts lyd og billeder virker sammen"@da .
+
+f:tolkning-med-belaeg a f:Concept ; f:label "En tolkning med belæg"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-4 ; f:gradeBand 9 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:tema, f:argument ;
+  f:goal "Jeg kan sige, hvad jeg mener en tekst betyder, og vise det med steder i teksten"@da .
+
+f:flere-tolkninger a f:Concept ; f:label "To tolkninger af samme tekst"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-4 ; f:gradeBand 9 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:tolkning-med-belaeg, f:modargument ;
+  f:goal "Jeg kan forklare to forskellige tolkninger og sige, hvilken der har mest belæg"@da .
+
+f:kildekritik a f:Concept ; f:label "Kan man stole på det?"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-tekst ; f:stage f:sprog-stage-4 ; f:gradeBand 6 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:finde-oplysninger, f:afsender-og-modtager, f:argument, f:soege-information ;
+  f:goal "Jeg kan undersøge, om en oplysning passer, ved at finde andre kilder"@da .
+
+f:skrive-overbevisende a f:Concept ; f:label "Skrive overbevisende"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-tekst ; f:stage f:sprog-stage-4 ; f:gradeBand 9 ;
+  f:answerKind f:answer-creation ;
+  f:requires f:fagtekst, f:modargument ;
+  f:goal "Jeg kan skrive en tekst, der svarer på det bedste argument imod mig"@da .
+
+f:sige-et-mene-et-andet a f:Concept ; f:label "Sige ét og mene noget andet"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-4 ; f:gradeBand 6 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:spoergsmaal-og-udraab, f:laese-mellem-linjerne ;
+  f:goal "Jeg kan forklare, hvorfor ja er et mærkeligt svar på: Kan du række mig saltet?"@da .
+
+f:ironi a f:Concept ; f:label "Ironi"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-4 ; f:gradeBand 9 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:sige-et-mene-et-andet ;
+  f:goal "Jeg kan vise, hvordan man ved, at nogen mener det modsatte"@da .
+
+f:argumentets-dele a f:Concept ; f:label "Argumentets dele"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-4 ; f:gradeBand 9 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:argument ;
+  f:goal "Jeg kan finde den regel, et argument bygger på, selv om den ikke bliver sagt"@da .
+
+f:modargument a f:Concept ; f:label "Modargument"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-4 ; f:gradeBand 9 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:argumentets-dele ;
+  f:goal "Jeg kan finde det bedste argument imod det, jeg selv mener"@da .
+
+f:retorik a f:Concept ; f:label "Overtalelse"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-4 ; f:gradeBand 9 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:argumentets-dele, f:ords-farve, f:afsender-og-modtager ;
+  f:goal "Jeg kan vise, om en tekst bruger fornuft, følelser eller tillid"@da .
+
+f:ords-historie a f:Concept ; f:label "Ords historie"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-ord ; f:stage f:sprog-stage-5 ; f:gradeBand 9 ;
+  f:answerKind f:answer-convention ;
+  f:requires f:laaneord, f:ordfamilier ;
+  f:goal "Jeg kan følge et ord tilbage i tiden"@da .
+
+f:saetningens-trae a f:Concept ; f:label "Sætningens træ"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-saetning ; f:stage f:sprog-stage-5 ; f:gradeBand 9 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:genstandsled, f:ledsaetning, f:forholdsord ;
+  f:goal "Jeg kan tegne to træer for: Jeg så manden med kikkerten"@da .
+
+f:fortaeller-der-snyder a f:Concept ; f:label "En fortæller, man ikke kan stole på"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-5 ; f:gradeBand 9 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:synsvinkel, f:flere-tolkninger ;
+  f:goal "Jeg kan finde de steder, hvor fortælleren afslører sig selv"@da .
+
+f:litteraturhistorie a f:Concept ; f:label "Teksten i sin tid"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-5 ; f:gradeBand 9 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:tolkning-med-belaeg ;
+  f:goal "Jeg kan forklare, hvad en tekst fortæller om den tid, den er skrevet i"@da .
+
+f:tekster-der-taler-sammen a f:Concept ; f:label "Tekster, der taler sammen"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-fortaelling ; f:stage f:sprog-stage-5 ; f:gradeBand 9 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:tolkning-med-belaeg, f:teksttyper ;
+  f:goal "Jeg kan finde en gammel historie inde i en ny"@da .
+
+f:fejlslutninger a f:Concept ; f:label "Fejlslutninger"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-5 ; f:gradeBand 9 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:argumentets-dele ;
+  f:goal "Jeg kan vise, hvorfor et argument ikke holder, selv om det lyder rigtigt"@da .
+
+f:tekst-fra-en-maskine a f:Concept ; f:label "Tekst fra en maskine"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-5 ; f:gradeBand 9 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:kildekritik ;
+  f:goal "Jeg kan finde fejl i en tekst, som en sprogmodel har skrevet"@da .
+
+f:skriftsystemer a f:Concept ; f:label "Andre måder at skrive på"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-5 ; f:gradeBand 9 ;
+  f:answerKind f:answer-convention ;
+  f:requires f:hemmelig-kode, f:ukendt-sprog, f:stavelser ;
+  f:goal "Jeg kan forklare forskellen på tegn for lyde, stavelser og hele ord"@da .
+
+f:sprogfamilier a f:Concept ; f:label "Sprogfamilier"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-5 ; f:gradeBand 9 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:norsk-og-svensk, f:ords-historie ;
+  f:goal "Jeg kan bruge lydmønstre til at vise, at to sprog er i familie"@da .
+
+f:sproghistorie a f:Concept ; f:label "Sprog ændrer sig"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-5 ; f:gradeBand 9 ;
+  f:answerKind f:answer-evidence ;
+  f:requires f:ords-historie, f:litteraturhistorie ;
+  f:goal "Jeg kan forklare, hvorfor en fejl i dag kan være en regel i morgen"@da .
+
+f:sprog-til-maskiner a f:Concept ; f:label "Sprog til maskiner"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-brug ; f:stage f:sprog-stage-5 ; f:gradeBand 9 ;
+  f:answerKind f:answer-rule ;
+  f:requires f:saetningens-trae ;
+  f:goal "Jeg kan skrive regler, der kun kan læses på én måde"@da .

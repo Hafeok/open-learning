@@ -1,0 +1,14 @@
+<TileSlots Tiles="Task.Tiles" Initial="Task.Read(Initial)" Count="Task.Parts.Count" Disabled="@Disabled"
+           Style="@(Task.Tiles.All(t => t.Length == 1) ? "app-spell" : "")"
+           Filled="tiles => AnswerChanged.InvokeAsync(tiles is null ? null : WordTask.Format(tiles))" />
+
+@code {
+    [Parameter, EditorRequired] public BuildWordTask Task { get; set; } = null!;
+
+    /// <summary>An answer the child gave before, to be put right.</summary>
+    [Parameter] public string? Initial { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>The answer when every slot is full, otherwise null.</summary>
+    [Parameter] public EventCallback<string?> AnswerChanged { get; set; }
+}

@@ -1,0 +1,105 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: stykkerne er regnet efter, og rækkefølgen er sorteret med et særskilt script.
+
+f:modul-gange-med-ti a f:Module ;
+  f:teaches f:gange-med-ti ;
+  f:question "Hvorfor kan man gange med 100 på et øjeblik?"@da ;
+  f:steps (
+    [ f:figure "tenfold-4" ;
+      f:text "Når du ganger med 10, bliver hver ener til en tier. {a:4} enere bliver til 4 tiere. Der er ingen enere tilbage, så {b:0} holder pladsen."@da ]
+    [ f:figure "tenfold-37" ;
+      f:text "Det gælder alle tal. {a:37} gange 10 er 370. Hvert ciffer flytter én plads, og så er det 10 gange så meget værd."@da ]
+    [ f:figure "tenfold-3700" ;
+      f:text "100 er 10 gange 10. Derfor flytter cifrene to pladser. {a:37} gange 100 er 3700."@da ]
+    [ f:figure "tenfold-thousand" ;
+      f:text "1000 har {b:tre nuller}. Cifrene flytter tre pladser. {a:37} gange 1000 er 37 tusind."@da ]
+    [ f:figure "tenfold-20-30" ;
+      f:text "20 gange 30 er også nemt. {a:2 gange 3} er 6. De to tal har {b:ét nul hver}, så svaret får to. Det er 600."@da ]
+  ) ;
+  f:tasks (
+    f:gange-med-ti-36-10
+    f:gange-med-ti-8-100
+    f:gange-med-ti-70-10
+    f:gange-med-ti-45-1000
+    f:gange-med-ti-orden
+    f:gange-med-ti-52-5200
+    f:gange-med-ti-250-100
+    f:gange-med-ti-perler
+    f:gange-med-ti-30-40
+    f:gange-med-ti-tre-tiere
+    f:gange-med-ti-500-600
+    f:gange-med-ti-1000-1000
+  ) .
+
+f:gange-med-ti-36-10 a f:NumberTask ; f:exercises f:gange-med-ti ;
+  f:prompt "Hvad er 36 gange 10?"@da ;
+  f:answer 360 ;
+  f:hint "Hvert ciffer flytter én plads. Hvad skal der stå på enernes plads?"@da ;
+  f:because "3 bliver til hundreder, og 6 bliver til tiere. 0 holder enernes plads. Det er 360."@da .
+
+f:gange-med-ti-8-100 a f:NumberTask ; f:exercises f:gange-med-ti ;
+  f:prompt "Hvad er 8 gange 100?"@da ;
+  f:answer 800 ;
+  f:hint "8 enere bliver til 8 hundreder."@da ;
+  f:because "8 hundreder er 800."@da .
+
+f:gange-med-ti-70-10 a f:NumberTask ; f:exercises f:gange-med-ti ;
+  f:prompt "Hvad er 70 gange 10?"@da ;
+  f:answer 700 ;
+  f:hint "70 har allerede et nul. Alle cifre flytter én plads, også nullet."@da ;
+  f:because "7 tiere bliver til 7 hundreder. Det er 700."@da .
+
+f:gange-med-ti-45-1000 a f:NumberTask ; f:exercises f:gange-med-ti ;
+  f:prompt "Hvad er 45 gange 1000?"@da ;
+  f:answer 45000 ;
+  f:hint "Det er 45 tusinder. Hvordan skriver man det?"@da ;
+  f:because "45 tusinder er 45.000."@da .
+
+f:gange-med-ti-orden a f:OrderTask ; f:exercises f:gange-med-ti ;
+  f:prompt "Regn stykkerne i hovedet. Læg dem i rækkefølge. Det mindste resultat skal ligge først."@da ;
+  f:order ( "5 · 10" "3 · 100" "40 · 10" "2 · 1000" ) ;
+  f:hint "Skriv resultatet af hvert stykke på et stykke papir først."@da ;
+  f:because "Resultaterne er 50, 300, 400 og 2000."@da .
+
+f:gange-med-ti-52-5200 a f:NumberTask ; f:exercises f:gange-med-ti ;
+  f:prompt "Hvilket tal skal du gange 52 med for at få 5200?"@da ;
+  f:answer 100 ;
+  f:hint "Hvor mange pladser er cifrene flyttet?"@da ;
+  f:because "Cifrene er flyttet to pladser. Det sker, når man ganger med 100."@da .
+
+f:gange-med-ti-250-100 a f:NumberTask ; f:exercises f:gange-med-ti ;
+  f:prompt "Hvad er 250 gange 100?"@da ;
+  f:answer 25000 ;
+  f:hint "Cifrene flytter to pladser. Hvor mange nuller slutter svaret så på?"@da ;
+  f:because "250 slutter på ét nul, og der kommer to til. Det er 25.000."@da .
+
+f:gange-med-ti-perler a f:NumberTask ; f:exercises f:gange-med-ti ;
+  f:prompt "Der er 1000 perler i en pose. Hvor mange perler er der i 64 poser?"@da ;
+  f:answer 64000 ;
+  f:hint "Hver pose er ét tusind."@da ;
+  f:because "64 gange 1000 er 64.000."@da .
+
+f:gange-med-ti-30-40 a f:NumberTask ; f:exercises f:gange-med-ti ;
+  f:prompt "Hvad er 30 gange 40?"@da ;
+  f:answer 1200 ;
+  f:hint "Regn 3 gange 4 først. Hvor mange nuller er der i de to tal?"@da ;
+  f:because "3 gange 4 er 12, og der er to nuller. Det er 1200."@da .
+
+f:gange-med-ti-tre-tiere a f:NumberTask ; f:exercises f:gange-med-ti ;
+  f:prompt "Du begynder med 7. Du ganger med 10. Så ganger du med 10 igen, og så én gang til. Hvilket tal ender du på?"@da ;
+  f:answer 7000 ;
+  f:hint "Skriv tallet ned efter hver gang."@da ;
+  f:because "7, 70, 700, 7000. At gange med 10 tre gange er det samme som at gange med 1000."@da .
+
+f:gange-med-ti-500-600 a f:NumberTask ; f:exercises f:gange-med-ti ;
+  f:prompt "Hvad er 500 gange 600?"@da ;
+  f:answer 300000 ;
+  f:hint "Regn 5 gange 6. Tæl så alle nullerne i 500 og 600."@da ;
+  f:because "5 gange 6 er 30, og der er fire nuller. 30 med fire nuller efter er 300.000."@da .
+
+f:gange-med-ti-1000-1000 a f:NumberTask ; f:exercises f:gange-med-ti ;
+  f:prompt "Hvad er 1000 gange 1000? Skriv det med cifre."@da ;
+  f:answer 1000000 ;
+  f:hint "Hvor mange nuller er der i alt i de to tal?"@da ;
+  f:because "Der er tre nuller i hvert tal. Det bliver 1 med seks nuller, og det er en million."@da .

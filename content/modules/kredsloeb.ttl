@@ -1,0 +1,150 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Konceptet kræver ingenting. Derfor er der ingen tal i opgaverne.
+# Kontrol af facit: et script bygger hver kreds som en graf ud fra tegningens data og prøver, om der er en vej fra plus til minus gennem pæren.
+# Pærerne er små glødepærer, der lyser begge veje. En lysdiode gør ikke. Kun små batterier må bruges til forsøg.
+
+f:modul-kredsloeb a f:Module ;
+  f:teaches f:kredsloeb ;
+  f:question "Hvorfor går lampen ud med det samme, når du trykker på kontakten?"@da ;
+  f:steps (
+    [ f:figure "circuit-round" ;
+      f:text "Et batteri, to ledninger og en pære sidder i en ring. Nu kan strømmen løbe hele vejen rundt, og {a:pæren} lyser. Ringen hedder et kredsløb."@da ]
+    [ f:figure "circuit-two-ends" ;
+      f:text "{b:Et batteri} har to ender. De hedder plus og minus. Ringen skal gå fra den ene ende, gennem pæren og tilbage til den anden."@da ]
+    [ f:figure "circuit-broken" ;
+      f:text "{a:Her} er ringen brudt. Strømmen løber ikke hen til hullet og venter. Den går i stå overalt på én gang."@da ]
+    [ f:figure "circuit-switch" ;
+      f:text "{a:En kontakt} er et hul, man kan åbne og lukke. Er den åben, er ringen brudt. Er den lukket, er ringen hel."@da ]
+    [ f:figure "circuit-danger" ;
+      f:text "Du kan selv prøve med {b:et lille batteri}. Rør aldrig ved det, der er inde i en stikkontakt. Den strøm er så stærk, at man kan dø af den."@da ]
+    [ f:figure "circuit-switch" ;
+      f:text "Så er svaret: når du slukker, laver {a:kontakten} et hul i ringen. Så går strømmen i stå i hele ringen med det samme."@da ]
+  ) ;
+  f:tasks (
+    f:kredsloeb-hvilke-lyser
+    f:kredsloeb-skal-med
+    f:kredsloeb-kontakter
+    f:kredsloeb-vejen-rundt
+    f:kredsloeb-hvor-er-bruddet
+    f:kredsloeb-to-kontakter
+    f:kredsloeb-to-veje
+    f:kredsloeb-batteri-eller-stik
+    f:kredsloeb-maa-jeg
+  ) .
+
+f:kredsloeb-hvilke-lyser a f:SortTask ; f:exercises f:kredsloeb ;
+  f:prompt "Kan pæren lyse? Følg ledningerne rundt."@da ;
+  f:groups (
+    [ f:label "Lyser"@da ; f:cards ( f:kreds-en-1 f:kreds-en-4 ) ]
+    [ f:label "Lyser ikke"@da ; f:cards ( f:kreds-en-2 f:kreds-en-3 f:kreds-en-5 ) ]
+  ) ;
+  f:hint "Kan du gå fra plus, gennem pæren og hele vejen til minus?"@da ;
+  f:because "Kreds 2 og 5 er brudt. I kreds 3 går begge ledninger til den samme ende af batteriet. En krøllet ledning virker lige så godt som en lige."@da .
+
+f:kredsloeb-skal-med a f:SortTask ; f:exercises f:kredsloeb ;
+  f:prompt "Du vil have en lille pære til at lyse. Hvad skal med, og hvad behøver du ikke?"@da ;
+  f:groups (
+    [ f:label "Skal med"@da ; f:cards ( f:el-batteri f:el-paere f:el-ledning ) ]
+    [ f:label "Behøves ikke"@da ; f:cards ( f:el-kontakt f:el-magnet-sten ) ]
+  ) ;
+  f:hint "Hvad var med i den første tegning?"@da ;
+  f:because "Batteri, pære og ledninger er nok. En kontakt er smart, men pæren kan lyse uden."@da .
+
+f:kredsloeb-kontakter a f:SortTask ; f:exercises f:kredsloeb ;
+  f:prompt "Se på kontakterne. Lyser pæren?"@da ;
+  f:groups (
+    [ f:label "Lyser"@da ; f:cards ( f:kreds-kontakt-1 f:kreds-kontakt-4 ) ]
+    [ f:label "Lyser ikke"@da ; f:cards ( f:kreds-kontakt-2 f:kreds-kontakt-3 f:kreds-kontakt-5 ) ]
+  ) ;
+  f:hint "Er kontakten lukket? Er resten af ringen hel?"@da ;
+  f:because "I kreds 2 og 3 er kontakten åben. I kreds 5 er kontakten lukket, men en ledning er løs ved batteriet."@da .
+
+f:kredsloeb-vejen-rundt a f:OrderTask ; f:exercises f:kredsloeb ;
+  f:figure "circuit-path" ;
+  f:prompt "Begynd ved plus. Læg det, du møder, i rækkefølge."@da ;
+  f:order ( "plus" "kontakten" "pæren" "minus" ) ;
+  f:hint "Sæt fingeren på plus, og følg ledningen op."@da ;
+  f:because "Fra plus går vejen gennem kontakten, så gennem pæren og tilbage til minus."@da .
+
+f:kredsloeb-hvor-er-bruddet a f:SortTask ; f:exercises f:kredsloeb ;
+  f:prompt "Ingen af pærerne lyser. Find det sted, hvor ringen er brudt."@da ;
+  f:groups (
+    [ f:label "Ved batteriet"@da ; f:cards ( f:kreds-brud-1 f:kreds-brud-4 ) ]
+    [ f:label "I kontakten"@da ; f:cards ( f:kreds-brud-2 ) ]
+    [ f:label "Ved pæren"@da ; f:cards ( f:kreds-brud-3 f:kreds-brud-5 ) ]
+  ) ;
+  f:hint "Følg ringen med en finger, til du når et hul."@da ;
+  f:because "I kreds 1 og 4 er ledningen løs ved batteriet. I kreds 2 er kontakten åben. I kreds 3 og 5 er ledningen løs ved pæren."@da .
+
+f:kredsloeb-to-kontakter a f:SortTask ; f:exercises f:kredsloeb ;
+  f:prompt "Her er der to kontakter i den samme ring. Hvornår lyser pæren?"@da ;
+  f:groups (
+    [ f:label "Lyser"@da ; f:cards ( f:kreds-raekke-1 ) ]
+    [ f:label "Lyser ikke"@da ; f:cards ( f:kreds-raekke-2 f:kreds-raekke-3 f:kreds-raekke-4 ) ]
+  ) ;
+  f:hint "Hvad sker der, hvis bare én af dem er åben?"@da ;
+  f:because "Et eneste hul er nok til at bryde ringen. Derfor skal begge kontakter være lukkede."@da .
+
+f:kredsloeb-to-veje a f:SortTask ; f:exercises f:kredsloeb ;
+  f:prompt "Her deler ledningen sig, så der er to veje med hver sin kontakt. Hvornår lyser pæren?"@da ;
+  f:groups (
+    [ f:label "Lyser"@da ; f:cards ( f:kreds-to-veje-1 f:kreds-to-veje-3 f:kreds-to-veje-4 ) ]
+    [ f:label "Lyser ikke"@da ; f:cards ( f:kreds-to-veje-2 f:kreds-to-veje-5 ) ]
+  ) ;
+  f:hint "Strømmen skal bruge én hel vej. Er der en?"@da ;
+  f:because "Er bare den ene kontakt lukket, er der en vej. I kreds 2 er begge åbne, og i kreds 5 er ledningen løs ved pæren."@da .
+
+f:kredsloeb-batteri-eller-stik a f:SortTask ; f:exercises f:kredsloeb ;
+  f:prompt "Hvad får strøm fra batterier, og hvad får strøm fra stikkontakten?"@da ;
+  f:groups (
+    [ f:label "Batterier"@da ; f:cards ( f:el-fjern f:el-lygte ) ]
+    [ f:label "Stikkontakt"@da ; f:cards ( f:el-vask f:el-komfur ) ]
+  ) ;
+  f:hint "Hvad kan du tage med ud i haven?"@da ;
+  f:because "En fjernbetjening og en lygte har batterier. En vaskemaskine og et komfur skal bruge meget mere strøm."@da .
+
+f:kredsloeb-maa-jeg a f:SortTask ; f:exercises f:kredsloeb ;
+  f:prompt "Hvad må du bruge, når du selv bygger kredsløb?"@da ;
+  f:groups (
+    [ f:label "Ja"@da ; f:cards ( f:el-batteri f:el-paere f:el-ledning ) ]
+    [ f:label "Nej, aldrig"@da ; f:cards ( f:el-stik f:el-mast ) ]
+  ) ;
+  f:hint "Hvilken strøm er så stærk, at den er farlig?"@da ;
+  f:because "Et lille batteri er svagt nok til at lege med. Strømmen i en stikkontakt og en højspændingsmast kan slå et menneske ihjel."@da .
+
+f:kreds-en-1 a f:Card ; f:label "kreds 1"@da ; f:figure "circuit-one-a" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-en-2 a f:Card ; f:label "kreds 2"@da ; f:figure "circuit-one-b" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-en-3 a f:Card ; f:label "kreds 3"@da ; f:figure "circuit-one-c" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-en-4 a f:Card ; f:label "kreds 4"@da ; f:figure "circuit-one-d" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-en-5 a f:Card ; f:label "kreds 5"@da ; f:figure "circuit-one-e" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-kontakt-1 a f:Card ; f:label "kreds 1"@da ; f:figure "circuit-switch-a" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-kontakt-2 a f:Card ; f:label "kreds 2"@da ; f:figure "circuit-switch-b" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-kontakt-3 a f:Card ; f:label "kreds 3"@da ; f:figure "circuit-switch-c" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-kontakt-4 a f:Card ; f:label "kreds 4"@da ; f:figure "circuit-switch-d" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-kontakt-5 a f:Card ; f:label "kreds 5"@da ; f:figure "circuit-switch-e" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-brud-1 a f:Card ; f:label "kreds 1"@da ; f:figure "circuit-where-a" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-brud-2 a f:Card ; f:label "kreds 2"@da ; f:figure "circuit-where-b" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-brud-3 a f:Card ; f:label "kreds 3"@da ; f:figure "circuit-where-c" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-brud-4 a f:Card ; f:label "kreds 4"@da ; f:figure "circuit-where-d" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-brud-5 a f:Card ; f:label "kreds 5"@da ; f:figure "circuit-where-e" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-raekke-1 a f:Card ; f:label "kreds 1"@da ; f:figure "circuit-row-a" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-raekke-2 a f:Card ; f:label "kreds 2"@da ; f:figure "circuit-row-b" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-raekke-3 a f:Card ; f:label "kreds 3"@da ; f:figure "circuit-row-c" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-raekke-4 a f:Card ; f:label "kreds 4"@da ; f:figure "circuit-row-d" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-to-veje-1 a f:Card ; f:label "kreds 1"@da ; f:figure "circuit-two-ways-a" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-to-veje-2 a f:Card ; f:label "kreds 2"@da ; f:figure "circuit-two-ways-b" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-to-veje-3 a f:Card ; f:label "kreds 3"@da ; f:figure "circuit-two-ways-c" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-to-veje-4 a f:Card ; f:label "kreds 4"@da ; f:figure "circuit-two-ways-d" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:kreds-to-veje-5 a f:Card ; f:label "kreds 5"@da ; f:figure "circuit-two-ways-e" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:el-batteri a f:Card ; f:label "batteri"@da ; f:figure "part-battery" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:el-paere a f:Card ; f:label "pære"@da ; f:figure "part-bulb" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:el-ledning a f:Card ; f:label "ledninger"@da ; f:figure "part-wire" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:el-kontakt a f:Card ; f:label "kontakt"@da ; f:figure "part-switch" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:el-magnet-sten a f:Card ; f:label "sten"@da ; f:figure "thing-stone" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:el-stik a f:Card ; f:label "stikkontakt"@da ; f:figure "part-socket" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:el-fjern a f:Card ; f:label "fjern-betjening"@da ; f:figure "part-remote" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:el-lygte a f:Card ; f:label "lygte"@da ; f:figure "light-torch" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:el-vask a f:Card ; f:label "vaske-maskine"@da ; f:figure "part-washer" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:el-komfur a f:Card ; f:label "komfur"@da ; f:figure "part-hob" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .
+f:el-mast a f:Card ; f:label "elmast"@da ; f:figure "part-pylon" ; f:source <https://lex.dk/elektrisk_str%C3%B8m> .

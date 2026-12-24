@@ -1,0 +1,31 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Test data only. It replaces the published modules, so the tests do not depend on them.
+f:modul-test a f:Module ;
+  f:teaches f:sammensatte-ord ;
+  f:question "Et spørgsmål?"@da ;
+  f:steps ( [ f:figure "test" ; f:text "Her er {a:hus} og {b:båd}."@da ] [ f:text "Nu er det en {a:hus}{b:båd}."@da ] ) ;
+  f:tasks ( f:t1 f:t2 f:t3 f:t4 f:t5 f:t6 ) .
+
+f:t1 a f:BuildWordTask ; f:exercises f:sammensatte-ord ; f:prompt "Byg t1."@da ; f:word "husbåd" ;
+  f:parts ( "hus" "båd" ) ; f:distractors ( "ko" ) ; f:hint "Vink 1."@da ; f:because "Fordi 1."@da .
+f:t2 a f:SplitWordTask ; f:exercises f:sammensatte-ord ; f:prompt "Del t2."@da ; f:word "brandbil" ;
+  f:parts ( "brand" "bil" ) ; f:hint "Vink 2."@da ; f:because "Fordi 2."@da .
+f:t3 a f:SplitWordTask ; f:exercises f:sammensatte-ord ; f:prompt "Del t3."@da ; f:word "isbil" ;
+  f:parts ( "is" "bil" ) ; f:hint "Vink 3."@da ; f:because "Fordi 3."@da .
+f:t4 a f:SplitWordTask ; f:exercises f:sammensatte-ord ; f:prompt "Del t4."@da ; f:word "solhat" ;
+  f:parts ( "sol" "hat" ) ; f:hint "Vink 4."@da ; f:because "Fordi 4."@da .
+f:t5 a f:SplitWordTask ; f:exercises f:sammensatte-ord ; f:prompt "Del t5."@da ; f:word "snebold" ;
+  f:parts ( "sne" "bold" ) ; f:hint "Vink 5."@da ; f:because "Fordi 5."@da .
+f:t6 a f:BuildWordTask ; f:exercises f:sammensatte-ord ; f:prompt "Byg t6."@da ; f:word "hundehus" ;
+  f:parts ( "hund" "e" "hus" ) ; f:distractors ( "s" ) ; f:hint "Vink 6."@da ; f:because "Fordi 6."@da .
+
+f:modul-sort a f:Module ; f:teaches f:taelle ; f:question "Hvem hører sammen?"@da ;
+  f:steps ( [ f:text "Se efter."@da ] ) ; f:tasks ( f:s1 ) .
+f:s1 a f:SortTask ; f:exercises f:taelle ; f:prompt "Læg kortene i kasserne."@da ;
+  f:groups ( [ f:label "Fugle"@da ; f:cards ( f:k-ugle f:k-and ) ] [ f:label "Pattedyr"@da ; f:cards ( f:k-hund f:k-ko ) ] ) ;
+  f:hint "Vink s1."@da ; f:because "Fordi s1."@da .
+f:k-ugle a f:Card ; f:label "ugle"@da ; f:figure "test" .
+f:k-and a f:Card ; f:label "and"@da ; f:figure "test" .
+f:k-hund a f:Card ; f:label "hund"@da ; f:figure "test" .
+f:k-ko a f:Card ; f:label "ko"@da ; f:figure "test" .

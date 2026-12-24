@@ -1,0 +1,9 @@
+@* One silhouette. The page must also have AnimalFigures, which holds the drawings. *@
+@if (Name is not null)
+{
+    <svg class="app-animal" viewBox="0 0 512 512" aria-hidden="true"><use href="@($"#tree-{Name}")" /></svg>
+}
+
+@code {
+    [Parameter, EditorRequired] public string? Name { get; set; }
+}

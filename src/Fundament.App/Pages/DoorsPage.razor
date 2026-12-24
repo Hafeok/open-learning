@@ -1,0 +1,99 @@
+@page "/hjem"
+@inherits ProfilePage
+
+@if (HasProfile)
+{
+    <div class="f-app">
+        <header class="f-top">
+            <h1 class="title">@State.NameOf(State.Profile!)</h1>
+            <AnimalFigures />
+            <a class="f-btn app-mine" href="mig" aria-label="Vælg dit dyr" title="Vælg dit dyr" data-say="Vælg dit dyr">
+                @if (State.MarkOf(State.Profile!).Animal is { } animal)
+                {
+                    <AnimalFigure Name="@animal" />
+                }
+                else
+                {
+                    <Icon Name="animals" />
+                }
+            </a>
+            <ActionButton Icon="person" Name="Skift" Href="" />
+        </header>
+        <main class="app-home">
+            <div class="app-onward">
+                @if (next is not null)
+                {
+                    <ModuleCard @key="next.ConceptId" Module="next" IsMain Prefix="@(goal is null ? null : "Næste sten på vejen: ")" />
+                }
+                <div class="app-ways">
+                    <a class="f-door" href="mit-trae">
+                        <span class="f-pic"><Icon Name="tree" /></span>
+                        <span class="label">Mit træ</span>
+                    </a>
+                    <a class="f-door" href="@(goal is null ? "maal" : "kort")">
+                        <span class="f-pic"><Icon Name="goal" /></span>
+                        <span class="label">@(goal is null ? "Find et mål" : $"Vejen til {State.Graph[goal].Label}")</span>
+                    </a>
+                </div>
+            </div>
+            <nav class="app-subjects label" aria-label="Fag">
+                @foreach (Subject subject in subjects)
+                {
+                    <a class="f-node f-node--@SubjectColour.Of(subject) is-place" href="@($"fag/{subject.Id}")"><Icon Name="@subject.Id" /><span>@subject.Label</span></a>
+                }
+                <a class="f-node" href="fag"><Icon Name="whole" /><span>Alle fag</span></a>
+            </nav>
+            <div class="app-worlds">
+                @if (State.Tree is not null)
+                {
+                    <a class="f-door" href="dyr">
+                        <span class="f-pic app-parade"><AnimalFigure Name="lion" /><AnimalFigure Name="owl" /><AnimalFigure Name="octopus" /></span>
+                        <span class="label">Dyrenes stamtræ</span>
+                    </a>
+                }
+                @if (State.Elements is not null)
+                {
+                    <a class="f-door" href="grundstoffer">
+                        <span class="f-pic app-parade" aria-hidden="true">
+                            <ElementCell Phase="Phase.Solid">Fe</ElementCell><ElementCell Phase="Phase.Liquid">Hg</ElementCell><ElementCell Phase="Phase.Gas">He</ElementCell>
+                        </span>
+                        <span class="label">Det periodiske system</span>
+                    </a>
+                }
+            </div>
+        </main>
+        @if (carrying.Count > 0)
+        {
+            <StandingOn Concepts="carrying" />
+        }
+    </div>
+}
+
+@code {
+    private const int MaxCarrying = 3;
+
+    private Module? next;
+    private string? goal;
+    private IReadOnlyList<Subject> subjects = [];
+    private IReadOnlyList<string> carrying = [];
+
+    protected override void OnParametersSet()
+    {
+        if (!HasProfile)
+        {
+            return;
+        }
+
+        goal = State.Progress.Goal;
+        subjects = State.Ready.Select(c => c.Subject).Distinct().OrderBy(s => s.Order).ToList();
+
+        next = State.Onward() is { } onward ? State.ModuleFor(onward) : null;
+        carrying = State.Graph.Concepts.Select(c => c.Id)
+            .Where(c => State.Progress.State(c) is ConceptState.Mastered or ConceptState.Known)
+            .OrderByDescending(State.Progress.State)
+            .ThenByDescending(State.Graph.Depth)
+            .ThenBy(c => c, StringComparer.Ordinal)
+            .Take(MaxCarrying)
+            .ToList();
+    }
+}

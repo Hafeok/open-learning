@@ -1,0 +1,140 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Konceptet kræver Balance og Måle længde. Det kræver ikke gange. Derfor bliver afstande kun målt og sammenlignet.
+# Reglen med tal kommer i Vægtstangsreglen.
+#
+# Kontrol af facit: et særskilt script læser, hvor sten, støtte og hånd er på tegningerne, og regner efter med
+# vægtstangsprincippet (https://lex.dk/vægtstangsprincippet). Stangens egen vægt er ikke regnet med.
+# - Løftet sten: stenen er 1 fjerdedel så langt fra støtten som hånden, så 60 centimeter ned giver 15 centimeter op.
+# - Hvor støtten sidder på redskaberne: koben https://lex.dk/vægtstang, resten er de to klasser af vægtstænger
+#   https://www.yourdictionary.com/articles/daily-levers-examples, og oplukkerens kilde står på kortet. Trillebøren er kortet fra Skubbe og trække.
+
+f:modul-vaegtstang a f:Module ;
+  f:teaches f:vaegtstang ;
+  f:question "Hvordan kan du løfte en sten, der er tungere end dig?"@da ;
+  f:steps (
+    [ f:figure "lever-lifts" ;
+      f:text "En vægtstang er en lang stang, der hviler på en støtte. Den virker som en vippe. Når {b:du trykker} den ene ende ned, går {a:stenen} op."@da ]
+    [ f:figure "lever-near" ;
+      f:text "{a:Stenen} ligger tæt på støtten, og {b:din hånd} er langt fra støtten. Så er det let at løfte, også selv om stenen er meget tung."@da ]
+    [ f:figure "lever-far" ;
+      f:text "Her er støtten flyttet. Nu er {a:stenen} langt fra støtten, og {b:din hånd} er tæt på. Så er det meget tungt."@da ]
+    [ f:figure "lever-trade" ;
+      f:text "Du får det ikke gratis. {b:Din hånd} skal trykke et langt stykke ned, men {a:stenen} kommer kun lidt op."@da ]
+    [ f:figure "lever-tools" ;
+      f:text "Der er vægtstænger mange steder. I en saks sidder støtten i midten, hvor de to dele er samlet. På en trillebør er hjulet støtten, og det sidder for enden."@da ]
+    [ f:figure "lever-measure" ;
+      f:text "Afstanden bliver målt fra støtten. Sæt nul på målebåndet ud for støtten, og se, hvor langt der er ud til {a:hånden}."@da ]
+  ) ;
+  f:tasks (
+    f:vaegtstang-let-eller-tungt
+    f:vaegtstang-maal-afstanden
+    f:vaegtstang-skub-til-doeren
+    f:vaegtstang-hvor-skal-haanden-vaere
+    f:vaegtstang-hvor-skal-stenen-ligge
+    f:vaegtstang-hvor-er-stoetten
+    f:vaegtstang-hvor-hoejt
+    f:vaegtstang-hvem-flytter-sig-laengst
+    f:vaegtstang-saksen
+    f:vaegtstang-lineal-og-blyant
+  ) .
+
+f:vaegtstang-let-eller-tungt a f:SortTask ; f:exercises f:vaegtstang ;
+  f:prompt "Stenene er lige tunge, og stængerne er lige lange. Pilen er din hånd. Hvor er stenen let at løfte, og hvor er den tung?"@da ;
+  f:groups (
+    [ f:label "Let at løfte"@da ; f:cards ( f:stang-2 f:stang-3 ) ]
+    [ f:label "Tung at løfte"@da ; f:cards ( f:stang-1 f:stang-4 ) ]
+  ) ;
+  f:hint "Hvor ligger støtten? Tæt på stenen eller tæt på hånden?"@da ;
+  f:because "Når støtten er tæt på stenen og langt fra hånden, er det let. På stang 1 og 4 er det omvendt."@da .
+
+f:vaegtstang-maal-afstanden a f:NumberTask ; f:exercises f:vaegtstang ;
+  f:figure "lever-measure" ;
+  f:prompt "Målebåndet begynder ved støtten. Hver streg er 10 centimeter. Hvor mange centimeter er der fra støtten til hånden?"@da ;
+  f:answer 70 ;
+  f:hint "Find 50, og tæl stregerne videre: 60 og så videre."@da ;
+  f:because "Hånden er 2 streger efter 50. Det er 70 centimeter."@da .
+
+f:vaegtstang-skub-til-doeren a f:SortTask ; f:exercises f:vaegtstang ;
+  f:prompt "En dørs støtte er dens hængsler. Du skubber 10, 20, 60 eller 70 centimeter fra dem. Hvor er døren let at skubbe op?"@da ;
+  f:groups (
+    [ f:label "Let at skubbe"@da ; f:cards ( f:doer-60 f:doer-70 ) ]
+    [ f:label "Tung at skubbe"@da ; f:cards ( f:doer-10 f:doer-20 ) ]
+  ) ;
+  f:hint "Prøv på en rigtig dør. Hvorfor sidder håndtaget mon, hvor det gør?"@da ;
+  f:because "Langt fra hængslerne er døren let at skubbe. Derfor sidder håndtaget så langt fra hængslerne som muligt."@da .
+
+f:vaegtstang-hvor-skal-haanden-vaere a f:NumberTask ; f:exercises f:vaegtstang ;
+  f:figure "lever-three-hands" ;
+  f:prompt "Du kan trykke 40, 60 eller 90 centimeter fra støtten. Hvor er det lettest at løfte stenen? Skriv, hvor mange centimeter der er."@da ;
+  f:answer 90 ;
+  f:hint "Hånden skal være så langt fra støtten som muligt. Hvilket tal er størst?"@da ;
+  f:because "90 er længst fra støtten. Dér skal du trykke mindst."@da .
+
+f:vaegtstang-hvor-skal-stenen-ligge a f:NumberTask ; f:exercises f:vaegtstang ;
+  f:figure "lever-three-stones" ;
+  f:prompt "Hånden bliver på samme sted. Stenen kan ligge 10, 30 eller 50 centimeter fra støtten. Hvor er den lettest at løfte? Skriv, hvor mange centimeter der er."@da ;
+  f:answer 10 ;
+  f:hint "Skal stenen ligge tæt på støtten eller langt fra den?"@da ;
+  f:because "Stenen er lettest at løfte, når den ligger tæt på støtten. 10 er mindst."@da .
+
+f:vaegtstang-hvor-er-stoetten a f:SortTask ; f:exercises f:vaegtstang ;
+  f:prompt "Et koben, en oplukker, en saks, en trillebør og en vippe er alle vægtstænger. Hvor er støtten?"@da ;
+  f:groups (
+    [ f:label "Mellem hånd og ting"@da ; f:cards ( f:redskab-koben f:redskab-saks f:redskab-vippe ) ]
+    [ f:label "Helt ude i enden"@da ; f:cards ( f:redskab-oplukker f:skub-trilleboer ) ]
+  ) ;
+  f:hint "Støtten er det sted, der ikke flytter sig, når resten drejer."@da ;
+  f:because "Kobenet, saksen og vippen drejer om et sted mellem hånden og tingen. Oplukkeren drejer om enden, der hviler på kapslen, og trillebøren drejer om hjulet."@da .
+
+f:vaegtstang-hvor-hoejt a f:NumberTask ; f:exercises f:vaegtstang ;
+  f:figure "lever-lifted" ;
+  f:prompt "Hånden har trykket stangen 60 centimeter ned. Hvor mange centimeter er stenen kommet op? Kig på linealen."@da ;
+  f:answer 15 ;
+  f:hint "Følg stregen fra bunden af stenen ind til linealen. Den lille streg mellem 10 og 20 er 15."@da ;
+  f:because "Stenen er kommet 15 centimeter op. Hånden flyttede sig meget længere, og derfor var det let."@da .
+
+f:vaegtstang-hvem-flytter-sig-laengst a f:SortTask ; f:exercises f:vaegtstang ;
+  f:prompt "Du trykker stangen ned. Hvem flytter sig det længste stykke, hånden eller stenen?"@da ;
+  f:groups (
+    [ f:label "Hånden"@da ; f:cards ( f:stang-2 f:stang-3 ) ]
+    [ f:label "Lige langt"@da ; f:cards ( f:stang-5 ) ]
+    [ f:label "Stenen"@da ; f:cards ( f:stang-1 f:stang-4 ) ]
+  ) ;
+  f:hint "Den, der er længst fra støtten, flytter sig længst."@da ;
+  f:because "På stang 2 og 3 er hånden længst fra støtten. På stang 1 og 4 er stenen. På stang 5 er støtten lige i midten."@da .
+
+f:vaegtstang-saksen a f:SortTask ; f:exercises f:vaegtstang ;
+  f:prompt "Du klipper i tykt pap. Den orange streg er pappet. Hvor er det let at klippe, og hvor er det svært?"@da ;
+  f:groups (
+    [ f:label "Let at klippe"@da ; f:cards ( f:saks-2 f:saks-4 ) ]
+    [ f:label "Svært at klippe"@da ; f:cards ( f:saks-1 f:saks-3 ) ]
+  ) ;
+  f:hint "Pappet er det, du skal flytte. Skal det være tæt på støtten eller langt fra?"@da ;
+  f:because "Inde ved samlingen er pappet tæt på støtten, så dér er det let. Ude ved spidsen er det svært."@da .
+
+f:vaegtstang-lineal-og-blyant a f:NumberTask ; f:exercises f:vaegtstang ;
+  f:figure "lever-pencil" ;
+  f:prompt "Blyanten er støtten. Den kan ligge 5, 15 eller 25 centimeter fra midten af bogen. Hvor er bogen lettest at løfte? Skriv, hvor mange centimeter der er."@da ;
+  f:build "Læg en lille bog på enden af en lineal og en blyant under. Tryk med én finger. Flyt blyanten, og prøv igen."@da ;
+  f:answer 5 ;
+  f:hint "Støtten skal være tæt på det, der er tungt."@da ;
+  f:because "5 centimeter er tættest på bogen. Så skal du kun trykke lidt i den anden ende."@da .
+
+f:stang-1 a f:Card ; f:label "stang 1"@da ; f:figure "lever-card-a" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:stang-2 a f:Card ; f:label "stang 2"@da ; f:figure "lever-card-b" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:stang-3 a f:Card ; f:label "stang 3"@da ; f:figure "lever-card-c" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:stang-4 a f:Card ; f:label "stang 4"@da ; f:figure "lever-card-d" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:stang-5 a f:Card ; f:label "stang 5"@da ; f:figure "lever-card-e" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:doer-10 a f:Card ; f:label "10 centimeter"@da ; f:figure "door-10" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:doer-20 a f:Card ; f:label "20 centimeter"@da ; f:figure "door-20" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:doer-60 a f:Card ; f:label "60 centimeter"@da ; f:figure "door-60" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:doer-70 a f:Card ; f:label "70 centimeter"@da ; f:figure "door-70" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:redskab-koben a f:Card ; f:label "koben"@da ; f:figure "tool-crowbar" ; f:source <https://lex.dk/v%C3%A6gtstang> .
+f:redskab-saks a f:Card ; f:label "saks"@da ; f:figure "tool-scissors" ; f:source <https://www.yourdictionary.com/articles/daily-levers-examples> .
+f:redskab-vippe a f:Card ; f:label "vippe"@da ; f:figure "tool-seesaw" ; f:source <https://www.yourdictionary.com/articles/daily-levers-examples> .
+f:redskab-oplukker a f:Card ; f:label "oplukker"@da ; f:figure "tool-opener" ; f:source <https://www.vedantu.com/question-answer/a-bottle-opener-is-an-example-of-a-1st-order-class-10-physics-cbse-5fa588c757895c0dcc99b63d> .
+f:saks-1 a f:Card ; f:label "saks 1"@da ; f:figure "scissors-a" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:saks-2 a f:Card ; f:label "saks 2"@da ; f:figure "scissors-b" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:saks-3 a f:Card ; f:label "saks 3"@da ; f:figure "scissors-c" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .
+f:saks-4 a f:Card ; f:label "saks 4"@da ; f:figure "scissors-d" ; f:source <https://lex.dk/v%C3%A6gtstangsprincippet> .

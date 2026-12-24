@@ -1,0 +1,122 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit:
+# - Tegningerne er lavet af et script. Kugler og streger er talt efter i svg-filerne.
+# - Armene er atomernes bindinger: brint 1, ilt 2, kvælstof 3, kulstof 4. Tallene for brint i molekylerne følger af dem og
+#   passer med metan CH4, ammoniak NH3, etan C2H6 og propan C3H8 (https://lex.dk/kemisk_binding, https://lex.dk/metan).
+# - Brint og ilt bliver til vand: 2 H2 + O2 -> 2 H2O (https://lex.dk/kemisk_reaktion).
+# - "Arm" er et billede. Der findes molekyler, hvor reglen ikke passer, fx kulilte. Derfor står der "næsten altid".
+# Hvorfor atomerne holder fast, hører til i Atomer, der deler elektroner.
+
+f:modul-molekyler a f:Module ;
+  f:teaches f:molekyler ;
+  f:question "Hvordan kan to gasser blive til vand?"@da ;
+  f:steps (
+    [ f:figure "mol-water" ;
+      f:text "Atomer kan holde fast i hinanden. En lille gruppe atomer, der holder sammen, hedder et molekyle. Et vandmolekyle er ét {b:iltatom} og to {a:brintatomer}."@da ]
+    [ f:figure "mol-water-same" ;
+      f:text "Alle vandmolekyler er bygget ens. Det gælder i havet, i en sky og i dig. De kan bare vende hver sin vej."@da ]
+    [ f:figure "mol-arms" ;
+      f:text "Du kan tænke på det, som om atomer har arme. {a:Brint} har 1 arm, {b:ilt} har 2, kvælstof har 3, og kulstof har 4. I et molekyle er næsten altid alle arme i brug."@da ]
+    [ f:figure "mol-methane" ;
+      f:text "Kulstof har 4 arme. Her holder det i 4 {a:brintatomer}. Molekylet hedder metan, og det er en gas, man kan lave mad over."@da ]
+    [ f:figure "mol-double" ;
+      f:text "To atomer kan også holde i hinanden med to arme hver. Det gør de to {b:iltatomer} i den ilt, du trækker vejret med. Det sker også i kuldioxid, som du puster ud."@da ]
+    [ f:figure "mol-burn" ;
+      f:text "Brint er en gas, der kan brænde. Så slipper atomerne hinanden og tager fat på en ny måde. {a:Brint} og {b:ilt} bliver til vand. Atomerne er de samme, men molekylerne er nye."@da ]
+    [ f:figure "mol-iron" ;
+      f:text "Ikke alle atomer sidder i små molekyler. I et søm af jern sidder jernatomerne på rækker, lag på lag, gennem hele sømmet."@da ]
+    [ f:figure "mol-clay" ;
+      f:text "Byg selv. Rul én stor og to små kugler af modellervoks, og sæt dem sammen med tandstikkere. Så har du et vandmolekyle. Hvad kan du bygge med en kugle, der har 4 arme?"@da ]
+  ) ;
+  f:tasks (
+    f:molekyler-find-vand
+    f:molekyler-kulstof-mangler
+    f:molekyler-arme-passer
+    f:molekyler-to-kulstof
+    f:molekyler-kvaelstof-brint
+    f:molekyler-braende
+    f:molekyler-tre-kulstof
+    f:molekyler-hvad-er-vand
+    f:molekyler-luftens-kvaelstof
+  ) .
+
+f:molekyler-find-vand a f:SortTask ; f:exercises f:molekyler ;
+  f:prompt "Her er 5 molekyler. Nogle af dem er vand, men de vender hver sin vej. Hvilke er vand?"@da ;
+  f:groups (
+    [ f:label "Vand"@da ; f:cards ( f:molekyle-a f:molekyle-c f:molekyle-e ) ]
+    [ f:label "Ikke vand"@da ; f:cards ( f:molekyle-b f:molekyle-d ) ]
+  ) ;
+  f:hint "Drej molekylet i hovedet. Er der ét iltatom og to brintatomer?"@da ;
+  f:because "A, C og E har ét iltatom og to brintatomer. B har to brintatomer, men også to iltatomer. D har kulstof i midten."@da .
+
+f:molekyler-kulstof-mangler a f:NumberTask ; f:exercises f:molekyler ;
+  f:figure "mol-carbon-one" ;
+  f:prompt "Kulstof har 4 arme. Her holder det i ét brintatom. Hvor mange brintatomer er der plads til endnu?"@da ;
+  f:answer 3 ;
+  f:hint "Den ene arm er i brug. Hvor mange er fri?"@da ;
+  f:because "1 af de 4 arme er i brug, så der er 3 frie arme. Med 4 brintatomer er det metan."@da .
+
+f:molekyler-arme-passer a f:SortTask ; f:exercises f:molekyler ;
+  f:prompt "Brint har 1 arm, ilt har 2, og kulstof har 4. Tæl stregerne ved hvert atom. Hvor passer det?"@da ;
+  f:groups (
+    [ f:label "Passer"@da ; f:cards ( f:molekyle-f f:molekyle-h f:molekyle-i ) ]
+    [ f:label "Passer ikke"@da ; f:cards ( f:molekyle-g f:molekyle-j ) ]
+  ) ;
+  f:hint "Den store sorte er kulstof. Den blågrønne er ilt. To streger mellem to atomer er to arme fra hver."@da ;
+  f:because "I G har ilt 3 streger, men det har kun 2 arme. I J bruger kulstof kun 2 af sine 4 arme. I de andre passer det."@da .
+
+f:molekyler-to-kulstof a f:NumberTask ; f:exercises f:molekyler ;
+  f:figure "mol-carbon-two" ;
+  f:prompt "To kulstofatomer holder i hinanden med én arm hver. Alle andre arme skal holde i brint. Hvor mange brintatomer skal du bruge?"@da ;
+  f:answer 6 ;
+  f:hint "Hvert kulstofatom har 4 arme. Den ene er allerede i brug."@da ;
+  f:because "Hvert kulstofatom har 3 frie arme. 3 og 3 er 6."@da .
+
+f:molekyler-kvaelstof-brint a f:NumberTask ; f:exercises f:molekyler ;
+  f:figure "mol-ammonia" ;
+  f:prompt "Kvælstof har 3 arme, og brint har 1. Du sætter så meget brint på kvælstofatomet, som der er plads til. Hvor mange af de 5 brintatomer er til overs?"@da ;
+  f:answer 2 ;
+  f:hint "Hver arm kan holde i ét brintatom."@da ;
+  f:because "3 brintatomer får en arm, og så er 2 til overs. Molekylet hedder ammoniak og lugter meget stærkt."@da .
+
+f:molekyler-braende a f:NumberTask ; f:exercises f:molekyler ;
+  f:figure "mol-burn-four" ;
+  f:prompt "Her er 4 brintmolekyler og 2 iltmolekyler. De brænder, og alle atomerne bliver til vand. Hvor mange vandmolekyler bliver det?"@da ;
+  f:answer 4 ;
+  f:hint "Tæl atomerne, ikke molekylerne. Hvert vandmolekyle skal have ét iltatom og to brintatomer."@da ;
+  f:because "Der er 4 iltatomer og 8 brintatomer. Det passer lige til 4 vandmolekyler."@da .
+
+f:molekyler-tre-kulstof a f:NumberTask ; f:exercises f:molekyler ;
+  f:figure "mol-carbon-three" ;
+  f:prompt "Nu holder 3 kulstofatomer i hinanden på en række. Alle frie arme skal holde i brint. Hvor mange brintatomer skal du bruge?"@da ;
+  f:answer 8 ;
+  f:hint "Det midterste atom bruger to arme på sine naboer. De to andre bruger kun én."@da ;
+  f:because "Enderne har 3 frie arme hver, og den midterste har 2. Det er 8. Molekylet hedder propan, og det findes i gasflasker til grillen."@da .
+
+f:molekyler-hvad-er-vand a f:SortTask ; f:exercises f:molekyler ;
+  f:prompt "Her er is, et søm, sukker, sne og vanddamp. Hvad er bygget af vandmolekyler?"@da ;
+  f:groups (
+    [ f:label "Vandmolekyler"@da ; f:cards ( f:vand-is f:vand-sne f:vand-damp ) ]
+    [ f:label "Noget andet"@da ; f:cards ( f:ting-soem f:stof-sukker ) ]
+  ) ;
+  f:hint "Hvad bliver til vand, når det smelter eller fortætter?"@da ;
+  f:because "Is, sne og damp er de samme molekyler, tæt på hinanden eller langt fra hinanden. Sømmet er jernatomer. Sukker har sine egne, meget større molekyler."@da .
+
+f:molekyler-luftens-kvaelstof a f:NumberTask ; f:exercises f:molekyler ;
+  f:figure "mol-nitrogen-apart" ;
+  f:prompt "Det meste af luften er kvælstof. To kvælstofatomer holder i hinanden med alle deres arme. Kvælstof har 3 arme. Hvor mange streger skal du tegne mellem dem?"@da ;
+  f:answer 3 ;
+  f:hint "En streg er én arm fra det ene atom, der holder i én arm fra det andet."@da ;
+  f:because "3 arme fra den ene møder 3 arme fra den anden. Det giver 3 streger, og derfor er de meget svære at skille ad."@da .
+
+f:molekyle-a a f:Card ; f:label "A"@da ; f:figure "mol-card-water-1" ; f:source <https://lex.dk/vand> .
+f:molekyle-b a f:Card ; f:label "B"@da ; f:figure "mol-card-peroxide" ; f:source <https://lex.dk/kemi> .
+f:molekyle-c a f:Card ; f:label "C"@da ; f:figure "mol-card-water-2" ; f:source <https://lex.dk/vand> .
+f:molekyle-d a f:Card ; f:label "D"@da ; f:figure "mol-card-co2" ; f:source <https://lex.dk/molekyle> .
+f:molekyle-e a f:Card ; f:label "E"@da ; f:figure "mol-card-water-3" ; f:source <https://lex.dk/vand> .
+f:molekyle-f a f:Card ; f:label "F"@da ; f:figure "mol-card-methane" ; f:source <https://lex.dk/metan> .
+f:molekyle-g a f:Card ; f:label "G"@da ; f:figure "mol-card-too-many" ; f:source <https://lex.dk/kemisk_binding> .
+f:molekyle-h a f:Card ; f:label "H"@da ; f:figure "mol-card-oxygen" ; f:source <https://lex.dk/oxygen> .
+f:molekyle-i a f:Card ; f:label "I"@da ; f:figure "mol-card-hydrogen" ; f:source <https://lex.dk/hydrogen> .
+f:molekyle-j a f:Card ; f:label "J"@da ; f:figure "mol-card-too-few" ; f:source <https://lex.dk/kemisk_binding> .

@@ -1,0 +1,48 @@
+@page "/kort"
+@inherits ProfilePage
+
+@if (HasProfile && goal is not null)
+{
+    <div class="f-app">
+        <header class="f-top">
+            <Trail />
+            <h1 class="question">Vejen til @State.Graph[goal].Label</h1>
+            <ActionButton Icon="goal" Name="Nyt mål" Href="maal" />
+        </header>
+        <main class="app-map"><ConceptMap Concepts="slice" /></main>
+        <StandingOn Concepts="known" />
+    </div>
+}
+
+@code {
+    private const int MaxKnown = 4;
+
+    private string? goal;
+    private IReadOnlyList<string> slice = [];
+    private IReadOnlyList<string> known = [];
+
+    protected override void OnParametersSet()
+    {
+        goal = HasProfile ? State.Progress.Goal : null;
+        if (goal is null)
+        {
+            if (HasProfile)
+            {
+                Navigation.NavigateTo("maal", replace: true);
+            }
+
+            return;
+        }
+
+        // What the child already knew carries the map from below, so the map itself is the way and what the child has laid.
+        slice = MapSlice.TowardsGoal(State.Graph, State.Progress, goal)
+            .Where(c => c == goal || State.Progress.State(c) != ConceptState.Known)
+            .ToList();
+        known = slice.SelectMany(c => State.Graph[c].Requires)
+            .Where(c => State.Progress.State(c) == ConceptState.Known)
+            .Distinct()
+            .OrderByDescending(State.Graph.Depth)
+            .Take(MaxKnown)
+            .ToList();
+    }
+}

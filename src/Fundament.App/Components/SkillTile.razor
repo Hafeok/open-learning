@@ -1,0 +1,55 @@
+@inject AppState State
+
+<button id="@($"trae-{Id}")" class="app-skill f-node--@SubjectColour.Of(concept.Subject) @css" style="@Style"
+        aria-label="@label" aria-pressed="@(IsChosen ? "true" : "false")" @onclick="() => OnClick.InvokeAsync(Id)">
+    <span class="app-skill-tile">
+        <ModulePicture Module="State.ModuleFor(Id)!" />
+        @if (Status == ConceptState.Mastered)
+        {
+            <i class="app-skill-badge is-done"><Icon Name="check" /></i>
+        }
+        else if (isGoal)
+        {
+            <i class="app-skill-badge"><Icon Name="goal" /></i>
+        }
+    </span>
+    @if (laid > 0 && Status != ConceptState.Mastered)
+    {
+        <span class="app-pips">
+            @for (int i = 0; i < Progress.CorrectToMaster; i++)
+            {
+                <i class="@(i < laid ? "is-laid" : "")"></i>
+            }
+        </span>
+    }
+    <b>@concept.Label</b>
+</button>
+
+@code {
+    private Concept concept = null!;
+    private bool isGoal;
+    private int laid;
+    private string css = "";
+    private string label = "";
+
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+    [Parameter, EditorRequired] public ConceptState Status { get; set; }
+    [Parameter] public string? Style { get; set; }
+    [Parameter] public bool IsChosen { get; set; }
+    [Parameter] public EventCallback<string> OnClick { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        concept = State.Graph[Id];
+        isGoal = State.Progress.Goal == Id;
+        laid = State.Progress.CorrectCount(Id);
+        (css, string text) = Status switch
+        {
+            ConceptState.Mastered => ("is-mastered", "mestret"),
+            ConceptState.Known => ("is-known", "kendt"),
+            ConceptState.Open => ("is-open", "åben"),
+            _ => ("is-later", "står på noget nyt"),
+        };
+        label = $"{concept.Label}, {text}{(isGoal ? ", dit mål" : "")}";
+    }
+}

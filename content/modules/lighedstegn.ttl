@@ -1,0 +1,119 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: hver opgave er skrevet om til et regnestykke og prøvet med alle hele tal fra 0 til 1000. Præcis ét tal passer.
+# Teksterne siger regnestykket med ord, så de også virker læst højt. Figuren viser det med tegn.
+
+f:modul-lighedstegn a f:Module ;
+  f:teaches f:lighedstegn ;
+  f:question "Må man skrive et regnestykke baglæns?"@da ;
+  f:steps (
+    [ f:figure "scale-three-four-seven" ;
+      f:text "Her er en vægt. Der ligger {a:3 og 4 klodser} på den ene side og {b:7 klodser} på den anden. Vægten er i balance, for der er lige meget på hver side."@da ]
+    [ f:figure "equals-three-four-seven" ;
+      f:text "Det skriver vi med et lighedstegn. Mange tror, at det betyder: nu kommer svaret. Men det betyder: her er lige meget på hver side."@da ]
+    [ f:figure "equals-turned-around" ;
+      f:text "Derfor må man gerne bytte om på siderne. {b:7} er lig med {a:3 plus 4}. Vægten er stadig i balance."@da ]
+    [ f:figure "equals-sum-on-both-sides" ;
+      f:text "Der må også stå et regnestykke på begge sider. {a:5 plus 3} er 8, og {b:6 plus 2} er også 8. Så er de lig med hinanden."@da ]
+    [ f:figure "not-equal" ;
+      f:text "Her er der 8 på den ene side og kun 7 på den anden. Vægten tipper. Så sætter vi en streg gennem lighedstegnet. Det betyder: ikke lig med."@da ]
+  ) ;
+  f:tasks (
+    f:lighedstegn-byt-side
+    f:lighedstegn-otte-og-fire
+    f:lighedstegn-posen
+    f:lighedstegn-bytte-plads
+    f:lighedstegn-tre-treere
+    f:lighedstegn-laeg-paa
+    f:lighedstegn-en-mindre
+    f:lighedstegn-midt-i
+    f:lighedstegn-naesten-hundrede
+    f:lighedstegn-flyt-klodser
+    f:lighedstegn-fire-tal
+    f:lighedstegn-ti-mindre
+  ) .
+
+f:lighedstegn-byt-side a f:NumberTask ; f:exercises f:lighedstegn ;
+  f:figure "equation-9-6" ;
+  f:prompt "9 er lig med 6 plus et tal. Hvilket tal?"@da ;
+  f:answer 3 ;
+  f:hint "Der skal ligge 9 på begge sider af vægten. Der ligger 6 allerede."@da ;
+  f:because "6 plus 3 er 9. Det er lige meget, hvilken side regnestykket står på."@da .
+
+f:lighedstegn-otte-og-fire a f:NumberTask ; f:exercises f:lighedstegn ;
+  f:figure "equation-8-4-5" ;
+  f:prompt "8 plus 4 er lig med et tal plus 5. Hvilket tal?"@da ;
+  f:answer 7 ;
+  f:hint "Hvor meget ligger der på den første side? Der skal være lige så meget på den anden."@da ;
+  f:because "8 plus 4 er 12, og 7 plus 5 er også 12."@da .
+
+f:lighedstegn-posen a f:NumberTask ; f:exercises f:lighedstegn ;
+  f:figure "scale-5-4-2" ;
+  f:prompt "Vægten er i balance. Hvor mange klodser er der i posen? Posen selv vejer ingenting."@da ;
+  f:answer 7 ;
+  f:hint "Tæl klodserne på den side, hvor der ingen pose er. Der er lige så mange på den anden side."@da ;
+  f:because "5 plus 4 er 9, og 2 plus 7 er også 9."@da .
+
+f:lighedstegn-bytte-plads a f:NumberTask ; f:exercises f:lighedstegn ;
+  f:figure "equation-17-26" ;
+  f:prompt "17 plus 26 er lig med et tal plus 17. Hvilket tal?"@da ;
+  f:answer 26 ;
+  f:hint "Du behøver ikke regne det ud. Hvad er ens på de to sider?"@da ;
+  f:because "Det er de samme to tal på begge sider. De har bare byttet plads."@da .
+
+f:lighedstegn-tre-treere a f:NumberTask ; f:exercises f:lighedstegn ;
+  f:figure "equation-3-3-3-4" ;
+  f:prompt "3 plus 3 plus 3 er lig med 4 plus et tal. Hvilket tal?"@da ;
+  f:answer 5 ;
+  f:hint "Find først ud af, hvor meget der er på siden med de tre tal."@da ;
+  f:because "3 plus 3 plus 3 er 9, og 4 plus 5 er også 9."@da .
+
+f:lighedstegn-laeg-paa a f:NumberTask ; f:exercises f:lighedstegn ;
+  f:figure "scale-tips-12-9" ;
+  f:prompt "Vægten tipper. Der ligger 12 klodser på den tunge side, og 4 og 5 på den lette. Hvor mange klodser skal du lægge på den lette side, så der bliver balance?"@da ;
+  f:answer 3 ;
+  f:hint "Hvor mange ligger der på den lette side nu? Tæl videre, til du når 12."@da ;
+  f:because "4 plus 5 er 9. Med 3 mere er der 12 på begge sider."@da .
+
+f:lighedstegn-en-mindre a f:NumberTask ; f:exercises f:lighedstegn ;
+  f:figure "equation-28-15-27" ;
+  f:prompt "28 plus 15 er lig med 27 plus et tal. Hvilket tal?"@da ;
+  f:answer 16 ;
+  f:hint "Du behøver ikke regne det hele ud. 27 er 1 mindre end 28. Hvad skal der så ske med 15?"@da ;
+  f:because "Der er taget 1 fra 28 og lagt til 15. Så er der stadig lige meget."@da .
+
+f:lighedstegn-midt-i a f:NumberTask ; f:exercises f:lighedstegn ;
+  f:figure "equation-6-6-5" ;
+  f:prompt "6 plus 6 er lig med 5 plus et tal plus 5. Hvilket tal?"@da ;
+  f:answer 2 ;
+  f:hint "Hvor meget er 6 plus 6? Og hvor meget er de to femmere tilsammen?"@da ;
+  f:because "6 plus 6 er 12, og 5 plus 2 plus 5 er også 12."@da .
+
+f:lighedstegn-naesten-hundrede a f:NumberTask ; f:exercises f:lighedstegn ;
+  f:figure "equation-99-57-100" ;
+  f:prompt "99 plus 57 er lig med 100 plus et tal. Hvilket tal?"@da ;
+  f:answer 56 ;
+  f:hint "100 er 1 mere end 99. Hvor kom den ene fra?"@da ;
+  f:because "Der er flyttet 1 fra 57 over til 99. Derfor er det let at se, at det giver 156."@da .
+
+f:lighedstegn-flyt-klodser a f:NumberTask ; f:exercises f:lighedstegn ;
+  f:figure "scale-tips-10-6" ;
+  f:prompt "Der ligger 10 klodser på den tunge side og 6 på den lette. Flyt klodser fra den tunge side over til den lette, til der er balance. Hvor mange skal du flytte?"@da ;
+  f:build "Læg 10 klodser i én bunke og 6 i en anden. Flyt én ad gangen."@da ;
+  f:answer 2 ;
+  f:hint "Når du flytter en klods, bliver den ene side lettere, og den anden bliver tungere på samme tid."@da ;
+  f:because "Så ligger der 8 på hver side. Hver klods, du flytter, gør forskellen 2 mindre."@da .
+
+f:lighedstegn-fire-tal a f:NumberTask ; f:exercises f:lighedstegn ;
+  f:figure "equation-1-2-3-4-5" ;
+  f:prompt "1 plus 2 plus 3 plus 4 er lig med et tal plus 5. Hvilket tal?"@da ;
+  f:answer 5 ;
+  f:hint "Læg de fire tal sammen først."@da ;
+  f:because "De fire tal giver 10, og 5 plus 5 er også 10."@da .
+
+f:lighedstegn-ti-mindre a f:NumberTask ; f:exercises f:lighedstegn ;
+  f:figure "equation-50-38-48" ;
+  f:prompt "50 plus 38 er lig med 48 plus et tal. Hvilket tal?"@da ;
+  f:answer 40 ;
+  f:hint "48 er 2 mindre end 50. Hvad skal der så ske med 38?"@da ;
+  f:because "Der er taget 2 fra 50 og lagt til 38. Det bliver 40."@da .

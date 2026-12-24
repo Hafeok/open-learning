@@ -1,0 +1,270 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+# Reglerne er forklaret i 11-indholdsspecifikation.md.
+# ConceptShape er kopieret fra 01-domaenemodel.md og udvidet med aldersgrænsen (beslutning 33) og de øvrige felter.
+f:ConceptShape a sh:NodeShape ;
+  sh:targetClass f:Concept ;
+  sh:property [ sh:path f:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ] ;
+  sh:property [ sh:path f:subject ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:Subject ] ;
+  sh:property [ sh:path f:strand ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:Strand ] ;
+  sh:property [ sh:path f:stage ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:Stage ] ;
+  sh:property [ sh:path f:goal ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ; sh:pattern "^Jeg kan .*[^.]$" ;
+    sh:message "Et emne skal have ét mål på dansk, der begynder med Jeg kan og ikke slutter med punktum" ] ;
+  sh:property [ sh:path f:requires ; sh:class f:Concept ] ;
+  sh:property [ sh:path f:related ; sh:class f:Concept ] ;
+  sh:property [ sh:path f:combines ; sh:class f:Concept ] ;
+  sh:or ( [ sh:property [ sh:path f:combines ; sh:maxCount 0 ] ] [ sh:property [ sh:path f:combines ; sh:minCount 2 ] ] ) ;
+  sh:message "En kobling sætter mindst to emner sammen" ;
+  sh:property [ sh:path f:gradeBand ; sh:maxCount 1 ; sh:in ( 3 6 9 ) ] ;
+  sh:property [ sh:path f:answerKind ; sh:maxCount 1 ; sh:class f:AnswerKind ] ;
+  sh:property [ sh:path f:minAge ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 18 ] ;
+  sh:sparql [
+    sh:message "Konceptet kræver sig selv, direkte eller indirekte" ;
+    sh:select """
+      SELECT $this WHERE {
+        $this <https://example.org/fundament#requires>+ $this .
+      }""" ] ;
+  sh:sparql [
+    sh:message "Konceptet kræver noget fra et højere trin i samme fag" ;
+    sh:select """
+      PREFIX f: <https://example.org/fundament#>
+      SELECT $this ?value WHERE {
+        $this f:requires ?value ; f:subject ?s ; f:stage/f:order ?a .
+        ?value f:subject ?s ; f:stage/f:order ?b .
+        FILTER (?b > ?a)
+      }""" ] ;
+  sh:sparql [
+    sh:message "Koblingen sætter noget sammen, som ikke ligger under den" ;
+    sh:select """
+      PREFIX f: <https://example.org/fundament#>
+      SELECT $this ?value WHERE {
+        $this f:combines ?value .
+        FILTER NOT EXISTS { $this f:requires+ ?value }
+      }""" ] .
+
+f:ModuleShape a sh:NodeShape ;
+  sh:targetClass f:Module ;
+  sh:property [ sh:path f:teaches ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:Concept ] ;
+  sh:property [ sh:path f:question ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ; sh:pattern "[?]$" ] ;
+  sh:property [ sh:path f:steps ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ( f:steps [ sh:zeroOrMorePath rdf:rest ] rdf:first f:text ) ; sh:minCount 1 ; sh:languageIn ( "da" ) ] ;
+  sh:or (
+    [ sh:property [ sh:path ( f:tasks [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:minCount 8 ] ]
+    [ sh:property [ sh:path f:tasks ; sh:maxCount 0 ] ;
+      sh:property [ sh:path ( f:templates [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:minCount 1 ] ;
+      sh:property [ sh:path ( f:sizes [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:minCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 10 ; sh:maxInclusive 999999 ] ] ) ;
+  sh:message "Et modul skal have mindst 8 opgaver, så man kan fejle og stadig nå 5, eller skabeloner med talstørrelser" ;
+  sh:sparql [
+    sh:message "Opgaven øver et andet koncept end det, modulet underviser i" ;
+    sh:select """
+      PREFIX f: <https://example.org/fundament#>
+      PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+      SELECT $this ?value WHERE {
+        $this f:teaches ?concept ; (f:tasks|f:templates)/rdf:rest*/rdf:first ?value .
+        FILTER NOT EXISTS { ?value f:exercises ?concept }
+      }""" ] .
+
+f:TaskShape a sh:NodeShape ;
+  sh:targetClass f:BuildWordTask, f:SplitWordTask, f:SortTask, f:NumberTask, f:GridTask, f:GearTask, f:MatchWordsTask, f:FillSentencesTask, f:MirrorTask, f:LineTask, f:OrderTask, f:CalculationTemplate ;
+  sh:property [ sh:path f:exercises ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:Concept ] ;
+  sh:property [ sh:path f:prompt ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ] ;
+  sh:property [ sh:path f:hint ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ] ;
+  sh:property [ sh:path f:because ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ] ;
+  sh:property [ sh:path f:figure ; sh:maxCount 1 ] .
+
+f:WordTaskShape a sh:NodeShape ;
+  sh:targetClass f:BuildWordTask, f:SplitWordTask ;
+  sh:property [ sh:path f:word ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ( f:parts [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:minCount 2 ] .
+
+f:BuildWordTaskShape a sh:NodeShape ;
+  sh:targetClass f:BuildWordTask ;
+  sh:property [
+    sh:path ( f:distractors [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+    sh:minCount 1 ;
+    sh:message "Der skal være mindst én brik for meget, så svaret ikke findes ved udelukkelse" ] .
+
+f:NumberTaskShape a sh:NodeShape ;
+  sh:targetClass f:NumberTask ;
+  sh:property [ sh:path f:answer ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 999999999 ] ;
+  sh:property [ sh:path f:build ; sh:maxCount 1 ] .
+
+# Et stykke i krøllet parentes er ét tal for barnet. Facit regnes ud af calculation.
+f:CalculationTemplateShape a sh:NodeShape ;
+  sh:targetClass f:CalculationTemplate ;
+  sh:property [ sh:path f:calculation ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ( f:numbers [ sh:zeroOrMorePath rdf:rest ] rdf:first f:letter ) ; sh:pattern "^[a-z]$" ] ;
+  sh:property [ sh:path ( f:numbers [ sh:zeroOrMorePath rdf:rest ] rdf:first f:from ) ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
+  sh:property [ sh:path ( f:numbers [ sh:zeroOrMorePath rdf:rest ] rdf:first f:to ) ; sh:datatype xsd:integer ; sh:minInclusive 1 ] .
+
+f:GridTaskShape a sh:NodeShape ;
+  sh:targetClass f:GridTask ;
+  sh:property [ sh:path f:cells ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 2 ; sh:maxInclusive 24 ] .
+
+# Hver streg er et sted, han kan vælge. Testene kontrollerer, at facit har en streg, og at tallet ikke står der i forvejen.
+f:LineTaskShape a sh:NodeShape ;
+  sh:targetClass f:LineTask ;
+  sh:property [ sh:path f:answer ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
+  sh:property [ sh:path f:from ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
+  sh:property [ sh:path f:to ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
+  sh:property [ sh:path f:step ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
+  sh:property [ sh:path f:marks ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ( f:marks [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:minCount 2 ; sh:datatype xsd:integer ] .
+
+f:OrderTaskShape a sh:NodeShape ;
+  sh:targetClass f:OrderTask ;
+  sh:property [ sh:path f:order ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [
+    sh:path ( f:order [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+    sh:minCount 4 ;
+    sh:maxCount 6 ;
+    sh:message "Der skal være 4 til 6 forskellige brikker, så rækkefølgen ikke kan gættes" ] .
+
+f:GearTaskShape a sh:NodeShape ;
+  sh:targetClass f:GearTask ;
+  sh:property [ sh:path f:teeth ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ( f:teeth [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:datatype xsd:integer ; sh:minInclusive 6 ; sh:maxInclusive 24 ] .
+
+# Facit regnes ud af figuren.
+f:MirrorTaskShape a sh:NodeShape ;
+  sh:targetClass f:MirrorTask ;
+  sh:property [ sh:path f:cells ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ( f:cells [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:minCount 1 ; sh:pattern "^[.#]{1,6}$" ] ;
+  sh:property [ sh:path f:side ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "right" "left" "down" "up" ) ] .
+
+f:SortTaskShape a sh:NodeShape ;
+  sh:targetClass f:SortTask ;
+  sh:property [ sh:path ( f:groups [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:minCount 2 ; sh:maxCount 3 ] ;
+  sh:property [ sh:path ( f:groups [ sh:zeroOrMorePath rdf:rest ] rdf:first f:label ) ; sh:minCount 2 ] ;
+  sh:property [
+    sh:path ( f:groups [ sh:zeroOrMorePath rdf:rest ] rdf:first f:cards [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+    sh:class f:Card ;
+    sh:minCount 4 ;
+    sh:message "Der skal være mindst 4 forskellige kort, så man ikke kan gætte sig frem" ] .
+
+f:MatchWordsTaskShape a sh:NodeShape ;
+  sh:targetClass f:MatchWordsTask ;
+  sh:property [ sh:path ( f:pictures [ sh:zeroOrMorePath rdf:rest ] rdf:first f:word ) ; sh:minCount 4 ; sh:message "Der skal være mindst 4 forskellige ord, så man ikke kan gætte sig frem" ] ;
+  sh:property [ sh:path ( f:pictures [ sh:zeroOrMorePath rdf:rest ] rdf:first f:figure ) ; sh:minCount 4 ] ;
+  sh:property [
+    sh:path ( f:distractors [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+    sh:minCount 1 ;
+    sh:message "Der skal være mindst ét ord for meget, så det sidste ikke findes ved udelukkelse" ] .
+
+f:FillSentencesTaskShape a sh:NodeShape ;
+  sh:targetClass f:FillSentencesTask ;
+  sh:property [ sh:path ( f:sentences [ sh:zeroOrMorePath rdf:rest ] rdf:first f:word ) ; sh:minCount 3 ; sh:message "Der skal være mindst 3 forskellige ord, så man ikke kan gætte sig frem" ] ;
+  sh:property [ sh:path ( f:sentences [ sh:zeroOrMorePath rdf:rest ] rdf:first f:text ) ; sh:minCount 3 ; sh:pattern "^[^_]+_[^_]+$" ; sh:message "En sætning skal have ét hul, _, og ord eller tegn på begge sider af det" ] ;
+  sh:property [ sh:path ( f:sentences [ sh:zeroOrMorePath rdf:rest ] rdf:first f:figure ) ; sh:minCount 1 ] ;
+  sh:property [
+    sh:path ( f:distractors [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+    sh:minCount 2 ;
+    sh:message "Der skal være mindst 2 ord for meget, så de sidste ikke findes ved udelukkelse" ] .
+
+# Hvad et kort er for noget, kan ikke beregnes. Derfor skal det have en kilde.
+f:CardShape a sh:NodeShape ;
+  sh:targetClass f:Card ;
+  sh:property [ sh:path f:label ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:figure ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path f:source ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "Et kort skal have en kilde" ] .
+
+# De felter, hver slags kender. Ellers ville en slåfejl gå stille igennem: med f:minAgee i stedet for f:minAge
+# blev et tungt emne vist for alle.
+
+f:ConceptFields a sh:NodeShape ;
+  sh:targetClass f:Concept ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:label f:subject f:strand f:stage f:goal f:requires f:related f:combines f:gradeBand f:minAge f:answerKind ) .
+
+f:SubjectFields a sh:NodeShape ;
+  sh:targetClass f:Subject ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:label f:order f:family ) .
+
+f:StageFields a sh:NodeShape ;
+  sh:targetClass f:Stage ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:label f:order ) .
+
+f:StrandFields a sh:NodeShape ;
+  sh:targetClass f:Strand ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:label f:order f:isGround ) .
+
+f:ModuleFields a sh:NodeShape ;
+  sh:targetClass f:Module ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:teaches f:question f:steps f:tasks f:templates f:sizes ) .
+
+f:CardFields a sh:NodeShape ;
+  sh:targetClass f:Card ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:label f:figure f:source ) .
+
+f:BuildWordTaskFields a sh:NodeShape ;
+  sh:targetClass f:BuildWordTask ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:word f:parts f:distractors ) .
+
+f:SplitWordTaskFields a sh:NodeShape ;
+  sh:targetClass f:SplitWordTask ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:word f:parts ) .
+
+f:NumberTaskFields a sh:NodeShape ;
+  sh:targetClass f:NumberTask ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:answer f:build ) .
+
+f:GridTaskFields a sh:NodeShape ;
+  sh:targetClass f:GridTask ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:cells ) .
+
+f:LineTaskFields a sh:NodeShape ;
+  sh:targetClass f:LineTask ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:answer f:from f:to f:step f:marks ) .
+
+f:OrderTaskFields a sh:NodeShape ;
+  sh:targetClass f:OrderTask ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:order ) .
+
+f:GearTaskFields a sh:NodeShape ;
+  sh:targetClass f:GearTask ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:teeth ) .
+
+f:MirrorTaskFields a sh:NodeShape ;
+  sh:targetClass f:MirrorTask ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:cells f:side ) .
+
+f:SortTaskFields a sh:NodeShape ;
+  sh:targetClass f:SortTask ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:groups ) .
+
+f:MatchWordsTaskFields a sh:NodeShape ;
+  sh:targetClass f:MatchWordsTask ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:pictures f:distractors ) .
+
+f:FillSentencesTaskFields a sh:NodeShape ;
+  sh:targetClass f:FillSentencesTask ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:sentences f:distractors ) .
+
+f:CalculationTemplateFields a sh:NodeShape ;
+  sh:targetClass f:CalculationTemplate ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:calculation f:numbers ) .
+
+f:StepFields a sh:NodeShape ;
+  sh:targetClass f:Module ;
+  sh:property [ sh:path ( f:steps [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:node [ sh:closed true ; sh:ignoredProperties ( f:text f:figure f:cells f:side ) ] ;
+    sh:message "Et trin har kun text og enten figure eller cells og side" ] .
