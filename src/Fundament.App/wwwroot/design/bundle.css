@@ -28,12 +28,14 @@ button{font:inherit;color:inherit}
 .f-btn--icon.f-btn--main{min-width:calc(var(--target)*1.6)}
 
 /* ConceptNode */
-.f-node{--c:var(--math);--e:var(--math-edge);--t:var(--math-tint);--on:var(--on-subject);--r:var(--radius-block);
+.f-node{--r:var(--radius-block);
   min-height:var(--target);padding:8px 16px 8px 12px;display:inline-flex;align-items:center;gap:10px;text-align:left;border:3px solid var(--e);border-radius:var(--r);background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation}
-.f-node--language{--c:var(--language);--e:var(--language-edge);--t:var(--language-tint);--r:var(--radius-round)}
-.f-node--physics{--c:var(--physics);--e:var(--physics-edge);--t:var(--physics-tint);--on:var(--ink);--r:var(--radius-soft) var(--radius-block) var(--radius-soft) var(--radius-block)}
-.f-node--society{--c:var(--society);--e:var(--society-edge);--t:var(--society-tint);--r:var(--radius-soft) var(--radius-soft) var(--radius-block) var(--radius-block)}
-.f-node--craft{--c:var(--craft);--e:var(--craft-edge);--t:var(--craft-tint);--r:var(--radius-block) var(--radius-block) var(--radius-soft) var(--radius-soft)}
+/* The family gives the shape, and the subject gives the colours: .theme-* in tokens.css. */
+.shape-family-matematik{--r:var(--radius-block)}
+.shape-family-sprog{--r:var(--radius-round)}
+.shape-family-natur{--r:var(--radius-soft) var(--radius-block) var(--radius-soft) var(--radius-block)}
+.shape-family-mennesker{--r:var(--radius-soft) var(--radius-soft) var(--radius-block) var(--radius-block)}
+.shape-family-haender{--r:var(--radius-block) var(--radius-block) var(--radius-soft) var(--radius-soft)}
 .f-node svg{width:30px;height:30px;flex:none;color:var(--e)}
 .f-node.is-known{background:var(--t);border-color:var(--t)}
 .f-node.is-mastered{background:var(--c);border-color:var(--c);color:var(--on)}
@@ -67,7 +69,7 @@ button{font:inherit;color:inherit}
 .f-world section{display:grid;gap:var(--space-2)}
 .f-world h3,.f-near h3{margin:0}
 .f-world .f-node{width:100%}
-.f-subject{padding:var(--space-3);--c:var(--math);--e:var(--math-edge);--t:var(--math-tint)}
+.f-subject{padding:var(--space-3)}
 .f-strata{display:grid;grid-template-columns:150px repeat(var(--cols),minmax(0,1fr));gap:6px;margin-top:var(--space-2);align-items:center}
 .f-strata>.label{text-align:center}
 .f-strata>.f-stage{text-align:left}

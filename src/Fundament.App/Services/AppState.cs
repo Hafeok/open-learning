@@ -229,6 +229,10 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
         return graph;
     }
 
+    /// <summary>The subject a look-up such as the tree of the animals belongs to: the one most of the concepts that lead to it are in.</summary>
+    public Subject? SubjectOf(IEnumerable<string> concepts) =>
+        concepts.Where(Graph.Contains).CountBy(c => Graph[c].Subject).OrderByDescending(s => s.Value).ThenBy(s => s.Key.Order).FirstOrDefault().Key;
+
     public Module? ModuleFor(string concept) => Graph.Contains(concept) ? Package.ModuleFor(concept) : null;
 
     /// <summary>What the chosen profile last chose to answer with. The child's choice, never the platform's.</summary>

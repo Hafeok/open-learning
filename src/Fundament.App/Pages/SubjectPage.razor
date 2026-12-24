@@ -3,10 +3,10 @@
 
 @if (HasProfile && subject is not null)
 {
-    <div class="f-app">
+    <div class="f-app @SubjectTheme.Screen(subject)">
         <header class="f-top">
             <Trail><ActionButton Icon="whole" Name="Alle fag" Href="fag" /></Trail>
-            <h1 class="title">@(strand?.Label ?? subject.Label)</h1>
+            <h1 class="title f-node is-place app-here @SubjectTheme.Of(subject)"><Icon Name="@subject.Id" /><span>@(strand?.Label ?? subject.Label)</span></h1>
             <ActionButton Icon="map" Name="Hele kortet" Href="@($"fag/{Id}/kort{(strand is null ? "" : $"?spor={strand.Id}")}")" />
         </header>
         <main class="app-shelves">

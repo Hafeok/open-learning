@@ -142,7 +142,6 @@ input.f-answer{width:320px;text-align:center;color:var(--ink)}
 .app-subjects .f-node svg{width:36px;height:36px}
 .app-worlds .f-door{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:var(--space-1) var(--space-3)}
 .app-modules{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:var(--space-2)}
-.app-module.f-node--math{--e:var(--math-edge);--t:var(--math-tint)}
 .app-module{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--space-2);padding:var(--space-2);border:3px solid var(--e);border-radius:var(--radius-soft);background:var(--surface)}
 .app-module>a{display:grid;gap:var(--space-1);color:var(--ink);text-decoration:none}
 .app-module>a::after{content:"";position:absolute;inset:0;border-radius:inherit}
@@ -150,6 +149,7 @@ input.f-answer{width:320px;text-align:center;color:var(--ink)}
 .app-module:has(>a:focus-visible){outline:4px solid var(--ink);outline-offset:3px}
 .app-module>a>.read-medium{font-weight:700;line-height:30px}
 .app-module>a>.label{color:var(--e)}
+.app-module>a>.label svg{width:26px;height:26px;margin-right:6px;vertical-align:-6px}
 .app-module>.f-pic{height:150px}
 .app-module>.f-pic svg{width:100%;height:100%}
 .app-module>.f-btn,.app-goal>.f-btn{--target:72px}
@@ -228,6 +228,25 @@ input.f-answer{width:320px;text-align:center;color:var(--ink)}
 
 /* The ground lies under all the subjects on the world page */
 .app-ground{width:auto;margin:0 12px 12px;justify-content:center}
+
+/* Where the child is: a screen of a subject has its colours at the top, and its sign in full colour.
+   The working area stays white, because the colours in a figure mean something else. */
+.app-in-subject>header,.app-in-subject>.f-near>header{background:var(--t);box-shadow:inset 0 8px var(--c)}
+.app-in-subject>.f-near>header{padding-top:20px}
+@media(max-height:820px){.f-screen.app-in-subject>header,.app-elements.app-in-subject>header{box-shadow:inset 0 5px var(--c)}}
+.f-app.app-in-subject:has(.app-modules){background:var(--t)}
+.app-here{cursor:default}
+.app-here.f-node svg{width:40px;height:40px}
+.app-chosen{border-top:8px solid var(--c)}
+.app-ladder h2{padding-top:var(--space-1);border-top:8px solid var(--c)}
+.app-ladder h2 svg{color:var(--e)}
+/* A subject on the drawing board keeps its colours, but only the light one. */
+.f-world .f-node.is-unbuilt{background:var(--t);color:var(--ink)}
+.f-world .f-node.is-unbuilt svg{color:var(--e)}
+.f-world .f-node{position:relative}
+@media(max-width:900px){.f-app .f-world section{grid-template-columns:minmax(0,1fr)}.f-app .f-world .f-node{gap:4px;padding-inline:7px 4px}.f-world .f-node>svg{width:22px;height:22px}}
+.f-node .app-draft{position:absolute;right:8px;top:5px;line-height:0}
+.f-node .app-draft svg{width:16px;height:16px}
 
 /* The size of the numbers. The text keeps its width, so the buttons stay under the finger. */
 .app-size{flex-wrap:nowrap;gap:var(--space-1)}
@@ -464,9 +483,8 @@ html{zoom:var(--zoom)}
 .app-skill-tile{position:relative;width:88px;height:88px;display:grid;place-items:center;box-sizing:border-box;border:5px solid var(--c);border-radius:var(--r,var(--radius-block));background:var(--t)}
 .app-skill .f-pic{width:62px;height:62px}
 .app-skill .f-pic svg{width:100%;height:100%;color:var(--e)}
-.app-skill.f-node--math{--c:var(--math);--e:var(--math-edge);--t:var(--math-tint)}
 .app-skill:is(.is-mastered,.is-known) .app-skill-tile{box-shadow:0 0 0 3px #fff}
-.app-skill.is-open .app-skill-tile{background:#fff;border-color:var(--spoken);box-shadow:0 0 22px 7px color-mix(in srgb,var(--spoken) 65%,transparent)}
+.app-skill.is-open .app-skill-tile{background:var(--t);border-color:var(--spoken);box-shadow:0 0 22px 7px color-mix(in srgb,var(--spoken) 65%,transparent)}
 .app-skill.is-later .app-skill-tile{background:#4a3b56;border:3px dashed #8c7f99}
 .app-skill.is-later .f-pic{filter:grayscale(1) brightness(1.8);opacity:.65}
 .app-skill.is-later>b{color:#c9bfd3;font-weight:400}

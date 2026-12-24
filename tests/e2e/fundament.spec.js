@@ -1084,3 +1084,25 @@ test('a mouse drags the tree without choosing what it lets go over', async ({ pa
     expect(await canvas.evaluate(c => c.scrollLeft)).toBe(before + 100);
     await expect(page.locator('#trae-taelle')).toHaveAttribute('aria-pressed', 'true');
 });
+
+test('every screen of a subject has the colours of the subject', async ({ page }) => {
+    await chooseProfile(page);
+    const expectColours = screen => expect(page.locator(`${screen}.app-in-subject`)).toHaveClass(/\btheme-Sprog\b/);
+    await page.locator('a[href="fag/Sprog"]').click();
+    await expectColours('.f-app');
+    await expect(page.getByRole('heading', { level: 1 }).locator('svg')).toBeVisible(); // The colour never stands alone.
+    await page.getByRole('link', { name: 'Hele kortet' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hele kortet');
+    await expectColours('.f-app');
+    await page.getByRole('link', { name: /^Sammensatte ord/ }).click();
+    await expectColours('.f-app');
+    await page.getByRole('link', { name: 'Gå i gang' }).click();
+    await expectColours('.f-screen');
+
+    await page.getByRole('link', { name: 'Hjem' }).click();
+    await page.locator('a[href="fag"]').click();
+    await expect(page.locator('.f-world .f-node').first()).toBeVisible();
+    const colours = await page.locator('.f-world .f-node').evaluateAll(all => all.map(e => getComputedStyle(e).getPropertyValue('--c').trim()));
+    expect(colours.length).toBeGreaterThan(15);
+    expect(new Set(colours).size).toBe(colours.length);
+});

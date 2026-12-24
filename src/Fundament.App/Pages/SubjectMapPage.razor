@@ -3,13 +3,12 @@
 
 @if (HasProfile && subject is not null)
 {
-    string colour = SubjectColour.Of(subject);
-    <div class="f-app">
+    <div class="f-app @SubjectTheme.Screen(subject)">
         <header class="f-top">
             <Trail Subject="subject" />
             <h1 class="title">Hele kortet</h1>
         </header>
-        <main class="f-subject" style="@($"--c:var(--{colour});--e:var(--{colour}-edge);--t:var(--{colour}-tint)")">
+        <main class="f-subject">
             <div class="f-strata" style="--cols:@strands.Count">
                 @if (strands.Count > 1)
                 {

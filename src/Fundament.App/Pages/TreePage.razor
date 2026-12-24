@@ -4,9 +4,9 @@
 @if (HasProfile && here is not null)
 {
     <AnimalFigures />
-    <div class="f-app">
+    <div class="f-app @SubjectTheme.Screen(Subject)">
         <header class="f-top label">
-            <Trail><ActionButton Icon="animals" Name="Alle dyr" Href="dyr" /></Trail>
+            <Trail Subject="Subject"><ActionButton Icon="animals" Name="Alle dyr" Href="dyr" /></Trail>
         </header>
         <main class="app-tree">
             <section class="app-trunk" aria-label="Her er du">
@@ -93,6 +93,8 @@ else if (HasProfile && isRead)
 }
 
 @code {
+    private Subject? Subject => State.SubjectOf(State.Tree!.Concepts);
+
     private const int Page = 40;
     private const int MaxRoots = 3;
     private const int MaxInside = 4;

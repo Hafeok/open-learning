@@ -5,9 +5,9 @@
 @if (HasProfile && State.Tree is { } tree)
 {
     <AnimalFigures />
-    <div class="f-app">
+    <div class="f-app @SubjectTheme.Screen(Subject)">
         <header class="f-top label">
-            <Trail />
+            <Trail Subject="Subject" />
             <label class="app-search">
                 <span>Find et dyr</span>
                 <input type="search" autocomplete="off" spellcheck="false" @bind="text" @bind:event="oninput" />
@@ -65,6 +65,8 @@ else if (HasProfile)
 }
 
 @code {
+    private Subject? Subject => State.SubjectOf(State.Tree!.Concepts);
+
     private const int MaxFound = 24;
 
     private IReadOnlyList<Shelf> shelves = [];
