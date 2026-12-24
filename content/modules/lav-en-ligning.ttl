@@ -1,0 +1,139 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kobling: ligninger, regnearternes rækkefølge og at dele i bidder.
+# Kontrol af facit: alle svar er regnet efter i et særskilt script, som sætter svaret ind i hver ligning.
+
+f:modul-lav-en-ligning a f:Module ;
+  f:teaches f:lav-en-ligning ;
+  f:question "Hvordan kan man lave et regnestykke, hvor man altid kender svaret på forhånd?"@da ;
+  f:steps (
+    [ f:figure "build-choose" ;
+      f:text "Den, der løser en ligning, leder efter x. Den, der laver den, vælger x først. Vi vælger, at {a:x er 7}. Det er hemmeligt."@da ]
+    [ f:figure "build-times" ;
+      f:text "Gør noget ved {a:x}, og gør det samme ved {b:7}. Vi ganger med 3. Så er 3 gange x lig med 21."@da ]
+    [ f:figure "build-plus" ;
+      f:text "Læg så 5 til på begge sider. 3 gange x plus 5 er 26. Nu er ligningen færdig. Vis kun den sidste linje til en ven."@da ]
+    [ f:figure "build-undo" ;
+      f:text "Din ven skal gå baglæns. Det, du gjorde til sidst, skal væk først. Det er ligesom med sokker og sko. Sokkerne kommer på først, men skoene skal af først."@da ]
+    [ f:figure "build-order" ;
+      f:text "Rækkefølgen betyder noget. {a:Gang med 3, og læg 5 til}: Det er 26. {b:Læg 5 til, og gang med 3}: Det er 36. Til den sidste skal man skrive med parenteser. Dem lærer du senere."@da ]
+    [ f:figure "build-chunks" ;
+      f:text "Store tal gør ligningen sværere, men ikke umulig. 6 gange x er 138. Del 138 i {a:120} og {b:18}. Delt med 6 er de 20 og 3. Så er x 23."@da ]
+    [ f:figure "build-divide" ;
+      f:text "Vil du dele x, så vælg et x, der går op. 84 delt med 4 er 21. Læg 9 til. Nu siger ligningen, at x delt med 4 plus 9 er 30."@da ]
+    [ f:figure "build-both" ;
+      f:text "Du må også lægge {a:x} til på begge sider. Så står der x to steder. Ligningen ser meget sværere ud, men svaret er det samme. Løseren tager bare et x væk igen."@da ]
+    [ f:figure "build-trick" ;
+      f:text "Her er et trick. Tænk på et tal. Læg det samme tal til, så du har {a:to ens poser}. Læg {b:10} til. Tag det halve af det hele."@da ]
+    [ f:figure "build-trick-why" ;
+      f:text "Nu har du {a:én pose} og {b:5}. Tag det tal væk, du tænkte på. Så er der altid 5 tilbage. Det er lige meget, hvad der var i posen."@da ]
+    [ f:figure "build-none" ;
+      f:text "Pas på, hvad du bygger. x plus 3 kan aldrig være lig med x plus 5. Den ligning har ingen løsning. Men x plus 3 er altid lig med 3 plus x. Der passer alle tal."@da ]
+  ) ;
+  f:tasks (
+    f:lav-en-ligning-byg-4-3
+    f:lav-en-ligning-byg-delt
+    f:lav-en-ligning-loes-37
+    f:lav-en-ligning-loes-161
+    f:lav-en-ligning-manglende-tal
+    f:lav-en-ligning-plus-foerst
+    f:lav-en-ligning-loes-300
+    f:lav-en-ligning-fortryd
+    f:lav-en-ligning-fortryd-tal
+    f:lav-en-ligning-begge-sider
+    f:lav-en-ligning-trick-16
+    f:lav-en-ligning-trick-20
+    f:lav-en-ligning-delt-med-6
+    f:lav-en-ligning-alder
+    f:lav-en-ligning-tre-paa-stribe
+  ) .
+
+f:lav-en-ligning-byg-4-3 a f:NumberTask ; f:exercises f:lav-en-ligning ;
+  f:prompt "Du vælger, at x er 8. Din ligning begynder med 4 gange x plus 3. Hvad skal den være lig med?"@da ;
+  f:answer 35 ;
+  f:hint "Sæt 8 ind i stedet for x. Gang først."@da ;
+  f:because "4 gange 8 er 32. 32 plus 3 er 35."@da .
+
+f:lav-en-ligning-byg-delt a f:NumberTask ; f:exercises f:lav-en-ligning ;
+  f:prompt "Du vælger, at x er 12. Din ligning begynder med x delt med 3 plus 9. Hvad skal den være lig med?"@da ;
+  f:answer 13 ;
+  f:hint "Sæt 12 ind i stedet for x. Hvad kommer først, dele eller plus?"@da ;
+  f:because "12 delt med 3 er 4. 4 plus 9 er 13."@da .
+
+f:lav-en-ligning-loes-37 a f:NumberTask ; f:exercises f:lav-en-ligning ;
+  f:prompt "4 gange x plus 5 er 37. Hvad er x?"@da ;
+  f:answer 8 ;
+  f:hint "5 blev lagt til som det sidste. Tag det væk først."@da ;
+  f:because "37 minus 5 er 32. 32 delt med 4 er 8."@da .
+
+f:lav-en-ligning-loes-161 a f:NumberTask ; f:exercises f:lav-en-ligning ;
+  f:prompt "7 gange x er 161. Hvad er x?"@da ;
+  f:answer 23 ;
+  f:hint "Del 161 i 140 og resten."@da ;
+  f:because "140 delt med 7 er 20, og 21 delt med 7 er 3. x er 23."@da .
+
+f:lav-en-ligning-manglende-tal a f:NumberTask ; f:exercises f:lav-en-ligning ;
+  f:prompt "Svaret skal være 9. Du har skrevet 6 gange x minus et tal er 50. Hvilket tal skal du trække fra?"@da ;
+  f:answer 4 ;
+  f:hint "Hvad er 6 gange 9?"@da ;
+  f:because "6 gange 9 er 54. Der skal trækkes 4 fra, så der er 50."@da .
+
+f:lav-en-ligning-plus-foerst a f:NumberTask ; f:exercises f:lav-en-ligning ;
+  f:prompt "2 plus 3 gange x er 50. Hvad er x?"@da ;
+  f:answer 16 ;
+  f:hint "Gange blev regnet først, selv om det står sidst. Hvad skal så væk først?"@da ;
+  f:because "50 minus 2 er 48. 48 delt med 3 er 16."@da .
+
+f:lav-en-ligning-loes-300 a f:NumberTask ; f:exercises f:lav-en-ligning ;
+  f:prompt "5 gange x minus 20 er 300. Hvad er x?"@da ;
+  f:answer 64 ;
+  f:hint "Læg 20 til på begge sider. Del så i bidder."@da ;
+  f:because "5 gange x er 320. 300 delt med 5 er 60, og 20 delt med 5 er 4. x er 64."@da .
+
+f:lav-en-ligning-fortryd a f:OrderTask ; f:exercises f:lav-en-ligning ;
+  f:prompt "Et tal bliver ganget med 5. Så bliver der lagt 8 til. Så bliver det delt med 2, og til sidst bliver der trukket 1 fra. Læg skridtene tilbage i rækkefølge."@da ;
+  f:order ( "læg 1 til" "gang med 2" "træk 8 fra" "del med 5" ) ;
+  f:hint "Begynd med at fortryde det, der skete til sidst."@da ;
+  f:because "Det sidste skal væk først. Hvert skridt er det modsatte af det, der blev gjort."@da .
+
+f:lav-en-ligning-fortryd-tal a f:NumberTask ; f:exercises f:lav-en-ligning ;
+  f:prompt "Et tal bliver ganget med 5. Så bliver der lagt 8 til. Så bliver det delt med 2, og til sidst bliver der trukket 1 fra. Nu er det 13. Hvad var tallet?"@da ;
+  f:answer 4 ;
+  f:hint "Gå baglæns ét skridt ad gangen. Hvad var det, før der blev trukket 1 fra?"@da ;
+  f:because "13 bliver til 14, så 28, så 20 og så 4."@da .
+
+f:lav-en-ligning-begge-sider a f:NumberTask ; f:exercises f:lav-en-ligning ;
+  f:prompt "5 gange x plus 2 er lig med 3 gange x plus 20. Hvad er x?"@da ;
+  f:answer 9 ;
+  f:hint "Tag 3 poser væk på begge sider."@da ;
+  f:because "2 gange x plus 2 er 20. 2 gange x er 18, og x er 9."@da .
+
+f:lav-en-ligning-trick-16 a f:NumberTask ; f:exercises f:lav-en-ligning ;
+  f:prompt "Tænk på et tal. Læg det samme tal til. Læg så 16 til. Tag det halve, og træk det tal fra, du tænkte på. Hvad ender alle på?"@da ;
+  f:answer 8 ;
+  f:hint "Tegn tallet som en pose. Hvor mange løse klodser er der, når du har taget det halve?"@da ;
+  f:because "To poser og 16 bliver til én pose og 8. Posen går væk, og der er 8."@da .
+
+f:lav-en-ligning-trick-20 a f:NumberTask ; f:exercises f:lav-en-ligning ;
+  f:prompt "Du vil lave dit eget trick, der altid ender på 20. Folk lægger deres tal til sig selv. Så lægger de noget til, tager det halve og trækker deres tal fra. Hvor meget skal de lægge til?"@da ;
+  f:answer 40 ;
+  f:hint "Hvad bliver der af de løse klodser, når man tager det halve?"@da ;
+  f:because "Det halve skal være 20. Så skal der lægges 40 til."@da .
+
+f:lav-en-ligning-delt-med-6 a f:NumberTask ; f:exercises f:lav-en-ligning ;
+  f:prompt "x delt med 6 minus 5 er 12. Hvad er x?"@da ;
+  f:answer 102 ;
+  f:hint "5 blev trukket fra til sidst. Hvad var x delt med 6?"@da ;
+  f:because "12 plus 5 er 17. 17 gange 6 er 102."@da .
+
+f:lav-en-ligning-alder a f:NumberTask ; f:exercises f:lav-en-ligning ;
+  f:prompt "Om 12 år er en pige 3 gange så gammel, som hun er nu. Hvor gammel er hun nu?"@da ;
+  f:answer 6 ;
+  f:hint "Kald hendes alder x. Så er x plus 12 lig med 3 gange x."@da ;
+  f:because "Tag et x væk på begge sider. 12 er lig med 2 gange x, så x er 6."@da .
+
+f:lav-en-ligning-tre-paa-stribe a f:NumberTask ; f:exercises f:lav-en-ligning ;
+  f:prompt "Tre tal kommer lige efter hinanden, ligesom 4, 5 og 6. Tilsammen er de 72. Hvad er det mindste?"@da ;
+  f:answer 23 ;
+  f:hint "Kald det mindste x. Hvor meget større er de to andre tilsammen?"@da ;
+  f:because "De to andre er 1 og 2 større. 3 gange x plus 3 er 72. 3 gange x er 69, og x er 23."@da .

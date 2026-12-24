@@ -239,7 +239,7 @@ Hele modulet ligger i `content/modules/tandhjul.ttl`. Brug det som forlæg.
 | M1 | Et emne har højst ét modul, og et modul har ét emne. Modulet hedder `modul-<emnets id>` | Antal: Test. Navn: Læs |
 | M2 | Spørgsmålet er et, barnet selv kunne stille, og forklaringen svarer på det | Læs. Testen ser kun spørgsmålstegnet |
 | M3 | Der er mindst 3 trin og ingen øvre grænse. Emnet bestemmer antallet (D1). Hvert trin har én tanke og højst 5 sætninger. Er der mere at sige, så lav et trin til | Læs |
-| M4 | Mindst 8 opgaver, så barnet kan fejle og stadig nå 5. Ingen øvre grænse: der er opgaver til hver del af forklaringen | Mindst 8: Test |
+| M4 | Mindst 8 opgaver, så barnet kan fejle og stadig nå 5. Ingen øvre grænse: der er opgaver til hver del af forklaringen. Har modulet både opgaver med tal (`NumberTask`) og med figur (`GearTask`, `GridTask`, `LineTask`, `MirrorTask`), ser barnet kun den form, det har valgt. Så skal det kunne nå 8 i hver | Mindst 8: Test |
 | M5 | Alt, modulet bruger, står i emnets fundament eller bliver forklaret i modulet, før det bruges. Regning skal altid stå i fundamentet. Mangler der en hel evne, så foreslå et nyt krav i grafen. Skær aldrig detaljen væk af den grund | Regning mellem to tal: Test. Resten: Læs |
 | M6 | De første opgaver ligger tæt på forklaringen. De sidste kræver, at tanken bruges på noget nyt | Læs |
 | M7 | Mindst to former, når emnet tillader det, og helst én, hvor barnet bygger, drejer eller forudsiger | Læs |

@@ -22,11 +22,10 @@ public class ContentGraphTests
     private static readonly string[] KnownArithmetic = [];
 
     /// <summary>Maths the child can learn, but not yet put together with the rest. The next combination is chosen here.</summary>
-    private static readonly string[] KnownUncombined =
-    [
-        "dele-i-bidder", "forhold", "googol", "laengde", "lighedstegn", "ligninger", "praefikser",
-        "regneraekkefoelge", "rest", "sortere-data", "spejling", "tallinje", "talnavne", "tid", "ubekendte", "vaegt",
-    ];
+    private static readonly string[] KnownUncombined = [];
+
+    /// <summary>Modules where one of the two forms has fewer tasks than a module must have.</summary>
+    private static readonly string[] KnownThinForms = ["tandhjul has 5 tasks for Figure"];
 
     private static readonly RdfGraph Rdf = RdfGraph.Parse(string.Join('\n', ContentFiles.Turtle));
     private static readonly ConceptGraph Graph = ContentFiles.Package.Graph;
@@ -70,6 +69,18 @@ public class ContentGraphTests
         Assert.Empty(ContentFiles.Package.Modules.SelectMany(m => Graph.Foundation(m.ConceptId)
             .Where(below => ContentFiles.Package.ModuleFor(below) is null)
             .Select(below => $"{m.ConceptId} stands on {below}")));
+
+    /// <summary>In a module with both forms the child meets only the chosen one, so the other tasks are hidden.</summary>
+    [Fact]
+    public void A_module_has_tasks_enough_in_each_form_the_child_can_choose() =>
+        AssertKnown(KnownThinForms,
+            from module in ContentFiles.Package.Modules
+            let forms = module.Tasks.Select(t => t.Form).OfType<AnswerForm>().Distinct().ToList()
+            where forms.Count > 1
+            from form in forms
+            let count = module.Tasks.Count(t => t.Form is null || t.Form == form)
+            where count < 8
+            select $"{module.ConceptId} has {count} tasks for {form}");
 
     /// <summary>
     /// What a combination stands on is used in it too, so counting does not need one of its own.
