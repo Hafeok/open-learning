@@ -12,7 +12,7 @@ Reglerne for emner, moduler, opgaver og figurer står i [11-indholdsspecifikatio
 
 ### Få et modul læst igennem
 
-`laerer` er en agent til Claude Code. Den er lærer med speciale i børn og unge med høj IQ, og den ser det, testene ikke kan: et *hvorfor*, der stopper for tidligt, et vink, der røber svaret, og en opgave med to rigtige svar. Den foreslår også nye trin, opgaver og moduler. Den retter og godkender aldrig noget.
+`laerer` er en agent til Claude Code. Den er lærer med speciale i børn og unge med høj IQ, og den ser det, testene ikke kan: et *hvorfor*, der stopper for tidligt, et vink, der røber svaret, og en opgave med to rigtige svar. Den foreslår også nye trin, opgaver og moduler. Den retter og godkender aldrig noget. Den køres altid på nye og ændrede moduler, før deres pull request vises til redaktøren.
 
 ```text
 Lad laerer gennemgå Tandhjul

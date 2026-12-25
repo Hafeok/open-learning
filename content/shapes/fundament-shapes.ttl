@@ -82,7 +82,7 @@ f:ModuleShape a sh:NodeShape ;
       }""" ] .
 
 f:TaskShape a sh:NodeShape ;
-  sh:targetClass f:TryTask, f:BuildWordTask, f:SplitWordTask, f:SortTask, f:NumberTask, f:GridTask, f:GearTask, f:MatchWordsTask, f:FillSentencesTask, f:MirrorTask, f:LineTask, f:OrderTask, f:CalculationTemplate ;
+  sh:targetClass f:TryTask, f:BuildWordTask, f:SplitWordTask, f:SortTask, f:NumberTask, f:GridTask, f:GearTask, f:MatchWordsTask, f:FillSentencesTask, f:MirrorTask, f:LineTask, f:OrderTask, f:EvidenceTask, f:CalculationTemplate ;
   sh:property [ sh:path f:exercises ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:Concept ] ;
   sh:property [ sh:path f:prompt ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ] ;
   sh:property [ sh:path f:hint ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ] ;
@@ -177,6 +177,29 @@ f:FillSentencesTaskShape a sh:NodeShape ;
     sh:path ( f:distractors [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
     sh:minCount 2 ;
     sh:message "Der skal være mindst 2 ord for meget, så de sidste ikke findes ved udelukkelse" ] .
+
+# En tekst, man peger i. Flere opgaver kan spørge til den samme.
+f:PassageShape a sh:NodeShape ;
+  sh:targetClass f:Passage ;
+  sh:property [ sh:path f:lines ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [
+    sh:path ( f:lines [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+    sh:minCount 6 ;
+    sh:maxCount 12 ;
+    sh:languageIn ( "da" ) ;
+    sh:message "En tekst skal have 6 til 12 forskellige linjer på dansk, så belægget ikke kan gættes" ] ;
+  sh:property [ sh:path f:readAlone ; sh:maxCount 1 ; sh:datatype xsd:boolean ] .
+
+# Testene kontrollerer, at belægget står ordret i teksten.
+f:EvidenceTaskShape a sh:NodeShape ;
+  sh:targetClass f:EvidenceTask ;
+  sh:property [ sh:path f:passage ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:Passage ] ;
+  sh:property [ sh:path f:evidence ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [
+    sh:path ( f:evidence [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+    sh:minCount 1 ;
+    sh:maxCount 3 ;
+    sh:message "Belægget er 1 til 3 linjer" ] .
 
 # Hvad et kort er for noget, kan ikke beregnes. Derfor skal det have en kilde.
 f:CardShape a sh:NodeShape ;
@@ -298,6 +321,16 @@ f:FillSentencesTaskFields a sh:NodeShape ;
   sh:targetClass f:FillSentencesTask ;
   sh:closed true ;
   sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:sentences f:distractors ) .
+
+f:EvidenceTaskFields a sh:NodeShape ;
+  sh:targetClass f:EvidenceTask ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:passage f:evidence ) .
+
+f:PassageFields a sh:NodeShape ;
+  sh:targetClass f:Passage ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:lines f:readAlone ) .
 
 f:CalculationTemplateFields a sh:NodeShape ;
   sh:targetClass f:CalculationTemplate ;

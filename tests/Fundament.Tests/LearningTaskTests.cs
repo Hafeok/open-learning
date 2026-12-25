@@ -98,6 +98,53 @@ public class LearningTaskTests
         Assert.Equal(("Det", "en ko."), (task.Sentences[0].Before, task.Sentences[0].After));
     }
 
+    private static EvidenceTask Evidence(params string[] lines) =>
+        new("t", "regne-det-ud", "", "", "", new Passage(["A.", "B.", "C.", "D.", "E.", "F."]), lines);
+
+    [Fact]
+    public void Lines_are_judged_by_which_they_are_and_not_by_the_order_they_were_pointed_at()
+    {
+        EvidenceTask task = Evidence("B.", "E.");
+        Assert.True(task.IsCorrect(task.Format(["E.", "B."])));
+        Assert.False(task.IsCorrect(task.Format(["B.", "C."])));
+        Assert.False(task.IsCorrect("B."));
+        Assert.Equal(["B.", "C."], task.Read(task.Format(["C.", "B."])));
+    }
+
+    [Theory]
+    [InlineData("", true)]
+    [InlineData("; f:readAlone true", false)]
+    public void A_text_the_child_must_read_alone_is_not_among_the_spoken_texts(string field, bool spoken)
+    {
+        ContentPackage package = ContentPackage.Read([$"""
+            @prefix f: <https://example.org/fundament#> .
+            f:modul-a a f:Module ; f:teaches f:a ; f:question "Q?" ; f:steps ( [ f:text "S." ] ) ; f:tasks ( f:o ) .
+            f:t a f:Passage ; f:lines ( "A." "B." ) {field} .
+            f:o a f:EvidenceTask ; f:exercises f:a ; f:prompt "P" ; f:hint "H" ; f:because "F" ; f:passage f:t ; f:evidence ( "B." ) .
+            """]);
+        Assert.Equal(spoken, package.ModuleTexts.Contains("A."));
+        Assert.True(package.ModuleFor("a")!.Tasks.Single().IsCorrect("B."));
+    }
+
+    [Theory]
+    [InlineData("B.")] // Too few
+    [InlineData("B. / X.")] // A line that is gone
+    [InlineData("E. / B.")]
+    [InlineData("")]
+    public void Lines_from_a_text_that_has_changed_are_not_shown(string answer) =>
+        Assert.False(Evidence("B.", "E.").CanShow(answer));
+
+    [Fact]
+    public void Evidence_must_stand_in_a_text_of_different_lines()
+    {
+        Assert.True(Evidence("B.").IsPossible);
+        Assert.False(Evidence("X.").IsPossible);
+        Assert.False(Evidence().IsPossible);
+        Assert.False(Evidence("A.", "B.", "C.", "D.").IsPossible);
+        Assert.False((Evidence("B.") with { Passage = new Passage(["A.", "B.", "B.", "D.", "E.", "F."]) }).IsPossible);
+        Assert.False((Evidence("B.") with { Passage = new Passage(["A.", "B."]) }).IsPossible);
+    }
+
     [Theory]
     [InlineData(MirrorSide.Right, "..#/###")]
     [InlineData(MirrorSide.Left, "..#/###")]
@@ -140,6 +187,7 @@ public class LearningTaskTests
                 SortTask t => t.Format(c => t.Groups.Index().First(g => g.Item.Cards.Contains(c)).Index),
                 MatchWordsTask t => t.Format(t.Pictures.Select(p => p.Word)),
                 FillSentencesTask t => t.Format(t.Sentences.Select(s => s.Word)),
+                EvidenceTask t => t.Format(t.Evidence),
                 _ => throw new InvalidOperationException($"No answer for {task.GetType().Name}"),
             };
             Assert.True(task.CanShow(answer), $"{task.Id}: {answer}");

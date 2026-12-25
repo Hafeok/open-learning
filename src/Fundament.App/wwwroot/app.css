@@ -226,6 +226,25 @@ input.f-answer{width:320px;text-align:center;color:var(--ink)}
 .app-fill .f-tile{min-width:96px}
 .app-fill .f-tile,.app-fill .f-slot{font-size:32px;line-height:44px}
 
+/* Evidence: the text to point in stands beside the question. A line that is pointed at gets a bar and an edge, not only a colour. */
+.f-screen main.is-passage{grid-template-columns:minmax(0,1fr)}
+.f-screen main.is-passage>.f-stack{max-width:none;width:100%}
+.f-screen main.is-passage>.app-figure svg{max-height:240px}
+@container(min-width:901px){
+  .f-screen main.is-passage{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .f-screen main.is-passage>.app-figure{grid-column:2}
+  .f-screen main.is-passage>.app-figure~.app-passage{grid-area:1/1/3/2}
+  .f-screen main.is-passage>.app-figure~.f-stack{grid-area:2/2}
+}
+.app-passage{--target:48px;display:grid;gap:6px;width:100%}
+.app-passage p{margin:0}
+.app-passageline{display:flex;gap:var(--space-1);align-items:center}
+.app-passageline>.f-btn{flex:none}
+.app-passageline>.f-btn svg{width:26px;height:26px}
+.app-passageline>.read-medium{flex:1;min-width:0;min-height:var(--target);padding:4px 12px 4px 18px;border:3px solid transparent;border-radius:var(--radius-block);background:var(--ground);color:var(--ink);line-height:30px;text-align:left;cursor:pointer;touch-action:manipulation}
+.app-passageline>.read-medium[aria-pressed=true]{border-color:var(--part-a);background:var(--part-a-tint);box-shadow:inset 8px 0 var(--part-a)}
+.app-passageline>.read-medium:disabled{cursor:default}
+
 /* The ground lies under all the subjects on the world page */
 .app-ground{width:auto;margin:0 12px 12px;justify-content:center}
 
