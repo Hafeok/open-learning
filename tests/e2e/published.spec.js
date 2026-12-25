@@ -43,16 +43,7 @@ const host = {
 
 const question = 'Hvorfor er en husbåd en båd, når et bådehus er et hus?';
 const figure = 'house-and-boat';
-const recordingOf = text => `content/speech/${sha256(text, 'hex').slice(0, 16)}.mp3`;
-const recording = recordingOf(question);
-
-/** The recordings of the module's texts that are published and not of its question, from the index of the build. */
-const recordingsInside = async () => {
-    const index = JSON.parse(await published('content/index.json'));
-    const names = index.modules.find(m => m.summary.conceptId === 'sammensatte-ord').recordings;
-    const paths = new Set(JSON.parse(await published('content/manifest.json')).files.map(f => `content/${f.path}`));
-    return names.map(n => `content/speech/${n}.mp3`).filter(p => p !== recording && paths.has(p));
-};
+const recording = `content/speech/${sha256(question, 'hex').slice(0, 16)}.mp3`;
 
 /** Publishes a recording of the question. The hash can be made wrong. */
 const publishRecording = async (damaged = false) => {
@@ -67,8 +58,7 @@ const publishRecording = async (damaged = false) => {
 };
 /** The cache finds a file by its hash, so two equal files take up one place in it. */
 const differentFiles = () => new Set(JSON.parse(host.changed['content/manifest.json']).files.map(f => f.sha256)).size;
-const cached = page => page.evaluate(async () =>
-    (await (await caches.open('fundament-content')).keys()).filter(r => !r.url.includes('/places/')).length);
+const cached = page => page.evaluate(async () => (await (await caches.open('fundament-content')).keys()).length);
 
 const version = page => page.getByText(/^Indhold: /);
 const ready = page => page.evaluate(() => navigator.serviceWorker.ready.then(r => r.active.state));
@@ -147,60 +137,50 @@ test('figures and recordings are fetched in the background and work without a ne
     await expect(offline.locator('.app-figure svg')).toBeVisible();
 });
 
-test('the recordings of a module come when it is opened, and then work without a network', async ({ page, context }) => {
+test('a subject without sound is not fetched, and its sound can be chosen again', async ({ page }) => {
     // Without the figures, because the recordings come after them and there are thousands.
     const manifest = JSON.parse(await published('content/manifest.json'));
-    manifest.files = manifest.files.filter(f => !/^(figures|tree\/species)\//.test(f.path));
+    const names = JSON.parse(await published('content/index.json')).modules
+        .find(m => m.summary.conceptId === 'sammensatte-ord').recordings.map(n => `speech/${n}.mp3`);
+    const speech = manifest.files.filter(f => names.includes(f.path));
+    manifest.files = manifest.files.filter(f => !/^(speech|figures|tree\/species)\//.test(f.path)).concat(speech);
     host.changed['content/manifest.json'] = JSON.stringify(manifest);
-    const inside = await recordingsInside();
-    const all = manifest.files.filter(f => f.path.startsWith('speech/')).length;
-    const fetched = () => new Set(host.requests.filter(r => r.startsWith('content/speech/')));
+    const inside = speech.map(f => `content/${f.path}`).filter(p => p !== recording);
     expect(inside.length).toBeGreaterThan(5);
+    const fetched = () => host.requests.filter(r => r.startsWith('content/speech/'));
+    const sounds = () => page.evaluate(async () => (await (await caches.open('fundament-content')).matchAll())
+        .filter(r => r.headers.get('content-type') === 'audio/mpeg').length);
+    const danish = page.getByRole('button', { name: /^Dansk, \d+ MB$/ });
+    const open = async () => {
+        await page.goto(host.url);
+        await page.getByRole('button', { name: 'Profil 1' }).click();
+        await page.evaluate(() => Blazor.navigateTo('modul/sammensatte-ord'));
+        await page.getByRole('button', { name: 'Se hvordan' }).click();
+    };
 
-    await page.goto(host.url);
-    await page.getByRole('button', { name: 'Profil 1' }).click();
-    await expect.poll(() => fetched().has(recording)).toBe(true);
-    // The background is done when everything but the recordings of the unopened places is on the device.
-    let before = -1;
-    await expect.poll(() => { const same = before === fetched().size; before = fetched().size; return same; }, { intervals: [1000] }).toBe(true);
-    expect(before).toBeLessThan(all / 5);
-    expect(inside.filter(r => fetched().has(r))).toEqual([]);
+    await page.goto(`${host.url}foraeldre/lyd`);
+    await expect(danish).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(sounds).toBe(speech.length);
+    await danish.click();
+    await expect(danish).toHaveAttribute('aria-pressed', 'false');
+    await expect.poll(sounds).toBe(speech.length - inside.length);
 
-    await page.evaluate(() => Blazor.navigateTo('modul/sammensatte-ord'));
-    await expect.poll(() => inside.filter(r => !fetched().has(r))).toEqual([]);
-    expect(fetched().size).toBeLessThan(all / 5);
-    const count = fetched().size;
-    await expect.poll(() => page.evaluate(async () => (await (await caches.open('fundament-content')).matchAll())
-        .filter(r => r.headers.get('content-type') === 'audio/mpeg').length)).toBe(count);
-    await ready(page);
-
-    // The next visit fetches none of them again.
+    // Neither the next visit nor opening the module tells the host anything.
     host.requests = [];
-    await page.reload();
-    await page.getByRole('button', { name: 'Profil 1' }).click();
-    await page.evaluate(() => Blazor.navigateTo('modul/sammensatte-ord'));
-    await expect(page.getByRole('button', { name: 'Se hvordan' })).toBeVisible();
+    await open();
+    await expect(page.getByRole('button', { name: 'Tilbage' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Læs op' })).toHaveCount(0);
     await page.waitForTimeout(1000);
-    expect([...fetched()]).toEqual([]);
-    await host.stop();
-    await page.close();
+    expect(fetched()).toEqual([]);
 
-    const offline = await context.newPage();
-    await offline.addInitScript(() => {
-        window.started = [];
-        window.Audio = class extends Audio {
-            constructor() {
-                super();
-                this.addEventListener('playing', () => window.started.push(this.src));
-            }
-        };
-    });
-    await offline.goto(host.url);
-    await offline.getByRole('button', { name: 'Profil 1' }).click();
-    await offline.evaluate(() => Blazor.navigateTo('modul/sammensatte-ord'));
-    await offline.getByRole('button', { name: 'Se hvordan' }).click();
-    await offline.getByRole('button', { name: 'Læs op' }).first().click();
-    await expect.poll(() => offline.evaluate(() => window.started)).toEqual([expect.stringMatching(/^blob:/)]);
+    await page.goto(`${host.url}foraeldre/lyd`);
+    await danish.click();
+    await expect.poll(sounds).toBe(speech.length);
+    expect(fetched().sort()).toEqual(inside.sort());
+    host.requests = [];
+    await open();
+    await expect(page.getByRole('button', { name: 'Læs op' }).first()).toBeVisible();
+    expect(fetched()).toEqual([]);
 });
 
 test('a damaged recording does not stop new content', async ({ page }) => {

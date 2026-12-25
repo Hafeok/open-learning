@@ -66,10 +66,6 @@ else if (HasProfile)
         {
             dream = State.Dreams.FirstOrDefault(d => d.Id == Id);
             isChosen = State.Progress.Dream == Id;
-            if (dream is not null)
-            {
-                _ = State.FetchSpeechAsync(SpeechPlace.Dream(Id)); // Not awaited: the page shows without them.
-            }
         }
     }
 
