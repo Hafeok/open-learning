@@ -1,0 +1,47 @@
+# Udvikling
+
+Hvordan du starter app'en og kører testene, står i [README](../README.md#kør-den-selv).
+
+## Tilføj indhold
+
+Reglerne for emner, moduler, opgaver og figurer står i [11-indholdsspecifikation.md](../11-indholdsspecifikation.md). Læs den, før du skriver.
+
+1. Læg et emne i `curriculum/` og et modul i `content/modules/`. Byggeriet finder selv filen.
+2. Kør `dotnet test`. Kendte fejl, der venter på redaktøren, står i lister i `ContentGraphTests.cs`. Ret indholdet, og slet linjen i samme pull request.
+3. Åbn en pull request, der kun har indhold. Redaktøren læser og godkender den.
+
+### Ny opgaveform
+
+En ny form er en ny record i `LearningTask.cs`, en gren i `ContentPackage`, en shape med formens regler og en med dens felter, en svarkomponent i `TaskPlayer` og en linje i specifikationen. En test fejler, hvis specifikationen mangler et felt. Barnet kan gå tilbage til et svar, så en form skal kunne læse sit eget svar fra loggen igen (`CanShow`).
+
+Et trin i en forklaring kan have `cells` og `side` i stedet for en `figure`. Så er det et spejl, barnet kan prøve: det, barnet fylder på den ene side, kommer også på den anden.
+
+Valget af tal eller figur huskes pr. profil og talstørrelsen pr. koncept og profil (beslutning 28 og 47).
+
+## Dansk oplæsning
+
+Teksterne læses op af færdige lydfiler i `content/speech`. De hentes i baggrunden og virker uden netværk. En lydfil er navngivet efter sin tekst, så en ændret tekst har ingen lyd, før der er lavet en ny.
+
+```bash
+dotnet run tools/speech.cs               # viser de tekster i modulerne, der mangler lyd
+dotnet run tools/speech.cs -- --animals  # også dyr og grene i stamtræet
+dotnet run tools/speech.cs -- --elements # også stofferne i det periodiske system
+```
+
+Stemmen er Nic fra den danske model [Røst v3](https://huggingface.co/CoRal-project/roest-v3-chatterbox-500m) (OpenRAIL). Modellen kører på maskinen selv og får kun teksten:
+
+```bash
+uv run tools/speech.py                   # laver lyd til de tekster, der mangler
+uv run tools/speech.py --animals         # også stamtræet
+```
+
+Hver sætning indtales op til fem gange, og en talegenkendelse vælger den, der ligger tættest på teksten. Til sidst vises de sætninger, der bør høres igennem af et menneske. Uden grafikkort bliver det til cirka fire sætninger i minuttet på fire kerner. Lyden er indhold og skal i sin egen PR.
+
+Mangler lyden til en tekst, bruger app'en en dansk stemme på enheden, aldrig en på nettet. En enkelt lyd skrives i skråstreger, fx `/s/`, og siges kun af en lydfil. Er der heller ingen dansk stemme, er højttaleren skjult ved den tekst. På Ubuntu:
+
+```bash
+sudo apt install speech-dispatcher speech-dispatcher-espeak-ng
+chromium --enable-speech-dispatcher http://localhost:5080
+```
+
+Siden *Forældre* viser, hvilken stemme den fandt.
