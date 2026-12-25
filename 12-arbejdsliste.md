@@ -6,15 +6,15 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 
 | | Emner |
 |---|---|
-| På kortet | 1211 |
-| Har et modul | 302 |
-| Mangler til 1.0 | 56 |
+| På kortet | 1213 |
+| Har et modul | 310 |
+| Mangler til 1.0 | 50 |
 | Venter til efter 1.0 | 853 |
 
 ```mermaid
 flowchart LR
   A["Bølge 1: alle krav er bygget<br/>0 emner"]
-  B["Bølge 2: står på bølge 1<br/>20 emner"]
+  B["Bølge 2: står på bølge 1<br/>14 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
   V(("1.0"))
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 45 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 39 |
 | Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 21 |
-| Mindst én af dem | | 56 |
+| Mindst én af dem | | 50 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -40,14 +40,14 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 | Mål | Emner på vejen | Mangler |
 |---|---|---|
 | Astronaut | 98 | 0 |
-| Opfinder | 103 | 0 |
+| Jægersoldat | 78 | 0 |
+| Opfinder | 117 | 0 |
 | Racerkører | 70 | 0 |
+| Skiskytte | 52 | 0 |
 | Brandmand | 91 | 2 |
-| Skiskytte | 52 | 2 |
-| Jægersoldat | 78 | 4 |
-| Dyrlæge | 89 | 6 |
-| Spiludvikler | 109 | 7 |
-| Pilot | 79 | 12 |
+| Dyrlæge | 89 | 5 |
+| Spiludvikler | 112 | 7 |
+| Pilot | 80 | 11 |
 | Forfatter | 70 | 25 |
 
 ## Platformen først
@@ -84,7 +84,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Pakke | Emner | Står på |
 |---|---|---|
 | **B1 Grafer og acceleration** (0) | ~~Koordinatsystemet~~, ~~Grafer~~, ~~Grafer over bevægelse~~, ~~Funktioner~~, ~~Ligefrem proportionalitet~~, ~~Lineære funktioner~~, ~~Acceleration~~ | A3, A4 |
-| **B2 Måle, målestok og sandsynlighed** (6) | Måle vinkler, Udfald og sandsynlighed, Omregne enheder, Sammensat sandsynlighed, Målestoksforhold, Afstande på kort | A1, A2, A3, A13 |
+| **B2 Måle, målestok og sandsynlighed** (0) | ~~Måle vinkler~~, ~~Udfald og sandsynlighed~~, ~~Omregne enheder~~, ~~Sammensat sandsynlighed~~, ~~Målestoksforhold~~, ~~Afstande på kort~~ | A1, A2, A3, A13 |
 | **B3 Tryk, vejr og differentiale** (0) | ~~Vejret i dag~~, ~~Måle vejret~~, ~~Tryk~~, ~~Hvorfor det blæser~~, ~~Snekke, kegle og tandstang~~, ~~Differentialet~~, ~~Hydraulik~~, ~~Lufttryk og fronter~~ | A1, A3, A5, A6 |
 | **B4 Kemiens sprog og batterier** (0) | ~~Grundstoffer~~, ~~Det periodiske system~~, ~~Ioner~~, ~~Kemiens alfabet~~, ~~Salte~~, ~~Reaktionsskemaer~~, ~~Forbrænding~~, ~~Rust og redox~~, ~~Batteri~~, ~~Elektrolyse~~ | A4, A6, A7 |
 | **B5 Celler og gener** (0) | ~~Se det meget små~~, ~~Cellen~~, ~~Celledeling~~, ~~DNA~~, ~~Immunforsvaret~~, ~~Gener~~, ~~Kønsceller~~, ~~Mutationer~~ | A8, A9 |
@@ -117,14 +117,14 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Filosofi | 36 | 5 | 0 | 31 |
 | Fransk | 30 | 0 | 3 | 27 |
 | Fysik | 130 | 49 | 0 | 81 |
-| Geografi | 73 | 11 | 1 | 61 |
+| Geografi | 73 | 12 | 0 | 61 |
 | Historie | 73 | 4 | 0 | 69 |
 | Hjernen og sindet | 27 | 8 | 0 | 19 |
 | Håndværk og design | 30 | 4 | 0 | 26 |
 | Idræt | 35 | 13 | 0 | 22 |
 | Kemi | 58 | 25 | 0 | 33 |
 | Madkundskab | 29 | 4 | 0 | 25 |
-| Matematik | 185 | 87 | 5 | 93 |
+| Matematik | 187 | 94 | 0 | 93 |
 | Musik | 35 | 4 | 1 | 30 |
 | Religion | 33 | 5 | 0 | 28 |
 | Samfund | 52 | 5 | 1 | 46 |
@@ -142,7 +142,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 - *Organismer:* Madens vej gennem kroppen, Søvn og hvile, Hvad planter har brug for, Hvilken art er det?, Svampe, orme og andre oprydere, Læse spor
 - *Samspil:* Have det godt, Fossiler, Grænser og samtykke, Livsbetingelser, Nerver og hjerne, Fødenet, Hvad kroppen bruger mad til, Arter, der hjælper hinanden, Dinosaurer, Livet i dybhavet, Livets familie, Pubertet, Undersøge et stykke natur, Økosystemer, Superorganismer
-- *Celler og stofskifte:* Øret, Hjernens dele, Nikotin, alkohol og hjernen, Fra ulv til hund, Hormoner, Tekniske idéer fra naturen, Biodiversitet, Fra celle til krop, Fra æg til barn, Hvorfor har påfuglen en hale?, Plante-, dyre- og bakterieceller, Respiration, Øjet, Fotosyntese, Gæring, Prævention og sygdomme
+- *Celler og stofskifte:* Øret, Hjernens dele, Nikotin, alkohol og hjernen, Fra ulv til hund, Hormoner, Tekniske idéer fra naturen, Biodiversitet, Fra celle til krop, Fra æg til barn, Hvorfor har påfuglen en hale?, Plante-, dyre- og bakterieceller, Respiration, Fotosyntese, Gæring, Prævention og sygdomme, Øjet
 - *Arv og udvikling:* Livets historie, Bestande, der vokser og falder, De store udryddelser, Nye arter, Kroppen i balance, Landbrug og natur, Vacciner, Energi gennem naturen, Livsstil og levevilkår, Stoffer går i ring, **Krydsningsskemaer**, Når sygdom breder sig
 - *Liv i forandring:* Hvordan begyndte livet?, Menneskets udvikling, Læse et helt genom, Når arter forsvinder, Fra gen til protein, Hvem bestemmer over naturen?, Kræft, Ændre gener, **Evolution med gener**, Levende fabrikker, Må vi?, **Resistente bakterier**
 
@@ -183,15 +183,15 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 ### Fysik
 
 - *Måle og forudsige:* Gæt med en grund, Høje og dybe toner, Hjul og aksel, Skråplan, Hvorfor falder snurretoppen ikke?, Lys og spejle, Månens former, Trisse og talje, Gynger og penduler
-- *Sammenhænge:* Farver i lyset, Modeller af virkeligheden, Et fair forsøg, Knaster og krumtap, Magnetfelter, Energikæder, Formørkelser, Hvorfor vi har årstider, Varme får ting til at fylde mere, Energikilder, Massefylde, Broer, der holder, Kæde, rem og cykelgear, Urværket
-- *Love:* Bølger, Arbejde, Fra Jorden i midten til Solen i midten, Konkludere ud fra data, Dampmaskinen, Elektromagnet, Energi forsvinder ikke, Hvor præcist måler vi?, Linser og brydning, Lydens fart, Resonans, Tidevand, Enheder bygget af enheder, Hvorfor skibe flyder, Maskinernes gyldne regel, Sol, vind og vand, Effekt
+- *Sammenhænge:* Farver i lyset, Modeller af virkeligheden, Et fair forsøg, Knaster og krumtap, Magnetfelter, Energikæder, Formørkelser, Hvorfor vi har årstider, Varme får ting til at fylde mere, Energikilder, Massefylde, Kæde, rem og cykelgear, Urværket, Broer, der holder
+- *Love:* Bølger, Arbejde, Fra Jorden i midten til Solen i midten, Konkludere ud fra data, Dampmaskinen, Elektromagnet, Energi forsvinder ikke, Hvor præcist måler vi?, Lydens fart, Resonans, Tidevand, Enheder bygget af enheder, Hvorfor skibe flyder, Linser og brydning, Maskinernes gyldne regel, Sol, vind og vand, Effekt
 - *Det usynlige:* Bølger, der lægger sammen, Usynligt lys, Jordens magnetfelt og nordlys, Galakser og lysår, Isotoper, Kaos, Motoren i en bil, Elmotor, Hvorfor går tiden kun én vej?, Induktion, Radioaktivitet, Beliggenheds- og bevægelsesenergi, Fra energikilde til stikkontakt, Hvor meget varme skal der til?, Vekselstrøm, Ohms lov, Bølgeligningen, Elektroniske komponenter, Nyttevirkning, Watt og kilowatt-timer, Newtons love
 - *Store systemer:* Bølge og partikel på én gang, Liv andre steder?, Superledere, Mindre end atomet, Raketter og sammenstød, Big Bang, Kernesammensmeltning, Satellitter og rumfart, Sorte huller, Stjerners liv, Tiden går ikke lige hurtigt, Tyngdekraft som krumt rum, Halveringstid, Kernespaltning, Stråling, der skader og helbreder, Kernekraft, Transformator, Trådløs kommunikation, Gemme energi, Danmarks energiforsyning
 
 ### Geografi
 
 - *Kort og vejr:* Skyer og regn, Verdenshjørnerne, Danmarkskortet, Globus og fladt kort, Vand former landet, Vandets kredsløb, Tegn din egen verden, Verdensdele og have
-- *Jordens mønstre:* Derfor ligger byen der, Istiden formede Danmark, Jorden under os, Jordens indre, Kort, der viser data, Grundvand, Huler, grotter og havgrave, Hvor mange bor hvor?, Lande og hovedstæder, Længde og bredde, Vejr er ikke klima, Klimazoner, Plantebælter, Verdens yderste steder, **Afstande på kort**
+- *Jordens mønstre:* Derfor ligger byen der, Istiden formede Danmark, Jorden under os, Jordens indre, Kort, der viser data, Grundvand, Huler, grotter og havgrave, Hvor mange bor hvor?, Lande og hovedstæder, Længde og bredde, Vejr er ikke klima, Klimazoner, Plantebælter, Verdens yderste steder
 - *Kræfter og processer:* Jordens lange tid, Danske landskaber, Jordens plader, Alle verdenskort lyver, Bjerge, Drivhuseffekten, Folk flytter, Havstrømme, Jordskælv og tsunamier, Orkaner og tornadoer, Vulkaner, Befolkningspyramider, Jordens store vinde, Klimadiagrammer, Stenenes kredsløb, Hvad lever folk af?
 - *Mennesker og ressourcer:* Råstoffer, Grænser, Klimaet før mennesker, Kul, olie og gas, Byer, der vokser, Hvorfor ligger magten der?, Klimaforandringer, Mad til verden, Vulkaner på andre planeter, For lidt og for meget vand, Levevilkår, Digitale kort, Når et land skifter fart
 - *Verden hænger sammen:* Bæredygtighed, Den grønne omstilling, Klimaets fremtid, Leve med et nyt klima, En T-shirts rejse, Kamp om ressourcer, Hvem laver hvad i verden?, Rige og fattige lande, Hjælp mellem lande, Virksomheder i mange lande
@@ -241,12 +241,12 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Matematik
 
-- *Regnearter:* Broerne i Königsberg, Cirklen, Omkreds, Fire farver er nok, Foldning, Gemte klodser, Tal på andre måder, Afrunding og overslag, Egen undersøgelse, Gennemsnit, Kaninernes tal, Magiske kvadrater, Median, typetal og variationsbredde, **Måle vinkler**, Og, eller, ikke, Trekanttal og kvadrattal, Flytninger, Polygoner, Mønstre, der dækker gulvet, Polyedre og cylindre
-- *Talområder og forhold:* Den korteste vej, Linjer i cirkler, Papiret med kun én side, Pascals trekant, Spil med to vindere, Der må være to ens, Kvadratrod, Kvartiler og boksplot, Primtal og faktorer, **Udfald og sandsynlighed**, Vinkler ved linjer, Areal af trekanter og firkanter, Kongruens, Linjer i trekanter, Plus og minus med brøker, Tricks med delelighed, Vinkelsum, De fem perfekte legemer, Hjørner, kanter og flader, Hyppighed og frekvens, **Omregne enheder**, Penge og budget, Pi og cirklens omkreds, Procentvis ændring, Præcise konstruktioner, Tegne rum på papir, Cirkeldiagram, Grupperede data, **Målestoksforhold**, Rente, Sammensatte enheder, Simulere chance, Stikprøver, Sumkurver, Teori mod forsøg
+- *Regnearter:* Broerne i Königsberg, Cirklen, Omkreds, Fire farver er nok, Foldning, Gemte klodser, Tal på andre måder, Afrunding og overslag, Egen undersøgelse, Gennemsnit, Kaninernes tal, Magiske kvadrater, Median, typetal og variationsbredde, Og, eller, ikke, Trekanttal og kvadrattal, Flytninger, Polygoner, Mønstre, der dækker gulvet, Polyedre og cylindre
+- *Talområder og forhold:* Den korteste vej, Linjer i cirkler, Papiret med kun én side, Pascals trekant, Spil med to vindere, Der må være to ens, Kvadratrod, Kvartiler og boksplot, Primtal og faktorer, Plus og minus med brøker, Tricks med delelighed, Vinkler ved linjer, Areal af trekanter og firkanter, Hyppighed og frekvens, Kongruens, Linjer i trekanter, Penge og budget, Pi og cirklens omkreds, Procentvis ændring, Vinkelsum, Cirkeldiagram, De fem perfekte legemer, Grupperede data, Hjørner, kanter og flader, Præcise konstruktioner, Rente, Sammensatte enheder, Simulere chance, Tegne rum på papir, Stikprøver, Sumkurver, Teori mod forsøg
 - *Algebra og formler:* Gange ind i parenteser, Potensregler, Uligheder, Læg 1 til 100 sammen, Meget store og små tal, Sætte uden for parentes, Cirklens areal, Overfladeareal, Rumfang af prismer og cylindre, Rumfang af kegler, pyramider og kugler
-- *Sammenhænge:* Det gyldne snit, Fraktaler, Ligedannethed, Pythagoras, Afstand mellem punkter, Irrationelle og reelle tal, Omvendt proportionalitet, Længde-, areal- og rumfangsforhold, Sammenhæng mellem datasæt, To ligninger med to ubekendte, Kritisk blik på statistik
-- *Modeller:* Den fjerde dimension, **Sammensat sandsynlighed**, Kan spillet betale sig?, Trigonometri, Eksponentiel vækst, Parabler, Sandsynlighedsmodeller, Andengradsligninger, Hvor stejl er kurven lige her?, Renters rente, lån og opsparing
-- *Beviser og uendelighed:* Hilberts hotel, En halv plus en kvart plus, Et bevis, Bevis ved modstrid, Dominobeviset, Symmetriens regning, Ét modeksempel er nok, Der er altid et primtal mere, Større end uendelig, Bevis for Pythagoras, Tallet, der ikke er en brøk, Et tal, der ganget med sig selv giver minus 1
+- *Sammenhænge:* Det gyldne snit, Fraktaler, Irrationelle og reelle tal, Ligedannethed, Pythagoras, Afstand mellem punkter, Omvendt proportionalitet, Længde-, areal- og rumfangsforhold, Sammenhæng mellem datasæt, To ligninger med to ubekendte, Kritisk blik på statistik
+- *Modeller:* Den fjerde dimension, Kan spillet betale sig?, Trigonometri, Eksponentiel vækst, Parabler, Sandsynlighedsmodeller, Andengradsligninger, Hvor stejl er kurven lige her?, Renters rente, lån og opsparing
+- *Beviser og uendelighed:* Hilberts hotel, En halv plus en kvart plus, Et bevis, Bevis ved modstrid, Dominobeviset, Ét modeksempel er nok, Der er altid et primtal mere, Større end uendelig, Symmetriens regning, Bevis for Pythagoras, Tallet, der ikke er en brøk, Et tal, der ganget med sig selv giver minus 1
 
 ### Musik
 
