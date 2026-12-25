@@ -7,6 +7,9 @@ on:
       first:
         description: Modules to record before the others, such as laese-ord,taelle
         default: ""
+      minutes:
+        description: How long each machine records, at most 325
+        default: "325"
 
 permissions:
   contents: read
@@ -16,6 +19,7 @@ concurrency: record
 env:
   OPTIONS: --animals --elements --buttons
   FIRST: ${{ inputs.first }}
+  MINUTES: ${{ inputs.minutes }}
 
 jobs:
   share:
@@ -32,7 +36,7 @@ jobs:
           dotnet-version: 10.0.x
       - uses: astral-sh/setup-uv@v6
       # A share that runs out of time still hands over what it has. The next run records the rest.
-      - run: timeout 325m uv run tools/speech.py $OPTIONS --first "$FIRST" --share ${{ matrix.share }}/20 || [ $? -eq 124 ]
+      - run: timeout "${MINUTES}m" uv run tools/speech.py $OPTIONS --first "$FIRST" --share ${{ matrix.share }}/20 || [ $? -eq 124 ]
       - uses: actions/upload-artifact@v4
         with:
           name: sentences-${{ matrix.share }}
