@@ -17,7 +17,9 @@ f:modul-serie-parallel a f:Module ;
       f:sources (
         [ f:claim "Når lamper sidder efter hinanden, hedder det serie."@da ; f:title "Serieforbindelse, Lex" ; f:url <https://lex.dk/serieforbindelse> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "series-broken" ;
-      f:text "Skru én pære ud. Nu er der et hul i ringen, og alle går ud. Det er lige meget, hvilken pære du tager. Sådan er gamle lyskæder bygget. Ville man finde den, der var i stykker, måtte man bytte én pære ad gangen med en, der virkede."@da ]
+      f:text "Skru én pære ud. Nu er der et hul i ringen, og alle går ud. Det er lige meget, hvilken pære du tager. Sådan er gamle lyskæder bygget. Ville man finde den, der var i stykker, måtte man bytte én pære ad gangen med en, der virkede."@da ;
+      f:sources (
+        [ f:claim "Ældre lyskæder har små pærer i serie. Er én løs, bliver kæden mørk."@da ; f:title "Holiday lighting technology, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Holiday_lighting_technology> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "parallel-three" ;
       f:text "Her sidder de {a:parallelt}. Ledningen deler sig, så hver pære får sin egen vej. En prik viser, at ledningerne er samlet. Følg den øverste pære med fingeren fra plus til minus. Du kommer ikke forbi de andre pærer."@da ;
       f:sources (
@@ -43,19 +45,22 @@ f:modul-serie-parallel a f:Module ;
     [ f:figure "switches-and-or" ;
       f:text "Kontakter kan også sidde på de to måder. I serie skal {a:begge} være lukket, før pæren lyser. Parallelt er det nok med den ene. En computer er bygget af milliarder af sådan nogle kontakter. Dér hedder det OG og ELLER."@da ;
       f:sources (
-        [ f:claim "En computer regner med og, eller og ikke."@da ; f:title "Computer, Lex" ; f:url <https://lex.dk/computer> ; f:read "2026-12-25"^^xsd:date ] ) ]
+        [ f:claim "En computer regner med og, eller og ikke."@da ; f:title "Computer, Lex" ; f:url <https://lex.dk/computer> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "De største chips har mange milliarder transistorer."@da ; f:title "Integreret kredsløb, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Integreret_kredsl%C3%B8b> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "mixed-circuit" ;
       f:text "Man kan blande. Her er tre ens pærer. A sidder på den fælles vej, og B og C sidder på hver sin. A lyser kraftigst, for den får al strømmen. B og C må dele den."@da ]
     [ f:figure "mixed-circuit" ;
       f:text "Skruer du B ud, ændrer de andre sig også. Nu er der én vej i stedet for to, så der løber mindre strøm. Derfor lyser A svagere. Men C skal ikke dele med B mere, så C lyser kraftigere."@da ]
     [ f:figure "parallel-same" ;
-      f:text "Hvorfor går nye lyskæder så ikke helt ud? Nogle er bygget af mange små dele, der sidder parallelt. Så bliver kun én del mørk."@da ]
+      f:text "Hvorfor går nye lyskæder så ikke helt ud? Nogle er bygget af mange små dele, der sidder parallelt. Så bliver kun én del mørk."@da ;
+      f:sources (
+        [ f:claim "Nogle lyskæder har pærerne parallelt."@da ; f:title "Holiday lighting technology, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Holiday_lighting_technology> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "string-shunt" ;
-      f:text "Andre har {b:en genvej} inde i hver pære. Mens pæren lyser, får den kun lidt af skubbet, og genvejen er lukket."@da ;
+      f:text "Andre har {b:en genvej} inde i hver pære. Så længe glødetråden er hel, får pæren kun lidt af skubbet. Det er for lidt til at komme gennem genvejen. På tegningen er tråden lige knækket."@da ;
       f:sources (
         [ f:claim "Små pærer har en genvej, der virker, når glødetråden knækker."@da ; f:title "Holiday lighting technology, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Holiday_lighting_technology> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "string-shunt" ;
-      f:text "Knækker {a:glødetråden}, løber der intet, og så ligger hele skubbet over hullet. Det åbner {b:genvejen}. Så lyser resten videre. Men svigter genvejen, går hele kæden alligevel ud."@da ;
+      f:text "Når {a:glødetråden} knækker, løber der intet. Så ligger hele skubbet over hullet. Hvorfor kommer i emnet Strøm og spænding. Det store skub kan komme gennem {b:genvejen}, og resten lyser videre. Men svigter genvejen, går hele kæden alligevel ud."@da ;
       f:sources (
         [ f:claim "Virker én genvej ikke, bliver hele kæden mørk."@da ; f:title "Holiday lighting technology, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Holiday_lighting_technology> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "string-shunt" ;
@@ -177,15 +182,15 @@ f:serie-parallel-alt-moerkt a f:NumberTask ; f:exercises f:serie-parallel ;
   f:figure "sp-task-dark" ;
   f:prompt "Alle seks pærer lyser. Du vil have alt mørkt ved at skrue så få pærer ud som muligt. Hvor mange skal du skrue ud?"@da ;
   f:answer 3 ;
-  f:hint "Hvor mange skal der til for at lukke én vej? Hvor mange veje er der?"@da ;
-  f:because "Én pære lukker en hel vej, for resten på vejen er i serie. Der er tre veje, så det er 3 pærer."@da .
+  f:hint "Hvor mange skal der til for at bryde én vej? Hvor mange veje er der?"@da ;
+  f:because "Én pære ude bryder en hel vej, for resten på vejen er i serie. Der er tre veje, så det er 3 pærer."@da .
 
 f:serie-parallel-leder-paa-vejen a f:NumberTask ; f:exercises f:serie-parallel ;
   f:figure "sp-task-things" ;
   f:prompt "Batteriet sender strøm ad fire veje. På hver vej sidder der en pære og en eller to ting. Hvor mange pærer lyser?"@da ;
   f:answer 2 ;
   f:hint "Kan strømmen komme gennem alt på vejen?"@da ;
-  f:because "På vejen med søm og nøgle leder begge. På vejen med folie er der kun folie. Træ og gummi lukker de to andre veje, for tingene på en vej er i serie."@da .
+  f:because "På vejen med søm og nøgle leder begge. På vejen med folie er der kun folie. Træ og gummi bryder de to andre veje, for tingene på en vej er i serie."@da .
 
 f:serie-parallel-hvem-slukker-alt-a a f:Card ; f:label "A"@da ; f:figure "sp-c-bulb-a" ; f:source <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> .
 f:serie-parallel-hvem-slukker-alt-e a f:Card ; f:label "E"@da ; f:figure "sp-c-bulb-e" ; f:source <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> .
