@@ -14,11 +14,32 @@ public class LearningTaskTests
         Assert.Equal(correct, new NumberTask("t", "gange", "", "", "", 12).IsCorrect(answer));
 
     [Theory]
+    [InlineData("-12", true)]
+    [InlineData("12", false)]
+    [InlineData("-", false)]
+    public void A_number_below_zero_needs_its_minus(string answer, bool correct) =>
+        Assert.Equal(correct, new NumberTask("t", "negative-tal", "", "", "", -12).IsCorrect(answer));
+
+    [Fact]
+    public void One_answer_below_zero_gives_the_whole_module_a_minus_key()
+    {
+        Assert.True(ModuleOf(3, -2).HasNegativeAnswers);
+        Assert.False(ModuleOf(3, 0).HasNegativeAnswers);
+
+        static Module ModuleOf(params int[] answers) =>
+            new("negative-tal", "", [], [.. answers.Select(a => new NumberTask($"t{a}", "negative-tal", "", "", "", a))]);
+    }
+
+    [Theory]
     [InlineData("", "")]
     [InlineData("2000", "2000")]
     [InlineData("25000", "25.000")]
     [InlineData("100000", "100.000")]
     [InlineData("1000000", "1.000.000")]
+    [InlineData("-", "−")]
+    [InlineData("-5", "−5")]
+    [InlineData("-2000", "−2000")]
+    [InlineData("-25000", "−25.000")]
     public void Long_numbers_are_shown_in_groups_of_three(string digits, string shown) =>
         Assert.Equal(shown, NumberTask.Show(digits));
 
