@@ -1,71 +1,133 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver Fast, flydende og gas (som selv kræver Luft er også noget), Varm og kold og Materialers egenskaber.
 # Det er gas, der brænder, og flammen dør, når varmen bliver taget væk.
 #
-# Kontrol af facit: sorteringer og rækkefølger er fakta. Kilden står på kortet eller herunder.
-# - Stearin smelter, suges op i vægen og bliver til gas, før det brænder: https://edu.rsc.org/feature/the-chemistry-of-candles/3007566.article
-# - De gule korn af sod, og stearinens gas, der kan tændes igen: Michael Faraday, The Chemical History of a Candle, https://www.gutenberg.org/cache/epub/14474/pg14474.html
-# - Flammen på en rumstation: https://www.nasa.gov/image-article/candle-flame-1g-vs-microgravity/
-# - Et lys går ud, før al ilten er brugt: https://analesdequimica.es/index.php/AnalesQuimica/article/download/2004/2473. Grænsen ligger omkring 16 ud af 100 dele, men den
-#   er forskellig fra lys til lys. Derfor står der cirka i opgaven.
-# - Brændende olie, låg og aldrig vand: https://www.bolius.dk/ild-i-gryden-hvordan-slukker-du-den-3910
-# - Røg er det farligste ved en brand i et hus: https://en.wikipedia.org/wiki/Smoke_inhalation
+# Kontrol af facit: sorteringer og rækkefølger er fakta. Kilden står på kortet, ved trinnet eller ved opgaven.
+# - Grænsen for ilt, hvor et lys går ud, er forskellig fra lys til lys. Derfor står der cirka i opgaven.
+# - Rådene om olie, strøm og røg står her, fordi de forklarer, hvad ild er. Der mangler en læst kilde fra en myndighed til dem.
 
 f:modul-ild a f:Module ;
   f:teaches f:ild ;
   f:question "Hvorfor går et lys ud, når du puster, mens et bål brænder bedre?"@da ;
   f:steps (
     [ f:figure "fire-three" ;
-      f:text "Ild er ikke en ting. Ild er noget, der sker. Et stof går sammen med {b:ilten} i luften og bliver meget varmt af det. Der skal tre ting til: noget at brænde, ilt og {a:varme}. Mangler bare én af dem, går ilden ud."@da ]
+      f:text "Ild er ikke en ting. Ild er noget, der sker. Et stof går sammen med {b:ilten} i luften og bliver meget varmt af det. Der skal tre ting til: noget at brænde, ilt og {a:varme}. Mangler bare én af dem, går ilden ud."@da ;
+      f:sources (
+        [ f:claim "Der skal tre ting til en brand: noget at brænde, ilt og varme. Fjerner man én af dem, går ilden ud."@da ; f:title "Brandslukning" ; f:url <https://lex.dk/brandslukning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "fire-candle-inside" ;
-      f:text "Hvad er det, der brænder i et lys? Ikke vægen, eller kun lidt. {a:Varmen} smelter stearinen. Vægen suger den op, som papir suger vand."@da ]
+      f:text "Hvad er det, der brænder i et lys? Ikke vægen, eller kun lidt. {a:Varmen} smelter stearinen. Vægen suger den op, som papir suger vand."@da ;
+      f:sources (
+        [ f:claim "Varmen fra flammen smelter stearinen, og vægen suger den op."@da ; f:title "Stearinlys" ; f:url <https://lex.dk/stearinlys> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "fire-candle-inside" ;
-      f:text "Oppe i varmen bliver stearinen til {b:gas}. Det er gassen, der brænder."@da ]
+      f:text "Oppe i varmen bliver stearinen til {b:gas}. Det er gassen, der brænder."@da ;
+      f:sources (
+        [ f:claim "Stearinen fordamper, og det er dampen, der går sammen med ilten."@da ; f:title "Flamme" ; f:url <https://da.wikipedia.org/wiki/Flamme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "fire-candle-inside" ;
       f:text "Hvor bliver stearinen af? Den går sammen med ilten og bliver til nye stoffer. De er gasser, så de flyver væk. Når de bliver til, bliver der {a:varme} til overs. Hvorfor der gør det, kommer i Nyt stof eller samme stof."@da ]
     [ f:figure "fire-relight" ;
-      f:text "Er det virkelig gassen, der brænder? Prøv sammen med en voksen, og pust et lys ud. Den hvide stribe er stearin, der var gas og nu er blevet til bittesmå korn. Den voksne holder en tændt tændstik i striben. Så {a:hopper ilden} ned til vægen."@da ]
+      f:text "Er det virkelig gassen, der brænder? Prøv sammen med en voksen, og pust et lys ud. Den hvide stribe er stearin, der var gas og nu er blevet til bittesmå korn. Den voksne holder en tændt tændstik i striben. Så {a:hopper ilden} ned til vægen."@da ;
+      f:sources (
+        [ f:claim "Man kan tænde røgen fra et slukket lys, og så løber ilden tilbage til vægen."@da ; f:title "Michael Faraday: The Chemical History of a Candle" ; f:url <https://www.gutenberg.org/cache/epub/14474/pg14474.html> ]
+      ) ]
     [ f:figure "fire-colours" ;
-      f:text "Hvorfor er flammen gul? Forneden kommer der ilt nok, og dér er flammen {b:blå}. Det blå lys kommer fra gassen selv, mens den brænder. Hvorfor det er blåt, kræver, at du kender atomer."@da ]
+      f:text "Hvorfor er flammen gul? Forneden kommer der ilt nok, og dér er flammen {b:blå}. Det blå lys kommer fra gassen selv, mens den brænder. Hvorfor det er blåt, kræver, at du kender atomer."@da ;
+      f:sources (
+        [ f:claim "Flammen er blå forneden, hvor der er ilt nok, og det blå lys kommer fra gassen selv."@da ; f:title "Flamme" ; f:url <https://da.wikipedia.org/wiki/Flamme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "fire-colours" ;
-      f:text "Højere oppe mangler der ilt. Så bliver noget af stearinen til {a:små korn af sod}. De bliver så varme, at de gløder gult. En flamme er altså varm gas med glødende korn i."@da ]
+      f:text "Højere oppe mangler der ilt. Så bliver noget af stearinen til {a:små korn af sod}. De bliver så varme, at de gløder gult. En flamme er altså varm gas med glødende korn i."@da ;
+      f:sources (
+        [ f:claim "Det gule lys kommer fra små korn af kulstof, der gløder."@da ; f:title "Flamme" ; f:url <https://lex.dk/flamme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "fire-shape" ;
       f:text "Hvorfor er flammen spids? {a:Varm luft} fylder mere end kold. Derfor er en liter varm luft lettere, og den stiger op og trækker flammen med. {b:Ny luft} kommer ind forneden."@da ]
     [ f:figure "fire-shape" ;
-      f:text "På en rumstation svæver alting, også luften. Dér stiger luften ikke, og flammen er en lille, blå kugle."@da ]
+      f:text "På en rumstation svæver alting, også luften. Dér stiger luften ikke, og flammen er en lille, blå kugle."@da ;
+      f:sources (
+        [ f:claim "I vægtløshed bliver en flamme rund og blålig."@da ; f:title "Flamme" ; f:url <https://da.wikipedia.org/wiki/Flamme> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Billeder fra rummet viser, at flammen på et lys er en lille, blå kugle."@da ; f:title "Candle flame in 1g vs. microgravity" ; f:url <https://www.nasa.gov/image-article/candle-flame-1g-vs-microgravity/> ]
+      ) ]
     [ f:figure "fire-chain" ;
-      f:text "Hvorfor skal man tænde et lys, når det bagefter brænder selv? Den første {a:varme} skal lave den første {b:gas}. Men når gassen brænder, giver den mere varme, end den fik. Den varme laver ny gas. Så holder ilden sig selv i gang."@da ]
+      f:text "Hvorfor skal man tænde et lys, når det bagefter brænder selv? Den første {a:varme} skal lave den første {b:gas}. Men når gassen brænder, giver den mere varme, end den fik. Den varme laver ny gas. Så holder ilden sig selv i gang."@da ;
+      f:sources (
+        [ f:claim "Et brændsel skal varmes op, før det kan brænde."@da ; f:title "Ild" ; f:url <https://lex.dk/ild> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Varmen fra flammen fordamper mere brændsel og holder flammen i gang."@da ; f:title "Flamme" ; f:url <https://da.wikipedia.org/wiki/Flamme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "fire-wood" ;
-      f:text "Træ brænder på samme måde. Varmen driver {a:gas} ud af træet, og gassen brænder med flammer. Tilbage er kul. Det {a:gløder}, for her går ilten sammen med kullets yderside."@da ]
+      f:text "Træ brænder på samme måde. Varmen driver {a:gas} ud af træet, og gassen brænder med flammer. Tilbage er kul. Det {a:gløder}, for her går ilten sammen med kullets yderside."@da ;
+      f:sources (
+        [ f:claim "Varmt træ giver gasser fra sig, og de brænder med flammer. Trækul brænder uden flammer."@da ; f:title "Ild" ; f:url <https://lex.dk/ild> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "fire-wood" ;
-      f:text "Til sidst er der kun aske. Den er mest stof fra jorden, som træet har suget op. Den kan ikke brænde, for den sidder allerede sammen med ilt. Det gør sand og sten også."@da ]
+      f:text "Til sidst er der kun aske. Den er mest stof fra jorden, som træet har suget op. Den kan ikke brænde, for den sidder allerede sammen med ilt. Det gør sand og sten også."@da ;
+      f:sources (
+        [ f:claim "Helt udbrændt aske er kun stoffer, der ikke kan brænde, blandt andet metaller bundet som salte."@da ; f:title "Aske" ; f:url <https://lex.dk/aske_-_forbr%C3%A6ndingsrest> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "fire-thin" ;
       f:text "En tændstik kan tænde en tynd spån, men ikke en stamme. Spånen har meget yderside og ikke meget træ at varme op. I stammen løber varmen ind i alt det kolde træ, og ydersiden når aldrig at blive {a:varm nok}."@da ]
     [ f:figure "fire-jar" ;
       f:text "Nu kan du slukke på tre måder. Den første er at tage {b:ilten}. En voksen sætter et glas over lyset. Efter lidt tid går det ud."@da ]
     [ f:figure "fire-jar" ;
-      f:text "Der er faktisk stadig ilt i glasset. Men der er for lidt til, at ilden kan lave varme nok."@da ]
+      f:text "Der er faktisk stadig ilt i glasset. Men der er for lidt til, at ilden kan lave varme nok."@da ;
+      f:sources (
+        [ f:claim "Et lys i et lukket glas går ud, mens der stadig er meget ilt tilbage."@da ; f:title "Anales de Química, om lys, der går ud i lukkede glas" ; f:url <https://analesdequimica.es/index.php/AnalesQuimica/article/download/2004/2473> ]
+      ) ]
     [ f:figure "fire-fuel" ;
-      f:text "Den anden måde er at tage det, der kan brænde. {a:Luk for gassen}, og flammen på komfuret er væk. I en skov kan man fælde et bredt bælte af træer. Når ilden når {a:hullet}, har den intet at brænde."@da ]
+      f:text "Den anden måde er at tage det, der kan brænde. {a:Luk for gassen}, og flammen på komfuret er væk. I en skov kan man fælde et bredt bælte af træer. Når ilden når {a:hullet}, har den intet at brænde."@da ;
+      f:sources (
+        [ f:claim "Man rydder et bælte for træer, så en skovbrand ikke kan komme videre."@da ; f:title "Brandbælte" ; f:url <https://lex.dk/brandb%C3%A6lte> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "fire-water" ;
-      f:text "Den tredje måde er at tage {a:varmen}. {b:Vand} bliver til damp, når det rammer noget varmt. Det bruger rigtig meget varme. Så bliver træet for koldt til at lave gas. Dampen skubber også luften væk, så vand hjælper på to måder."@da ]
+      f:text "Den tredje måde er at tage {a:varmen}. {b:Vand} bliver til damp, når det rammer noget varmt. Det bruger rigtig meget varme. Så bliver træet for koldt til at lave gas. Dampen skubber også luften væk, så vand hjælper på to måder."@da ;
+      f:sources (
+        [ f:claim "Vand slukker mest ved at køle, især når det fordamper."@da ; f:title "Brandslukning" ; f:url <https://lex.dk/brandslukning> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Det kræver meget varme at få vand til at fordampe."@da ; f:title "Fordampning" ; f:url <https://lex.dk/fordampning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "fire-water" ;
-      f:text "Men {b:vand} er ikke altid svaret. Vand kan lede strøm, og så kan man få stød. Brænder der noget med strøm i, så gå væk, og hent en voksen."@da ]
+      f:text "Men {b:vand} er ikke altid svaret. Der er næsten altid en lille smule salt i vand, og så kan det lede strøm. Brænder der noget med strøm i, kan strømmen løbe gennem vandet og give stød."@da ;
+      f:sources (
+        [ f:claim "Vand med opløste salte leder strøm."@da ; f:title "Vand" ; f:url <https://lex.dk/vand> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "fire-blow" ;
       f:text "Nu kan du svare på spørgsmålet. Et {b:pust} blæser den varme gas væk fra vægen. Der er ikke varme nok til at lave ny, så lyset går ud."@da ]
     [ f:figure "fire-blow" ;
       f:text "Et bål har en stor bunke glødende kul. Den bliver ved med at være varm. Dér er dit pust bare {a:mere ilt}."@da ]
     [ f:figure "fire-oil" ;
-      f:text "Hæld aldrig vand på {a:brændende olie}. En liter {b:vand} er tungere end en liter olie, så vandet synker ned under den. Olien er meget varmere end 100 grader, og dér koger vand. Vandet bliver til damp på et øjeblik. Dampen fylder meget mere og kaster den brændende olie ud."@da ]
+      f:text "Vand på {a:brændende olie} gør ilden meget værre. En liter {b:vand} er tungere end en liter olie, så vandet synker ned under den. Olien er meget varmere end 100 grader, og dér koger vand. Vandet bliver til damp på et øjeblik. Dampen fylder meget mere og kaster den brændende olie ud."@da ;
+      f:sources (
+        [ f:claim "Vand synker til bunds under brændende olie."@da ; f:title "Brandslukning" ; f:url <https://da.wikipedia.org/wiki/Brandslukning> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Vand på brændende madolie kan i værste fald give en eksplosion i olien."@da ; f:title "Brandtæppe" ; f:url <https://da.wikipedia.org/wiki/Brandt%C3%A6ppe> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Olie til friture er typisk mellem 160 og 190 grader."@da ; f:title "Friture" ; f:url <https://da.wikipedia.org/wiki/Friture> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Vand gør ild i en gryde med olie værre."@da ; f:title "Ild i gryden: Hvordan slukker du den?" ; f:url <https://www.bolius.dk/ild-i-gryden-hvordan-slukker-du-den-3910> ]
+      ) ]
     [ f:figure "fire-oil" ;
-      f:text "Brænder det i en gryde, så gå væk, og råb på en voksen. Den voksne lægger {b:låg} på og slukker for varmen. Låget bliver liggende, til gryden er kold. Ellers får den varme olie ny ilt og kan brænde igen. Ingen må flytte gryden."@da ]
+      f:text "Et {b:låg} virker, for det holder ilten ude. Ilden går ud, men olien er stadig meget varm. Løfter man låget for tidligt, får olien ny ilt og kan brænde igen helt af sig selv. Derfor bliver låget liggende, til gryden er kold."@da ;
+      f:sources (
+        [ f:claim "Ild i fedt i en gryde kan slukkes ved at lukke luften ude."@da ; f:title "Brandtæppe" ; f:url <https://lex.dk/brandt%C3%A6ppe> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Olien kan være så varm, at ilden blusser op igen, hvis den for tidligt får ny ilt."@da ; f:title "Brandtæppe" ; f:url <https://da.wikipedia.org/wiki/Brandt%C3%A6ppe> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "fire-smoke" ;
-      f:text "I et hus er røgen farligere end flammerne. Den er giftig, blandt andet fordi der er kulilte i. Den gas kan du hverken se eller lugte, og så opdager man det ikke, når man sover. Derfor har man en røgalarm."@da ]
+      f:text "I et hus er røgen farligere end flammerne. Den er giftig, blandt andet fordi der er kulilte i. Den gas kan du hverken se eller lugte, og den, der sover, opdager den ikke. En røgalarm mærker røgen og larmer, før der er for meget af den."@da ;
+      f:sources (
+        [ f:claim "De fleste, der dør ved brand i en bygning, dør på grund af røgen."@da ; f:title "Brandventilation" ; f:url <https://lex.dk/brandventilation> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kulilte er meget giftig og kan hverken ses eller lugtes."@da ; f:title "Kulilte" ; f:url <https://lex.dk/kulilte> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En røgalarm mærker røg og giver en høj lyd."@da ; f:title "Røgalarm" ; f:url <https://lex.dk/r%C3%B8galarm> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "fire-smoke" ;
-      f:text "Røgen er varm, så den samler sig under loftet. Den {b:bedste luft} er nede ved gulvet. Kravl ud, og luk døren efter dig. Ring 112, når du er ude. Gå aldrig ind igen efter noget."@da ]
+      f:text "Røgen er varm. Derfor stiger den op ligesom luften om en flamme og samler sig under loftet. Så er den {b:bedste luft} nede ved gulvet. Det er derfor, man kravler ud af et rum med røg."@da ;
+      f:sources (
+        [ f:claim "Varm røg stiger op, så luften er bedst nede ved gulvet."@da ; f:title "Smoke inhalation" ; f:url <https://en.wikipedia.org/wiki/Smoke_inhalation> ]
+      ) ]
     [ f:figure "fire-three" ;
-      f:text "Brænder Solen så også? Nej. Hvis den var et bål, var den gået ud for længe siden. Solen lyser, fordi den er meget, meget varm. Varmen kommer fra atomernes kerner, helt inde i midten."@da ]
+      f:text "Brænder Solen så også? Nej. Hvis den var et bål, var den gået ud for længe siden. Solen lyser, fordi den er meget, meget varm. Varmen kommer fra atomernes kerner, helt inde i midten."@da ;
+      f:sources (
+        [ f:claim "Solens varme kommer fra atomkerner, der smelter sammen inde i midten."@da ; f:title "Solen" ; f:url <https://lex.dk/Solen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:ild-hvad-tager-du
@@ -73,7 +135,7 @@ f:modul-ild a f:Module ;
     f:ild-pust
     f:ild-glas-over-lys
     f:ild-lettest-at-taende
-    f:ild-olie-i-brand
+    f:ild-vand-i-olien
     f:ild-ilt-i-glasset
     f:ild-kan-det-braende
     f:ild-formen-i-lyset
@@ -118,20 +180,21 @@ f:ild-lettest-at-taende a f:OrderTask ; f:exercises f:ild ;
   f:hint "Hvor meget træ skal varmes op, før ydersiden er varm nok?"@da ;
   f:because "I det tynde træ er der ikke noget sted, varmen kan løbe hen. I stammen forsvinder den ind i alt det kolde træ."@da .
 
-f:ild-olie-i-brand a f:SortTask ; f:exercises f:ild ;
-  f:prompt "Der er ild i olien i en gryde. Du går væk og råber på en voksen. Hvad gør den voksne, og hvad må ingen gøre?"@da ;
-  f:groups (
-    [ f:label "Det gør den voksne"@da ; f:cards ( f:ild-laag f:ild-sluk ) ]
-    [ f:label "Det må ingen gøre"@da ; f:cards ( f:ild-haeld f:ild-baer ) ]
-  ) ;
-  f:hint "Hvor bliver vandet af, når det rammer olien? Og hvad gør olien, hvis gryden vipper?"@da ;
-  f:because "Låget tager ilten, og uden blus bliver olien koldere. Vand kaster olien ud, og en gryde, man bærer, kan skvulpe over."@da .
+f:ild-vand-i-olien a f:OrderTask ; f:exercises f:ild ;
+  f:prompt "Olie brænder i en gryde, og nogen hælder vand på. Hvorfor bliver ilden større? Læg det, der sker, i rækkefølge."@da ;
+  f:order ( "vandet rammer olien"@da "vandet synker ned under olien"@da "vandet koger og bliver til damp"@da "dampen kaster olien op i luften"@da "de små dråber af olie brænder"@da ) ;
+  f:hint "Hvad er tungest, vand eller olie? Og hvad sker der med vand, der bliver meget varmere end 100 grader?"@da ;
+  f:because "Vandet er tungest og ender nederst, hvor olien er meget varm. Dampen fylder meget mere end vandet og skubber olien op. Dråberne har meget yderside og får ilt fra alle sider."@da .
 
 f:ild-ilt-i-glasset a f:NumberTask ; f:exercises f:ild ;
   f:prompt "Af 100 dele luft er 21 ilt. Et lys i et lukket glas gik ud, da der var cirka 16 dele tilbage. Cirka hvor mange dele ilt nåede det at bruge?"@da ;
   f:answer 5 ;
   f:hint "Tæl ned fra 21 til 16."@da ;
-  f:because "20, 19, 18, 17, 16. Det er 5 dele. Det meste af ilten er der endnu, men ilden kan ikke bruge resten."@da .
+  f:because "20, 19, 18, 17, 16. Det er 5 dele. Det meste af ilten er der endnu, men ilden kan ikke bruge resten."@da ;
+  f:sources (
+    [ f:claim "Cirka 21 ud af 100 dele luft er ilt."@da ; f:title "Oxygen" ; f:url <https://lex.dk/oxygen> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Et stearinlys går ud, når der er cirka 16 dele ilt tilbage ud af 100."@da ; f:title "Anales de Química, om lys, der går ud i lukkede glas" ; f:url <https://analesdequimica.es/index.php/AnalesQuimica/article/download/2004/2473> ]
+  ) .
 
 f:ild-kan-det-braende a f:SortTask ; f:exercises f:ild ;
   f:prompt "Her er en avis, aske, kul, sand og en sten. Hvad kan brænde?"@da ;
@@ -164,18 +227,15 @@ f:ild-vand-paa-baalet a f:NumberTask ; f:exercises f:ild ;
   f:hint "Hvad gør vandet ved varmen? Og hvad gør dampen ved luften?"@da ;
   f:because "Vandet tager varmen, og dampen skubber luften væk. Træet ligger der endnu."@da .
 
-f:ild-laag a f:Card ; f:label "læg låg på"@da ; f:figure "card-lid" ; f:source <https://www.bolius.dk/ild-i-gryden-hvordan-slukker-du-den-3910> .
-f:ild-taeppe a f:Card ; f:label "læg et brandtæppe over"@da ; f:figure "card-blanket" ; f:source <https://lex.dk/brandslukning> .
+f:ild-laag a f:Card ; f:label "læg låg på"@da ; f:figure "card-lid" ; f:source <https://lex.dk/brandslukning> .
+f:ild-taeppe a f:Card ; f:label "læg et brandtæppe over"@da ; f:figure "card-blanket" ; f:source <https://lex.dk/brandt%C3%A6ppe> .
 f:ild-gas a f:Card ; f:label "luk for gassen"@da ; f:figure "card-tap" ; f:source <https://lex.dk/brandslukning> .
-f:ild-baelte a f:Card ; f:label "fæld et bælte af træer"@da ; f:figure "card-firebreak" ; f:source <https://en.wikipedia.org/wiki/Firebreak> .
+f:ild-baelte a f:Card ; f:label "fæld et bælte af træer"@da ; f:figure "card-firebreak" ; f:source <https://lex.dk/brandb%C3%A6lte> .
 f:ild-vand a f:Card ; f:label "hæld vand på et bål"@da ; f:figure "card-water-fire" ; f:source <https://lex.dk/brandslukning> .
 f:ild-lys a f:Card ; f:label "stearinlys"@da ; f:figure "card-candle" ; f:source <https://lex.dk/stearin> .
 f:ild-taendstik a f:Card ; f:label "tændt tændstik"@da ; f:figure "card-match-lit" ; f:source <https://lex.dk/t%C3%A6ndstikker> .
 f:ild-baal a f:Card ; f:label "bål"@da ; f:figure "camp-fire" ; f:source <https://lex.dk/ild> .
-f:ild-gloedende a f:Card ; f:label "glødende grillkul"@da ; f:figure "card-coals" ; f:source <https://en.wikipedia.org/wiki/Charcoal> .
-f:ild-sluk a f:Card ; f:label "sluk for blusset"@da ; f:figure "card-hob-off" ; f:source <https://www.bolius.dk/ild-i-gryden-hvordan-slukker-du-den-3910> .
-f:ild-haeld a f:Card ; f:label "hæld vand i gryden"@da ; f:figure "card-pour-pan" ; f:source <https://www.bolius.dk/ild-i-gryden-hvordan-slukker-du-den-3910> .
-f:ild-baer a f:Card ; f:label "bær gryden udenfor"@da ; f:figure "card-carry-pan" ; f:source <https://www.bolius.dk/ild-i-gryden-hvordan-slukker-du-den-3910> .
+f:ild-gloedende a f:Card ; f:label "glødende grillkul"@da ; f:figure "card-coals" ; f:source <https://lex.dk/tr%C3%A6kul> .
 f:ild-kul a f:Card ; f:label "kul"@da ; f:figure "card-coal" ; f:source <https://lex.dk/kul> .
 f:ild-aske a f:Card ; f:label "aske"@da ; f:figure "card-ash" ; f:source <https://lex.dk/aske_-_forbr%C3%A6ndingsrest> .
 f:ild-side a f:Card ; f:label "siden på lyset"@da ; f:figure "card-candle-side" ; f:source <https://lex.dk/stearin> .
