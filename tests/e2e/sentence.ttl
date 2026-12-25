@@ -1,0 +1,10 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Test data only: words to tap in a sentence, and marks to put in one.
+f:test-tegn a f:Concept ; f:label "Testtegn"@da ; f:subject f:Sprog ; f:strand f:sprog-strand-laese ; f:stage f:sprog-stage-0 .
+f:modul-test-tegn a f:Module ; f:teaches f:test-tegn ; f:question "Hvad mangler?"@da ;
+  f:steps ( [ f:text "Læs."@da ] ) ; f:tasks ( f:w1 f:w2 ) .
+f:w1 a f:MarkWordsTask ; f:exercises f:test-tegn ; f:prompt "Tryk på dyrene."@da ;
+  f:text "Den store [hund] løber efter en [kat], men den når ikke hen til huset."@da ; f:hint "Vink w1."@da ; f:because "Fordi w1."@da .
+f:w2 a f:PunctuateTask ; f:exercises f:test-tegn ; f:prompt "Sæt punktum."@da ;
+  f:text "Det regner. Bilen er våd."@da ; f:mark "." ; f:hint "Vink w2."@da ; f:because "Fordi w2."@da .

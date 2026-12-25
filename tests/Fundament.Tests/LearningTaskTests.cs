@@ -140,6 +140,7 @@ public class LearningTaskTests
                 SortTask t => t.Format(c => t.Groups.Index().First(g => g.Item.Cards.Contains(c)).Index),
                 MatchWordsTask t => t.Format(t.Pictures.Select(p => p.Word)),
                 FillSentencesTask t => t.Format(t.Sentences.Select(s => s.Word)),
+                SentenceTask t => t.Format(t.Chosen),
                 _ => throw new InvalidOperationException($"No answer for {task.GetType().Name}"),
             };
             Assert.True(task.CanShow(answer), $"{task.Id}: {answer}");
@@ -157,6 +158,46 @@ public class LearningTaskTests
         Assert.Equal([1, 1, 1], sort.Read(sort.Format(_ => 1)));
         Assert.Equal(["hus", "sol"], match.Read(match.Format(["hus", "sol"])));
         Assert.Equal(["er", "en"], fill.Read(fill.Format(["er", "en"])));
+    }
+
+    [Theory]
+    [InlineData("[Katten] sover på en [stol].", true)]
+    [InlineData("[Katten] sover på en stol.", false)]
+    [InlineData("[Katten] [sover] på en [stol].", false)]
+    [InlineData("[Musen] sover på en [stol].", false)]
+    [InlineData("", false)]
+    public void The_right_words_must_be_marked_and_no_others(string answer, bool correct)
+    {
+        MarkWordsTask task = new("t", "navneord", "", "", "", "[Katten] sover på en [stol].");
+        Assert.Equal(correct, task.IsCorrect(answer));
+        Assert.Equal("Katten sover på en stol.", task.Whole);
+        Assert.Equal("stol.", task.Show(4, task.Chosen));
+    }
+
+    [Theory]
+    [InlineData("Det regner. Bilen er våd.", true)]
+    [InlineData("Det regner bilen er våd.", false)]
+    [InlineData("Det. Regner bilen er våd.", false)]
+    [InlineData("Det regner. bilen er våd.", false)] // The capital letter follows the full stop
+    public void A_full_stop_goes_where_a_sentence_ends(string answer, bool correct)
+    {
+        PunctuateTask task = new("t", "punktum", "", "", "", "Det regner. Bilen er våd.", ".");
+        Assert.Equal(correct, task.IsCorrect(answer));
+        Assert.Equal("Det regner bilen er våd", task.Format(new HashSet<int>()));
+        Assert.Equal([0, 4], task.Read("Det. Regner bilen er våd."));
+    }
+
+    [Theory]
+    [InlineData("Jeg tror, at det regner, og bilen er våd.", true)]
+    [InlineData("Jeg tror at det regner, og bilen er våd.", true)]
+    [InlineData("Jeg tror, at det regner og bilen er våd.", false)]
+    [InlineData("Jeg tror at, det regner, og bilen er våd.", false)]
+    public void A_comma_can_be_up_to_the_writer(string answer, bool correct)
+    {
+        PunctuateTask task = new("t", "komma", "", "", "", "Jeg tror(,) at det regner, og bilen er våd.", ",");
+        Assert.Equal(correct, task.IsCorrect(answer));
+        Assert.Equal("Jeg tror at det regner, og bilen er våd.", task.Whole);
+        Assert.False(task.CanChoose(8));
     }
 
     [Theory]

@@ -17,7 +17,7 @@ public class ContentTests
     private static readonly string[] TaskTypes =
     [
         "BuildWordTask", "SplitWordTask", "NumberTask", "GridTask", "LineTask", "OrderTask", "GearTask", "MirrorTask",
-        "SortTask", "MatchWordsTask", "FillSentencesTask", "CalculationTemplate",
+        "SortTask", "MatchWordsTask", "FillSentencesTask", "MarkWordsTask", "PunctuateTask", "CalculationTemplate",
     ];
 
     private static readonly string[] DescribedTypes = [.. TaskTypes, "Concept", "Module", "Card", "Dream"];
@@ -235,6 +235,14 @@ public class ContentTests
         {
             Assert.Equal(t.Tiles.Count, t.Tiles.Distinct().Count());
             Assert.NotEqual(t.Sentences.Select(s => s.Word), t.Tiles.Where(w => !t.Distractors.Contains(w)));
+        });
+
+    [Fact]
+    public void A_sentence_to_tap_in_is_long_enough_and_written_as_the_log_keeps_it() =>
+        Assert.All(ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<SentenceTask>(), t =>
+        {
+            Assert.True(t.IsPossible, t.Id);
+            Assert.Equal(t is PunctuateTask ? t.Whole : t.Text, t.Format(t.Chosen));
         });
 
     [Fact]
