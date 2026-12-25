@@ -5,6 +5,7 @@
 # - Bakkerne på figurerne er regnet ud af en formel, og kurverne er trukket af et program. Højden i hvert punkt, antallet af øer og turens højder er læst af den samme formel i et særskilt script.
 # - Stigningen på ruten: 55 minus 20 er 35, og 60 minus 35 er 25. 35 plus 25 er 60.
 # - Den inderste kurve er 60, og den næste ville være 70. Et helt antal meter under 70 er højst 69.
+# - Mellem to mål: 100 skridt delt i 10 meter er 10 skridt for hver meter, og 4 gange 10 er 40.
 
 f:modul-hoejdekurver a f:Module ;
   f:teaches f:hoejdekurver ;
@@ -51,7 +52,7 @@ f:modul-hoejdekurver a f:Module ;
     [ f:figure "contour-ridge" ;
       f:text "På {a:en ryg} er det omvendt. En ryg er en lang bakke, der stikker frem. Dér er der højere end ved siden af. Så du må gå længere ned for at finde den samme højde. Spidserne peger ned ad bakke, mod de mindre tal."@da ]
     [ f:figure "contour-saddle" ;
-      f:text "Her er {a:to toppe}. Hver har sine egne ringe, og de yderste går rundt om dem begge. {b:Stedet imellem} hedder en saddel. Mod toppene stiger det, og til siderne falder det. Vil du over mellem de to toppe, er sadlen det laveste sted."@da ]
+      f:text "Her er {a:to toppe}. Hver har sine egne ringe, og de yderste går rundt om dem begge. {b:Stedet imellem} hedder en saddel. Mod toppene stiger det, og til siderne falder det. Vil du over på den anden side, er sadlen det sted, hvor du skal mindst op."@da ]
     [ f:figure "contour-slices" ;
       f:text "Nu kan du bygge bjerget. Klip en plade pap for hver kurve, og læg dem oven på hinanden. Pladerne bliver til trin. Det rigtige bjerg har ingen trin. Mellem to kurver må du gætte på en jævn skråning."@da ]
     [ f:figure "contour-between" ;
@@ -80,8 +81,8 @@ f:modul-hoejdekurver a f:Module ;
         [ f:claim "Danmarks første digitale højdemodel kom i 2009 og blev målt med laser fra fly."@da ; f:title "Topografisk kort (Lex)" ; f:url <https://lex.dk/topografisk_kort> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "En lidar måler afstand med den tid, laserlyset er undervejs."@da ; f:title "Lidar (Lex)" ; f:url <https://lex.dk/lidar> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "contour-spots" ;
-      f:text "Hvordan bliver målingerne til kurver? Man måler højden mange steder. Er ét sted 23 meter og det næste 33, må kurven 30 gå et sted imellem. Man gætter på en jævn skråning og finder stedet."@da ;
+    [ f:figure "contour-points" ;
+      f:text "Hvordan bliver målingerne til kurver? Man måler højden mange steder. Er {a:ét sted 23 og det næste 33}, må {b:kurven 30} gå et sted imellem. Man gætter på en jævn skråning og finder stedet."@da ;
       f:sources (
         [ f:claim "Man måler højden i udvalgte steder og regner ud, hvor kurven går imellem dem."@da ; f:title "Højdekurver (Lex)" ; f:url <https://lex.dk/højdekurver> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
@@ -203,10 +204,10 @@ f:hoejdekurver-byg-bjerget a f:OrderTask ; f:exercises f:hoejdekurver ;
   f:because "Springet mellem to kurver bestemmer, hvor tyk en plade skal være. Den laveste kurve går længst ud, så dens plade er størst og ligger nederst."@da .
 
 f:hoejdekurver-mellem-to-maal a f:NumberTask ; f:exercises f:hoejdekurver ;
-  f:prompt "Du tegner selv et kort. Ved en sten har du målt 26 meter. 10 skridt væk, ved et træ, har du målt 36 meter. Det stiger lige meget for hvert skridt. Hvor mange skridt fra stenen skal kurven 30 gå?"@da ;
-  f:answer 4 ;
-  f:hint "Hvor meget kommer du op på ét skridt? Hvor meget mangler stenen i at være 30?"@da ;
-  f:because "Der er 10 meter op på 10 skridt, altså 1 meter for hvert. Fra 26 til 30 er der 4 meter, så det er 4 skridt."@da .
+  f:prompt "Du tegner selv et kort. Ved en sten har du målt 26 meter. 100 skridt væk, ved et træ, har du målt 36 meter. Det stiger lige meget for hvert skridt. Hvor mange skridt fra stenen skal kurven 30 gå?"@da ;
+  f:answer 40 ;
+  f:hint "Hvor mange skridt skal du gå for at komme 1 meter op? Hvor mange meter mangler stenen i at være 30?"@da ;
+  f:because "Der er 10 meter op på 100 skridt, altså 10 skridt for hver meter. Fra 26 til 30 er der 4 meter, så det er 40 skridt."@da .
 
 f:kurve-l1 a f:Card ; f:label "bakke 2"@da ; f:figure "contour-c-l1" ; f:source <https://lex.dk/højdekurver> .
 f:kurve-l2 a f:Card ; f:label "bakke 5"@da ; f:figure "contour-c-l2" ; f:source <https://lex.dk/højdekurver> .
