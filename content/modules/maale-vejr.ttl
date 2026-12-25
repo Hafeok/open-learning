@@ -1,0 +1,275 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: summer, forskelle og aflæsninger er regnet efter i et script, og figurerne er tegnet af de samme tal.
+# Regnet: 1 millimeter vand på 1 meter gange 1 meter er 100 gange 100 gange 0,1 kubikcentimeter, altså 1000, og det er 1 liter.
+# Tallene for ugerne er opdigtede. Gennemsnit er ikke med, for det er et senere emne. Trinnet om summen siger kun, at grader ikke kan lægges sammen.
+
+f:modul-maale-vejr a f:Module ;
+  f:teaches f:maale-vejr ;
+  f:question "Hvorfor måler man regn med en lineal?"@da ;
+  f:steps (
+    [ f:figure "gauge-ruler" ;
+      f:text "Hvor meget regnede det? Stil et glas med lige sider ud, og mål bagefter, hvor højt {b:vandet} står. Her er det 5 millimeter. Man måler regn i længde og ikke i, hvor mange glas der er fyldt."@da ;
+      f:sources (
+        [ f:claim "Nedbør måles i millimeter."@da ; f:title "Regnmåler, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Regnm%C3%A5ler> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gauge-two-glasses" ;
+      f:text "Hvorfor ikke bare måle, hvor meget vand der er i glasset? Fordi en bred balje fanger mere end et smalt glas. Men se på højden. Den er den samme i begge. Derfor kan alle måle regn på samme måde, også med forskellige glas."@da ]
+    [ f:figure "gauge-side-by-side" ;
+      f:text "Hvorfor bliver højden ens? Tænk på den brede balje som mange smalle glas ved siden af hinanden. Hvert af dem fanger sin egen regn og bliver lige fuldt. Tager du væggene væk, står {b:vandet} stadig lige højt."@da ]
+    [ f:figure "gauge-one-litre" ;
+      f:text "En millimeter lyder af ingenting. Tænk på en firkant, der er 1 meter på hver led. {b:1 millimeter} regn på den er 1 liter vand. På en fodboldbane bliver det til flere tusinde liter."@da ;
+      f:sources (
+        [ f:claim "1 millimeter nedbør svarer til 1 liter på en kvadratmeter."@da ; f:title "Regnmåler, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Regnm%C3%A5ler> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gauge-litre-cut" ;
+      f:text "Hvorfor netop 1 liter? 1 liter vand kan fylde en terning, der er 10 centimeter på hver led. Skær den i {b:100 tynde skiver} på 1 millimeter. Læg skiverne ud med 10 i hver række. Så dækker de hele firkanten på 1 meter."@da ]
+    [ f:figure "gauge-slanted" ;
+      f:text "Glasset skal have lige sider. Er det bredt foroven og smalt forneden, fanger den brede åbning meget regn. Men {b:vandet} samler sig i den smalle bund og står for højt. Så passer linealen ikke."@da ]
+    [ f:figure "gauge-funnel" ;
+      f:text "Lidt regn er svært at måle, for 1 millimeter er så lavt. Derfor har mange regnmålere en tragt over et smalt rør. {b:Vandet} står meget højere i røret. Så er stregerne tegnet længere fra hinanden, og du kan se selv lidt regn."@da ;
+      f:sources (
+        [ f:claim "En regnmåler har en tragt med en kendt åbning, som leder regnen ned i en beholder med mærker."@da ; f:title "Regnmåler, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Regnm%C3%A5ler> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gauge-funnel" ;
+      f:text "Var bredt foroven og smalt forneden ikke forkert? Jo, med en almindelig lineal. Men røret har lige sider, så {b:vandet} stiger lige meget for hver millimeter regn. Derfor kan man lave en skala, der passer. Er åbningen så stor som 10 rør, står vandet 10 gange så højt."@da ]
+    [ f:figure "gauge-place" ;
+      f:text "Regnmåleren skal stå frit. Et træ tager noget af regnen. Tæt ved jorden sprøjter vandet op i glasset. Og er der meget blæst, flyver dråberne hen over det. Derfor sidder den på en pæl et åbent sted. Buske må gerne tage vinden, bare de står så langt væk, at de ikke tager regnen."@da ;
+      f:sources (
+        [ f:claim "En regnmåler skal stå frit, så højt, at vandet ikke plasker op fra jorden."@da ; f:title "Regnmåler, Lex" ; f:url <https://lex.dk/regnm%C3%A5ler> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Den skal stå åbent og være skærmet mod vinden."@da ; f:title "Regnmåler, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Regnm%C3%A5ler> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gauge-snow" ;
+      f:text "Hvad med sne? Den fylder meget, fordi der er luft mellem fnuggene. Derfor smelter man den først og måler så vandet. Så kan du sammenligne en snedag med en regndag."@da ;
+      f:sources (
+        [ f:claim "Sne og hagl bliver smeltet, før det bliver målt."@da ; f:title "Regnmåler, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Regnm%C3%A5ler> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gauge-sun-shade" ;
+      f:text "Så er det temperaturen. Du vil vide, hvor varm luften er. I {a:solen} bliver selve termometeret varmet op. Solens lys går næsten lige igennem luften, men i termometeret bliver det til varme. Så viser det sin egen varme og ikke luftens. Derfor skal det hænge i skygge."@da ;
+      f:sources (
+        [ f:claim "Et termometer skal være beskyttet mod varmen fra solen, mens luften kan komme til."@da ; f:title "Stevenson screen, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Stevenson_screen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gauge-screen" ;
+      f:text "Vejrfolk bruger en hvid kasse med sprækker. Den hvide maling kaster {a:solens lys} væk. {b:Vinden} kan gå igennem, så luften i kassen er den samme som udenfor. Ingeniøren Thomas Stevenson fandt på den. Hans søn blev den kendte forfatter til Skatteøen."@da ;
+      f:sources (
+        [ f:claim "Kassen er hvid, har sprækker og blev lavet af Thomas Stevenson, far til Robert Louis Stevenson."@da ; f:title "Stevenson screen, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Stevenson_screen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Robert Louis Stevenson skrev Skatteøen."@da ; f:title "Robert Louis Stevenson, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Robert_Louis_Stevenson> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gauge-ground-heat" ;
+      f:text "Højden betyder også noget. Solen varmer jorden, og {a:jorden} varmer luften lige over sig. På en varm dag kan det være mange grader varmere ved tæerne end ved brystet. Derfor har hele verden aftalt at måle omtrent lige højt oppe, mellem 1,25 og 2 meter."@da ;
+      f:sources (
+        [ f:claim "På en varm dag kan der være 16 graders forskel fra lige over jorden til brysthøjde."@da ; f:title "Diurnal temperature variation, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Diurnal_temperature_variation> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Termometeret skal sidde mellem 1,25 og 2 meter over jorden."@da ; f:title "Stevenson screen, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Stevenson_screen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gauge-day-curve" ;
+      f:text "Temperaturen skifter hele dagen. Tallene forneden er klokken. Som regel er det {a:koldest} omkring solopgang. Jorden sender nemlig hele tiden varme ud mod himlen, og om natten kommer der ingen ny. Varmest er det om eftermiddagen. Men kommer der kold luft med vinden, kan det være helt anderledes."@da ;
+      f:sources (
+        [ f:claim "Det er koldest ved daggry og varmest efter middag."@da ; f:title "Diurnal temperature variation, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Diurnal_temperature_variation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gauge-day-curve" ;
+      f:text "Hvorfor er det ikke varmest, når {a:solen} står højest? Jorden får stadig mere varme, end den mister. Tænk på en gryde. Den bliver varmere endnu, selv om du skruer lidt ned. Først når den mister mere, end den får, bliver det køligere."@da ;
+      f:sources (
+        [ f:claim "Der kommer mere varme ind, end der går ud, i flere timer efter middag."@da ; f:title "Diurnal temperature variation, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Diurnal_temperature_variation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gauge-min-max" ;
+      f:text "Derfor skal du måle på samme tid hver dag. Måler du morgen den ene dag og eftermiddag den næste, ser det ud, som om vejret blev varmere. Eller skriv to tal ned: {b:det laveste} og {a:det højeste} den dag. Du behøver ikke være vågen, for nogle termometre har små mærker, der bliver liggende."@da ;
+      f:sources (
+        [ f:claim "Et minimum-maksimum-termometer husker den laveste og den højeste temperatur."@da ; f:title "Six's thermometer, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Six's_thermometer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gauge-table" ;
+      f:text "Nu har du målt i en uge. Skriv det i en tabel. En dag uden regn får et 0. Glemte du at måle, skal feltet være tomt. 0 betyder nemlig, at du så efter, og at glasset var tørt."@da ]
+    [ f:figure "gauge-bars" ;
+      f:text "Regn passer til søjler. {b:Søjlen} viser, hvor meget der kom, ligesom vandet i glasset. Den skal begynde ved 0, for ellers ser forskellen for stor ud. Er en søjle dobbelt så høj, er der kommet dobbelt så meget regn."@da ]
+    [ f:figure "gauge-dots" ;
+      f:text "Temperatur passer bedst til {a:prikker}. 0 grader betyder ikke, at der ingen varme er. Det er bare dér, vand fryser. Så en søjle fra 0 ville ikke vise, hvor meget der er af noget. Aksen må gerne begynde ved 10."@da ]
+    [ f:figure "gauge-both" ;
+      f:text "Tegn de to oven i hinanden, og kig efter et mønster. I denne uge var det {a:koldest}, den dag det {b:regnede} mest. Er det altid sådan? Det kan én uge ikke vise. Dertil skal du måle meget længere."@da ]
+    [ f:figure "gauge-total" ;
+      f:text "Regnen fra syv dage kan lægges sammen, for alt {b:vandet} kan hældes i ét glas. Men lægger du syv temperaturer sammen, får du ikke noget, der findes. Syv lunkne dage bliver ikke til én dag, der koger."@da ]
+    [ f:figure "gauge-vane" ;
+      f:text "Vinden måler man på to måder: hvor den kommer fra, og hvor stærk den er. En vindfløj viser det første. Den peger mod {b:vinden}. Hvorfor? {a:Halen} er bredere end spidsen, så vinden skubber mest til den. Så drejer halen om bagved."@da ;
+      f:sources (
+        [ f:claim "Vindretningen er den retning, vinden blæser fra."@da ; f:title "Vindmåler, Lex" ; f:url <https://lex.dk/vindm%C3%A5ler> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gauge-beaufort" ;
+      f:text "Vindens styrke kan du måle uden noget apparat. I 1805 lavede søofficeren Beaufort en skala {a:fra 0 til 12}. I dag bruger man også træer til den. Ved 0 stiger røg lige op, og ved 12 er det orkan."@da ;
+      f:sources (
+        [ f:claim "Beauforts skala er fra 1805 og går fra 0 til 12."@da ; f:title "Beauforts vindskala, Lex" ; f:url <https://lex.dk/Beauforts_vindskala> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gauge-eye" ;
+      f:text "Alle målinger har små fejl. Hold {a:øjet} i samme højde som vandet, ellers læser du forkert. Tøm glasset hver dag, ellers tæller du den samme regn med to gange."@da ]
+    [ f:figure "gauge-funnel" ;
+      f:text "I solskin forsvinder noget af vandet, før du når at måle. En tragt med et lille hul hjælper. {b:Vandet} nede i røret får kun lidt frisk luft, så det tørrer langsomt. Så kan du stadig måle på samme tid hver dag."@da ;
+      f:sources (
+        [ f:claim "Regnmåleren skal beskyttes mod, at vandet fordamper."@da ; f:title "Regnmåler, Lex" ; f:url <https://lex.dk/regnm%C3%A5ler> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gauge-many" ;
+      f:text "Hvor meget regnede det så i Danmark? Ét glas viser kun ét sted. En byge kan give 19 millimeter i den ene by og ingenting i den næste. Derfor står der regnmålere mange steder. Man kan lave alle tallene om til ét, der hedder et gennemsnit. Det har sit eget emne."@da ]
+    [ f:figure "gauge-cloudburst" ;
+      f:text "Hvor meget er meget? Falder der mere end 15 millimeter på en halv time, hedder det et skybrud. I Danmark falder der på et helt år mellem 500 og lidt over 900 millimeter. Løb intet væk, ville du nogle steder stå i vand til knæene og andre steder til hoften."@da ;
+      f:sources (
+        [ f:claim "Et skybrud er mere end 15 millimeter på en halv time."@da ; f:title "Byge, Lex" ; f:url <https://lex.dk/byge> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Der falder fra cirka 500 til over 900 millimeter om året i Danmark."@da ; f:title "Danmarks klima, Lex" ; f:url <https://lex.dk/Danmarks_klima> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gauge-korea" ;
+      f:text "Mennesker har målt regn i over 2000 år. I 1441 fik Korea den første regnmåler, der skulle være ens overalt. Hvorfor ville man vide det? Høsten hænger sammen med regnen. I det gamle Indien blev skatten på jorden sat efter den."@da ;
+      f:sources (
+        [ f:claim "I 1441 fik Korea den første standardiserede regnmåler."@da ; f:title "Rain gauge, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Rain_gauge> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I det gamle Indien brugte man regnmålere til at sætte skat på jord."@da ; f:title "Rain gauge, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Rain_gauge> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gauge-tipping" ;
+      f:text "I dag måler apparater selv, dag og nat. Regnen løber ned i en {b:lille skål}, der tipper, når den er fuld. Hver gang svarer til lige meget regn, så apparatet skal bare tælle. Så ved man også, hvornår det regnede hårdest. Stopper regnen, før skålen er fuld, bliver den sidste smule ikke talt."@da ;
+      f:sources (
+        [ f:claim "Elektroniske regnmålere har et kammer, der fyldes og tømmes, og hver tømning bliver talt."@da ; f:title "Regnmåler, Lex" ; f:url <https://lex.dk/regnm%C3%A5ler> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gauge-ruler" ;
+      f:text "Nu kan du selv gå i gang. Du skal bruge et glas med lige sider, en lineal og syv dage. Skriv {b:regnen} og temperaturen ned på samme tid hver dag, og tegn dem bagefter. Hvilken dag var mest mærkelig? Og hvad gjorde vinden den dag?"@da ]
+  ) ;
+  f:tasks (
+    f:maale-vejr-aflaes
+    f:maale-vejr-spand
+    f:maale-vejr-tragt
+    f:maale-vejr-uge
+    f:maale-vejr-ikke-toemt
+    f:maale-vejr-fejl
+    f:maale-vejr-termometer
+    f:maale-vejr-diagram
+    f:maale-vejr-fremgang
+    f:maale-vejr-doegn
+    f:maale-vejr-frost
+    f:maale-vejr-liter
+    f:maale-vejr-skybrud
+    f:maale-vejr-dagbog
+  ) .
+
+f:maale-vejr-aflaes a f:NumberTask ; f:exercises f:maale-vejr ;
+  f:figure "gauge-read-task" ;
+  f:prompt "Hvor mange millimeter regn er der i måleren?"@da ;
+  f:answer 12 ;
+  f:hint "Find stregen med 10, og tæl videre opad."@da ;
+  f:because "Vandet står to streger over 10. Det er 12 millimeter."@da .
+
+f:maale-vejr-spand a f:NumberTask ; f:exercises f:maale-vejr ;
+  f:figure "gauge-bucket-task" ;
+  f:prompt "Det smalle glas viser 8 millimeter. Spanden har lige sider og er meget bredere. Hvor mange millimeter vand står der i spanden?"@da ;
+  f:answer 8 ;
+  f:hint "Tænk på spanden som mange smalle glas ved siden af hinanden."@da ;
+  f:because "Der er mere vand i spanden, men det har også mere bund at fordele sig på. Højden bliver den samme."@da .
+
+f:maale-vejr-tragt a f:NumberTask ; f:exercises f:maale-vejr ;
+  f:prompt "En regnmåler har en tragt over et smalt rør. Åbningen er lige så stor som 4 rør ved siden af hinanden. Det regner 3 millimeter. Hvor mange millimeter højt står vandet i røret?"@da ;
+  f:answer 12 ;
+  f:hint "Tænk på regnen, der ville falde i hvert af de 4 rør. Hvor ender den hele?"@da ;
+  f:because "Hvert rør ville få 3 millimeter. Nu ender det hele i ét rør. 3 plus 3 plus 3 plus 3 er 12."@da .
+
+f:maale-vejr-uge a f:NumberTask ; f:exercises f:maale-vejr ;
+  f:figure "gauge-sum-task" ;
+  f:prompt "Hvor mange millimeter regnede det på hele ugen?"@da ;
+  f:answer 21 ;
+  f:hint "Regn kan hældes sammen i ét glas. Læg dagene sammen."@da ;
+  f:because "5 plus 3 plus 8 plus 1 plus 4 er 21. De to dage med 0 ændrer ikke noget."@da .
+
+f:maale-vejr-ikke-toemt a f:NumberTask ; f:exercises f:maale-vejr ;
+  f:prompt "I går viste måleren 4 millimeter. Ingen tømte den. I dag viser den 11 millimeter. Hvor meget regn er der kommet siden i går?"@da ;
+  f:answer 7 ;
+  f:hint "Hvor meget skal du lægge til 4 for at få 11?"@da ;
+  f:because "De første 4 millimeter var der i forvejen. 4 plus 7 er 11, så der er kommet 7 nye."@da .
+
+f:maale-vejr-fejl a f:SortTask ; f:exercises f:maale-vejr ;
+  f:prompt "Hvad gør fejlen ved målingen?"@da ;
+  f:groups (
+    [ f:label "Måler for meget"@da ; f:cards ( f:maale-vejr-fejl-staenk f:maale-vejr-fejl-tagdryp f:maale-vejr-fejl-ikke-toemt ) ]
+    [ f:label "Måler for lidt"@da ; f:cards ( f:maale-vejr-fejl-toerrer f:maale-vejr-fejl-tag f:maale-vejr-fejl-vaelter ) ]
+  ) ;
+  f:hint "Kommer der ekstra vand i glasset, eller mangler der noget?"@da ;
+  f:because "En fejl har en retning. Er tallet for lille, ved du stadig, at det regnede mindst så meget."@da .
+
+f:maale-vejr-termometer a f:SortTask ; f:exercises f:maale-vejr ;
+  f:prompt "Hvilke termometre viser, hvor varm luften udenfor er?"@da ;
+  f:groups (
+    [ f:label "Luften udenfor"@da ; f:cards ( f:maale-vejr-termometer-skygge f:maale-vejr-termometer-kasse ) ]
+    [ f:label "Noget andet"@da ; f:cards ( f:maale-vejr-termometer-sol f:maale-vejr-termometer-mur f:maale-vejr-termometer-asfalt f:maale-vejr-termometer-bil ) ]
+  ) ;
+  f:hint "Hvad rører termometeret ved, og hvad skinner på det?"@da ;
+  f:because "Et termometer viser kun, hvor varmt det selv er. Det skal have samme temperatur som luften, og så må intet andet varme det."@da .
+
+f:maale-vejr-diagram a f:SortTask ; f:exercises f:maale-vejr ;
+  f:prompt "Hvilket slags diagram passer bedst?"@da ;
+  f:groups (
+    [ f:label "Søjler fra 0"@da ; f:cards ( f:maale-vejr-diagram-regn f:maale-vejr-diagram-torden f:maale-vejr-diagram-soltimer ) ]
+    [ f:label "Prikker"@da ; f:cards ( f:maale-vejr-diagram-kl14 f:maale-vejr-diagram-hav f:maale-vejr-diagram-nat ) ]
+  ) ;
+  f:hint "Betyder 0, at der slet ikke er noget?"@da ;
+  f:because "0 millimeter er ingen regn. Så siger søjlens højde, hvor meget der er. 0 grader er bare et sted på skalaen, og en prik viser et sted."@da .
+
+f:maale-vejr-fremgang a f:OrderTask ; f:exercises f:maale-vejr ;
+  f:prompt "Du vil måle, hvor meget det regner på et døgn. Læg det i rækkefølge."@da ;
+  f:order ( "Tøm glasset helt"@da "Stil det tomme glas ud"@da "Vent til samme tid i morgen"@da "Læs af i øjenhøjde"@da "Skriv tallet i tabellen"@da ) ;
+  f:hint "Hvad skal der være i glasset, når du begynder?"@da ;
+  f:because "Et glas, der ikke er tomt, tæller gammel regn med. Og uden samme tid hver dag bliver døgnene ikke lige lange."@da .
+
+f:maale-vejr-doegn a f:OrderTask ; f:exercises f:maale-vejr ;
+  f:prompt "En solrig sommerdag. Læg fra koldest til varmest."@da ;
+  f:order ( "Lige ved solopgang"@da "To timer senere"@da "Midt på formiddagen"@da "Klokken 12"@da "Klokken 15"@da ) ;
+  f:hint "Hvornår har jorden mistet mest varme? Og hvornår har den samlet mest?"@da ;
+  f:because "Jorden har mistet varme hele natten. Så samler den varme, også et stykke tid efter klokken 12."@da ;
+  f:sources (
+    [ f:claim "Det er koldest ved daggry og varmest nogle timer efter middag."@da ; f:title "Diurnal temperature variation, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Diurnal_temperature_variation> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:maale-vejr-frost a f:NumberTask ; f:exercises f:maale-vejr ;
+  f:figure "gauge-frost-task" ;
+  f:prompt "Se på vinterdagen. Hvor mange grader er der fra det koldeste til det varmeste?"@da ;
+  f:answer 10 ;
+  f:hint "Gå først fra det koldeste op til nul. Gå så videre op."@da ;
+  f:because "Fra minus 3 op til nul er 3 grader. Så er der 7 mere. 3 plus 7 er 10."@da .
+
+f:maale-vejr-liter a f:NumberTask ; f:exercises f:maale-vejr ;
+  f:prompt "Det regner 5 millimeter på en terrasse. Terrassen er 3 firkanter, som hver er 1 meter på hver led. Hvor mange liter falder der på den?"@da ;
+  f:answer 15 ;
+  f:hint "1 millimeter på én firkant er 1 liter. Hvor meget får hver firkant?"@da ;
+  f:because "Hver firkant får 5 liter. 5 plus 5 plus 5 er 15. Et tyndt lag vand er meget vand, når fladen er stor."@da .
+
+f:maale-vejr-skybrud a f:NumberTask ; f:exercises f:maale-vejr ;
+  f:figure "gauge-burst-task" ;
+  f:prompt "Søjlerne viser en halv time. Et skybrud er mere end 15 millimeter på en halv time. Hvor mange millimeter over grænsen kom regnen?"@da ;
+  f:answer 3 ;
+  f:hint "Læg først de tre søjler sammen."@da ;
+  f:because "4 plus 9 plus 5 er 18. Fra 15 op til 18 er der 3. Regnen passerede altså grænsen med 3 millimeter."@da .
+
+f:maale-vejr-dagbog a f:EvidenceTask ; f:exercises f:maale-vejr ;
+  f:prompt "Et af tallene i dagbogen kan man ikke stole på. Peg på den linje, der viser hvorfor."@da ;
+  f:passage f:tekst-maale-vejr-dagbog ;
+  f:evidence ( "Haveslangen havde sprøjtet hen over måleren."@da ) ;
+  f:hint "Et stort tal er ikke altid forkert. Hvad kan forklare, at det er det?"@da ;
+  f:because "Naboens tal giver kun en mistanke, for en byge kan ramme skævt. Haveslangen er grunden, for dens vand er ikke regn."@da .
+
+f:maale-vejr-fejl-staenk a f:Card ; f:label "stænk fra jorden"@da ; f:figure "gauge-c-splash" ; f:source <https://lex.dk/regnm%C3%A5ler> .
+f:maale-vejr-fejl-tagdryp a f:Card ; f:label "dryp fra taget"@da ; f:figure "gauge-c-roofdrip" ; f:source <https://lex.dk/regnm%C3%A5ler> .
+f:maale-vejr-fejl-ikke-toemt a f:Card ; f:label "ikke tømt i går"@da ; f:figure "gauge-c-notempty" ; f:source <https://lex.dk/regnm%C3%A5ler> .
+f:maale-vejr-fejl-toerrer a f:Card ; f:label "solen tørrer vandet"@da ; f:figure "gauge-c-dry" ; f:source <https://lex.dk/regnm%C3%A5ler> .
+f:maale-vejr-fejl-tag a f:Card ; f:label "et tag er i vejen"@da ; f:figure "gauge-c-underroof" ; f:source <https://lex.dk/regnm%C3%A5ler> .
+f:maale-vejr-fejl-vaelter a f:Card ; f:label "glasset væltede"@da ; f:figure "gauge-c-fell" ; f:source <https://lex.dk/regnm%C3%A5ler> .
+f:maale-vejr-termometer-skygge a f:Card ; f:label "i skygge med luft til"@da ; f:figure "gauge-c-shade" ; f:source <https://en.wikipedia.org/wiki/Stevenson_screen> .
+f:maale-vejr-termometer-kasse a f:Card ; f:label "hvid kasse med sprækker"@da ; f:figure "gauge-c-screen" ; f:source <https://en.wikipedia.org/wiki/Stevenson_screen> .
+f:maale-vejr-termometer-sol a f:Card ; f:label "midt i solen"@da ; f:figure "gauge-c-insun" ; f:source <https://en.wikipedia.org/wiki/Stevenson_screen> .
+f:maale-vejr-termometer-mur a f:Card ; f:label "på en varm mur"@da ; f:figure "gauge-c-wall" ; f:source <https://en.wikipedia.org/wiki/Stevenson_screen> .
+f:maale-vejr-termometer-asfalt a f:Card ; f:label "på asfalten"@da ; f:figure "gauge-c-asphalt" ; f:source <https://en.wikipedia.org/wiki/Stevenson_screen> .
+f:maale-vejr-termometer-bil a f:Card ; f:label "i en lukket bil"@da ; f:figure "gauge-c-incar" ; f:source <https://en.wikipedia.org/wiki/Stevenson_screen> .
+f:maale-vejr-diagram-regn a f:Card ; f:label "millimeter regn"@da ; f:figure "gauge-c-rainday" ; f:source <https://lex.dk/regnm%C3%A5ler> .
+f:maale-vejr-diagram-torden a f:Card ; f:label "dage med torden"@da ; f:figure "gauge-c-thunder" ; f:source <https://lex.dk/regnm%C3%A5ler> .
+f:maale-vejr-diagram-soltimer a f:Card ; f:label "timer med sol"@da ; f:figure "gauge-c-sunhours" ; f:source <https://lex.dk/regnm%C3%A5ler> .
+f:maale-vejr-diagram-kl14 a f:Card ; f:label "grader klokken 14"@da ; f:figure "gauge-c-temp14" ; f:source <https://lex.dk/termometer> .
+f:maale-vejr-diagram-hav a f:Card ; f:label "havets temperatur"@da ; f:figure "gauge-c-seatemp" ; f:source <https://lex.dk/termometer> .
+f:maale-vejr-diagram-nat a f:Card ; f:label "nattens temperatur"@da ; f:figure "gauge-c-nighttemp" ; f:source <https://lex.dk/termometer> .
+
+f:tekst-maale-vejr-dagbog a f:Passage ; f:lines (
+    "Mandag: 3 millimeter, læst klokken 8."@da
+    "Tirsdag: 0 millimeter, læst klokken 8."@da
+    "Onsdag: 14 millimeter, læst klokken 8."@da
+    "Vores nabo målte 5 millimeter onsdag."@da
+    "Haveslangen havde sprøjtet hen over måleren."@da
+    "Torsdag: 2 millimeter, læst klokken 8."@da
+    "Hele ugen skinnede solen om eftermiddagen."@da
+  ) .
