@@ -16,3 +16,5 @@
 ## Oplæsning
 
 Lydfilerne i `content/speech` er syntetisk tale og ikke en optagelse af et menneske. De er lavet med stemmen Nic fra [Røst v3](https://huggingface.co/CoRal-project/roest-v3-chatterbox-500m) fra Alexandra Instituttet. Modellen ligger ikke i repoet. Dens [OpenRAIL-licens](https://huggingface.co/CoRal-project/roest-v3-chatterbox-500m/blob/main/LICENSE) gør ikke krav på lyden, men dens regler for brug i Attachment A gælder også for lydfilerne.
+
+Engelske og franske ord er sagt af stemmerne `bf_emma` og `ff_siwis` fra [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0). Den franske stemme er trænet på [SIWIS](https://datashare.ed.ac.uk/handle/10283/2353) (CC BY 4.0). Tyske ord er sagt af `thorsten-high` fra [Piper](https://huggingface.co/rhasspy/piper-voices), trænet på [Thorsten-Voice](https://github.com/thorstenMueller/Thorsten-Voice) (CC0).
