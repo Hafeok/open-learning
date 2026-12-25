@@ -1,0 +1,201 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: rækkefølgen i varmetransport-stave følger varmeledningsevnen i W/(m K): kobber cirka 400, jern cirka 80, glas cirka 1, træ cirka 0,15 (https://en.wikipedia.org/wiki/List_of_thermal_conductivities).
+# Blandingen i varmetransport-midt-imellem er regnet: lige meget vand på 20 og 60 grader ender midt imellem, på 40.
+# Termokanden: 90, 87, 84, 81, 78 grader.
+# Termokande: https://home.howstuffworks.com/thermos2.htm. Varmestråling: https://lex.dk/varmestr%C3%A5ling
+# Tør luft bliver cirka 1 grad koldere for hver 100 meter, den stiger: https://www.ess.uci.edu/~yu/class/ess124/Lecture.6.stability.pdf
+# Hud sender næsten lige meget varmestråling, uanset hvor mørk den er. Blankt metal sender lidt: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7688144/
+# Vand er tungest ved cirka 4 grader: https://lex.dk/vand
+# Fra Solen til Jorden er der cirka 150 millioner kilometer, og lyset er cirka 8 minutter om det: https://lex.dk/Solen
+# Forenklet: et låg på en kop stopper også vand i at fordampe, og det tager varme med. Det siger teksten.
+
+f:modul-varmetransport a f:Module ;
+  f:teaches f:varmetransport ;
+  f:question "Hvordan kan Solen varme dig, når der er helt tomt hele vejen herhen?"@da ;
+  f:steps (
+    [ f:figure "heat-three-ways" ;
+      f:text "Varme kan flytte sig på tre måder. Den kan gå gennem en ting. Det hedder {b:ledning}. Den kan også følge med luft eller vand, der flytter sig. Det hedder strømning."@da ]
+    [ f:figure "heat-three-ways" ;
+      f:text "Den tredje måde er {a:stråling}. Så rejser varmen som en slags lys. Et bål gør alle tre ting på én gang. Vi tager dem én ad gangen."@da ]
+    [ f:figure "heat-conduct" ;
+      f:text "Sæt en ske i varm te. {a:Partiklerne} nederst ryster meget. De støder til naboerne, så de også ryster, og de støder til de næste. Partiklerne bliver på deres plads. Det er kun rystelsen, der vandrer op gennem skeen."@da ]
+    [ f:figure "heat-metal" ;
+      f:text "Metal leder varme særlig hurtigt. Inde i partiklerne sidder der små {a:elektroner}. De har det, der hedder elektrisk ladning. I metal er nogle af dem løse, og de tager varmen med sig langt på én gang."@da ]
+    [ f:figure "heat-metal" ;
+      f:text "{b:Træ}, uld og plast har næsten ingen løse elektroner. Derfor er håndtaget på en gryde tit af træ eller plast. Hvorfor elektronerne er løse i metal, står i Ledere og isolatorer."@da ]
+    [ f:figure "heat-metal" ;
+      f:text "Man kan måle, hvor godt noget leder varme. Glas leder flere gange bedre end {b:træ}. Jern leder cirka 80 gange bedre end glas. Og kobber leder cirka 5 gange bedre end jern."@da ]
+    [ f:figure "heat-air-trap" ;
+      f:text "Luft leder varme rigtig dårligt, for der er langt mellem partiklerne. Men luften må ikke løbe væk. I uld, dun og dobbelte ruder er {b:luften} fanget i små rum. Det er luften, der holder dig varm."@da ]
+    [ f:figure "heat-air-trap" ;
+      f:text "Bliver ulden helt våd, tager vandet meget af {b:luftens} plads. Vand leder varme over 20 gange bedre end luft. Derfor fryser man hurtigt i vådt tøj."@da ]
+    [ f:figure "heat-wind" ;
+      f:text "Hvorfor føles blæst så kold? Din hud varmer {a:den luft}, der ligger tættest på. Blæser det, bliver den varme luft skubbet væk, og ny, {b:kold luft} kommer til. Luften er ikke blevet koldere. Den tager bare varmen hurtigere."@da ]
+    [ f:figure "heat-rise" ;
+      f:text "Nu til strømning. I {a:varm luft} farer partiklerne hurtigere og skubber hinanden længere væk. Partiklerne bliver ikke større, men der er færre på samme plads."@da ]
+    [ f:figure "heat-rise" ;
+      f:text "Så en liter {a:varm luft} vejer mindre end en liter kold. Den {b:kolde}, tunge luft synker ned og skubber den varme op."@da ]
+    [ f:figure "heat-loop" ;
+      f:text "I en gryde stiger {a:det varme vand} op, og {b:det kolde} synker ned og bliver varmt. Så går det i ring. Sådan varmer en radiator en hel stue, og sådan begynder vinden."@da ]
+    [ f:figure "heat-lid" ;
+      f:text "{a:Damp} fra teen tager også varme med. Er det en fjerde måde? Nej, varmen følger med noget, der flytter sig, så det er en slags strømning. Men damp bærer ekstra meget, for det koster energi at rive partiklerne løs. {b:Et låg} holder både luften og dampen tilbage."@da ]
+    [ f:figure "heat-lake" ;
+      f:text "Stiger varmt vand altid op? Nej. {b:Vand} er tungest ved cirka 4 grader. Er det koldere, bliver det lettere igen og lægger sig øverst. Derfor fryser en sø fra toppen, og fiskene kan leve nedenunder."@da ]
+    [ f:figure "heat-mountain" ;
+      f:text "Varm luft stiger op. Hvorfor er der så koldt på et bjerg? Højere oppe er der mindre luft, der trykker. Så breder luften sig ud og skubber til luften omkring sig. Det koster energi, og partiklerne mister fart. Tør luft bliver cirka 1 grad koldere for hver 100 meter."@da ]
+    [ f:figure "heat-solid-no-flow" ;
+      f:text "Hvorfor strømmer varmen ikke i en ske? Fordi partiklerne i noget fast sidder på hver sin plads. De kan ryste, men ikke rejse. Strømning kræver noget, der kan løbe: vand, luft eller for eksempel det flydende jern dybt i Jorden."@da ]
+    [ f:figure "heat-radiate" ;
+      f:text "Så er der stråling. Alt, hvad der findes, sender {a:usynligt lys} ud hele tiden: dig, teen og en kold sten. Det hedder varmestråling. Jo varmere noget er, jo mere sender det."@da ]
+    [ f:figure "heat-balance" ;
+      f:text "Hvorfor bliver en kold sten så ikke koldere og koldere? Fordi alt omkring den også sender {b:stråler}, og stenen tager imod. Er den lige så varm som resten, får den lige så meget, som den {a:giver}. Er den varmere, giver den mest. Så bliver den koldere."@da ]
+    [ f:figure "heat-ripple" ;
+      f:text "Hvordan bliver rysten til lys? Partikler har ladninger i sig. Omkring hver {a:ladning} er der noget, der hedder et elektrisk felt. Det er der også, hvor der er tomt."@da ]
+    [ f:figure "heat-ripple" ;
+      f:text "Ryster {a:ladningen}, løber der {b:en bølge} ud gennem feltet, og den bølge er lys. Lyd skal have luft at ryste i, men lys har feltet. Mere kommer i emnet Usynligt lys. Selve beregningen kræver matematik på et højt niveau."@da ]
+    [ f:figure "heat-camera" ;
+      f:text "Man kan ikke se varmestråling, men et varmekamera kan. På skærmen lyser {a:et menneske} i mørke. Bliver noget varmt nok, kan dine øjne også se det. Ved cirka 500 grader begynder jern at gløde svagt rødt."@da ]
+    [ f:figure "forms-light" ;
+      f:text "Stråling har ikke brug for partikler. Den er {a:lys}, og lys kan rejse, hvor der er helt tomt. Fra Solen er der cirka 150 millioner kilometer. Turen tager 8 minutter. Når lyset rammer din hud, får det partiklerne til at ryste, og så er det varme."@da ]
+    [ f:figure "heat-dark-light" ;
+      f:text "Mørke ting tager imod det meste af {a:lyset} og bliver varme. Hvide og blanke ting kaster det tilbage. Derfor brænder sort asfalt under fødderne om sommeren."@da ]
+    [ f:figure "heat-dark-light" ;
+      f:text "Virker hvid også mod din egen varme? Næsten ikke. Kroppens usynlige {a:lys} tager en hvid trøje imod cirka lige så godt som en sort. Blankt metal kaster begge slags tilbage. Derfor er et redningstæppe blankt og ikke bare hvidt."@da ]
+    [ f:figure "heat-direction" ;
+      f:text "Hvorfor går varmen af sig selv altid fra varmt til koldt? Når en {a:hurtig partikel} støder ind i en {b:langsom}, bliver den hurtige som regel langsommere, og den langsomme hurtigere. Efter mange stød har de to slags næsten samme fart i gennemsnit. Så er der ikke mere at udligne."@da ]
+    [ f:figure "heat-cooling" ;
+      f:text "Jo større forskel, jo hurtigere flytter varmen sig. Derfor falder {a:teen} mest i begyndelsen. Når den næsten er lige så varm som {b:stuen}, går det meget langsomt."@da ]
+    [ f:figure "heat-direction" ;
+      f:text "Kunne varmen gå baglæns, så teen blev varmere af sig selv? Det er ikke helt umuligt. Men milliarder af milliarder af stød skulle tilfældigt gå samme vej. Det er som at blande kort og få dem i rækkefølge, bare meget værre. Det er aldrig set."@da ]
+    [ f:figure "heat-fridge" ;
+      f:text "Et køleskab flytter varme fra {b:koldt} til {a:varmt}. Hvordan kan det det? Det sker ikke af sig selv. En motor bruger energi fra stikkontakten på at pumpe varmen ud. Mærk bag på køleskabet: dér er der varmt."@da ]
+    [ f:figure "heat-thermos" ;
+      f:text "En termokande stopper alle tre. Mellem to vægge er der {a:tomt rum}, så varmen hverken kan ledes eller strømme. Væggene er blanke, så strålingen bliver kastet tilbage. Lidt slipper alligevel ud ved proppen. Derfor bliver teen kold til sidst."@da ]
+    [ f:figure "forms-light" ;
+      f:text "Så Solen kan ikke varme dig med ledning eller strømning. Næsten hele vejen er der tomt, og først til sidst kommer Jordens luft. Derfor er det stråling. {a:Lyset} bærer energien. Den bliver til varme, når lyset rammer noget."@da ]
+  ) ;
+  f:tasks (
+    f:varmetransport-tre-maader
+    f:varmetransport-stave
+    f:varmetransport-gryde
+    f:varmetransport-midt-imellem
+    f:varmetransport-dagen-efter
+    f:varmetransport-holder-paa-varmen
+    f:varmetransport-roeg-i-huset
+    f:varmetransport-i-solen
+    f:varmetransport-termokande
+    f:varmetransport-stop-varmen
+    f:varmetransport-kugle-i-tomt-rum
+    f:varmetransport-sten-straaler
+  ) .
+
+f:varmetransport-tre-maader a f:SortTask ; f:exercises f:varmetransport ;
+  f:prompt "En ske bliver varm i te. En bar fod bliver kold på et gulv. Røg stiger op ad en skorsten. En radiator varmer oppe under loftet. Solen varmer dit ansigt. Et bål varmer en hånd ved siden af. Hvordan flytter varmen sig mest?"@da ;
+  f:groups (
+    [ f:label "Ledning"@da ; f:cards ( f:varmetransport-tre-maader-ske f:varmetransport-tre-maader-fod ) ]
+    [ f:label "Strømning"@da ; f:cards ( f:varmetransport-tre-maader-roeg f:varmetransport-tre-maader-radiator ) ]
+    [ f:label "Stråling"@da ; f:cards ( f:varmetransport-tre-maader-sol f:varmetransport-tre-maader-baal ) ]
+  ) ;
+  f:hint "Rører tingene hinanden? Er der noget, der løber opad? Eller kommer det på tværs som lys?"@da ;
+  f:because "Skeen og gulvet rører. Røg og varm luft stiger op. Ved siden af bålet stiger luften væk fra hånden, så dér er det strålingen, du mærker."@da .
+
+f:varmetransport-stave a f:OrderTask ; f:exercises f:varmetransport ;
+  f:prompt "Fire lige store stave står med den ene ende i varmt vand. På den anden ende ligger en klat smør. Læg den stav først, der leder varmen bedst op til smørret."@da ;
+  f:order ( "kobber"@da "jern"@da "glas"@da "træ"@da ) ;
+  f:hint "Hvilke to har løse elektroner? Og hvilken af de andre laver man grydeskeer af?"@da ;
+  f:because "Kobber leder cirka fem gange bedre end jern. Glas leder meget dårligere, og træ er dårligst. På glas og træ når smørret måske slet ikke at smelte, for varmen slipper ud på vejen."@da .
+
+f:varmetransport-gryde a f:OrderTask ; f:exercises f:varmetransport ;
+  f:prompt "En gryde vand står på en varm plade. Læg det, der sker, i rækkefølge."@da ;
+  f:order ( "pladen varmer grydens bund"@da "bunden varmer vandet lige over den"@da "det nederste vand fylder mere og bliver let"@da "koldt vand synker ned og skubber det varme op"@da "alt vandet i gryden er varmt"@da ) ;
+  f:hint "Hvilket vand rører bunden først?"@da ;
+  f:because "Først ledning gennem bunden, så strømning i vandet. Uden strømning ville toppen være kold meget længe."@da .
+
+f:varmetransport-midt-imellem a f:LineTask ; f:exercises f:varmetransport ;
+  f:prompt "Du blander lige meget vand på 20 grader og på 60 grader. Hvor varmt bliver det?"@da ;
+  f:answer 40 ; f:from 0 ; f:to 100 ; f:step 5 ; f:marks ( 0 50 100 ) ;
+  f:hint "De varme partikler giver af deres fart til de kolde, til de er ens. Hvad ligger lige langt fra 20 og 60?"@da ;
+  f:because "40 ligger midt imellem. Det ene vand falder 20 grader, og det andet stiger 20."@da .
+
+f:varmetransport-dagen-efter a f:NumberTask ; f:exercises f:varmetransport ;
+  f:prompt "En kop te på 80 grader står med låg på i en stue, hvor der er 21 grader. Ingen rører den. Hvor mange grader er teen næste dag?"@da ;
+  f:answer 21 ;
+  f:hint "Hvornår holder varmen op med at flytte sig?"@da ;
+  f:because "Varmen løber ud, til te og stue er lige varme. Så er der ingen forskel mere, og teen bliver på 21 grader."@da .
+
+f:varmetransport-holder-paa-varmen a f:SortTask ; f:exercises f:varmetransport ;
+  f:prompt "Her er en tør hue og en drivvåd hue af uld, en tyk dunjakke, en enkelt rude og en dobbelt rude. Hvem er god til at holde på varmen?"@da ;
+  f:groups (
+    [ f:label "God"@da ; f:cards ( f:varmetransport-holder-paa-varmen-toer f:varmetransport-holder-paa-varmen-dun f:varmetransport-holder-paa-varmen-dobbelt ) ]
+    [ f:label "Dårlig"@da ; f:cards ( f:varmetransport-holder-paa-varmen-vaad f:varmetransport-holder-paa-varmen-enkelt ) ]
+  ) ;
+  f:hint "Hvor er der luft, som ikke kan løbe væk?"@da ;
+  f:because "Fanget luft leder varme dårligt. I den våde hue har vand taget meget af luftens plads, og i den enkelte rude er der ingen luft imellem."@da .
+
+f:varmetransport-roeg-i-huset a f:OrderTask ; f:exercises f:varmetransport ;
+  f:prompt "Der er ild i et rum. Læg det sted først, hvor luften er koldest."@da ;
+  f:order ( "nede ved gulvet"@da "i knæhøjde"@da "i hovedhøjde"@da "oppe under loftet"@da ) ;
+  f:hint "Hvor går den varme luft hen?"@da ;
+  f:because "Varm røg er lettere end kold luft, så den samler sig øverst. Derfor kravler brandfolk."@da .
+
+f:varmetransport-i-solen a f:SortTask ; f:exercises f:varmetransport ;
+  f:prompt "En mørk bil, asfalt, en mørk trøje, en hvid bil, sne og et blankt redningstæppe ligger i solen. Hvad bliver hurtigt varmt af strålingen, og hvad kaster det meste tilbage?"@da ;
+  f:groups (
+    [ f:label "Bliver hurtigt varmt"@da ; f:cards ( f:varmetransport-i-solen-sortbil f:varmetransport-i-solen-asfalt f:varmetransport-i-solen-troeje ) ]
+    [ f:label "Kaster det meste tilbage"@da ; f:cards ( f:varmetransport-i-solen-hvidbil f:varmetransport-i-solen-sne f:varmetransport-i-solen-taeppe ) ]
+  ) ;
+  f:hint "Hvad ser lyst ud, fordi der kommer meget lys fra det til dit øje?"@da ;
+  f:because "Det sorte beholder lyset. Det hvide og det blanke sender det videre, også til dine øjne. Derfor ser det lyst ud."@da .
+
+f:varmetransport-termokande a f:NumberTask ; f:exercises f:varmetransport ;
+  f:prompt "Teen i en termokande er 90 grader. I de første 4 timer falder den cirka 3 grader hver time. Cirka hvor mange grader er den så?"@da ;
+  f:answer 78 ;
+  f:hint "Tæl ned: hvad er den efter 1 time, og efter 2?"@da ;
+  f:because "Den går fra 90 til 87, 84, 81 og 78 grader."@da .
+
+f:varmetransport-stop-varmen a f:SortTask ; f:exercises f:varmetransport ;
+  f:prompt "En grydelap, et håndtag af træ, et låg på en kop, et lukket vindue i blæst, en parasol og et blankt redningstæppe. Hvilken vej stopper de mest?"@da ;
+  f:groups (
+    [ f:label "Ledning"@da ; f:cards ( f:varmetransport-stop-varmen-lap f:varmetransport-stop-varmen-haandtag ) ]
+    [ f:label "Strømning"@da ; f:cards ( f:varmetransport-stop-varmen-laag f:varmetransport-stop-varmen-vindue ) ]
+    [ f:label "Stråling"@da ; f:cards ( f:varmetransport-stop-varmen-parasol f:varmetransport-stop-varmen-taeppe ) ]
+  ) ;
+  f:hint "Rører du ved noget varmt, løber der luft, eller kommer der lys?"@da ;
+  f:because "Lap og træ leder dårligt. Låg og vindue holder luften på plads. Parasol og blankt tæppe står i vejen for strålerne."@da .
+
+f:varmetransport-kugle-i-tomt-rum a f:OrderTask ; f:exercises f:varmetransport ;
+  f:prompt "En varm kugle hænger i et helt tomt rum uden luft. Læg det, der sker, i rækkefølge."@da ;
+  f:order ( "kuglen er varm, og væggen er kold"@da "kuglen sender stråler ud"@da "strålerne rammer væggen"@da "væggen bliver lidt varmere"@da "kugle og væg er lige varme"@da ) ;
+  f:hint "Hvilken af de tre veje virker uden luft?"@da ;
+  f:because "Uden partikler er der hverken ledning eller strømning. Strålerne er hurtige, men de flytter kun lidt varme ad gangen. Sådan slipper et rumskib af med varme."@da .
+
+f:varmetransport-sten-straaler a f:NumberTask ; f:exercises f:varmetransport ;
+  f:prompt "En sten ligger i et lukket rum. Stenen, luften og væggene er alle 15 grader. Stenen sender stråler ud hele dagen. Hvor mange grader er den om aftenen?"@da ;
+  f:answer 15 ;
+  f:hint "Stenen sender stråler ud. Hvad gør væggene imens?"@da ;
+  f:because "Væggene sender lige så meget til stenen, som den sender til dem. Så bliver den på 15 grader."@da .
+
+f:varmetransport-tre-maader-ske a f:Card ; f:label "ske i te"@da ; f:figure "heat-c-spoon" ; f:source <https://lex.dk/varmetransmission> .
+f:varmetransport-tre-maader-fod a f:Card ; f:label "fod på gulv"@da ; f:figure "heat-c-foot" ; f:source <https://lex.dk/varmetransmission> .
+f:varmetransport-tre-maader-roeg a f:Card ; f:label "røg"@da ; f:figure "heat-c-smoke" ; f:source <https://lex.dk/varmetransmission> .
+f:varmetransport-tre-maader-radiator a f:Card ; f:label "under loftet"@da ; f:figure "heat-c-radiator" ; f:source <https://lex.dk/varmetransmission> .
+f:varmetransport-tre-maader-sol a f:Card ; f:label "sol i ansigtet"@da ; f:figure "heat-c-sun-face" ; f:source <https://lex.dk/varmetransmission> .
+f:varmetransport-tre-maader-baal a f:Card ; f:label "hånd ved bål"@da ; f:figure "heat-c-fire-hand" ; f:source <https://lex.dk/varmetransmission> .
+f:varmetransport-holder-paa-varmen-toer a f:Card ; f:label "tør hue"@da ; f:figure "wool-hat" ; f:source <https://lex.dk/varmeisolering> .
+f:varmetransport-holder-paa-varmen-dun a f:Card ; f:label "dunjakke"@da ; f:figure "heat-c-down" ; f:source <https://lex.dk/varmeisolering> .
+f:varmetransport-holder-paa-varmen-dobbelt a f:Card ; f:label "dobbelt rude"@da ; f:figure "heat-c-window-2" ; f:source <https://lex.dk/varmeisolering> .
+f:varmetransport-holder-paa-varmen-vaad a f:Card ; f:label "drivvåd hue"@da ; f:figure "heat-c-wethat" ; f:source <https://lex.dk/varmeisolering> .
+f:varmetransport-holder-paa-varmen-enkelt a f:Card ; f:label "enkelt rude"@da ; f:figure "heat-c-window-1" ; f:source <https://lex.dk/varmeisolering> .
+f:varmetransport-i-solen-sortbil a f:Card ; f:label "mørk bil"@da ; f:figure "forms-c-blackcar" ; f:source <https://lex.dk/varmestr%C3%A5ling> .
+f:varmetransport-i-solen-asfalt a f:Card ; f:label "asfalt"@da ; f:figure "forms-c-asphalt" ; f:source <https://lex.dk/varmestr%C3%A5ling> .
+f:varmetransport-i-solen-troeje a f:Card ; f:label "mørk trøje"@da ; f:figure "heat-c-shirt" ; f:source <https://lex.dk/varmestr%C3%A5ling> .
+f:varmetransport-i-solen-hvidbil a f:Card ; f:label "hvid bil"@da ; f:figure "heat-c-whitecar" ; f:source <https://lex.dk/varmestr%C3%A5ling> .
+f:varmetransport-i-solen-sne a f:Card ; f:label "sne"@da ; f:figure "thing-snow" ; f:source <https://lex.dk/varmestr%C3%A5ling> .
+f:varmetransport-i-solen-taeppe a f:Card ; f:label "blankt tæppe"@da ; f:figure "heat-c-foil" ; f:source <https://lex.dk/varmestr%C3%A5ling> .
+f:varmetransport-stop-varmen-lap a f:Card ; f:label "grydelap"@da ; f:figure "heat-c-potholder" ; f:source <https://lex.dk/varmetransmission> .
+f:varmetransport-stop-varmen-haandtag a f:Card ; f:label "træhåndtag"@da ; f:figure "heat-c-woodhandle" ; f:source <https://lex.dk/varmetransmission> .
+f:varmetransport-stop-varmen-laag a f:Card ; f:label "låg"@da ; f:figure "heat-c-lid" ; f:source <https://lex.dk/varmetransmission> .
+f:varmetransport-stop-varmen-vindue a f:Card ; f:label "lukket vindue"@da ; f:figure "heat-c-closed" ; f:source <https://lex.dk/varmetransmission> .
+f:varmetransport-stop-varmen-parasol a f:Card ; f:label "parasol"@da ; f:figure "heat-c-parasol" ; f:source <https://lex.dk/varmetransmission> .
+f:varmetransport-stop-varmen-taeppe a f:Card ; f:label "blankt tæppe"@da ; f:figure "heat-c-foil" ; f:source <https://lex.dk/varmetransmission> .
