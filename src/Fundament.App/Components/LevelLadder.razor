@@ -37,7 +37,7 @@
             .Where(c => c.Subject == Subject && c.Stage is not null)
             .GroupBy(c => c.Stage!.Id)
             .ToDictionary(g => g.Key, g => string.Join(", ", g
-                .OrderBy(c => State.Package.ModuleFor(c.Id) is null)
+                .OrderByDescending(c => State.Package.HasModule(c.Id))
                 .ThenByDescending(c => graph.Carries(c.Id).Count())
                 .ThenBy(c => c.Id, StringComparer.Ordinal)
                 .Take(3)

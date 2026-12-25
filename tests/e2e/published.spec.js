@@ -42,6 +42,7 @@ const host = {
 };
 
 const question = 'Hvorfor er en husbåd en båd, når et bådehus er et hus?';
+const figure = 'house-and-boat';
 const recording = `content/speech/${sha256(question, 'hex').slice(0, 16)}.mp3`;
 
 /** Publishes a recording of the question. The hash can be made wrong. */
@@ -49,7 +50,8 @@ const publishRecording = async (damaged = false) => {
     const sound = await readFile(new URL('./tone.mp3', import.meta.url));
     const manifest = JSON.parse(await published('content/manifest.json'));
     manifest.version = 'recorded';
-    manifest.files = manifest.files.filter(f => !f.path.startsWith('speech/'));
+    // Without the figures, because the recordings come after them and there are thousands.
+    manifest.files = manifest.files.filter(f => !/^(speech|figures)\//.test(f.path) || f.path === `figures/${figure}.svg`);
     manifest.files.push({ path: recording.slice('content/'.length), sha256: sha256(damaged ? 'other' : sound, 'hex') });
     host.changed[recording] = sound;
     host.changed['content/manifest.json'] = JSON.stringify(manifest);
@@ -95,15 +97,15 @@ test('new content is used from the next screen, and only what changed is fetched
     await page.reload();
     await expect(version(page)).toContainText('Nyt indhold er hentet');
     await expect(version(page)).not.toContainText('Indhold: new');
-    // The recordings and the species of the first visit can still be on their way in the background.
-    expect(host.requests.filter(r => /^content\/(?!speech\/|tree\/species\/)/.test(r)).sort()).toEqual(['content/figures/new.svg', 'content/manifest.json']);
+    // The figures, the recordings and the species of the first visit can still be on their way in the background.
+    expect(host.requests.filter(r => /^content\/(?!speech\/|tree\/species\/|figures\/(?!new))/.test(r)).sort()).toEqual(['content/figures/new.svg', 'content/manifest.json']);
 
     await page.getByRole('link', { name: 'Luk' }).click();
     await page.getByRole('link', { name: 'Forældre' }).click();
     await expect(version(page)).toContainText('Indhold: new');
 });
 
-test('a recording is fetched in the background and plays without a network', async ({ page, context }) => {
+test('figures and recordings are fetched in the background and work without a network', async ({ page, context }) => {
     await publishRecording();
     await page.goto(`${host.url}foraeldre`);
     await expect(version(page)).toContainText('Det er det nyeste.');
@@ -131,6 +133,8 @@ test('a recording is fetched in the background and plays without a network', asy
     await offline.evaluate(() => Blazor.navigateTo('modul/sammensatte-ord'));
     await offline.getByRole('button', { name: 'Læs op' }).first().click();
     await expect.poll(() => offline.evaluate(() => window.played)).toEqual([expect.stringMatching(/^blob:/)]);
+    await offline.getByRole('button', { name: 'Se hvordan' }).click();
+    await expect(offline.locator('.app-figure svg')).toBeVisible();
 });
 
 test('a damaged recording does not stop new content', async ({ page }) => {

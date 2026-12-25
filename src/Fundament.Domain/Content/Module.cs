@@ -45,6 +45,14 @@ public sealed record Module(
     /// </summary>
     public bool HasNegativeAnswers => Tasks.OfType<NumberTask>().Any(t => t.Answer < 0);
 
+    /// <summary>Every figure the child meets in it. A figure can come more than once.</summary>
+    public IEnumerable<string> Figures => Steps.Select(s => s.Figure)
+        .Concat(Tasks.Select(t => t.Figure))
+        .Concat(Tasks.OfType<SortTask>().SelectMany(t => t.Cards).Select(c => c.Figure))
+        .Concat(Tasks.OfType<MatchWordsTask>().SelectMany(t => t.Pictures).Select(p => p.Figure))
+        .Concat(Tasks.OfType<FillSentencesTask>().SelectMany(t => t.Sentences).Select(s => s.Figure))
+        .OfType<string>();
+
     /// <summary>The task with this id, also when it was made from a template.</summary>
     public LearningTask? FindTask(string id) =>
         Tasks.FirstOrDefault(t => t.Id == id) ?? Templates.Select(t => t.Find(id)).FirstOrDefault(t => t is not null);
