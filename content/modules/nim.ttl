@@ -1,0 +1,169 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: et særskilt script spiller alle spil til ende og finder de farlige tal.
+# Nim og bevis for metoden: https://en.wikipedia.org/wiki/Nim
+# Maskinen Nimrod fra 1951: https://en.wikipedia.org/wiki/Nimrod_(computer)
+# Kilderne er ikke åbnet.
+
+f:modul-nim a f:Module ;
+  f:teaches f:nim ;
+  f:question "Hvorfor vinder den samme hver gang?"@da ;
+  f:steps (
+    [ f:figure "nim-seven" ;
+      f:text "Her ligger 7 tændstikker. To spillere skiftes til at tage 1 eller 2. Den, der tager den sidste, vinder. Prøv det først med en anden. Hvem vinder?"@da ]
+    [ f:figure "nim-one-two" ;
+      f:text "Begynd med slutningen, for den er let at se. Ligger der {a:1 eller 2}, når det er din tur, så tag dem alle. Du har vundet."@da ]
+    [ f:figure "nim-three" ;
+      f:text "Ligger der {b:3}, er det skidt. Tager du 1, ligger der 2 tilbage. Tager du 2, ligger der 1. Uanset hvad du gør, tager den anden resten. 3 er et farligt tal."@da ]
+    [ f:figure "nim-four-five" ;
+      f:text "Ligger der {a:4}, så tag 1. Ligger der {a:5}, så tag 2. Begge gange ligger der {b:3} tilbage, og nu er det den anden, der står med det farlige tal."@da ]
+    [ f:figure "nim-line" ;
+      f:text "Hvad med 6? Derfra kan du kun komme til 5 eller 4, og de er begge gode for den anden. Så {b:6} er farligt. På samme måde er 9 og 12 farlige. De farlige tal er 3, 6, 9, 12 og videre."@da ]
+    [ f:figure "nim-line" ;
+      f:text "Der er også ring om {b:0}. Ligger der 0, når det er din tur, har den anden lige taget den sidste. Så har du tabt. Derfor er 1 og 2 gode: derfra kan du give 0 videre."@da ]
+    [ f:figure "nim-pairs" ;
+      f:text "Hvorfor lige 3 ad gangen? Tager den anden {b:1}, så tager du {a:2}. Tager den anden {b:2}, så tager du {a:1}. Til sammen forsvinder der altid 3. Så du kan holde den anden på de farlige tal hele vejen ned."@da ]
+    [ f:figure "nim-seven-solved" ;
+      f:text "Nu kan du svare for de 7. {a:Tag 1}, så der ligger {b:6}. Svar så altid med det, der gør 3 til sammen. Den, der begynder, kan vinde hver gang."@da ]
+    [ f:figure "nim-six" ;
+      f:text "Ligger der 6 fra starten, er det omvendt. Så kan den, der begynder, ikke undgå at give et godt tal videre. Den anden kan vinde hver gang. Det er ikke held. Tallet har bestemt det, før I begynder."@da ]
+    [ f:figure "nim-line" ;
+      f:text "Er 100 farligt? Tæl 3 frem ad gangen, så kommer du til 99. Der er 1 mere, så 100 er godt. Tag 1. Der er en hurtigere vej med at dele, og den kommer senere."@da ]
+    [ f:figure "nim-either" ;
+      f:text "Kan et tal være hverken godt eller farligt? Nej. Enten kan du sende den anden til et {b:farligt} tal, og så er dit {a:godt}. Eller også kan du ikke, og så er dit farligt. Der er ikke andet at vælge imellem."@da ]
+    [ f:figure "nim-pairs-four" ;
+      f:text "Nu må man tage 1, 2 eller 3. Så kan du altid fylde op til {b:4}: 1 og 3, 2 og 2, 3 og 1. De farlige tal bliver 4, 8, 12 og 16."@da ]
+    [ f:figure "nim-no-zero" ;
+      f:text "Kunne man blive ved med at fylde op til 3? Nej. Tager den anden {b:3}, skulle du tage {a:0}, og det må man ikke. Må man tage alle tal fra 1 og op til et største tal, så fyld op til 1 mere end det største. Springer reglen et tal over, må du regne efter igen."@da ]
+    [ f:figure "nim-pairs-four" ;
+      f:text "Kunne man så fylde op til 5? Nej. Tager den anden {b:1}, skulle du tage 4. Det må du heller ikke, når man højst må tage 3. Kun med 4 har du et svar hver gang."@da ]
+    [ f:figure "nim-last-loses" ;
+      f:text "Lav reglen om: den, der tager den sidste, taber. Så er {b:1} farligt, for den skal du tage. Fra 2 og 3 kan du give 1 videre, så de er gode. Fra {b:4} kan du kun komme til 3 og 2, så 4 er farligt. Bliv ved, og du får 1, 4, 7 og 10."@da ]
+    [ f:figure "nim-two-piles" ;
+      f:text "Her er to lige store bunker. Man må tage så mange, man vil, men kun fra én bunke. Den sidste vinder. Lige meget hvad {b:den anden} gør, kan {a:du} gøre det samme i den anden bunke. Så har du altid et svar."@da ]
+    [ f:figure "nim-two-uneven" ;
+      f:text "Er bunkerne ikke lige store, så {a:gør dem lige store}. Så er det den anden, der står med to ens. Med tre bunker findes der også en regel, men den er sværere. Den bruger tal skrevet med kun 0 og 1. Den kommer senere."@da ]
+    [ f:figure "nim-waiting" ;
+      f:text "Står du på et farligt tal, har du så tabt? Ikke endnu. Den anden skal svare rigtigt hver gang. Tag 1, så spillet varer længe, og vent på en fejl. Så snart den anden tager forkert, er du foran."@da ]
+    [ f:figure "nim-backwards" ;
+      f:text "Hvorfor virkede det at begynde bagfra? Fordi slutningen er så lille, at man kan se det hele. Når du kender 3, kan du finde 6. Når du kender 6, kan du finde 9. Hvert svar bygger på det forrige."@da ]
+    [ f:figure "nim-machine" ;
+      f:text "I 1951 kunne man spille mod en maskine, der kunne spillet med bunker. Den hed Nimrod. Mange spil kan man ikke regne hele vejen, for de kan gå på alt for mange måder. I skak ved ingen endnu, om den, der begynder, altid kan vinde."@da ]
+  ) ;
+  f:tasks (
+    f:nim-otte
+    f:nim-ti
+    f:nim-bunkerne
+    f:nim-op-til-tre
+    f:nim-mellem-13-og-19
+    f:nim-op-til-fire
+    f:nim-sidste-taber
+    f:nim-to-bunker
+    f:nim-tre-bunker
+    f:nim-en-to-fire
+    f:nim-sig-enogtyve
+    f:nim-lav-reglen
+    f:nim-en-eller-tre
+    f:nim-en-eller-fire
+    f:nim-taget-forkert
+  ) .
+
+f:nim-otte a f:NumberTask ; f:exercises f:nim ;
+  f:prompt "Der ligger 8 tændstikker. Man må tage 1 eller 2, og den, der tager den sidste, vinder. Det er din tur. Hvor mange skal du tage for at kunne vinde hver gang?"@da ;
+  f:answer 2 ;
+  f:hint "Hvilket farligt tal kan du nå ned til?"@da ;
+  f:because "Så ligger der 6. Tager den anden 1, tager du 2. Tager den anden 2, tager du 1."@da .
+
+f:nim-ti a f:NumberTask ; f:exercises f:nim ;
+  f:prompt "Der ligger 10 tændstikker. Man må tage 1 eller 2, og den, der tager den sidste, vinder. Det er din tur. Hvor mange skal du tage for at kunne vinde hver gang?"@da ;
+  f:answer 1 ;
+  f:hint "De farlige tal er 3, 6, 9. Hvilket ligger lige under 10?"@da ;
+  f:because "Så ligger der 9, og det er et farligt tal for den anden."@da .
+
+f:nim-bunkerne a f:SortTask ; f:exercises f:nim ;
+  f:prompt "Man må tage 1 eller 2, og den, der tager den sidste, vinder. Hvem kan altid vinde i hver bunke?"@da ;
+  f:groups (
+    [ f:label "Den, der begynder"@da ; f:cards ( f:nim-bunke-5 f:nim-bunke-8 f:nim-bunke-10 ) ]
+    [ f:label "Den anden"@da ; f:cards ( f:nim-bunke-3 f:nim-bunke-6 f:nim-bunke-9 ) ]
+  ) ;
+  f:hint "Tæl bunken. Kan den, der begynder, nå ned til et farligt tal?"@da ;
+  f:because "3, 6 og 9 er farlige for den, der begynder. Fra 5, 8 og 10 kan man nå ned til et af dem."@da .
+
+f:nim-op-til-tre a f:NumberTask ; f:exercises f:nim ;
+  f:prompt "Nu må man tage 1, 2 eller 3. Den, der tager den sidste, vinder. Der ligger 10, og det er din tur. Hvor mange skal du tage for at kunne vinde hver gang?"@da ;
+  f:answer 2 ;
+  f:hint "Hvor meget kan du altid fylde op til, når man højst må tage 3?"@da ;
+  f:because "Så ligger der 8. De farlige tal er 4, 8 og 12."@da .
+
+f:nim-mellem-13-og-19 a f:NumberTask ; f:exercises f:nim ;
+  f:prompt "Man må tage 1, 2 eller 3. Den, der tager den sidste, vinder. Der ligger flere end 13 tændstikker og færre end 19. Du begynder, og den anden kan vinde hver gang. Hvor mange ligger der?"@da ;
+  f:answer 16 ;
+  f:hint "Tæl 4 frem ad gangen."@da ;
+  f:because "4, 8, 12, 16. Det er det eneste farlige tal mellem 13 og 19."@da .
+
+f:nim-op-til-fire a f:NumberTask ; f:exercises f:nim ;
+  f:prompt "Nu må man tage 1, 2, 3 eller 4. Den, der tager den sidste, vinder. Hvad er det mindste farlige tal, når 0 ikke tæller med?"@da ;
+  f:answer 5 ;
+  f:hint "Hvilket antal kan du ikke tømme, og hvor den anden altid kan tage resten?"@da ;
+  f:because "Fra 5 efterlader du 4, 3, 2 eller 1. Dem kan den anden tage på én gang."@da .
+
+f:nim-sidste-taber a f:NumberTask ; f:exercises f:nim ;
+  f:prompt "Man må tage 1 eller 2, men den, der tager den sidste, taber. Der ligger 8, og det er din tur. Hvor mange skal du tage for at kunne vinde hver gang?"@da ;
+  f:answer 1 ;
+  f:hint "Nu er 1 et farligt tal. Hvad er det næste?"@da ;
+  f:because "Så ligger der 7. De farlige tal er 1, 4 og 7."@da .
+
+f:nim-to-bunker a f:NumberTask ; f:exercises f:nim ;
+  f:prompt "Der er to bunker med 7 og 4. Man må tage så mange, man vil, men kun fra én bunke. Den, der tager den sidste, vinder. Det er din tur. Hvor mange skal du tage for at kunne vinde hver gang?"@da ;
+  f:answer 3 ;
+  f:hint "Hvordan skal de to bunker se ud, når du er færdig?"@da ;
+  f:because "Tag dem fra bunken med 7. Så er der 4 og 4, og du kan gøre det samme som den anden."@da .
+
+f:nim-tre-bunker a f:NumberTask ; f:exercises f:nim ;
+  f:prompt "Der er tre bunker med 5, 2 og 2. Man må tage så mange, man vil, men kun fra én bunke. Den, der tager den sidste, vinder. Det er din tur. Hvor mange skal du tage for at kunne vinde hver gang?"@da ;
+  f:answer 5 ;
+  f:hint "To af bunkerne er allerede lige store."@da ;
+  f:because "Tager du hele bunken med 5, er der to lige store tilbage. Så kan du altid gøre det samme som den anden."@da .
+
+f:nim-en-to-fire a f:NumberTask ; f:exercises f:nim ;
+  f:prompt "Der er tre bunker med 1, 2 og 4. Man må tage så mange, man vil, men kun fra én bunke. Den, der tager den sidste, vinder. Hvor mange skal du tage for at kunne vinde hver gang?"@da ;
+  f:answer 1 ;
+  f:hint "Du må ikke give to ens bunker videre, når der også er en tredje. Prøv dine træk ét ad gangen."@da ;
+  f:because "Tag 1 fra bunken med 4. Så er der 1, 2 og 3. Uanset hvad den anden gør, kan du bagefter give to ens bunker videre."@da .
+
+f:nim-sig-enogtyve a f:NumberTask ; f:exercises f:nim ;
+  f:prompt "I tæller sammen fra 1. Når det er din tur, siger du de næste 1 eller 2 tal. Den, der siger 21, vinder. Den anden har lige sagt 16. Hvor mange tal skal du sige?"@da ;
+  f:answer 2 ;
+  f:hint "Tænk på, hvor mange tal der er tilbage til 21. Hvor mange skal der være, når du er færdig?"@da ;
+  f:because "Du siger 17 og 18. Så er der 3 tilbage: 19, 20 og 21. Det er det samme spil, bare forklædt."@da .
+
+f:nim-lav-reglen a f:NumberTask ; f:exercises f:nim ;
+  f:prompt "Du laver selv reglen. Man må tage alle tal fra 1 og op til et største tal. Den, der tager den sidste, vinder. De farlige tal skal være 7, 14 og 21. Hvad skal det største tal være?"@da ;
+  f:answer 6 ;
+  f:hint "Hvad skal du kunne svare, når den anden tager 1?"@da ;
+  f:because "Tager den anden 1, tager du 6. Til sammen er det 7. Tager den anden 6, tager du 1."@da .
+
+f:nim-en-eller-tre a f:NumberTask ; f:exercises f:nim ;
+  f:prompt "Nu må man tage 1 eller 3, men ikke 2. Den, der tager den sidste, vinder. Hvor mange af tallene fra 1 til 10 er farlige for den, der skal til?"@da ;
+  f:answer 5 ;
+  f:hint "Begynd forfra. Er 1 farligt? Er 2? Skriv dem op ét ad gangen."@da ;
+  f:because "De farlige er 2, 4, 6, 8 og 10. Fra dem lander du altid på et af tallene imellem. Så tager den anden 1 og giver dig det næste farlige tal."@da .
+
+f:nim-en-eller-fire a f:NumberTask ; f:exercises f:nim ;
+  f:prompt "Nu må man tage 1 eller 4, men ikke 2 eller 3. Den, der tager den sidste, vinder. Hvad er det tredje farlige tal, når 0 ikke tæller med?"@da ;
+  f:answer 7 ;
+  f:hint "Fra 1 og 4 kan du vinde med det samme. Hvad med 2, 3, 5 og 6?"@da ;
+  f:because "De farlige er 2, 5 og 7. Fra 7 kan du nå 6 eller 3, og fra begge kan den anden vinde. Der er 3 imellem de første og 2 imellem de næste. Man må regne efter og ikke gætte mønstret."@da .
+
+f:nim-taget-forkert a f:NumberTask ; f:exercises f:nim ;
+  f:prompt "Der ligger 12. Man må tage 1 eller 2, og den, der tager den sidste, vinder. Den anden begynder og tager 1. Nu tager du 1 ved en fejl. Den anden kender hemmeligheden. Hvor mange tager den anden?"@da ;
+  f:answer 1 ;
+  f:hint "Hvor mange ligger der nu? Hvilket farligt tal ligger tættest under?"@da ;
+  f:because "12, 11, 10. Den anden tager 1, så der ligger 9. Nu er det dig, der står på et farligt tal."@da .
+
+f:nim-bunke-3 a f:Card ; f:label "bunke med 3"@da ; f:figure "nim-card-3" ; f:source <https://en.wikipedia.org/wiki/Nim> .
+f:nim-bunke-5 a f:Card ; f:label "bunke med 5"@da ; f:figure "nim-card-5" ; f:source <https://en.wikipedia.org/wiki/Nim> .
+f:nim-bunke-6 a f:Card ; f:label "bunke med 6"@da ; f:figure "nim-card-6" ; f:source <https://en.wikipedia.org/wiki/Nim> .
+f:nim-bunke-8 a f:Card ; f:label "bunke med 8"@da ; f:figure "nim-card-8" ; f:source <https://en.wikipedia.org/wiki/Nim> .
+f:nim-bunke-9 a f:Card ; f:label "bunke med 9"@da ; f:figure "nim-card-9" ; f:source <https://en.wikipedia.org/wiki/Nim> .
+f:nim-bunke-10 a f:Card ; f:label "bunke med 10"@da ; f:figure "nim-card-10" ; f:source <https://en.wikipedia.org/wiki/Nim> .

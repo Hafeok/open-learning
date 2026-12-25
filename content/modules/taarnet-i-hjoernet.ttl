@@ -1,0 +1,144 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kobling: placering i gitter, spillet med tændstikker, labyrinternes metode og at tænke flere træk frem.
+# Kontrol af facit: et særskilt script farver hele brættet for hver brik ved at begynde i A1. Alle opgaver om et felt har præcis ét felt, der vinder.
+# Spillet med dronningen hedder Wythoffs spil: https://en.wikipedia.org/wiki/Wythoff%27s_game
+# Kilden er ikke åbnet.
+
+f:modul-taarnet-i-hjoernet a f:Module ;
+  f:teaches f:taarnet-i-hjoernet ;
+  f:question "Hvordan kan et bræt fortælle, hvem der vinder, før spillet er begyndt?"@da ;
+  f:steps (
+    [ f:figure "rook-start" ;
+      f:text "Et tårn står i {a:F4}. I flytter det samme tårn efter tur, så langt I vil, men kun mod venstre eller nedad. Den, der sætter det i {b:A1}, vinder. Prøv det på papir. Hvem vinder?"@da ]
+    [ f:figure "rook-tree" ;
+      f:text "Du kan tænke frem med et træ. Fra F4 er der 8 træk. Efter hvert af dem er der op til 7 svar, og så videre. Spillet kan gå på 760 måder. Der er en nemmere vej."@da ]
+    [ f:figure "rook-from-end" ;
+      f:text "I labyrinten skrev du tal fra starten og udad. Nu begynder du i målet, for kun dér ved du, hvem der har vundet. Fra {a:hele række 1 og hele kolonne A} kan du gå lige til A1. Står tårnet dér, når det er din tur, vinder du. Farv de felter."@da ]
+    [ f:figure "rook-b2" ;
+      f:text "Hvad med {b:B2}? Derfra kan du kun gå til A2 eller B1. Begge steder vinder den anden med det samme. Så B2 er et farligt felt, ligesom 3 var et farligt tal."@da ]
+    [ f:figure "rook-next" ;
+      f:text "Alle felter, der kan nå {b:B2} i ét træk, er gode. Så er {b:C3} det næste farlige. Fra C3 kan du kun komme til gode felter, og dem får den anden."@da ]
+    [ f:figure "rook-diagonal" ;
+      f:text "Bliv ved, og hele brættet er farvet. De farlige felter ligger på en skrå linje: {b:A1, B2, C3, D4}. A1 er med, for står tårnet dér på din tur, har den anden lige vundet. Du skal ikke tænke otte træk frem mere. Du skal bare se på feltet."@da ]
+    [ f:figure "rook-solved" ;
+      f:text "Tårnet i F4 står ikke på linjen. Så flyt det derhen: {a:F4 til D4}. Går den anden til D2, går du til B2. Den, der begynder i F4, kan altså vinde hver gang. Begynder I i D4, er det den anden."@da ]
+    [ f:figure "rook-diagonal" ;
+      f:text "På {b:linjen} er der lige langt til venstre og ned. Et træk ændrer kun det ene. Så er der ikke lige langt mere, og den anden er væk fra linjen. Du gør det længste stykke lige så kort som det andet, og så er du tilbage."@da ]
+    [ f:figure "rook-piles" ;
+      f:text "Tæl skridtene til venstre og skridtene ned. F4 er {a:5 hen} og {b:3 ned}. Det er to bunker med 5 og 3 tændstikker. Et træk tager så mange, man vil, fra én bunke. Den skrå linje er to lige store bunker."@da ]
+    [ f:figure "rook-piles" ;
+      f:text "De to spil ser helt forskellige ud, men de er det samme spil. Alt, du ved om det ene, ved du nu om det andet. Matematikere leder altid efter den slags."@da ]
+    [ f:figure "rook-king" ;
+      f:text "Skift brikken ud. En konge går kun ét felt: til venstre, ned eller på skrå ned mod venstre. Nu er de farlige felter {b:A1, C1, E1, A3, C3} og så videre. Metoden er den samme, men mønstret er et andet."@da ]
+    [ f:figure "rook-king" ;
+      f:text "Hvorfor? Fra A2, B1 og B2 når kongen A1 i ét træk, så de er gode. Fra {b:C1} kan den kun gå til B1 langs kanten, så C1 er farligt. Sådan bliver det ved. Går den anden væk fra et farligt felt, kan du altid gå til det næste."@da ]
+    [ f:figure "rook-queen" ;
+      f:text "En dronning må gå til venstre, ned eller på skrå ned mod venstre, så langt den vil. Nu er de farlige felter {b:A1, B3, C2, D6 og F4}. B2 er godt, for derfra går den på skrå lige til A1. Ser du et mønster? Tæl skridtene fra A1."@da ]
+    [ f:figure "rook-queen" ;
+      f:text "{b:B3} er 1 hen og 2 op. {b:D6} er 3 hen og 5 op. Først er der 1 imellem tallene, så 2, så 3. Det første tal er altid det mindste, der ikke er brugt endnu. C2 og F4 er de samme par, bare byttet om."@da ]
+    [ f:figure "rook-why" ;
+      f:text "Hvorfor kan man altid farve hele brættet? Tallene viser, hvor mange skridt der er til A1. Hvert træk gør tallet mindre. Så farv de små tal først. Når du når til et felt, er alt, brikken kan flytte til, allerede farvet."@da ]
+    [ f:figure "rook-limit" ;
+      f:text "Hvornår holder det ikke? Må brikken også gå tilbage, kan spillet gå {a:i ring} og aldrig slutte. Så kan der være felter, der hverken er gode eller farlige. Og er der en terning med, kan du kun regne med chancen."@da ]
+  ) ;
+  f:tasks (
+    f:taarnet-i-hjoernet-taarn-e3
+    f:taarnet-i-hjoernet-taarn-b6
+    f:taarnet-i-hjoernet-taarn-farlige
+    f:taarnet-i-hjoernet-bunker
+    f:taarnet-i-hjoernet-bunker-tag
+    f:taarnet-i-hjoernet-konge-d3
+    f:taarnet-i-hjoernet-konge-f2
+    f:taarnet-i-hjoernet-konge-farlige
+    f:taarnet-i-hjoernet-dronning-e3
+    f:taarnet-i-hjoernet-dronning-e2
+    f:taarnet-i-hjoernet-dronning-kolonne-e
+    f:taarnet-i-hjoernet-kort-taarn
+    f:taarnet-i-hjoernet-lille-brik
+    f:taarnet-i-hjoernet-plan
+  ) .
+
+f:taarnet-i-hjoernet-taarn-e3 a f:BuildWordTask ; f:exercises f:taarnet-i-hjoernet ;
+  f:prompt "Tårnet står i E3. I flytter det samme tårn, kun mod venstre eller nedad, så langt man vil. Den, der når A1, vinder. Hvor skal du flytte det hen?"@da ;
+  f:word "C3" ; f:parts ( "C" "3" ) ; f:distractors ( "A" "B" "D" "E" "F" "1" "2" "4" "5" "6" ) ;
+  f:hint "Hvilket felt på den skrå linje kan du nå?"@da ;
+  f:because "C3 ligger på linjen fra A1 og skråt op. Derfra kan den anden ikke nå et farligt felt."@da .
+
+f:taarnet-i-hjoernet-taarn-b6 a f:BuildWordTask ; f:exercises f:taarnet-i-hjoernet ;
+  f:prompt "Tårnet står i B6. I flytter det samme tårn, kun mod venstre eller nedad, så langt man vil. Den, der når A1, vinder. Hvor skal du flytte det hen?"@da ;
+  f:word "B2" ; f:parts ( "B" "2" ) ; f:distractors ( "A" "C" "D" "E" "F" "1" "3" "4" "5" "6" ) ;
+  f:hint "Skal du gå til venstre eller ned denne gang?"@da ;
+  f:because "Du går 4 felter ned. B2 er farligt for den anden."@da .
+
+f:taarnet-i-hjoernet-taarn-farlige a f:NumberTask ; f:exercises f:taarnet-i-hjoernet ;
+  f:prompt "Et bræt har 6 kolonner og 6 rækker. I spillet med tårnet er A1, B2 og C3 farlige. Hvor mange farlige felter er der på hele brættet, når A1 tæller med?"@da ;
+  f:answer 6 ;
+  f:hint "Hvor langt går den skrå linje?"@da ;
+  f:because "Der er ét i hver kolonne."@da .
+
+f:taarnet-i-hjoernet-bunker a f:NumberTask ; f:exercises f:taarnet-i-hjoernet ;
+  f:prompt "Et tårn står i H3. Lav det om til to bunker tændstikker. Hvor mange er der i den største bunke?"@da ;
+  f:answer 7 ;
+  f:hint "Tæl skridt og ikke felter. Hvor langt er der fra H til A?"@da ;
+  f:because "7 til venstre og 2 ned. Så bunkerne er 7 og 2."@da .
+
+f:taarnet-i-hjoernet-bunker-tag a f:NumberTask ; f:exercises f:taarnet-i-hjoernet ;
+  f:prompt "To bunker har 6 og 2 tændstikker. Man tager så mange, man vil, fra én bunke, og den sidste vinder. Hvor mange felter skal du flytte det tårn, der svarer til, for at kunne vinde hver gang?"@da ;
+  f:answer 4 ;
+  f:hint "Hvilket felt står tårnet på? Hvor er den skrå linje?"@da ;
+  f:because "Tårnet står i G3 og skal til C3. Det er det samme som at tage 4 fra den store bunke."@da .
+
+f:taarnet-i-hjoernet-konge-d3 a f:BuildWordTask ; f:exercises f:taarnet-i-hjoernet ;
+  f:prompt "Nu er brikken en konge. Den går ét felt til venstre, ét ned eller ét på skrå ned mod venstre. Den, der når A1, vinder. Kongen står i D3. Hvor skal du flytte den hen?"@da ;
+  f:word "C3" ; f:parts ( "C" "3" ) ; f:distractors ( "A" "B" "D" "E" "F" "1" "2" "4" "5" "6" ) ;
+  f:hint "Farv felterne fra A1. Hvilke felter i række 1 er farlige?"@da ;
+  f:because "I række 1 er A, C og E farlige. Det samme gælder række 3. Fra D3 kan du nå C3."@da .
+
+f:taarnet-i-hjoernet-konge-f2 a f:BuildWordTask ; f:exercises f:taarnet-i-hjoernet ;
+  f:prompt "Kongen går ét felt til venstre, ét ned eller ét på skrå ned mod venstre. Den, der når A1, vinder. Kongen står i F2. Hvor skal du flytte den hen?"@da ;
+  f:word "E1" ; f:parts ( "E" "1" ) ; f:distractors ( "A" "B" "C" "D" "F" "2" "3" "4" "5" "6" ) ;
+  f:hint "Farv de første to rækker. Hvor er de farlige felter?"@da ;
+  f:because "A1, C1 og E1 er farlige. Du går på skrå og kommer til E1."@da .
+
+f:taarnet-i-hjoernet-konge-farlige a f:NumberTask ; f:exercises f:taarnet-i-hjoernet ;
+  f:prompt "Et bræt har 6 kolonner og 6 rækker. Kongen går ét felt til venstre, ét ned eller ét på skrå ned mod venstre. Hvor mange farlige felter er der, når A1 tæller med?"@da ;
+  f:answer 9 ;
+  f:hint "Hvilke kolonner har farlige felter? Hvilke rækker?"@da ;
+  f:because "Kolonnerne A, C og E mødes med rækkerne 1, 3 og 5. Det er 3 rækker med 3 felter."@da .
+
+f:taarnet-i-hjoernet-dronning-e3 a f:BuildWordTask ; f:exercises f:taarnet-i-hjoernet ;
+  f:prompt "Nu er brikken en dronning. Den går så langt, den vil, til venstre, ned eller på skrå ned mod venstre. Den, der når A1, vinder. Dronningen står i E3. Hvor skal du flytte den hen?"@da ;
+  f:word "B3" ; f:parts ( "B" "3" ) ; f:distractors ( "A" "C" "D" "E" "F" "1" "2" "4" "5" "6" ) ;
+  f:hint "Farv felterne ét ad gangen fra A1. B2 er godt nu, for derfra kan man gå på skrå."@da ;
+  f:because "B3 og C2 er de første farlige felter efter A1. Fra E3 går du 3 felter til venstre til B3."@da .
+
+f:taarnet-i-hjoernet-dronning-e2 a f:BuildWordTask ; f:exercises f:taarnet-i-hjoernet ;
+  f:prompt "Dronningen går så langt, den vil, til venstre, ned eller på skrå ned mod venstre. Den, der når A1, vinder. Den står i E2. Hvor skal du flytte den hen?"@da ;
+  f:word "C2" ; f:parts ( "C" "2" ) ; f:distractors ( "A" "B" "D" "E" "F" "1" "3" "4" "5" "6" ) ;
+  f:hint "Hvilke to felter er de første farlige efter A1? Kun ét af dem kan du nå."@da ;
+  f:because "Du går 2 felter til venstre. Fra C2 er alt, den anden kan nå, godt for dig."@da .
+
+f:taarnet-i-hjoernet-dronning-kolonne-e a f:BuildWordTask ; f:exercises f:taarnet-i-hjoernet ;
+  f:prompt "Dronningen går så langt, den vil, til venstre, ned eller på skrå ned mod venstre. Den, der når A1, vinder. Brættet har 8 kolonner og 8 rækker. A1, B3, C2, D6 og F4 er farlige. Hvilket felt i kolonne E er farligt?"@da ;
+  f:word "E8" ; f:parts ( "E" "8" ) ; f:distractors ( "A" "B" "C" "D" "F" "G" "H" "1" "2" "3" "4" "5" "6" "7" ) ;
+  f:hint "Tæl skridtene fra A1 til B3 og til D6. Hvor mange er der imellem tallene hver gang?"@da ;
+  f:because "E8 er 4 hen og 7 op. Der er 3 imellem. Før var der 1 og så 2."@da .
+
+f:taarnet-i-hjoernet-kort-taarn a f:BuildWordTask ; f:exercises f:taarnet-i-hjoernet ;
+  f:prompt "Nu må tårnet kun gå 1 eller 2 felter, til venstre eller ned. Den, der når A1, vinder. Tårnet står i F2. Hvor skal du flytte det hen for at kunne vinde hver gang?"@da ;
+  f:word "E2" ; f:parts ( "E" "2" ) ; f:distractors ( "A" "B" "C" "D" "F" "1" "3" "4" "5" "6" ) ;
+  f:hint "Du kan ikke nå den skrå linje. Farv række 1 først. Hvilke felter er farlige dér?"@da ;
+  f:because "I række 1 er A og D farlige, og i række 2 er B og E. Der er 3 imellem, ligesom med tændstikkerne."@da .
+
+f:taarnet-i-hjoernet-lille-brik a f:NumberTask ; f:exercises f:taarnet-i-hjoernet ;
+  f:prompt "En brik går kun ét felt til venstre eller ét ned. Den, der når A1, vinder. Brættet har 4 kolonner og 4 rækker. Hvor mange felter er farlige, når A1 tæller med?"@da ;
+  f:answer 8 ;
+  f:hint "Farv dem fra A1. Hvad sker der med farverne, når du går ét skridt?"@da ;
+  f:because "De farlige ligger som de mørke felter på et skakbræt. Det er 8 af de 16. Her kan man ikke spille godt eller dårligt, for antallet af skridt er bestemt fra starten."@da .
+
+f:taarnet-i-hjoernet-plan a f:OrderTask ; f:exercises f:taarnet-i-hjoernet ;
+  f:prompt "Tårnet står i F6, og det er den andens tur. Den anden går til F4, og du svarer. Så går den anden til D2, og du svarer og vinder til sidst efter B1. Læg felterne i rækkefølge."@da ;
+  f:order ( "F4"@da "D4"@da "D2"@da "B2"@da "B1"@da "A1"@da ) ;
+  f:hint "Dine svar ligger alle på den skrå linje."@da ;
+  f:because "Du går til D4, B2 og A1. Hver gang er du tilbage på linjen."@da .

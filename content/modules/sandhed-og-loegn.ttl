@@ -1,0 +1,196 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: et særskilt script prøver alle måder at være ridder og løgner på. I hver opgave er der præcis én, der passer med alt, hvad der bliver sagt.
+# Gåderne med riddere og løgnere: https://en.wikipedia.org/wiki/Knights_and_Knaves
+# Løgnerens paradoks er mere end 2000 år gammelt: https://plato.stanford.edu/entries/liar-paradox/
+# Kilderne er ikke åbnet.
+
+f:modul-sandhed-og-loegn a f:Module ;
+  f:teaches f:sandhed-og-loegn ;
+  f:question "Hvad kan du spørge om, når du ikke ved, hvem der lyver?"@da ;
+  f:steps (
+    [ f:figure "knave-island" ;
+      f:text "På en ø bor der {a:riddere} og {b:løgnere}. Alt, hvad en ridder siger, er sandt. Alt, hvad en løgner siger, er falsk. Men de ser helt ens ud."@da ]
+    [ f:figure "knave-island" ;
+      f:text "De, der bor på øen, kender hinanden. De ved alle, hvem der er hvad. De ved også alt andet, vi spørger om. Det er en aftale i gåden. Det er kun dig, der ikke ved det."@da ]
+    [ f:figure "knave-ask" ;
+      f:text "Du spørger: Er du ridder? {a:Ridderen} siger ja, for det er sandt. {b:Løgneren} siger også ja, for det er løgn. Alle svarer det samme. Så det spørgsmål kan du ikke bruge."@da ]
+    [ f:figure "knave-known" ;
+      f:text "Spørg i stedet om noget, du selv ved. Er is koldt? {a:Ridderen} siger ja, og {b:løgneren} siger nej. Nu ved du, hvem der er hvem. Ét spørgsmål var nok."@da ]
+    [ f:figure "knave-never" ;
+      f:text "Én ting kan ingen på øen sige: Jeg er løgner. Sagde {a:en ridder} det, var det falsk. Sagde {b:en løgner} det, var det sandt. Ingen af dem må."@da ]
+    [ f:figure "knave-both" ;
+      f:text "Bageren siger: Smeden og jeg er begge løgnere. Hvad er de så? Du kan ikke spørge om mere. Men du kan regne den ud ved at tænke."@da ]
+    [ f:figure "knave-suppose" ;
+      f:text "Lad som om, bageren er {a:ridder}. Det hedder at antage noget. Så taler bageren sandt, og så er de begge løgnere. Men bageren var jo ridder. Det kan ikke passe."@da ]
+    [ f:figure "knave-solved-first" ;
+      f:text "Når en antagelse ender i noget, der ikke kan passe, hedder det en modstrid. Så var antagelsen forkert. Der er kun to slags folk på øen. Altså er bageren {b:løgner}."@da ]
+    [ f:figure "knave-solved" ;
+      f:text "Så er det falsk, at de begge er løgnere. Bageren er {b:løgner}. Så må smeden være {a:ridder}. Læg mærke til, at smeden slet ikke har sagt noget."@da ]
+    [ f:figure "knave-same" ;
+      f:text "Bageren siger: Smeden er ridder. Hvem er de? Er bageren ridder, er smeden det også. Er bageren løgner, er smeden løgner. Du ved ikke hvad, men du ved, at de er {a:samme slags}."@da ]
+    [ f:figure "knave-different" ;
+      f:text "Bageren siger: Smeden er løgner. Er bageren ridder, er smeden løgner. Er bageren løgner, er smeden ridder. Nu ved du, at de er {b:hver sin slags}."@da ]
+    [ f:figure "knave-chain" ;
+      f:text "Bageren siger, at smeden er løgner. Smeden siger, at fiskeren er løgner. {b:Hver sin slags} to gange, og så er du tilbage. Bageren og fiskeren er {a:samme slags}, selv om de aldrig har talt om hinanden."@da ]
+    [ f:figure "knave-all" ;
+      f:text "En løgner siger: Alle på øen er riddere. Hvad er så sandt? Ikke, at alle er løgnere. Kun, at {b:mindst én} er løgner. Én er nok til, at ordet alle er falsk."@da ]
+    [ f:figure "knave-three-start" ;
+      f:text "Tre folk står sammen. Bageren siger: Alle vi tre er løgnere. Bageren kan ikke være ridder, for så var det løgn. Altså er bageren {b:løgner}, og mindst én af de to andre er {a:ridder}."@da ]
+    [ f:figure "knave-three-suppose" ;
+      f:text "Smeden siger: Præcis én af os tre er ridder. Antag, at smeden er {b:løgner}. Bageren er også løgner. Så må fiskeren være {a:ridder}, for mindst én er det. Men så er der præcis én."@da ]
+    [ f:figure "knave-three" ;
+      f:text "Så sagde smeden noget sandt, og det kan en løgner ikke. Modstrid. Altså er smeden {a:ridder}. Så er det sandt, at der præcis er én. Den ene er smeden selv, så fiskeren er {b:løgner}."@da ]
+    [ f:figure "knave-fork" ;
+      f:text "Du står ved to veje. Kun den ene går til byen. Der står en fra øen, og du må stille ét spørgsmål. Peg på en vej, og spørg: Hvad ville du svare, hvis jeg spurgte, om den går til byen?"@da ]
+    [ f:figure "knave-fork" ;
+      f:text "Hvorfor ikke bare spørge: Går den til byen? Fordi {a:ridderen} og {b:løgneren} så svarer hver sit. Du ved ikke, hvem du taler med. Og du har kun ét spørgsmål."@da ]
+    [ f:figure "knave-fork" ;
+      f:text "Sig, at vejen går til byen. {a:Ridderen} ville svare ja, og det siger ridderen. {b:Løgneren} ville svare nej. Men løgneren må ikke fortælle dig det sande svar. Så løgneren siger også ja."@da ]
+    [ f:figure "knave-fork" ;
+      f:text "Går vejen ikke til byen, siger de begge nej. Løgneren lyver to gange, og to gange løgn vender tilbage til det sande. Ja betyder ja, uanset hvem du spørger."@da ]
+    [ f:figure "knave-paradox" ;
+      f:text "Hvad med denne sætning: Den her sætning er falsk. Er den sand, så er den falsk. Er den falsk, så er den sand. Folk har undret sig over sådan en sætning i mere end 2000 år."@da ]
+    [ f:figure "knave-paradox" ;
+      f:text "Kan den så være hverken sand eller falsk? Prøv den her: Denne sætning er ikke sand. Er den ingen af delene, så er den ikke sand. Men det er jo det, den siger. Så er den sand alligevel."@da ]
+    [ f:figure "knave-people" ;
+      f:text "Rigtige mennesker er ikke som på øen. Alle siger både sandt og falsk. Man kan også tage fejl uden at lyve. Man lyver, når man siger noget, man selv tror er falsk, for at få andre til at tro på det. En skuespiller lyver altså ikke."@da ]
+    [ f:figure "knave-solved" ;
+      f:text "Men metoden kan bruges mange andre steder. Antag noget, og følg det. Ender det i en modstrid, var antagelsen forkert. Passer det, så prøv også de andre muligheder. Måske passer de også."@da ]
+    [ f:figure "knave-solved" ;
+      f:text "Sådan leder en detektiv: er det rigtigt, hvad følger der så? Og sådan beviser man tit ting i matematik."@da ]
+  ) ;
+  f:tasks (
+    f:sandhed-og-loegn-fire-paastande
+    f:sandhed-og-loegn-mindst-en
+    f:sandhed-og-loegn-er-du-loegner
+    f:sandhed-og-loegn-kaeden
+    f:sandhed-og-loegn-doerene
+    f:sandhed-og-loegn-begge-to
+    f:sandhed-og-loegn-raekken
+    f:sandhed-og-loegn-hattene
+    f:sandhed-og-loegn-vejen
+    f:sandhed-og-loegn-hoejst
+    f:sandhed-og-loegn-praecis
+    f:sandhed-og-loegn-ringen
+    f:sandhed-og-loegn-ringens-antal
+    f:sandhed-og-loegn-samme-slags
+    f:sandhed-og-loegn-mindst-mindst
+    f:sandhed-og-loegn-fem-tal
+  ) .
+
+f:sandhed-og-loegn-fire-paastande a f:SortTask ; f:exercises f:sandhed-og-loegn ;
+  f:prompt "Bageren siger: En torsk er en fugl. Smeden siger: Is er koldt. Fiskeren siger: Tre er mere end fem. Skrædderen siger: Et egern er et dyr. Hvem er hvad?"@da ;
+  f:groups (
+    [ f:label "Ridder"@da ; f:cards ( f:oe-smed f:oe-skraedder ) ]
+    [ f:label "Løgner"@da ; f:cards ( f:oe-bager f:oe-fisker ) ]
+  ) ;
+  f:hint "Afgør for hver sætning, om den er sand."@da ;
+  f:because "Den, der siger noget sandt, er ridder. Den, der siger noget falsk, er løgner."@da .
+
+f:sandhed-og-loegn-mindst-en a f:NumberTask ; f:exercises f:sandhed-og-loegn ;
+  f:prompt "Bageren og smeden står sammen. Bageren siger: Mindst én af os er løgner. Hvor mange af de to er riddere?"@da ;
+  f:answer 1 ;
+  f:hint "Antag, at bageren er løgner. Er det, bageren siger, så falsk?"@da ;
+  f:because "Var bageren løgner, var det sandt, og det går ikke. Så bageren er ridder. Det er altså sandt, og så er smeden løgneren."@da .
+
+f:sandhed-og-loegn-er-du-loegner a f:NumberTask ; f:exercises f:sandhed-og-loegn ;
+  f:prompt "10 folk fra øen står sammen. 4 af dem er løgnere. Du spørger dem én ad gangen: Er du løgner? Hvor mange svarer nej?"@da ;
+  f:answer 10 ;
+  f:hint "Hvad er det sande svar for en løgner? Og hvad siger løgneren så?"@da ;
+  f:because "En ridder siger nej, for det er sandt. En løgner siger også nej, for det er løgn. Så det spørgsmål kan du ikke bruge til at kende forskel."@da .
+
+f:sandhed-og-loegn-kaeden a f:SortTask ; f:exercises f:sandhed-og-loegn ;
+  f:prompt "Bageren siger: Is er koldt. Bageren siger også: Smeden er løgner. Smeden siger: Fiskeren er løgner. Fiskeren siger: Skrædderen er løgner. Hvem er hvad?"@da ;
+  f:groups (
+    [ f:label "Ridder"@da ; f:cards ( f:oe-bager f:oe-fisker ) ]
+    [ f:label "Løgner"@da ; f:cards ( f:oe-smed f:oe-skraedder ) ]
+  ) ;
+  f:hint "Begynd med det, du selv kan kontrollere. Gå så videre til den næste."@da ;
+  f:because "Is er koldt, så bageren er ridder. Når en siger, at en anden er løgner, er de hver sin slags. Så skifter det hele vejen."@da .
+
+f:sandhed-og-loegn-doerene a f:NumberTask ; f:exercises f:sandhed-og-loegn ;
+  f:prompt "Bag én af fem døre ligger der en skat. Dørene har tallene fra 1 til 5. En løgner siger: Tallet er mindre end 4. En ridder siger: Tallet er ikke 5. Hvilken dør er det?"@da ;
+  f:answer 4 ;
+  f:hint "Hvad er sandt, når løgnerens sætning er falsk?"@da ;
+  f:because "Tallet er ikke mindre end 4, så det er 4 eller 5. Ridderen siger, at det ikke er 5."@da .
+
+f:sandhed-og-loegn-begge-to a f:SortTask ; f:exercises f:sandhed-og-loegn ;
+  f:prompt "Bageren siger: Smeden og jeg er begge løgnere. Smeden siger: Fiskeren er løgner. Fiskeren siger: Skrædderen er ridder. Hvem er hvad?"@da ;
+  f:groups (
+    [ f:label "Ridder"@da ; f:cards ( f:oe-smed ) ]
+    [ f:label "Løgner"@da ; f:cards ( f:oe-bager f:oe-fisker f:oe-skraedder ) ]
+  ) ;
+  f:hint "Kan en ridder sige det, bageren siger?"@da ;
+  f:because "Bageren må være løgner, og så er smeden ridder. Så er fiskeren løgner. Det, fiskeren siger, er falsk, så skrædderen er også løgner."@da .
+
+f:sandhed-og-loegn-raekken a f:NumberTask ; f:exercises f:sandhed-og-loegn ;
+  f:prompt "10 folk fra øen står i en række. Den sidste siger: Is er koldt. Alle de andre siger: Den lige bag mig er løgner. Hvor mange er riddere?"@da ;
+  f:answer 5 ;
+  f:hint "Begynd bagerst. Hvad er den sidste? Hvad er så den næstsidste?"@da ;
+  f:because "Den sidste er ridder, den foran er løgner, den foran igen er ridder. Det skifter hele vejen. 5 er riddere, og 5 er løgnere."@da .
+
+f:sandhed-og-loegn-hattene a f:NumberTask ; f:exercises f:sandhed-og-loegn ;
+  f:prompt "10 folk fra øen sidder i et rum. En løgner siger: Alle vi 10 har hat på. Hvor mange er der mindst, som ikke har hat på?"@da ;
+  f:answer 1 ;
+  f:hint "Hvor få skal der til, før ordet alle er falsk?"@da ;
+  f:because "En enkelt uden hat er nok til, at sætningen er falsk. Der kan godt være flere."@da .
+
+f:sandhed-og-loegn-vejen a f:NumberTask ; f:exercises f:sandhed-og-loegn ;
+  f:prompt "10 folk fra øen står ved en vej. Vejen går til byen. 4 af dem er løgnere. Du spørger hver af dem: Hvad ville du svare, hvis jeg spurgte, om vejen går til byen? Hvor mange siger ja?"@da ;
+  f:answer 10 ;
+  f:hint "Hvad ville en løgner svare, hvis du bare spurgte om vejen? Må løgneren fortælle dig det?"@da ;
+  f:because "De 6 riddere siger ja. De 4 løgnere ville svare nej, men det lyver de om. Så de siger også ja."@da .
+
+f:sandhed-og-loegn-hoejst a f:NumberTask ; f:exercises f:sandhed-og-loegn ;
+  f:prompt "10 folk fra øen sidder i et rum. En løgner siger: Mindst 4 af os er løgnere. Hvad er det største antal løgnere, der kan være?"@da ;
+  f:answer 3 ;
+  f:hint "Det, løgneren siger, er falsk. Kan der så være 4? Kan der være 5?"@da ;
+  f:because "Var der 4 eller flere, var det sandt. Så der er højst 3. Løgneren selv er den ene."@da .
+
+f:sandhed-og-loegn-praecis a f:SortTask ; f:exercises f:sandhed-og-loegn ;
+  f:prompt "Bageren siger: Præcis én af os fire er ridder. Smeden siger: Præcis to af os er riddere. Fiskeren siger: Præcis tre af os er riddere. Skrædderen siger: Ingen af os er riddere. Hvem er hvad?"@da ;
+  f:groups (
+    [ f:label "Ridder"@da ; f:cards ( f:oe-bager ) ]
+    [ f:label "Løgner"@da ; f:cards ( f:oe-smed f:oe-fisker f:oe-skraedder ) ]
+  ) ;
+  f:hint "Kan to af dem have ret på samme tid?"@da ;
+  f:because "De siger hver sit tal, så højst én har ret. Havde ingen ret, ville skrædderen have ret. Altså har præcis én ret, og det er bageren, der siger det."@da .
+
+f:sandhed-og-loegn-ringen a f:NumberTask ; f:exercises f:sandhed-og-loegn ;
+  f:prompt "6 folk fra øen sidder i en ring. Alle siger: Den til venstre for mig er løgner. Hvor mange af de 6 er riddere?"@da ;
+  f:answer 3 ;
+  f:hint "Vælg én, og antag, at det er en ridder. Gå rundt i ringen til venstre."@da ;
+  f:because "To naboer er altid hver sin slags. Rundt i ringen bliver det ridder, løgner, ridder, løgner, ridder, løgner."@da .
+
+f:sandhed-og-loegn-ringens-antal a f:NumberTask ; f:exercises f:sandhed-og-loegn ;
+  f:prompt "Nogle folk fra øen sidder i en ring. Alle siger: Den til venstre for mig er løgner. Der er flere end 6 og færre end 9. Hvor mange er der?"@da ;
+  f:answer 8 ;
+  f:hint "Der kan være 7 eller 8. Tegn en ring med 7, og skriv R og L på skift. Hvad sker der, når du er hele vejen rundt?"@da ;
+  f:because "De skifter mellem ridder og løgner. Med 7 ville to ens sidde ved siden af hinanden, og det går ikke. Med 8 passer det."@da .
+
+f:sandhed-og-loegn-samme-slags a f:SortTask ; f:exercises f:sandhed-og-loegn ;
+  f:prompt "Bageren siger: Smeden er ridder. Smeden siger: Fiskeren er løgner. Fiskeren siger: Bageren og jeg er hver sin slags. Skrædderen siger: Bageren er ridder. Hvem er hvad?"@da ;
+  f:groups (
+    [ f:label "Ridder"@da ; f:cards ( f:oe-fisker ) ]
+    [ f:label "Løgner"@da ; f:cards ( f:oe-bager f:oe-smed f:oe-skraedder ) ]
+  ) ;
+  f:hint "Hvem er samme slags som bageren? Hvem er ikke?"@da ;
+  f:because "Smeden og skrædderen er samme slags som bageren, og fiskeren er den anden slags. Så taler fiskeren sandt og er ridder. De tre andre er løgnere."@da .
+
+f:sandhed-og-loegn-mindst-mindst a f:NumberTask ; f:exercises f:sandhed-og-loegn ;
+  f:prompt "Fire folk fra øen taler efter tur. Den første siger: Mindst 1 af os fire er løgner. Den næste siger: Mindst 2 er løgnere. Den tredje siger: Mindst 3 er løgnere. Den sidste siger: Alle 4 er løgnere. Hvor mange er løgnere?"@da ;
+  f:answer 2 ;
+  f:hint "Prøv et antal løgnere ad gangen. Hvor mange af de fire sætninger er så sande?"@da ;
+  f:because "Med 2 løgnere er de to første sætninger sande, og de to sidste er falske. Det giver 2 riddere og 2 løgnere. Intet andet antal passer."@da .
+
+f:sandhed-og-loegn-fem-tal a f:NumberTask ; f:exercises f:sandhed-og-loegn ;
+  f:prompt "Fem folk fra øen taler efter tur. Den første siger: Præcis 1 af os er løgner. Den næste siger: Præcis 2 er løgnere. Sådan fortsætter det, til den femte siger: Alle 5 er løgnere. Hvor mange er løgnere?"@da ;
+  f:answer 4 ;
+  f:hint "Hvor mange af de fem kan have ret på samme tid?"@da ;
+  f:because "Højst én kan have ret. Havde ingen ret, var alle 5 løgnere, og så havde den femte ret. Så præcis én har ret, og 4 er løgnere."@da .
+
+f:oe-bager a f:Card ; f:label "bageren"@da ; f:figure "knave-card-baker" ; f:source <https://en.wikipedia.org/wiki/Knights_and_Knaves> .
+f:oe-smed a f:Card ; f:label "smeden"@da ; f:figure "knave-card-smith" ; f:source <https://en.wikipedia.org/wiki/Knights_and_Knaves> .
+f:oe-fisker a f:Card ; f:label "fiskeren"@da ; f:figure "knave-card-fisher" ; f:source <https://en.wikipedia.org/wiki/Knights_and_Knaves> .
+f:oe-skraedder a f:Card ; f:label "skrædderen"@da ; f:figure "knave-card-tailor" ; f:source <https://en.wikipedia.org/wiki/Knights_and_Knaves> .

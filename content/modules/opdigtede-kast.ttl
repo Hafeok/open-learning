@@ -1,0 +1,161 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kobling: chanceforsøg, tabeller og at tælle kombinationer.
+# Kontrol af facit: et særskilt script skriver alle rækker med 3, 4, 5 og 6 kast op og tæller dem. Tallene for 40 og 100 kast er regnet ud: 74 ud af 100 rækker med 40 kast har en serie på mindst 5, 3 ud af 10.000 har ingen serie på 3 eller mere, og 97 ud af 100 rækker med 100 kast har en serie på mindst 5.
+# Den ærlige række er lavet af en computer med tilfældige tal. Den er valgt blandt få, så dens længste serie er helt almindelig. Den opdigtede er skrevet i hånden.
+# Musik i tilfældig rækkefølge, der ikke føltes tilfældig: https://engineering.atspotify.com/2014/02/how-to-shuffle-songs
+# Kilden er ikke åbnet.
+
+f:modul-opdigtede-kast a f:Module ;
+  f:teaches f:opdigtede-kast ;
+  f:question "Hvordan kan man se, at nogen har fundet på sine møntkast?"@da ;
+  f:steps (
+    [ f:figure "fake-two" ;
+      f:text "To hold skulle kaste en mønt 40 gange og skrive krone eller plat. Det ene hold gjorde det. Det andet fandt på det hele. Hvem er hvem? Gæt først."@da ]
+    [ f:figure "fake-count" ;
+      f:text "Prøv først med det, du kender: tæl. {a:Række 1} har 18 kroner, og {b:række 2} har 20. Man venter 20, så begge er tæt på. Det kan du ikke bruge. Række 2 ser endda bedst ud."@da ]
+    [ f:figure "fake-runs" ;
+      f:text "Se nu efter noget andet. Når den samme side kommer flere gange i træk, hedder det en serie. I {a:række 1} er den længste serie 6. I {b:række 2} er den 2. Er det 6 eller 2, der er mistænkeligt?"@da ]
+    [ f:figure "fake-eight" ;
+      f:text "Tæl kombinationer. 3 kast kan falde på 2 gange 2 gange 2 måder, altså 8. De har alle samme chance. I {a:2 af dem} er alle tre ens. Så 3 i træk er slet ikke sjældent."@da ]
+    [ f:figure "fake-eight" ;
+      f:text "Hvorfor har de 8 rækker samme chance? I hvert kast er krone og plat lige lette. Og mønten husker ikke det, der er sket. Så ingen vej gennem kastene er lettere end en anden."@da ]
+    [ f:figure "fake-sixteen" ;
+      f:text "Med 4 kast er der 16 rækker. {a:6 af dem} har mindst 3 i træk. Med 5 kast er der 32, og 16 af dem har mindst 3 i træk. Det er præcis halvdelen. Jo flere kast, jo sværere er det at undgå."@da ]
+    [ f:figure "fake-same-chance" ;
+      f:text "Pas på en fælde. Er KKKKK sjældnere end KPPKP? Nej, hver af dem er 1 række ud af 32. Men der er kun {a:2} rækker, hvor alle er ens, og {b:30}, hvor de ikke er. Det er slagsen, der er sjælden, og ikke rækken."@da ]
+    [ f:figure "fake-pattern" ;
+      f:text "Hvordan tæller man 40 kast? Der er mere end 1000 milliarder rækker. Tæl i stedet dem, der aldrig har 3 i træk. Med 1, 2, 3, 4, 5 og 6 kast er der {a:2, 4, 6, 10, 16 og 26}. Kan du se mønstret?"@da ]
+    [ f:figure "fake-pattern" ;
+      f:text "Hvert tal er de to før lagt sammen. Hvorfor? Er det sidste kast et skift, står der foran en god række, som er 1 kast kortere. Er de to sidste ens, står der foran dem en god række, som er 2 kast kortere. Andre slutninger er der ikke."@da ]
+    [ f:figure "fake-forty" ;
+      f:text "Bliv ved til 40. Så er der cirka 331 millioner rækker uden 3 i træk. Men der er over 3000 gange så mange i alt. Derfor er det kun {b:3 ud af 10.000}. Række 2 har ingen 3 i træk, så den er næsten sikkert opdigtet."@da ]
+    [ f:figure "fake-runs" ;
+      f:text "Var 6 i træk så mistænkeligt? Nej. En computer har regnet på 40 kast. 74 ud af 100 rækker har en serie på mindst 5, og 46 ud af 100 har en på mindst 6. Så {a:række 1} er helt almindelig."@da ]
+    [ f:figure "fake-switch" ;
+      f:text "Hvorfor finder folk på for korte serier? De tror, at mønten skal skifte. Efter to kroner føles en plat rigtig. Men mønten husker ikke. Efter en krone er det halvdelen af gangene en krone igen."@da ]
+    [ f:figure "fake-switch" ;
+      f:text "Hvorfor føles det sådan? Man ved, at der skal komme cirka lige mange af hver. Så prøver man at få det til at passe med det samme. Men det passer først efter mange kast, og ingen retter op på det undervejs."@da ]
+    [ f:figure "fake-switch" ;
+      f:text "Så kan du også tælle skift. I 40 kast er der 39 steder, hvor den kan skifte, så du venter cirka 20 skift. {a:Række 1} har 17. {b:Række 2} har 30. Den skifter alt for tit."@da ]
+    [ f:figure "fake-switch" ;
+      f:text "Er 17 for langt fra 20? Nej. Cirka 95 ud af 100 ærlige rækker har mellem 14 og 25 skift. {a:17} ligger midt i det. 30 eller flere sker kun i 5 ud af 10.000."@da ]
+    [ f:figure "fake-table" ;
+      f:text "Læg det i en tabel. Antallet af kroner afslører ingen. Længste serie og antal skift afslører {b:række 2}. Den, der snyder, passer på det, alle tæller. Tæl noget andet."@da ]
+    [ f:figure "fake-proof" ;
+      f:text "Er det et bevis? Nej. En ægte række kan godt ligne en opdigtet. Det sker bare 3 ud af 10.000 gange. Og en snyder, der kender serierne, kan {a:putte dem ind}."@da ]
+    [ f:figure "fake-forty" ;
+      f:text "Tænk, at 10.000 ærlige hold kaster 40 gange. Så venter du, at cirka {b:3} af dem aldrig får 3 i træk. De har ikke snydt. Derfor siger man, at det er mistænkeligt, og beder dem kaste igen."@da ]
+    [ f:figure "fake-music" ;
+      f:text "Det samme sker med musik. Du har mange sange med {a:den samme sanger}. Blander en maskine helt tilfældigt, kommer sangeren tit flere gange i træk. Så klagede folk over, at det ikke var tilfældigt. Derfor blander nogle programmer med vilje mindre tilfældigt."@da ]
+  ) ;
+  f:tasks (
+    f:opdigtede-kast-laengste
+    f:opdigtede-kast-skift
+    f:opdigtede-kast-alle-ens-4
+    f:opdigtede-kast-syv-kast
+    f:opdigtede-kast-uden-serier
+    f:opdigtede-kast-mindst-fire
+    f:opdigtede-kast-moenstret
+    f:opdigtede-kast-faerrest-skift
+    f:opdigtede-kast-ventede-skift
+    f:opdigtede-kast-naeste-kast
+    f:opdigtede-kast-sjaeldnest
+    f:opdigtede-kast-hvem-kastede
+    f:opdigtede-kast-terning-serie
+    f:opdigtede-kast-terning-skift
+  ) .
+
+f:opdigtede-kast-laengste a f:NumberTask ; f:exercises f:opdigtede-kast ;
+  f:figure "fake-task-run" ;
+  f:prompt "K er krone, og P er plat. Hvor lang er den længste serie i rækken?"@da ;
+  f:answer 5 ;
+  f:hint "En serie kan også være plat. Gå rækken igennem, og tæl forfra, hver gang den skifter."@da ;
+  f:because "De fem plat ligger midt i rækken."@da .
+
+f:opdigtede-kast-skift a f:NumberTask ; f:exercises f:opdigtede-kast ;
+  f:figure "fake-task-run" ;
+  f:prompt "K er krone, og P er plat. Hvor mange gange skifter rækken?"@da ;
+  f:answer 6 ;
+  f:hint "Sæt en streg mellem to, der ikke er ens. Tæl stregerne."@da ;
+  f:because "Der er 7 serier, og der er ét skift mellem hver to af dem."@da .
+
+f:opdigtede-kast-alle-ens-4 a f:NumberTask ; f:exercises f:opdigtede-kast ;
+  f:prompt "Du kaster en mønt 4 gange. Hvor mange af de 16 rækker er helt ens hele vejen?"@da ;
+  f:answer 2 ;
+  f:hint "Hvilke to sider har en mønt?"@da ;
+  f:because "KKKK og PPPP."@da .
+
+f:opdigtede-kast-syv-kast a f:NumberTask ; f:exercises f:opdigtede-kast ;
+  f:prompt "Med 6 kast er der 64 forskellige rækker. Hvor mange er der med 7 kast?"@da ;
+  f:answer 128 ;
+  f:hint "Tag én af de 64 rækker. Hvad kan der stå på den nye plads?"@da ;
+  f:because "Hver række kan slutte med krone eller plat. 2 gange 64 er 128."@da .
+
+f:opdigtede-kast-uden-serier a f:NumberTask ; f:exercises f:opdigtede-kast ;
+  f:prompt "Du kaster en mønt 6 gange. Hvor mange af de 64 rækker skifter hver eneste gang?"@da ;
+  f:answer 2 ;
+  f:hint "Når den første er valgt, hvad er så den næste?"@da ;
+  f:because "KPKPKP og PKPKPK. Det er lige så sjældent som at få alle ens."@da .
+
+f:opdigtede-kast-mindst-fire a f:NumberTask ; f:exercises f:opdigtede-kast ;
+  f:prompt "Du kaster en mønt 5 gange. Hvor mange af de 32 rækker har mindst 4 ens i træk?"@da ;
+  f:answer 6 ;
+  f:hint "Tæl først dem med 5 ens. Hvor kan en serie på præcis 4 begynde?"@da ;
+  f:because "KKKKK, KKKKP og PKKKK. Så er der de tre samme, hvor siderne er byttet om."@da .
+
+f:opdigtede-kast-moenstret a f:NumberTask ; f:exercises f:opdigtede-kast ;
+  f:prompt "Tæl kun de rækker, der aldrig har 3 ens i træk. Med 4 kast er der 10, med 5 er der 16, og med 6 er der 26. Hvor mange er der med 7 kast?"@da ;
+  f:answer 42 ;
+  f:hint "Se på 10, 16 og 26. Hvordan kan du lave det sidste af de to første?"@da ;
+  f:because "16 plus 26 er 42. Enten er det sidste kast et skift, eller også er de to sidste ens."@da .
+
+f:opdigtede-kast-faerrest-skift a f:NumberTask ; f:exercises f:opdigtede-kast ;
+  f:prompt "Du finder på 10 kast. Der må aldrig være 3 ens i træk. Hvad er det mindste antal skift, rækken kan have?"@da ;
+  f:answer 4 ;
+  f:hint "Gør serierne så lange, som du må. Hvor mange serier bliver det?"@da ;
+  f:because "KKPPKKPPKK har 5 serier og 4 skift. Den, der undgår lange serier, må altså skifte tit."@da .
+
+f:opdigtede-kast-ventede-skift a f:NumberTask ; f:exercises f:opdigtede-kast ;
+  f:prompt "Du kaster en mønt 101 gange. Cirka hvor mange skift venter du?"@da ;
+  f:answer 50 ;
+  f:hint "Hvor mange steder kan den skifte? Hvor tit gør den det?"@da ;
+  f:because "Der er 100 steder mellem to kast. Halvdelen af gangene er den næste en anden side."@da .
+
+f:opdigtede-kast-naeste-kast a f:NumberTask ; f:exercises f:opdigtede-kast ;
+  f:prompt "100 gange har nogen kastet tre kroner i træk med en ærlig mønt og kastet én gang til. Cirka hvor mange af de 100 gange blev det fjerde kast en krone?"@da ;
+  f:answer 50 ;
+  f:hint "Kan mønten huske de tre?"@da ;
+  f:because "Halvdelen. Derfor bliver mange serier på 3 til serier på 4."@da .
+
+f:opdigtede-kast-sjaeldnest a f:OrderTask ; f:exercises f:opdigtede-kast ;
+  f:prompt "Du kaster en mønt 5 gange. Hvad er der færrest rækker af? Læg det først."@da ;
+  f:order ( "alle fem er krone"@da "alle fem er ens"@da "præcis én er krone"@da "mindst 4 ens i træk"@da "mindst 3 ens i træk"@da ) ;
+  f:hint "Skriv dem op, og tæl. Der er 32 rækker i alt."@da ;
+  f:because "1, 2, 5, 6 og 16 ud af 32."@da .
+
+f:opdigtede-kast-hvem-kastede a f:SortTask ; f:exercises f:opdigtede-kast ;
+  f:prompt "Fire hold har skrevet 40 kast ned. Hvem har nok kastet, og hvem har nok fundet på det?"@da ;
+  f:groups (
+    [ f:label "Kastet"@da ; f:cards ( f:hold-1 f:hold-4 ) ]
+    [ f:label "Opdigtet"@da ; f:cards ( f:hold-2 f:hold-3 ) ]
+  ) ;
+  f:hint "Tallet for kroner afslører ikke noget. Se på den længste serie og antallet af skift."@da ;
+  f:because "Hold 2 skifter 30 gange og har aldrig 3 i træk. Hold 3 skifter 33 gange. Man venter cirka 20 skift. Hold 4 har 7 i træk, men det har hver fjerde ærlige række på 40 kast."@da .
+
+f:opdigtede-kast-terning-serie a f:NumberTask ; f:exercises f:opdigtede-kast ;
+  f:prompt "Du slår 2 gange med en terning. Hvor mange af de 36 slag viser det samme tal begge gange?"@da ;
+  f:answer 6 ;
+  f:hint "Det kan være to enere. Hvad kan det ellers være?"@da ;
+  f:because "Ét for hvert tal. Så med en terning er 2 i træk sjældnere end med en mønt."@da .
+
+f:opdigtede-kast-terning-skift a f:NumberTask ; f:exercises f:opdigtede-kast ;
+  f:prompt "Du slår 61 gange med en terning og skriver tallene på række. Cirka hvor mange gange er et tal det samme som det lige før?"@da ;
+  f:answer 10 ;
+  f:hint "Hvor mange steder er der to ved siden af hinanden? Hvor mange af 6 gange er de ens?"@da ;
+  f:because "Der er 60 steder. 1 af 6 gange er de ens, og 6 gange 10 er 60. Folk, der finder på en række, laver tit for få."@da .
+
+f:hold-1 a f:Card ; f:label "hold 1"@da ; f:figure "fake-card-1" ; f:source <https://lex.dk/sandsynlighed> .
+f:hold-2 a f:Card ; f:label "hold 2"@da ; f:figure "fake-card-2" ; f:source <https://lex.dk/sandsynlighed> .
+f:hold-3 a f:Card ; f:label "hold 3"@da ; f:figure "fake-card-3" ; f:source <https://lex.dk/sandsynlighed> .
+f:hold-4 a f:Card ; f:label "hold 4"@da ; f:figure "fake-card-4" ; f:source <https://lex.dk/sandsynlighed> .

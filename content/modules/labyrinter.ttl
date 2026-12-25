@@ -1,0 +1,173 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: labyrinterne er lavet af et script, og et andet script går dem igennem. Det tæller skridt, blindgyder og veje og følger væggen med højre hånd. Figurerne er tegnet ud fra de samme data.
+# Højre hånd på væggen, og hvornår det ikke virker, og metoden med streger (Trémaux): https://en.wikipedia.org/wiki/Maze-solving_algorithm
+# Ariadnes tråd: https://lex.dk/Ariadne
+# Gamle labyrinter med kun én gang: https://lex.dk/labyrint
+# Kilderne er ikke åbnet.
+
+f:modul-labyrinter a f:Module ;
+  f:teaches f:labyrinter ;
+  f:question "Findes der en metode, så man altid finder ud af en labyrint?"@da ;
+  f:steps (
+    [ f:figure "maze-start" ;
+      f:text "Du skal fra {a:A1} til {b:F5}. Du kan prøve dig frem og være heldig. Men findes der en metode, der virker hver gang? Der findes flere."@da ]
+    [ f:figure "maze-words" ;
+      f:text "Et sted, hvor du kan vælge mellem flere gange, hedder {a:et kryds}. En gang, der bare holder op, hedder {b:en blindgyde}. Er der ingen kryds, kan du ikke gå forkert."@da ]
+    [ f:figure "maze-fill-1" ;
+      f:text "Kan du se labyrinten ovenfra, så led efter blindgyder. Farv hver {b:blindgyde} tilbage til det nærmeste kryds. Derind behøver du aldrig at gå. Start og mål farver du aldrig."@da ]
+    [ f:figure "maze-fill-2" ;
+      f:text "Nu er nogle af krydsene blevet til almindelige gange. Måske er der kommet nye blindgyder. Så farv dem også. Bliv ved, til der ikke er flere. Er der ingen ringe i labyrinten, er {a:det, der er tilbage}, vejen."@da ]
+    [ f:figure "maze-fill-2" ;
+      f:text "Hvorfor kan du ikke komme til at farve den rigtige vej? Den ender aldrig blindt. Den går hele vejen fra start til mål. Så reglen rammer den aldrig."@da ]
+    [ f:figure "maze-loop" ;
+      f:text "Nogle labyrinter har en ring. En ring har ingen ende, så den bliver ikke farvet. {a:Den står tilbage}, når du er færdig. Ligger ringen på vejen, kan du gå begge veje rundt."@da ]
+    [ f:figure "maze-loop" ;
+      f:text "En ring kan også hænge på siden af vejen med kun én gang ind. Den fører ingen steder hen, men reglen farver den ikke. Så det, der er tilbage, er ikke altid kun vejen. Men {a:vejen} er altid med."@da ]
+    [ f:figure "maze-hand" ;
+      f:text "Nu står du inde i labyrinten og kan ikke se den ovenfra. Læg {a:højre hånd} på væggen, og gå. Slip aldrig væggen. Du kan komme ind i en blindgyde, men så følger du væggen ud af den igen."@da ]
+    [ f:figure "maze-string" ;
+      f:text "Hvorfor virker det? Indgangen og udgangen deler væggene i to. Tænk på dem til højre som én lang {a:snor}, der er lagt i bugter. Den begynder ved indgangen og slutter ved udgangen. Følger du den, kommer du ud."@da ]
+    [ f:figure "maze-hand" ;
+      f:text "Kan du bruge venstre hånd? Ja. Så følger du den anden snor og kommer ind i andre blindgyder. Den ene tur kan være meget længere end den anden. Men skift aldrig hånd undervejs, for så kan du komme til at gå i ring."@da ]
+    [ f:figure "maze-island" ;
+      f:text "Hvornår virker det ikke? Når målet ligger midt inde, og væggene derinde ikke hænger sammen med {a:ydervæggen}. Du følger den yderste hele vejen rundt og kommer aldrig ind til {b:målet}."@da ]
+    [ f:figure "maze-chalk" ;
+      f:text "Der findes en metode, der virker i alle labyrinter. Tag et stykke kridt med. Sæt en {a:streg} på gulvet, hver gang du går ind i en gang, og hver gang du går ud af en."@da ]
+    [ f:figure "maze-chalk" ;
+      f:text "I en blindgyde vender du om. Kommer du til et nyt kryds, så vælg en gang uden streger. Kommer du ad en ny gang til et kryds, du kender, så {a:vend om}. Kan du ikke det, så tag en gang med færrest streger. Gå aldrig ind, hvor der er {b:to}."@da ]
+    [ f:figure "maze-chalk" ;
+      f:text "Hvorfor vende om ved et kryds, du kender? Ellers kan du gå rundt i en ring igen og igen. Du går ikke glip af noget. De andre gange fra krydset prøver du senere."@da ]
+    [ f:figure "maze-chalk" ;
+      f:text "Hvorfor stopper det altid? Du går højst to ture gennem den samme gang, én hver vej. Der er kun så mange gange, så på et tidspunkt er der ikke flere at gå i. Er der ikke noget mål, ender du ved starten med {b:to streger} alle steder."@da ]
+    [ f:figure "maze-thread" ;
+      f:text "Metoden er gammel som idé. I et græsk sagn går Theseus ind i en labyrint. Ariadne giver ham en {a:tråd}. Den ruller han ud, så han kan finde tilbage. Tråden husker for ham, og det gør kridtet også."@da ]
+    [ f:figure "maze-wave" ;
+      f:text "Hvad er den korteste vej? Skriv {a:0} ved start. Skriv 1 i de felter, du kan nå med ét skridt. Skriv 2 i dem, du kan nå derfra, og bliv ved. Et felt, der har et tal, får ikke et nyt."@da ]
+    [ f:figure "maze-wave-back" ;
+      f:text "Når {b:målet} får et tal, ved du, hvor mange skridt der er. Det kan ikke gøres hurtigere, for alle felter med mindre tal kom først. Gå nu baglæns: find altid et felt ved siden af uden væg imellem, der er 1 mindre. Så har du vejen."@da ]
+    [ f:figure "maze-wave-back" ;
+      f:text "Hvorfor er det den korteste vej? Ét skridt kan højst gøre tallet 1 større. Så for at nå {b:13} skal du bruge mindst 13 skridt. Og hvert felt fik sit tal fra et felt, der var 1 mindre. Derfor er der altid en vej tilbage."@da ]
+    [ f:figure "maze-split" ;
+      f:text "Hvad nu, hvis tallene holder op med at sprede sig, og målet ikke har fået et? Så findes der {b:ingen vej}. Det er også et svar. Den, der kun prøver sig frem, kan aldrig være sikker på det."@da ]
+    [ f:figure "maze-old" ;
+      f:text "På gulvet i mange gamle kirker ligger der labyrinter, som man ikke kan fare vild i. De har kun én lang gang, der snor sig ind til midten. Der er ikke et eneste kryds."@da ]
+    [ f:figure "maze-old" ;
+      f:text "Hvorfor skulle Theseus så have en tråd? I sagnet er labyrinten så fuld af gange, at man farer vild. Men de gamle tegninger af den har tit kun én gang. Sagnet og tegningerne passer altså ikke sammen. I dag bruger vi ordet om begge slags."@da ]
+    [ f:figure "maze-map" ;
+      f:text "Et kort er også en labyrint. Vejene er gange, og vejkrydsene er kryds. En computer kan finde vej for dig med en metode, der ligner den med tallene. Den tæller bare minutter i stedet for skridt."@da ]
+    [ f:figure "maze-map" ;
+      f:text "Med minutter må et tal gerne blive rettet. Her tager vejen foroven 16 minutter. Vejen forneden har flere kryds, men den tager kun 14. Hvordan computeren gør det, kommer i emnet Den korteste vej."@da ]
+  ) ;
+  f:tasks (
+    f:labyrinter-skridt
+    f:labyrinter-blindgyder
+    f:labyrinter-ruten
+    f:labyrinter-hoejre-haand
+    f:labyrinter-hoejre-haand-skridt
+    f:labyrinter-venstre-haand
+    f:labyrinter-flere-veje
+    f:labyrinter-korteste
+    f:labyrinter-fire-skridt
+    f:labyrinter-udenom
+    f:labyrinter-laengst-vaek
+    f:labyrinter-vaeltede-vaegge
+    f:labyrinter-kridt
+    f:labyrinter-kryds
+  ) .
+
+f:labyrinter-skridt a f:NumberTask ; f:exercises f:labyrinter ;
+  f:figure "maze-task-steps" ;
+  f:prompt "Gå fra A1 til F5. Hvor mange skridt er der, når du ikke går forkert? Et skridt er fra ét felt til det næste."@da ;
+  f:answer 15 ;
+  f:hint "Farv blindgyderne først. Tæl så skridtene og ikke felterne."@da ;
+  f:because "Der er kun én vej. Den går over 16 felter, og det er 15 skridt."@da .
+
+f:labyrinter-blindgyder a f:NumberTask ; f:exercises f:labyrinter ;
+  f:figure "maze-task-deads" ;
+  f:prompt "Du går ind i A1 og ud af F5. Hvor mange blindgyder er der?"@da ;
+  f:answer 7 ;
+  f:hint "En blindgyde er et felt, hvor der kun er én vej ind. Start og mål tæller ikke."@da ;
+  f:because "Alle 7 har vægge på tre sider."@da .
+
+f:labyrinter-ruten a f:OrderTask ; f:exercises f:labyrinter ;
+  f:figure "maze-task-small" ;
+  f:prompt "Gå fra A1 til D4. Her er seks af felterne på vejen. Læg dem i den rækkefølge, du kommer til dem."@da ;
+  f:order ( "B1"@da "D1"@da "D2"@da "C2"@da "C3"@da "C4"@da ) ;
+  f:hint "Farv blindgyderne først. Så er der kun én vej tilbage."@da ;
+  f:because "Når blindgyderne er farvet, kan du kun gå den ene vej."@da .
+
+f:labyrinter-hoejre-haand a f:OrderTask ; f:exercises f:labyrinter ;
+  f:figure "maze-task-hand" ;
+  f:prompt "Du går ind i A1 med højre hånd på væggen og slipper den aldrig. Hvilke ting kommer du til først? Læg dem i rækkefølge."@da ;
+  f:order ( "kop"@da "sko"@da "hat"@da "bold"@da "nøgle"@da ) ;
+  f:hint "Gå med en finger på figuren. Den skal følge væggen på højre side, også ind i blindgyderne."@da ;
+  f:because "Højre hånd fører dig ind i blindgyderne på vejen og ud af dem igen."@da .
+
+f:labyrinter-hoejre-haand-skridt a f:NumberTask ; f:exercises f:labyrinter ;
+  f:figure "maze-task-hand" ;
+  f:prompt "Det er den samme labyrint. Du går fra A1 til F5 med højre hånd på væggen. Hvor mange skridt går du i alt?"@da ;
+  f:answer 31 ;
+  f:hint "Hver blindgyde koster skridt både ind og ud."@da ;
+  f:because "Den korteste vej er 15 skridt. Resten er ture ind i blindgyder og ud igen. Metoden er sikker, men ikke hurtig."@da .
+
+f:labyrinter-venstre-haand a f:NumberTask ; f:exercises f:labyrinter ;
+  f:figure "maze-task-hand" ;
+  f:prompt "Nu går du fra A1 til F5 med venstre hånd på væggen i stedet. Hvor mange skridt går du i alt?"@da ;
+  f:answer 27 ;
+  f:hint "Du kommer ind i andre blindgyder end med højre hånd. Tæl skridtene både ind og ud."@da ;
+  f:because "Turen er 15 skridt uden blindgyder. Her går du 12 ekstra. Med højre hånd er det 16 ekstra."@da .
+
+f:labyrinter-flere-veje a f:NumberTask ; f:exercises f:labyrinter ;
+  f:figure "maze-task-ways" ;
+  f:prompt "Hvor mange forskellige veje er der fra A1 til E4? Du må ikke komme i det samme felt to gange."@da ;
+  f:answer 4 ;
+  f:hint "Nogle ringe kan du kun komme ind i ét sted. Dem kan du ikke bruge. Hvilke er tilbage?"@da ;
+  f:because "To ringe ligger på vejen. Ved hver kan du gå foroven eller forneden. Det giver 4 veje."@da .
+
+f:labyrinter-korteste a f:NumberTask ; f:exercises f:labyrinter ;
+  f:figure "maze-task-wave" ;
+  f:prompt "Skriv 0 i A1. Skriv 1 i felterne ét skridt derfra, så 2 i de næste, og bliv ved. Hvilket tal får E4?"@da ;
+  f:answer 9 ;
+  f:hint "Skriv alle 1-tallerne, før du skriver et 2-tal."@da ;
+  f:because "Tallet er antallet af skridt på den korteste vej."@da .
+
+f:labyrinter-fire-skridt a f:NumberTask ; f:exercises f:labyrinter ;
+  f:figure "maze-task-wave" ;
+  f:prompt "Begynd med 0 i A1, og skriv tal i felterne. Hvor mange felter får tallet 4?"@da ;
+  f:answer 3 ;
+  f:hint "Et felt kan få 4, når det ligger ved siden af et 3-tal og ikke har et tal i forvejen."@da ;
+  f:because "De ligger spredt, men de er alle præcis 4 skridt fra A1."@da .
+
+f:labyrinter-udenom a f:BuildWordTask ; f:exercises f:labyrinter ;
+  f:figure "maze-task-must" ;
+  f:prompt "Der er mange veje fra A1 til E4. Men ét felt mellem start og mål skal du altid igennem. Hvilket?"@da ;
+  f:word "D3" ; f:parts ( "D" "3" ) ; f:distractors ( "A" "B" "C" "E" "1" "2" "4" ) ;
+  f:hint "Prøv at lukke et felt med en finger. Kan du stadig komme frem?"@da ;
+  f:because "Lukker man D3, er der ingen vej. Den, der vil fange en i labyrinten, skal bare stå dér."@da .
+
+f:labyrinter-laengst-vaek a f:BuildWordTask ; f:exercises f:labyrinter ;
+  f:figure "maze-task-far" ;
+  f:prompt "Hvilket felt ligger flest skridt fra A1?"@da ;
+  f:word "E1" ; f:parts ( "E" "1" ) ; f:distractors ( "A" "B" "C" "D" "2" "3" "4" "5" ) ;
+  f:hint "Skriv tal i felterne, til der ikke er flere tomme. Se ikke på, hvor langt væk det ser ud."@da ;
+  f:because "Der er 16 skridt. Feltet ligger i den samme række som A1, men vejen dertil er lang."@da .
+
+f:labyrinter-vaeltede-vaegge a f:NumberTask ; f:exercises f:labyrinter ;
+  f:figure "maze-task-cut" ;
+  f:prompt "Her er ingen vej fra A1 til E4. Du skal blive inde i labyrinten. Hvor mange vægge skal du mindst vælte for at lave en?"@da ;
+  f:answer 2 ;
+  f:hint "Farv alt, hvad du kan nå fra A1. Farv så alt, hvad du kan nå fra E4, med en anden farve."@da ;
+  f:because "Labyrinten er i tre dele. Ingen væg fører lige fra den første del til den, hvor E4 ligger."@da .
+
+f:labyrinter-kridt a f:NumberTask ; f:exercises f:labyrinter ;
+  f:prompt "En labyrint har 12 gange. Du bruger metoden med kridt. Hvor mange ture gennem en gang kan det højst blive til i alt?"@da ;
+  f:answer 24 ;
+  f:hint "Hvor mange ture må du højst gå gennem den samme gang?"@da ;
+  f:because "Du går højst 2 ture gennem hver gang. Tæl 2 frem for hver af de 12. Det er 24."@da .
+
+f:labyrinter-kryds a f:NumberTask ; f:exercises f:labyrinter ;
+  f:prompt "En labyrint har ingen ringe. Du går fra start til mål uden at gå forkert, og du kommer forbi 5 kryds. Ved hvert kryds er der én forkert gang. Hvor mange blindgyder er der mindst i labyrinten?"@da ;
+  f:answer 5 ;
+  f:hint "Hvor ender en forkert gang, når der ingen ringe er?"@da ;
+  f:because "Uden ringe må hver forkert gang ende blindt et sted. Deler den sig, er der endda flere."@da .

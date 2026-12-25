@@ -1,0 +1,150 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kobling: riddere og løgnere, tabeller og at tælle kombinationer.
+# Kontrol af facit: et særskilt script skriver alle muligheder op og krydser dem ud, der ikke passer. I hver gåde er der præcis én tilbage. For vægten og for ja og nej er der søgt efter den bedste plan i alle små tilfælde.
+
+f:modul-kryds-af a f:Module ;
+  f:teaches f:kryds-af ;
+  f:question "Hvad gør en detektiv, når det kan være hvem som helst?"@da ;
+  f:steps (
+    [ f:figure "cross-suspects" ;
+      f:text "Nogen har spist kagen. Det kan være hvem som helst. Detektiven gætter ikke. Detektiven skriver alle muligheder op og {b:krydser ud}. Det, der er tilbage til sidst, er svaret."@da ]
+    [ f:figure "cross-old-way" ;
+      f:text "Tænk på øen med riddere og løgnere. Bageren siger: Mindst én af os to er løgner. Antag, at bageren er {b:løgner}. Så er det sandt, og det kan en løgner ikke sige."@da ]
+    [ f:figure "cross-old-solved" ;
+      f:text "Altså er bageren {a:ridder}, og smeden er {b:løgner}. Det virker. Men du skulle selv finde på, hvor du ville begynde."@da ]
+    [ f:figure "cross-four" ;
+      f:text "Prøv nu med en tabel. Bageren kan være 2 ting. For hver af dem kan smeden være 2. Det er 2 gange 2, altså 4 rækker. {a:R} er ridder, og {b:L} er løgner."@da ]
+    [ f:figure "cross-four-first" ;
+      f:text "Tag én række ad gangen. Passer det, bageren siger, med det, bageren er? Er de begge {a:riddere}, siger bageren noget falsk. Det gør en ridder ikke. Kryds."@da ]
+    [ f:figure "cross-four-out" ;
+      f:text "I de to nederste rækker er bageren {b:løgner}. Så siger bageren noget sandt, og det gør en løgner ikke. Kryds dem begge. I rækken {a:R og L} siger en ridder noget sandt. Den passer, og den er alene tilbage."@da ]
+    [ f:figure "cross-why" ;
+      f:text "Hvad blev nemmere? Du skulle ikke få en god idé. Tabellen virker, når alle muligheder er med, også når gåden er mærkelig. Og er der én række tilbage, ved du, at der ikke findes flere svar."@da ]
+    [ f:figure "cross-eight" ;
+      f:text "Med 3 folk er der 8 rækker, og med 4 er der 16. Med 10 er der 1024. Så bliver tabellen for lang til papir. En computer kan krydse 1024 rækker af på et øjeblik."@da ]
+    [ f:figure "cross-eight" ;
+      f:text "Med 100 folk får antallet af rækker 31 cifre. Det når selv ikke den hurtigste computer. Findes der en smart genvej, der altid er hurtig til den slags gåder? Det ved ingen. Det er en af de mest berømte gåder om computere."@da ]
+    [ f:figure "cross-none" ;
+      f:text "Er der to rækker tilbage, mangler du en oplysning. Så kan ingen løse gåden, uanset hvor klog man er. Er der {b:ingen} tilbage, kan det, folk siger, slet ikke passe sammen. Begge dele er gode at vide."@da ]
+    [ f:figure "cross-half" ;
+      f:text "Hvad er et godt spørgsmål? Jeg tænker på et tal fra 1 til 16. Spørger du: Er det 7? så krydser du nok kun {b:1} ud. Spørger du: Er det over 8? så krydser du altid {a:8} ud."@da ]
+    [ f:figure "cross-half" ;
+      f:text "Hvad nu, hvis tallet er {b:7}? Så er du heldig. Men 15 ud af 16 gange er svaret nej, og så har du 15 tal tilbage. Deler du skævt, kan du ende med den store del. Deler du {a:midt over}, er der ingen stor del."@da ]
+    [ f:figure "cross-half-again" ;
+      f:text "16, 8, 4, 2, 1. Fire gode spørgsmål er nok. Hvert ja eller nej kan højst dele det hele i to. Så med 4 svar kan du kende forskel på 2 gange 2 gange 2 gange 2 ting, altså 16. Ikke flere."@da ]
+    [ f:figure "cross-twenty" ;
+      f:text "Med 20 spørgsmål kan du kende forskel på mere end 1 million ting. Derfor virker legen med 20 spørgsmål så godt. Hvert spørgsmål skal bare dele det, der er tilbage, cirka midt over."@da ]
+    [ f:figure "cross-scale" ;
+      f:text "En vægt kan give 3 svar: venstre er tungest, højre er tungest, eller de er lige tunge. Her er 9 mønter, og én er lidt for tung. Vej {a:3} mod {b:3}. Uanset hvad der sker, er der kun 3 tilbage. Vej én gang mere, og du har den."@da ]
+    [ f:figure "cross-scale-four" ;
+      f:text "Hvorfor ikke {a:4} mod {b:4}? Tipper vægten, er der 4 tilbage. Så er én vejning mere ikke nok, for den har kun 3 svar. Med 3, 3 og 3 er alle dele lige små."@da ]
+    [ f:figure "cross-limit" ;
+      f:text "Hvornår holder det ikke? Når du har glemt en mulighed på listen. Var det hunden, der spiste kagen, så finder tabellen den forkerte. Derfor begynder man altid med at spørge: Er de alle sammen med?"@da ]
+  ) ;
+  f:tasks (
+    f:kryds-af-raekker
+    f:kryds-af-kryds-to
+    f:kryds-af-ingen-tilbage
+    f:kryds-af-tre-siger
+    f:kryds-af-fire-folk
+    f:kryds-af-koden
+    f:kryds-af-hvor-mange-folk
+    f:kryds-af-spoergsmaal-32
+    f:kryds-af-spoergsmaal-20
+    f:kryds-af-moenter
+    f:kryds-af-kagen
+    f:kryds-af-mangler-en
+    f:kryds-af-doere
+    f:kryds-af-bedste-spoergsmaal
+  ) .
+
+f:kryds-af-raekker a f:NumberTask ; f:exercises f:kryds-af ;
+  f:prompt "Tre folk fra øen er hver ridder eller løgner. Hvor mange rækker skal der være i tabellen, før alle muligheder er med?"@da ;
+  f:answer 8 ;
+  f:hint "Hvor mange rækker er der med to folk? Hvad gør en til?"@da ;
+  f:because "2 gange 2 gange 2 er 8."@da .
+
+f:kryds-af-kryds-to a f:NumberTask ; f:exercises f:kryds-af ;
+  f:prompt "Bageren og smeden er hver ridder eller løgner. Bageren siger: Vi er samme slags. Der er 4 rækker i tabellen. Hvor mange er der tilbage, når du har krydset af?"@da ;
+  f:answer 2 ;
+  f:hint "Prøv alle fire rækker. Er bageren løgner, skal sætningen være falsk."@da ;
+  f:because "Er bageren ridder, er smeden også ridder. Er bageren løgner, er de ikke samme slags, og så er smeden ridder. Smeden er altså ridder, men bageren ved du ikke noget om."@da .
+
+f:kryds-af-ingen-tilbage a f:NumberTask ; f:exercises f:kryds-af ;
+  f:prompt "Bageren siger: Smeden er løgner. Smeden siger: Bageren er ridder. Der er 4 rækker i tabellen. Hvor mange er der tilbage, når du har krydset af?"@da ;
+  f:answer 0 ;
+  f:hint "Prøv alle fire rækker. Begge sætninger skal passe på samme tid."@da ;
+  f:because "Bagerens sætning gør dem til hver sin slags. Smedens sætning gør dem til samme slags. Det kan ikke begge dele passe, så ingen på øen kan have sagt det sådan."@da .
+
+f:kryds-af-tre-siger a f:NumberTask ; f:exercises f:kryds-af ;
+  f:prompt "Bageren siger: Præcis to af os tre er riddere. Smeden siger: Bageren er løgner. Fiskeren siger: Smeden og jeg er samme slags. Hvor mange er riddere?"@da ;
+  f:answer 1 ;
+  f:hint "Lav en tabel med 8 rækker. Kryds ud, hver gang en sætning ikke passer med den, der siger den."@da ;
+  f:because "Smedens sætning gør bageren og smeden til hver sin slags. Var bageren ridder, var fiskeren den anden ridder. Så sagde fiskeren noget falsk, og det går ikke. Altså er bageren løgner og smeden ridder. Fiskeren kan ikke også være ridder, for så havde bageren ret."@da .
+
+f:kryds-af-fire-folk a f:SortTask ; f:exercises f:kryds-af ;
+  f:prompt "Bageren siger: Smeden og fiskeren er samme slags. Smeden siger: Skrædderen er ridder. Skrædderen siger: Fiskeren er ridder. Fiskeren siger: Bageren er løgner. Hvem er hvad?"@da ;
+  f:groups (
+    [ f:label "Ridder"@da ; f:cards ( f:oe-bager ) ]
+    [ f:label "Løgner"@da ; f:cards ( f:oe-smed f:oe-fisker f:oe-skraedder ) ]
+  ) ;
+  f:hint "Lav de 16 rækker. Eller se på smeden, skrædderen og fiskeren først. Kan de være forskellige?"@da ;
+  f:because "Smeden, skrædderen og fiskeren må være samme slags. Så er det sandt, det bageren siger. Bageren er ridder, og så er fiskerens sætning falsk. De tre er løgnere."@da .
+
+f:kryds-af-koden a f:NumberTask ; f:exercises f:kryds-af ;
+  f:prompt "En kode har to cifre. Det første er større end det andet. Cifrene er 7 til sammen. Det sidste ciffer er lige, men det er ikke 0. Hvilken kode er det?"@da ;
+  f:answer 52 ;
+  f:hint "Skriv alle par, der giver 7. Kryds så af, én oplysning ad gangen."@da ;
+  f:because "70, 61, 52 og 43 har det største først. Kun 52 ender på et lige tal, der ikke er 0."@da .
+
+f:kryds-af-hvor-mange-folk a f:NumberTask ; f:exercises f:kryds-af ;
+  f:prompt "En tabel har én kolonne for hver person fra øen. Alle måder at være ridder og løgner på er med. Der er 64 rækker. Hvor mange folk handler den om?"@da ;
+  f:answer 6 ;
+  f:hint "Begynd med én person. Hvor mange rækker er der så? Hvad sker der, hver gang der kommer en til?"@da ;
+  f:because "2, 4, 8, 16, 32, 64. Hver person gør tabellen dobbelt så lang, og det er sket for 6 folk."@da .
+
+f:kryds-af-spoergsmaal-32 a f:NumberTask ; f:exercises f:kryds-af ;
+  f:prompt "Nogen tænker på et tal fra 1 til 32. Du må kun stille spørgsmål med svaret ja eller nej. Hvad er det mindste antal spørgsmål, der altid er nok?"@da ;
+  f:answer 5 ;
+  f:hint "Hvor mange tal er der tilbage efter det første gode spørgsmål?"@da ;
+  f:because "5 svar kan kende forskel på 2 gange 2 gange 2 gange 2 gange 2 ting. Det er 32. 4 svar kan kun klare 16."@da .
+
+f:kryds-af-spoergsmaal-20 a f:NumberTask ; f:exercises f:kryds-af ;
+  f:prompt "Nogen tænker på et tal fra 1 til 20. Du må kun stille spørgsmål med svaret ja eller nej. Hvad er det mindste antal spørgsmål, der altid er nok?"@da ;
+  f:answer 5 ;
+  f:hint "Hvor mange ting kan 4 svar kende forskel på?"@da ;
+  f:because "4 svar kan kun kende forskel på 16 ting. Så 4 er for lidt. 5 kan klare 32, og det er rigeligt."@da .
+
+f:kryds-af-moenter a f:NumberTask ; f:exercises f:kryds-af ;
+  f:prompt "Du har 27 mønter, og én er lidt for tung. Du har en vægt med to skåle. Hvad er det mindste antal gange, du skal veje, for altid at finde den?"@da ;
+  f:answer 3 ;
+  f:hint "Hvor mange mønter er der tilbage, når du vejer 9 mod 9?"@da ;
+  f:because "27, 9, 3, 1. Hver vejning har 3 svar, så den deler i tre. 2 vejninger kan kun klare 9."@da .
+
+f:kryds-af-kagen a f:SortTask ; f:exercises f:kryds-af ;
+  f:prompt "Kagen er væk, og én af fire har spist den. Bageren siger: Det var smeden. Smeden siger: Det var skrædderen. Fiskeren siger: Det var ikke mig. Skrædderen siger: Smeden lyver. Kun én af de fire taler sandt. Hvem kan du krydse ud?"@da ;
+  f:groups (
+    [ f:label "Spiste kagen"@da ; f:cards ( f:oe-fisker ) ]
+    [ f:label "Krydset ud"@da ; f:cards ( f:oe-bager f:oe-smed f:oe-skraedder ) ]
+  ) ;
+  f:hint "Prøv én mistænkt ad gangen. Hvor mange af de fire sætninger er så sande?"@da ;
+  f:because "Var det bageren eller skrædderen, er to sætninger sande. Var det smeden, er tre sande. Var det fiskeren, er kun én sand, og det er skrædderens."@da .
+
+f:kryds-af-mangler-en a f:NumberTask ; f:exercises f:kryds-af ;
+  f:prompt "Bageren og smeden er hver ridder eller løgner. Smeden siger: Is er koldt. Bageren siger ikke noget. Hvor mange af de 4 rækker er tilbage?"@da ;
+  f:answer 2 ;
+  f:hint "Hvem ved du noget om nu?"@da ;
+  f:because "Smeden er ridder. Bageren kan stadig være begge dele. Så gåden kan ikke løses, før bageren siger noget."@da .
+
+f:kryds-af-doere a f:NumberTask ; f:exercises f:kryds-af ;
+  f:prompt "Bag én af 8 døre er der en skat. En løgner siger: Tallet på døren er lige. En anden løgner siger: Tallet er mindre end 6. Hvilken dør er det?"@da ;
+  f:answer 7 ;
+  f:hint "Vend begge sætninger om, og kryds af på en liste fra 1 til 8."@da ;
+  f:because "Tallet er ulige, og det er 6 eller mere. Kun 7 passer."@da .
+
+f:kryds-af-bedste-spoergsmaal a f:NumberTask ; f:exercises f:kryds-af ;
+  f:prompt "Der er 12 mistænkte. 6 har hat, 2 har briller, og 1 har paraply. Du må spørge om én af de tre ting. Hvor mange mistænkte er du altid sikker på at kunne krydse ud, når du vælger det bedste spørgsmål?"@da ;
+  f:answer 6 ;
+  f:hint "Hvad sker der ved et ja, og hvad sker der ved et nej? Regn med det værste."@da ;
+  f:because "Spørger du om hatten, krydser du 6 ud ved både ja og nej. Spørger du om paraplyen, krydser du måske kun 1 ud."@da .

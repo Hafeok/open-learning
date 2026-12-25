@@ -1,0 +1,164 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: et særskilt script skriver alle muligheder op og tæller dem. Kun kortspillet er for stort til det. Dér er tallet regnet ud: 52 ganget med 51, 50 og så videre ned til 1 er et tal med 68 cifre.
+# 10.000 sekunder er 2 timer, 46 minutter og 40 sekunder. Jorden har cirka 10 i 50. potens atomer: https://en.wikipedia.org/wiki/Earth_mass
+# Blindskrift har 6 pladser til prikker i hvert tegn: https://lex.dk/punktskrift
+# Kilderne er ikke åbnet.
+
+f:modul-kombinatorik a f:Module ;
+  f:teaches f:kombinatorik ;
+  f:question "Hvorfor er en kode med fire cifre så svær at gætte?"@da ;
+  f:steps (
+    [ f:figure "combo-clothes" ;
+      f:text "Du har {a:3 trøjer} og {b:2 par bukser}. Hvor mange forskellige sæt tøj kan du tage på? Du kan begynde at skrive dem op. Men hvordan ved du, at du har husket alle, og at ingen er talt to gange?"@da ]
+    [ f:figure "combo-system" ;
+      f:text "Gør det i en fast orden. Tag {a:den første trøje}, og sæt den sammen med hver af {b:bukserne}. Så den næste trøje. Når du har en orden, kan du ikke glemme noget."@da ]
+    [ f:figure "combo-tree" ;
+      f:text "Tegn det som et træ, med roden øverst. Først deler det sig i {a:3 grene}, én for hver trøje. Hver gren deler sig i {b:2}, én for hvert par bukser. Hver spids er ét sæt tøj. Der er 6 spidser."@da ]
+    [ f:figure "combo-tree" ;
+      f:text "Hvorfor skal man gange? Fordi hver af de 3 trøjer får de samme 2 valg. Det er 2 plus 2 plus 2, altså 3 gange 2. Det hedder gangeprincippet."@da ]
+    [ f:figure "combo-three-levels" ;
+      f:text "Nu kommer der også {b:2 huer}. Så deler hver spids sig i 2 igen. 6 gange 2 er 12. Du ganger bare videre, én gang for hvert nyt valg."@da ]
+    [ f:figure "combo-three-levels" ;
+      f:text "Må du også lade være med at tage hue på? Så er ingen hue også et valg. Der er 3 valg i stedet for {b:2}. 6 gange 3 er 18."@da ]
+    [ f:figure "combo-code" ;
+      f:text "En kode har fire cifre. Hver plads kan være 0, 1, 2 og op til 9. Det er {a:10} valg. 10 gange 10 gange 10 gange 10 er {b:10.000}. Prøver du én hvert sekund, tager det næsten 3 timer at prøve dem alle."@da ]
+    [ f:figure "combo-code-one" ;
+      f:text "Hvad gør ét ciffer mere? Det gør ikke koden lidt bedre. Det gør den {a:10 gange} så svær. Hver plads ganger hele tallet. Derfor vokser det så hurtigt."@da ]
+    [ f:figure "combo-code" ;
+      f:text "Er {b:10.000} mange? For dig er det 3 timer. En computer kan prøve dem alle, før du har blinket. Derfor låser en telefon, når du har gættet forkert nogle få gange. Med 3 gæt rammer du kun 3 ud af 10.000 koder."@da ]
+    [ f:figure "combo-no-repeat" ;
+      f:text "Hvad nu, hvis alle fire cifre skal være forskellige? Så er der 10 valg til den første plads. Der er kun {a:9} til den næste, for ét ciffer er brugt. Så 8 og så 7. Det giver 5040."@da ]
+    [ f:figure "combo-no-repeat" ;
+      f:text "Vælger du 7 først, mangler 7. Vælger du 3 først, mangler 3. Det er ikke de samme cifre, der er tilbage. Men der er altid {a:9}. Du må gange, når hver gren deler sig i lige mange."@da ]
+    [ f:figure "combo-queue" ;
+      f:text "3 venner stiller sig i kø. Den første plads har 3 valg, den næste 2 og den sidste {a:1}. 3 gange 2 gange 1 er 6. Kommer der en ven mere, er der 4 valg til den første plads. Hvor mange bliver det så?"@da ]
+    [ f:figure "combo-cards" ;
+      f:text "Et kortspil har 52 kort. På hvor mange måder kan de ligge? 52 gange 51 gange 50 og hele vejen ned til 1. En computer har ganget det ud, og tallet har 68 cifre. Der er flere måder, end der er atomer i Jorden."@da ]
+    [ f:figure "combo-cards" ;
+      f:text "Tænk, at 10 milliarder mennesker blandede kort hvert sekund i 14 milliarder år. Så ville de nå et tal med 28 cifre. Tallet for kortene har 68. De ville næsten ikke være begyndt."@da ]
+    [ f:figure "combo-cards" ;
+      f:text "Så når du har blandet kortene godt, ligger de næsten helt sikkert på en ny måde. Ingen har set den før. Du har lavet noget nyt i verden."@da ]
+    [ f:figure "combo-hands" ;
+      f:text "5 venner giver hinanden hånden. Hver har 4 at hilse på. Er det så 5 gange 4, altså 20?"@da ]
+    [ f:figure "combo-hands" ;
+      f:text "Nej. {a:Du og din ven} er det samme håndtryk som {b:din ven og dig}. Så alle er talt to gange. 20 er 10 plus 10. Der er 10 håndtryk."@da ]
+    [ f:figure "combo-order" ;
+      f:text "Spørg derfor altid: betyder rækkefølgen noget? I en {a:kode} gør den. 1234 er ikke 4321. I et {b:håndtryk} gør den ikke. Så skal du ikke tælle begge."@da ]
+    [ f:figure "combo-or" ;
+      f:text "Du kan tage {a:3 busser} eller {b:2 tog} til byen. Det er 5 måder og ikke 6, for du skal kun bruge én af dem. Et og ganger. Et eller lægger sammen, når intet er med i begge bunker."@da ]
+    [ f:figure "combo-rule" ;
+      f:text "Den stribede trøje må ikke bruges til de stribede bukser. Så er træet {b:skævt}. Den ene gren er kortere. Så kan du ikke bare gange. Tæl dem alle, og træk dem fra, der ikke er lovlige."@da ]
+    [ f:figure "combo-two" ;
+      f:text "Når hver plads kun har {a:2 valg}, bliver tallet dobbelt så stort hver gang: 2, 4, 8, 16, 32, 64. I blindskrift har hvert tegn 6 pladser, hvor der enten er en prik eller ikke. Det er 64 måder. Den ene af dem er helt tom."@da ]
+    [ f:figure "combo-code" ;
+      f:text "Så hvorfor er koden svær at gætte? Fordi hvert ciffer ganger. Fire cifre lyder af lidt, men de giver {b:10.000} koder. Men vælger du 1234, hjælper det ikke. Den bruger så mange, at en tyv prøver den først."@da ]
+  ) ;
+  f:tasks (
+    f:kombinatorik-is
+    f:kombinatorik-traeet
+    f:kombinatorik-kuffertlaas
+    f:kombinatorik-koe-fire
+    f:kombinatorik-bus-tog-baad
+    f:kombinatorik-haandtryk
+    f:kombinatorik-tre-billetter
+    f:kombinatorik-flag
+    f:kombinatorik-ikke-lovligt
+    f:kombinatorik-lamper
+    f:kombinatorik-stoerst
+    f:kombinatorik-ens-bogstaver
+    f:kombinatorik-glemt-ciffer
+    f:kombinatorik-mindst-en-sekser
+    f:kombinatorik-hvor-mange-huer
+  ) .
+
+f:kombinatorik-is a f:NumberTask ; f:exercises f:kombinatorik ;
+  f:prompt "En isbutik har 4 slags is og 3 slags vafler. Du vælger én af hver. Hvor mange forskellige is kan du få?"@da ;
+  f:answer 12 ;
+  f:hint "Tegn et træ. Hvor mange grene er der først, og hvor mange er der på hver?"@da ;
+  f:because "4 gange 3 er 12."@da .
+
+f:kombinatorik-traeet a f:NumberTask ; f:exercises f:kombinatorik ;
+  f:figure "combo-task-tree" ;
+  f:prompt "Hvert valg er tegnet i træet. Hvor mange forskellige veje er der fra det øverste punkt og ned til en spids?"@da ;
+  f:answer 12 ;
+  f:hint "Hver spids er slutningen på én vej."@da ;
+  f:because "Først 3 grene, så 2 på hver og så 2 på hver igen. 3 gange 2 gange 2 er 12."@da .
+
+f:kombinatorik-kuffertlaas a f:NumberTask ; f:exercises f:kombinatorik ;
+  f:prompt "En kuffert har en lås med 3 hjul. Hvert hjul har cifrene fra 0 til 9. Hvor mange forskellige koder er der?"@da ;
+  f:answer 1000 ;
+  f:hint "Hvor mange valg er der på det første hjul? Husk 0."@da ;
+  f:because "10 gange 10 gange 10 er 1000. De går fra 000 til 999."@da .
+
+f:kombinatorik-koe-fire a f:NumberTask ; f:exercises f:kombinatorik ;
+  f:prompt "4 venner stiller sig i kø. På hvor mange måder kan de stå?"@da ;
+  f:answer 24 ;
+  f:hint "Hvem kan stå først? Hvor mange er der så tilbage til den næste plads?"@da ;
+  f:because "4 gange 3 gange 2 gange 1 er 24."@da .
+
+f:kombinatorik-bus-tog-baad a f:NumberTask ; f:exercises f:kombinatorik ;
+  f:prompt "Til havnen kan du tage 3 busser eller 2 tog. Fra havnen kan du tage 4 både. Hvor mange måder er der at komme hele vejen?"@da ;
+  f:answer 20 ;
+  f:hint "Find først ud af, hvor mange måder der er til havnen. Er det et og eller et eller?"@da ;
+  f:because "3 plus 2 er 5 måder til havnen. For hver af dem er der 4 både. 5 gange 4 er 20."@da .
+
+f:kombinatorik-haandtryk a f:NumberTask ; f:exercises f:kombinatorik ;
+  f:prompt "6 venner giver alle hinanden hånden én gang. Hvor mange håndtryk er der?"@da ;
+  f:answer 15 ;
+  f:hint "Den første hilser på 5. Den næste har allerede hilst på den første. Hvor mange er der så tilbage?"@da ;
+  f:because "5 plus 4 plus 3 plus 2 plus 1 er 15. 6 gange 5 er 30, men så er alle talt to gange."@da .
+
+f:kombinatorik-tre-billetter a f:NumberTask ; f:exercises f:kombinatorik ;
+  f:prompt "5 venner vil i biografen, men der er kun 3 billetter. Hvor mange forskellige grupper på 3 kan komme afsted?"@da ;
+  f:answer 10 ;
+  f:hint "Hver gang 3 tager afsted, bliver nogle hjemme. Hvor mange? Er de lettere at tælle?"@da ;
+  f:because "Der bliver 2 hjemme hver gang. Par af 5 venner har du talt før, da de gav hånd. Der er 10."@da .
+
+f:kombinatorik-flag a f:NumberTask ; f:exercises f:kombinatorik ;
+  f:prompt "Et flag har tre striber, øverst, midt og nederst. Du har 4 farver. To striber, der rører hinanden, må ikke have samme farve. Hvor mange flag kan du lave?"@da ;
+  f:answer 36 ;
+  f:hint "Hvor mange farver kan den midterste have, når den øverste er valgt? Og hvad med den nederste?"@da ;
+  f:because "4 valg øverst. 3 i midten, for den må ikke ligne den øverste. 3 nederst, for den må gerne ligne den øverste. 4 gange 3 gange 3 er 36."@da .
+
+f:kombinatorik-ikke-lovligt a f:NumberTask ; f:exercises f:kombinatorik ;
+  f:prompt "Du har 5 trøjer og 4 par bukser. Den røde trøje må ikke bruges til de grønne bukser og heller ikke til de lilla. Hvor mange sæt tøj er tilbage?"@da ;
+  f:answer 18 ;
+  f:hint "Hvor mange sæt er der uden reglen? Hvor mange af dem er forbudt?"@da ;
+  f:because "5 gange 4 er 20. 2 af dem er forbudt. Så er der 18."@da .
+
+f:kombinatorik-lamper a f:NumberTask ; f:exercises f:kombinatorik ;
+  f:prompt "5 lamper står på række. Hver af dem er tændt eller slukket. Hvor mange forskellige mønstre kan de lave, når alle slukket også tæller med?"@da ;
+  f:answer 32 ;
+  f:hint "Hvor mange mønstre er der med 1 lampe? Med 2?"@da ;
+  f:because "2 gange 2 gange 2 gange 2 gange 2 er 32."@da .
+
+f:kombinatorik-stoerst a f:OrderTask ; f:exercises f:kombinatorik ;
+  f:prompt "Læg dem i rækkefølge. Den med færrest muligheder skal ligge først."@da ;
+  f:order ( "kaste 3 mønter"@da "3 venner i kø og en hat"@da "slå med 2 terninger"@da "kode med 2 cifre"@da "5 venner i kø"@da "kode med 3 cifre"@da ) ;
+  f:hint "Regn hver af dem ud. Hatten kan sidde på en af de tre."@da ;
+  f:because "8, 18, 36, 100, 120 og 1000."@da .
+
+f:kombinatorik-ens-bogstaver a f:NumberTask ; f:exercises f:kombinatorik ;
+  f:prompt "På hvor mange forskellige måder kan du lægge bogstaverne i ordet otto? Rækkefølgen behøver ikke give et ord."@da ;
+  f:answer 6 ;
+  f:hint "Hvor kan de to t-er ligge? Når de er lagt, er resten bestemt."@da ;
+  f:because "ttoo, toto, toot, otto, otot, oott. De to t-er er ens, så det giver ikke noget nyt at bytte dem."@da .
+
+f:kombinatorik-glemt-ciffer a f:NumberTask ; f:exercises f:kombinatorik ;
+  f:prompt "Du har glemt en kode med 4 cifre. Du ved, at den begynder med 7, og at det sidste ciffer er lige. 0 tæller som lige. Hvor mange koder kan det være?"@da ;
+  f:answer 500 ;
+  f:hint "Hvor mange valg er der til hver af de fire pladser?"@da ;
+  f:because "1 valg, 10 valg, 10 valg og 5 valg. 10 gange 10 gange 5 er 500."@da .
+
+f:kombinatorik-mindst-en-sekser a f:NumberTask ; f:exercises f:kombinatorik ;
+  f:prompt "Du slår med en orange og en blågrøn terning. Hvor mange af de 36 slag har mindst én sekser?"@da ;
+  f:answer 11 ;
+  f:hint "Tæl først dem uden nogen seksere. Hvor mange valg er der så på hver terning?"@da ;
+  f:because "Uden seksere er der 5 gange 5, altså 25. 36 minus 25 er 11."@da .
+
+f:kombinatorik-hvor-mange-huer a f:NumberTask ; f:exercises f:kombinatorik ;
+  f:prompt "Du har 4 trøjer og 3 par bukser og nogle huer. Du kan lave 60 forskellige sæt med én af hver. Hvor mange huer har du?"@da ;
+  f:answer 5 ;
+  f:hint "Hvor mange sæt er der uden huer? Hvor mange gange går det tal op i 60?"@da ;
+  f:because "4 gange 3 er 12. 5 gange 12 er 60."@da .
