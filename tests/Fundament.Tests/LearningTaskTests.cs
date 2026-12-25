@@ -261,6 +261,7 @@ public class LearningTaskTests
                 FillSentencesTask t => t.Format(t.Sentences.Select(s => s.Word)),
                 EvidenceTask t => t.Format(t.Evidence),
                 SentenceTask t => t.Format(t.Chosen),
+                TryTask => "", // The child only says when it is finished.
                 _ => throw new InvalidOperationException($"No answer for {task.GetType().Name}"),
             };
             Assert.True(task.CanShow(answer), $"{task.Id}: {answer}");
