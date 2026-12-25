@@ -36,9 +36,9 @@
                 <div class="app-goal" @key="module.ConceptId">
                     <button class="f-goal" @onclick="() => ChooseAsync(module.ConceptId)">
                         <ModulePicture Module="module" />
-                        <span class="read-medium"><b>@module.Question</b></span>
+                        <span class="read-medium"><b>@MarkedText.Plain(module.Question)</b></span>
                     </button>
-                    <SpeechButton Text="@module.Question" Label="@($"Læs op: {module.Question}")" />
+                    <SpeechButton Text="@module.Question" Label="@($"Læs op: {MarkedText.Plain(module.Question)}")" />
                 </div>
             }
             <a class="f-goal" href="fag">
