@@ -1,0 +1,159 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: i hver opgave med huller er alle ord prøvet i alle huller af Claude, og kun én fordeling giver mening i
+# alle tre sætninger. Ord, der passer flere steder, er holdt ude af brikkerne. Dyrene med billet og hat er talt af det script,
+# der tegnede dem. Ordene står i den danske Hunspell-ordbog (Ubuntu-pakken hunspell-da).
+
+f:modul-bindeord a f:Module ;
+  f:teaches f:bindeord ;
+  f:question "Hvorfor bliver det en anden historie, når men bliver til fordi?"@da ;
+  f:steps (
+    [ f:figure "conj-glue" ;
+      f:text "{a:Det regner.} {b:Vi går ud.} Det er to sætninger, og du ved ikke, hvad de har med hinanden at gøre. Sæt et ord imellem, så hænger de sammen. Sådan et ord hedder et bindeord."@da ]
+    [ f:figure "conj-swap" ;
+      f:text "Byt kun bindeordet. Med og sker der bare to ting. Med men går vi ud, selv om regnen er i vejen. Med fordi er regnen grunden til, at vi går ud. Måske vil vi hoppe i vandpytter. {a:Første del} og {b:anden del} er ens alle tre gange, men historien er en anden."@da ]
+    [ f:figure "conj-and-but-or" ;
+      f:text "Hvert bindeord har sit eget arbejde. Og lægger noget til. Men siger, at nu kommer der noget, du måske ikke havde ventet. Eller viser, at der er flere muligheder."@da ]
+    [ f:figure "conj-either" ;
+      f:text "Er du {a:træt} eller {b:sulten}? Du kan godt være begge dele. Vil du have is eller kage? Her får du nok kun én ting. Ordet eller siger det ikke selv. Vil du være sikker, så sig enten eller. Så er det kun den ene."@da ]
+    [ f:figure "conj-because" ;
+      f:text "Fordi peger på {a:grunden}. {b:Vejen er våd}, fordi det har regnet. Byt om på delene: Det har regnet, fordi vejen er våd. Nu er det noget vrøvl. En våd vej laver ikke regn. Med fordi betyder det alt, hvad der står på hver side."@da ]
+    [ f:figure "conj-know" ;
+      f:text "Men vejen er jo grunden til, at du ved det. Ja, og det er noget andet. {b:Den våde vej} har ikke lavet {a:regnen}. Den har kun fortalt dig om den. Så kan du sige: Jeg ved, at det har regnet, for vejen er våd. Hold øje med de to slags grunde. De bliver tit blandet sammen."@da ]
+    [ f:figure "conj-so" ;
+      f:text "Så peger den modsatte vej. Med så kommer {a:grunden} først, og bagefter kommer {b:det, den fører til}. De to sætninger siger næsten det samme. Du vælger selv, hvad du vil begynde med."@da ]
+    [ f:figure "conj-time" ;
+      f:text "Andre bindeord holder styr på tiden: før, mens, når og efter at. Og hvis laver en regel. Hvis du taber glasset, går det i stykker. Du siger ikke, at det sker. Glasset kan også gå i stykker på andre måder. Det siger hvis ikke noget om."@da ]
+    [ f:figure "conj-words" ;
+      f:text "Og, men og eller kan også binde enkelte ord sammen. Kat og mus. Lille, men stærk. Te eller kaffe. Det kan fordi ikke. Kat fordi mus giver ingen mening. En grund er noget, der sker eller er. Derfor skal der komme en hel sætning efter fordi."@da ]
+    [ f:figure "conj-front-test" ;
+      f:text "Der er to slags bindeord. Prøv at flytte stykket med bindeordet op foran. {a:Fordi det regner}, bliver vi inde. Det går godt. Men det regner, bliver vi inde. Det går ikke. Fordi, når, hvis og selv om kan flytte med op foran. Og, men og eller skal blive i midten."@da ;
+      f:sources (
+        [ f:claim "Der er to slags bindeord: dem, der sideordner, som og, men og eller, og dem, der underordner, som at, fordi, hvis og når."@da ; f:title "konjunktion – bindeord, Lex" ; f:url <https://lex.dk/konjunktion_-_bindeord> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "conj-start" ;
+      f:text "Men i bøger begynder sætninger da tit med men. Ja, og det må de gerne. {a:I går regnede det.} Men {b:i dag er det tørt}. Ordet binder stadig bagud, bare hen over et punktum. Det, du ikke kan, er at flytte stykket hen foran det, som det skal bindes til."@da ;
+      f:sources (
+        [ f:claim "En sætning efter et punktum må gerne begynde med og eller men."@da ; f:title "Retskrivningsordbogen, § 48.1" ; f:url <https://ro.dsn.dk/?type=rulesearch&sektion=45-51> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "conj-inside" ;
+      f:text "Hvorfor er der den forskel? Med men står der to sætninger side om side, og de er lige meget værd. Med fordi bliver den ene til et stykke af den anden. Et stykke kan man flytte rundt på. Der er mere om det i Hovedsætning og ledsætning."@da ]
+    [ f:figure "conj-too-many" ;
+      f:text "Du kan binde alt sammen med og. Det er ikke forkert. Men så må læseren selv gætte, hvordan tingene hænger sammen. Med {b:andre bindeord} viser du det. Sammenlign de to linjer."@da ]
+    [ f:figure "conj-computer" ;
+      f:text "Computere bruger også bindeord. Hvis {a:knappen er trykket}, og {b:døren er lukket}, så kører elevatoren. Computeren er strengere end os. Ved og skal begge ting være sande. Ved eller er det nok med mindst én, og begge er også i orden."@da ;
+      f:sources (
+        [ f:claim "I logik er og kun sandt, når begge dele er sande."@da ; f:title "konjunktion – logisk begreb, Lex" ; f:url <https://lex.dk/konjunktion_-_logisk_begreb> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I logik er eller sandt, når mindst én af delene er sand."@da ; f:title "disjunktion, Lex" ; f:url <https://lex.dk/disjunktion> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:bindeord-foerste-tre
+    f:bindeord-find-to
+    f:bindeord-glasset
+    f:bindeord-vejen-er-vaad
+    f:bindeord-billet-og-hat
+    f:bindeord-billet-eller-hat
+    f:bindeord-hvis-foer-selv-om
+    f:bindeord-to-saetninger
+    f:bindeord-kan-staa-forrest
+    f:bindeord-mens-indtil
+    f:bindeord-snemand
+    f:bindeord-saetninger-uden-tegn
+  ) .
+
+f:bindeord-foerste-tre a f:FillSentencesTask ; f:exercises f:bindeord ;
+  f:prompt "Læg et bindeord i hver sætning."@da ;
+  f:sentences (
+    [ f:text "Jeg er våd, _ det regner."@da ; f:word "fordi" ; f:figure "thing-rain" ]
+    [ f:text "Vil du have is _ jordbær?"@da ; f:word "eller" ; f:figure "word-strawberry" ]
+    [ f:text "Musen er lille, _ den er stærk."@da ; f:word "men" ; f:figure "word-mouse" ]
+  ) ;
+  f:distractors ( "under" "fra" ) ;
+  f:hint "Den ene sætning har en grund. Den anden har et valg. Den tredje har noget, du måske ikke ventede."@da ;
+  f:because "Regnen er grunden, is og jordbær er et valg, og en lille mus er ikke altid svag."@da .
+
+f:bindeord-find-to a f:MarkWordsTask ; f:exercises f:bindeord ;
+  f:prompt "Tryk på bindeordene. Der er to."@da ;
+  f:text "Katten sover, [men] musen er vågen, [fordi] den er sulten."@da ;
+  f:hint "Læs hver lille sætning for sig. Hvilke ord står imellem dem?"@da ;
+  f:because "Men viser, at musen gør noget andet end katten. Fordi viser grunden."@da .
+
+f:bindeord-glasset a f:FillSentencesTask ; f:exercises f:bindeord ;
+  f:prompt "Tre sætninger om det samme glas. Læg et bindeord i hver."@da ;
+  f:sentences (
+    [ f:text "Der er vand på gulvet, _ glasset gik i stykker."@da ; f:word "fordi" ; f:figure "thing-water" ]
+    [ f:text "Glasset gik i stykker, _ der er vand på gulvet."@da ; f:word "så" ; f:figure "glass-60" ]
+    [ f:text "Glasset faldt på gulvet, _ det gik ikke i stykker."@da ; f:word "men" ; f:figure "glass-60" ]
+  ) ;
+  f:distractors ( "eller" "med" ) ;
+  f:hint "Hvor står grunden, og hvor står det, der skete bagefter? I én af sætningerne går det anderledes, end man tror."@da ;
+  f:because "Fordi peger på grunden. Så peger på det, der kommer ud af den. Men siger, at det gik anderledes."@da .
+
+f:bindeord-vejen-er-vaad a f:OrderTask ; f:exercises f:bindeord ;
+  f:prompt "Byg en sætning, der forklarer noget."@da ;
+  f:order ( "Vejen" "er våd," "fordi" "det" "har regnet." ) ;
+  f:hint "Hvad er grunden til hvad? Grunden står efter bindeordet."@da ;
+  f:because "Regnen gør vejen våd. Det kan ikke gå den anden vej."@da .
+
+f:bindeord-billet-og-hat a f:NumberTask ; f:exercises f:bindeord ; f:figure "conj-ticket-hat" ;
+  f:prompt "Hatten er over dyret, og billetten er under det. På døren står: Du må kun komme ind, hvis du har billet og hat. Hvor mange dyr må komme ind?"@da ;
+  f:answer 2 ;
+  f:hint "Et dyr skal have begge dele. Gå dem igennem ét ad gangen."@da ;
+  f:because "Katten og koen har både billet og hat. Med og skal begge dele passe."@da .
+
+f:bindeord-billet-eller-hat a f:NumberTask ; f:exercises f:bindeord ; f:figure "conj-ticket-hat" ;
+  f:prompt "Nu står der: Du må kun komme ind, hvis du har billet eller hat. Dørmanden tænker som en computer. Hvor mange dyr må komme ind?"@da ;
+  f:answer 5 ;
+  f:hint "For en computer er det nok med mindst én af delene. Hvad så med dem, der har begge?"@da ;
+  f:because "Kun bien har ingen af delene. For en computer betyder eller mindst én, så dem med begge dele må også komme ind."@da ;
+  f:sources (
+    [ f:claim "I logik er eller sandt, når mindst én af delene er sand."@da ; f:title "disjunktion, Lex" ; f:url <https://lex.dk/disjunktion> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:bindeord-hvis-foer-selv-om a f:FillSentencesTask ; f:exercises f:bindeord ;
+  f:prompt "Læg et bindeord i hver sætning."@da ;
+  f:sentences (
+    [ f:text "Du bliver våd, _ du falder i søen."@da ; f:word "hvis" ; f:figure "word-island" ]
+    [ f:text "Bank på, _ du åbner døren."@da ; f:word "før" ; f:figure "word-door" ]
+    [ f:text "Hun spiser is, _ hun fryser."@da ; f:word "selv om" ; f:figure "word-ice" ]
+  ) ;
+  f:distractors ( "eller" "med" ) ;
+  f:hint "Én handler om, hvad der kommer først. Én er en regel. I den sidste ville man vente noget andet."@da ;
+  f:because "Hvis laver en regel, før holder styr på tiden, og selv om siger, at det sker alligevel."@da .
+
+f:bindeord-to-saetninger a f:MarkWordsTask ; f:exercises f:bindeord ;
+  f:prompt "Kun ét af bindeordene her binder to hele sætninger sammen. Tryk på det."@da ;
+  f:text "Katten og hunden løber, [men] musen og fuglen sover."@da ;
+  f:hint "Hvad er der på hver side af hvert bindeord? Kan begge sider stå alene?"@da ;
+  f:because "De to og binder kun dyr sammen to og to. Men binder to hele sætninger."@da .
+
+f:bindeord-kan-staa-forrest a f:NumberTask ; f:exercises f:bindeord ; f:figure "conj-six" ;
+  f:prompt "Vi bliver inde, når det regner. Sæt det sidste stykke forrest, så sætningen begynder med når. Prøv det samme med og, men, fordi, eller og hvis. Hvor mange af de 6 bindeord kan det lade sig gøre med?"@da ;
+  f:answer 3 ;
+  f:hint "Sig dem højt én for én, fx: Når det regner, bliver vi inde."@da ;
+  f:because "Når, fordi og hvis kan flytte med op foran. Og, men og eller skal blive i midten."@da .
+
+f:bindeord-mens-indtil a f:FillSentencesTask ; f:exercises f:bindeord ;
+  f:prompt "Læg et bindeord i hver sætning."@da ;
+  f:sentences (
+    [ f:text "Hold vejret, _ du er oppe af vandet igen."@da ; f:word "indtil" ; f:figure "air-under-water" ]
+    [ f:text "Tag en hat på, _ solen er stærk."@da ; f:word "hvis" ; f:figure "word-hat" ]
+    [ f:text "I går roede den ene, _ den anden sov."@da ; f:word "mens" ; f:figure "sail-boat" ]
+  ) ;
+  f:distractors ( "med" "under" ) ;
+  f:hint "Hvilken af dem siger, hvornår du må stoppe? Hvilken siger, at to ting sker samtidig?"@da ;
+  f:because "Indtil siger, hvornår noget holder op. Hvis er en regel. Mens siger, at to ting sker på samme tid."@da .
+
+f:bindeord-snemand a f:OrderTask ; f:exercises f:bindeord ;
+  f:prompt "Byg en sætning, der begynder med bindeordet."@da ;
+  f:order ( "Hvis" "det sner," "bygger" "vi" "en snemand." ) ;
+  f:hint "Sig den højt. Hvad kommer lige efter kommaet, når sætningen begynder med hvis?"@da ;
+  f:because "Hvis det sner, bygger vi en snemand. Stykket med hvis er flyttet op foran."@da .
+
+f:bindeord-saetninger-uden-tegn a f:MarkWordsTask ; f:exercises f:bindeord ;
+  f:prompt "Her er to lange sætninger uden tegn. Hver af dem er bundet sammen af et bindeord. Tryk på de to bindeord."@da ;
+  f:text "hunden gør [fordi] posten kommer katten sover [mens] musen danser"@da ;
+  f:hint "Find først alt det, der sker. Hvilket ord står mellem de to ting, der hører sammen?"@da ;
+  f:because "Hunden gør, fordi posten kommer. Katten sover, mens musen danser. Mellem kommer og katten er der ikke noget bindeord, så dér går grænsen."@da .
