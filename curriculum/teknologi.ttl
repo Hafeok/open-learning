@@ -44,7 +44,7 @@ f:hemmelige-koder a f:Concept ; f:label "Hemmelige koder"@da ; f:subject f:Tekno
 
 f:sekvens a f:Concept ; f:label "Rækkefølgen betyder noget"@da ; f:subject f:Teknologi ;
   f:strand f:teknologi-strand-algoritmer ; f:stage f:teknologi-stage-1 ; f:gradeBand 3 ;
-  f:requires f:opskrift-i-trin ;
+  f:requires f:opskrift-i-trin, f:hoejre-og-venstre ;
   f:goal "Jeg kan styre en figur med kommandoer i rigtig rækkefølge"@da .
 
 f:fejlfinding a f:Concept ; f:label "Finde fejlen"@da ; f:subject f:Teknologi ;
@@ -128,9 +128,15 @@ f:sande-udsagn a f:Concept ; f:label "Sandt og falsk"@da ; f:subject f:Teknologi
   f:requires f:betingelse ;
   f:goal "Jeg kan bruge og, eller og ikke i en regel"@da .
 
+f:kontakt-styrer-kontakt a f:Concept ; f:label "En kontakt, der styrer en kontakt"@da ; f:subject f:Teknologi ;
+  f:strand f:teknologi-strand-maskiner ; f:stage f:teknologi-stage-2 ;
+  f:requires f:kredsloeb, f:magneter, f:taelle ;
+  f:related f:elektromagnet, f:fjedre ;
+  f:goal "Jeg kan følge strømmen gennem to kredsløb og sige, om pæren lyser"@da .
+
 f:logiske-porte a f:Concept ; f:label "Logiske porte"@da ; f:subject f:Teknologi ;
   f:strand f:teknologi-strand-maskiner ; f:stage f:teknologi-stage-2 ;
-  f:requires f:sande-udsagn, f:kredsloeb ;
+  f:requires f:sande-udsagn, f:kontakt-styrer-kontakt ;
   f:goal "Jeg kan bygge og, eller og ikke med kontakter eller dominobrikker"@da .
 
 f:cellulaere-automater a f:Concept ; f:label "Livets spil"@da ; f:subject f:Teknologi ;

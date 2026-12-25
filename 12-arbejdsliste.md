@@ -6,8 +6,8 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 
 | | Emner |
 |---|---|
-| På kortet | 1205 |
-| Har et modul | 176 |
+| På kortet | 1208 |
+| Har et modul | 179 |
 | Mangler til 1.0 | 175 |
 | Venter til efter 1.0 | 854 |
 
@@ -39,13 +39,13 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 
 | Mål | Emner på vejen | Mangler |
 |---|---|---|
-| Opfinder | 80 | 0 |
+| Opfinder | 82 | 0 |
 | Brandmand | 71 | 8 |
-| Astronaut | 84 | 9 |
-| Spiludvikler | 78 | 12 |
-| Racerkører | 68 | 14 |
+| Astronaut | 85 | 9 |
+| Spiludvikler | 79 | 12 |
+| Racerkører | 70 | 14 |
 | Dyrlæge | 69 | 18 |
-| Pilot | 78 | 18 |
+| Pilot | 79 | 18 |
 | Skiskytte | 48 | 20 |
 | Jægersoldat | 69 | 21 |
 | Forfatter | 56 | 30 |
@@ -73,7 +73,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **A7 Materialer, blandinger og ild** (0) | ~~Hvad er det lavet af?~~, ~~Materialers egenskaber~~, ~~Opløse~~, ~~Blandinger~~, ~~Ild~~, ~~Skille blandinger ad~~, ~~Rene stoffer~~, ~~Nyt stof eller samme stof?~~, ~~Intet forsvinder~~ | - |
 | **A8 Kroppen** (0) | ~~Kroppens dele~~, ~~Skelettet~~, ~~Vask hænder~~, ~~Vejrtrækning~~, ~~Muskler og led~~, ~~Bakterier, virus og svampe~~, ~~Hjertet og blodet~~, ~~Rent køkken~~, ~~Kondition og motion~~, ~~Udholdenhed~~ | - |
 | **A9 Dyr, planter og arv** (0) | ~~Levesteder~~, ~~Naturen året rundt~~, ~~Plantens dele~~, ~~Fødekæder~~, ~~Ingen er helt ens~~, ~~Livets gang~~, ~~Hvordan nyt liv opstår~~, ~~Tilpasning~~, ~~Unger ligner deres forældre~~, ~~Naturlig udvælgelse~~ | - |
-| **A10 Programmer og opfindelser** (0) | ~~En opskrift i trin~~, ~~Et spørgsmål, man kan undersøge~~, ~~Hvad er teknologi?~~, ~~Et problem, der er værd at løse~~, ~~Ind og ud~~, ~~Rækkefølgen betyder noget~~, ~~Åbne, lukke, dreje~~, ~~Finde fejlen~~, ~~Hvis, så~~, ~~Prototyper~~ | - |
+| **A10 Programmer og opfindelser** (0) | ~~En opskrift i trin~~, ~~Et spørgsmål, man kan undersøge~~, ~~Hvad er teknologi?~~, ~~Et problem, der er værd at løse~~, ~~Ind og ud~~, ~~Åbne, lukke, dreje~~, ~~Prototyper~~, ~~Rækkefølgen betyder noget~~, ~~Finde fejlen~~, ~~Hvis, så~~ | - |
 | **A11 Ord og deres betydning** (9) | Først, så, til sidst, Hvad ord betyder, Rim °, Stavelser °, Alfabetisk orden, Ord med to betydninger °, Overbegreber, Synonymer og modsætninger °, Slå op i ordbogen | - |
 | **A12 Sætninger og tegn** (0) | ~~Hvad er en sætning?~~, ~~Bindeord~~, ~~Navneord~~, ~~Punktum og stort bogstav~~, ~~Udsagnsord~~, ~~Grundled og udsagnsled~~, ~~Stedord~~, ~~Tillægsord~~, ~~Udsagnsleddets faste plads~~, ~~Hovedsætning og ledsætning~~, ~~Komma~~ | - |
 | **A13 Kort og steder** (6) | By og land °, Hvor kommer det fra? °, Set oppefra, Kortets tegn, Sten og jord °, Højdekurver | - |
@@ -89,7 +89,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **B4 Kemiens sprog og batterier** (10) | Grundstoffer, Det periodiske system, Ioner, Kemiens alfabet, Salte, Reaktionsskemaer, Forbrænding, Rust og redox, Batteri, Elektrolyse | A4, A6, A7 |
 | **B5 Celler og gener** (8) | Se det meget små, Cellen, Celledeling, DNA, Immunforsvaret, Gener, Kønsceller, Mutationer | A8, A9 |
 | **B6 Sanser, følelser og hukommelse** (12) | Følelsernes navne, Hvad ved de andre? °, Følelser i kroppen, Hvor meget kan jeg huske?, Sanserne, De fem smage °, Hvordan øver man bedst?, Når følelsen er for stor, Synsbedrag, Opmærksomhed, Sanser, vi ikke har, Hvorfor gør dyr sådan? | A8, A9 |
-| **B7 Løkker, koder, køkken og værksted** (9) | Sikkert værksted °, Skære sikkert °, Stærkt papir °, Følge en opskrift °, Mærke materialer °, Flette og knytte °, Gentagelser, Hemmelige koder, Variable i kode | A4, A7, A10 |
+| **B7 Løkker, koder, køkken og værksted** (9) | Sikkert værksted °, Skære sikkert °, Stærkt papir °, Følge en opskrift °, Mærke materialer °, Flette og knytte °, Hemmelige koder, Gentagelser, Variable i kode | A4, A7, A10 |
 | **B8 Forstå en historie** (14) | Lytte efter, Sige hvorfor, Genfortælle, Påstand og belæg, Hvad føler personen?, Regne ud, hvad der ikke bliver sagt, Virkelig eller opdigtet °, Hvad vil personen?, Historiens problem, Læse med forståelse, Historiens form, Hvem fortæller?, Læse mellem linjerne, Synsvinkel | A11, A12 |
 | **B9 Bolde, balance og vand** (12) | Balancere, Flyde eller synke, Kaste og gribe, Løbe, hoppe og lande, Rulle, klatre og hænge °, Tryg i vand, Drible, Sparke og ramme, Svømme, Aflevere i fart, Finde det frie rum, Taktik | A3 |
 | **B10 Billeder og lyd** (10) | Farver °, Hvad ser du? °, Klippe og sætte sammen °, Lyd er noget, der ryster °, Modellere °, Puls °, Streger °, Hvem spiller? °, Høj og dyb °, Kraftig og svag ° | - |
@@ -116,8 +116,8 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Engelsk | 47 | 0 | 11 | 36 |
 | Filosofi | 36 | 0 | 5 | 31 |
 | Fransk | 30 | 0 | 3 | 27 |
-| Fysik | 129 | 40 | 8 | 81 |
-| Geografi | 72 | 0 | 11 | 61 |
+| Fysik | 130 | 41 | 8 | 81 |
+| Geografi | 73 | 1 | 11 | 61 |
 | Historie | 73 | 0 | 4 | 69 |
 | Hjernen og sindet | 27 | 0 | 8 | 19 |
 | Håndværk og design | 30 | 0 | 4 | 26 |
@@ -128,7 +128,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Musik | 35 | 0 | 5 | 30 |
 | Religion | 33 | 0 | 5 | 28 |
 | Samfund | 52 | 0 | 6 | 46 |
-| Teknologi | 60 | 9 | 3 | 48 |
+| Teknologi | 61 | 10 | 3 | 48 |
 | Tysk | 33 | 0 | 3 | 30 |
 
 ### Billedkunst
@@ -265,7 +265,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 - *Spille sammen:* Rytmer, der skubber, Stemmen som instrument, Noder, Skalaer, Spille sammen, Finde på undervejs, Rytme på papir
 - *Sådan virker det:* Hvorfor bliver man rørt?, Fra folkemusik til hiphop, Musik til film, Akkorder, Optage og klippe, Synge i to stemmer, Pythagoras' streng, To mod tre
 - *Komponere:* Musik gennem tiden, Kanon og fuga, Skrive en sang, Kvintcirklen, Skrive sit eget stykke
-- *Lyd som materiale:* Programmere musik, Andre skalaer, Lyd fra bunden, Hvorfor er klaveret lidt falsk?
+- *Lyd som materiale:* Andre skalaer, Programmere musik, Lyd fra bunden, Hvorfor er klaveret lidt falsk?
 
 ### Religion
 
@@ -287,9 +287,9 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 - *Trin og regler:* **Hemmelige koder**
 - *De første programmer:* Tegne en algoritme, **Gentagelser**, Gode kodeord, Vand, varme og strøm til huset
-- *Styring:* Dele et problem op, Fra idé til færdig ting, Livets spil, Når noget sker, Sandt og falsk, Tal med 0 og 1, **Variable i kode**, Logiske porte, Sensorer, Bygge en robot, Tegne med gentagelser
-- *Data og maskiner:* Hvem styrer din opmærksomhed?, Inde i computeren, Lave et spil, Lave sine egne kommandoer, Lister, Tal, tekst og sandt/falsk, Billeder, lyd og tekst som tal, En maskine, der lægger sammen, Se, hvordan andre bruger det, Verden som data, Noget, der kalder på sig selv, Simulere virkeligheden
-- *Netværk og design:* Internettet, Koder, der retter sig selv, Svindel og sikkerhed, Hvad kan en computer ikke?, Kode som tekst, Søge og sortere, Databaser, Hvor hurtig er en algoritme?, Kryptering, Styring, der retter sig selv, Gøre filer mindre, Knække en kode, Tegne til 3D-print
+- *Styring:* Fra idé til færdig ting, Tal med 0 og 1, Dele et problem op, Livets spil, Når noget sker, Sandt og falsk, Sensorer, **Variable i kode**, Bygge en robot, Logiske porte, Tegne med gentagelser
+- *Data og maskiner:* Hvem styrer din opmærksomhed?, Inde i computeren, Billeder, lyd og tekst som tal, Lave et spil, Lave sine egne kommandoer, Lister, Se, hvordan andre bruger det, Tal, tekst og sandt/falsk, En maskine, der lægger sammen, Verden som data, Noget, der kalder på sig selv, Simulere virkeligheden
+- *Netværk og design:* Internettet, Koder, der retter sig selv, Svindel og sikkerhed, Hvad kan en computer ikke?, Kode som tekst, Kryptering, Styring, der retter sig selv, Søge og sortere, Databaser, Hvor hurtig er en algoritme?, Gøre filer mindre, Knække en kode, Tegne til 3D-print
 - *Teknologi og samfund:* Opfindelser, der ændrede verden, Kvantecomputere, Opfindelser med følger, Forestille sig fremtiden, Hvem ved hvad om dig?, Maskiner, der lærer, AI, der skriver og tegner, Neurale netværk, Kode sammen med en AI, Skæve data
 
 ### Tysk
