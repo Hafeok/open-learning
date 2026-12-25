@@ -14,6 +14,9 @@ public sealed record DreamPart(string Label, IReadOnlyList<DreamUse> Uses);
 /// </summary>
 public sealed record Dream(string Id, string Label, string Question, string Text, string Figure, int Order, IReadOnlyList<DreamPart> Parts)
 {
+    /// <summary>What the facts about the job rest on.</summary>
+    public IReadOnlyList<Source> Sources { get; init; } = [];
+
     public IEnumerable<DreamUse> Uses => Parts.SelectMany(p => p.Uses);
 
     public IEnumerable<string> Texts => Uses.Select(u => u.Text).Prepend(Text).Prepend(Question);
