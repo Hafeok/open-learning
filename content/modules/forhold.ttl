@@ -1,11 +1,12 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver Dele og dermed Gange, Plus og Tælle. Længder er i klodser, så Måle længde ikke er nødvendig.
 # "Saft" er den søde saft, før den er blandet med vand. Forhold skrives altid i den rækkefølge, teksten nævner tingene.
 #
 # Kontrol af facit: et særskilt script tæller glas, klodser og perler i SVG-filerne og regner hvert forhold ud som brøk.
 #
-# Beton i forholdet 1 til 2 til 3: https://en.wikipedia.org/wiki/Concrete
+# Beton er blandet i forholdet 1 til 2 til 3.
 
 f:modul-forhold a f:Module ;
   f:teaches f:forhold ;
@@ -16,7 +17,7 @@ f:modul-forhold a f:Module ;
     [ f:figure "ratio-sign" ;
       f:text "Det kalder man et forhold. Forholdet mellem {a:saft} og {b:vand} er {a:1} til {b:4}. Rækkefølgen betyder noget: 4 til 1 ville være meget sødt."@da ]
     [ f:figure "ratio-parts" ;
-      f:text "Et forhold og en del er ikke det samme. 1 til 4 er {a:1 del saft} og {b:4 dele vand}. Det er 5 dele i alt. Så saften er en femtedel af det hele, ikke en fjerdedel. Det er den fejl, flest laver."@da ]
+      f:text "Et forhold og en del er ikke det samme. 1 til 4 er {a:1 del saft} og {b:4 dele vand}. Det er 5 dele i alt. Så saften er en femtedel af det hele, ikke en fjerdedel. Det er let at tage fejl af."@da ]
     [ f:figure "ratio-doubled" ;
       f:text "Tag dobbelt så meget af begge dele: {a:2 glas saft} og {b:8 glas vand}. Det smager ens, for der er stadig {b:4 glas vand} til hvert glas saft."@da ]
     [ f:figure "ratio-bucket" ;
@@ -28,7 +29,11 @@ f:modul-forhold a f:Module ;
     [ f:figure "ratio-add-one" ;
       f:text "Pas på: Læg 1 glas til af hver, så har du {a:2 glas saft} og {b:5 glas vand}. Nu er der mindre end 4 glas vand til hvert glas saft. Det smager sødere. Du skal gange, ikke lægge til."@da ]
     [ f:figure "ratio-three" ;
-      f:text "Der må godt være flere end to tal. Beton kan laves af {a:1 del cement}, 2 dele sand og {b:3 dele sten}. Skal du bruge dobbelt så meget, ganger du alle tre tal med 2. Glemmer du det ene, bliver betonen dårlig."@da ]
+      f:text "Der må godt være flere end to tal. Beton kan laves af {a:1 del cement}, 2 dele sand og {b:3 dele sten}. Skal du bruge dobbelt så meget, ganger du alle tre tal med 2. Glemmer du det ene, bliver betonen dårlig."@da ;
+      f:sources (
+        [ f:claim "Beton er sand og sten limet sammen med cement og vand."@da ; f:title "Beton" ; f:url <https://lex.dk/beton> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Beton kan blandes af 1 del cement, 2 dele sand og 3 dele sten."@da ; f:title "Types of concrete" ; f:url <https://en.wikipedia.org/wiki/Types_of_concrete> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "ratio-map" ;
       f:text "Et kort er et forhold. Alt er gjort mindre lige mange gange. Her er {a:1 centimeter} på kortet 1 kilometer i virkeligheden. Derfor har søen den rigtige form. Et kort, hvor kun bredden var gjort mindre, ville se helt mast ud."@da ]
     [ f:figure "ratio-doubled" ;

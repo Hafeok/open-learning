@@ -1,11 +1,12 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # {a:...} og {b:...} farver de to dele ens i figur og tekst.
 # Kontrol af facit: hvert ord står som selvstændigt opslag i den danske Hunspell-ordbog
 # (Ubuntu-pakken hunspell-da), og ingen anden rækkefølge af brikkerne passer til spørgsmålet.
 # Delene samlet skal give ordet; det kontrolleres af testene.
 #
-# Flagermus, boldspil og fodboldhold står i den danske Hunspell-ordbog eller i https://ordnet.dk/ddo. Hvalros: en sæl, https://denstoredanske.lex.dk/hvalros. Skildpadde: et krybdyr, https://lex.dk/krybdyr
+# Flagermus, boldspil og fodboldhold står i den danske Hunspell-ordbog.
 
 f:modul-sammensatte-ord a f:Module ;
   f:teaches f:sammensatte-ord ;
@@ -24,13 +25,21 @@ f:modul-sammensatte-ord a f:Module ;
     [ f:figure "joining-letter" ;
       f:text "Nogle gange kommer der et bogstav imellem. Der er et e i bådehus og et s i skibsmotor."@da ]
     [ f:figure "joining-letter" ;
-      f:text "Hvornår kommer der et e eller et s? Der er ingen regel, der altid virker. Man hører det, fordi man har hørt mange ord. Er det første ord selv sat sammen, kommer der tit et s."@da ]
+      f:text "Hvornår kommer der et e eller et s? Der er ingen regel, der altid virker. Man hører det, fordi man har hørt mange ord. Er det første ord selv sat sammen, kommer der tit et s."@da ;
+      f:sources (
+        [ f:claim "Der er ingen fast regel for, hvornår der kommer et e eller et s imellem."@da ; f:title "Fugeelement" ; f:url <https://lex.dk/fugeelement> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "compound-long" ;
       f:text "Hvor langt kan et ord blive? Der er ingen grænse. En fodboldstøvle har et snørebånd. Så har du et {a:fod}{b:bold}{a:støvle}{b:snøre}{a:bånd}. Alle på dansk kan forstå det, også selv om de aldrig har set det før."@da ]
     [ f:figure "compound-space" ;
       f:text "Pas på mellemrummet. {a:En dansk lærer} kommer fra Danmark. {b:En dansklærer} underviser i dansk. Sig dem højt. I det ene er begge ord stærke. I det andet er det kun det første."@da ]
     [ f:figure "compound-liars" ;
-      f:text "Nogle ord snyder. En flagermus er ikke en mus, en skildpadde er ikke en padde, og en hvalros er ikke en hval. Folk gav dem navn, før man vidste, hvem de var i familie med. Så reglen gælder for sprog, ikke for dyr."@da ]
+      f:text "Nogle ord snyder. En flagermus er ikke en mus, en skildpadde er ikke en padde, og en hvalros er ikke en hval. Et navn er ikke altid en forklaring. Så reglen gælder for sprog, ikke for dyr."@da ;
+      f:sources (
+        [ f:claim "En skildpadde er et krybdyr."@da ; f:title "Krybdyr" ; f:url <https://lex.dk/krybdyr> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En hvalros er en sæl."@da ; f:title "Hvalros" ; f:url <https://lex.dk/hvalros> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En flagermus er ikke en mus, men hører til sin egen gruppe af pattedyr."@da ; f:title "Flagermus" ; f:url <https://lex.dk/flagermus> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "houseboat" ;
       f:text "På engelsk skriver man tit ordene hver for sig, som i fire truck. På tysk sætter man dem sammen ligesom på dansk. Derfor er der meget lange ord på dansk og tysk. Tanken bagved er den samme."@da ]
   ) ;

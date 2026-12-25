@@ -1,13 +1,13 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
 # - Sortering: et fakta ved almindelig stuetemperatur. Kilden står på hvert kort som f:source, og kortene er
-#   kontrolleret mod en særskilt tabel. Definitionen er fra https://lex.dk/tilstandsformer: noget fast holder sin
+#   kontrolleret mod en særskilt tabel. Definitionen er fra noget fast holder sin
 #   form, en væske holder sit rumfang, og en gas gør ingen af delene.
 # - Tal: masse og rumfang af en væske ændrer sig ikke, når den hældes om.
-# Tågen over en gryde er dråber og ikke damp: https://lex.dk/damp.
+# Tågen over en gryde er dråber og ikke damp.
 #
-# Plasma og sublimation: https://lex.dk/tilstandsformer og https://lex.dk/plasma. Kornene, der låser sig fast: https://en.wikipedia.org/wiki/Oobleck_(non-Newtonian_fluid).
 
 f:modul-tilstandsformer a f:Module ;
   f:teaches f:tilstandsformer ;
@@ -26,17 +26,30 @@ f:modul-tilstandsformer a f:Module ;
     [ f:figure "water-heat-cold" ;
       f:text "{a:Varme} smelter isen til vand og får vandet til at fordampe. {b:Kulde} får det til at gå tilbage igen. Dampen fortætter til vand, og vandet fryser til is."@da ]
     [ f:figure "phase-dry-ice" ;
-      f:text "Nogle stoffer springer over at være flydende. Tøris er frossen kuldioxid. Det er meget koldt, og det bliver til {a:gas} uden at blive vådt. Det hedder at sublimere."@da ]
+      f:text "Nogle stoffer springer over at være flydende. Tøris er frossen kuldioxid. Det er meget koldt, og det bliver til {a:gas} uden at blive vådt. Det hedder at sublimere."@da ;
+      f:sources (
+        [ f:claim "Tøris går direkte fra fast stof til gas."@da ; f:title "Fordampning" ; f:url <https://lex.dk/fordampning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "phase-frost" ;
       f:text "Is kan også springe over. Sne kan forsvinde på en frostdag uden at smelte. Og {b:isblomster} på en kold rude er damp, der er blevet til is med det samme."@da ]
     [ f:figure "kettle-steam" ;
-      f:text "Den hvide tåge over en kedel er ikke damp. Den er små dråber af {b:vand}. Den rigtige {a:damp} er lige ved tuden, hvor du ikke ser noget. Den er meget varm, så hold hånden væk."@da ]
+      f:text "Den hvide tåge over en kedel er ikke damp. Den er små dråber af {b:vand}. Den rigtige {a:damp} er lige ved tuden, hvor du ikke ser noget. Den er meget varm, så hold hånden væk."@da ;
+      f:sources (
+        [ f:claim "Tåge er små dråber af vand."@da ; f:title "Tåge" ; f:url <https://lex.dk/tåge> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "sand-grains" ;
       f:text "Sand kan løbe gennem dine fingre. Er det så flydende? Se på et enkelt korn. Det holder selv på sin form. Sand er mange små, faste ting."@da ]
     [ f:figure "phase-oobleck" ;
-      f:text "Nogle ting er drilske. Rør {b:kartoffelmel} op med lidt vand. {a:Slår} du til det, er det hårdt. {a:Hviler} du hånden, synker den i. Der er små, faste korn i vandet. De låser sig fast i hinanden, når det går hurtigt."@da ]
+      f:text "Nogle ting er drilske. Rør {b:kartoffelmel} op med lidt vand. {a:Slår} du til det, er det hårdt. {a:Hviler} du hånden, synker den i. Der er små, faste korn i vandet. De låser sig fast i hinanden, når det går hurtigt."@da ;
+      f:sources (
+        [ f:claim "Stivelse rørt op i vand bliver tykkere, når man rører hårdt i det."@da ; f:title "Oobleck" ; f:url <https://en.wikipedia.org/wiki/Oobleck_(non-Newtonian_fluid)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "phase-plasma" ;
-      f:text "Der findes en form mere. Bliver en gas meget, meget varm, begynder den at lyse, og der kan løbe strøm i den. Det hedder plasma. Lyn er plasma, og {a:Solen} er plasma. Det er næsten alt det, vi kan se i universet."@da ]
+      f:text "Der findes en form mere. Bliver en gas meget, meget varm, begynder den at lyse, og der kan løbe strøm i den. Det hedder plasma. Lyn er plasma, og {a:Solen} er plasma. Det er næsten alt det, vi kan se i universet."@da ;
+      f:sources (
+        [ f:claim "Over 99 procent af det stof, vi kan se i universet, er plasma. Et lyn er også plasma."@da ; f:title "Plasma" ; f:url <https://lex.dk/plasma> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Plasma bliver kaldt den fjerde tilstandsform."@da ; f:title "Tilstandsformer" ; f:url <https://lex.dk/tilstandsformer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:tilstandsformer-tre-kasser
