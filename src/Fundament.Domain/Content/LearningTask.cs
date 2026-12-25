@@ -121,23 +121,41 @@ public sealed record SplitWordTask(
 }
 
 /// <summary>
-/// Write a whole number. With <paramref name="Build"/> the child is asked to build it with blocks first, and the
-/// number says what the child found.
+/// Write a number. With <paramref name="Build"/> the child is asked to build it with blocks first, and the number says
+/// what the child found.
 /// </summary>
+/// <param name="Answer">The number. Another way to write the same value is just as right.</param>
 public sealed record NumberTask(
-    string Id, string ConceptId, string Prompt, string Hint, string Because, int Answer, string? Build = null)
+    string Id, string ConceptId, string Prompt, string Hint, string Because, Numeral Answer, string? Build = null)
     : LearningTask(Id, ConceptId, Prompt, Hint, Because)
 {
     public override AnswerForm? Form => AnswerForm.Number;
 
+    /// <summary>
+    /// Whether the number must be written just like the answer. It is for a fraction in its lowest terms, or one with a
+    /// given denominator.
+    /// </summary>
+    public bool IsExact { get; init; }
+
     public override bool IsCorrect(string answer) =>
-        int.TryParse(answer, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int number) && number == Answer;
+        Numeral.Parse(answer) is { } number && number == Answer && (!IsExact || number.ToString() == Answer.ToString());
 
     /// <summary>
-    /// The digits as the child reads them: from five digits on, a point stands between the groups of three, as in
+    /// The number as the child reads it: from five digits on, a point stands between the groups of three, as in
     /// "25.000", and a number below zero has a real minus sign. The log keeps the digits, and a hyphen for the minus.
+    /// It can be a number the child has only begun to write, such as "0,".
     /// </summary>
-    public static string Show(string number) => number.StartsWith('-') ? $"−{ShowDigits(number[1..])}" : ShowDigits(number);
+    public static string Show(string number)
+    {
+        if (number.StartsWith('-'))
+        {
+            return $"−{Show(number[1..])}";
+        }
+
+        int split = number.IndexOfAny([',', '/']);
+        return split < 0 ? ShowDigits(number)
+            : ShowDigits(number[..split]) + number[split] + (number[split] == '/' ? ShowDigits(number[(split + 1)..]) : number[(split + 1)..]);
+    }
 
     private static string ShowDigits(string digits) => digits.Length < 5
         ? digits
@@ -175,11 +193,11 @@ public sealed record GridTask(string Id, string ConceptId, string Prompt, string
 /// <summary>Put a number at its place on a number line. Every tick is a place, so the answer is exact.</summary>
 /// <param name="From">The number at the first tick.</param>
 /// <param name="To">The number at the last tick.</param>
-/// <param name="Step">How far there is from one tick to the next.</param>
+/// <param name="Step">How far there is from one tick to the next. Written as a fraction, it makes the ticks fractions.</param>
 /// <param name="Marks">The numbers written under the line. The rest the child has to work out.</param>
 public sealed record LineTask(
-    string Id, string ConceptId, string Prompt, string Hint, string Because, int Answer, int From, int To, int Step,
-    IReadOnlyList<int> Marks)
+    string Id, string ConceptId, string Prompt, string Hint, string Because, Numeral Answer, Numeral From, Numeral To, Numeral Step,
+    IReadOnlyList<Numeral> Marks)
     : LearningTask(Id, ConceptId, Prompt, Hint, Because)
 {
     /// <summary>With fewer ticks the child could guess, and with more they are too narrow to hit.</summary>
@@ -189,8 +207,9 @@ public sealed record LineTask(
     public override AnswerForm? Form => AnswerForm.Figure;
 
     /// <summary>The numbers at the ticks, from the left.</summary>
-    public IReadOnlyList<int> Ticks { get; } =
-        Step > 0 && To > From ? Enumerable.Range(0, ((To - From) / Step) + 1).Select(i => From + (i * Step)).ToList() : [];
+    public IReadOnlyList<Numeral> Ticks { get; } = Step.Value > 0 && To.Value > From.Value
+        ? Enumerable.Range(0, (int)((To.Value - From.Value) / Step.Value) + 1).Select(i => From.Plus(Step, i)).ToList()
+        : [];
 
     /// <summary>
     /// Whether the line ends at a tick, the answer and all marks have one, and the answer is not written there already.
@@ -199,11 +218,9 @@ public sealed record LineTask(
         Ticks.Count is >= MinTicks and <= MaxTicks && Ticks[^1] == To && Ticks.Contains(Answer)
         && Marks.Count >= 2 && Marks.All(Ticks.Contains) && !Marks.Contains(Answer);
 
-    public override bool IsCorrect(string answer) => answer == Format(Answer);
+    public override bool IsCorrect(string answer) => Numeral.Parse(answer) == Answer;
 
-    public override bool CanShow(string answer) => Ticks.Select(Format).Contains(answer);
-
-    public static string Format(int number) => number.ToString(CultureInfo.InvariantCulture);
+    public override bool CanShow(string answer) => Ticks.Select(t => t.ToString()).Contains(answer);
 }
 
 /// <summary>Put all the tiles in order. The prompt says which end comes first.</summary>
