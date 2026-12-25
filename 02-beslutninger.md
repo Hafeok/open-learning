@@ -70,6 +70,7 @@
 | 69 | Hvert nyt eller ændret modul bliver gennemgået af agenten `laerer`, lærer med speciale i børn og unge med høj IQ, før pull requesten vises til redaktøren. Den finder fejl og foreslår nyt, men retter og godkender aldrig selv | Testene ser formen, ikke om forklaringen er dyb og sand. I en prøve fandt den alle fem fejl, der var lagt ind med vilje, og en ægte fejl, ingen havde set. Redaktøren godkender stadig alt indhold |
 | 70 | 1.0 er klar, når alle emner på vejen til et mål har et modul, og hvert fag har alle emner på sit første trin. `12-arbejdsliste.md` viser, hvad der mangler, og i hvilken rækkefølge det bygges | Et mål må ikke ende i et tomt emne, og intet fag må være tomt, når det åbnes. Alle emner på kortet ville gøre 1.0 fire gange så stor |
 | 71 | Læreren spørger *hvorfor* til hver forklaring og følger svaret ned. Et *hvorfor*, hverken modulet eller fundamentet svarer på, er en mangel (regel D6) | Hurtige hjerner er ekstra nysgerrige og spørger videre. Et ubesvaret *hvorfor* viser præcist, hvor et trin, et krav eller et emne mangler |
+| 76 | Designsystemet er et projekt i løsningen, `src/Fundament.Design`: farver, skrift, ikoner, komponenter og svarformer. App'en har kun skærme og det, der kender barnets fremskridt. Figurer tegnes med `tools/figures`, som har de samme farver og de ting, der går igen. `/design` viser det hele i en udviklingsudgave | Det skal ikke bygges igen til hvert modul. Hver pakke af moduler havde sin egen udgave af det samme tegneværktøj, og de var ved at blive forskellige |
 
 ### Foreslået, afventer redaktøren
 
@@ -84,7 +85,7 @@
 | 73 | Det samme forsøg må gøres igen og tæller hver gang mod de 5 (præciserer 29). App'en gemmer kun, at forsøget er færdigt, ikke det, barnet lavede. Et emne uden facit har kun opgaver af formen `TryTask` | Historie nummer to er lige så meget arbejde som den første. Barnet laver det på papir, med stemmen eller med kroppen, og så skal loggen ikke gemme private tekster. Blandede et emne begge slags, kunne barnet ikke se, hvad der tæller |
 | 74 | Kilder er indhold: hver har en påstand, en titel, en adresse og den dag, nogen læste siden. App'en viser dem på hvert modul, også dem, ingen har læst endnu | Et barn, der tænker hurtigt, spørger *hvor ved du det fra?* I en kommentar kunne kun den, der skrev, se svaret, og ingen kunne se, om siden var læst eller kun fundet |
 | 75 | Et råd om sikkerhed eller sundhed er kun med, hvor det giver mening og øger forståelsen af emnet | Modulet lærer et emne fra sig og er ikke en liste med advarsler. *Vand gør en oliebrand værre, fordi vandet synker ned og koger* forklarer noget. Et råd uden sit hvorfor gør ikke |
-| 76 | Engelsk, tysk og fransk har hver sin stemme: Emma, Thorsten og Siwis. Nic læser alt det danske. Ordene mærkes `{en:…}`, `{de:…}` og `{fr:…}`, og uden lydfil læses teksten ikke op | Barnet lærer den udtale, det hører. En stemme, der er lavet til sproget, siger også enkelte ord rigtigt |
+| 77 | Engelsk, tysk og fransk har hver sin stemme: Emma, Thorsten og Siwis. Nic læser alt det danske. Ordene mærkes `{en:…}`, `{de:…}` og `{fr:…}`, og uden lydfil læses teksten ikke op | Barnet lærer den udtale, det hører. En stemme, der er lavet til sproget, siger også enkelte ord rigtigt |
 
 ### Kontrol af opgaver
 

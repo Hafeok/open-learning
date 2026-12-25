@@ -10,6 +10,10 @@ Reglerne for emner, moduler, opgaver og figurer står i [11-indholdsspecifikatio
 2. Kør `dotnet test`. Kendte fejl, der venter på redaktøren, står i lister i `ContentGraphTests.cs`. Ret indholdet, og slet linjen i samme pull request.
 3. Åbn en pull request, der kun har indhold. Redaktøren læser og godkender den.
 
+### Tegn figurerne
+
+Farver, former og ting, der går igen, ligger i `tools/figures`. Se [Figurer](../src/Fundament.Design/README.md#figurer) i designsystemet.
+
 ### Få et modul læst igennem
 
 `laerer` er en agent til Claude Code. Den er lærer med speciale i børn og unge med høj IQ, og den ser det, testene ikke kan: et *hvorfor*, der stopper for tidligt, et vink, der røber svaret, og en opgave med to rigtige svar. Den foreslår også nye trin, opgaver og moduler. Den retter og godkender aldrig noget. Den køres altid på nye og ændrede moduler, før deres pull request vises til redaktøren.
@@ -23,7 +27,7 @@ Den står i [.claude/agents/laerer.md](../.claude/agents/laerer.md). Kontrollér
 
 ### Ny opgaveform
 
-En ny form er en ny record i `LearningTask.cs`, en gren i `ContentPackage`, en shape med formens regler og en med dens felter, en svarkomponent i `TaskPlayer` og en linje i specifikationen. En test fejler, hvis specifikationen mangler et felt. Barnet kan gå tilbage til et svar, så en form skal kunne læse sit eget svar fra loggen igen (`CanShow`).
+En ny form er en ny record i `LearningTask.cs`, en gren i `ContentPackage`, en shape med formens regler og en med dens felter, en svarkomponent i `Fundament.Design` med en gren i `TaskAnswer` og et eksempel på siden `/design` og en linje i specifikationen. En test fejler, hvis specifikationen mangler et felt. Barnet kan gå tilbage til et svar, så en form skal kunne læse sit eget svar fra loggen igen (`CanShow`).
 
 Et trin i en forklaring kan have `cells` og `side` i stedet for en `figure`. Så er det et spejl, barnet kan prøve: det, barnet fylder på den ene side, kommer også på den anden. Med `degrees` er det i stedet et kalejdoskop med den vinkel mellem spejlene. Det tegnes med WebGL 2 i `kaleidoscope.js`, og det samme kalejdoskop har sin egen side, `/kalejdoskop`. Med `word` og `sheet` er det et ark med et ord foran ét spejl. Barnet kan vende arket og skrive sit eget ord, som aldrig bliver gemt.
 

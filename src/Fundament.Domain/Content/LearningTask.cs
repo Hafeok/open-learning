@@ -208,7 +208,7 @@ public sealed record LineTask(
 
     /// <summary>The numbers at the ticks, from the left.</summary>
     public IReadOnlyList<Numeral> Ticks { get; } = Step.Value > 0 && To.Value > From.Value
-        ? Enumerable.Range(0, (int)((To.Value - From.Value) / Step.Value) + 1).Select(i => From.Plus(Step, i)).ToList()
+        ? Enumerable.Range(0, From.StepsTo(To, Step) + 1).Select(i => From.Plus(Step, i)).ToList()
         : [];
 
     /// <summary>

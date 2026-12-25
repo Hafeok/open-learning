@@ -8,7 +8,7 @@
 
 | Fra andre | Hvor | Kilde og vilkår |
 |---|---|---|
-| Skrifttypen Andika | `src/Fundament.App/wwwroot/design/fonts` | SIL International, [OFL 1.1](src/Fundament.App/wwwroot/design/fonts/OFL.txt) |
+| Skrifttypen Andika | `src/Fundament.Design/wwwroot/fonts` | SIL International, [OFL 1.1](src/Fundament.Design/wwwroot/fonts/OFL.txt) |
 | Dyresilhuetter med `data-from` | `content/figures/tree.svg` | [game-icons.net](https://game-icons.net), Lorc, Delapouite m.fl., [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Sat ind i ét samlet ark |
 | Dyrenes slægtskab og navne | `content/tree` | NCBI Taxonomy, Lex, Allearter, DOF og Fødevarestyrelsen. Se [09-stamtrae.md](09-stamtrae.md) |
 | Grundstoffernes tal og navne | `content/elements` | CRC via `mendeleev` (MIT), `chemicals` (MIT) og Kalzium. Se [10-grundstoffer.md](10-grundstoffer.md) |
