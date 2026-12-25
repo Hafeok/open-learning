@@ -1,7 +1,7 @@
 @* Every crossing of two lines is a button. The drawing lies behind them. The four arrows move the last point one step, for a
    finger that hit the crossing beside. A crossing never says its numbers, because they are what the child has to find. *@
 @using System.Globalization
-<div class="app-plane" style="@Css($"--cols:{Across.Count};--rows:{Up.Count}")">
+<div class="app-plane" style="@Css($"--cols:{Across.Count};--rows:{Up.Count};--ask:{Task.Prompt.Length / LettersOnALine + 1}")">
     <div class="app-board" role="group" aria-label="Koordinatsystem">
         <svg viewBox="@Css($"0 0 {Across.Count + 1} {Up.Count + 1}")" aria-hidden="true">
             @for (int i = 0; i < Across.Count; i++)
@@ -54,6 +54,9 @@
 </div>
 
 @code {
+    // About so many letters of the question fit on one line below the board. The lines take their height from the board.
+    private const int LettersOnALine = 42;
+
     private static readonly (string Name, string Css, int X, int Y)[] Moves =
     [
         ("Et skridt til venstre", "", -1, 0), ("Et skridt ned", "is-down", 0, -1),
