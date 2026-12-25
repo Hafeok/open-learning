@@ -158,7 +158,7 @@ Rammen kræver 5 rigtige og et kontrolleret facit. Det kan bruges til mere, end 
 
 - Spørg om **sporet**, ikke om meningen. *Hvad betyder digtet?* har ikke et facit. *Hvilken linje taler imod, at Bo venter en gæst?* har.
 - Facit skal kunne være en **mængde af godkendte svar**. Startkomma er for eksempel valgfrit, så begge måder er rigtige ([Dansk Sprognævn, 2025](https://dsn.dk/wp-content/uploads/2024/12/Komma-basisreglerne_september-2025.pdf)).
-- De 13 skabende koncepter kan ikke få 5 rigtige. De bliver i stedet *prøvet* efter 5 færdige forsøg uden rigtigt eller forkert (beslutning 29). Prøvet åbner vejen videre på samme måde som mestret. Teksterne bliver på enheden.
+- De 13 skabende koncepter kan ikke få 5 rigtige. De bliver i stedet *prøvet* efter 5 færdige forsøg uden rigtigt eller forkert (beslutning 29). Prøvet åbner vejen videre på samme måde som mestret. App'en gemmer, at forsøget er færdigt, og ikke selve teksten.
 
 ## Ét koncept som data
 
