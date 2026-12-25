@@ -1,0 +1,222 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hvert par i opgaverne er prøvet med sætningen: En X er en slags Y. Den skal passe den ene vej og ikke den anden.
+# Dyr, biler og blomster på de to figurer er talt i det script, der tegner dem. Opdigtede ord (wuf, snork) er regnet efter som mængder.
+#
+# Hver kilde er åbnet og læst, før den blev skrevet ind. Ordnet.dk kunne ikke åbnes, så udtale og betydninger herfra er ikke brugt.
+
+f:modul-overbegreber a f:Module ;
+  f:teaches f:overbegreber ;
+  f:question "Hvorfor er en hammer altid et værktøj, når et værktøj ikke altid er en hammer?"@da ;
+  f:steps (
+    [ f:figure "over-box" ;
+      f:text "Tænk på en stor kasse. Uden på står der {a:værktøj}. Indeni ligger en hammer, en sav og en skruetrækker. Navnet på hele kassen hedder et overbegreb."@da ]
+    [ f:figure "over-oneway" ;
+      f:text "Alt, der er en {b:hammer}, ligger i kassen med {a:værktøj}. Tager du noget op uden at kigge, kan det også være en sav. Derfor er en hammer altid et værktøj. Et værktøj er kun nogle gange en hammer."@da ]
+    [ f:figure "over-test" ;
+      f:text "Prøv med to små ord: en slags. En hammer er en slags værktøj. Det lyder rigtigt. Et værktøj er en slags hammer. Det lyder skørt, og så ved du, hvilken kasse der er størst."@da ]
+    [ f:figure "over-nested" ;
+      f:text "En kasse kan ligge i en anden kasse. En {b:puddel} er en slags {a:hund}, og en hund er en slags dyr. Så må puddelen også være et dyr. Ligger den i den lille kasse, ligger den også i alle dem, der er uden om."@da ]
+    [ f:figure "over-nested" ;
+      f:text "Den lille kasse har også et navn: {b:Puddel} er et underbegreb til {a:hund}. Men hund er selv et underbegreb til dyr. Så er hund begge dele på én gang? Ja, det kommer an på, om du kigger ind i kassen eller ud af den."@da ;
+      f:sources (
+        [ f:claim "Lastbil er et underbegreb til bil, og bil er et underbegreb til køretøj."@da ; f:title "Hyponym" ; f:url <https://lex.dk/hyponym> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "over-inherit" ;
+      f:text "Alle dyr skal have mad. Så ved du noget om {b:puddelen}, også selv om du aldrig har mødt en. Det, der gælder for hele kassen, gælder for alt i den. Men reglen skal passe på alle i kassen. Fugle kan flyve er ikke sådan en regel, for pingvinen kan ikke."@da ;
+      f:sources (
+        [ f:claim "Alle dyr må have næring udefra."@da ; f:title "Dyr" ; f:url <https://lex.dk/dyr> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Et underbegreb rummer også sit overbegreb."@da ; f:title "Hyponym" ; f:url <https://lex.dk/hyponym> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Pingviner er fugle, der ikke kan flyve."@da ; f:title "Pingviner" ; f:url <https://lex.dk/pingviner> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "over-up-down" ;
+      f:text "Går du op, bliver kassen større, og du ved mindre om det, der er i den. Går du ned, er der færre ting, men du ved mere om hver af dem. Siger jeg dyr, ved du ikke, om det har ben. Siger jeg {b:puddel}, kan du næsten se den for dig."@da ]
+    [ f:figure "over-part" ;
+      f:text "Pas på: En del er ikke en slags. En {a:finger} er en del af en hånd, men den er ikke en slags hånd. Et hjul er en del af en bil, men det er ikke en slags bil. De to små ord afslører det."@da ]
+    [ f:figure "over-many-boxes" ;
+      f:text "En ting kan ligge i flere kasser på én gang. Mange hunde er {a:kæledyr}, og en torsk er en {b:fisk}. En guldfisk i et akvarium er begge dele. Kasserne ligger altså ikke altid inden i hinanden. Nogle lapper kun over."@da ;
+      f:sources (
+        [ f:claim "Guldfisken er en populær fisk i akvarier og havedamme."@da ; f:title "Guldfisk" ; f:url <https://lex.dk/guldfisk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "over-who" ;
+      f:text "Mennesker har lavet kasserne, og de har gjort det på flere måder. Værktøj er samlet efter, hvad man bruger det til. En {a:biolog} siger, at en tomat er en frugt, for den sidder om frøene. En {b:kok} siger, at den er en grøntsag, for den bliver spist i salaten. De har begge ret i hver sit sæt kasser."@da ;
+      f:sources (
+        [ f:claim "Tomatplantens frugt er et bær, og tomaten bliver brugt som grøntsag."@da ; f:title "Tomat" ; f:url <https://lex.dk/tomat> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "over-middle" ;
+      f:text "Spørg nogen: Hvad er det på tegningen? De siger nok {a:en hund} og ikke et dyr eller en puddel. Den midterste kasse siger nok uden at sige for meget. Sprogforskere siger, at den slags ord er særlig grundlæggende."@da ;
+      f:sources (
+        [ f:claim "Ord som stol er særlig grundlæggende i forhold til møbel og loungestol."@da ; f:title "Semantik" ; f:url <https://lex.dk/semantik> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "over-gap" ;
+      f:text "En bror og en søster er {a:søskende}. Men hvad kalder man {b:én} af dem, hvis man ikke vil sige hvilken? På engelsk siger man sibling. Nogle siger en søskende, når de taler. Man kan altså godt tænke på en kasse, som sproget ikke har et fast ord til."@da ;
+      f:sources (
+        [ f:claim "Søskende hedder siblings på engelsk. Ordet bruges nogle gange om kun én i daglig tale."@da ; f:title "søskende" ; f:url <https://da.wiktionary.org/wiki/søskende> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "over-top" ;
+      f:text "Hvor ender det? En {b:puddel} er en hund, et {a:dyr}, et levende væsen og til sidst bare noget. I den yderste kasse kan alt være. Derfor fortæller ordet noget næsten ingenting."@da ]
+    [ f:figure "over-explain" ;
+      f:text "Nu kan du forklare ord hurtigere. Find først {a:kassen}, og sig så, {b:hvad der er særligt}. En kniv er {a:et redskab}, {b:man skærer med}. Kassen gør halvdelen af arbejdet. Passer den også på en ostehøvl, må du sige lidt mere."@da ]
+  ) ;
+  f:tasks (
+    f:overbegreber-tre-kasser
+    f:overbegreber-slags-eller-del
+    f:overbegreber-oern-op
+    f:overbegreber-loebesko-op
+    f:overbegreber-hvad-er-sandt
+    f:overbegreber-wuf-og-snork
+    f:overbegreber-hvor-mange-dyr
+    f:overbegreber-hvor-mange-ting
+    f:overbegreber-roser-og-blomster
+    f:overbegreber-groentsag
+    f:overbegreber-bestik
+    f:overbegreber-fugle
+    f:overbegreber-bedste-forklaring
+  ) .
+
+f:billede-hammer a f:Card ; f:label "hammer"@da ; f:figure "thing-hammer" ; f:source <https://da.wikipedia.org/wiki/Hammer> .
+f:billede-sav a f:Card ; f:label "sav"@da ; f:figure "thing-saw" ; f:source <https://da.wikipedia.org/wiki/Sav> .
+f:billede-bukser a f:Card ; f:label "bukser"@da ; f:figure "thing-trousers" ; f:source <https://da.wikipedia.org/wiki/Bukser> .
+f:billede-troeje a f:Card ; f:label "trøje"@da ; f:figure "thing-shirt" ; f:source <https://da.wikipedia.org/wiki/T-shirt> .
+f:billede-bord a f:Card ; f:label "bord"@da ; f:figure "thing-table" ; f:source <https://da.wikipedia.org/wiki/Bord> .
+f:billede-stol a f:Card ; f:label "stol"@da ; f:figure "small-chair" ; f:source <https://da.wikipedia.org/wiki/Stol> .
+f:billede-hjul a f:Card ; f:label "hjul"@da ; f:figure "thing-car-wheel" ; f:source <https://da.wikipedia.org/wiki/Hjul> .
+f:billede-lastbil a f:Card ; f:label "lastbil"@da ; f:figure "thing-truck" ; f:source <https://da.wikipedia.org/wiki/Lastbil> .
+f:billede-rat a f:Card ; f:label "rat"@da ; f:figure "thing-steering-wheel" ; f:source <https://da.wikipedia.org/wiki/Rat> .
+f:billede-saede a f:Card ; f:label "sæde"@da ; f:figure "thing-car-seat" ; f:source <https://da.wikipedia.org/wiki/Stol> .
+f:billede-taxa a f:Card ; f:label "taxa"@da ; f:figure "thing-taxi" ; f:source <https://da.wikipedia.org/wiki/Taxi> .
+
+f:overbegreber-tre-kasser a f:SortTask ; f:exercises f:overbegreber ;
+  f:prompt "Her er et par bukser, et bord, en hammer, en sav, en stol og en trøje. Læg dem i de tre kasser: værktøj, tøj og møbler."@da ;
+  f:groups (
+    [ f:label "Værktøj"@da ; f:cards ( f:billede-hammer f:billede-sav ) ]
+    [ f:label "Tøj"@da ; f:cards ( f:billede-bukser f:billede-troeje ) ]
+    [ f:label "Møbler"@da ; f:cards ( f:billede-bord f:billede-stol ) ]
+  ) ;
+  f:hint "Prøv med de to små ord: en slags. En stol er en slags hvad?"@da ;
+  f:because "Hver ting ligger i sin kasse, og kassens navn er et overbegreb for tingene i den."@da .
+
+f:overbegreber-slags-eller-del a f:SortTask ; f:exercises f:overbegreber ;
+  f:prompt "Her er et hjul, en lastbil, et rat, et sæde og en taxa. Hvad er en slags bil, og hvad er kun en del af en bil?"@da ;
+  f:groups (
+    [ f:label "En slags bil"@da ; f:cards ( f:billede-lastbil f:billede-taxa ) ]
+    [ f:label "En del af en bil"@da ; f:cards ( f:billede-hjul f:billede-rat f:billede-saede ) ]
+  ) ;
+  f:hint "Kan du køre afsted i den alene? Eller sidder den fast på noget?"@da ;
+  f:because "Lastbilen og taxaen er biler. Hjul, rat og sæde sidder i en bil, men ingen af dem er en bil."@da .
+
+f:overbegreber-oern-op a f:OrderTask ; f:exercises f:overbegreber ;
+  f:prompt "Læg ordene fra den mindste kasse til den største."@da ;
+  f:order ( "ørn"@da "rovfugl"@da "fugl"@da "dyr"@da ) ;
+  f:hint "Prøv to ad gangen. Er det første en slags af det andet, eller er det omvendt?"@da ;
+  f:because "En ørn er en rovfugl, en rovfugl er en fugl, og en fugl er et dyr. For hvert skridt er der flere i kassen."@da ;
+  f:sources (
+    [ f:claim "Ørne er store rovfugle."@da ; f:title "Ørne" ; f:url <https://lex.dk/ørne> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:overbegreber-loebesko-op a f:OrderTask ; f:exercises f:overbegreber ;
+  f:prompt "Læg ordene fra den mindste kasse til den største."@da ;
+  f:order ( "løbesko"@da "sko"@da "fodtøj"@da "ting"@da ) ;
+  f:hint "En støvle er også fodtøj. Er den også en sko?"@da ;
+  f:because "Alle løbesko er sko, alle sko er fodtøj, og alt fodtøj er ting. Den anden vej passer det ikke."@da .
+
+f:tekst-alle a f:Passage ; f:lines (
+    "Alle hamre er værktøj."@da
+    "Alt værktøj er hamre."@da
+    "Alle hunde er dyr."@da
+    "Alle dyr er hunde."@da
+    "Alle fisk er kæledyr."@da
+    "Alle møbler er stole."@da
+  ) .
+
+f:overbegreber-hvad-er-sandt a f:EvidenceTask ; f:exercises f:overbegreber ;
+  f:prompt "To af linjerne er sande. Peg på dem begge."@da ;
+  f:passage f:tekst-alle ;
+  f:evidence ( "Alle hamre er værktøj."@da "Alle hunde er dyr."@da ) ;
+  f:hint "Prøv at finde ét eksempel, der ødelægger linjen. Kan du det, er den ikke sand."@da ;
+  f:because "Man kan gå fra en lille kasse til den store uden om. Den anden vej er der altid noget, der ikke passer."@da .
+
+f:tekst-wuf a f:Passage ; f:lines (
+    "Et dyr er altid en wuf."@da
+    "En snork er altid en wuf."@da
+    "En wuf er et dyr."@da
+    "En wuf har krøllet pels."@da
+    "Alle dyr er snorker."@da
+    "En snork er større end en wuf."@da
+  ) .
+
+f:overbegreber-wuf-og-snork a f:EvidenceTask ; f:exercises f:overbegreber ;
+  f:prompt "Vi har fundet på nogle ord. En wuf er en slags snork. En snork er en slags dyr. Hvilken linje må så være sand? Peg på den."@da ;
+  f:passage f:tekst-wuf ;
+  f:evidence ( "En wuf er et dyr."@da ) ;
+  f:hint "Tegn tre kasser inden i hinanden. Hvilken er inderst?"@da ;
+  f:because "Wuffen ligger i kassen med snorker, og den ligger i kassen med dyr. Du kan være sikker, selv om du aldrig har set en wuf."@da .
+
+f:overbegreber-hvor-mange-dyr a f:NumberTask ; f:exercises f:overbegreber ;
+  f:figure "over-task-animals" ;
+  f:prompt "Hvor mange dyr er der på tegningen?"@da ;
+  f:answer 5 ;
+  f:hint "En kat og en hund ligger i den samme kasse. Hvad er der ellers på tegningen?"@da ;
+  f:because "Der er tre hunde og to katte, og de er alle dyr. Bilerne tæller ikke med."@da .
+
+f:overbegreber-hvor-mange-ting a f:NumberTask ; f:exercises f:overbegreber ;
+  f:figure "over-task-animals" ;
+  f:prompt "Hvor mange køretøjer er der på tegningen?"@da ;
+  f:answer 4 ;
+  f:hint "Et køretøj er noget, man kan køre i eller på."@da ;
+  f:because "Der er fire biler, og en bil er en slags køretøj. Ordet er nyt, men det er de samme ting, du tæller."@da ;
+  f:sources (
+    [ f:claim "Bil er et underbegreb til køretøj."@da ; f:title "Hyponym" ; f:url <https://lex.dk/hyponym> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:overbegreber-roser-og-blomster a f:NumberTask ; f:exercises f:overbegreber ;
+  f:figure "over-task-roses" ;
+  f:prompt "I vasen er der fem roser og to tulipaner. Hvor mange flere blomster end roser er der?"@da ;
+  f:answer 2 ;
+  f:hint "En rose er også en blomst. Hvor mange af blomsterne er ikke roser?"@da ;
+  f:because "Roserne ligger inde i kassen med blomster. Så der er lige så mange blomster ekstra, som der er tulipaner."@da .
+
+f:overbegreber-groentsag a f:BuildWordTask ; f:exercises f:overbegreber ;
+  f:prompt "Gulerod, kål og ært ligger i den samme kasse. Byg navnet på kassen."@da ;
+  f:word "grøntsag" ; f:parts ( "grønt" "sag" ) ; f:distractors ( "frugt" "blad" ) ;
+  f:hint "Prøv med en slags. En gulerod er en slags hvad?"@da ;
+  f:because "En gulerod, en kål og en ært er hver en slags grøntsag. Så det er overbegrebet."@da .
+
+f:overbegreber-bestik a f:BuildWordTask ; f:exercises f:overbegreber ;
+  f:prompt "Gaffel, kniv og ske ligger i den samme skuffe. Byg navnet på kassen."@da ;
+  f:word "bestik" ; f:parts ( "be" "stik" ) ; f:distractors ( "sk" "mad" ) ;
+  f:hint "Man lægger det ved siden af tallerkenen, når man dækker bord."@da ;
+  f:because "Gaffel, kniv og ske er bestik. En gaffel er altid bestik, men bestik er ikke altid en gaffel."@da ;
+  f:sources (
+    [ f:claim "Bestik er de redskaber, man spiser med."@da ; f:title "Bestik" ; f:url <https://da.wikipedia.org/wiki/Bestik> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:overbegreber-fugle a f:BuildWordTask ; f:exercises f:overbegreber ;
+  f:prompt "And, ugle, struds og pingvin. Byg navnet på den mindste kasse, de alle kan være i."@da ;
+  f:word "fugle" ; f:parts ( "f" "u" "g" "l" "e" ) ; f:distractors ( "d" "r" ) ;
+  f:hint "De er alle dyr, men der findes en mindre kasse. Hvad har de alle på kroppen?"@da ;
+  f:because "De er alle fugle. Dyr er også rigtigt, men så er hunden og torsken også i kassen."@da ;
+  f:sources (
+    [ f:claim "Pingviner er fugle."@da ; f:title "Pingviner" ; f:url <https://lex.dk/pingviner> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Strudse er fugle."@da ; f:title "Strudse" ; f:url <https://lex.dk/strudse> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:tekst-tromme a f:Passage ; f:lines (
+    "En tromme er rund."@da
+    "En tromme er et instrument."@da
+    "En tromme er noget, der larmer."@da
+    "En tromme er et instrument med et skind, man slår på."@da
+    "En tromme er en del af et orkester."@da
+    "En tromme er noget, man kan slå på."@da
+  ) .
+
+f:overbegreber-bedste-forklaring a f:EvidenceTask ; f:exercises f:overbegreber ;
+  f:prompt "Hvilken linje forklarer bedst, hvad en tromme er? Den skal sige kassen først og så det særlige. Peg på den."@da ;
+  f:passage f:tekst-tromme ;
+  f:evidence ( "En tromme er et instrument med et skind, man slår på."@da ) ;
+  f:hint "Find først de linjer, der siger kassen. Hvilken af dem holder violinen og trompeten ude?"@da ;
+  f:because "Instrument er kassen, og skindet, man slår på, er det særlige. Hver af de andre linjer mangler mindst én af delene."@da ;
+  f:sources (
+    [ f:claim "En tromme har som regel et skind eller noget lignende spændt ud over en åbning."@da ; f:title "Tromme" ; f:url <https://lex.dk/tromme> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
