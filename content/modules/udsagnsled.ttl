@@ -1,0 +1,169 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: grundleddet er fundet med spørgsmålet hvem eller hvad plus udsagnsled, og bagefter er hele leddet byttet ud med
+# den, det, de, hun eller han. Hver sætning er læst med alle andre led som grundled, og kun ét giver mening. Ordene er talt af et script.
+# Ordene står i den danske Hunspell-ordbog (Ubuntu-pakken hunspell-da).
+
+f:modul-udsagnsled a f:Module ;
+  f:teaches f:udsagnsled ;
+  f:question "Hvem er det, der regner, når det regner?"@da ;
+  f:steps (
+    [ f:figure "role-actor" ;
+      f:text "Et menneske kan være skuespiller. I stykket er hun konge. Sådan er det også med ord. Navneord og udsagnsord er, hvad ordene er. {a:Grundled} og {b:udsagnsled} er de roller, de har i lige netop den her sætning. Et stykke med en rolle hedder et led."@da ]
+    [ f:figure "role-verb-first" ;
+      f:text "Begynd altid med {b:udsagnsleddet}. Det er alle de udsagnsord, der hører sammen. Musen {b:har gemt} osten. Her er udsagnsleddet to ord. Er der en hjælper, skal den med."@da ]
+    [ f:figure "role-ask" ;
+      f:text "Sæt så hvem eller hvad foran udsagnsleddet. Hvem har gemt? {a:Musen}. Svaret er grundleddet. Prøven virker, fordi udsagnsleddet næsten altid siger noget om grundleddet."@da ;
+      f:sources (
+        [ f:claim "Man finder grundleddet ved at spørge hvem plus udsagnsleddet."@da ; f:title "Grundled, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Grundled> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "role-long" ;
+      f:text "Grundleddet kan være langt. Hvem sover? {a:Den store grå kat med de gule øjne}. Hele stykket hører med. Prøv at bytte det ud med ét lille ord, som den, det, de, hun eller han. {a:Den} sover. Det, du kunne bytte ud, er hele grundleddet."@da ]
+    [ f:figure "role-not-first" ;
+      f:text "Tit står grundleddet først, men ikke altid. I haven {b:sover} {a:katten}. Haven sover ikke. Derfor er det ikke nok at tage det første ord. Stil spørgsmålet hver gang."@da ]
+    [ f:figure "role-two-with-and" ;
+      f:text "Hvem deler en kurv? Det gør {a:hunden og katten}. De er to, men de har rollen sammen. Der er kun ét grundled. Byt det ud med de, så passer det: De deler en kurv."@da ]
+    [ f:figure "role-split" ;
+      f:text "Udsagnsleddet kan være delt i to. I morgen {b:skal} {a:robotten} {b:male} huset. Grundleddet har sat sig midt i det. Skal male hører stadig sammen, for det er det, robotten skal."@da ]
+    [ f:figure "role-passive" ;
+      f:text "Er grundleddet altid den, der gør noget? {a:Osten} {b:bliver spist} af musen. Det er musen, der gør noget. Men spørg: Hvem eller hvad bliver spist? Osten. Så grundleddet er ikke altid den, der gør noget. Det er det, udsagnsleddet siger noget om."@da ;
+      f:sources (
+        [ f:claim "I passiv er grundleddet det, handlingen går ud over."@da ; f:title "Grundled, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Grundled> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "role-passive-why" ;
+      f:text "Hvorfor sige det så besværligt? Fordi du så kan tale om {a:osten} i stedet for musen. Og fordi du kan lade være med at sige, hvem der gjorde det. {a:Osten} {b:er blevet spist}. Måske ved du det ikke. Måske ved du det godt, men vil ikke sladre."@da ;
+      f:sources (
+        [ f:claim "Passiv bruges blandt andet, når man ikke vil eller kan sige, hvem der gør det."@da ; f:title "passiv, Lex" ; f:url <https://lex.dk/passiv> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "role-rain" ;
+      f:text "Hvem regner, når det regner? Ingen. Men i en dansk sætning skal der næsten altid være et grundled. Derfor sætter vi ordet {a:det} på pladsen, selv om det ikke betyder noget her. Det holder bare pladsen. På italiensk siger man kun Piove, regner, og så er sætningen færdig."@da ;
+      f:sources (
+        [ f:claim "På dansk skal pladsen til grundleddet altid fyldes ud, og derfor bruger man tit et foreløbigt det."@da ; f:title "subjekt – grammatisk begreb, Lex" ; f:url <https://lex.dk/subjekt_-_grammatisk_begreb> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Piove er en hel sætning på italiensk og betyder, at det regner."@da ; f:title "Null-subject language, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Null-subject_language> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "role-ending" ;
+      f:text "Hvorfor kan de undvære det på italiensk? Cantano er ét ord, og det betyder {a:de} {b:synger}. Endelsen viser, at der er flere, der synger. På dansk hedder det {b:synger} hver gang, så grundleddet må sige, hvem det er. Men på kinesisk viser udsagnsordet heller ikke, hvem det er, og alligevel kan man tit undvære grundleddet. Så endelsen er ikke hele svaret, og det er stadig ikke helt klart."@da ;
+      f:sources (
+        [ f:claim "På italiensk kan grundleddet undværes, fordi endelserne viser person og tal. Cantano betyder de synger."@da ; f:title "italiensk, Lex" ; f:url <https://lex.dk/italiensk> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "På kinesisk bliver stedord tit udeladt, og man ved ikke helt, hvorfor nogle sprog kan undvære dem og andre ikke kan."@da ; f:title "Pro-drop language, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Pro-drop_language> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kinesiske udsagnsord bøjes ikke efter person."@da ; f:title "Null-subject language, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Null-subject_language> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "role-order" ;
+      f:text "Der er en undtagelse på dansk. I en ordre er grundleddet væk. {b:Løb!} Hvem skal løbe? Det skal du. Alle ved det, så det bliver ikke sagt."@da ;
+      f:sources (
+        [ f:claim "I en sætning i bydemåde er der som regel ikke noget grundled, og det er den, man taler til, der skal gøre det."@da ; f:title "imperativ, Lex" ; f:url <https://lex.dk/imperativ> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "role-cross-circle" ;
+      f:text "Mange tegner {a:et kryds} under grundleddet og {b:en bolle} under udsagnsleddet. Det kunne have været alt muligt andet, for det er bare en aftale. Hvad skal det bruges til? De to er skelettet i en sætning. Du kan finde det, også når sætningen er lang og svær. Det hjælper, når du læser, når du sætter komma, og når du lærer et nyt sprog."@da ;
+      f:sources (
+        [ f:claim "I sætningsanalyse sættes der kryds ved grundleddet."@da ; f:title "Grundled, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Grundled> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I sætningsanalyse kan udsagnsleddet få en bolle."@da ; f:title "Udsagnsled, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Udsagnsled> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:udsagnsled-katten-sover
+    f:udsagnsled-har-gemt
+    f:udsagnsled-skildpadden
+    f:udsagnsled-ulven
+    f:udsagnsled-robotten
+    f:udsagnsled-osten
+    f:udsagnsled-syv-ord
+    f:udsagnsled-det-sner
+    f:udsagnsled-hund-og-kat
+    f:udsagnsled-den-store-is
+    f:udsagnsled-elefanter
+    f:udsagnsled-sol-og-ugle
+    f:udsagnsled-byt-roller
+    f:udsagnsled-uglen-jager
+  ) .
+
+f:udsagnsled-katten-sover a f:MarkWordsTask ; f:exercises f:udsagnsled ;
+  f:prompt "Tryk på grundleddet."@da ;
+  f:text "[Katten] sover på den varme sten."@da ;
+  f:hint "Udsagnsleddet er sover. Hvem sover?"@da ;
+  f:because "Hvem sover? Det gør katten. Stenen er kun stedet."@da .
+
+f:udsagnsled-har-gemt a f:MarkWordsTask ; f:exercises f:udsagnsled ;
+  f:prompt "Tryk på hele udsagnsleddet."@da ;
+  f:text "Musen [har] [gemt] osten under sofaen."@da ;
+  f:hint "Der er en hjælper. Hvilke to ord siger sammen, hvad musen gjorde?"@da ;
+  f:because "Har gemt. Har er hjælperen, og gemt siger hvad."@da .
+
+f:udsagnsled-skildpadden a f:MarkWordsTask ; f:exercises f:udsagnsled ;
+  f:prompt "Tryk på alle ordene i grundleddet."@da ;
+  f:text "[Den] [gamle] [skildpadde] spiser en grøn salat."@da ;
+  f:hint "Hvem spiser? Hvor meget af sætningen kan du bytte ud med ordet den?"@da ;
+  f:because "Den gamle skildpadde kan byttes ud med den. Så er det hele stykket, der er grundled."@da .
+
+f:udsagnsled-ulven a f:MarkWordsTask ; f:exercises f:udsagnsled ;
+  f:prompt "Tryk på alle ordene i grundleddet."@da ;
+  f:text "I skoven bor [en] [sulten] [ulv]."@da ;
+  f:hint "Skoven bor ikke. Hvem bor?"@da ;
+  f:because "Hvem bor i skoven? En sulten ulv. Grundleddet står til sidst her."@da .
+
+f:udsagnsled-robotten a f:MarkWordsTask ; f:exercises f:udsagnsled ;
+  f:prompt "Udsagnsleddet er delt i to. Tryk på begge dele."@da ;
+  f:text "I morgen [skal] robotten [male] hele huset."@da ;
+  f:hint "Hvad er det, robotten skal? Hjælperen og resten hører sammen."@da ;
+  f:because "Skal male. Robotten er grundleddet, og den har sat sig midt imellem."@da .
+
+f:udsagnsled-osten a f:MarkWordsTask ; f:exercises f:udsagnsled ;
+  f:prompt "Tryk på grundleddet."@da ;
+  f:text "[Osten] bliver spist af den lille mus."@da ;
+  f:hint "Udsagnsleddet er bliver spist. Sæt hvem eller hvad foran."@da ;
+  f:because "Hvad bliver spist? Osten. Musen gør arbejdet, men det er osten, der bliver sagt noget om."@da .
+
+f:udsagnsled-syv-ord a f:NumberTask ; f:exercises f:udsagnsled ;
+  f:prompt "Den lille mus med den store hat danser. Hvor mange ord er der i grundleddet?"@da ;
+  f:answer 7 ;
+  f:hint "Hvem danser? Tag alt det med, der kan byttes ud med ordet den."@da ;
+  f:because "Den lille mus med den store hat. Hatten hører med, for den fortæller, hvilken mus det er."@da .
+
+f:udsagnsled-det-sner a f:MarkWordsTask ; f:exercises f:udsagnsled ;
+  f:prompt "Tryk på grundleddet."@da ;
+  f:text "[Det] sner på toppen af bjerget."@da ;
+  f:hint "Hvem sner? Ingen gør det. Hvilket ord holder så pladsen?"@da ;
+  f:because "Det. Ordet peger ikke på noget, men det holder den plads, hvor grundleddet plejer at stå."@da .
+
+f:udsagnsled-hund-og-kat a f:MarkWordsTask ; f:exercises f:udsagnsled ;
+  f:prompt "Tryk på alle ordene i grundleddet."@da ;
+  f:text "I kurven ligger [hunden] [og] [katten] hele natten."@da ;
+  f:hint "Hvem ligger i kurven? Kan du bytte svaret ud med ét ord?"@da ;
+  f:because "De ligger i kurven. Hunden og katten er sammen om at være grundled."@da .
+
+f:udsagnsled-den-store-is a f:MarkWordsTask ; f:exercises f:udsagnsled ;
+  f:prompt "Tryk på grundleddet. Pas på, for det står ikke først."@da ;
+  f:text "Den store is spiser [musen] helt alene."@da ;
+  f:hint "Spørg hvem, og tænk over, hvad der kan lade sig gøre."@da ;
+  f:because "Hvem spiser? Musen. En is kan ikke spise noget. Her var det meningen og ikke pladsen, der afgjorde det."@da .
+
+f:udsagnsled-elefanter a f:MarkWordsTask ; f:exercises f:udsagnsled ;
+  f:prompt "Her er et spørgsmål. Tryk på begge dele af udsagnsleddet."@da ;
+  f:text "[Kan] elefanter [lugte] med snablen?"@da ;
+  f:hint "Lav det om til et svar, der begynder med elefanter."@da ;
+  f:because "Elefanter kan lugte med snablen. Udsagnsleddet er kan lugte, og det kan de faktisk."@da ;
+  f:sources (
+    [ f:claim "Elefanter bruger snablen til at snuse med."@da ; f:title "elefanter, Lex" ; f:url <https://lex.dk/elefanter> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:udsagnsled-sol-og-ugle a f:MarkWordsTask ; f:exercises f:udsagnsled ;
+  f:prompt "Her er to udsagnsled. Tryk på begge grundled."@da ;
+  f:text "Når [solen] går ned, vågner [uglen] i træet."@da ;
+  f:hint "Tag ét udsagnsled ad gangen. Hvem eller hvad går ned? Hvem vågner?"@da ;
+  f:because "Solen går ned, og uglen vågner. To udsagnsled med hvert sit grundled er to sætninger, også når de er bygget sammen."@da .
+
+f:udsagnsled-byt-roller a f:OrderTask ; f:exercises f:udsagnsled ;
+  f:prompt "Uglen jager musen. Byg en sætning om det samme, hvor musen er grundled."@da ;
+  f:order ( "Musen" "bliver" "jaget" "af" "uglen." ) ;
+  f:hint "Uglen er stadig den, der jager. Hvad sker der med musen?"@da ;
+  f:because "Musen bliver jaget af uglen. Det samme sker, men nu bliver der sagt noget om musen."@da .
+
+f:udsagnsled-uglen-jager a f:OrderTask ; f:exercises f:udsagnsled ;
+  f:prompt "Byg en sætning, hvor uglen er grundled."@da ;
+  f:order ( "Om natten" "jager" "uglen" "små" "mus." ) ;
+  f:hint "Begynd med hvornår. Hvem jager, og hvad jager den?"@da ;
+  f:because "Om natten jager uglen små mus. Hvem jager? Uglen."@da ;
+  f:sources (
+    [ f:claim "Næsten alle ugler er rovdyr, der er vågne om natten eller i skumringen."@da ; f:title "ugler, Lex" ; f:url <https://lex.dk/ugler> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
