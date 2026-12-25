@@ -1,3 +1,4 @@
+using Fundament.Design;
 using Fundament.Domain.Content;
 using Fundament.Domain.Curriculum;
 using Fundament.Domain.Elements;
@@ -25,7 +26,7 @@ public enum ContentCheck
 }
 
 /// <summary>The content, this device's log, and who is using the app now.</summary>
-public sealed class AppState(ContentLibrary library, Device device, TimeProvider clock, ILogger<AppState> logger)
+public sealed class AppState(ContentLibrary library, Device device, TimeProvider clock, ILogger<AppState> logger) : IFigures
 {
     private readonly Dictionary<string, Progress> progress = [];
     private readonly Dictionary<string, string> names = [];

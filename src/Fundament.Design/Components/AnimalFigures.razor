@@ -1,7 +1,7 @@
-@inject AppState State
+@inject IFigures Figures
 
 @* The drawings themselves. They are in the page once, however many times they are shown. *@
-<div class="app-sprite" aria-hidden="true">@((MarkupString)(State.FigureMarkup("tree") ?? ""))</div>
+<div class="app-sprite" aria-hidden="true">@((MarkupString)(Figures.FigureMarkup("tree") ?? ""))</div>
 
 @code {
     protected override bool ShouldRender() => false;

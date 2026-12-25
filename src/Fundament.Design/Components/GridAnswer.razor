@@ -1,5 +1,5 @@
 @implements IDisposable
-@inject Device Device
+@inject Gestures Gestures
 
 @* The number of cells is not shown: seeing it is the task. *@
 <div class="f-grid" role="group" aria-label="Plade med felter" @ref="root">
@@ -32,7 +32,7 @@
         if (firstRender)
         {
             self = DotNetObjectReference.Create(this);
-            await Device.EnableDrawAsync(root, self);
+            await Gestures.EnableDrawAsync(root, self);
         }
     }
 

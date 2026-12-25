@@ -12,11 +12,17 @@
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.16" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.16" PrivateAssets="all" />
     <PackageReference Include="Varve.Store.Browser" Version="$(VarveVersion)" />
+    <ProjectReference Include="../Fundament.Design/Fundament.Design.csproj" />
     <ProjectReference Include="../Fundament.Domain/Fundament.Domain.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <ServiceWorker Include="wwwroot/service-worker.js" PublishedContent="wwwroot/service-worker.published.js" />
+  </ItemGroup>
+
+  <!-- The page that shows the design system is for those who build. Its tasks are examples and never reach a child. -->
+  <ItemGroup Condition="'$(Configuration)' == 'Release'">
+    <Content Remove="Pages/DesignPage.razor" />
   </ItemGroup>
 
   <!--

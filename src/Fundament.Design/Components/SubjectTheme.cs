@@ -1,6 +1,6 @@
 using Fundament.Domain.Curriculum;
 
-namespace Fundament.App.Components;
+namespace Fundament.Design.Components;
 
 /// <summary>The classes that show which subject something belongs to: its own colours, and the shape of its family.</summary>
 public static class SubjectTheme
