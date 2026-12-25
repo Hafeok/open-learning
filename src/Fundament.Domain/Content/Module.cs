@@ -43,7 +43,13 @@ public sealed record Module(
     /// Whether a number in this module can be below zero. The child gets a minus key in all its tasks, because a key
     /// that came and went would give the sign away.
     /// </summary>
-    public bool HasNegativeAnswers => Tasks.OfType<NumberTask>().Any(t => t.Answer < 0);
+    public bool HasNegativeAnswers => Tasks.OfType<NumberTask>().Any(t => t.Answer.Value < 0);
+
+    /// <summary>Whether a number in this module has a comma. The key for it is there in all tasks, like the minus.</summary>
+    public bool HasDecimalAnswers => Tasks.OfType<NumberTask>().Any(t => t.Answer.IsDecimal);
+
+    /// <summary>Whether a number in this module is a fraction.</summary>
+    public bool HasFractionAnswers => Tasks.OfType<NumberTask>().Any(t => t.Answer.IsFraction);
 
     /// <summary>The task with this id, also when it was made from a template.</summary>
     public LearningTask? FindTask(string id) =>
