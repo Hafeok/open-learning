@@ -1,0 +1,234 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Emnet kræver nu også Dele og Måle længde. Dele giver gange og plus.
+#
+# Kontrol af facit:
+# - facit.py regner alle tal efter: 10*20, 1000/5, 6000/100, 2000/4, 600/15 og 20000/2, og tæller cellerne på micro-count-task.
+# - Størrelser i rækkefølge: atom 0,0001, virus 0,1, bakterie 2, hudcelle 30, hår 75 og myre flere tusind mikrometer.
+# - Belæg: hver linje i teksterne er prøvet som svar.
+#
+# Kilderne står ved det trin eller den opgave, de er belæg for. Engelsk Wikipedia er læst i Wikimedias kopi fra november 2023.
+
+f:modul-mikroskop a f:Module ;
+  f:teaches f:mikroskop ;
+  f:question "Hvorfor kan du ikke se en celle, når du kigger på din hånd?"@da ;
+  f:steps (
+    [ f:figure "micro-hand" ;
+      f:text "Din hånd er dækket af {b:celler}. Alt levende er bygget af celler, og de er bittesmå. En celle i huden er cirka 30 tusindedele af en millimeter. Du kigger lige på dem og ser kun hud. Hvorfor?"@da ;
+      f:sources (
+        [ f:claim "En hudcelle er typisk cirka 30 mikrometer."@da ; f:title "Human skin, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Human_skin> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "micro-eye" ;
+      f:text "Bag i øjet sidder der sanseceller, som fanger lys. Rammer {a:to} {b:prikker} hver sin celle med en imellem, ser du to prikker. Ligger prikkerne tættere, rammer de to naboer. Så ser det ud som én. Øjet kan altså kun skille ting, der er langt nok fra hinanden."@da ;
+      f:sources (
+        [ f:claim "Synsstyrke er øjets evne til at se to nære ting som adskilte."@da ; f:title "Synsstyrke, Lex" ; f:url <https://lex.dk/synsstyrke> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "micro-eye" ;
+      f:text "Går du tættere på, bliver billedet i øjet større. Så fylder prikkerne mere. Men øjet kan ikke stille skarpt helt tæt på. Ved cirka 25 centimeter går grænsen ved 60 til 70 tusindedele af en millimeter. En hudcelle er mindre end det."@da ;
+      f:sources (
+        [ f:claim "På 200-250 mm kan øjet skelne cirka 58-72 mikrometer."@da ; f:title "Naked eye, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Naked_eye> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Normal læseafstand regnes til 250 mm."@da ; f:title "Lup, Lex" ; f:url <https://lex.dk/lup> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "micro-lens" ;
+      f:text "En lup er et stykke glas, der buer. Den {a:bøjer lyset}, så du kan se skarpt, selv om du er helt tæt på. Derfor bliver myren stor i øjet. Luppen gør altså ikke myren større. Den lader dig komme tættere på."@da ;
+      f:sources (
+        [ f:claim "En lup lader øjet se en genstand skarpt på kort afstand."@da ; f:title "Lup, Lex" ; f:url <https://lex.dk/lup> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "micro-bend" ;
+      f:text "Hvorfor bøjer {a:lyset}? Det går langsommere i glas end i luft. Rammer det glasset lige på, fortsætter det lige ud. Rammer det på skrå, bliver den ene side bremset først. Så drejer det, ligesom en vogn, der får det ene hjul i sandet."@da ]
+    [ f:figure "germ-leeuwenhoek" ;
+      f:text "I 1670'erne sleb Antonie van Leeuwenhoek sine egne linser. En linse er et buet stykke glas. Hans var små som perler, og den bedste, man har endnu, forstørrer 275 gange. En lille kugle buer meget, og derfor bøjer den lyset meget."@da ;
+      f:sources (
+        [ f:claim "Leeuwenhoek lavede over 500 linser, og de bevarede forstørrer op til 275 gange."@da ; f:title "Antonie van Leeuwenhoek, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Antonie_van_Leeuwenhoek> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "germ-leeuwenhoek" ;
+      f:text "Hvorfor bruger man så ikke bare stærkere lupper? Jo stærkere luppen er, jo tættere på skal den. Til sidst rører den næsten ved tingen. Du ser også kun en lille plet ad gangen. Derfor fandt man på at bruge to linser efter hinanden."@da ;
+      f:sources (
+        [ f:claim "Stærkere lupper har mindre synsfelt og kortere afstand til genstanden."@da ; f:title "Lup, Lex" ; f:url <https://lex.dk/lup> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "micro-scope" ;
+      f:text "Sådan er et mikroskop. {a:Objektivet} sidder tæt på det, du vil se. {b:Okularet} sidder oppe ved øjet. Under glasset er der en lampe, for når noget bliver forstørret, bliver lyset spredt ud. Uden lampen var billedet mørkt."@da ;
+      f:sources (
+        [ f:claim "Mikroskopet har to linsesystemer, objektiv og okular."@da ; f:title "Mikroskop, Lex" ; f:url <https://lex.dk/mikroskop> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "micro-two" ;
+      f:text "{a:Objektivet} laver et stort billede inde i røret. {b:Okularet} er en lup, som kigger på det billede. Billedet er 10 gange større end tingen. Luppen gør det 10 gange større igen. Du skal altså gange: 10 gange 10 er 100."@da ;
+      f:sources (
+        [ f:claim "Okularet virker som en lup, der ser på objektivets billede."@da ; f:title "Lup, Lex" ; f:url <https://lex.dk/lup> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "micro-two" ;
+      f:text "Hvorfor skal man ikke lægge dem sammen? Prøv med stregen på tegningen. Først bliver den 10 lang. Så bliver hver eneste af de 10 dele til 10. Det er 10 tiere og ikke 20."@da ]
+    [ f:figure "micro-ruler" ;
+      f:text "Millimeter er for store til at måle celler med. Del én millimeter i 1000 lige store stykker. Hvert stykke er {a:én mikrometer}. En hudcelle er altså cirka 30 mikrometer. Det er lettere at sige end 30 tusindedele af en millimeter."@da ]
+    [ f:figure "micro-ladder" ;
+      f:text "Et hår er cirka 80 mikrometer tykt. {a:En rød blodcelle} er 8, så der er plads til 10 på tværs af håret. {b:En bakterie} er tit omkring 2. Et virus er cirka en tiendedel mikrometer. Det kan slet ikke ses på tegningen."@da ;
+      f:sources (
+        [ f:claim "Et hår er 17-181 mikrometer tykt, ofte sat til 75."@da ; f:title "Hair's breadth, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Hair's_breadth> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En rød blodcelle er cirka 8 mikrometer bred."@da ; f:title "Røde blodlegemer, Lex" ; f:url <https://lex.dk/r%C3%B8de_blodlegemer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "micro-drawing" ;
+      f:text "Hvor stor er tingen i virkeligheden? Mål billedet, og del med forstørrelsen."@da ]
+    [ f:figure "micro-ruler" ;
+      f:text "På et billede er en celle 30 millimeter, og der står 100 gange. 30 millimeter er 30.000 mikrometer. 30.000 delt med 100 er 300. Så lang er cellen i mikrometer."@da ]
+    [ f:figure "micro-field" ;
+      f:text "I mikroskopet ser du en rund plet. Den hedder synsfeltet. Forstørrer du 4 gange så meget, fylder {b:cellen} 4 gange så meget på hver led. Men hullet, du kigger i, er det samme. Så er der kun plads til en fjerdedel på tværs."@da ]
+    [ f:figure "micro-field" ;
+      f:text "Derfor begynder man altid med det svageste objektiv. Så ser du meget og kan finde vej. Find det, du vil se, og flyt det ind i midten. Skift først derefter til et stærkere. Ellers er det forsvundet ud af pletten."@da ]
+    [ f:figure "micro-onion" ;
+      f:text "Hvorfor kan man ikke bare lægge en finger under? Lyset skal nedefra og op gennem tingen. En finger er for tyk. Mellem lagene i et løg er der en hinde, som kun er ét lag celler. Læg et stykke i en dråbe vand under et tyndt glas."@da ;
+      f:sources (
+        [ f:claim "Løgets hinde er ét lag klare celler og bruges tit i undervisning."@da ; f:title "Onion epidermal cell, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Onion_epidermal_cell> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Prøver til lysmikroskopet er tynde og ligger mellem glas."@da ; f:title "Mikroskop, Lex" ; f:url <https://lex.dk/mikroskop> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "micro-onion" ;
+      f:text "Næsten alt i en celle er klart som vand. Derfor er den svær at se, selv når den er stor nok. Så man farver den. Noget af farven sætter sig bedst i {b:kernen}, det rum, hvor cellen gemmer sin opskrift. Så træder den frem som en mørk prik."@da ;
+      f:sources (
+        [ f:claim "Prøverne er ofte gennemsigtige og bliver derfor farvet."@da ; f:title "Mikroskop, Lex" ; f:url <https://lex.dk/mikroskop> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "micro-bubble" ;
+      f:text "Det første, mange finder, er en luftboble. Den er helt rund og har en tyk, mørk kant. Kanten er mørk, fordi lyset bliver bøjet væk dér. {b:Løgcellen} er aflang, har en tynd kant, og den har naboer."@da ]
+    [ f:figure "micro-flip" ;
+      f:text "Flytter du glasset til højre, går billedet til venstre! De fleste mikroskoper vender billedet på hovedet. Lyset fra den ene side krydser over til den anden på vej gennem objektivet. Du kan læse et bogstav fra en avis for at prøve det."@da ;
+      f:sources (
+        [ f:claim "I et almindeligt lysmikroskop er billedet vendt om."@da ; f:title "Optical microscope, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Optical_microscope> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "micro-focus" ;
+      f:text "Mikroskopet er kun {a:skarpt} i et tyndt lag. Et dyr i en dråbe vand kan svømme ud af laget, og så bliver det sløret. Det er også en hjælp. Drej langsomt, så ser du tingen i skiver, én ad gangen. Sådan kan du finde ud af, hvad der ligger øverst."@da ]
+    [ f:figure "micro-blur" ;
+      f:text "Hvorfor laver man ikke et, der forstørrer en million gange? Man kan godt gøre billedet større. Men ligger to prikker tættere end cirka 200 tusindedele af en mikrometer, flyder de sammen. Så får du bare en større plet. Der kommer ikke mere at se."@da ;
+      f:sources (
+        [ f:claim "Lysmikroskopets grænse er cirka 200 nanometer."@da ; f:title "Mikroskop, Lex" ; f:url <https://lex.dk/mikroskop> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Forstørrelse ud over linsens evne viser ikke mere og kaldes tom."@da ; f:title "Magnification, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Magnification> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "micro-virus" ;
+      f:text "Det er ikke glasset, der er for dårligt. {a:Lys} er bølger, og et virus er mindre end en bølge. Så lyset går næsten uden om det. Elektroner er bittesmå dele af atomer, og {b:deres bølger} er meget kortere. Et mikroskop med elektroner kan vise ting, der er cirka 1000 gange mindre."@da ;
+      f:sources (
+        [ f:claim "Elektronmikroskopet kan skille ting cirka 1000 gange bedre end lysmikroskopet."@da ; f:title "Elektronmikroskop, Lex" ; f:url <https://lex.dk/elektronmikroskop> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "micro-virus" ;
+      f:text "Hvorfor bruger man så ikke altid {b:elektroner}? De bliver stoppet af luft, så der må ikke være luft i røret. Prøven skal også skæres meget tynd. Den slags celler er døde. Vil du se en celle bevæge sig, skal du bruge {a:lys}."@da ;
+      f:sources (
+        [ f:claim "Prøven skal normalt være tyndere end 100 nanometer og ligge i vakuum."@da ; f:title "Elektronmikroskop, Lex" ; f:url <https://lex.dk/elektronmikroskop> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "micro-drawing" ;
+      f:text "Tegn det, du ser. Når du tegner, skal du bestemme dig for hver eneste streg, og så opdager du mere. Skriv, hvad det er, og hvor meget det er forstørret. Tegn ikke det, du tror, der burde være. Så kan en anden kigge efter."@da ]
+    [ f:figure "micro-hand" ;
+      f:text "Tilbage til hånden. {b:Cellerne} er halvt så store som det mindste, øjet kan skille fra hinanden. De ligger tæt, og de er næsten klare. Så de flyder sammen til én flade. Du ser dem altså hele tiden, men aldrig én ad gangen."@da ]
+  ) ;
+  f:tasks (
+    f:mikroskop-forstoerrelse
+    f:mikroskop-taelle-felt
+    f:mikroskop-i-virkeligheden
+    f:mikroskop-mindre-felt
+    f:mikroskop-hvilket-objektiv
+    f:mikroskop-stoerrelse
+    f:mikroskop-saadan-goer-du
+    f:mikroskop-hvad-skal-du-bruge
+    f:mikroskop-boble-eller-celle
+    f:mikroskop-set-eller-gaettet
+    f:mikroskop-bakterie-paa-plakat
+  ) .
+
+f:mikroskop-forstoerrelse a f:NumberTask ; f:exercises f:mikroskop ;
+  f:figure "micro-scope" ;
+  f:prompt "Der står 10 gange på okularet og 20 gange på objektivet. Hvor mange gange større bliver billedet?"@da ;
+  f:answer 200 ;
+  f:hint "Hver af de 20 dele bliver selv til 10."@da ;
+  f:because "20 gange 10 er 200. Okularet forstørrer hele billedet fra objektivet én gang til."@da .
+
+f:mikroskop-taelle-felt a f:NumberTask ; f:exercises f:mikroskop ;
+  f:figure "micro-count-task" ;
+  f:prompt "Synsfeltet er 1000 mikrometer på tværs. Cellerne fylder hele vejen. Hvor mange mikrometer er én celle?"@da ;
+  f:answer 200 ;
+  f:hint "Tæl cellerne på rækken. De deles om de 1000 mikrometer."@da ;
+  f:because "Der er 5 celler på rækken. 1000 delt med 5 er 200."@da .
+
+f:mikroskop-i-virkeligheden a f:NumberTask ; f:exercises f:mikroskop ;
+  f:prompt "På et billede er en celle 6 millimeter lang. Billedet er forstørret 100 gange. Hvor mange mikrometer er cellen i virkeligheden?"@da ;
+  f:answer 60 ;
+  f:hint "Gør først de 6 millimeter til mikrometer. Så skal det gøres 100 gange mindre."@da ;
+  f:because "6 millimeter er 6000 mikrometer. 6000 delt med 100 er 60."@da .
+
+f:mikroskop-mindre-felt a f:NumberTask ; f:exercises f:mikroskop ;
+  f:figure "micro-field" ;
+  f:prompt "Ved 40 gange er synsfeltet 2000 mikrometer på tværs. Du skifter til 160 gange. Hvor mange mikrometer er feltet nu?"@da ;
+  f:answer 500 ;
+  f:hint "Hvor mange gange stærkere er 160 end 40? Så meget mindre bliver feltet."@da ;
+  f:because "160 er 4 gange 40. Alting fylder 4 gange så meget, så du ser en fjerdedel. 2000 delt med 4 er 500."@da .
+
+f:mikroskop-hvilket-objektiv a f:NumberTask ; f:exercises f:mikroskop ;
+  f:prompt "Okularet forstørrer 15 gange. Du vil have 600 gange i alt. Hvor mange gange skal objektivet forstørre?"@da ;
+  f:answer 40 ;
+  f:hint "15 gange noget skal give 600."@da ;
+  f:because "600 delt med 15 er 40. Prøv efter: 15 gange 40 er 600."@da .
+
+f:mikroskop-stoerrelse a f:OrderTask ; f:exercises f:mikroskop ;
+  f:prompt "Læg dem i rækkefølge efter størrelse. Begynd med den mindste."@da ;
+  f:order ( "et atom"@da "et virus"@da "en bakterie"@da "en celle i huden"@da "en myre"@da ) ;
+  f:hint "Et virus bruger celler, også bakterier. Hvad kan øjet se alene?"@da ;
+  f:because "Virusset er bygget af atomer og kan være inde i en bakterie. Hudcellen er mange bakterier bred. Kun myren kan du se uden hjælp."@da .
+
+f:mikroskop-saadan-goer-du a f:OrderTask ; f:exercises f:mikroskop ;
+  f:prompt "Du vil se en løgcelle ved 400 gange. Læg det i rækkefølge."@da ;
+  f:order ( "læg hinden i en dråbe vand under glas"@da "sæt det svageste objektiv på"@da "drej, til billedet er skarpt"@da "flyt en god celle ind i midten"@da "skift til det stærke objektiv"@da ) ;
+  f:hint "Med et stærkt objektiv ser du kun en lille plet. Hvornår er det en fordel?"@da ;
+  f:because "Med det svage ser du meget og kan finde en celle. Den skal ligge i midten, før du skifter. Ellers ryger den ud af pletten."@da .
+
+f:mikroskop-hvad-skal-du-bruge a f:SortTask ; f:exercises f:mikroskop ;
+  f:prompt "Hvad er det svageste, du kan nøjes med, for at se hver ting for sig?"@da ;
+  f:groups (
+    [ f:label "øjet"@da ; f:cards ( f:kort-mikroskop-myre f:kort-mikroskop-haar ) ]
+    [ f:label "lys-mikroskop"@da ; f:cards ( f:kort-mikroskop-blod f:kort-mikroskop-bakterie f:kort-mikroskop-loeg ) ]
+    [ f:label "elektron-mikroskop"@da ; f:cards ( f:kort-mikroskop-virus f:kort-mikroskop-atom ) ]
+  ) ;
+  f:hint "Øjet kan se ned til cirka 70 mikrometer. Er tingen mindre end en bølge af lys?"@da ;
+  f:because "Et hår er cirka 80 mikrometer, så det kan øjet lige klare. Blodceller, løgceller og bakterier er større end lysets bølger. Virus og atomer er mindre."@da .
+
+f:mikroskop-boble-eller-celle a f:EvidenceTask ; f:exercises f:mikroskop ;
+  f:prompt "Var pletten en luftboble eller en celle? Peg på de to linjer, der bedst viser det."@da ;
+  f:passage f:tekst-pletten ;
+  f:evidence ( "Pletten var helt rund."@da "Den havde en tyk, sort kant hele vejen rundt."@da ) ;
+  f:hint "Alt i mikroskopet går den anden vej. Hvad er særligt for netop denne plet?"@da ;
+  f:because "Rund med tyk, sort kant er en luftboble. En løgcelle er aflang med tynd kant. At billedet går den anden vej, gælder for begge."@da .
+
+f:mikroskop-set-eller-gaettet a f:EvidenceTask ; f:exercises f:mikroskop ;
+  f:prompt "En tegning skal vise det, man har set. Peg på de to linjer, hvor eleven skriver noget, eleven ikke har set."@da ;
+  f:passage f:tekst-tegningen ;
+  f:evidence ( "Jeg tegnede også mitokondrier, for dem har alle celler."@da "Den var nok levende, da løget blev skåret."@da ) ;
+  f:hint "Hvilke linjer kunne eleven skrive uden at kigge?"@da ;
+  f:because "Den ene linje kommer fra en bog, og den anden er et gæt. De kan godt være rigtige, men de er ikke set. Så hører de ikke til på tegningen."@da .
+
+f:mikroskop-bakterie-paa-plakat a f:NumberTask ; f:exercises f:mikroskop ;
+  f:prompt "En bakterie er 2 mikrometer lang. På en plakat er den 20 millimeter lang. Hvor mange gange er den forstørret?"@da ;
+  f:answer 10000 ;
+  f:hint "Lav de 20 millimeter om til mikrometer. Hvor mange bakterier skulle ligge på række?"@da ;
+  f:because "20 millimeter er 20.000 mikrometer. 20.000 delt med 2 er 10.000. Så meget kan lys ikke vise skarpt, så plakatens billede er taget med elektroner."@da .
+
+f:tekst-pletten a f:Passage ; f:lines (
+    "Jeg lagde en hinde fra et løg på glasset."@da
+    "Så lagde jeg et tyndt glas ovenpå."@da
+    "Jeg fandt en stor plet ved 100 gange."@da
+    "Pletten var helt rund."@da
+    "Jeg flyttede glasset, og pletten gik den anden vej."@da
+    "Den havde en tyk, sort kant hele vejen rundt."@da
+    "Jeg tegnede den på papir."@da
+  ) .
+
+f:tekst-tegningen a f:Passage ; f:lines (
+    "Cellen er aflang som en mursten."@da
+    "Der er en mørk prik ved kanten."@da
+    "Jeg tegnede også mitokondrier, for dem har alle celler."@da
+    "Kanten er tynd og lige."@da
+    "Der ligger seks andre celler rundt om den."@da
+    "Den var nok levende, da løget blev skåret."@da
+    "Billedet er forstørret 100 gange."@da
+  ) .
+
+f:kort-mikroskop-myre a f:Card ; f:label "myre"@da ; f:figure "animal-ant" ; f:source <https://en.wikipedia.org/wiki/Naked_eye> .
+f:kort-mikroskop-haar a f:Card ; f:label "hår"@da ; f:figure "micro-card-hair" ; f:source <https://en.wikipedia.org/wiki/Hair's_breadth> .
+f:kort-mikroskop-blod a f:Card ; f:label "rød blod-celle"@da ; f:figure "cell-card-red" ; f:source <https://lex.dk/r%C3%B8de_blodlegemer> .
+f:kort-mikroskop-bakterie a f:Card ; f:label "bakterie"@da ; f:figure "cell-card-bacterium" ; f:source <https://lex.dk/bakterier> .
+f:kort-mikroskop-loeg a f:Card ; f:label "løgcelle"@da ; f:figure "micro-card-onion" ; f:source <https://en.wikipedia.org/wiki/Onion_epidermal_cell> .
+f:kort-mikroskop-virus a f:Card ; f:label "virus"@da ; f:figure "micro-card-virus" ; f:source <https://lex.dk/elektronmikroskop> .
+f:kort-mikroskop-atom a f:Card ; f:label "atom"@da ; f:figure "micro-card-atom" ; f:source <https://lex.dk/elektronmikroskop> .

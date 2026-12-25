@@ -1,0 +1,245 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Emnet kræver Cellen og Arv. Gange og dele kommer med gennem Cellen.
+#
+# Kontrol af facit:
+# - facit.py laver modstrenge (A-T, G-C), tæller bindinger (2 og 3), fordobler 3 gange og regner 4*4*4, (20-2*6)/2, 50/10 og 8*2.
+# - Rækkefølgen af opdagelser er 1869, 1928, 1944, 1953.
+# - Belæg: hver linje i teksterne er prøvet som svar.
+#
+# Kilderne står ved det trin eller den opgave, de er belæg for. Engelsk Wikipedia er læst i Wikimedias kopi fra november 2023.
+
+f:modul-dna a f:Module ;
+  f:teaches f:dna ;
+  f:question "Hvordan kan en opskrift på dig skrives med kun fire bogstaver?"@da ;
+  f:steps (
+    [ f:figure "dna-long" ;
+      f:text "I næsten hver af dine celler ligger der to meter dna. Det ligger i en kerne, der er en hundrededel millimeter bred. Dna er opskriften på en krop. Den er skrevet med kun fire tegn. Hvordan kan fire være nok?"@da ;
+      f:sources (
+        [ f:claim "Dna i en menneskecelle er cirka to meter langt og ligger i en kerne på cirka 1/100 millimeter."@da ; f:title "DNA, Lex" ; f:url <https://lex.dk/DNA> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-ladder" ;
+      f:text "Dna ligner en stige. Hvert trin er to små stoffer, der holder i hinanden. Stofferne hedder A, T, G og C. Det er kun de første bogstaver i deres lange navne. {a:Den ene side} af stigen har sin række af bogstaver, og {b:den anden} har sin."@da ]
+    [ f:figure "dna-pairs" ;
+      f:text "Over for A sidder der altid T. Over for G sidder der altid C. Derfor behøver du kun at kende {a:den ene side}. Så kan du selv skrive {b:den anden}. Står der GATC på den ene, må der stå CTAG på den anden."@da ;
+      f:sources (
+        [ f:claim "A danner par med T, og G med C."@da ; f:title "DNA, Lex" ; f:url <https://lex.dk/DNA> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-width" ;
+      f:text "Hvorfor lige de par? {a:A og G} er store, og {b:T og C} er små. To store fylder for meget, og to små kan ikke nå hinanden. En stor og en lille passer lige mellem stigens sider. Så er stigen lige bred hele vejen."@da ]
+    [ f:figure "dna-pairs" ;
+      f:text "Hvorfor ikke A med C? A og T har to steder, hvor de kan gribe hinanden. G og C har tre. A passer ikke i C, selv om størrelsen er rigtig."@da ;
+      f:sources (
+        [ f:claim "Par af A og T holdes af to hydrogenbindinger, og G og C af tre."@da ; f:title "DNA, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/DNA> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-helix" ;
+      f:text "Stigen er ikke flad. Den er snoet som en vindeltrappe med lidt over 10 trin på hver omgang."@da ;
+      f:sources (
+        [ f:claim "Der er 10,4 basepar på en omgang."@da ; f:title "DNA, Lex" ; f:url <https://lex.dk/DNA> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-helix" ;
+      f:text "Hvorfor snor den sig? Bogstaverne skyr vand, og siderne kan lide det. Når stigen snor sig, ligger trinnene tæt som mønter i en stak. Så er der ikke plads til vand imellem dem."@da ;
+      f:sources (
+        [ f:claim "Stablingen af baserne er med til at holde dobbeltspiralen sammen."@da ; f:title "DNA, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/DNA> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-long" ;
+      f:text "Dna er utroligt tyndt: to milliontedele af en millimeter. Tænk dig, at tråden i stedet var 1 millimeter tyk. Så ville de to meter blive til 1000 kilometer."@da ;
+      f:sources (
+        [ f:claim "Dobbeltspiralen er 2 nanometer tyk."@da ; f:title "DNA, Lex" ; f:url <https://lex.dk/DNA> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-wrap" ;
+      f:text "Hvordan kan det ligge i en kerne uden at blive til én stor knude? {a:Tråden} er viklet om {b:små kugler} af protein, som sytråd på spoler. Der er mange millioner af dem. Kuglerne bliver viklet op i nye ruller. Når cellen skal læse et stykke, løsner den kun dét."@da ;
+      f:sources (
+        [ f:claim "Dna er viklet om proteiner, der hedder histoner."@da ; f:title "DNA, Lex" ; f:url <https://lex.dk/DNA> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-copy" ;
+      f:text "Når en celle skal dele sig, skal hele opskriften skrives af. Stigen bliver lynet op på midten. {a:Den ene side} viser, hvad der mangler over for den. {b:Den anden} gør det samme. Så bliver der sat nye bogstaver på dem begge."@da ;
+      f:sources (
+        [ f:claim "Ved kopieringen får hver ny dobbeltspiral en gammel og en ny streng."@da ; f:title "DNA, Lex" ; f:url <https://lex.dk/DNA> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-copy" ;
+      f:text "Nu er der to stiger, og de er ens. Hver har én {a:gammel side} og én ny. Hvorfor ikke lave en helt ny stige og beholde den gamle? Fordi den gamle side er skabelonen. Den nye bliver bygget lige oven på den, og dér bliver den siddende."@da ]
+    [ f:figure "dna-meselson" ;
+      f:text "Hvordan ved man det? I 1958 gav Matthew Meselson og Franklin Stahl bakterier {a:tung mad}, så deres dna blev tungt. Så skiftede de til {b:let mad}. Efter én kopiering vejede alt dna midt imellem. Efter to var halvdelen let, og resten var stadig midt imellem."@da ;
+      f:sources (
+        [ f:claim "Meselson og Stahl mærkede dna med tungt kvælstof i 1958."@da ; f:title "Meselson–Stahl experiment, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Meselson%E2%80%93Stahl_experiment> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-meselson" ;
+      f:text "Var de gamle stiger blevet hele, skulle der have været {a:tunge} og {b:lette} efter første gang. Det var der ikke. Var alt blevet blandet, kunne der aldrig komme noget helt let. Det gjorde der. Så kun én forklaring var tilbage."@da ]
+    [ f:figure "dna-words" ;
+      f:text "Nu til spørgsmålet. Ét bogstav kan kun sige fire ting. To kan sige 4 gange 4, altså 16. Tre kan sige 64."@da ]
+    [ f:figure "dna-words" ;
+      f:text "Hver plads mere gør tallet fire gange større. Med bare 10 bogstaver er der over en million muligheder."@da ]
+    [ f:figure "dna-words" ;
+      f:text "Tænk på dansk: 29 bogstaver er nok til alle bøger. En computer nøjes med to tegn. Det er rækkefølgen, der siger noget, og ikke hvor mange slags tegn der er. Med færre tegn skal teksten bare være længere. Dit dna er 6 milliarder trin langt i hver celle."@da ;
+      f:sources (
+        [ f:claim "En menneskecelle har cirka 6 milliarder basepar."@da ; f:title "DNA, Lex" ; f:url <https://lex.dk/DNA> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-words" ;
+      f:text "Hvor meget er 6 milliarder? Sig ét bogstav i sekundet, dag og nat. Så tager det cirka 190 år. Du har to udgaver af opskriften, en fra hver forælder. Hver af dem er på 3 milliarder."@da ;
+      f:sources (
+        [ f:claim "Menneskets arvemasse er cirka 3 milliarder basepar i én udgave."@da ; f:title "Human genom-projektet, Lex" ; f:url <https://lex.dk/human_genom-projektet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-extract" ;
+      f:text "Banan, bakterie og hund bruger de samme fire bogstaver. Kun rækkefølgen er forskellig."@da ]
+    [ f:figure "dna-extract" ;
+      f:text "Man kan se dna uden mikroskop. {a:Jordbær} bliver mast med salt og opvaskemiddel og hældt gennem et filter. Så kommer der kold sprit ovenpå. Imellem samler {b:hvide tråde} sig."@da ;
+      f:sources (
+        [ f:claim "Sæbestof åbner cellerne, og kold alkohol samler dna."@da ; f:title "DNA extraction, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/DNA_extraction> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-extract" ;
+      f:text "Hvorfor virker det? Opvaskemidlet opløser fedt, og cellens hinde er fedt. Så slipper alt ud. {b:Dna} kan opløses i vand, men ikke i sprit. Dér klumper det sammen, og en stor bunke tråde kan man godt se."@da ;
+      f:sources (
+        [ f:claim "Dna er uopløseligt i alkohol og klumper sammen."@da ; f:title "DNA extraction, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/DNA_extraction> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-history" ;
+      f:text "Hvem fandt det? Friedrich Miescher i 1869. Han undersøgte pus fra brugte bandager, for i pus er der mange hvide blodceller. Han fandt et ukendt stof i kernerne. Ingen anede, hvad det var til."@da ;
+      f:sources (
+        [ f:claim "Miescher fandt stoffet i pus fra bandager i 1869."@da ; f:title "Friedrich Miescher, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Friedrich_Miescher> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-history" ;
+      f:text "Længe troede de fleste, at opskriften var protein. Protein har 20 slags dele, og dna har kun fire. Det virkede for enkelt."@da ;
+      f:sources (
+        [ f:claim "Man troede længe, at protein var arvestoffet."@da ; f:title "Avery–MacLeod–McCarty experiment, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Avery%E2%80%93MacLeod%E2%80%93McCarty_experiment> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-history" ;
+      f:text "I 1928 fik ufarlige bakterier en farlig evne fra døde. Noget var gået over. I 1944 viste Oswald Avery, at det var dna."@da ;
+      f:sources (
+        [ f:claim "Griffith 1928 og Avery 1944 viste, at dna bærer egenskaber."@da ; f:title "DNA, Lex" ; f:url <https://lex.dk/DNA> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-history" ;
+      f:text "Hvordan viste han det? Han havde en blanding med alt fra de døde bakterier. Så ødelagde han én ting ad gangen. Uden protein virkede blandingen stadig. Uden dna holdt den op med at virke."@da ;
+      f:sources (
+        [ f:claim "Stoffer, der nedbryder protein, ændrede intet. Et, der nedbryder dna, ødelagde virkningen."@da ; f:title "Avery–MacLeod–McCarty experiment, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Avery%E2%80%93MacLeod%E2%80%93McCarty_experiment> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-chargaff" ;
+      f:text "Erwin Chargaff talte bogstaverne hos mange arter. Der var altid lige meget {a:A og T} og lige meget {b:G og C}. Men hvor meget af hvert var forskelligt fra art til art. Det var et stort spor. Hvad skulle ellers gøre dem ens, hvis de ikke sad i par?"@da ;
+      f:sources (
+        [ f:claim "Der er lige meget A og T og lige meget G og C."@da ; f:title "Chargaff's rules, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Chargaff's_rules> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-photo" ;
+      f:text "Rosalind Franklin og hendes elev Raymond Gosling tog billeder af dna med røntgen. På det bedste var der et kryds af pletter. Et kryds kommer, når strålerne rammer {a:noget}, {b:der er snoet}. Afstanden mellem pletterne viser også, hvor tæt trinnene sidder."@da ;
+      f:sources (
+        [ f:claim "Gosling tog foto 51 hos Franklin i 1952, og det viste en spiral."@da ; f:title "Photo 51, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Photo_51> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-photo" ;
+      f:text "James Watson fik billedet at se, uden at Franklin vidste det. I 1953 byggede han og Francis Crick en model, der passede med alle spor. De fik Nobelprisen i 1962 sammen med Maurice Wilkins. Da var Franklin død, 37 år gammel. Først senere blev hendes arbejde kendt af mange."@da ;
+      f:sources (
+        [ f:claim "Watson så billedet uden Franklins vidende. Hun døde i 1958."@da ; f:title "Rosalind Franklin, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Rosalind_Franklin> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dna-ladder" ;
+      f:text "Nu ved du, hvordan opskriften er skrevet. Men hvad står der? Hvordan bliver bogstaver til øjne og negle? Bogstaverne bliver læst tre ad gangen, og de siger, hvad der skal bygges. Det får du i emnet Gener."@da ]
+  ) ;
+  f:tasks (
+    f:dna-anden-side
+    f:dna-taelle-bindinger
+    f:dna-find-g
+    f:dna-omgange
+    f:dna-tre-kopieringer
+    f:dna-ord-paa-tre
+    f:dna-opdagelser
+    f:dna-kopiering
+    f:dna-gammel-og-ny
+    f:dna-dna-eller-protein
+    f:dna-meter-i-alt
+  ) .
+
+f:dna-anden-side a f:OrderTask ; f:exercises f:dna ;
+  f:figure "dna-partner-task" ;
+  f:prompt "Skriv den anden side af stigen. Læg bogstaverne i rækkefølge fra venstre."@da ;
+  f:order ( "C"@da "T"@da "A"@da "G"@da ) ;
+  f:hint "Hvad sidder altid over for G? Tag ét trin ad gangen."@da ;
+  f:because "G får C, og A får T. T får A, og C får G."@da .
+
+f:dna-taelle-bindinger a f:NumberTask ; f:exercises f:dna ;
+  f:figure "dna-hooks-task" ;
+  f:prompt "A og T holder sammen med 2 bindinger. G og C holder sammen med 3. Hvor mange bindinger er der i alt i de fire trin?"@da ;
+  f:answer 10 ;
+  f:hint "Hvilke trin er stærkest? Læg fire tal sammen."@da ;
+  f:because "To af trinnene har 3 bindinger, og to har 2. 3 plus 2 plus 2 plus 3 er 10."@da .
+
+f:dna-find-g a f:NumberTask ; f:exercises f:dna ;
+  f:figure "dna-chargaff" ;
+  f:prompt "Et stykke dna har 20 bogstaver, når man tæller begge sider. 6 af dem er T. Hvor mange er G?"@da ;
+  f:answer 4 ;
+  f:hint "Hvor mange A må der være? Resten er kun to slags."@da ;
+  f:because "Der er 6 T og derfor 6 A. Det er 12. Op til 20 mangler der 8. De 8 er halvt G og halvt C, så der er 4 G."@da .
+
+f:dna-omgange a f:NumberTask ; f:exercises f:dna ;
+  f:figure "dna-helix" ;
+  f:prompt "Regn med 10 trin på hver omgang. Hvor mange omgange snor et stykke på 50 trin sig?"@da ;
+  f:answer 5 ;
+  f:hint "Del trinnene op i bunker på 10."@da ;
+  f:because "50 delt med 10 er 5. I virkeligheden er der lidt over 10 trin på en omgang."@da .
+
+f:dna-tre-kopieringer a f:NumberTask ; f:exercises f:dna ;
+  f:figure "dna-copy" ;
+  f:prompt "Et stykke dna bliver kopieret 3 gange, og alle kopierne kopieres med. Hvor mange stykker har så en af de sider, der var der fra begyndelsen?"@da ;
+  f:answer 2 ;
+  f:hint "De gamle sider forsvinder ikke, og de bliver ikke til flere. Hvor mange var der?"@da ;
+  f:because "Der er 8 stykker i alt. Men de to gamle sider er der stadig kun én gang hver. De sidder i hver sit stykke, så det er 2."@da .
+
+f:dna-ord-paa-tre a f:NumberTask ; f:exercises f:dna ;
+  f:prompt "Hvor mange forskellige ord på tre bogstaver kan du lave af A, T, G og C? Alle rækker tæller, også AAA."@da ;
+  f:answer 64 ;
+  f:hint "Der er 4 på den første plads. For hver af dem er der 4 på den næste."@da ;
+  f:because "4 gange 4 er 16, og 16 gange 4 er 64."@da .
+
+f:dna-opdagelser a f:OrderTask ; f:exercises f:dna ;
+  f:prompt "Læg opdagelserne i rækkefølge. Den ældste først."@da ;
+  f:order ( "et ukendt stof findes i pus"@da "ufarlige bakterier får en farlig evne fra døde"@da "det bliver vist, at evnen sidder i dna"@da "modellen af den snoede stige er færdig"@da ) ;
+  f:hint "Man kan ikke vise, hvad noget er til, før nogen har undret sig."@da ;
+  f:because "1869, 1928, 1944 og 1953. Der gik 84 år fra stoffet blev fundet, til man vidste, hvordan det så ud."@da .
+
+f:dna-kopiering a f:OrderTask ; f:exercises f:dna ;
+  f:prompt "En celle skal kopiere sit dna. Læg det i rækkefølge."@da ;
+  f:order ( "stigen er hel"@da "stigen bliver lynet op på midten"@da "nye bogstaver finder deres makker"@da "de nye bogstaver bliver sat sammen til en side"@da "der er to ens stiger"@da ) ;
+  f:hint "Hvornår kan et nyt bogstav komme til at gribe fat?"@da ;
+  f:because "Først når siderne er skilt, er der noget at gribe i. Så finder bogstaverne plads én ad gangen og bliver bundet sammen."@da .
+
+f:dna-gammel-og-ny a f:EvidenceTask ; f:exercises f:dna ;
+  f:prompt "En kopi består af en gammel og en ny side. Peg på den linje, der viser det tydeligst."@da ;
+  f:passage f:tekst-tung-og-let ;
+  f:evidence ( "Nu vejede alt dna midt imellem tungt og let."@da ) ;
+  f:hint "Hvad ville det have vejet, hvis de gamle stiger var hele endnu?"@da ;
+  f:because "Midt imellem betyder en tung side og en let. Var de gamle stiger hele, var der nogle tunge og nogle lette, men ingen midt imellem."@da ;
+  f:sources (
+    [ f:claim "Efter én generation havde alt dna en vægt midt imellem."@da ; f:title "Meselson–Stahl experiment, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Meselson%E2%80%93Stahl_experiment> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:dna-dna-eller-protein a f:EvidenceTask ; f:exercises f:dna ;
+  f:prompt "Peg på den linje, der viser, at opskriften er dna og ikke protein."@da ;
+  f:passage f:tekst-avery ;
+  f:evidence ( "Uden dna i blandingen skete der ingenting."@da ) ;
+  f:hint "Tag én ting væk ad gangen. Hvornår holder det op med at virke?"@da ;
+  f:because "Når dna er væk, sker der ingenting. Linjen om protein viser kun, at protein ikke er nødvendigt. Den siger ikke, hvad der så er."@da ;
+  f:sources (
+    [ f:claim "Averys forsøg fra 1944."@da ; f:title "Avery–MacLeod–McCarty experiment, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Avery%E2%80%93MacLeod%E2%80%93McCarty_experiment> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:dna-meter-i-alt a f:NumberTask ; f:exercises f:dna ;
+  f:prompt "En celle har 2 meter dna. Den deler sig, og de nye celler deler sig, i alt 3 gange. Hvor mange meter dna er der tilsammen i cellerne bagefter?"@da ;
+  f:answer 16 ;
+  f:hint "Hvor mange celler er der efter 3 gange? Er opskriften hel i dem alle?"@da ;
+  f:because "1, 2, 4, 8. Hver af de 8 celler har 2 meter. 8 gange 2 er 16. Kroppen har bygget 14 meter nyt dna."@da .
+
+f:tekst-tung-og-let a f:Passage ; f:lines (
+    "Bakterierne fik tung mad i mange generationer."@da
+    "Alt deres dna blev tungt."@da
+    "Så fik de let mad."@da
+    "De delte sig én gang."@da
+    "Nu vejede alt dna midt imellem tungt og let."@da
+    "Forsøget blev lavet i 1958."@da
+    "Man skilte dna ad ved at lade det snurre meget hurtigt."@da
+  ) .
+
+f:tekst-avery a f:Passage ; f:lines (
+    "Der var to slags bakterier, en farlig og en ufarlig."@da
+    "De farlige blev slået ihjel og mast."@da
+    "De ufarlige fik blandingen, og nogle blev farlige."@da
+    "Uden protein i blandingen skete det samme."@da
+    "Uden dna i blandingen skete der ingenting."@da
+    "Mange troede ikke på det i begyndelsen."@da
+    "Forsøget tog flere år."@da
+  ) .
