@@ -257,15 +257,34 @@ f:StrandFields a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties ( rdf:type f:label f:order f:isGround ) .
 
+# En kilde siger, hvad den er belæg for, og hvor man kan læse det. f:read er dagen, nogen åbnede siden og så, at den siger det.
+f:SourcesShape a sh:NodeShape ;
+  sh:targetClass f:Module, f:Dream, f:TryTask, f:BuildWordTask, f:SplitWordTask, f:NumberTask, f:GridTask, f:LineTask, f:OrderTask, f:GearTask, f:MirrorTask, f:SortTask, f:MatchWordsTask, f:FillSentencesTask, f:EvidenceTask, f:MarkWordsTask, f:PunctuateTask ;
+  sh:property [ sh:path f:sources ; sh:maxCount 1 ] ;
+  sh:property [ sh:path ( f:sources [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:node f:SourceShape ;
+    sh:message "En kilde har claim på dansk, title, url med https og evt. read, som er en dato" ] .
+
+f:StepSourcesShape a sh:NodeShape ;
+  sh:targetClass f:Module ;
+  sh:property [ sh:path ( f:steps [ sh:zeroOrMorePath rdf:rest ] rdf:first f:sources [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:node f:SourceShape ;
+    sh:message "En kilde har claim på dansk, title, url med https og evt. read, som er en dato" ] .
+
+f:SourceShape a sh:NodeShape ;
+  sh:closed true ;
+  sh:property [ sh:path f:claim ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ] ;
+  sh:property [ sh:path f:title ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+  sh:property [ sh:path f:url ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "^https://" ] ;
+  sh:property [ sh:path f:read ; sh:maxCount 1 ; sh:datatype xsd:date ] .
+
 f:ModuleFields a sh:NodeShape ;
   sh:targetClass f:Module ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type f:teaches f:question f:steps f:tasks f:templates f:sizes ) .
+  sh:ignoredProperties ( rdf:type f:teaches f:question f:steps f:tasks f:templates f:sizes f:sources ) .
 
 f:DreamFields a sh:NodeShape ;
   sh:targetClass f:Dream ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type f:label f:question f:text f:figure f:order f:parts ) .
+  sh:ignoredProperties ( rdf:type f:label f:question f:text f:figure f:order f:parts f:sources ) .
 
 f:CardFields a sh:NodeShape ;
   sh:targetClass f:Card ;
@@ -275,67 +294,67 @@ f:CardFields a sh:NodeShape ;
 f:TryTaskFields a sh:NodeShape ;
   sh:targetClass f:TryTask ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure ) .
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:sources ) .
 
 f:BuildWordTaskFields a sh:NodeShape ;
   sh:targetClass f:BuildWordTask ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:word f:parts f:distractors ) .
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:word f:parts f:distractors f:sources ) .
 
 f:SplitWordTaskFields a sh:NodeShape ;
   sh:targetClass f:SplitWordTask ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:word f:parts ) .
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:word f:parts f:sources ) .
 
 f:NumberTaskFields a sh:NodeShape ;
   sh:targetClass f:NumberTask ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:answer f:build ) .
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:answer f:build f:sources ) .
 
 f:GridTaskFields a sh:NodeShape ;
   sh:targetClass f:GridTask ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:cells ) .
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:cells f:sources ) .
 
 f:LineTaskFields a sh:NodeShape ;
   sh:targetClass f:LineTask ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:answer f:from f:to f:step f:marks ) .
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:answer f:from f:to f:step f:marks f:sources ) .
 
 f:OrderTaskFields a sh:NodeShape ;
   sh:targetClass f:OrderTask ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:order ) .
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:order f:sources ) .
 
 f:GearTaskFields a sh:NodeShape ;
   sh:targetClass f:GearTask ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:teeth ) .
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:teeth f:sources ) .
 
 f:MirrorTaskFields a sh:NodeShape ;
   sh:targetClass f:MirrorTask ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:cells f:side ) .
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:cells f:side f:sources ) .
 
 f:SortTaskFields a sh:NodeShape ;
   sh:targetClass f:SortTask ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:groups ) .
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:groups f:sources ) .
 
 f:MatchWordsTaskFields a sh:NodeShape ;
   sh:targetClass f:MatchWordsTask ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:pictures f:distractors ) .
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:pictures f:distractors f:sources ) .
 
 f:FillSentencesTaskFields a sh:NodeShape ;
   sh:targetClass f:FillSentencesTask ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:sentences f:distractors ) .
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:sentences f:distractors f:sources ) .
 
 f:EvidenceTaskFields a sh:NodeShape ;
   sh:targetClass f:EvidenceTask ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:passage f:evidence ) .
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:passage f:evidence f:sources ) .
 
 f:PassageFields a sh:NodeShape ;
   sh:targetClass f:Passage ;
@@ -345,12 +364,12 @@ f:PassageFields a sh:NodeShape ;
 f:MarkWordsTaskFields a sh:NodeShape ;
   sh:targetClass f:MarkWordsTask ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:text ) .
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:text f:sources ) .
 
 f:PunctuateTaskFields a sh:NodeShape ;
   sh:targetClass f:PunctuateTask ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:text f:mark ) .
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:text f:mark f:sources ) .
 
 f:CalculationTemplateFields a sh:NodeShape ;
   sh:targetClass f:CalculationTemplate ;
@@ -359,5 +378,5 @@ f:CalculationTemplateFields a sh:NodeShape ;
 
 f:StepFields a sh:NodeShape ;
   sh:targetClass f:Module ;
-  sh:property [ sh:path ( f:steps [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:node [ sh:closed true ; sh:ignoredProperties ( f:text f:figure f:cells f:side f:degrees f:word f:sheet ) ] ;
-    sh:message "Et trin har kun text og enten figure, cells og side, degrees eller word og sheet" ] .
+  sh:property [ sh:path ( f:steps [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:node [ sh:closed true ; sh:ignoredProperties ( f:text f:figure f:cells f:side f:degrees f:word f:sheet f:sources ) ] ;
+    sh:message "Et trin har kun text, evt. sources og enten figure, cells og side, degrees eller word og sheet" ] .
