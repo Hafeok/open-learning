@@ -2,16 +2,13 @@
 
 # Kontrol af facit: linjerne på kortene er givet ved punkter på tern. Et script regner ud, om de er parallelle, vinkelrette eller ingen af delene. Det samme gælder firkanternes sider.
 # Antallet af kryds er talt af et script, der tager to linjer ad gangen.
-# Euklids påstand om parallelle linjer og de nye geometrier fra 1820'erne: https://mathworld.wolfram.com/ParallelPostulate.html
-# At de nye geometrier er lige så holdbare, blev først vist senere, i 1868 og frem: https://en.wikipedia.org/wiki/Non-Euclidean_geometry
-# Hvorfor synsbedraget virker, er der flere forklaringer på.
-# Synsbedraget med de skrå streger er Zöllners fra 1860: https://en.wikipedia.org/wiki/Z%C3%B6llner_illusion
-# Kilderne er fundet med en søgning. Siderne er ikke åbnet.
+# Kilden til et faktum står ved det trin, der bruger det. »Læst« er åbnet og læst. »Ikke åbnet« er kun set i en søgning.
 
 f:modul-linjer a f:Module ;
   f:teaches f:linjer ;
   f:question "Mødes to togskinner et sted langt ude?"@da ;
   f:steps (
+    # Kilde: to hjul på et hjulsæt er fast forbundet med en aksel: https://lex.dk/jernbanemateriel (læst)
     [ f:figure "par-rails" ;
       f:text "Står du på et spor, ser {a:skinnerne} ud til at mødes langt ude. Men to af togets hjul sidder fast på den samme stang. Så er der lige langt mellem hjulene hele vejen. Det må der også være mellem skinnerne. De mødes aldrig."@da ]
     [ f:figure "par-rails" ;
@@ -22,6 +19,7 @@ f:modul-linjer a f:Module ;
       f:text "To {a:linjer}, der aldrig mødes, uanset hvor lange de bliver, hedder parallelle. De ligger på den samme flade, og {b:afstanden} er ens hele vejen. De behøver ikke være vandrette. De skal bare gå samme vej."@da ]
     [ f:figure "par-almost" ;
       f:text "Er to linjer parallelle, fordi de ikke mødes på papiret? Nej. En linje er tænkt uendelig lang. {a:De her} nærmer sig hinanden lidt efter lidt. Gør dem længere, så mødes de uden for papiret."@da ]
+    # Kilde: en ret vinkel på 90 grader: https://lex.dk/vinkelret (læst)
     [ f:figure "par-perp" ;
       f:text "Linjer kan også krydse. {a:Den ene} og {b:den anden} laver her en ret vinkel. Så siger man, at de står vinkelret på hinanden. Se: alle fire hjørner i krydset er rette."@da ]
     [ f:figure "par-perp-why" ;
@@ -40,18 +38,29 @@ f:modul-linjer a f:Module ;
       f:text "Vinkelret kan også ses. {a:Den ene linje} går 3 hen og 1 op. {b:Den anden} går 1 tilbage og 3 op. De to tal har byttet plads, og den ene retning er vendt om."@da ]
     [ f:figure "par-grid-perp" ;
       f:text "Hvorfor virker det? Drej hele tegningen en kvart omgang mod uret. Det, der gik hen, går nu op, og det, der gik op, går nu tilbage. {a:Den første linje} bliver til {b:den anden}. Og en kvart omgang er en ret vinkel."@da ]
+    # Kilde: netop ét par: https://lex.dk/trapez_-_firkant (læst)
+    # Kilde: to par, og ordet kommer af parallel og linje: https://lex.dk/parallelogram (læst)
     [ f:figure "par-shapes" ;
       f:text "Et rektangel har to par parallelle sider: {a:et par} og {b:et par til}. Det har et parallelogram også, og det er derfra, det har sit navn. Et trapez har {a:ét par}."@da ]
+    # Kilde: ikke i samme plan, ikke parallelle, og de skærer ikke: https://lex.dk/vindsk%C3%A6ve_linjer (læst)
     [ f:figure "par-skew" ;
       f:text "I rummet kan to linjer undgå at mødes uden at være parallelle. {a:Vejen over broen} og {b:vejen under} mødes ikke, men de går heller ikke samme vej. Sådan to hedder vindskæve. Derfor skal parallelle linjer ligge på den samme flade."@da ]
+    # Kilde: på en kugle krydser to rette linjer altid: https://da.wikipedia.org/wiki/Ikke-euklidisk_geometri (læst)
     [ f:figure "par-globe" ;
       f:text "På en kugle er det helt anderledes. {a:To linjer} går begge vinkelret op fra {b:ækvator} og drejer aldrig til siden. På papir ville de være parallelle. På Jorden mødes de i Nordpolen. Trekanten har to rette vinkler, for fladen er krum."@da ]
+    # Kilde: Euklid, cirka 300 f.v.t.: https://lex.dk/Euklid_-_fra_Alexandria (læst)
+    # Kilde: højst én parallel gennem punktet, og formen er senere end Euklids: https://lex.dk/parallelaksiomet (læst)
     [ f:figure "par-euclid" ;
       f:text "For over 2000 år siden skrev grækeren Euklid, hvordan geometri hænger sammen. Han måtte antage noget. Gennem et punkt ved siden af en linje går der kun {a:én parallel}. Han brugte andre ord, men det betyder det samme. I 2000 år prøvede folk at bevise det, men det lykkedes aldrig."@da ]
+    # Kilde: Lobatjevskij i 1829 og Bolyai i 1832: https://lex.dk/geometri (læst)
+    # Kilde: postulatet er uafhængigt af de andre: https://da.wikipedia.org/wiki/Ikke-euklidisk_geometri (læst)
+    # Kilde: masse krummer rummet: https://lex.dk/relativitetsteori (læst)
     [ f:figure "par-euclid" ;
-      f:text "I 1820'erne fandt man andre geometrier, hvor det ikke passer. Senere viste man, at de hænger lige så godt sammen. Det er altså en regel, man vælger. På fladt papir passer den. Til rummet omkring stjerner bruger man en krum geometri."@da ]
+      f:text "For cirka 200 år siden fandt man andre geometrier, hvor det ikke passer. Senere viste man, at de hænger lige så godt sammen. Det er altså en regel, man vælger. På fladt papir passer den. Til rummet omkring stjerner bruger man en krum geometri."@da ]
+    # Kilde: Müller-Lyer-synsbedraget diskuteres stadig: https://lex.dk/illusioner (læst)
+    # Kilde: stregerne her er Zöllners: https://en.wikipedia.org/wiki/Z%C3%B6llner_illusion (ikke åbnet)
     [ f:figure "par-illusion" ;
-      f:text "Er {a:de lange linjer} parallelle? De ser skæve ud, men mål afstanden begge steder. Den er ens. De små streger snyder øjet, og forskerne er ikke helt enige om hvorfor. Derfor måler man, når det skal være rigtigt."@da ]
+      f:text "Er {a:de lange linjer} parallelle? De ser skæve ud, men mål afstanden begge steder. Den er ens, for de små streger snyder øjet. Forskere diskuterer stadig, hvordan den slags synsbedrag virker. Derfor måler man, når det skal være rigtigt."@da ]
   ) ;
   f:tasks (
     f:linjer-sorter
@@ -161,17 +170,17 @@ f:linjer-paa-globen a f:NumberTask ; f:exercises f:linjer ;
   f:hint "Hvor mødes vejene første gang? Hvad er der på den anden side af kuglen?"@da ;
   f:because "Vejene krydser ved Nordpolen og ved Sydpolen. På en flad Jord ville de være parallelle."@da .
 
-f:linjepar-a a f:Card ; f:label "par 1"@da ; f:figure "par-card-a" ; f:source <https://en.wikipedia.org/wiki/Perpendicular> .
-f:linjepar-d a f:Card ; f:label "par 4"@da ; f:figure "par-card-d" ; f:source <https://en.wikipedia.org/wiki/Perpendicular> .
-f:linjepar-g a f:Card ; f:label "par 7"@da ; f:figure "par-card-g" ; f:source <https://en.wikipedia.org/wiki/Perpendicular> .
-f:linjepar-b a f:Card ; f:label "par 2"@da ; f:figure "par-card-b" ; f:source <https://en.wikipedia.org/wiki/Perpendicular> .
-f:linjepar-e a f:Card ; f:label "par 5"@da ; f:figure "par-card-e" ; f:source <https://en.wikipedia.org/wiki/Perpendicular> .
-f:linjepar-c a f:Card ; f:label "par 3"@da ; f:figure "par-card-c" ; f:source <https://en.wikipedia.org/wiki/Perpendicular> .
-f:linjepar-f a f:Card ; f:label "par 6"@da ; f:figure "par-card-f" ; f:source <https://en.wikipedia.org/wiki/Perpendicular> .
-f:parsider-kvad a f:Card ; f:label "figur 1"@da ; f:figure "par-card-q-kvad" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
-f:parsider-para a f:Card ; f:label "figur 4"@da ; f:figure "par-card-q-para" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
-f:parsider-rom a f:Card ; f:label "figur 6"@da ; f:figure "par-card-q-rom" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
-f:parsider-trap a f:Card ; f:label "figur 2"@da ; f:figure "par-card-q-trap" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
-f:parsider-trap2 a f:Card ; f:label "figur 5"@da ; f:figure "par-card-q-trap2" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
-f:parsider-skaev a f:Card ; f:label "figur 3"@da ; f:figure "par-card-q-skaev" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
-f:parsider-drage a f:Card ; f:label "figur 7"@da ; f:figure "par-card-q-drage" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
+f:linjepar-a a f:Card ; f:label "par 1"@da ; f:figure "par-card-a" ; f:source <https://lex.dk/vinkelret> .
+f:linjepar-d a f:Card ; f:label "par 4"@da ; f:figure "par-card-d" ; f:source <https://lex.dk/vinkelret> .
+f:linjepar-g a f:Card ; f:label "par 7"@da ; f:figure "par-card-g" ; f:source <https://lex.dk/vinkelret> .
+f:linjepar-b a f:Card ; f:label "par 2"@da ; f:figure "par-card-b" ; f:source <https://lex.dk/vinkelret> .
+f:linjepar-e a f:Card ; f:label "par 5"@da ; f:figure "par-card-e" ; f:source <https://lex.dk/vinkelret> .
+f:linjepar-c a f:Card ; f:label "par 3"@da ; f:figure "par-card-c" ; f:source <https://lex.dk/vinkelret> .
+f:linjepar-f a f:Card ; f:label "par 6"@da ; f:figure "par-card-f" ; f:source <https://lex.dk/vinkelret> .
+f:parsider-kvad a f:Card ; f:label "figur 1"@da ; f:figure "par-card-q-kvad" ; f:source <https://lex.dk/firkant> .
+f:parsider-para a f:Card ; f:label "figur 4"@da ; f:figure "par-card-q-para" ; f:source <https://lex.dk/firkant> .
+f:parsider-rom a f:Card ; f:label "figur 6"@da ; f:figure "par-card-q-rom" ; f:source <https://lex.dk/firkant> .
+f:parsider-trap a f:Card ; f:label "figur 2"@da ; f:figure "par-card-q-trap" ; f:source <https://lex.dk/firkant> .
+f:parsider-trap2 a f:Card ; f:label "figur 5"@da ; f:figure "par-card-q-trap2" ; f:source <https://lex.dk/firkant> .
+f:parsider-skaev a f:Card ; f:label "figur 3"@da ; f:figure "par-card-q-skaev" ; f:source <https://lex.dk/firkant> .
+f:parsider-drage a f:Card ; f:label "figur 7"@da ; f:figure "par-card-q-drage" ; f:source <https://lex.dk/firkant> .

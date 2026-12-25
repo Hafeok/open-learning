@@ -1,9 +1,7 @@
 @prefix f: <https://example.org/fundament#> .
 
 # Kontrol af facit: et script bygger hver kasse af terninger og tæller dem. Antal forskellige kasser, malede terninger og flader er også talt, ikke regnet.
-# 1 liter er 1000 kubikcentimeter, og 1 kubikmeter er 1000 liter: https://en.wikipedia.org/wiki/Litre
-# 1 kubikmeter vand vejer cirka 1000 kilo: https://en.wikipedia.org/wiki/Cubic_metre
-# Kilderne er kendt i forvejen. Siderne er ikke åbnet.
+# Kilden til et faktum står ved det trin, der bruger det. »Læst« er åbnet og læst. »Ikke åbnet« er kun set i en søgning.
 
 f:modul-rumfang-kasse a f:Module ;
   f:teaches f:rumfang-kasse ;
@@ -25,12 +23,15 @@ f:modul-rumfang-kasse a f:Module ;
       f:text "Tæller du kun dem, du kan se, mangler der nogle. Her kan du se 19, men der er 27. 8 er gemt. Lagene finder dem alle: 3 lag med 9."@da ]
     [ f:figure "vol-cm" ;
       f:text "En terning på 1 centimeter på hver led hedder {a:en kubikcentimeter}. Man skriver cm³. Det lille 3-tal siger, at der er tre retninger: hen, ind og op. Tre mål bliver til ét tal."@da ]
+    # Kilde: 1 l er 1 dm³: https://lex.dk/liter (læst)
     [ f:figure "vol-litre" ;
       f:text "Man har aftalt, at en liter er en terning med 10 centimeter på hver led. {b:Ét lag} har 10 gange 10, altså 100. {a:Der er 10 lag}. 10 gange 100 er 1000. Der går 1000 små terninger på en liter!"@da ]
     [ f:figure "vol-litre" ;
       f:text "Så er en kubikcentimeter en tusindedel af en liter. Det hedder også en milliliter. Kubikcentimeter og milliliter er altså to navne for det samme. Formen betyder ikke noget. En liter er en liter, også i en rund flaske."@da ]
+    # Kilde: 1 m³ er 1000 l: https://lex.dk/kubikmeter (læst)
+    # Kilde: vand vejer 1 g for hver cm³: https://lex.dk/vand (læst)
     [ f:figure "vol-cubic-metre" ;
-      f:text "En {a:kubikmeter} er 1 meter på hver led. Der kan stå 10 literterninger langs hver kant. 10 gange 10 gange 10 er 1000 liter. 1 liter vand vejer cirka 1 kilo, så det hele vejer cirka 1000. Det er lige så meget som en lille bil."@da ]
+      f:text "En {a:kubikmeter} er 1 meter på hver led. Der kan stå 10 literterninger langs hver kant. 10 gange 10 gange 10 er 1000 liter. 1 liter vand vejer cirka 1 kilo, så det hele vejer cirka 1000."@da ]
     [ f:figure "vol-steps" ;
       f:text "Er figuren ikke én kasse, så del den i flere. {b:Den lange} er 5 gange 2 gange 1, altså 10. {a:Den høje} er 2 gange 2 gange 2, altså 8. Tilsammen er det 18."@da ]
     [ f:figure "vol-half" ;
@@ -158,10 +159,10 @@ f:rumfang-kasse-badekar a f:NumberTask ; f:exercises f:rumfang-kasse ;
   f:hint "Tænk på terninger på 1 liter. Hvor mange af dem dækker bunden? Hvor højt er sådan et lag?"@da ;
   f:because "Bunden er 10 gange 5 liter. Det er 50 liter for hver 10 cm. 100 liter er 20 cm, og de sidste 30 liter er 6 cm."@da .
 
-f:kasse-a a f:Card ; f:label "kasse 1"@da ; f:figure "vol-card-a" ; f:source <https://en.wikipedia.org/wiki/Litre> .
-f:kasse-b a f:Card ; f:label "kasse 4"@da ; f:figure "vol-card-b" ; f:source <https://en.wikipedia.org/wiki/Litre> .
-f:kasse-e a f:Card ; f:label "kasse 6"@da ; f:figure "vol-card-e" ; f:source <https://en.wikipedia.org/wiki/Litre> .
-f:kasse-d a f:Card ; f:label "kasse 2"@da ; f:figure "vol-card-d" ; f:source <https://en.wikipedia.org/wiki/Litre> .
-f:kasse-g a f:Card ; f:label "kasse 7"@da ; f:figure "vol-card-g" ; f:source <https://en.wikipedia.org/wiki/Litre> .
-f:kasse-c a f:Card ; f:label "kasse 3"@da ; f:figure "vol-card-c" ; f:source <https://en.wikipedia.org/wiki/Litre> .
-f:kasse-f a f:Card ; f:label "kasse 5"@da ; f:figure "vol-card-f" ; f:source <https://en.wikipedia.org/wiki/Litre> .
+f:kasse-a a f:Card ; f:label "kasse 1"@da ; f:figure "vol-card-a" ; f:source <https://lex.dk/liter> .
+f:kasse-b a f:Card ; f:label "kasse 4"@da ; f:figure "vol-card-b" ; f:source <https://lex.dk/liter> .
+f:kasse-e a f:Card ; f:label "kasse 6"@da ; f:figure "vol-card-e" ; f:source <https://lex.dk/liter> .
+f:kasse-d a f:Card ; f:label "kasse 2"@da ; f:figure "vol-card-d" ; f:source <https://lex.dk/liter> .
+f:kasse-g a f:Card ; f:label "kasse 7"@da ; f:figure "vol-card-g" ; f:source <https://lex.dk/liter> .
+f:kasse-c a f:Card ; f:label "kasse 3"@da ; f:figure "vol-card-c" ; f:source <https://lex.dk/liter> .
+f:kasse-f a f:Card ; f:label "kasse 5"@da ; f:figure "vol-card-f" ; f:source <https://lex.dk/liter> .

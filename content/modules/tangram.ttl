@@ -2,16 +2,13 @@
 
 # Kontrol af facit: alle figurer ligger på tern, og et script har regnet deres areal ud af hjørnerne. Huset og skibet er prøvet punkt for punkt: de bruger alle syv stykker, og ingen dækker hinanden.
 # Det manglende felt: de fire stykker fylder 32 tern i begge figurer. En rigtig trekant på 13 gange 5 ville fylde 32 en halv.
-# Tangram, bogen fra 1813 og de 13 figurer uden hak (Wang og Hsiung, 1942): https://en.wikipedia.org/wiki/Tangram
-# Enhver mangekant kan klippes om til en anden med samme areal: https://en.wikipedia.org/wiki/Wallace-Bolyai-Gerwien_theorem
-# En cirkel kan ikke klippes til et kvadrat med en saks (Dubins, Hirsch og Karush, 1963): https://en.wikipedia.org/wiki/Tarski%27s_circle-squaring_problem
-# Med stykker, der ikke kan klippes, kan det lade sig gøre (Laczkovich, 1990): https://math.berkeley.edu/~marks/papers/laczkovich_v17.pdf
-# Kilderne er fundet med en søgning. Siderne er ikke åbnet.
+# Kilden til et faktum står ved det trin, der bruger det. »Læst« er åbnet og læst. »Ikke åbnet« er kun set i en søgning.
 
 f:modul-tangram a f:Module ;
   f:teaches f:tangram ;
   f:question "Kan syv stykker blive til hvad som helst?"@da ;
   f:steps (
+    # Kilde: klippet i syv stykker: https://lex.dk/tangram (læst)
     [ f:figure "tan-square" ;
       f:text "Et kvadrat er klippet i syv stykker. Det hedder et tangram. Der er 5 trekanter i tre størrelser, et kvadrat og et parallelogram. Et parallelogram ligner et rektangel, der er skubbet skævt. Siderne over for hinanden er lige lange."@da ]
     [ f:figure "tan-moved" ;
@@ -38,16 +35,20 @@ f:modul-tangram a f:Module ;
       f:text "Hvorfor er der et knæk? Den ene trekant går 3 op, når den går 8 hen. Den anden går 2 op på 5. Gå 40 hen. Så er den ene 15 oppe og den anden 16."@da ]
     [ f:figure "tan-gap-why" ;
       f:text "Dit øje så en trekant, fordi den næsten var der. Derfor er det ikke nok, at noget ser rigtigt ud. I matematik skal man kunne sige hvorfor. Så opdager man, når øjet bliver snydt."@da ]
+    # Kilde: sætningen om mangekanter med samme areal: https://en.wikipedia.org/wiki/Wallace-Bolyai-Gerwien_theorem (ikke åbnet)
     [ f:figure "tan-any" ;
       f:text "Kan enhver mangekant klippes om til en anden? Ja, hvis de har samme areal, og du selv må vælge, hvor du klipper. Her bliver en trekant til et rektangel. Man har bevist, at det altid kan lade sig gøre."@da ]
     [ f:figure "tan-any" ;
       f:text "Hvorfor altid? Enhver mangekant kan deles i trekanter, og hver trekant kan blive til et rektangel. Rektanglerne kan klippes om, så de er lige brede, og stables til ét. Gør det samme med den anden mangekant, og gå så baglæns. Nogle gange kræver det mange klip."@da ]
+    # Kilde: Dubins, Hirsch og Karush, 1963: https://en.wikipedia.org/wiki/Tarski%27s_circle-squaring_problem (ikke åbnet)
     [ f:figure "tan-round" ;
       f:text "Kan {a:en cirkel} klippes om til {b:et kvadrat}? Nej, ikke med en saks. Klip en rund kant, og du får to nye: én buler ud, og én buler ind. De går lige op. Men cirklens egen kant buler kun ud, så der er altid noget rundt tilbage."@da ]
+    # Kilde: 1963 og Laczkovich i 1990: https://en.wikipedia.org/wiki/Tarski%27s_circle-squaring_problem (ikke åbnet)
     [ f:figure "tan-round" ;
       f:text "Beviset for det kom i 1963. Men tænk dig stykker så indviklede, at ingen saks kan klippe dem. Med dem kan {a:cirklen} faktisk blive til {b:kvadratet}. Det blev vist i 1990 og kræver matematik på et højt niveau."@da ]
+    # Kilde: ordet er muligvis af kinesisk tang og græsk gramma: https://lex.dk/tangram (læst)
     [ f:figure "tan-history" ;
-      f:text "Tangram kommer fra Kina. {a:Den ældste bog} om det, vi kender, er fra 1813. Få år efter spillede man det i Europa og Amerika. Man har også bevist, at stykkerne kun kan lægges til 13 mangekanter uden hak ind. To matematikere gik alle muligheder igennem i 1942."@da ]
+      f:text "Tangram er kinesisk legetøj. Navnet kommer måske af {a:tang}, som betyder kinesisk. Resten, gram, er græsk og betyder tegn. Det er kun måske, for ingen ved det sikkert. Også i historie skal man kunne sige, hvor man ved det fra."@da ]
     [ f:figure "tan-make" ;
       f:text "Så syv stykker kan blive til rigtig meget, men ikke til alt. Kanterne er altid lige, og arealet er altid det samme. Lav dit eget af pap. Tegn et kvadrat med 4 tern på hver led, og klip langs {a:stregerne}. Så dækker hver lille trekant lige så meget som ét tern."@da ]
   ) ;
@@ -163,16 +164,16 @@ f:tangram-manglende-felt a f:NumberTask ; f:exercises f:tangram ;
   f:hint "Stykkerne dækker det samme som før. Hvad er der ellers inden for kanten?"@da ;
   f:because "Stykkerne dækker stadig 32, og det tomme felt gør det til 33. Kanten må altså være flyttet en lille smule."@da .
 
-f:daekker-tri a f:Card ; f:label "figur 2"@da ; f:figure "tan-card-tri" ; f:source <https://en.wikipedia.org/wiki/Area> .
-f:daekker-l a f:Card ; f:label "figur 4"@da ; f:figure "tan-card-l" ; f:source <https://en.wikipedia.org/wiki/Area> .
-f:daekker-par a f:Card ; f:label "figur 5"@da ; f:figure "tan-card-par" ; f:source <https://en.wikipedia.org/wiki/Area> .
-f:daekker-tri2 a f:Card ; f:label "figur 1"@da ; f:figure "tan-card-tri2" ; f:source <https://en.wikipedia.org/wiki/Area> .
-f:daekker-t a f:Card ; f:label "figur 6"@da ; f:figure "tan-card-t" ; f:source <https://en.wikipedia.org/wiki/Area> .
-f:daekker-hus a f:Card ; f:label "figur 7"@da ; f:figure "tan-card-hus" ; f:source <https://en.wikipedia.org/wiki/Area> .
-f:daekker-dia a f:Card ; f:label "figur 3"@da ; f:figure "tan-card-dia" ; f:source <https://en.wikipedia.org/wiki/Area> .
-f:toens-rekt a f:Card ; f:label "figur 1"@da ; f:figure "tan-card-two-rekt" ; f:source <https://en.wikipedia.org/wiki/Triangle> .
-f:toens-lig a f:Card ; f:label "figur 3"@da ; f:figure "tan-card-two-lig" ; f:source <https://en.wikipedia.org/wiki/Triangle> .
-f:toens-par a f:Card ; f:label "figur 4"@da ; f:figure "tan-card-two-par" ; f:source <https://en.wikipedia.org/wiki/Triangle> .
-f:toens-hoej a f:Card ; f:label "figur 6"@da ; f:figure "tan-card-two-hoej" ; f:source <https://en.wikipedia.org/wiki/Triangle> .
-f:toens-kva a f:Card ; f:label "figur 2"@da ; f:figure "tan-card-two-kva" ; f:source <https://en.wikipedia.org/wiki/Triangle> .
-f:toens-stor a f:Card ; f:label "figur 5"@da ; f:figure "tan-card-two-stor" ; f:source <https://en.wikipedia.org/wiki/Triangle> .
+f:daekker-tri a f:Card ; f:label "figur 2"@da ; f:figure "tan-card-tri" ; f:source <https://lex.dk/areal> .
+f:daekker-l a f:Card ; f:label "figur 4"@da ; f:figure "tan-card-l" ; f:source <https://lex.dk/areal> .
+f:daekker-par a f:Card ; f:label "figur 5"@da ; f:figure "tan-card-par" ; f:source <https://lex.dk/areal> .
+f:daekker-tri2 a f:Card ; f:label "figur 1"@da ; f:figure "tan-card-tri2" ; f:source <https://lex.dk/areal> .
+f:daekker-t a f:Card ; f:label "figur 6"@da ; f:figure "tan-card-t" ; f:source <https://lex.dk/areal> .
+f:daekker-hus a f:Card ; f:label "figur 7"@da ; f:figure "tan-card-hus" ; f:source <https://lex.dk/areal> .
+f:daekker-dia a f:Card ; f:label "figur 3"@da ; f:figure "tan-card-dia" ; f:source <https://lex.dk/areal> .
+f:toens-rekt a f:Card ; f:label "figur 1"@da ; f:figure "tan-card-two-rekt" ; f:source <https://lex.dk/trekant> .
+f:toens-lig a f:Card ; f:label "figur 3"@da ; f:figure "tan-card-two-lig" ; f:source <https://lex.dk/trekant> .
+f:toens-par a f:Card ; f:label "figur 4"@da ; f:figure "tan-card-two-par" ; f:source <https://lex.dk/trekant> .
+f:toens-hoej a f:Card ; f:label "figur 6"@da ; f:figure "tan-card-two-hoej" ; f:source <https://lex.dk/trekant> .
+f:toens-kva a f:Card ; f:label "figur 2"@da ; f:figure "tan-card-two-kva" ; f:source <https://lex.dk/trekant> .
+f:toens-stor a f:Card ; f:label "figur 5"@da ; f:figure "tan-card-two-stor" ; f:source <https://lex.dk/trekant> .

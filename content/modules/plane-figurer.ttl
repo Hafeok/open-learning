@@ -2,31 +2,35 @@
 
 # Kontrol af facit: sider er talt i de punkter, figurerne er tegnet af. Kvadrat og rektangel er regnet efter med hjørnernes koordinater.
 # Trekanterne, kvadraterne og diagonalerne er talt af et særskilt script, der prøver alle muligheder.
-# En trekant af pinde er stiv, fordi tre længder kun giver én trekant: https://en.wikipedia.org/wiki/Structural_rigidity
-# To storcirkler på en kugle mødes to steder: https://en.wikipedia.org/wiki/Spherical_lune
-# At en cirkel er lige bred på alle leder, så dækslet ikke kan falde i: https://en.wikipedia.org/wiki/Manhole_cover
-# Emnet kræver Tælle, for figurerne kendes på antallet af sider. Kilderne er fundet med en søgning og ikke åbnet.
+# Emnet kræver Tælle, for figurerne kendes på antallet af sider.
+# Kilden til et faktum står ved det trin, der bruger det. »Læst« er åbnet og læst. »Ikke åbnet« er kun set i en søgning.
 
 f:modul-plane-figurer a f:Module ;
   f:teaches f:plane-figurer ;
   f:question "Hvorfor findes der ingen figur med kun to lige sider?"@da ;
   f:steps (
+    # Kilde: en polygon er en lukket kurve af linjestykker: https://lex.dk/polygon (læst)
     [ f:figure "plane-closed" ;
       f:text "Tegn en streg på et stykke papir. Kommer den {a:tilbage til sin start}, har du lavet en figur. Stregen må ikke krydse sig selv. Figuren er lukket, så der er noget indeni og noget udenfor. En plan figur ligger fladt som på papiret."@da ]
     [ f:figure "plane-side-corner" ;
       f:text "En lige kant hedder {a:en side}. Dér, hvor to sider mødes, er der {b:et hjørne}. Denne figur har 4 sider og 4 hjørner. Derfor hedder den en firkant."@da ]
     [ f:figure "plane-triangles" ;
       f:text "Her er fire {a:trekanter}. De ligner ikke hinanden, men de har alle 3 sider. Det er antallet, der tæller. Det betyder ikke noget, hvor stor figuren er, eller hvordan den vender."@da ]
+    # Kilde: en polygon med n kanter har også n hjørner: https://lex.dk/polygon (læst)
     [ f:figure "plane-walk" ;
       f:text "Har en figur med kun lige sider altid lige mange sider og hjørner? Gå rundt langs kanten og se. Når {a:en side} slutter, kommer der {b:ét hjørne}, og så begynder den næste side. De skiftes hele vejen rundt. Derfor er der lige mange."@da ]
     [ f:figure "plane-two-sides" ;
       f:text "Kan man nøjes med to sider? Begynd i {b:et hjørne}, og tegn {a:to lige streger}. De kommer længere og længere fra hinanden. En lige streg drejer aldrig, så de mødes ikke igen. Der skal en tredje streg til, og derfor er trekanten den mindste."@da ]
+    # Kilde: længdecirklerne er storcirkler: https://lex.dk/storcirkel (læst)
+    # Kilde: storcirkler svarer til rette linjer, og to skærer altid hinanden: https://lex.dk/sf%C3%A6risk_geometri (læst)
     [ f:figure "plane-globe" ;
       f:text "På en kugle er det anderledes. Gå lige ud fra Nordpolen ad to veje, og drej aldrig til siden. Vejene mødes igen ved {b:Sydpolen}. Her findes der altså {a:en figur med to sider}. Den ligner skallen på et stykke appelsin."@da ]
     [ f:figure "plane-turned" ;
       f:text "Drej et {a:kvadrat}, så det står på et hjørne. Er det stadig et kvadrat? Ja. Siderne og hjørnerne er de samme som før. Det er kun dig, der ser det fra en anden side."@da ]
+    # Kilde: alle fire vinkler er rette: https://lex.dk/rektangel (læst)
     [ f:figure "plane-square-rect" ;
       f:text "Nogle firkanter har fire hjørner som på et ark papir. De hedder {b:rektangler}. Er alle fire sider også lige lange, hedder figuren {a:et kvadrat}."@da ]
+    # Kilde: et kvadrat er et specialtilfælde af et rektangel: https://lex.dk/kvadrat (læst)
     [ f:figure "plane-family" ;
       f:text "Et kvadrat er også et rektangel. {b:Rektanglets} regel siger kun noget om hjørnerne. Den regel følger {a:kvadratet} også. Alle kvadrater er rektangler, men ikke omvendt. Alle hunde er jo også dyr, men ikke alle dyr er hunde."@da ]
     [ f:figure "plane-circle" ;
@@ -43,6 +47,7 @@ f:modul-plane-figurer a f:Module ;
       f:text "Saml pinde med snor i hjørnerne. {b:Firkanten} kan trykkes skæv, og siderne er stadig lige lange. {a:Trekanten} giver sig ikke. Tre bestemte pinde kan nemlig kun blive til én trekant. Derfor er den stiv."@da ]
     [ f:figure "plane-one-tri" ;
       f:text "Hvorfor kun én? Læg den ene pind på bordet. De to andre svinger i hver sin ende, så spidserne tegner {a:to} {b:cirkler}. De mødes kun ét sted over pinden og ét sted under. Trekanten under er den samme, bare vendt om."@da ]
+    # Kilde: stængerne danner oftest en række trekanter: https://lex.dk/gitterkonstruktion (læst)
     [ f:figure "plane-crane" ;
       f:text "Kig efter {a:trekanter} i kraner, broer og tage. Bygger man en firkant, sætter man tit en skrå pind i. Så er der to trekanter, og nu holder den sin form."@da ]
     [ f:figure "plane-lid" ;
@@ -189,23 +194,23 @@ f:plane-figurer-gemte-kvadrater a f:NumberTask ; f:exercises f:plane-figurer ;
   f:hint "Et kvadrat kan være 1, 2 eller 3 felter bredt. Tæl én størrelse ad gangen."@da ;
   f:because "9 små, 4 på to felters bredde og 1 stort. Det er 14."@da .
 
-f:form-skaev-trekant a f:Card ; f:label "figur 1"@da ; f:figure "plane-card-skaev-trekant" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
-f:form-spids-trekant a f:Card ; f:label "figur 4"@da ; f:figure "plane-card-spids-trekant" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
-f:form-flad-trekant a f:Card ; f:label "figur 6"@da ; f:figure "plane-card-flad-trekant" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
-f:form-drage a f:Card ; f:label "figur 2"@da ; f:figure "plane-card-drage" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
-f:form-pilespids a f:Card ; f:label "figur 5"@da ; f:figure "plane-card-pilespids" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
-f:form-femkant-hus a f:Card ; f:label "figur 3"@da ; f:figure "plane-card-femkant-hus" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
-f:form-femkant-hak a f:Card ; f:label "figur 7"@da ; f:figure "plane-card-femkant-hak" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
-f:mangek-l a f:Card ; f:label "figur 1"@da ; f:figure "plane-card-poly-l" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
-f:mangek-8 a f:Card ; f:label "figur 4"@da ; f:figure "plane-card-poly-8" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
-f:mangek-tri a f:Card ; f:label "figur 5"@da ; f:figure "plane-card-poly-tri" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
-f:mangek-halv a f:Card ; f:label "figur 2"@da ; f:figure "plane-card-half" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
-f:mangek-aaben a f:Card ; f:label "figur 3"@da ; f:figure "plane-card-open" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
-f:mangek-aeg a f:Card ; f:label "figur 6"@da ; f:figure "plane-card-egg" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
-f:firk-kva-stor a f:Card ; f:label "figur 1"@da ; f:figure "plane-card-kva-stor" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
-f:firk-kva-spids a f:Card ; f:label "figur 4"@da ; f:figure "plane-card-kva-spids" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
-f:firk-ret-skaev a f:Card ; f:label "figur 2"@da ; f:figure "plane-card-ret-skaev" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
-f:firk-ret-smal a f:Card ; f:label "figur 6"@da ; f:figure "plane-card-ret-smal" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
-f:firk-rombe a f:Card ; f:label "figur 3"@da ; f:figure "plane-card-rombe" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
-f:firk-paral a f:Card ; f:label "figur 5"@da ; f:figure "plane-card-paral" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
-f:firk-trapez a f:Card ; f:label "figur 7"@da ; f:figure "plane-card-trapez" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
+f:form-skaev-trekant a f:Card ; f:label "figur 1"@da ; f:figure "plane-card-skaev-trekant" ; f:source <https://lex.dk/polygon> .
+f:form-spids-trekant a f:Card ; f:label "figur 4"@da ; f:figure "plane-card-spids-trekant" ; f:source <https://lex.dk/polygon> .
+f:form-flad-trekant a f:Card ; f:label "figur 6"@da ; f:figure "plane-card-flad-trekant" ; f:source <https://lex.dk/polygon> .
+f:form-drage a f:Card ; f:label "figur 2"@da ; f:figure "plane-card-drage" ; f:source <https://lex.dk/polygon> .
+f:form-pilespids a f:Card ; f:label "figur 5"@da ; f:figure "plane-card-pilespids" ; f:source <https://lex.dk/polygon> .
+f:form-femkant-hus a f:Card ; f:label "figur 3"@da ; f:figure "plane-card-femkant-hus" ; f:source <https://lex.dk/polygon> .
+f:form-femkant-hak a f:Card ; f:label "figur 7"@da ; f:figure "plane-card-femkant-hak" ; f:source <https://lex.dk/polygon> .
+f:mangek-l a f:Card ; f:label "figur 1"@da ; f:figure "plane-card-poly-l" ; f:source <https://lex.dk/polygon> .
+f:mangek-8 a f:Card ; f:label "figur 4"@da ; f:figure "plane-card-poly-8" ; f:source <https://lex.dk/polygon> .
+f:mangek-tri a f:Card ; f:label "figur 5"@da ; f:figure "plane-card-poly-tri" ; f:source <https://lex.dk/polygon> .
+f:mangek-halv a f:Card ; f:label "figur 2"@da ; f:figure "plane-card-half" ; f:source <https://lex.dk/polygon> .
+f:mangek-aaben a f:Card ; f:label "figur 3"@da ; f:figure "plane-card-open" ; f:source <https://lex.dk/polygon> .
+f:mangek-aeg a f:Card ; f:label "figur 6"@da ; f:figure "plane-card-egg" ; f:source <https://lex.dk/polygon> .
+f:firk-kva-stor a f:Card ; f:label "figur 1"@da ; f:figure "plane-card-kva-stor" ; f:source <https://lex.dk/firkant> .
+f:firk-kva-spids a f:Card ; f:label "figur 4"@da ; f:figure "plane-card-kva-spids" ; f:source <https://lex.dk/firkant> .
+f:firk-ret-skaev a f:Card ; f:label "figur 2"@da ; f:figure "plane-card-ret-skaev" ; f:source <https://lex.dk/firkant> .
+f:firk-ret-smal a f:Card ; f:label "figur 6"@da ; f:figure "plane-card-ret-smal" ; f:source <https://lex.dk/firkant> .
+f:firk-rombe a f:Card ; f:label "figur 3"@da ; f:figure "plane-card-rombe" ; f:source <https://lex.dk/firkant> .
+f:firk-paral a f:Card ; f:label "figur 5"@da ; f:figure "plane-card-paral" ; f:source <https://lex.dk/firkant> .
+f:firk-trapez a f:Card ; f:label "figur 7"@da ; f:figure "plane-card-trapez" ; f:source <https://lex.dk/firkant> .
