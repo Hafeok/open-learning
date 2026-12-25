@@ -7,6 +7,9 @@
 # Kontrol af facit: et særskilt script finder på tegningerne, hvilke tandhjul der rører hinanden, og farver dem skiftevis.
 # Kan det ikke lade sig gøre, sidder de fast. To tandhjul, der griber ind i hinanden, drejer hver sin vej.
 #
+# Et planetgear er regnet for sig, for et hjul i en ring drejer samme vej som ringen. Med 12 tænder i midten, 9 på de små og 30 i ringen:
+# faste aksler: midten +1, de små -4/3, ringen -2/5. Ringen holdt fast: midten +1, akslerne +2/7. Plus er med uret.
+#
 # Mekanismen fra Antikythera: fundet 1901, 30 bevarede tandhjul, i et vrag fra cirka 60 før vor tidsregning.
 # Insektet er Issus coleoptratus (Burrows og Sutton 2013).
 # Et hjul i en ring med tænder indvendigt drejer samme vej som ringen. En snekke er tit selvspærrende, men ikke altid. Derfor står der tit.
@@ -35,6 +38,26 @@ f:modul-tandhjul a f:Module ;
       f:text "Der er en undtagelse. Her har {b:ringen} tænderne på indersiden. {a:Hjulet} kører indeni, og så drejer de to samme vej. Dér, hvor de mødes, skal tænderne stadig samme vej."@da ;
       f:sources (
         [ f:claim "Sidder tænderne på indersiden af ringen, drejer de to hjul samme vej."@da ; f:title "Tandhjul" ; f:url <https://lex.dk/tandhjul> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gears-planet" ;
+      f:text "Nu kan du sætte de to regler sammen. De små hjul sidder her på faste aksler. {a:Hjulet i midten} drejer med uret. {b:De små hjul} rører det udefra og drejer mod uret. {b:Ringen} rører de små hjul med tænderne indad, så den drejer også mod uret."@da ]
+    [ f:figure "gears-planet-held" ;
+      f:text "Hvad sker der, hvis du holder ringen fast? {a:Hjulet i midten} skubber stadig til {b:de små hjul}. Hvis deres aksler er løse, ruller de hen ad ringen. Så vandrer de rundt om midten, samme vej som hjulet i midten drejer."@da ;
+      f:sources (
+        [ f:claim "Holder man ringhjulet fast, vandrer de små hjul rundt om hjulet i midten."@da ; f:title "Planetgear" ; f:url <https://lex.dk/planetgear> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gears-planet-held" ;
+      f:text "Hvorfor vandrer de samme vej? {a:Hjulet i midten} skubber på den inderste side af {b:de små hjul}. Ringen holder igen på den yderste side. Så må de rulle med. Prøv selv: Læg en lineal oven på en rund blyant, og skub til linealen."@da ]
+    [ f:figure "gears-planet-held" ;
+      f:text "De små hjul kredser om det i midten, som planeter om Solen. Derfor passer navnet planetgear. {a:Hjulet i midten} hedder solhjulet, og {b:de små} hedder planethjul. Der sidder planetgear i mange biler med automatgear."@da ;
+      f:sources (
+        [ f:claim "Et planetgear har et solhjul, planethjul og et ringhjul. Det bruges i biler med automatgear."@da ; f:title "Planetgear" ; f:url <https://lex.dk/planetgear> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gears-planet-held" ;
+      f:text "Hvad er det smarte? Tænderne sidder i hinanden hele tiden. Bilen kan holde én del fast og slippe en anden. Så drejer resten med en ny fart, og bilen har skiftet gear."@da ;
+      f:sources (
+        [ f:claim "Tandhjulene i et planetgear griber hele tiden ind i hinanden."@da ; f:title "Planetgear" ; f:url <https://lex.dk/planetgear> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Et automatgear skifter gear ved at holde nogle dele af planetgearet fast og slippe andre."@da ; f:title "Epicyclic gearing" ; f:url <https://en.wikipedia.org/wiki/Epicyclic_gearing> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "gears-rack" ;
       f:text "{b:En lige stang} med tænder hedder en tandstang. Når {a:hjulet} drejer, flytter stangen sig lige ud. Sådan bliver rundt til lige. Det sidder i mange biler, når man drejer på rattet."@da ;
@@ -75,6 +98,9 @@ f:modul-tandhjul a f:Module ;
     f:tandhjul-tandstang
     f:tandhjul-skruen
     f:tandhjul-indeni
+    f:tandhjul-planetgear
+    f:tandhjul-planetgear-fem
+    f:tandhjul-planetgear-laast
   ) .
 
 f:tandhjul-raekke-5 a f:GearTask ; f:exercises f:tandhjul ;
@@ -189,3 +215,22 @@ f:tandhjul-indeni a f:NumberTask ; f:exercises f:tandhjul ;
   f:answer 3 ;
   f:hint "Et hjul inde i ringen er undtagelsen. Hvilken vej drejer det?"@da ;
   f:because "Alle 3 rører ringen indefra. Derfor drejer de samme vej som ringen."@da .
+
+f:tandhjul-planetgear a f:NumberTask ; f:exercises f:tandhjul ;
+  f:figure "gears-planet-task" ;
+  f:prompt "Nu drejer du ringen med uret. De små hjul sidder på faste aksler. Hvor mange af de 5 dele drejer mod uret?"@da ;
+  f:answer 1 ;
+  f:hint "Begynd yderst, og gå indad. Hvilken regel gælder mellem ringen og de små hjul?"@da ;
+  f:because "De 3 små hjul drejer samme vej som ringen, for de rører den indefra. Kun hjulet i midten drejer mod uret."@da .
+
+f:tandhjul-planetgear-fem a f:NumberTask ; f:exercises f:tandhjul ;
+  f:prompt "Et planetgear har et hjul i midten, 5 små hjul på faste aksler og en ring. Hjulet i midten drejer med uret. Hvor mange af de 7 dele drejer mod uret?"@da ;
+  f:answer 6 ;
+  f:hint "Hvilken vej drejer de små hjul? Og hvilken vej tager de ringen med?"@da ;
+  f:because "De 5 små hjul drejer modsat hjulet i midten, og ringen følger de små. Det er 5 og 1, altså 6 dele."@da .
+
+f:tandhjul-planetgear-laast a f:NumberTask ; f:exercises f:tandhjul ;
+  f:prompt "Et planetgear har et hjul i midten, 3 små hjul og en ring. Du holder ringen fast. De små hjuls aksler sidder også fast. Hvor mange af de 5 dele kan dreje?"@da ;
+  f:answer 0 ;
+  f:hint "Begynd ved ringen. Kan et lille hjul dreje rundt, når ringens tænder står stille?"@da ;
+  f:because "Ringens tænder låser de små hjul, og de små hjul låser det i midten. Er akslerne løse, kan de små hjul rulle hen ad ringen i stedet."@da .
