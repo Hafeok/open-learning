@@ -334,8 +334,10 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
         ? Task.CompletedTask
         : AppendAsync(new MarkChosen(Guid.NewGuid(), Profile!, clock.GetUtcNow(), device.Id, mark.ToString()));
 
-    public Task AnswerAsync(LearningTask task, string answer) => AppendAsync(new TaskAnswered(
-        Guid.NewGuid(), Profile!, clock.GetUtcNow(), device.Id, task.Id, task.ConceptId, answer, task.IsCorrect(answer)));
+    public Task AnswerAsync(LearningTask task, string answer) => AppendAsync(task is TryTask
+        ? new AttemptCompleted(Guid.NewGuid(), Profile!, clock.GetUtcNow(), device.Id, task.Id, task.ConceptId)
+        : new TaskAnswered(
+            Guid.NewGuid(), Profile!, clock.GetUtcNow(), device.Id, task.Id, task.ConceptId, answer, task.IsCorrect(answer)));
 
     public Task ChooseGoalAsync(string concept) => AppendAsync(new GoalChosen(
         Guid.NewGuid(), Profile!, clock.GetUtcNow(), device.Id, concept));
@@ -382,7 +384,7 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
             .ThenBy(c => c, StringComparer.Ordinal)];
 
     /// <summary>
-    /// The one thing to go on with: where the child left off, and once that is mastered, what it carries. The one who comes
+    /// The one thing to go on with: where the child left off, and once that is mastered or tried, what it carries. The one who comes
     /// back should not have to look for the child's place.
     /// </summary>
     public string? Onward()
@@ -397,7 +399,7 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
         List<string> toDo = [.. ToDo()];
         return (latest is null ? [] : Graph.Carries(latest))
             .FirstOrDefault(c => toDo.Contains(c) && Progress.State(c) == ConceptState.Open)
-            ?? toDo.OrderByDescending(c => Progress.CorrectCount(c) > 0).FirstOrDefault();
+            ?? toDo.OrderByDescending(c => Progress.Laid(c) > 0).FirstOrDefault();
     }
 
     /// <summary>The concepts with a module. The others are only on the map so far.</summary>
@@ -408,7 +410,7 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
     /// have to wait for that.
     /// </summary>
     public bool CanBegin(string concept) => Graph.Foundation(concept)
-        .All(c => ModuleFor(c) is null || Progress.State(c) is ConceptState.Known or ConceptState.Mastered);
+        .All(c => ModuleFor(c) is null || Progress.State(c).IsCarrying());
 
     /// <summary>A random concept the child can go on with, for the one who wants to explore.</summary>
     public string? Surprise()

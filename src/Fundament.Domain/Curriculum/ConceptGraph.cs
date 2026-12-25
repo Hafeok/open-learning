@@ -34,6 +34,9 @@ public sealed record Concept(
     /// a combination teaches what the known makes possible, and nothing new to stand on.
     /// </summary>
     public IReadOnlyList<string> Combines { get; init; } = [];
+
+    /// <summary>Whether an answer is something the child makes, so nothing is right or wrong. It is then tried, not mastered.</summary>
+    public bool IsCreation { get; init; }
 }
 
 /// <summary>The published concepts and what each of them stands on.</summary>
@@ -132,6 +135,7 @@ public sealed class ConceptGraph
                 : null)
         {
             Combines = graph.Objects(term, "combines").Select(t => t.LocalName()!).Order(StringComparer.Ordinal).ToList(),
+            IsCreation = graph.Objects(term, "answerKind").Any(k => k.LocalName() == "answer-creation"),
         };
 
         int Order(RdfTerm about) =>

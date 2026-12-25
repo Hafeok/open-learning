@@ -42,6 +42,23 @@
     </div>
 </section>
 
+@if (tried.Count > 0)
+{
+    <section>
+        <h2 class="label">Prøvet</h2>
+        <p class="f-measure2">Her er intet rigtigt eller forkert. Barnet har selv sagt til efter hvert af de @Progress.AttemptsToTry forsøg, og ingen har rettet dem.</p>
+        <div class="f-row">
+            @foreach (Concept concept in tried)
+            {
+                <div class="app-mastered" @key="concept.Id">
+                    <ConceptNode Id="@concept.Id" Progress="progress" />
+                    <span class="f-note">@Date(progress.TriedAt(concept.Id)!.Value)</span>
+                </div>
+            }
+        </div>
+    </section>
+}
+
 <section>
     <h2 class="label">@(aim is null ? "I gang" : $"På vej mod {aim}")</h2>
     @if (started.Count == 0)
@@ -52,7 +69,7 @@
     {
         <div class="f-row" @key="concept.Id">
             <ConceptNode Id="@concept.Id" Progress="progress" />
-            <MasteryTrack Correct="progress.CorrectCount(concept.Id)" />
+            <MasteryTrack Laid="progress.Laid(concept.Id)" IsAttempts="progress.IsCountedInAttempts(concept.Id)" />
         </div>
     }
 </section>
@@ -89,6 +106,7 @@
     private (int Recorded, int All) speech;
     private List<Concept> stuck = [];
     private List<Concept> mastered = [];
+    private List<Concept> tried = [];
     private List<Concept> started = [];
 
     [Parameter, EditorRequired] public string Profile { get; set; } = "";
@@ -106,7 +124,8 @@
         speech = State.SpeechCoverage();
         stuck = Those(progress.IsStuck);
         mastered = [.. Those(c => progress.State(c) == ConceptState.Mastered).OrderByDescending(c => progress.MasteredAt(c.Id))];
-        started = Those(c => progress.CorrectCount(c) is > 0 and < Progress.CorrectToMaster);
+        tried = [.. Those(c => progress.State(c) == ConceptState.Tried).OrderByDescending(c => progress.TriedAt(c.Id))];
+        started = Those(c => progress.Laid(c) is > 0 and < Progress.CorrectToMaster);
     }
 
     private List<Concept> Those(Func<string, bool> predicate) => graph.Concepts

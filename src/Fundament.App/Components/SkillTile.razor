@@ -4,7 +4,7 @@
         aria-label="@label" aria-pressed="@(IsChosen ? "true" : "false")" @onclick="() => OnClick.InvokeAsync(Id)">
     <span class="app-skill-tile">
         <ModulePicture Module="State.ModuleFor(Id)!" />
-        @if (Status == ConceptState.Mastered)
+        @if (Status.IsDone())
         {
             <i class="app-skill-badge is-done"><Icon Name="check" /></i>
         }
@@ -17,7 +17,7 @@
             <i class="app-skill-badge is-next"><Icon Name="play" /></i>
         }
     </span>
-    @if (laid > 0 && Status != ConceptState.Mastered)
+    @if (laid > 0 && !Status.IsDone())
     {
         <span class="app-pips">
             @for (int i = 0; i < Progress.CorrectToMaster; i++)
@@ -46,10 +46,11 @@
     {
         concept = State.Graph[Id];
         isGoal = State.Progress.Goal == Id;
-        laid = State.Progress.CorrectCount(Id);
+        laid = State.Progress.Laid(Id);
         (css, string text) = Status switch
         {
             ConceptState.Mastered => ("is-mastered", "mestret"),
+            ConceptState.Tried => ("is-mastered", "prøvet"),
             ConceptState.Known => ("is-known", "kendt"),
             ConceptState.Open => ("is-open", "åben"),
             _ => ("is-later", "står på noget nyt"),

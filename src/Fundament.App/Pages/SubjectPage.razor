@@ -59,7 +59,7 @@ else if (HasProfile)
         strand = State.Graph.Concepts.Select(c => c.Strand).FirstOrDefault(s => s is not null && s.Id == OnlyStrand);
         ILookup<string, Module> modules = State.Ready
             .Where(c => c.Subject == subject && (strand is null || c.Strand == strand))
-            .OrderByDescending(c => State.Progress.CorrectCount(c.Id) > 0)
+            .OrderByDescending(c => State.Progress.Laid(c.Id) > 0)
             .ThenBy(c => State.Graph.Depth(c.Id))
             .ThenBy(c => c.Id, StringComparer.Ordinal)
             .ToLookup(c => ShelfOf(c.Id), c => State.ModuleFor(c.Id)!);
@@ -71,7 +71,7 @@ else if (HasProfile)
 
     // Nothing is locked: the second shelf only says that something else comes first.
     private string ShelfOf(string concept) =>
-        State.Progress.State(concept) is ConceptState.Known or ConceptState.Mastered ? Done
+        State.Progress.State(concept).IsCarrying() ? Done
         : State.CanBegin(concept) ? First
         : Afterwards;
 }
