@@ -1,16 +1,14 @@
 @implements IAsyncDisposable
-@inject AppState State
-@inject Device Device
+@inject IVoice Voice
 
 @* Says a text, a word or a single sound such as "/s/". Shows nothing when this device cannot say it. *@
-@if (CanSpeak)
+@if (Voice.CanSay(Text))
 {
     <button class="f-btn f-btn--round" aria-label="@Label" @onclick="SpeakAsync"><Icon Name="speaker" /></button>
 }
 
 @code {
     private DotNetObjectReference<SpeechButton>? self;
-    private bool hasSpoken;
 
     /// <summary>May mark parts with {a:...} and {b:...}.</summary>
     [Parameter, EditorRequired] public string Text { get; set; } = "";
@@ -19,37 +17,24 @@
     /// <summary>The index of the word being said, and -1 at the end. A recording does not tell.</summary>
     [Parameter] public EventCallback<int> Word { get; set; }
 
-    private Recording? Recording => State.RecordingOf(Text);
-
-    // A voice on the device would say the name of the letter, and that is not its sound.
-    private bool HasVoice => Device.Voice is not null && !Speech.IsSound(Text);
-
-    private bool CanSpeak => Recording is not null || HasVoice;
-
-    protected override void OnInitialized() => Device.VoiceFound += StateHasChanged;
+    protected override void OnInitialized() => Voice.Found += StateHasChanged;
 
     [JSInvokable]
     public Task OnWord(int index) => Word.InvokeAsync(index);
 
-    private async Task SpeakAsync()
+    private Task SpeakAsync()
     {
-        hasSpoken = true;
-        if ((Recording is { } recording && await Device.PlayAsync(recording)) || !HasVoice)
-        {
-            return;
-        }
-
         self ??= DotNetObjectReference.Create(this);
-        await Device.SpeakAsync(MarkedText.Plain(Text), self);
+        return Voice.SayAsync(Text, self);
     }
 
     public async ValueTask DisposeAsync()
     {
-        Device.VoiceFound -= StateHasChanged;
-        if (hasSpoken)
+        Voice.Found -= StateHasChanged;
+        if (self is not null)
         {
-            await Device.StopSpeakingAsync();
-            self?.Dispose();
+            await Voice.StopAsync();
+            self.Dispose();
         }
     }
 }
