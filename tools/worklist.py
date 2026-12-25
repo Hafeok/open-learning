@@ -19,7 +19,6 @@ F = rdflib.Namespace("https://example.org/fundament#")
 # What the app must be able to do before the content that needs it can be written.
 PLATFORM = {
     "P1": ("Prøvet", "App'en tæller *prøvet* efter 5 færdige forsøg (beslutning 29), og emner uden facit kan mærkes i alle fag"),
-    "P2": ("Belæg i en tekst", "En svarform, hvor barnet peger på den linje, der viser svaret"),
     "P3": ("Stemmer til fremmedsprog", "Oplæsning på engelsk, tysk og fransk. Den danske stemme kan kun dansk"),
 }
 
@@ -46,12 +45,12 @@ PACKAGES = {
     "B5": ("Celler og gener", [], "mikroskop celle celledeling dna gener mutation koensceller immunforsvar"),
     "B6": ("Sanser, følelser og hukommelse", [], "sanser dyrs-sanser dyreadfaerd grundsmage synsbedrag opmaerksomhed grundfoelelser foelelser-i-kroppen styre-foelelser huske-leg oevelse andres-blik"),
     "B7": ("Løkker, koder, køkken og værksted", [], "loekke variabel-i-kode hemmelige-koder opskrift skaere-sikkert flette maerke-materialer papir-konstruktion sikker-vaerksted"),
-    "B8": ("Forstå en historie", ["P1", "P2"], "lytte begrunde argument genfortaelle hvad-foeler-personen hvad-vil-personen historiens-problem regne-det-ud virkelig-eller-opdigtet laese-med-forstaaelse laese-mellem-linjerne fortaeller synsvinkel fortaelling-opbygning"),
+    "B8": ("Forstå en historie", ["P1"], "lytte begrunde argument genfortaelle hvad-foeler-personen hvad-vil-personen historiens-problem regne-det-ud virkelig-eller-opdigtet laese-med-forstaaelse laese-mellem-linjerne fortaeller synsvinkel fortaelling-opbygning"),
     "B9": ("Bolde, balance og vand", ["P1"], "balancere kaste-gribe loebe-hoppe rulle-klatre drible sparke aflevere frit-rum taktik vandtilvaenning flyde-synke svoemme"),
     "B10": ("Billeder og lyd", ["P1"], "streger farver collage modellere se-billede lyd puls hoej-dyb kraftig-svag instrumenter"),
     "B11": ("Fair, regler og store spørgsmål", ["P1"], "store-spoergsmaal virkeligt-eller-ej liv-og-doed godt-og-ondt retfaerdigt regler-og-love lege-regler boerns-rettigheder faellesskaber hjaelpere bytte"),
     "C1": ("Arv og evolution", [], "arvegang gener-og-evolution antibiotika-resistens"),
-    "C2": ("Skrive og undersøge kilder", ["P1", "P2"], "samtale bestemme-sammen fortaelle afsender-og-modtager afsnit finde-oplysninger soege-information kildekritik ord-der-binder-tekst skrive-en-saetning beskrive skrive-til-en-laeser fagtekst rette-sin-egen-tekst skrive-en-historie"),
+    "C2": ("Skrive og undersøge kilder", ["P1"], "samtale bestemme-sammen fortaelle afsender-og-modtager afsnit finde-oplysninger soege-information kildekritik ord-der-binder-tekst skrive-en-saetning beskrive skrive-til-en-laeser fagtekst rette-sin-egen-tekst skrive-en-historie"),
     "C3": ("Engelsk", ["P1", "P3"], "en-ord-omkring-mig en-tal-og-farver en-hilse en-hoeflig en-sange en-om-mig en-ordstilling en-spoerge en-nutid en-spoergsmaal-do en-samtale"),
     "C4": ("Fransk, tysk og sang", ["P1", "P3"], "fr-kendte-ord fr-hilse fr-lyde ty-ligner-dansk ty-hilse ty-lyde synge-sammen"),
 }
@@ -152,7 +151,8 @@ write("```mermaid\nflowchart LR")
 for wave, title in WAVES.items():
     count = sum(1 for c in left if home[c][0] == wave)
     write(f'  {wave}["{title}<br/>{count} emner"]')
-write('  P["Platform: P1, P2, P3"]\n  V(("1.0"))\n  A --> B --> C --> V\n  P --> B\n  P --> C\n```\n')
+write(f'  P["Platform: {", ".join(PLATFORM)}"]')
+write('  V(("1.0"))\n  A --> B --> C --> V\n  P --> B\n  P --> C\n```\n')
 write("## Hvad 1.0 er\n")
 write("Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 70). Alt under det i grafen følger med.\n")
 write("| Regel | Hvorfor | Mangler |\n|---|---|---|")

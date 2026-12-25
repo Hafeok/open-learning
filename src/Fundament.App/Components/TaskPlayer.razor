@@ -45,7 +45,7 @@ else if (showMastery)
 else
 {
     string? figure = State.FigureMarkup(task.Figure);
-    <main class="@(task is GridTask or MirrorTask ? "is-grid" : figure is null ? "is-single" : "is-step")" @key="(task.Id, attempt)">
+    <main class="@(task is GridTask or MirrorTask ? "is-grid" : task is EvidenceTask ? "is-passage" : figure is null ? "is-single" : "is-step")" @key="(task.Id, attempt)">
         @if (figure is not null)
         {
             <div class="app-figure">@((MarkupString)figure)</div>
@@ -57,6 +57,10 @@ else
         @if (task is MirrorTask mirror)
         {
             <MirrorAnswer Board="mirror.Board" Initial="@previous" Disabled="@(correct is not null)" IsSolved="@(correct == true)" AnswerChanged="a => answer = a" />
+        }
+        @if (task is EvidenceTask evidence)
+        {
+            <EvidenceAnswer Task="evidence" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
         }
         <div class="f-stack">
             <ReadAloud Text="@task.Prompt" />

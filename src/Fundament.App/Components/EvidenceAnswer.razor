@@ -1,0 +1,49 @@
+@* The text itself is the answer: the child points at the lines that show it. *@
+<div class="app-passage" role="group" aria-label="Teksten">
+    @foreach ((int index, string line) in Task.Passage.Lines.Index())
+    {
+        <div class="app-passageline">
+            @if (!Task.Passage.ReadAlone)
+            {
+                <SpeechButton Text="@line" Label="@($"Læs linje {index + 1} op")" />
+            }
+            <button class="read-medium" disabled="@Disabled" aria-pressed="@(chosen.Contains(line) ? "true" : "false")" @onclick="() => PointAsync(line)">@line</button>
+        </div>
+    }
+    @if (Task.Evidence.Count > 1)
+    {
+        <p class="label" aria-live="polite">@chosen.Count af @Task.Evidence.Count linjer</p>
+    }
+</div>
+
+@code {
+    // In the order they were pointed at.
+    private List<string> chosen = [];
+
+    [Parameter, EditorRequired] public EvidenceTask Task { get; set; } = null!;
+
+    /// <summary>An answer the child gave before, to be put right.</summary>
+    [Parameter] public string? Initial { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>The answer when the child has pointed at as many lines as the task asks for, otherwise null.</summary>
+    [Parameter] public EventCallback<string?> AnswerChanged { get; set; }
+
+    protected override void OnInitialized() => chosen = [.. Task.Read(Initial) ?? []];
+
+    private Task PointAsync(string line)
+    {
+        if (!chosen.Remove(line))
+        {
+            // One line too many moves the newest mark, so a child who changes their mind just points again.
+            if (chosen.Count == Task.Evidence.Count)
+            {
+                chosen.RemoveAt(chosen.Count - 1);
+            }
+
+            chosen.Add(line);
+        }
+
+        return AnswerChanged.InvokeAsync(chosen.Count == Task.Evidence.Count ? Task.Format(chosen) : null);
+    }
+}
