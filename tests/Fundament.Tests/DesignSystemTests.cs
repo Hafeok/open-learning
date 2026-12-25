@@ -17,7 +17,7 @@ public sealed partial class DesignSystemTests
     {
         // The forms are shown through TaskAnswer, and the tiles are a part of the answers that use them.
         IEnumerable<string> names = Repository.Components("Fundament.Design").Select(f => Path.GetFileNameWithoutExtension(f));
-        Assert.Empty(names.Except(["TileSlots"]).Where(n => !$"{Page}{TaskAnswer}".Contains($"<{n}", StringComparison.Ordinal)));
+        Assert.All(names.Except(["TileSlots"]), n => Assert.Contains($"<{n} ", $"{Page}{TaskAnswer}".Replace(Environment.NewLine, " "), StringComparison.Ordinal));
     }
 
     [Fact]
@@ -54,7 +54,7 @@ public sealed partial class DesignSystemTests
         string css = Tokens + File.ReadAllText(Path.Combine(Design, "wwwroot", "components.css")) + File.ReadAllText(Path.Combine(App, "wwwroot", "app.css"));
         string markup = string.Concat(Repository.Components("Fundament.Design").Concat(Repository.Components("Fundament.App")).Select(File.ReadAllText));
         HashSet<string> set = [.. Set().Matches(css + markup).Select(m => m.Groups["name"].Value)];
-        Assert.Empty(Used().Matches(css).Select(m => m.Groups["name"].Value).Distinct().Where(n => !set.Contains(n)));
+        Assert.Empty(Used().Matches(css).Select(m => m.Groups["name"].Value).Except(set));
     }
 
     [GeneratedRegex("Name == \"(?<name>[^\"]+)\"")]
