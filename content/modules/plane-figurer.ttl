@@ -1,0 +1,211 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: sider er talt i de punkter, figurerne er tegnet af. Kvadrat og rektangel er regnet efter med hjørnernes koordinater.
+# Trekanterne, kvadraterne og diagonalerne er talt af et særskilt script, der prøver alle muligheder.
+# En trekant af pinde er stiv, fordi tre længder kun giver én trekant: https://en.wikipedia.org/wiki/Structural_rigidity
+# To storcirkler på en kugle mødes to steder: https://en.wikipedia.org/wiki/Spherical_lune
+# At en cirkel er lige bred på alle leder, så dækslet ikke kan falde i: https://en.wikipedia.org/wiki/Manhole_cover
+# Emnet kræver Tælle, for figurerne kendes på antallet af sider. Kilderne er fundet med en søgning og ikke åbnet.
+
+f:modul-plane-figurer a f:Module ;
+  f:teaches f:plane-figurer ;
+  f:question "Hvorfor findes der ingen figur med kun to lige sider?"@da ;
+  f:steps (
+    [ f:figure "plane-closed" ;
+      f:text "Tegn en streg på et stykke papir. Kommer den {a:tilbage til sin start}, har du lavet en figur. Stregen må ikke krydse sig selv. Figuren er lukket, så der er noget indeni og noget udenfor. En plan figur ligger fladt som på papiret."@da ]
+    [ f:figure "plane-side-corner" ;
+      f:text "En lige kant hedder {a:en side}. Dér, hvor to sider mødes, er der {b:et hjørne}. Denne figur har 4 sider og 4 hjørner. Derfor hedder den en firkant."@da ]
+    [ f:figure "plane-triangles" ;
+      f:text "Her er fire {a:trekanter}. De ligner ikke hinanden, men de har alle 3 sider. Det er antallet, der tæller. Det betyder ikke noget, hvor stor figuren er, eller hvordan den vender."@da ]
+    [ f:figure "plane-walk" ;
+      f:text "Har en figur med kun lige sider altid lige mange sider og hjørner? Gå rundt langs kanten og se. Når {a:en side} slutter, kommer der {b:ét hjørne}, og så begynder den næste side. De skiftes hele vejen rundt. Derfor er der lige mange."@da ]
+    [ f:figure "plane-two-sides" ;
+      f:text "Kan man nøjes med to sider? Begynd i {b:et hjørne}, og tegn {a:to lige streger}. De kommer længere og længere fra hinanden. En lige streg drejer aldrig, så de mødes ikke igen. Der skal en tredje streg til, og derfor er trekanten den mindste."@da ]
+    [ f:figure "plane-globe" ;
+      f:text "På en kugle er det anderledes. Gå lige ud fra Nordpolen ad to veje, og drej aldrig til siden. Vejene mødes igen ved {b:Sydpolen}. Her findes der altså {a:en figur med to sider}. Den ligner skallen på et stykke appelsin."@da ]
+    [ f:figure "plane-turned" ;
+      f:text "Drej et {a:kvadrat}, så det står på et hjørne. Er det stadig et kvadrat? Ja. Siderne og hjørnerne er de samme som før. Det er kun dig, der ser det fra en anden side."@da ]
+    [ f:figure "plane-square-rect" ;
+      f:text "Nogle firkanter har fire hjørner som på et ark papir. De hedder {b:rektangler}. Er alle fire sider også lige lange, hedder figuren {a:et kvadrat}."@da ]
+    [ f:figure "plane-family" ;
+      f:text "Et kvadrat er også et rektangel. {b:Rektanglets} regel siger kun noget om hjørnerne. Den regel følger {a:kvadratet} også. Alle kvadrater er rektangler, men ikke omvendt. Alle hunde er jo også dyr, men ikke alle dyr er hunde."@da ]
+    [ f:figure "plane-circle" ;
+      f:text "{a:En cirkel} har ingen lige sider og ingen hjørner. Den har en anden regel. Alle steder på kanten er {b:lige langt fra midten}. Prøv med et søm, en snor og en blyant. Så kommer cirklen af sig selv."@da ]
+    [ f:figure "plane-rounder" ;
+      f:text "Hvor mange sider kan en figur have? Så mange, du vil. Med 24 sider ligner den en cirkel. Men zoom ind, og siderne er stadig lige. Lige sider bliver aldrig helt til en cirkel, uanset hvor mange der er."@da ]
+    [ f:figure "plane-star" ;
+      f:text "Et hjørne kan også gå indad. Stjernen har {a:5 hjørner, der stikker ud}, og {b:5, der går ind}. Så har den 10 hjørner og 10 sider. Den er en tikant."@da ]
+    [ f:figure "plane-not-polygon" ;
+      f:text "Figurer med kun lige sider hedder mangekanter, eller polygoner. De her er ikke mangekanter. De har alle {b:en rund kant}. En halv cirkel har 2 hjørner, men kun 1 lige side. Reglen om lige mange gælder kun for mangekanter."@da ]
+    [ f:figure "plane-zoom" ;
+      f:text "Kan man tegne en helt rigtig trekant? Nej. {a:Zoomer du ind}, er stregen bred, og hjørnet er lidt rundt. Den perfekte trekant, med sider uden bredde, findes kun i tanken. Tegningen hjælper dig med at tænke på den."@da ]
+    [ f:figure "plane-stiff" ;
+      f:text "Saml pinde med snor i hjørnerne. {b:Firkanten} kan trykkes skæv, og siderne er stadig lige lange. {a:Trekanten} giver sig ikke. Tre bestemte pinde kan nemlig kun blive til én trekant. Derfor er den stiv."@da ]
+    [ f:figure "plane-one-tri" ;
+      f:text "Hvorfor kun én? Læg den ene pind på bordet. De to andre svinger i hver sin ende, så spidserne tegner {a:to} {b:cirkler}. De mødes kun ét sted over pinden og ét sted under. Trekanten under er den samme, bare vendt om."@da ]
+    [ f:figure "plane-crane" ;
+      f:text "Kig efter {a:trekanter} i kraner, broer og tage. Bygger man en firkant, sætter man tit en skrå pind i. Så er der to trekanter, og nu holder den sin form."@da ]
+    [ f:figure "plane-lid" ;
+      f:text "Hvorfor er dæksler i vejen tit runde? Dækslet er lidt større end hullet, så det hviler på kanten. Et firkantet kan alligevel falde i. Hullet er nemlig bredere {b:fra hjørne til hjørne} end {a:langs siden}. En cirkel er lige bred på alle leder, altså altid for bred til hullet."@da ]
+  ) ;
+  f:tasks (
+    f:plane-figurer-syv
+    f:plane-figurer-ord
+    f:plane-figurer-sorter-kanter
+    f:plane-figurer-hus
+    f:plane-figurer-mangekant
+    f:plane-figurer-klip
+    f:plane-figurer-kvadrat
+    f:plane-figurer-orden
+    f:plane-figurer-klip-fire
+    f:plane-figurer-stjerne
+    f:plane-figurer-pinde
+    f:plane-figurer-laengste-side
+    f:plane-figurer-fra-hjoerne-til-hjoerne
+    f:plane-figurer-gemte-trekanter
+    f:plane-figurer-stiv-sekskant
+    f:plane-figurer-gemte-kvadrater
+  ) .
+
+f:plane-figurer-syv a f:NumberTask ; f:exercises f:plane-figurer ;
+  f:figure "plane-task-seven" ;
+  f:prompt "Hvor mange hjørner har figuren?"@da ;
+  f:answer 7 ;
+  f:hint "Sæt en finger på det hjørne, du begynder ved. Så ved du, hvornår du er rundt."@da ;
+  f:because "Der er 7 hjørner og 7 sider. Figuren er en syvkant."@da .
+
+f:plane-figurer-ord a f:MatchWordsTask ; f:exercises f:plane-figurer ;
+  f:prompt "Læg hvert ord ved den figur, det passer til."@da ;
+  f:pictures (
+    [ f:word "trekant" ; f:figure "plane-pic-tri" ]
+    [ f:word "firkant" ; f:figure "plane-pic-quad" ]
+    [ f:word "femkant" ; f:figure "plane-pic-pent" ]
+    [ f:word "sekskant" ; f:figure "plane-pic-hex" ]
+    [ f:word "cirkel" ; f:figure "plane-pic-circle" ]
+  ) ;
+  f:distractors ( "ottekant" ) ;
+  f:hint "Tæl siderne på en figur. Det tal står først i ordet."@da ;
+  f:because "Tallet i navnet er antallet af sider. Cirklen har ingen, og derfor er der ikke noget tal i dens navn."@da .
+
+f:plane-figurer-sorter-kanter a f:SortTask ; f:exercises f:plane-figurer ;
+  f:prompt "Hvor mange sider har hver figur? Læg dem i den rigtige bunke."@da ;
+  f:groups (
+    [ f:label "Trekant"@da ; f:cards ( f:form-skaev-trekant f:form-spids-trekant f:form-flad-trekant ) ]
+    [ f:label "Firkant"@da ; f:cards ( f:form-drage f:form-pilespids ) ]
+    [ f:label "Femkant"@da ; f:cards ( f:form-femkant-hus f:form-femkant-hak ) ]
+  ) ;
+  f:hint "Gå rundt langs kanten, og tæl hjørnerne. Et hjørne, der går indad, tæller også."@da ;
+  f:because "Kun antallet betyder noget. Figur 5 har et hjørne, der går indad, og er stadig en firkant."@da .
+
+f:plane-figurer-hus a f:NumberTask ; f:exercises f:plane-figurer ;
+  f:figure "plane-task-house" ;
+  f:prompt "En trekant og en firkant deler én side. Hvor mange sider har hele figuren udenom?"@da ;
+  f:answer 5 ;
+  f:hint "Gå kun rundt langs den yderste kant. Den side, de deler, ligger indeni."@da ;
+  f:because "Udenom er der 5 sider. Den delte side er ikke en kant mere."@da .
+
+f:plane-figurer-mangekant a f:SortTask ; f:exercises f:plane-figurer ;
+  f:prompt "Hvilke figurer er mangekanter? En mangekant er lukket og har kun lige sider."@da ;
+  f:groups (
+    [ f:label "Mangekant"@da ; f:cards ( f:mangek-l f:mangek-8 f:mangek-tri ) ]
+    [ f:label "Ikke en mangekant"@da ; f:cards ( f:mangek-halv f:mangek-aaben f:mangek-aeg ) ]
+  ) ;
+  f:hint "Se efter to ting: Er der et hul i kanten? Er noget af den rundt?"@da ;
+  f:because "Figur 2 og 6 har en rund kant. Figur 3 er ikke lukket. De andre følger begge regler, også trekanten."@da .
+
+f:plane-figurer-klip a f:NumberTask ; f:exercises f:plane-figurer ;
+  f:figure "plane-task-cut" ;
+  f:prompt "Du klipper langs den stiplede linje, så ét hjørne falder af. Hvor mange hjørner har den store del?"@da ;
+  f:answer 5 ;
+  f:hint "Ét hjørne forsvinder. Hvad laver saksen på hver af de to sider, den går igennem?"@da ;
+  f:because "Ét hjørne er væk, men saksen lavede to nye. Så der er 5."@da .
+
+f:plane-figurer-kvadrat a f:SortTask ; f:exercises f:plane-figurer ;
+  f:prompt "Hvilke er kvadrater, hvilke er kun rektangler, og hvilke er ingen af delene?"@da ;
+  f:groups (
+    [ f:label "Kvadrat"@da ; f:cards ( f:firk-kva-stor f:firk-kva-spids ) ]
+    [ f:label "Rektangel, men ikke kvadrat"@da ; f:cards ( f:firk-ret-skaev f:firk-ret-smal ) ]
+    [ f:label "Ingen af delene"@da ; f:cards ( f:firk-rombe f:firk-paral f:firk-trapez ) ]
+  ) ;
+  f:hint "Drej hovedet. Passer et hjørne af et ark papir ned i alle fire hjørner? Se så på siderne."@da ;
+  f:because "Figur 4 er et kvadrat på spidsen. Figur 3 har fire lige lange sider, men hjørnerne passer ikke til papiret."@da .
+
+f:plane-figurer-orden a f:OrderTask ; f:exercises f:plane-figurer ;
+  f:prompt "Læg figurerne i orden. Den med færrest hjørner skal ligge først."@da ;
+  f:order ( "cirkel"@da "trekant"@da "rektangel"@da "femkant"@da "sekskant"@da ) ;
+  f:hint "Et rektangel har ikke noget tal i navnet. Hvor mange hjørner er der på et ark papir?"@da ;
+  f:because "Cirklen har 0. Så kommer 3, 4, 5 og 6. Et rektangel er en firkant."@da .
+
+f:plane-figurer-klip-fire a f:NumberTask ; f:exercises f:plane-figurer ;
+  f:prompt "Du klipper hvert af de fire hjørner af et kvadrat med ét lige klip. Klippene rører ikke hinanden. Hvor mange sider har figuren nu?"@da ;
+  f:answer 8 ;
+  f:hint "De fire gamle sider er der stadig, bare kortere. Hvad har hvert klip lavet?"@da ;
+  f:because "De 4 gamle sider er tilbage, og hvert klip gav en ny. Det er en ottekant."@da .
+
+f:plane-figurer-stjerne a f:NumberTask ; f:exercises f:plane-figurer ;
+  f:figure "plane-task-star6" ;
+  f:prompt "Hvor mange sider har stjernen med seks takker?"@da ;
+  f:answer 12 ;
+  f:hint "Hver tak har to sider."@da ;
+  f:because "Der er 6 hjørner, der stikker ud, og 6, der går ind. Så er der 12 hjørner og 12 sider."@da .
+
+f:plane-figurer-pinde a f:NumberTask ; f:exercises f:plane-figurer ;
+  f:prompt "Du lægger en trekant og en firkant af pinde. Hver side er én pind. De to figurer deler én pind. Hvor mange pinde bruger du i alt?"@da ;
+  f:answer 6 ;
+  f:hint "Læg trekanten først. Hvor mange pinde mangler firkanten så?"@da ;
+  f:because "Trekanten bruger 3. Firkanten har allerede én og mangler 3 mere."@da .
+
+f:plane-figurer-laengste-side a f:NumberTask ; f:exercises f:plane-figurer ;
+  f:prompt "Du lægger en trekant af hele tændstikker. To af siderne er 3 tændstikker lange. Hvor mange tændstikker kan den sidste side højst være?"@da ;
+  f:answer 5 ;
+  f:hint "Læg de to sider ud på én lige linje. Hvor langt når de? Er der så noget indeni?"@da ;
+  f:because "Med 6 ligger alt på én linje, og der er ikke noget indeni. Med 5 kan de to sider lige netop rejse sig."@da .
+
+f:plane-figurer-fra-hjoerne-til-hjoerne a f:NumberTask ; f:exercises f:plane-figurer ;
+  f:figure "plane-task-diag" ;
+  f:prompt "Tegn en streg mellem to hjørner, der ikke er naboer. Hvor mange forskellige streger kan du tegne i en femkant?"@da ;
+  f:answer 5 ;
+  f:hint "Fra hvert hjørne kan du tegne til to andre. Men den samme streg må ikke tælles fra begge ender."@da ;
+  f:because "Der er 5, og sammen bliver de til en stjerne inde i femkanten."@da .
+
+f:plane-figurer-gemte-trekanter a f:NumberTask ; f:exercises f:plane-figurer ;
+  f:figure "plane-task-tri6" ;
+  f:prompt "Hvor mange trekanter kan du finde? De må gerne ligge oven i hinanden."@da ;
+  f:answer 6 ;
+  f:hint "Tæl først de smalle. Tæl så dem, der er lavet af to ved siden af hinanden. Er der flere?"@da ;
+  f:because "3 smalle, 2 lavet af to smalle og 1 stor. Hver trekant bruger to af de 4 streger fra spidsen."@da .
+
+f:plane-figurer-stiv-sekskant a f:NumberTask ; f:exercises f:plane-figurer ;
+  f:figure "plane-task-stiff6" ;
+  f:prompt "Sekskanten af pinde kan trykkes skæv. Du sætter pinde på tværs mellem hjørnerne, til den kun består af trekanter. Pindene må ikke krydse hinanden. Hvor mange ekstra pinde skal du mindst bruge?"@da ;
+  f:answer 3 ;
+  f:hint "Begynd i ét hjørne, og sæt pinde til de hjørner, der ikke er naboer."@da ;
+  f:because "Fra ét hjørne kan du nå 3 andre. Så er der 4 trekanter, og en trekant giver sig ikke."@da .
+
+f:plane-figurer-gemte-kvadrater a f:NumberTask ; f:exercises f:plane-figurer ;
+  f:figure "plane-task-sq9" ;
+  f:prompt "Hvor mange kvadrater er der på tegningen? Der er flere end 9."@da ;
+  f:answer 14 ;
+  f:hint "Et kvadrat kan være 1, 2 eller 3 felter bredt. Tæl én størrelse ad gangen."@da ;
+  f:because "9 små, 4 på to felters bredde og 1 stort. Det er 14."@da .
+
+f:form-skaev-trekant a f:Card ; f:label "figur 1"@da ; f:figure "plane-card-skaev-trekant" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
+f:form-spids-trekant a f:Card ; f:label "figur 4"@da ; f:figure "plane-card-spids-trekant" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
+f:form-flad-trekant a f:Card ; f:label "figur 6"@da ; f:figure "plane-card-flad-trekant" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
+f:form-drage a f:Card ; f:label "figur 2"@da ; f:figure "plane-card-drage" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
+f:form-pilespids a f:Card ; f:label "figur 5"@da ; f:figure "plane-card-pilespids" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
+f:form-femkant-hus a f:Card ; f:label "figur 3"@da ; f:figure "plane-card-femkant-hus" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
+f:form-femkant-hak a f:Card ; f:label "figur 7"@da ; f:figure "plane-card-femkant-hak" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
+f:mangek-l a f:Card ; f:label "figur 1"@da ; f:figure "plane-card-poly-l" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
+f:mangek-8 a f:Card ; f:label "figur 4"@da ; f:figure "plane-card-poly-8" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
+f:mangek-tri a f:Card ; f:label "figur 5"@da ; f:figure "plane-card-poly-tri" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
+f:mangek-halv a f:Card ; f:label "figur 2"@da ; f:figure "plane-card-half" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
+f:mangek-aaben a f:Card ; f:label "figur 3"@da ; f:figure "plane-card-open" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
+f:mangek-aeg a f:Card ; f:label "figur 6"@da ; f:figure "plane-card-egg" ; f:source <https://en.wikipedia.org/wiki/Polygon> .
+f:firk-kva-stor a f:Card ; f:label "figur 1"@da ; f:figure "plane-card-kva-stor" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
+f:firk-kva-spids a f:Card ; f:label "figur 4"@da ; f:figure "plane-card-kva-spids" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
+f:firk-ret-skaev a f:Card ; f:label "figur 2"@da ; f:figure "plane-card-ret-skaev" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
+f:firk-ret-smal a f:Card ; f:label "figur 6"@da ; f:figure "plane-card-ret-smal" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
+f:firk-rombe a f:Card ; f:label "figur 3"@da ; f:figure "plane-card-rombe" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
+f:firk-paral a f:Card ; f:label "figur 5"@da ; f:figure "plane-card-paral" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .
+f:firk-trapez a f:Card ; f:label "figur 7"@da ; f:figure "plane-card-trapez" ; f:source <https://en.wikipedia.org/wiki/Quadrilateral> .

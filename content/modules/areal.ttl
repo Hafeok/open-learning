@@ -1,0 +1,192 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: figurernes areal er regnet ud af hjørnernes koordinater med et script (snørebåndsformlen). Tern i søen er talt af et script, der prøver hvert tern.
+# Største og mindste, og hvor mange rektangler der er, er fundet ved at prøve alle med hele sider.
+# En fodboldbane til landskampe er 105 gange 68 meter: https://en.wikipedia.org/wiki/Football_pitch
+# Cirklen giver mest areal for kanten: https://en.wikipedia.org/wiki/Isoperimetric_inequality
+# Kilderne er fundet med en søgning eller kendt i forvejen. Siderne er ikke åbnet.
+
+f:modul-areal a f:Module ;
+  f:teaches f:areal ;
+  f:question "Kan to haver med lige langt hegn være forskellige i størrelse?"@da ;
+  f:steps (
+    [ f:figure "area-fences" ;
+      f:text "Her er to haver med lige langt hegn. Er der så lige meget plads? Tæl felterne. {a:Den lange} har 5, og {b:den anden} har 9. Kanten og pladsen er to forskellige ting."@da ]
+    [ f:figure "area-cover" ;
+      f:text "Hvor meget en figur fylder på fladen, hedder dens areal. Man måler det ved at lægge {a:ens tern} på. De må ikke ligge oven i hinanden, og der må ikke være huller. Så tæller man."@da ]
+    [ f:figure "area-shapes" ;
+      f:text "Hvorfor lige tern? {b:Runde plader} kan ikke bruges, for der bliver huller. Trekanter kan godt dække det hele. Men {a:tern} ligger i lige rækker, og det gør dem lette at tælle. Så er tern en aftale, fordi det er nemmest."@da ]
+    [ f:figure "area-unit" ;
+      f:text "Ternene skal også have en aftalt størrelse. {a:Et tern}, der er 1 centimeter på hver led, hedder en kvadratcentimeter. Man skriver cm². Det lille 2-tal siger, at der er to retninger: hen og op."@da ]
+    [ f:figure "area-rows" ;
+      f:text "Man behøver ikke tælle dem alle. {b:Hver række} har 5 tern, og der er {a:3 rækker}. 3 gange 5 er 15. Den ene side er antallet i en række, og den anden er antallet af rækker. Derfor kan man gange siderne i et rektangel."@da ]
+    [ f:figure "area-turned" ;
+      f:text "Drej det. Nu er der {b:5 rækker med 3}. 5 gange 3 er også 15. Der er ikke kommet flere tern af at dreje det. Så det er lige meget, hvilken side du begynder med."@da ]
+    [ f:figure "area-ruler" ;
+      f:text "Du behøver slet ikke tegne ternene. Mål siderne med en lineal. Er de 6 og 4 centimeter, er der plads til 4 rækker med 6. Arealet er {a:24 kvadratcentimeter}. Lineal og gange gør hele arbejdet."@da ]
+    [ f:figure "area-two-units" ;
+      f:text "5 centimeter og 5 kvadratcentimeter er ikke det samme. {b:Den ene} er en længde, som en snor. {a:Den anden} er en flade, som et stykke papir. Du kan ikke lægge dem sammen, ligesom du ikke kan lægge meter og sekunder sammen."@da ]
+    [ f:figure "area-l" ;
+      f:text "Er figuren ikke et rektangel, så del den i {a:to} {b:rektangler}, og læg arealerne sammen. 12 plus 6 er 18. Du kan også dele den på den anden led. Så er det 6 plus 12. Svaret er det samme, for figuren er den samme."@da ]
+    [ f:figure "area-half" ;
+      f:text "Et hjørne som på et ark papir hedder en ret vinkel. En trekant med sådan et hjørne er {a:det halve} af et rektangel. Drej den ene halvdel en halv omgang, så dækker den den anden. Rektanglet har 15 tern, så trekanten har 7 og et halvt. Du må gerne samle stumperne."@da ]
+    [ f:figure "area-halves" ;
+      f:text "Siderne behøver ikke være hele tal. Her er 2 og en halv række med 4. Der er {a:8 hele} og {b:4 halve}. De 4 halve er 2 hele, så arealet er 10. Rækkerne virker stadig."@da ]
+    [ f:figure "area-quarter" ;
+      f:text "Hvad nu, hvis begge sider er 2 og en halv? Der er {a:4 hele} og {b:4 halve}. I hjørnet er der ét, der er halvt på begge leder. Det er kun en fjerdedel. Tilsammen er det 6 og en fjerdedel."@da ]
+    [ f:figure "area-twelve-fence" ;
+      f:text "Tilbage til haverne. Alle tre har 12 meter hegn, men arealet er 5, 8 og 9. {a:Kvadratet} har mest plads af alle rektangler med det samme hegn. Men hvorfor?"@da ]
+    [ f:figure "area-why-square" ;
+      f:text "Gør {a:kvadratet} smallere, men behold hegnet. Du tager den nederste række på 3 felter væk. Til gengæld bliver haven 1 længere. {b:Den nye kant} har kun 2 felter, for der er taget en række væk. Du mister altid mere, end du får."@da ]
+    [ f:figure "area-twelve-tiles" ;
+      f:text "Det går også den anden vej. Alle tre rektangler har 12 tern. {b:Det lange} har 26 ternsider udenom, men {a:det næsten kvadratiske} har kun 14. Når to tern ligger side om side, gemmer de en side for hinanden. I det lange er der færrest gemte."@da ]
+    [ f:figure "area-twelve-tiles" ;
+      f:text "Hvilken form har den korteste kant af alle? Det har {b:en cirkel} med lige så meget plads. At ingen form er bedre, kræver matematik på et højt niveau at bevise. En rund have med 12 meter hegn har over 11 kvadratmeter. Det er mere end kvadratets 9."@da ]
+    [ f:figure "area-lake" ;
+      f:text "Hvor stor er søen? Der er {a:7 tern} helt inde i den. {b:Søen} rører ved 27, så arealet er et sted imellem. Med mindre tern fylder dem, som kanten går igennem, ikke så meget. Så kommer de to tal tættere på hinanden, selv for et helt land."@da ]
+    [ f:figure "area-square-metre" ;
+      f:text "En kvadratmeter er 1 meter på hver led. Hvor mange kvadratcentimeter er det? Ikke 100, men 100 rækker med 100. 100 hundreder er 10.000. De små tern skal fylde i begge retninger."@da ]
+    [ f:figure "area-field" ;
+      f:text "Marker og skove måler man i hektar. En hektar er 100 gange 100 meter. Den er 10.000 kvadratmeter. {a:En stor fodboldbane} er cirka 7000 kvadratmeter, så den er mindre. En kvadratkilometer, som man måler lande i, er 1000 meter på hver led."@da ]
+  ) ;
+  f:tasks (
+    f:areal-rektangel
+    f:areal-tolv-tern
+    f:areal-uden-tern
+    f:areal-find-siden
+    f:areal-u-figur
+    f:areal-rammen
+    f:areal-l-figur
+    f:areal-orden
+    f:areal-trekant
+    f:areal-hus
+    f:areal-hegn
+    f:areal-stoerste-have
+    f:areal-mindste-have
+    f:areal-hvor-mange-rektangler
+    f:areal-fliser
+    f:areal-hektar
+  ) .
+
+f:areal-rektangel a f:NumberTask ; f:exercises f:areal ;
+  f:figure "area-task-rect" ;
+  f:prompt "Hvor mange tern er der?"@da ;
+  f:answer 28 ;
+  f:hint "Hvor mange er der i én række? Hvor mange rækker er der?"@da ;
+  f:because "4 rækker med 7 er 28."@da .
+
+f:areal-tolv-tern a f:SortTask ; f:exercises f:areal ;
+  f:prompt "Hvilke rektangler har arealet 12?"@da ;
+  f:groups (
+    [ f:label "Lige så stort"@da ; f:cards ( f:areal-2x6 f:areal-3x4 f:areal-1x12 ) ]
+    [ f:label "Større"@da ; f:cards ( f:areal-3x5 f:areal-4x4 ) ]
+    [ f:label "Mindre"@da ; f:cards ( f:areal-2x5 f:areal-1x11 ) ]
+  ) ;
+  f:hint "Tæl én række, og gang med antallet af rækker."@da ;
+  f:because "2 gange 6, 3 gange 4 og 1 gange 12 er alle 12. De ser meget forskellige ud."@da .
+
+f:areal-uden-tern a f:NumberTask ; f:exercises f:areal ;
+  f:prompt "Et rektangel er 9 cm langt og 6 cm bredt. Hvor mange kvadratcentimeter er arealet?"@da ;
+  f:answer 54 ;
+  f:hint "Forestil dig 1 cm brede rækker. Hvor mange tern er der i en række på 9 cm?"@da ;
+  f:because "Der er plads til 6 rækker med 9. 6 gange 9 er 54."@da .
+
+f:areal-find-siden a f:NumberTask ; f:exercises f:areal ;
+  f:prompt "Et rektangel har arealet 24 cm². Den ene side er 6 cm. Hvor mange centimeter er den anden?"@da ;
+  f:answer 4 ;
+  f:hint "Hver række har 6 tern. Hvor mange rækker skal der til, før der er 24?"@da ;
+  f:because "6 gange 4 er 24."@da .
+
+f:areal-u-figur a f:NumberTask ; f:exercises f:areal ;
+  f:figure "area-task-u" ;
+  f:prompt "Hvor mange tern fylder figuren?"@da ;
+  f:answer 22 ;
+  f:hint "Del den i rektangler. Eller tænk på, hvor stor den ville være uden hakket."@da ;
+  f:because "Venstre side har 8, højre side har 8, og bunden imellem har 6."@da .
+
+f:areal-rammen a f:NumberTask ; f:exercises f:areal ;
+  f:figure "area-task-frame" ;
+  f:prompt "Der er et hul i midten af figuren. Hvor mange tern er der i selve rammen?"@da ;
+  f:answer 20 ;
+  f:hint "Du kan tælle rundt langs kanten. Tæl hvert hjørne én gang."@da ;
+  f:because "Øverst og nederst er der 7. På hver side er der 3 mere. 7 plus 7 plus 3 plus 3 er 20."@da .
+
+f:areal-l-figur a f:NumberTask ; f:exercises f:areal ;
+  f:figure "area-task-l" ;
+  f:prompt "Hvor mange kvadratcentimeter er figuren?"@da ;
+  f:answer 18 ;
+  f:hint "Tegn én streg, så den bliver til to rektangler. Hvilke sider har de?"@da ;
+  f:because "Det lodrette stykke er 5 gange 2, og resten er 4 gange 2. 10 plus 8 er 18."@da .
+
+f:areal-orden a f:OrderTask ; f:exercises f:areal ;
+  f:prompt "Tallene er siderne i et rektangel. Læg rektanglerne i orden, så det mindste areal ligger først."@da ;
+  f:order ( "3 gange 7"@da "2 gange 11"@da "5 gange 5"@da "3 gange 9"@da "4 gange 8"@da ) ;
+  f:hint "Den længste side siger ikke alt. Regn hvert areal ud."@da ;
+  f:because "21, 22, 25, 27 og 32."@da .
+
+f:areal-trekant a f:NumberTask ; f:exercises f:areal ;
+  f:figure "area-task-tri" ;
+  f:prompt "Hvor mange tern fylder trekanten?"@da ;
+  f:answer 12 ;
+  f:hint "Tegn resten af rektanglet. Hvor stor en del af det er trekanten?"@da ;
+  f:because "Rektanglet er 4 gange 6, altså 24. Trekanten er det halve."@da .
+
+f:areal-hus a f:NumberTask ; f:exercises f:areal ;
+  f:figure "area-task-house" ;
+  f:prompt "Hvor mange tern fylder huset?"@da ;
+  f:answer 16 ;
+  f:hint "Tag væggene for sig og taget for sig. Hvor mange halve tern er der i taget?"@da ;
+  f:because "Væggene er 3 rækker med 4, altså 12. Taget er 2 hele og 4 halve, og det er 4."@da .
+
+f:areal-hegn a f:SortTask ; f:exercises f:areal ;
+  f:prompt "Tallene er meter. Hvilke haver har 12 meter hegn hele vejen rundt?"@da ;
+  f:groups (
+    [ f:label "12 meter hegn"@da ; f:cards ( f:hegn-1x5 f:hegn-2x4 f:hegn-3x3 ) ]
+    [ f:label "Mere end 12"@da ; f:cards ( f:hegn-2x5 f:hegn-1x7 f:hegn-4x4 ) ]
+  ) ;
+  f:hint "Et rektangel har fire sider, men tegningen viser kun tal ved to af dem."@da ;
+  f:because "1 plus 5, 2 plus 4 og 3 plus 3 er alle 6. Det er halvvejs rundt. Hele vejen er 12."@da .
+
+f:areal-stoerste-have a f:NumberTask ; f:exercises f:areal ;
+  f:prompt "Du har 20 meter hegn og vil lave en rektangulær have. Siderne skal være hele meter. Hvor mange kvadratmeter kan den højst blive?"@da ;
+  f:answer 25 ;
+  f:hint "Halvvejs rundt er 10 meter. Prøv 1 og 9, så 2 og 8. Hvad sker der med arealet?"@da ;
+  f:because "5 gange 5 er 25. Kvadratet giver mest plads."@da .
+
+f:areal-mindste-have a f:NumberTask ; f:exercises f:areal ;
+  f:prompt "Du har 20 meter hegn. Haven skal være et rektangel, og siderne skal være hele meter. Hvor mange kvadratmeter er den mindste have, du kan lave?"@da ;
+  f:answer 9 ;
+  f:hint "Halvvejs rundt er 10 meter. Hvad sker der med arealet, når haven bliver smallere?"@da ;
+  f:because "1 gange 9 er 9. Hegnet er det samme, men der er næsten ingen plads."@da .
+
+f:areal-hvor-mange-rektangler a f:NumberTask ; f:exercises f:areal ;
+  f:prompt "Du har 36 tern og bruger dem alle til ét rektangel. 4 gange 9 og 9 gange 4 tæller som det samme. Hvor mange forskellige kan du lave?"@da ;
+  f:answer 5 ;
+  f:hint "Prøv med 1 række, 2 rækker, 3 rækker og videre. Hvornår begynder de at gentage sig?"@da ;
+  f:because "1 gange 36, 2 gange 18, 3 gange 12, 4 gange 9 og 6 gange 6."@da .
+
+f:areal-fliser a f:NumberTask ; f:exercises f:areal ;
+  f:prompt "En terrasse er 3 meter lang og 2 meter bred. Fliserne er en halv meter på hver led. Hvor mange fliser skal du bruge?"@da ;
+  f:answer 24 ;
+  f:hint "Hvor mange fliser ligger der på 1 meter? Hvor mange går der så på 1 kvadratmeter?"@da ;
+  f:because "Der er 6 fliser på den ene led og 4 på den anden. 6 gange 4 er 24."@da .
+
+f:areal-hektar a f:NumberTask ; f:exercises f:areal ;
+  f:prompt "En hektar er 100 meter på hver led. En kvadratkilometer er 1000 meter på hver led. Hvor mange hektar er der i en kvadratkilometer?"@da ;
+  f:answer 100 ;
+  f:hint "Hvor mange hektar kan ligge langs den ene side? Hvor mange rækker er der så?"@da ;
+  f:because "Der ligger 10 langs hver side. 10 rækker med 10 er 100."@da .
+
+f:areal-2x6 a f:Card ; f:label "figur 1"@da ; f:figure "area-card-2x6" ; f:source <https://en.wikipedia.org/wiki/Area> .
+f:areal-3x4 a f:Card ; f:label "figur 3"@da ; f:figure "area-card-3x4" ; f:source <https://en.wikipedia.org/wiki/Area> .
+f:areal-1x12 a f:Card ; f:label "figur 6"@da ; f:figure "area-card-1x12" ; f:source <https://en.wikipedia.org/wiki/Area> .
+f:areal-3x5 a f:Card ; f:label "figur 2"@da ; f:figure "area-card-3x5" ; f:source <https://en.wikipedia.org/wiki/Area> .
+f:areal-4x4 a f:Card ; f:label "figur 5"@da ; f:figure "area-card-4x4" ; f:source <https://en.wikipedia.org/wiki/Area> .
+f:areal-2x5 a f:Card ; f:label "figur 4"@da ; f:figure "area-card-2x5" ; f:source <https://en.wikipedia.org/wiki/Area> .
+f:areal-1x11 a f:Card ; f:label "figur 7"@da ; f:figure "area-card-1x11" ; f:source <https://en.wikipedia.org/wiki/Area> .
+f:hegn-1x5 a f:Card ; f:label "have 1"@da ; f:figure "area-card-side-1x5" ; f:source <https://en.wikipedia.org/wiki/Perimeter> .
+f:hegn-2x4 a f:Card ; f:label "have 3"@da ; f:figure "area-card-side-2x4" ; f:source <https://en.wikipedia.org/wiki/Perimeter> .
+f:hegn-3x3 a f:Card ; f:label "have 4"@da ; f:figure "area-card-side-3x3" ; f:source <https://en.wikipedia.org/wiki/Perimeter> .
+f:hegn-2x5 a f:Card ; f:label "have 2"@da ; f:figure "area-card-side-2x5" ; f:source <https://en.wikipedia.org/wiki/Perimeter> .
+f:hegn-1x7 a f:Card ; f:label "have 5"@da ; f:figure "area-card-side-1x7" ; f:source <https://en.wikipedia.org/wiki/Perimeter> .
+f:hegn-4x4 a f:Card ; f:label "have 6"@da ; f:figure "area-card-side-4x4" ; f:source <https://en.wikipedia.org/wiki/Perimeter> .
