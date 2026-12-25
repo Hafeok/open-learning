@@ -1,0 +1,164 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hvert svar er regnet af et særskilt udtryk i det script, der skrev filen. De to opgaver med seks cifre er løst ved at prøve alle 720 rækkefølger.
+# Tricket med 1089 er prøvet med alle tal, hvor det første ciffer er mindst 2 større end det sidste.
+
+f:modul-regne-store-tal a f:Module ;
+  f:teaches f:regne-store-tal ;
+  f:question "Hvorfor kan man tage 7 fra 2, når man regner 52 minus 27?"@da ;
+  f:steps (
+    [ f:figure "column-stack" ;
+      f:text "Skal du lægge 348 og 276 sammen, kan du skrive tallene over hinanden. {a:Enere} står under enere. Tiere står under tiere, og hundreder under hundreder."@da ]
+    [ f:figure "column-kinds" ;
+      f:text "Hvorfor skal de stå sådan? 4 tiere og 7 tiere er 11 tiere. Men 4 tiere og 6 enere er ikke 10 af noget. Du kan kun tælle det sammen, der er samme slags."@da ]
+    [ f:figure "column-carry" ;
+      f:text "Begynd med {a:enerne}. 8 plus 6 er 14. De 10 af dem bliver til en ny tier, og de sidste 4 bliver stående. {b:Den nye tier} skriver du over tierne. Den hedder en mente."@da ]
+    [ f:figure "column-carry-all" ;
+      f:text "Nu tierne. 4 plus 7 er 11, og {b:menten} gør det til 12. 10 af dem bliver til et hundrede, så der kommer {b:en mente} til. Hundrederne er 3 plus 2 plus 1. Svaret er {a:624}."@da ]
+    [ f:figure "column-carry-all" ;
+      f:text "Ordet {b:mente} kommer af latin. Dér betyder in mente, at noget er i hukommelsen. Du gemmer tallet, til du når næste plads."@da ;
+      f:sources (
+        [ f:claim "Mente kommer af latin in mente, og mens betyder hukommelse. En mente er et tal, der skal huskes til næste kolonne."@da ; f:title "mente" ; f:url <https://lex.dk/mente> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "column-carry-all" ;
+      f:text "Hvor stor kan en mente blive? Med to tal er det største 9 plus 9, og så menten. Det er 19. Derfor er {b:menten} højst 1. Lægger du tre tal sammen, kan den blive 2."@da ]
+    [ f:figure "column-left" ;
+      f:text "Hvorfor begynder man til højre? En mente flytter altid til venstre. Begynder du til venstre, må du måske gå tilbage og rette. Det er ikke forkert. I hovedet er det tit nemmest: hundreder først, så resten."@da ]
+    [ f:figure "column-minus" ;
+      f:text "Minus er det samme den anden vej. 756 minus 324: tag enere fra enere, tiere fra tiere og hundreder fra hundreder. Det er {a:432}."@da ]
+    [ f:figure "column-change" ;
+      f:text "Men hvad med 52 minus 27? Du skal tage 7 enere, og der er kun {a:2}. Så veksl {b:en tier} til 10 enere. Nu er der 4 tiere og {a:12 enere}. Det er stadig 52."@da ]
+    [ f:figure "column-borrow" ;
+      f:text "12 enere minus 7 er 5. {b:4 tiere} minus 2 er 2 tiere. Svaret er 25. Mange siger, at man låner. Men du skal ikke give noget tilbage, for du har kun vekslet."@da ]
+    [ f:figure "column-wrong" ;
+      f:text "Pas på en fælde. Du har kun 2 enere og kan ikke tage 7 af dem. Så vender nogle det om og siger 7 minus 2. Det giver {b:35}, men 35 plus 27 er 62 og ikke 52. Det rigtige er {a:25}."@da ]
+    [ f:figure "column-zeros" ;
+      f:text "Hvad nu, hvis der står nul ved siden af? I 500 minus 163 er der ingen tiere at veksle. Så veksl {a:et hundrede} til 10 tiere. Veksl så {b:en af tierne} til 10 enere."@da ]
+    [ f:figure "column-zeros-done" ;
+      f:text "Nu står der {a:4 hundreder}, {b:9 tiere} og {b:10 enere}. Det er stadig 500. 10 minus 3 er 7, 9 minus 6 er 3, og 4 minus 1 er 3. Svaret er 337."@da ]
+    [ f:figure "column-towers" ;
+      f:text "Der er en smutvej. Træk 1 fra begge tal, så står der 499 minus 162. Nu skal du slet ikke veksle. Hvorfor må man det? Tag én klods af hvert tårn, så er {a:forskellen} stadig den samme."@da ]
+    [ f:figure "column-countup" ;
+      f:text "Du kan også tælle op. Fra 163 til 200 er der {a:37}. Fra 200 til 500 er der {b:300}. Det er 337 i alt. Minus er jo afstanden mellem to tal."@da ]
+    [ f:figure "column-check" ;
+      f:text "Hvordan ved du, om det er rigtigt? Minus er plus baglæns. Derfor skal 337 plus 163 give 500. Gør det ikke det, er der en fejl et sted."@da ]
+    [ f:figure "column-recipe" ;
+      f:text "Det her er en opskrift, der altid virker, også med hundrede cifre. Du gør bare det samme igen på næste plads. Sådan en opskrift hedder en algoritme. Navnet kommer fra al-Khwarizmi. Han skrev om tal for cirka 1200 år siden."@da ;
+      f:sources (
+        [ f:claim "Ordet algoritme er afledt af navnet al-Khwarizmi. Han var matematiker og skrev en bog om regning med de indiske tal."@da ; f:title "al-Khwarizmi" ; f:url <https://lex.dk/al-Khwarizmi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "column-minus" ;
+      f:text "Med minus er der én betingelse: det største tal skal stå øverst. Ellers er der til sidst ikke noget at veksle. Hvad så med 27 minus 52? Regn 52 minus 27, det er 25. Svaret er 25 under nul, altså minus 25."@da ]
+    [ f:figure "column-1089" ;
+      f:text "Her er noget mærkeligt. Skriv 742, vend det om, og træk det fra: 742 minus 247 er {b:495}. Vend så svaret om, og læg til: {b:495} plus 594 er {a:1089}. Prøv selv med 963."@da ]
+    [ f:figure "column-1089-why" ;
+      f:text "Det giver altid 1089, når det første ciffer er mindst 2 større end det sidste. Hvorfor? Det første ciffer er størst, så der er for få enere, og du må veksle en tier. De to tal havde lige mange tiere, men nu mangler der én. Så veksler du igen: 10 minus 1 er {b:9}."@da ]
+    [ f:figure "column-1089-why" ;
+      f:text "Hvorfor er {a:de to andre} 9 tilsammen? I 742 er forskellen på 7 og 2 lig med 5. Enerne bliver 10 minus 5. Hundrederne bliver 5 minus 1, for ét er vekslet. 5 går ud, og 10 minus 1 er 9."@da ]
+    [ f:figure "column-1089" ;
+      f:text "Læg nu det vendte tal til. Enerne er 9 tilsammen. Tierne er 9 plus 9, altså 18: skriv 8, og gem 1. Hundrederne er 9 og menten, altså 10. Der står {a:1089}, uanset hvilket af de tal du begyndte med."@da ]
+    [ f:figure "column-1089" ;
+      f:text "Hvad, hvis forskellen på det første og det sidste ciffer kun er 1? 433 minus 334 er 99. Skriv det som 099, så virker det igen: 99 plus 990 er 1089. Er de to cifre ens, bliver forskellen 0, og så er der intet at vende."@da ]
+  ) ;
+  f:tasks (
+    f:regne-store-tal-467-285
+    f:regne-store-tal-638-214
+    f:regne-store-tal-63-28
+    f:regne-store-tal-tre-tal
+    f:regne-store-tal-manglende-ciffer
+    f:regne-store-tal-704-268
+    f:regne-store-tal-fejlen
+    f:regne-store-tal-4002-1995
+    f:regne-store-tal-svar-i-orden
+    f:regne-store-tal-kilometertaeller
+    f:regne-store-tal-taenker-paa
+    f:regne-store-tal-stoerste-sum
+    f:regne-store-tal-mindste-forskel
+    f:regne-store-tal-hemmeligt-tal
+  ) .
+
+f:regne-store-tal-467-285 a f:NumberTask ; f:exercises f:regne-store-tal ;
+  f:prompt "Hvad er 467 plus 285?"@da ;
+  f:answer 752 ;
+  f:hint "Hvor mange enere er der i alt? 10 af dem bliver til en ny tier."@da ;
+  f:because "7 plus 5 er 12, så der er en mente. 6 plus 8 plus 1 er 15, og så er der en mente til."@da .
+
+f:regne-store-tal-638-214 a f:NumberTask ; f:exercises f:regne-store-tal ;
+  f:prompt "Hvad er 638 minus 214?"@da ;
+  f:answer 424 ;
+  f:hint "Tag én slags ad gangen, og begynd med enerne."@da ;
+  f:because "8 minus 4 er 4, 3 minus 1 er 2, og 6 minus 2 er 4."@da .
+
+f:regne-store-tal-63-28 a f:NumberTask ; f:exercises f:regne-store-tal ;
+  f:prompt "Hvad er 63 minus 28?"@da ;
+  f:answer 35 ;
+  f:hint "Du kan ikke tage 8 fra 3. Hvad kan du veksle?"@da ;
+  f:because "5 tiere og 13 enere er også 63. 13 minus 8 er 5, og 5 minus 2 er 3."@da .
+
+f:regne-store-tal-tre-tal a f:NumberTask ; f:exercises f:regne-store-tal ;
+  f:prompt "Læg 189, 276 og 348 sammen."@da ;
+  f:answer 813 ;
+  f:hint "Hvor mange enere bliver det? Menten kan være større end 1."@da ;
+  f:because "9 plus 6 plus 8 er 23, så menten er 2."@da .
+
+f:regne-store-tal-manglende-ciffer a f:NumberTask ; f:exercises f:regne-store-tal ;
+  f:figure "column-task-missing" ;
+  f:prompt "Et ciffer mangler i det øverste tal. Hvilket ciffer er det?"@da ;
+  f:answer 5 ;
+  f:hint "Kig på enerne først. Bliver der en mente til tierne?"@da ;
+  f:because "7 plus 5 er 12, så menten er 1. 5 plus 8 plus 1 er 14, og derfor står der 4."@da .
+
+f:regne-store-tal-704-268 a f:NumberTask ; f:exercises f:regne-store-tal ;
+  f:prompt "Hvad er 704 minus 268?"@da ;
+  f:answer 436 ;
+  f:hint "Der er ingen tiere at veksle. Gå én plads længere til venstre."@da ;
+  f:because "704 er 6 hundreder, 9 tiere og 14 enere. Så er det nemt at trække fra."@da .
+
+f:regne-store-tal-fejlen a f:NumberTask ; f:exercises f:regne-store-tal ;
+  f:prompt "En har regnet 82 minus 36 og fået 56. Hvor meget for stort er svaret?"@da ;
+  f:answer 10 ;
+  f:hint "Regn stykket selv. Den anden har vekslet, men glemt noget."@da ;
+  f:because "82 minus 36 er 46. Den ene tier blev vekslet, men den blev talt med alligevel."@da .
+
+f:regne-store-tal-4002-1995 a f:NumberTask ; f:exercises f:regne-store-tal ;
+  f:prompt "Hvad er 4002 minus 1995? Prøv at finde en smutvej."@da ;
+  f:answer 2007 ;
+  f:hint "Læg det samme til begge tal, så det sidste bliver rundt."@da ;
+  f:because "Læg 5 til begge. 4007 minus 2000 er 2007."@da .
+
+f:regne-store-tal-svar-i-orden a f:OrderTask ; f:exercises f:regne-store-tal ;
+  f:prompt "Regn stykkerne. Læg det med det mindste svar først."@da ;
+  f:order ( "302 minus 198"@da "64 plus 57"@da "500 minus 365"@da "89 plus 88"@da ) ;
+  f:hint "Skriv svaret ved siden af hvert stykke. Ingen af svarene er ens."@da ;
+  f:because "Svarene er 104, 121, 135 og 177."@da .
+
+f:regne-store-tal-kilometertaeller a f:NumberTask ; f:exercises f:regne-store-tal ;
+  f:prompt "En kilometertæller i en bil viser 2785. Hvor mange kilometer er der til, at den viser 3000?"@da ;
+  f:answer 215 ;
+  f:hint "Tæl op. Hvor langt er der til 2800?"@da ;
+  f:because "Først 15 til 2800, og så 200 til 3000."@da .
+
+f:regne-store-tal-taenker-paa a f:NumberTask ; f:exercises f:regne-store-tal ;
+  f:prompt "Jeg tænker på et tal. Jeg trækker 278 fra, og så har jeg 456. Hvad tænkte jeg på?"@da ;
+  f:answer 734 ;
+  f:hint "Gå baglæns. Hvad gør det modsatte af minus?"@da ;
+  f:because "456 plus 278 er 734."@da .
+
+f:regne-store-tal-stoerste-sum a f:NumberTask ; f:exercises f:regne-store-tal ;
+  f:prompt "Brug cifrene 1, 2, 3, 4, 5 og 6 én gang hver. Lav to tal med tre cifre. Hvad er den største sum, du kan få?"@da ;
+  f:answer 1173 ;
+  f:hint "Hvor er et ciffer mest værd? Læg de største dér."@da ;
+  f:because "6 og 5 skal være hundreder, 4 og 3 skal være tiere, og 2 og 1 skal være enere. 642 plus 531 er 1173."@da .
+
+f:regne-store-tal-mindste-forskel a f:NumberTask ; f:exercises f:regne-store-tal ;
+  f:prompt "Brug cifrene 1, 2, 3, 4, 5 og 6 én gang hver. Lav to tal med tre cifre. Hvad er den mindste forskel, du kan få?"@da ;
+  f:answer 47 ;
+  f:hint "De to hundreder skal ligge lige efter hinanden. Hvad skal det største tal så slutte på?"@da ;
+  f:because "412 minus 365 er 47. Med 4 og 3 forrest er både de mindste cifre, 1 og 2, og de største, 5 og 6, stadig fri."@da .
+
+f:regne-store-tal-hemmeligt-tal a f:NumberTask ; f:exercises f:regne-store-tal ;
+  f:prompt "En skriver et hemmeligt tal med tre cifre. Tallet bliver vendt om, og det mindste bliver trukket fra det største. Svaret ender på 3. Hvad er hele svaret?"@da ;
+  f:answer 693 ;
+  f:hint "Hvad står der altid i midten? Og hvad er de to andre cifre tilsammen?"@da ;
+  f:because "I midten står 9. De to andre er 9 tilsammen, så det første er 6."@da .
