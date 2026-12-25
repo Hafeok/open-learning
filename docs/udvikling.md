@@ -35,7 +35,7 @@ Valget af tal eller figur huskes pr. profil og talstørrelsen pr. koncept og pro
 
 ## Oplæsning
 
-Teksterne læses op af færdige lydfiler i `content/speech`. De hentes i baggrunden og virker uden netværk. En lydfil er navngivet efter sin tekst, så en ændret tekst har ingen lyd, før der er lavet en ny.
+Teksterne læses op af færdige lydfiler i `content/speech`. De hentes, første gang modulet åbnes, og virker derefter uden netværk ([hvad der hentes hvornår](drift.md#hvad-der-hentes-hvornår)). Får et nyt sted i app'en sine egne lydfiler, skal det med i `SpeechPlace.cs`. En lydfil er navngivet efter sin tekst, så en ændret tekst har ingen lyd, før der er lavet en ny.
 
 ```bash
 dotnet run tools/speech.cs               # viser de tekster i modulerne, der mangler lyd

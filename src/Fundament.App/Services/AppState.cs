@@ -343,8 +343,28 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
         }
     }
 
-    /// <summary>Reads the figures of a module, so each is there at once when the child gets to it.</summary>
-    public Task PrepareFiguresAsync(Module module) => Task.WhenAll(module.Figures.Distinct().Select(ReadFigureAsync));
+    /// <summary>
+    /// Reads the figures of a module, so each is there at once when the child gets to it, and fetches its recordings. What
+    /// the child wants to be is shown in every module, so its recordings come along.
+    /// </summary>
+    public Task PrepareAsync(Module module) => Task.WhenAll(
+        [
+            .. module.Figures.Distinct().Select(ReadFigureAsync),
+            FetchSpeechAsync([SpeechPlace.Module(module.ConceptId), .. Dream is { } dream ? [SpeechPlace.Dream(dream.Id)] : Array.Empty<string>()]),
+        ]);
+
+    /// <summary>Fetches the recordings of each <see cref="SpeechPlace"/> that was opened, so they can be heard without a network. Handles its own errors.</summary>
+    public async Task FetchSpeechAsync(params string[] places)
+    {
+        try
+        {
+            await library.FetchSpeechAsync(Content, places);
+        }
+        catch (Exception e)
+        {
+            logger.LogWarning(e, "Not every recording of {Places} was fetched", string.Join(", ", places));
+        }
+    }
 
     /// <summary>The recording of a text, or null when none is published.</summary>
     public Recording? RecordingOf(string text) =>

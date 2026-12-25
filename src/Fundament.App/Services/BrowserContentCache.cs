@@ -27,6 +27,11 @@ public sealed class BrowserContentCache(IJSRuntime js) : IContentCache
     public async Task WriteSpeechAsync(string sha256, byte[] recording) =>
         await (await module.Value).InvokeVoidAsync("writeSpeech", sha256, recording);
 
+    public async Task<IReadOnlyCollection<string>> ReadPlacesAsync() =>
+        await (await module.Value).InvokeAsync<string[]>("readPlaces");
+
+    public async Task AddPlaceAsync(string place) => await (await module.Value).InvokeVoidAsync("addPlace", place);
+
     public async Task KeepOnlyAsync(IReadOnlyCollection<string> sha256) =>
         await (await module.Value).InvokeVoidAsync("keepOnly", sha256.Append(ManifestKey));
 }

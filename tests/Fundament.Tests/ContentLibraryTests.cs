@@ -69,8 +69,8 @@ public class ContentLibraryTests
         Assert.Equal("1", (await NewLibrary().OpenCachedAsync())!.Version);
     }
 
-    // The index is made from the readable part, as a newer app would make it.
-    private void PublishModule(string version, string question, string step, string tasks = "f:tasks ()")
+    // The index is made from the readable part, as a newer app would make it. A recording has its text as its sound.
+    private void PublishModule(string version, string question, string step, string tasks = "f:tasks ()", params string[] recorded)
     {
         string Text(string t) => $"""
             @prefix f: <https://example.org/fundament#> .
@@ -78,7 +78,19 @@ public class ContentLibraryTests
             """;
         IndexedModule known = ContentIndex.Build([Text("f:tasks ()")]).Modules.Single();
         string hash = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(Text(tasks))));
-        source.Publish(version, ("index.json", new ContentIndex([known with { Files = [hash] }]).ToJson()), ("modules/a.ttl", Text(tasks)));
+        const string concept = """
+            @prefix f: <https://example.org/fundament#> .
+            f:Fag a f:Subject ; f:label "Fag" .
+            f:a a f:Concept ; f:label "A" ; f:subject f:Fag .
+            """;
+        source.Publish(
+            version,
+            [
+                ("index.json", new ContentIndex([known with { Files = [hash] }]).ToJson()),
+                ("curriculum/a.ttl", concept),
+                ("modules/a.ttl", Text(tasks)),
+                .. recorded.Select(text => (Speech.PathOf(text), text)),
+            ]);
     }
 
     [Fact]
@@ -162,33 +174,105 @@ public class ContentLibraryTests
         Assert.Equal("1", (await NewLibrary().FetchUpdateAsync())!.Version);
     }
 
+    // A device that got every recording before keeps those of the modules it never opened.
     [Fact]
-    public async Task Recordings_are_fetched_after_the_content_and_kept()
+    public async Task Recordings_already_on_the_device_are_kept_and_not_fetched_again()
     {
-        source.Publish("1", ("a.ttl", ""), ("speech/x.mp3", "sound"), ("speech/y.mp3", "other"));
+        PublishModule("1", "Q?", "S.", recorded: ["S."]);
+        await cache.WriteFileAsync(source.HashOf(Speech.PathOf("S.")), "S.");
+
         LoadedContent content = (await NewLibrary().FetchUpdateAsync())!;
-        Assert.Equal(["a.ttl"], source.Fetched);
-        Assert.Equal("1", (await NewLibrary().OpenCachedAsync())!.Version);
+        await NewLibrary().FetchTheRestAsync(content);
+        await NewLibrary().FetchSpeechAsync(content, [SpeechPlace.Module("a")]);
+
+        Assert.Empty(Recordings(source.Fetched));
+        Assert.Contains("S.", cache.Files.Values);
+    }
+
+    [Fact]
+    public async Task A_device_only_has_the_recordings_used_everywhere_until_a_module_is_opened()
+    {
+        PublishModule("1", "Q?", "S.", recorded: ["Q?", "S.", "Hjem", ButtonNames.BackTo("A")]);
+        LoadedContent content = (await NewLibrary().FetchUpdateAsync())!;
+        Assert.Empty(Recordings(source.Fetched));
 
         await NewLibrary().FetchTheRestAsync(content);
+        Assert.Equal(Paths("Hjem", "Q?"), Recordings(source.Fetched));
+
         source.Fetched.Clear();
-        source.Publish("2", ("a.ttl", ""), ("speech/x.mp3", "sound"));
+        await NewLibrary().FetchSpeechAsync(content, [SpeechPlace.Module("a")]);
+        Assert.Equal(Paths("S.", ButtonNames.BackTo("A")), Recordings(source.Fetched));
+    }
+
+    [Fact]
+    public async Task A_recording_made_after_the_module_was_opened_comes_with_the_update()
+    {
+        PublishModule("1", "Q?", "S.");
+        await NewLibrary().FetchSpeechAsync((await NewLibrary().FetchUpdateAsync())!, [SpeechPlace.Module("a")]);
+        PublishModule("2", "Q?", "S.", recorded: ["S."]);
+
         await NewLibrary().FetchTheRestAsync((await NewLibrary().FetchUpdateAsync())!);
 
-        Assert.Empty(source.Fetched);
-        Assert.Equal(["", "sound"], cache.Files.Values.Order(StringComparer.Ordinal));
+        Assert.Equal(Paths("S."), Recordings(source.Fetched));
+    }
+
+    [Fact]
+    public async Task A_module_opened_without_a_network_gets_its_recordings_the_next_time()
+    {
+        PublishModule("1", "Q?", "S.", recorded: ["S."]);
+        LoadedContent content = (await NewLibrary().FetchUpdateAsync())!;
+        source.IsOffline = true;
+        await Assert.ThrowsAsync<HttpRequestException>(() => NewLibrary().FetchSpeechAsync(content, [SpeechPlace.Module("a")]));
+
+        source.IsOffline = false;
+        await NewLibrary().FetchTheRestAsync(content);
+
+        Assert.Contains("S.", cache.Files.Values);
+    }
+
+    [Fact]
+    public async Task A_place_opened_twice_at_once_is_fetched_once()
+    {
+        PublishModule("1", "Q?", "S.", recorded: ["S."]);
+        LoadedContent content = (await NewLibrary().FetchUpdateAsync())!;
+        source.Wait = new TaskCompletionSource();
+        ContentLibrary library = NewLibrary();
+
+        Task first = library.FetchSpeechAsync(content, [SpeechPlace.Module("a")]);
+        Task second = library.FetchSpeechAsync(content, [SpeechPlace.Module("a")]);
+        source.Wait.SetResult();
+        await Task.WhenAll(first, second);
+
+        Assert.Equal(Paths("S."), Recordings(source.Fetched));
+    }
+
+    [Fact]
+    public async Task Nothing_is_fetched_for_a_place_the_content_does_not_have()
+    {
+        PublishModule("1", "Q?", "S.", recorded: ["S."]);
+        LoadedContent content = (await NewLibrary().FetchUpdateAsync())!;
+
+        await NewLibrary().FetchSpeechAsync(content, [SpeechPlace.Module("gone"), SpeechPlace.Dream("gone"), SpeechPlace.Tree, SpeechPlace.Elements, "other"]);
+
+        Assert.Empty(Recordings(source.Fetched));
     }
 
     [Fact]
     public async Task A_damaged_recording_is_skipped()
     {
-        source.Publish("1", ("a.ttl", ""), ("speech/x.mp3", "sound"), ("speech/y.mp3", "other"));
-        source.Files["speech/x.mp3"] = "noise";
+        PublishModule("1", "Q?", "S.", recorded: ["Q?", "S."]);
+        source.Files[Speech.PathOf("Q?")] = "noise";
 
-        await NewLibrary().FetchTheRestAsync((await NewLibrary().FetchUpdateAsync())!);
+        await NewLibrary().FetchSpeechAsync((await NewLibrary().FetchUpdateAsync())!, [SpeechPlace.Module("a")]);
 
-        Assert.Equal(["", "other"], cache.Files.Values.Order(StringComparer.Ordinal));
+        Assert.DoesNotContain("noise", cache.Files.Values);
+        Assert.Contains("S.", cache.Files.Values);
     }
+
+    private static IEnumerable<string> Recordings(IEnumerable<string> paths) =>
+        paths.Where(p => p.StartsWith(Speech.Folder, StringComparison.Ordinal)).Order(StringComparer.Ordinal);
+
+    private static IEnumerable<string> Paths(params string[] texts) => texts.Select(Speech.PathOf).Order(StringComparer.Ordinal);
 
     private sealed class FakeSource : IContentSource
     {
@@ -199,6 +283,11 @@ public class ContentLibraryTests
         public string Manifest { get; set; } = "";
 
         public bool IsOffline { get; set; }
+
+        /// <summary>Holds every file back until it is set.</summary>
+        public TaskCompletionSource? Wait { get; set; }
+
+        public string HashOf(string path) => Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(Files[path])));
 
         public void Publish(string version, params (string Path, string Text)[] files)
         {
@@ -215,10 +304,11 @@ public class ContentLibraryTests
         public Task<string> ReadManifestAsync() =>
             IsOffline ? throw new HttpRequestException() : Task.FromResult(Manifest);
 
-        public Task<byte[]> ReadFileAsync(string path)
+        public async Task<byte[]> ReadFileAsync(string path)
         {
             Fetched.Add(path);
-            return IsOffline ? throw new HttpRequestException() : Task.FromResult(Encoding.UTF8.GetBytes(Files[path]));
+            await (Wait?.Task ?? Task.CompletedTask);
+            return IsOffline ? throw new HttpRequestException() : Encoding.UTF8.GetBytes(Files[path]);
         }
     }
 
@@ -226,7 +316,17 @@ public class ContentLibraryTests
     {
         private string? manifest;
 
+        private readonly HashSet<string> places = [];
+
         public Dictionary<string, string> Files { get; } = [];
+
+        public Task<IReadOnlyCollection<string>> ReadPlacesAsync() => Task.FromResult<IReadOnlyCollection<string>>([.. places]);
+
+        public Task AddPlaceAsync(string place)
+        {
+            places.Add(place);
+            return Task.CompletedTask;
+        }
 
         public Task<string?> ReadManifestAsync() => Task.FromResult(manifest);
 

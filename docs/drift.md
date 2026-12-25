@@ -46,7 +46,11 @@ App'en må ikke blive langsommere at åbne, når der kommer flere moduler. Derfo
 | Emner, mål, dyr, stoffer og `index.json` | Før app'en åbner | Når den åbner |
 | Moduler | Før app'en åbner | Når modulet åbnes. Kortene på oversigterne tager spørgsmål og figur fra `index.json` |
 | Figurer | I baggrunden, eller når de vises | Når de vises |
-| Lydfiler og arter | I baggrunden efter figurerne | Når de bruges |
+| Lyd, der bruges overalt: knapper og spørgsmålene på kortene | I baggrunden efter figurerne | Når den afspilles |
+| Lyd til et modul, et mål, stamtræet eller det periodiske system | Første gang stedet åbnes | Når den afspilles |
+| Arter | I baggrunden til sidst | Når de bruges |
+
+Al lyden fylder flere hundrede MB, og de færreste åbner alt. Derfor husker enheden, hvilke steder der er åbnet på den (`SpeechPlace.cs`). Kun dem får lyd, og ny lyd til dem kommer af sig selv ved næste opdatering. De virker derefter uden netværk. Lyd, der allerede ligger på enheden, bliver liggende og hentes ikke igen. Et modul, der åbnes første gang uden netværk, kan ikke læses højt, medmindre enheden selv har en dansk stemme.
 
 Ved en opdatering hentes de nye figurer, og de ændrede moduler læses, før det nye indhold tages i brug. Går noget galt, bliver det gamle.
 
