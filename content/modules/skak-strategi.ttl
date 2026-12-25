@@ -1,10 +1,8 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: et særskilt script spiller alle spil af tre på stribe til ende. I hver opgave er der præcis ét felt, der passer.
 # Tre på stribe kan forløbe på 255.168 måder, når spillet stopper, så snart nogen har vundet: talt af scriptet.
-# Fire på stribe er løst, og den, der begynder, kan vinde: https://en.wikipedia.org/wiki/Connect_Four
-# Skak er ikke løst, og spillere og computere må skønne: https://en.wikipedia.org/wiki/Solving_chess
-# Kilderne er ikke åbnet.
 
 f:modul-skak-strategi a f:Module ;
   f:teaches f:skak-strategi ;
@@ -39,13 +37,22 @@ f:modul-skak-strategi a f:Module ;
     [ f:figure "ahead-three-kinds" ;
       f:text "Træet vokser hurtigt. Tre på stribe kan spilles på 255.168 måder. Men mange af dem ligner hinanden. De 9 første træk er i virkeligheden kun 3 slags: {a:hjørne}, {b:kant} og midte. Resten får du ved at dreje brættet."@da ]
     [ f:figure "ahead-draw" ;
-      f:text "Hvad sker der, når begge spiller perfekt? Så bliver det altid uafgjort. I spillet med tændstikker tager nogen altid den sidste. Her kan brættet blive fyldt, uden at nogen har vundet. Man har set hele træet igennem, så man ved, at den, der begynder, ikke kan tvinge en sejr igennem."@da ]
+      f:text "Hvad sker der, når begge spiller perfekt? Så bliver det altid uafgjort. I spillet med tændstikker tager nogen altid den sidste. Her kan brættet blive fyldt, uden at nogen har vundet. Man har set hele træet igennem, så man ved, at den, der begynder, ikke kan tvinge en sejr igennem."@da ;
+      f:sources (
+        [ f:claim "Når begge spiller bedst muligt, ender tre på stribe altid uafgjort."@da ; f:title "Kryds og bolle" ; f:url <https://da.wikipedia.org/wiki/Kryds_og_bolle> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "ahead-three-kinds" ;
       f:text "Er det så lige meget, hvor du begynder? Nej, for den anden kan lave fejl. Begynder du i et {a:hjørne}, har bolle 8 svar, og kun 1 af dem holder. Begynder du på en {b:kant} eller i midten, er der 4, der holder."@da ]
     [ f:figure "ahead-chess" ;
-      f:text "I fire på stribe med 7 kolonner og 6 rækker kan den, der begynder, altid vinde. Det fandt man ud af i 1988. I skak ved ingen det. Træet er så stort, at selv computere må stoppe efter nogle træk og skønne, hvem der står bedst."@da ]
+      f:text "I fire på stribe med 7 kolonner og 6 rækker kan den, der begynder, altid vinde. Det fandt man ud af i 1988. I skak ved ingen det. Træet er så stort, at selv computere må stoppe efter nogle træk og skønne, hvem der står bedst."@da ;
+      f:sources (
+        [ f:claim "Fire på stribe spilles som regel på 7 kolonner og 6 rækker."@da ; f:title "Fire på stribe" ; f:url <https://da.wikipedia.org/wiki/Fire_på_stribe> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I 1988 blev det vist, at den, der begynder i fire på stribe, altid kan vinde."@da ; f:title "Connect Four" ; f:url <https://en.wikipedia.org/wiki/Connect_Four> ]
+        [ f:claim "I skak vokser antallet af udregninger så hurtigt, at det er et problem selv for de hurtigste computere."@da ; f:title "computerskak" ; f:url <https://lex.dk/computerskak> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "ahead-chess" ;
-      f:text "Hvordan skønner en computer? Den ser blandt andet på, hvilke brikker der er tilbage. En dronning er mere værd end en bonde. Men det er kun et skøn. Måske bliver dronningen taget i næste træk."@da ]
+      f:text "Hvordan skønner en computer? Den ser blandt andet på, hvilke brikker der er tilbage. En dronning er mere værd end en bonde. Men det er kun et skøn. Måske bliver dronningen taget i næste træk."@da ;
+      f:sources (
+        [ f:claim "Et skakprogram tager hensyn til, hvor stærke brikkerne er."@da ; f:title "computerskak" ; f:url <https://lex.dk/computerskak> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En dronning regnes for at være 9 bønder værd."@da ; f:title "Skak" ; f:url <https://da.wikipedia.org/wiki/Skak> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "ahead-tree-back" ;
       f:text "Så skakspilleren ved ikke, hvad du gør. Skakspilleren leder efter det, der er {b:bedst} for dig, og gør sig klar til det. Har skakspilleren set rigtigt, kan et andet træk aldrig være bedre for dig. Men i skak kan man overse noget."@da ]
   ) ;
@@ -143,7 +150,7 @@ f:skak-strategi-brikken a f:NumberTask ; f:exercises f:skak-strategi ;
 
 f:skak-strategi-mere-end-et a f:NumberTask ; f:exercises f:skak-strategi ;
   f:figure "ahead-task-prune" ;
-  f:prompt "Du vælger først en gren. Så vælger den anden et af tallene under den. Tallet er dine point, og den anden vil give dig så få som muligt. Du ved allerede, at den første gren er 5 værd. Hvor mange af tallene under den anden gren skal du se, fra venstre, før du ved, at den er dårligere?"@da ;
+  f:prompt "Du vælger en gren, og den anden vælger tallet under den. Tallet er dine point. Du ved, at den første gren er 5 værd. Hvor mange tal under den anden gren skal du se, fra venstre, før du ved, at den er dårligere?"@da ;
   f:answer 2 ;
   f:hint "Du behøver ikke se resten, når du har fundet et svar, der ødelægger grenen."@da ;
   f:because "Det andet tal er 3. Så får du højst 3 dér, uanset hvad de sidste er."@da .

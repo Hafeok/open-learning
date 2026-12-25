@@ -1,9 +1,7 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: et særskilt script prøver alle måder at være ridder og løgner på. I hver opgave er der præcis én, der passer med alt, hvad der bliver sagt.
-# Gåderne med riddere og løgnere: https://en.wikipedia.org/wiki/Knights_and_Knaves
-# Løgnerens paradoks er mere end 2000 år gammelt: https://plato.stanford.edu/entries/liar-paradox/
-# Kilderne er ikke åbnet.
 
 f:modul-sandhed-og-loegn a f:Module ;
   f:teaches f:sandhed-og-loegn ;
@@ -50,11 +48,16 @@ f:modul-sandhed-og-loegn a f:Module ;
     [ f:figure "knave-fork" ;
       f:text "Går vejen ikke til byen, siger de begge nej. Løgneren lyver to gange, og to gange løgn vender tilbage til det sande. Ja betyder ja, uanset hvem du spørger."@da ]
     [ f:figure "knave-paradox" ;
-      f:text "Hvad med denne sætning: Den her sætning er falsk. Er den sand, så er den falsk. Er den falsk, så er den sand. Folk har undret sig over sådan en sætning i mere end 2000 år."@da ]
+      f:text "Hvad med denne sætning: Den her sætning er falsk. Er den sand, så er den falsk. Er den falsk, så er den sand. Folk har undret sig over sådan en sætning i mere end 2000 år."@da ;
+      f:sources (
+        [ f:claim "Gåden om sætningen, der siger, at den selv er falsk, er et kendt paradoks."@da ; f:title "paradoks" ; f:url <https://lex.dk/paradoks> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Eubulides, som levede i 300-tallet før vores tidsregning, kendes for løgnerparadokset."@da ; f:title "Eubulides" ; f:url <https://lex.dk/Eubulides> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "knave-paradox" ;
       f:text "Kan den så være hverken sand eller falsk? Prøv den her: Denne sætning er ikke sand. Er den ingen af delene, så er den ikke sand. Men det er jo det, den siger. Så er den sand alligevel."@da ]
     [ f:figure "knave-people" ;
-      f:text "Rigtige mennesker er ikke som på øen. Alle siger både sandt og falsk. Man kan også tage fejl uden at lyve. Man lyver, når man siger noget, man selv tror er falsk, for at få andre til at tro på det. En skuespiller lyver altså ikke."@da ]
+      f:text "Rigtige mennesker er ikke som på øen. Alle siger både sandt og falsk. Man kan også tage fejl uden at lyve. Man lyver, når man siger noget, man selv tror er falsk, for at få andre til at tro på det. En skuespiller lyver altså ikke."@da ;
+      f:sources (
+        [ f:claim "Man lyver, når man vil vildlede. Man kan sige noget usandt uden at lyve, for eksempel hvis man tager fejl."@da ; f:title "Løgn" ; f:url <https://da.wikipedia.org/wiki/Løgn> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "knave-solved" ;
       f:text "Men metoden kan bruges mange andre steder. Antag noget, og følg det. Ender det i en modstrid, var antagelsen forkert. Passer det, så prøv også de andre muligheder. Måske passer de også."@da ]
     [ f:figure "knave-solved" ;

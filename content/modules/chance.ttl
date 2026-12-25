@@ -1,9 +1,7 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: antallet af måder er talt af et særskilt script, som gennemgår alle kugler og alle sider på terningen. Kuglerne på figurerne er tegnet ud fra de samme tal.
-# Møntens bane kan regnes ud, når man kender kastet: https://statweb.stanford.edu/~cgates/PERSI/papers/dyn_coin_07.pdf
-# Vejrudsigter regnes mange gange med små forskelle: https://www.ecmwf.int/en/about/media-centre/focus/2017/fact-sheet-ensemble-weather-forecasting
-# Kilderne er ikke åbnet.
 
 f:modul-chance a f:Module ;
   f:teaches f:chance ;
@@ -20,7 +18,9 @@ f:modul-chance a f:Module ;
     [ f:figure "luck-scale" ;
       f:text "Er der ingen orange kugler i posen, er det {b:umuligt} at få en. Er alle kugler orange, er det {a:sikkert}. Alt andet ligger et sted imellem."@da ]
     [ f:figure "luck-coin" ;
-      f:text "Kaster du en mønt, viser den {a:krone} eller {b:plat}. De to sider er næsten ens. Derfor er chancen lige stor, så tæt på at man ikke kan mærke det. Mønten kan også lande på kanten, men det sker næsten aldrig."@da ]
+      f:text "Kaster du en mønt, viser den {a:krone} eller {b:plat}. De to sider er næsten ens. Derfor er chancen lige stor, så tæt på at man ikke kan mærke det. Mønten kan også lande på kanten, men det sker næsten aldrig."@da ;
+      f:sources (
+        [ f:claim "En mønt kan lande på kanten, men det sker meget sjældent."@da ; f:title "Probability of a tossed coin landing on edge" ; f:url <https://link.aps.org/doi/10.1103/PhysRevE.48.2547> ] ) ]
     [ f:figure "luck-die" ;
       f:text "En terning har 6 sider. De er lige store, og ingen af dem er tungere end de andre. Derfor har de samme chance. En {a:sekser} er ikke sværere at få end en {b:toer}. Det føles bare sådan, når man sidder og venter på den."@da ]
     [ f:figure "luck-six" ;
@@ -42,13 +42,22 @@ f:modul-chance a f:Module ;
     [ f:figure "luck-memory" ;
       f:text "Men er seks kroner i træk ikke meget sjældent? Jo, før du begynder. Nu er de fem {a:kroner} allerede faldet. Der er kun ét kast tilbage. Det har to sider, som det altid har haft."@da ]
     [ f:figure "luck-rare" ;
-      f:text "En lille chance er ikke det samme som umuligt. Din chance for den største gevinst i lotto er meget, meget lille. Alligevel er der tit {a:nogen}, der vinder. Det er, fordi rigtig mange spiller med."@da ]
+      f:text "En lille chance er ikke det samme som umuligt. Din chance for den største gevinst i lotto er meget, meget lille. Alligevel er der tit {a:nogen}, der vinder. Det er, fordi rigtig mange spiller med."@da ;
+      f:sources (
+        [ f:claim "I lotto skal man gætte 7 tal blandt 36 for at vinde den største gevinst."@da ; f:title "lotto" ; f:url <https://lex.dk/lotto> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "luck-flight" ;
-      f:text "Kan man virkelig slet ikke vide, hvad mønten viser? Den følger faste regler: hvor hårdt den bliver kastet, og hvor hurtigt den drejer. Kendte man det hele præcist, kunne man regne det ud. Men en bitte lille {a:forskel} i hånden ændrer svaret. Derfor kalder vi det tilfældigt."@da ]
+      f:text "Kan man virkelig slet ikke vide, hvad mønten viser? Den følger faste regler: hvor hårdt den bliver kastet, og hvor hurtigt den drejer. Kendte man det hele præcist, kunne man regne det ud. Men en bitte lille {a:forskel} i hånden ændrer svaret. Derfor kalder vi det tilfældigt."@da ;
+      f:sources (
+        [ f:claim "Et kast følger faste regler og kunne i princippet regnes ud. I praksis kan ingen gøre det."@da ; f:title "tilfældighed" ; f:url <https://lex.dk/tilfældighed> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "luck-atoms" ;
-      f:text "Er alt så til at regne ud, hvis man bare ved nok? Nej. Alting er lavet af noget meget småt, der hedder atomer. Nogle slags atomer {a:går i stykker} af sig selv. Ingen kan sige, hvornår det sker for ét af dem, kun hvor stor chancen er."@da ]
+      f:text "Er alt så til at regne ud, hvis man bare ved nok? Nej. Alting er lavet af noget meget småt, der hedder atomer. Nogle slags atomer {a:går i stykker} af sig selv. Ingen kan sige, hvornår det sker for ét af dem, kun hvor stor chancen er."@da ;
+      f:sources (
+        [ f:claim "Ingen kan forudsige, hvornår et radioaktivt atom går i stykker."@da ; f:title "tilfældighed" ; f:url <https://lex.dk/tilfældighed> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Radioaktive atomkerner går i stykker af sig selv."@da ; f:title "radioaktivitet" ; f:url <https://lex.dk/radioaktivitet> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "luck-weather" ;
-      f:text "Hvad med vejret? Der er ingen kugler at tælle. Ingen kan måle vejret helt præcist alle steder. Derfor regner en computer det ud mange gange med små forskelle."@da ]
+      f:text "Hvad med vejret? Der er ingen kugler at tælle. Ingen kan måle vejret helt præcist alle steder. Derfor regner en computer det ud mange gange med små forskelle."@da ;
+      f:sources (
+        [ f:claim "En vejrudsigt regnes mange gange med små forskelle, og svarene bruges til at finde chancen for regn."@da ; f:title "Fact sheet: Ensemble weather forecasting" ; f:url <https://www.ecmwf.int/en/about/media-centre/focus/2017/fact-sheet-ensemble-weather-forecasting> ] ) ]
     [ f:figure "luck-weather" ;
       f:text "{b:Regner} det i de fleste af svarene, er chancen for regn stor. Regner det i få af dem, er den lille. Så tæller man alligevel noget: ikke kugler, men svar."@da ]
     [ f:figure "luck-choice" ;
@@ -95,7 +104,7 @@ f:chance-lige-stor a f:NumberTask ; f:exercises f:chance ;
 
 f:chance-hjulet a f:NumberTask ; f:exercises f:chance ;
   f:figure "luck-task-wheel" ;
-  f:prompt "Det store felt på hjulet er lige så stort som de tre små til sammen. Du vinder, når pilen peger på et lille felt med en stjerne. Hvor mange af de små felter skal have en stjerne, før du har lige så stor chance for at vinde som for at tabe?"@da ;
+  f:prompt "Det store felt er lige så stort som de tre små til sammen. Du vinder på et lille felt med en stjerne. Hvor mange små felter skal have en stjerne, før chancen for at vinde og tabe er lige stor?"@da ;
   f:answer 3 ;
   f:hint "Er det antallet af felter, der tæller, eller hvor meget de fylder?"@da ;
   f:because "De tre små fylder lige så meget som det store. Felterne er ikke lige store, så du kan ikke bare tælle dem."@da .

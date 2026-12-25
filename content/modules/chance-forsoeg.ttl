@@ -1,10 +1,9 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: tal, der skal tælles eller aflæses, er tegnet ud fra data i et script og talt igen af et andet.
 # Slagene er lavet af en computer med tilfældige tal. De 12, 60 og 600 slag er begyndelsen af de samme 6000. Blandt mange serier er der valgt en, der ser almindelig ud. Den skæve terning er lavet, så en sekser er 1,7 gange så sandsynlig som hver af de andre sider.
 # De 1000 gange 600 slag er også lavet af en computer. Det største antal seksere var 133. 150 eller flere sker cirka 1 gang ud af 7 millioner (regnet med binomialfordelingen).
-# John Kerrich kastede en mønt 10.000 gange i en lejr i Danmark under anden verdenskrig og fik krone 5067 gange: https://en.wikipedia.org/wiki/John_Edmund_Kerrich
-# Kilden er ikke åbnet.
 
 f:modul-chance-forsoeg a f:Module ;
   f:teaches f:chance-forsoeg ;
@@ -23,7 +22,9 @@ f:modul-chance-forsoeg a f:Module ;
     [ f:figure "trial-sixty" ;
       f:text "Vi slår videre til 60 slag. Nu venter du cirka 10 af hver. {b:Firerne} er kommet med. Søjlerne er stadig ikke lige høje, men ingen er helt tomme."@da ]
     [ f:figure "trial-six-hundred" ;
-      f:text "Her er 600 slag. Vi venter cirka 100 af hver. {a:Linjen} viser, hvor 100 er. Søjlerne ligger tæt på den. Forsøget falder til ro, når du slår mange gange."@da ]
+      f:text "Her er 600 slag. Vi venter cirka 100 af hver. {a:Linjen} viser, hvor 100 er. Søjlerne ligger tæt på den. Forsøget falder til ro, når du slår mange gange."@da ;
+      f:sources (
+        [ f:claim "Jo flere gange man gentager et forsøg, jo tættere kommer andelen på sandsynligheden."@da ; f:title "de store tals lov" ; f:url <https://lex.dk/de_store_tals_lov> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "trial-drown" ;
       f:text "Hvorfor falder det til ro? Bliver heldet lavet om til uheld bagefter? Nej. De første 12 slag er her stadig, helt skæve. Der er bare kommet så mange nye, at de {a:drukner}."@da ]
     [ f:figure "trial-gap" ;
@@ -35,7 +36,9 @@ f:modul-chance-forsoeg a f:Module ;
     [ f:figure "trial-honest" ;
       f:text "Lad en computer slå 600 gange med en helt ærlig terning og tælle sekserne. Lad den gøre det 1000 gange. Den fik aldrig flere end {a:133}. Din terning fik {b:150}. Så er det meget svært at tro på held."@da ]
     [ f:figure "trial-honest" ;
-      f:text "Hvordan kan en computer slå, når den følger regler? Den regner sig til tal, der hopper rundt uden et mønster, man kan se. De er ikke helt tilfældige. Men de ligner så godt, at de kan bruges her."@da ]
+      f:text "Hvordan kan en computer slå, når den følger regler? Den regner sig til tal, der hopper rundt uden et mønster, man kan se. De er ikke helt tilfældige. Men de ligner så godt, at de kan bruges her."@da ;
+      f:sources (
+        [ f:claim "En computer laver tal, der ligner tilfældige tal, efter en fast regel."@da ; f:title "tilfældige tal" ; f:url <https://lex.dk/tilfældige_tal> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "trial-honest" ;
       f:text "Men er det bevist? Ikke helt. En ærlig terning kan godt give 150 seksere. Det sker cirka 1 gang ud af 7 millioner. Et forsøg med chance kan gøre dig meget sikker, men aldrig helt sikker."@da ]
     [ f:figure "trial-pin" ;
@@ -47,7 +50,9 @@ f:modul-chance-forsoeg a f:Module ;
     [ f:figure "trial-again" ;
       f:text "Gør forsøget om. Du får andre tal, og det er ikke en fejl. Det, der er værd at tro på, er det, der kommer igen hver gang."@da ]
     [ f:figure "trial-kerrich" ;
-      f:text "Under anden verdenskrig sad John Kerrich fanget i en lejr i Danmark. Sammen med en anden fange, Eric Christensen, kastede Kerrich en mønt 10.000 gange. Den viste {a:krone} 5067 gange. Halvdelen er 5000."@da ]
+      f:text "Under anden verdenskrig sad John Kerrich fanget i en lejr i Danmark. Sammen med en anden fange, Eric Christensen, kastede Kerrich en mønt 10.000 gange. Den viste {a:krone} 5067 gange. Halvdelen er 5000."@da ;
+      f:sources (
+        [ f:claim "John Kerrich og Eric Christensen kastede en mønt 10.000 gange i en lejr i Danmark og fik krone 5067 gange."@da ; f:title "John Edmund Kerrich" ; f:url <https://en.wikipedia.org/wiki/John_Edmund_Kerrich> ] ) ]
     [ f:figure "trial-kerrich" ;
       f:text "5067 er 67 mere end halvdelen. Var mønten så skæv? Det kan man ikke sige. Så langt fra halvdelen, eller længere, kommer en ærlig mønt cirka 18 ud af 100 gange. Den beregning kræver mere matematik."@da ]
   ) ;

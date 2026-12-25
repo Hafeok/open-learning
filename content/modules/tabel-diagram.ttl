@@ -1,8 +1,7 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: søjlerne på figurerne er tegnet ud fra tallene i et script, og et særskilt script tæller og aflæser dem igen.
-# William Playfair og det første søjlediagram fra 1786: https://en.wikipedia.org/wiki/William_Playfair
-# Kilden er ikke åbnet.
 
 f:modul-tabel-diagram a f:Module ;
   f:teaches f:tabel-diagram ;
@@ -17,7 +16,9 @@ f:modul-tabel-diagram a f:Module ;
     [ f:figure "chart-total" ;
       f:text "Passer tallet i alt, er tabellen så rigtig? Ikke altid. Har du talt en pære som et æble, er der stadig {a:28}. Der er 1 for lidt ét sted og 1 for meget et andet. Tallet i alt finder mange fejl, men ikke alle."@da ]
     [ f:figure "chart-bars" ;
-      f:text "Lav nu et diagram. Tegn en søjle for hver slags. Søjlen er lige så høj som tallet. Du ser med det samme, at {a:banan} er højest, uden at læse et eneste tal."@da ]
+      f:text "Lav nu et diagram. Tegn en søjle for hver slags. Søjlen er lige så høj som tallet. Du ser med det samme, at {a:banan} er højest, uden at læse et eneste tal."@da ;
+      f:sources (
+        [ f:claim "I et søjlediagram viser søjlernes højde, hvor meget der er."@da ; f:title "søjlediagram" ; f:url <https://lex.dk/søjlediagram> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "chart-bars" ;
       f:text "Hvorfor kan du stole på højden? Alle søjler står på den samme linje, og 1 stykke frugt fylder lige meget i dem alle. Så er {a:den højeste} også den med flest. Ligger ting tæt i én række og spredt i en anden, dur det ikke."@da ]
     [ f:figure "chart-axis" ;
@@ -47,7 +48,9 @@ f:modul-tabel-diagram a f:Module ;
     [ f:figure "chart-which" ;
       f:text "Hvornår er hvad bedst? {a:Tabellen} giver dig det præcise tal. {b:Diagrammet} viser dig mønstret. Skal du bestille varer, bruger du tabellen. Skal du overbevise nogen, bruger du diagrammet, og så uden at snyde."@da ]
     [ f:figure "chart-playfair" ;
-      f:text "Et af de første søjlediagrammer blev lavet i 1786 af William Playfair. Han viste handel over mange år med en linje. Linjen viser vejen fra år til år. For Skotland havde han kun tal fra ét år, og så er der ingen vej at tegne. Derfor tegnede han søjler."@da ]
+      f:text "Et af de første søjlediagrammer blev lavet i 1786 af William Playfair. Han viste handel over mange år med en linje. Linjen viser vejen fra år til år. For Skotland havde han kun tal fra ét år, og så er der ingen vej at tegne. Derfor tegnede han søjler."@da ;
+      f:sources (
+        [ f:claim "William Playfair tegnede i 1786 et af de første søjlediagrammer. Det viste Skotlands handel i ét år."@da ; f:title "William Playfair" ; f:url <https://en.wikipedia.org/wiki/William_Playfair> ] ) ]
     [ f:figure "chart-bars" ;
       f:text "Diagrammet siger, hvad der blev solgt. Det siger ikke hvorfor. Måske er bananer bedst. Måske var de billige, eller måske var der ikke flere æbler. Skal du vide det, må du undersøge noget mere."@da ]
   ) ;
