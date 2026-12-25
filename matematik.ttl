@@ -303,7 +303,7 @@ f:moenstre a f:Concept ; f:label "Mønstre"@da ; f:subject f:Matematik ;
 
 f:talfoelger a f:Concept ; f:label "Talfølger"@da ; f:subject f:Matematik ;
   f:strand f:strand-algebra ; f:stage f:stage-1 ; f:gradeBand 3 ;
-  f:requires f:moenstre, f:plus ;
+  f:requires f:moenstre, f:minus ;
   f:goal "Jeg kan finde reglen i 3, 6, 9, 12"@da .
 
 f:lighedstegn a f:Concept ; f:label "Lighedstegnet"@da ; f:subject f:Matematik ;
@@ -314,6 +314,7 @@ f:lighedstegn a f:Concept ; f:label "Lighedstegnet"@da ; f:subject f:Matematik ;
 f:regneregler a f:Concept ; f:label "Bytte om og samle"@da ; f:subject f:Matematik ;
   f:strand f:strand-algebra ; f:stage f:stage-1 ; f:gradeBand 3 ;
   f:requires f:gange ;
+  f:related f:plus-og-gange ;
   f:goal "Jeg kan bruge, at 3 · 5 = 5 · 3"@da .
 
 f:ubekendte a f:Concept ; f:label "Ubekendte"@da ; f:subject f:Matematik ;
@@ -328,12 +329,13 @@ f:variable a f:Concept ; f:label "Variable"@da ; f:subject f:Matematik ;
 
 f:udtryk a f:Concept ; f:label "Udtryk med variable"@da ; f:subject f:Matematik ;
   f:strand f:strand-algebra ; f:stage f:stage-3 ; f:gradeBand 9 ;
-  f:requires f:variable, f:regneraekkefoelge ;
+  f:requires f:variable, f:regneraekkefoelge, f:plus-og-minus ;
   f:goal "Jeg kan samle led som 2a + 3a"@da .
 
 f:formler a f:Concept ; f:label "Formler"@da ; f:subject f:Matematik ;
   f:strand f:strand-algebra ; f:stage f:stage-3 ; f:gradeBand 9 ;
   f:requires f:udtryk ;
+  f:related f:ubekendte ;
   f:goal "Jeg kan sætte tal ind i en formel"@da .
 
 f:parenteser a f:Concept ; f:label "Gange ind i parenteser"@da ; f:subject f:Matematik ;

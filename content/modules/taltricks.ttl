@@ -17,21 +17,29 @@ f:modul-taltricks a f:Module ;
     [ f:figure "trick-letters" ;
       f:text "Skriv {a:n} for posen. Så kan hele tricket stå i en tabel. Det sidste skridt er n plus 1 minus n. De to n går op. Det var svært at se med tal, men med et bogstav er det kun seks korte linjer."@da ]
     [ f:figure "trick-double" ;
-      f:text "Se godt på det tredje skridt. Når du ganger med 2, bliver alt fordoblet, både posen og de 3 klodser. n plus 3 to gange er {a:2n plus 6}. Glemmer du klodserne, passer tricket ikke."@da ]
+      f:text "Se godt på det tredje skridt. Når du ganger med 2, bliver alt fordoblet, både posen og de 3 klodser. n plus 3 to gange er {a:2n plus 6}. Det er ligesom 2 gange 13, der er 2 gange 10 plus 2 gange 3."@da ]
     [ f:figure "trick-letters" ;
       f:text "Det er også derfor, at du må dele til sidst. 2n plus 2 delt med 2 er n plus 1. Både poserne og klodserne bliver halveret. Var der 2n plus 3, ville der komme en halv klods."@da ]
     [ f:figure "trick-negative" ;
       f:text "Virker det med tal under nul? {b:Minus 4} bliver til minus 1, minus 2, minus 6 og minus 3. Så skal du trække minus 4 fra. Minus 3 minus minus 4 er 1. Bogstavet passer på alle tal, også dem, du ikke tænkte på."@da ]
+    [ f:figure "trick-bags" ;
+      f:text "Hvorfor passer bogstavet på alle tal? Fordi intet skridt kigger ned i {a:posen}. To ens poser er altid 2n, og n minus n er altid 0. Det gælder også, når der er kolde klodser i posen."@da ]
     [ f:figure "trick-own" ;
       f:text "Lav nu dit eget. Du skal bare holde øje med udtrykket. Her ender det på {a:n plus 7}. Trækker din ven sit tal fra, er der altid 7. Vil du hellere have 100, så læg mere til undervejs."@da ]
     [ f:figure "trick-own" ;
       f:text "Du kan også gætte tallet. Lad være med at trække det fra. Så siger din ven, hvad n plus 7 er, og du trækker 7 fra i hovedet. Jo flere skridt der er, jo sværere er det at gennemskue."@da ]
     [ f:figure "trick-dice-steps" ;
-      f:text "Et trick kan bære to tal på én gang. Slå med to terninger. Gang den første med 2. Læg 5 til. Gang med 5. Læg den anden til. Træk 25 fra. Så står der {a:10a plus b}."@da ]
+      f:text "Et trick kan bære to tal på én gang. Slå med to terninger. Den første er {a:a}. Gang den med 2, og læg 5 til. Det er 2a plus 5."@da ]
+    [ f:figure "trick-dice-steps" ;
+      f:text "Gang nu det hele med 5. 5 gange 2a er {a:10a}, og 5 gange 5 er 25. Læg den anden terning til, og træk de 25 fra. Så står der {a:10a plus b}."@da ]
+    [ f:figure "trick-dice-steps" ;
+      f:text "Hvorfor lige de tal? 2 gange 5 er 10, og det er hele hemmeligheden. De 5, du lagde til, er kun for at skjule det. De blev til 25, og dem tager du væk igen."@da ]
     [ f:figure "trick-dice" ;
       f:text "Hvorfor er 10a plus b smart? {a:Den første} terning bliver til tiere, og {b:den anden} bliver til enere. 4 og 6 bliver til 46. Du kan læse begge terninger direkte i svaret."@da ]
+    [ f:figure "trick-dice" ;
+      f:text "Virker det med alle tal? Nej. Er det første 3 og det andet 12, får du 42. Det ligner 4 og 2. {b:Det andet tal} skal være under 10, for der er kun plads til ét ciffer. En terning går kun til 6, så dér går det godt."@da ]
     [ f:figure "trick-zero" ;
-      f:text "Hvornår går det galt? Hvis dit trick {a:deler med det hemmelige tal}. n gange 3 delt med n er 3. Men vælger din ven {b:0}, skal der deles med nul, og det kan man ikke. Se altid efter, om et tal kan vælte dit trick."@da ]
+      f:text "Hvornår går det galt? Hvis dit trick {a:deler med det hemmelige tal}. n gange 3 delt med n er 3. Vælger din ven {b:0}, skal der deles med nul, og det kan man ikke. Se altid efter, om et tal kan vælte dit trick."@da ]
   ) ;
   f:tasks (
     f:taltricks-proev-otte
@@ -43,10 +51,12 @@ f:modul-taltricks a f:Module ;
     f:taltricks-byg-tricket
     f:taltricks-terninger
     f:taltricks-glemt-skridt
+    f:taltricks-kort-i-stedet
+    f:taltricks-kalender-formlen
     f:taltricks-kalender
     f:taltricks-tre-paa-raekke
     f:taltricks-altid-ti
-    f:taltricks-hvem-vaelter
+    f:taltricks-tallet-paa-sedlen
     f:taltricks-lav-hundrede
   ) .
 
@@ -105,12 +115,25 @@ f:taltricks-glemt-skridt a f:NumberTask ; f:exercises f:taltricks ;
   f:hint "Hvor meget er der for meget?"@da ;
   f:because "87 minus 25 er 62. Terningerne viste 6 og 2."@da .
 
+f:taltricks-kort-i-stedet a f:NumberTask ; f:exercises f:taltricks ;
+  f:prompt "Du bruger terningtricket med to spillekort i stedet. Det første kort er 5, og det andet er 13. Hvilket tal ender din ven på?"@da ;
+  f:answer 63 ;
+  f:hint "Det sidste udtryk er 10a plus b. Hvad er a, og hvad er b?"@da ;
+  f:because "50 plus 13 er 63. Det ligner 6 og 3, så du ville gætte galt. Det andet tal skal være under 10."@da .
+
+f:taltricks-kalender-formlen a f:NumberTask ; f:exercises f:taltricks ;
+  f:figure "trick-calendar-letters" ;
+  f:prompt "Fire dage i en kalender ligger i et kvadrat. Den første dag er n. Læg alle fire sammen. Det bliver 4n plus et tal. Hvilket tal?"@da ;
+  f:answer 16 ;
+  f:hint "Saml de fire n for sig. Hvad er der så tilbage?"@da ;
+  f:because "1 plus 7 plus 8 er 16. Dagen lige under er 7 større, for en uge har 7 dage."@da .
+
 f:taltricks-kalender a f:NumberTask ; f:exercises f:taltricks ;
   f:figure "trick-calendar-letters" ;
-  f:prompt "Tag fire dage i en kalender, der ligger i et kvadrat. Kald den første n. Læg dem sammen, og du får 4n plus 16. En ven siger, at summen er 48. Hvad er den første dag?"@da ;
+  f:prompt "Fire dage i en kalender ligger i et kvadrat. En ven lægger dem sammen og får 48. Hvad er den første dag?"@da ;
   f:answer 8 ;
-  f:hint "Træk 16 fra først."@da ;
-  f:because "48 minus 16 er 32, og 32 delt med 4 er 8. Prøv efter: 8 plus 9 plus 15 plus 16 er 48."@da .
+  f:hint "Kald den første n. Hvad er summen så?"@da ;
+  f:because "Summen er 4n plus 16. 48 minus 16 er 32, og 32 delt med 4 er 8. Prøv efter: 8 plus 9 plus 15 plus 16 er 48."@da .
 
 f:taltricks-tre-paa-raekke a f:NumberTask ; f:exercises f:taltricks ;
   f:prompt "Din ven lægger tre tal, der følger lige efter hinanden, sammen og får minus 12. Hvad er det midterste?"@da ;
@@ -124,11 +147,11 @@ f:taltricks-altid-ti a f:NumberTask ; f:exercises f:taltricks ;
   f:hint "Hvad er et tal plus dets modsatte tal?"@da ;
   f:because "Minus n plus n er 0. Der er kun 10 tilbage."@da .
 
-f:taltricks-hvem-vaelter a f:NumberTask ; f:exercises f:taltricks ;
-  f:prompt "Et trick siger: gang dit tal med 6, og del så med dit tal. Svaret er altid 6, bortset fra ét tal. Hvilket?"@da ;
-  f:answer 0 ;
-  f:hint "Hvilket tal kan man aldrig dele med?"@da ;
-  f:because "Man kan ikke dele med nul. For alle andre tal passer det, også dem under nul."@da .
+f:taltricks-tallet-paa-sedlen a f:NumberTask ; f:exercises f:taltricks ;
+  f:prompt "Tænk på et tal. Læg 4 til, og skriv resultatet på en seddel. Gang det med 6. Del med tallet på sedlen. Alle ender på 6, bortset fra ét tal. Hvilket tal vælter tricket?"@da ;
+  f:answer -4 ;
+  f:hint "Hvad må der ikke stå på sedlen, når du skal dele med det?"@da ;
+  f:because "Minus 4 plus 4 er 0. Så står der 0 på sedlen, og man kan ikke dele med nul."@da .
 
 f:taltricks-lav-hundrede a f:NumberTask ; f:exercises f:taltricks ;
   f:prompt "Tænk på et tal. Læg noget til. Gang med 2. Læg 40 til. Del med 2. Træk dit tal fra. Alle skal ende på 100. Hvor meget skal der lægges til i første skridt?"@da ;

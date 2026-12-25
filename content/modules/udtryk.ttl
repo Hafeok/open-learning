@@ -11,19 +11,23 @@ f:modul-udtryk a f:Module ;
     [ f:figure "expr-long" ;
       f:text "Hvorfor passer det? 2a er kort for {a:a plus a}. 3a er kort for {a:a plus a plus a}. Tæl dem. Der er fem i alt. Det gælder, uanset hvilket tal a er."@da ]
     [ f:figure "expr-terms" ;
-      f:text "Et regnestykke med bogstaver hedder et udtryk. Det er delt i bidder af plus og minus. Hver bid hedder et led. Her er der 3 led: {a:5a}, {b:2b} og 7."@da ]
+      f:text "Et regnestykke med bogstaver hedder et udtryk. Det er delt i bidder af plus og minus. Hver bid hedder et led, og tegnet foran hører med. Her er der 3 led: {a:5a}, {b:plus 2b} og minus 7."@da ]
     [ f:figure "expr-mixed" ;
-      f:text "Hvad er {a:2a} plus {b:3b}? Der er to slags poser, og de kan veje forskelligt. Du kan ikke sige, at det er fem af noget. Så lader du det stå. Kun led af samme slags kan samles."@da ]
+      f:text "Hvad er {a:2a} plus {b:3b}? Der er to slags poser, og der kan være forskelligt antal i dem. Du kan ikke sige, at det er fem af noget. Så lader du det stå. Kun led af samme slags kan samles."@da ]
+    [ f:figure "expr-mixed" ;
+      f:text "Mange skriver 5ab. Men ab betyder a gange b, og her er intet ganget sammen. Prøv med {a:a} lig med 10 og {b:b} lig med 1. 2a plus 3b er 23, men 5 gange a gange b er 50."@da ]
     [ f:figure "expr-loose" ;
       f:text "Hvad er {a:2a} plus 3? Mange skriver 5a. Prøv efter med a lig med 10. 2a plus 3 er 23, men 5a er 50. De 3 klodser ligger løse. De er ikke poser."@da ]
     [ f:figure "expr-test" ;
-      f:text "Men se her: når a er 1, giver {a:2a plus 3} og {b:5a} det samme. De mødes i ét tal. To udtryk er kun lige store, når de passer for alle tal. Ét tal kan vælte en regel, men det kan ikke bevise den."@da ]
+      f:text "Men se her: når a er 1, giver {a:2a plus 3} og {b:5a} det samme. De mødes i ét tal. Man må kun skrive det ene i stedet for det andet, når de er lige store for alle tal. Ét tal kan vælte en regel, men det kan ikke bevise den."@da ]
     [ f:figure "expr-sort" ;
       f:text "Er der mange led, så saml dem slags for slags. Læg {a:poserne} sammen og {b:klodserne} sammen. 2a plus 3 plus 4a plus 1 bliver til 6a plus 4. Det må du, for du må bytte om og samle, når du lægger til."@da ]
     [ f:figure "expr-minus" ;
       f:text "{a:5a} minus {b:2a} er 3a. Du tager 2 poser væk. Et a alene er 1a, vi skriver bare ikke 1-tallet. Og 3a minus 3a er 0, uanset hvor meget der var i poserne."@da ]
+    [ f:figure "expr-minus" ;
+      f:text "Med minus skal du passe på, når du bytter om. {b:Minus 2a} betyder: tag 2 poser væk. De skal væk, uanset hvornår du gør det. Derfor følger tegnet med, når du flytter et led."@da ]
     [ f:figure "expr-big" ;
-      f:text "Med minus skal du passe på. {b:Tegnet foran leddet} hører til leddet. Flytter du leddet, flytter tegnet med. 7a plus 5 minus 3a minus 5 plus a. De to femmere går op. 7a minus 3a plus a er 5a."@da ]
+      f:text "Se på 7a plus 5 minus 3a minus 5 plus a. Flyt {a:minus 3a} hen til 7a, og tag tegnet med. {b:De to femmere} går op, for 5 minus 5 er 0. 7a minus 3a plus a er 5a."@da ]
     [ f:figure "expr-order" ;
       f:text "Gange kommer før plus, også når gangetegnet ikke er skrevet. 2 plus {a:3a} er 2 klodser og 3 poser. Er a lig med 10, er det 2 plus 30, altså 32. Det er ikke 5 gange 10."@da ]
     [ f:figure "expr-square" ;
@@ -42,6 +46,7 @@ f:modul-udtryk a f:Module ;
     f:udtryk-hvor-mange-led
     f:udtryk-gaar-op
     f:udtryk-hvornaar-ens
+    f:udtryk-vaelt-reglen
     f:udtryk-omkreds
     f:udtryk-pyramide
     f:udtryk-manglende-led
@@ -86,7 +91,7 @@ f:udtryk-hvor-mange-led a f:NumberTask ; f:exercises f:udtryk ;
   f:prompt "5a plus 2b minus 7 plus a. Saml det, der kan samles. Hvor mange led er der så?"@da ;
   f:answer 3 ;
   f:hint "Hvilke led er af samme slags?"@da ;
-  f:because "5a og a bliver til 6a. Så er der 6a, 2b og 7 tilbage."@da .
+  f:because "5a og a bliver til 6a. Så er der 6a, plus 2b og minus 7 tilbage."@da .
 
 f:udtryk-gaar-op a f:NumberTask ; f:exercises f:udtryk ;
   f:prompt "Hvad er 8a plus 3 minus 8a, når a er 1234?"@da ;
@@ -99,6 +104,12 @@ f:udtryk-hvornaar-ens a f:NumberTask ; f:exercises f:udtryk ;
   f:answer 2 ;
   f:hint "Prøv små tal i begge udtryk."@da ;
   f:because "Er a lig med 2, er begge 10. For alle andre tal er de forskellige."@da .
+
+f:udtryk-vaelt-reglen a f:NumberTask ; f:exercises f:udtryk ;
+  f:prompt "Nogen siger, at 2a plus 3b er lig med 5 gange a gange b. Det passer, når a og b begge er 1. Sæt nu a lig med 2 og b lig med 1. Hvor langt er der mellem de to resultater?"@da ;
+  f:answer 3 ;
+  f:hint "Regn 2a plus 3b først. Regn så 5 gange a gange b."@da ;
+  f:because "Det ene er 4 plus 3, altså 7. Det andet er 5 gange 2 gange 1, altså 10. Ét sted, hvor det ikke passer, er nok."@da .
 
 f:udtryk-omkreds a f:NumberTask ; f:exercises f:udtryk ;
   f:figure "expr-task-rectangle" ;
