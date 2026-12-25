@@ -1,0 +1,257 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Emnet kræver Cellen og derigennem Dele. Opskriften hedder dna her, men hvordan den er skrevet, kommer i emnet DNA.
+#
+# Kontrol af facit:
+# - facit.py fordobler: 6 gange giver 64, og 1000 er nået efter 10 gange (1024). Det regner 2 gange 46, 46 plus 1 og 20 delt med 10.
+# - facit.py tæller også cellerne på div-count-task: 50 i alt, 5 i gang med at dele sig.
+# - Trinnene i rækkefølge er kontrolleret mod opslagene om mitose.
+# - Belæg: hver linje i teksterne er prøvet som svar.
+#
+# Kilderne står ved det trin eller den opgave, de er belæg for. Engelsk Wikipedia er læst i Wikimedias kopi fra november 2023.
+
+f:modul-celledeling a f:Module ;
+  f:teaches f:celledeling ;
+  f:question "Hvordan ved et sår, at det skal holde op med at vokse?"@da ;
+  f:steps (
+    [ f:figure "div-doubling" ;
+      f:text "Du begyndte som én celle. Den delte sig til to, så fire, så otte. Hver gang bliver der dobbelt så mange. Det lyder langsomt, men det er det ikke. Efter 10 gange er der over 1000 celler, og efter 20 gange over en million."@da ]
+    [ f:figure "div-human" ;
+      f:text "Et voksent menneske har cirka 30 billioner celler. Hvor mange fordoblinger skal der til? Kun cirka 45, hvis alle blev ved. I virkeligheden er det mere rodet. Nogle celler stopper tidligt, og mange dør undervejs og bliver erstattet."@da ;
+      f:sources (
+        [ f:claim "Et menneske har cirka 30 billioner celler."@da ; f:title "Cell (biology), engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Cell_(biology)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-who" ;
+      f:text "Hvorfor deler cellerne sig stadig, når man er voksen? Fordi de slides. Indersiden af tarmen bliver skiftet ud på 4 til 5 dage. Huden drysser af, og nye celler kommer nedefra."@da ;
+      f:sources (
+        [ f:claim "Tarmens inderste cellelag fornyes på 4-5 dage."@da ; f:title "Intestinal epithelium, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Intestinal_epithelium> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-copy-first" ;
+      f:text "Kan en celle bare klippe sig selv over? Nej. Fik den ene celle {a:opskriften}, stod den anden uden. Derfor skriver cellen først hele opskriften af. Så er der én til hver."@da ]
+    [ f:figure "div-chromosomes" ;
+      f:text "{a:Dna} er lange, tynde tråde. I én celle er der cirka to meter i alt. Prøv at flytte et bjerg af løst garn uden at lave knuder! Derfor bliver hver tråd viklet op og pakket tæt. Sådan en pakke hedder {a:et kromosom}."@da ;
+      f:sources (
+        [ f:claim "Dna i en menneskecelle er i alt cirka to meter langt."@da ; f:title "DNA, Lex" ; f:url <https://lex.dk/DNA> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-chromosomes" ;
+      f:text "Mennesker har 46 {a:kromosomer} i næsten hver celle. Pakket er de cirka 10.000 gange kortere end trukket ud. Hvorfor er de ikke pakket altid? Når de er pakket, kan cellen ikke læse dem. Så de bliver kun pakket, når de skal flyttes."@da ;
+      f:sources (
+        [ f:claim "Mennesket har 46 kromosomer, og de er cirka 10.000 gange kortere, når de er pakket."@da ; f:title "Kromosom, Lex" ; f:url <https://lex.dk/kromosom> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-x" ;
+      f:text "Tit bliver {a:et kromosom} tegnet som et X. Men formen er kun sådan lige før en deling. Et X er to ens kopier, der hænger sammen på midten. Resten af tiden er det kun én lang tråd. Så et X er altså opskriften og dens kopi."@da ;
+      f:sources (
+        [ f:claim "Et X-formet kromosom består af to ens halvdele, der holdes sammen."@da ; f:title "Kromosom, Lex" ; f:url <https://lex.dk/kromosom> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-line" ;
+      f:text "Nu skal kopierne fordeles. Fra hver ende af cellen vokser der {b:tråde} ind mod midten. De griber fat i {a:kromosomerne}. Der er træk fra begge sider på hvert X. Derfor ender de på række midt i cellen, som midten af et tov i tovtrækning."@da ;
+      f:sources (
+        [ f:claim "Trådene hæfter fra begge poler, og kromosomerne samles i midten."@da ; f:title "Spindle apparatus, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Spindle_apparatus> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-line" ;
+      f:text "Hvorfor venter cellen, til alle står på række? Fordi den ikke kan tælle. Men den kan mærke, om der bliver trukket i {a:hvert kromosom} fra begge sider. Mangler ét, sender det et stopsignal. Først når det sidste sidder fast, går det videre."@da ;
+      f:sources (
+        [ f:claim "Cellen venter, indtil alle kromosomer er hæftet rigtigt."@da ; f:title "Spindle apparatus, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Spindle_apparatus> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-stages" ;
+      f:text "Så bliver limen mellem de to kopier klippet over. {b:Trådene} bliver kortere og trækker {a:kopierne} til hver sin ende. Dér bliver der lavet en ny kerne om dem. Til sidst bliver selve cellen delt."@da ]
+    [ f:figure "div-animal-plant" ;
+      f:text "En dyrecelle bliver snøret sammen på midten af {a:en snor} af protein. Det er det samme slags protein, som muskler trækker med. En plantecelle har en stiv væg uden om sig. Den kan ikke snøres. I stedet bygger den {a:en ny væg} indefra og ud."@da ;
+      f:sources (
+        [ f:claim "Dyreceller snøres sammen, og planteceller bygger en væg i midten."@da ; f:title "Cytokinesis, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Cytokinesis> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-stages" ;
+      f:text "Hele rækken hedder mitose. Walther Flemming så den omkring 1880 hos salamandere. Han farvede cellerne og så tråde, der flyttede sig. Navnet kommer af det græske ord for tråd."@da ;
+      f:sources (
+        [ f:claim "Flemming studerede celledeling hos salamandere og kaldte den mitose."@da ; f:title "Walther Flemming, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Walther_Flemming> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-stages" ;
+      f:text "Selve delingen tager 1 til 2 timer. Resten af tiden vokser cellen og kopierer. Derfor ser man kun få, der er i gang, når man kigger i et mikroskop."@da ;
+      f:sources (
+        [ f:claim "Mitosen varer 1-2 timer."@da ; f:title "Cellecyklus, Lex" ; f:url <https://lex.dk/cellecyklus> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-wrong" ;
+      f:text "Hvad hvis det går galt? Så får {a:den ene} ét for meget, og den anden mangler ét. Et kromosom er tusindvis af sider i opskriften på én gang. De fleste af den slags celler dør. Derfor er det værd at vente på den sidste tråd."@da ]
+    [ f:figure "div-check" ;
+      f:text "Cellen kommer forbi flere {a:porte}, før den må dele sig. Hver port stiller et spørgsmål. Er svaret nej, stopper den og prøver at reparere fejlen. Kan den ikke det, tager den sig selv af dage."@da ;
+      f:sources (
+        [ f:claim "Cellen kontrollerer sig selv ved flere punkter i cyklussen."@da ; f:title "Cellecyklus, Lex" ; f:url <https://lex.dk/cellecyklus> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-who" ;
+      f:text "{b:Tarmens} og blodets celler bliver ved hele livet. Leverens hviler, men kan gå i gang, hvis der bliver skåret et stykke af. Nerveceller og hjertets muskler deler sig næsten aldrig. En nervecelle har tusindvis af forbindelser. Dem måtte den slippe, hvis den skulle dele sig."@da ;
+      f:sources (
+        [ f:claim "Nerve- og muskelceller forlader cyklussen for livet."@da ; f:title "Cellecyklus, Lex" ; f:url <https://lex.dk/cellecyklus> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-wound" ;
+      f:text "Så til såret. Først lukker blodet hullet med en skorpe. {b:Hudens celler} ved kanten mærker, at de mangler en nabo på den ene side. Blodpladerne sender også stoffer ud, der betyder: del jer. Så {a:vokser der nye} ind over hullet fra alle sider."@da ;
+      f:sources (
+        [ f:claim "Hudceller fra sårkanten vokser ind over såret, og vækstfaktorer styrer det."@da ; f:title "Sårheling, Lex" ; f:url <https://lex.dk/s%C3%A5rheling> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Celler fra sårkanten lukker overfladen."@da ; f:title "Wound healing, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Wound_healing> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-touch" ;
+      f:text "De stopper, når de møder hinanden. {a:En celle}, der har naboer hele vejen rundt, holder op med at dele sig. Der er heller ikke flere stoffer, der siger: del jer. Såret ved altså ikke, hvor stort det var. Hver celle mærker kun sine naboer."@da ;
+      f:sources (
+        [ f:claim "Normale celler holder op med at dele sig, når de rører hinanden."@da ; f:title "Contact inhibition, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Contact_inhibition> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-touch" ;
+      f:text "Man kan se det i en skål i et laboratorium. Cellerne breder sig, til bunden er dækket af ét lag. Så stopper de. Laver man en stribe med en nål, går cellerne ved striben i gang igen. Når den er lukket, stopper de."@da ;
+      f:sources (
+        [ f:claim "Cellerne vokser, til de dækker bunden i ét lag."@da ; f:title "Contact inhibition, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Contact_inhibition> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-fingers" ;
+      f:text "Celler skal også væk igen. Hos et foster er der {a:celler} mellem fingrene. De får besked på at pakke sig selv sammen og dø. Så kommer fingrene fri. Hos ænder bliver de, og det er svømmehuden."@da ;
+      f:sources (
+        [ f:claim "Fingre og tæer skilles, fordi cellerne imellem dør."@da ; f:title "Apoptosis, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Apoptosis> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-fingers" ;
+      f:text "Hos en voksen dør 50 til 70 milliarder celler hver dag på den måde. Det er ikke farligt, for der kommer lige så mange nye. Cellen skærer sig selv i små poser, og naboerne spiser dem. Der er intet spild og ingen betændelse."@da ;
+      f:sources (
+        [ f:claim "En voksen mister 50-70 milliarder celler om dagen ved apoptose."@da ; f:title "Apoptosis, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Apoptosis> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-cancer" ;
+      f:text "Hver celle har altså både en speeder og flere bremser. Går speederen i hak, kan bremserne stadig stoppe den. Men går flere ting i stykker i den samme celle, deler {a:den} sig uden at stoppe. Det hedder kræft."@da ;
+      f:sources (
+        [ f:claim "Kræftceller deler sig uden signal og overhører stopsignaler."@da ; f:title "Cancer, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Cancer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-cancer" ;
+      f:text "Hvorfor får alle så ikke kræft? Fordi der skal flere fejl til i den samme celle, og det tager tit mange år. Kræft smitter ikke."@da ;
+      f:sources (
+        [ f:claim "Mange kræftformer skyldes fejl, der samler sig i kroppens celler."@da ; f:title "Somatic mutation, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Somatic_mutation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-cancer" ;
+      f:text "Noget medicin mod kræft rammer celler, der deler sig hurtigt. Hårets celler deler sig også hurtigt. Derfor taber mange håret, mens de får medicinen, og derfor kommer det igen bagefter."@da ]
+    [ f:figure "div-telomere" ;
+      f:text "Kan en celle blive ved for evigt? De fleste kan ikke. Leonard Hayflick fandt, at almindelige celler i en skål stopper efter 40 til 60 delinger. For enden af hvert kromosom sidder {a:en hætte}. Den bliver lidt kortere, hver gang kromosomet bliver kopieret."@da ;
+      f:sources (
+        [ f:claim "Normale celler deler sig 40-60 gange, før de stopper."@da ; f:title "Hayflick limit, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Hayflick_limit> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Telomererne i kromosomets ender bliver kortere ved deling."@da ; f:title "Telomer, Lex" ; f:url <https://lex.dk/telomer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "div-telomere" ;
+      f:text "Hvorfor bliver {a:hætten} kortere? Maskinen, der kopierer, skal have noget at stå på. Den kan ikke kopiere det sidste stykke, den selv står på. Celler, der skal give liv videre, har et stof, som bygger hætten op igen. Det har de fleste kræftceller også."@da ;
+      f:sources (
+        [ f:claim "Et enzym, telomerase, kan forlænge telomererne."@da ; f:title "Telomer, Lex" ; f:url <https://lex.dk/telomer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "germ-double" ;
+      f:text "Bakterier deler sig også, men lettere. De har kun ét ringformet stykke dna og ingen kerne. De kopierer ringen, og så bygger de en væg imellem. Derfor kan det gøres på 20 minutter. Du er tungere at flytte: 46 kromosomer skal med."@da ]
+    [ f:figure "div-wound" ;
+      f:text "Tilbage til spørgsmålet. Ingen i såret kender planen. {a:Cellerne} deler sig, når de mangler en nabo og får besked. De stopper, når pladsen er fyldt."@da ]
+    [ f:figure "div-wound" ;
+      f:text "Mange små regler giver én pæn hud. Hvordan ved en krop, at en arm er lang nok? Det forsker man stadig i."@da ]
+  ) ;
+  f:tasks (
+    f:celledeling-seks-gange
+    f:celledeling-naa-tusind
+    f:celledeling-kopier
+    f:celledeling-en-for-meget
+    f:celledeling-trin-og-tegning
+    f:celledeling-delingens-gang
+    f:celledeling-hvem-deler-sig
+    f:celledeling-hvad-stopper
+    f:celledeling-hvorfor-ikke-klippe
+    f:celledeling-hvor-laenge
+  ) .
+
+f:celledeling-seks-gange a f:NumberTask ; f:exercises f:celledeling ;
+  f:figure "div-doubling" ;
+  f:prompt "Én celle deler sig, og alle de nye deler sig også. Det sker 6 gange. Hvor mange celler er der?"@da ;
+  f:answer 64 ;
+  f:hint "Skriv rækken: 1, 2, 4. Gør det dobbelte hver gang."@da ;
+  f:because "1, 2, 4, 8, 16, 32, 64. Seks fordoblinger giver 64."@da .
+
+f:celledeling-naa-tusind a f:NumberTask ; f:exercises f:celledeling ;
+  f:prompt "Du begynder med 1 celle. Hvor mange gange skal alle dele sig, før der er mere end 1000?"@da ;
+  f:answer 10 ;
+  f:hint "Fem gange giver 32. Hvad giver fem gange til?"@da ;
+  f:because "Efter 5 gange er der 32, og 32 gange 32 er 1024. Efter 9 gange er der kun 512. Så det er 10."@da .
+
+f:celledeling-kopier a f:NumberTask ; f:exercises f:celledeling ;
+  f:figure "div-x" ;
+  f:prompt "En celle med 46 kromosomer har lige lavet en kopi af dem alle. De hænger sammen to og to. Hvor mange kopier er der i alt?"@da ;
+  f:answer 92 ;
+  f:hint "Hvert X er to ens halvdele."@da ;
+  f:because "2 gange 46 er 92. Hver ny celle får 46."@da .
+
+f:celledeling-en-for-meget a f:NumberTask ; f:exercises f:celledeling ;
+  f:figure "div-wrong" ;
+  f:prompt "En celle med 46 kromosomer deler sig. Ét X bliver ikke skilt ad, så begge halvdele ryger til den samme side. Den ene celle får 47. Hvor mange får den anden?"@da ;
+  f:answer 45 ;
+  f:hint "Der er 92 halvdele at dele ud af."@da ;
+  f:because "47 plus 45 er 92. Den ene fik en for meget, og den kom fra den anden."@da .
+
+f:celledeling-trin-og-tegning a f:MatchWordsTask ; f:exercises f:celledeling ;
+  f:prompt "Hvad sker der på hver tegning? Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "dna bliver pakket sammen"@da ; f:figure "div-card-pack" ]
+    [ f:word "alle står på række"@da ; f:figure "div-card-line" ]
+    [ f:word "kopierne trækkes fra hinanden"@da ; f:figure "div-card-pull" ]
+    [ f:word "cellen snøres over"@da ; f:figure "div-card-split" ]
+  ) ;
+  f:distractors ( "cellen spiser en bakterie"@da ) ;
+  f:hint "Se på de røde. Er de samlet, på række eller i to bunker?"@da ;
+  f:because "Først pakkes de. Så står de på række. Så trækkes de til hver sin side. Til sidst er der to kerner, og cellen deles."@da .
+
+f:celledeling-delingens-gang a f:OrderTask ; f:exercises f:celledeling ;
+  f:prompt "Læg trinnene i rækkefølge."@da ;
+  f:order ( "opskriften bliver skrevet af"@da "trådene bliver pakket til kromosomer"@da "kromosomerne stiller sig på række"@da "kopierne trækkes til hver sin side"@da "cellen bliver til to"@da ) ;
+  f:hint "Hvad skal være gjort, før man kan flytte garnet? Og før man kan dele?"@da ;
+  f:because "Først skal der være to af alt. Så pakkes de, så de kan flyttes. På rækken bliver det tjekket. Så trækkes der, og til sidst deles cellen."@da .
+
+f:celledeling-hvem-deler-sig a f:SortTask ; f:exercises f:celledeling ;
+  f:prompt "Hvilke celler bliver ved med at dele sig hos en voksen?"@da ;
+  f:groups (
+    [ f:label "hele tiden"@da ; f:cards ( f:kort-celledeling-hud f:kort-celledeling-tarm f:kort-celledeling-marv ) ]
+    [ f:label "næsten aldrig"@da ; f:cards ( f:kort-celledeling-nerve f:kort-celledeling-hjerte ) ]
+  ) ;
+  f:hint "Hvad bliver slidt af eller brugt op hver dag? I marven bliver blodet lavet."@da ;
+  f:because "Hud og tarm slides, og marven laver blod hele livet. Nerver og hjertemuskel er bygget sammen med andre celler, så de bliver stående. Derfor heler de også dårligt."@da .
+
+f:celledeling-hvad-stopper a f:EvidenceTask ; f:exercises f:celledeling ;
+  f:prompt "Hvad får cellerne til at stoppe? Peg på de to linjer, der viser det."@da ;
+  f:passage f:tekst-striben ;
+  f:evidence ( "De havde naboer hele vejen rundt og delte sig ikke."@da "Da striben var lukket, stoppede delingen igen."@da ) ;
+  f:hint "Du skal finde linjerne, hvor cellerne ikke deler sig. Hvad har de to øjeblikke til fælles?"@da ;
+  f:because "Begge gange har cellerne naboer til alle sider, og begge gange står de stille. Mad og varme var ens hele tiden, så de kan ikke være grunden."@da ;
+  f:sources (
+    [ f:claim "Cellerne deler sig, til de dækker bunden, og stopper så."@da ; f:title "Contact inhibition, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Contact_inhibition> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:celledeling-hvorfor-ikke-klippe a f:EvidenceTask ; f:exercises f:celledeling ;
+  f:prompt "Peg på den linje, der viser, at opskriften bliver kopieret før delingen."@da ;
+  f:passage f:tekst-vejning ;
+  f:evidence ( "Lige før den delte sig, havde den 2 portioner."@da ) ;
+  f:hint "Hvor meget dna skal der være, hvis kopien allerede er lavet?"@da ;
+  f:because "To portioner lige før delingen betyder, at alt var skrevet af. Bagefter er der 1 til hver, og så passer det igen."@da .
+
+f:celledeling-hvor-laenge a f:NumberTask ; f:exercises f:celledeling ;
+  f:figure "div-count-task" ;
+  f:prompt "Her er celler fra spidsen af en rod. En celle bruger 20 timer på at vokse og dele sig én gang. Tæl, hvor stor en del der er i gang med at dele sig. Hvor mange timer varer delingen?"@da ;
+  f:answer 2 ;
+  f:hint "Hvor mange celler er der i alt? Er mange i gang, varer delingen længe."@da ;
+  f:because "Der er 50 celler, og 5 er i gang. Det er en tiendedel. Så går en tiendedel af tiden med det. 20 delt med 10 er 2. Du målte tid med et billede, der står stille!"@da .
+
+f:tekst-striben a f:Passage ; f:lines (
+    "I en skål lå der hudceller i ét lag."@da
+    "De havde naboer hele vejen rundt og delte sig ikke."@da
+    "En forsker lavede en stribe med en nål."@da
+    "Cellerne langs striben begyndte at dele sig."@da
+    "Skålen stod varmt hele tiden."@da
+    "De fik den samme mad hver dag."@da
+    "Da striben var lukket, stoppede delingen igen."@da
+  ) .
+
+f:tekst-vejning a f:Passage ; f:lines (
+    "Man kan måle, hvor meget dna der er i en celle."@da
+    "En ny celle havde 1 portion dna."@da
+    "Senere var cellen blevet større."@da
+    "Lige før den delte sig, havde den 2 portioner."@da
+    "Bagefter var der to celler."@da
+    "Cellen var rund, mens den delte sig."@da
+    "De to celler var næsten lige store."@da
+  ) .
+
+f:kort-celledeling-hud a f:Card ; f:label "hud"@da ; f:figure "cell-card-skin" ; f:source <https://lex.dk/mitose> .
+f:kort-celledeling-tarm a f:Card ; f:label "tarm"@da ; f:figure "div-card-gut" ; f:source <https://en.wikipedia.org/wiki/Intestinal_epithelium> .
+f:kort-celledeling-marv a f:Card ; f:label "knogle-marv"@da ; f:figure "div-card-marrow" ; f:source <https://lex.dk/mitose> .
+f:kort-celledeling-nerve a f:Card ; f:label "nerve"@da ; f:figure "cell-card-nerve" ; f:source <https://lex.dk/cellecyklus> .
+f:kort-celledeling-hjerte a f:Card ; f:label "hjerte-muskel"@da ; f:figure "div-card-heart" ; f:source <https://lex.dk/cellecyklus> .

@@ -1,0 +1,286 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Emnet kræver DNA. Bogstaverne er skrevet som på den side af dna, der ligner kopien. Kopien bruger U i stedet for T, og det står i teksten.
+# Kodetabellen på figuren er et udsnit af den rigtige.
+#
+# Kontrol af facit:
+# - facit.py oversætter ATGGAAGTTAAATAA med den rigtige kodetabel, laver kopi af TACCTCAAACAA, og regner 300/3, 3*146+3, 900/3/5 og 1+2+3.
+# - Belæg: hver linje i teksterne er prøvet som svar.
+#
+# Kilderne står ved det trin eller den opgave, de er belæg for. Engelsk Wikipedia er læst i Wikimedias kopi fra november 2023.
+
+f:modul-gener a f:Module ;
+  f:teaches f:gener ;
+  f:question "Hvorfor vokser der ikke hår på din tunge, når cellerne dér har opskriften på hår?"@da ;
+  f:steps (
+    [ f:figure "gene-hair-tongue" ;
+      f:text "En celle i din tunge og en celle i din hovedbund har den samme opskrift. Alligevel er der kun hår på hovedet. Tungens celler ved godt, hvordan man laver hår. De gør det bare ikke. Hvorfor?"@da ]
+    [ f:figure "gene-recipe" ;
+      f:text "Dna er en meget lang række bogstaver. {a:Et gen} er et stykke af den, som er opskriften på én ting. Den ting er som regel et protein. Mennesker har cirka 20.000 af den slags gener. Ordet gen fandt danskeren Wilhelm Johannsen på i 1909."@da ;
+      f:sources (
+        [ f:claim "Et gen er et stykke dna med opskrift på et protein."@da ; f:title "Gen, Lex" ; f:url <https://lex.dk/gen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Mennesket har cirka 20.000 gener for proteiner."@da ; f:title "Human genom-projektet, Lex" ; f:url <https://lex.dk/human_genom-projektet> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Johannsen indførte ordet gen i 1909."@da ; f:title "Wilhelm Johannsen, Lex" ; f:url <https://lex.dk/Wilhelm_Johannsen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-recipe" ;
+      f:text "Hvorfor lige protein? Fordi protein gør arbejdet. Hår, musklernes tråde og det røde stof i blodet er protein. Andre proteiner laver fedt, farve og sukker om. Så den, der bestemmer, hvilke proteiner der bliver lavet, bestemmer næsten alt i cellen."@da ;
+      f:sources (
+        [ f:claim "Hår består af proteinet keratin."@da ; f:title "Keratin, Lex" ; f:url <https://lex.dk/keratin> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-copy" ;
+      f:text "Opskriften må ikke forlade kernen. Derfor laver cellen først {a:en kopi} af genet. Stigen åbner sig, og bogstaverne bliver sat over for den ene side. Kopien ligner dna, men den har kun én side. Den hedder rna, og den bruger bogstavet U i stedet for T."@da ;
+      f:sources (
+        [ f:claim "Rna har uracil i stedet for thymin og er enkeltstrenget."@da ; f:title "RNA, Lex" ; f:url <https://lex.dk/RNA> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-copy" ;
+      f:text "Hvorfor ikke bare bruge {b:dna} direkte? En kopi kan blive slidt op og smidt ud, uden at originalen tager skade. Og cellen kan lave tusind kopier, når den skal bruge meget. Vil den stoppe, holder den op med at kopiere. Så er kopierne snart væk."@da ]
+    [ f:figure "gene-codon" ;
+      f:text "Et ribosom læser kopien tre bogstaver ad gangen. Hvert ord på tre betyder én bestemt perle, og perlerne bliver sat på en kæde. ATG er altid det første ord. GTG betyder {a:val}, og GAG betyder {b:glu}. Ordet TAA betyder stop."@da ;
+      f:sources (
+        [ f:claim "Tre baser svarer til én aminosyre, og koden har start- og stopord."@da ; f:title "Genetisk kode, Lex" ; f:url <https://lex.dk/genetisk_kode> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-codon" ;
+      f:text "Hvorfor tre og ikke to? Der er 20 slags perler. Med to bogstaver er der kun 16 ord, og det er for få. Med tre er der 64, så de fleste perler har flere ord. Tre af ordene betyder stop."@da ;
+      f:sources (
+        [ f:claim "Koden har 64 ord, 20 aminosyrer og 3 stopord."@da ; f:title "Genetisk kode, Lex" ; f:url <https://lex.dk/genetisk_kode> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-table" ;
+      f:text "Her er en lille del af tabellen. Marshall Nirenberg og Heinrich Matthaei fandt det første ord i 1961. De gav maskinerne en kopi, hvor der kun stod U. Ud kom en kæde med kun én slags perle, phe. Så TTT i dna måtte betyde phe."@da ;
+      f:sources (
+        [ f:claim "Nirenberg og Matthaei fandt det første ord i 1961."@da ; f:title "Genetic code, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Genetic_code> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-table" ;
+      f:text "Næsten alt levende bruger den samme tabel. En bakterie, en ko og en rose læser GAG på samme måde. Der er ingen grund til, at GAG lige skal betyde glu. Så når alle er enige, må de have arvet det fra det samme sted. Det er et af de stærkeste tegn på, at alt liv er i familie."@da ;
+      f:sources (
+        [ f:claim "Koden er næsten ens hos alle organismer."@da ; f:title "Genetisk kode, Lex" ; f:url <https://lex.dk/genetisk_kode> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "cell-ribosome" ;
+      f:text "Et ribosom bruger cirka et minut på et protein af middel størrelse. Mange ribosomer kører på {b:den samme kopi}, det ene efter det andet. Så én kopi kan blive til mange {a:kæder}. Kroppens største protein sidder i musklerne og har over 30.000 perler."@da ;
+      f:sources (
+        [ f:claim "Et protein af middel størrelse tager cirka et minut."@da ; f:title "Ribosom, Lex" ; f:url <https://lex.dk/ribosom> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Titin er det største kendte protein, over 30.000 aminosyrer."@da ; f:title "Titin, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Titin> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-fold" ;
+      f:text "Kæden er ikke færdig, før den er foldet. Nogle perler skyr vand og gemmer sig inderst. Andre trækker i hinanden. Så krøller kæden sig sammen, og hver gang bliver det til {a:den samme form}. Formen afgør, hvad proteinet kan gribe fat i."@da ;
+      f:sources (
+        [ f:claim "Rækkefølgen af aminosyrer bestemmer, hvordan kæden folder sig."@da ; f:title "Proteiner, Lex" ; f:url <https://lex.dk/proteiner> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-fold" ;
+      f:text "Kan man regne ud, hvordan en kæde vil folde sig? Det prøvede man i 50 år. I 2020 kunne et computerprogram for første gang gøre det godt for de fleste. Nu kan man gætte formen på 200 millioner proteiner. Men hvordan kæden finder derhen så hurtigt, forsker man stadig i."@da ;
+      f:sources (
+        [ f:claim "AlphaFold klarede opgaven i 2020 og har siden givet 200 millioner former."@da ; f:title "AlphaFold, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/AlphaFold> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-switch" ;
+      f:text "Et gen kan være {a:tændt} eller slukket. I hårsækkens celler er genet for hår tændt, og der bliver lavet kopi på kopi. I tungens celler er det slukket. Opskriften ligger der, men ingen læser den. Så kommer der ikke noget hår."@da ]
+    [ f:figure "gene-key" ;
+      f:text "Hvad er en kontakt i dna? Foran genet er der {b:et kort stykke}, som ikke er en opskrift. Et protein kan genkende det og sætte sig dér. Så kan maskinen, der kopierer, komme i gang. Uden det protein kører maskinen bare forbi."@da ;
+      f:sources (
+        [ f:claim "Transkriptionsfaktorer sætter sig på dna og styrer, om et gen læses."@da ; f:title "Transkriptionsfaktor, Lex" ; f:url <https://lex.dk/transkriptionsfaktor> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-key" ;
+      f:text "Men det protein er jo selv lavet af et gen. Hvem tændte så det? Et andet protein. Gener tænder og slukker for hinanden i lange rækker."@da ]
+    [ f:figure "gene-key" ;
+      f:text "Hvor begynder det så? Det begynder i ægcellen, for den er ikke ens i alle ender. Der ligger stoffer fra moren. Når cellen deler sig, får de nye celler ikke lige meget af dem. Så er de allerede forskellige."@da ]
+    [ f:figure "gene-neighbour" ;
+      f:text "Cellerne fortæller også hinanden, hvor de er. {a:En celle} sender et stof ud. {b:De nærmeste} får meget, og de fjerneste får lidt. Meget af stoffet tænder ét gen, og lidt tænder et andet. Så kan en celle mærke sin plads uden at kunne se noget."@da ;
+      f:sources (
+        [ f:claim "Signalstoffer spredes, og cellerne svarer efter hvor meget de får."@da ; f:title "Morphogen, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Morphogen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-hair-tongue" ;
+      f:text "Sådan blev tungens celler til tunge, længe før du blev født. De huskede det bagefter. Der bliver sat små mærker på dna, og gener, der ikke skal bruges, pakkes tæt. Når cellen deler sig, følger mærkerne med. Derfor bliver en tunge ved med at være en tunge."@da ;
+      f:sources (
+        [ f:claim "Mærker på dna kan følge med ved celledeling uden at ændre rækkefølgen."@da ; f:title "Epigenetik, Lex" ; f:url <https://lex.dk/epigenetik> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-fly" ;
+      f:text "Nogle gener er chefer. Et af dem hedder PAX6 og starter hele arbejdet med et øje. Forskere satte musens udgave ind i en bananflue og tændte den på et ben. Der voksede {a:et øje} på benet. Men det var et flueøje og ikke et museøje!"@da ;
+      f:sources (
+        [ f:claim "Musens PAX6 kan starte øjne hos bananfluer."@da ; f:title "PAX6, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/PAX6> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-fly" ;
+      f:text "Hvorfor ikke et museøje? Fordi chefen kun siger: byg et øje her. Hvordan øjet skal se ud, står i fluens egne gener. Og det betyder, at musen og fluen har fået den besked fra samme gamle dyr. Det levede for over 500 millioner år siden."@da ]
+    [ f:figure "gene-share" ;
+      f:text "Hvor meget af dit dna er opskrifter på protein? Kun {a:cirka 1 til 2 ud af 100}. Noget af resten er kontakter. Noget bliver til rna, der gør et arbejde selv."@da ;
+      f:sources (
+        [ f:claim "Cirka 1,5 procent af arvemassen koder for protein."@da ; f:title "Human genome, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Human_genome> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-share" ;
+      f:text "En stor del er gamle rester, blandt andet fra virusser. Hvor meget der er nyttigt, er forskere uenige om. Det er svært at vise, at noget er helt uden nytte."@da ;
+      f:sources (
+        [ f:claim "Det er omstridt, hvor meget af resten der har en opgave."@da ; f:title "Non-coding DNA, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Non-coding_DNA> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-count" ;
+      f:text "Har de klogeste dyr flest gener? Nej. {b:En dafnie}, der er mindre end et riskorn, har cirka 31.000. {a:Mennesket} har cirka 20.000."@da ;
+      f:sources (
+        [ f:claim "Dafnien har cirka 31.000 gener."@da ; f:title "Daphnia pulex, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Daphnia_pulex> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-count" ;
+      f:text "Det er ikke kun antallet, der tæller. Vores celler kan klippe den samme kopi sammen på flere måder. Og det vigtigste er, hvornår hvert gen er tændt."@da ]
+    [ f:figure "gene-two" ;
+      f:text "Du har to udgaver af næsten hvert gen, én fra hver forælder. Virker {a:den ene}, er det tit nok, selv om {b:den anden} har en fejl. Et eksempel er farven i hud og hår. Mangler begge udgaver af et bestemt gen, kan kroppen ikke lave farve. Det hedder albinisme."@da ;
+      f:sources (
+        [ f:claim "Albinisme skyldes, at der mangler et enzym til at danne farvestof."@da ; f:title "Albinisme, Lex" ; f:url <https://lex.dk/albinisme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-many" ;
+      f:text "Er der et gen for at være høj? Nej, der er tusindvis af steder i dna, som hver gør {a:lidt højere} eller {b:lidt lavere}. Sådan er det med det meste. Et gen er en opskrift på et protein og ikke på en egenskab. Mad, søvn og sygdom tæller også med."@da ]
+    [ f:figure "gene-calico" ;
+      f:text "Nogle hunkatte har orange og sorte pletter. Genet for {a:orange} sidder på X, og de har to X. Tidligt i livet slukker hver celle tilfældigt det ene. Alle celler, der kommer af den, husker valget."@da ;
+      f:sources (
+        [ f:claim "Hunkattens pletter kommer af, at ét X slukkes tilfældigt i hver celle."@da ; f:title "Calico cat, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Calico_cat> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-calico" ;
+      f:text "Så én plet er børnene af én celle. Pletterne blev altså bestemt, mens killingen var bittelille. Mary Lyon fandt ud af det i 1961."@da ;
+      f:sources (
+        [ f:claim "Mary Lyon foreslog det i 1961."@da ; f:title "X-inactivation, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/X-inactivation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-calico" ;
+      f:text "I 2001 klonede forskere en kat med pletter. En klon har helt de samme gener. Men killingen CC fik slet ikke orange i pelsen! Cellen, den kom af, havde allerede slukket for det X, hvor {a:orange} sad. Samme opskrift giver altså ikke altid samme kat."@da ;
+      f:sources (
+        [ f:claim "CC var klon af en trefarvet kat, men så anderledes ud."@da ; f:title "CC (cat), engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/CC_(cat)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-insulin" ;
+      f:text "Når alle læser det samme sprog, kan man flytte {a:et gen}. Insulin er et protein, som mennesker med diabetes kan mangle. Før tog man det fra grise og køer. I 1978 satte forskere opskriften fra mennesket ind i {b:en bakterie}. Nu laver bakterier og gær det meste af verdens insulin."@da ;
+      f:sources (
+        [ f:claim "Menneskeligt insulin blev lavet i bakterier i 1978."@da ; f:title "Insulin, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Insulin> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Insulin fremstilles med gær og kolibakterier."@da ; f:title "Insulin, Lex" ; f:url <https://lex.dk/insulin> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gene-switch" ;
+      f:text "Så derfor er der ikke hår på din tunge. Alle celler har hele kogebogen. Men de proteiner, der {a:tænder} for hår, er der ikke."@da ]
+    [ f:figure "gene-switch" ;
+      f:text "Kunne man så lave en tungecelle om til noget andet? Ja, næsten. I 2006 tændte Shinya Yamanaka fire gener i hudceller fra mus. Så glemte cellerne, hvad de var, og kunne blive til næsten alt."@da ;
+      f:sources (
+        [ f:claim "Yamanaka brugte fire gener til at lave stamceller af hudceller i 2006."@da ; f:title "Shinya Yamanaka, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Shinya_Yamanaka> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:gener-laes-genet
+    f:gener-hvor-mange-perler
+    f:gener-hvor-langt-gen
+    f:gener-fra-gen-til-haar
+    f:gener-hvor-er-det-taendt
+    f:gener-par-af-udgaver
+    f:gener-opskrift-eller-taendt
+    f:gener-chef-eller-haandvaerker
+    f:gener-gener-eller-liv
+    f:gener-hvor-lang-tid
+    f:gener-fra-den-anden-side
+  ) .
+
+f:gener-laes-genet a f:OrderTask ; f:exercises f:gener ;
+  f:figure "gene-read-task" ;
+  f:prompt "Læs bogstaverne tre ad gangen, og brug tabellen i emnet: ATG er met, GAA er glu, GTT er val, AAA er lys, TAA er stop. Læg perlerne i rækkefølge."@da ;
+  f:order ( "met"@da "glu"@da "val"@da "lys"@da ) ;
+  f:hint "Sæt en streg efter hvert tredje bogstav."@da ;
+  f:because "ATG GAA GTT AAA TAA. Det bliver met, glu, val og lys. Ved TAA stopper det, så dér kommer der ingen perle."@da .
+
+f:gener-hvor-mange-perler a f:NumberTask ; f:exercises f:gener ;
+  f:prompt "Et stykke af et gen er 300 bogstaver langt, og der er intet stop i det. Hvor mange perler bliver det til?"@da ;
+  f:answer 100 ;
+  f:hint "Hvor mange bogstaver bruger én perle?"@da ;
+  f:because "300 delt med 3 er 100."@da .
+
+f:gener-hvor-langt-gen a f:NumberTask ; f:exercises f:gener ;
+  f:prompt "Et protein har 147 perler. Hvor mange bogstaver er der i opskriften, når stop-ordet også tælles med?"@da ;
+  f:answer 444 ;
+  f:hint "Stop er også et ord. Hvor mange ord er der så?"@da ;
+  f:because "147 perler og 1 stop er 148 ord. 148 gange 3 er 444. Den kæde findes: den sidder i det røde stof i dit blod."@da ;
+  f:sources (
+    [ f:claim "Beta-kæden i hæmoglobin er 147 aminosyrer lang med startperlen."@da ; f:title "HBB, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/HBB> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:gener-fra-gen-til-haar a f:OrderTask ; f:exercises f:gener ;
+  f:prompt "Hvordan bliver et gen til hår? Læg det i rækkefølge."@da ;
+  f:order ( "et protein sætter sig på kontakten"@da "genet bliver kopieret til rna"@da "kopien forlader kernen"@da "et ribosom samler perler"@da "kæden folder sig"@da ) ;
+  f:hint "Hvad skal ske, før nogen læser genet? Hvad sker til allersidst?"@da ;
+  f:because "Uden kontakten sker der ingenting. Så kommer kopien, turen ud, kæden og foldningen. Først når den er foldet, virker den."@da .
+
+f:gener-hvor-er-det-taendt a f:MatchWordsTask ; f:exercises f:gener ;
+  f:prompt "Hvilket gen er tændt i hver slags celle? Læg det ved tegningen. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "keratin, som er hårdt og langt"@da ; f:figure "micro-card-hair" ]
+    [ f:word "insulin, som styrer sukker i blodet"@da ; f:figure "gene-card-pancreas" ]
+    [ f:word "lysozym, som ødelægger bakterier"@da ; f:figure "imm-card-tear" ]
+    [ f:word "myosin, som trækker sammen"@da ; f:figure "cell-card-muscle" ]
+  ) ;
+  f:distractors ( "grønkorn, som fanger lys"@da ) ;
+  f:hint "Hvad skal hver celle kunne? Den gule kirtel ligger bag maven."@da ;
+  f:because "Hårsækken laver keratin, bugspytkirtlen insulin, tårekirtlen lysozym og musklen myosin. Alle fire har alle fire gener. De læser bare ikke de samme."@da ;
+  f:sources (
+    [ f:claim "Insulin dannes i bugspytkirtlen."@da ; f:title "Insulin, Lex" ; f:url <https://lex.dk/insulin> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Tårer indeholder lysozym."@da ; f:title "Tårer, Lex" ; f:url <https://lex.dk/t%C3%A5rer> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:gener-par-af-udgaver a f:NumberTask ; f:exercises f:gener ;
+  f:prompt "Et gen findes i tre udgaver: 1, 2 og 3. En hund har to udgaver, og de må gerne være ens. Rækkefølgen er ligegyldig. Hvor mange forskellige par findes der?"@da ;
+  f:answer 6 ;
+  f:hint "Skriv dem op: 1 og 1, 1 og 2. Tæl ikke 2 og 1 som et nyt par."@da ;
+  f:because "11, 12, 13, 22, 23 og 33. Tre af dem er ens par, og tre er blandede. Tre udgaver giver altså seks slags hunde."@da .
+
+f:gener-opskrift-eller-taendt a f:EvidenceTask ; f:exercises f:gener ;
+  f:prompt "Hvad viser, at tarmcellen stadig har hele opskriften? Peg på den linje."@da ;
+  f:passage f:tekst-froeen ;
+  f:evidence ( "Nogle af æggene blev til svømmende haletudser."@da ) ;
+  f:hint "En haletudse har øjne, hjerte og hale. Hvor kom opskriften på dem fra?"@da ;
+  f:because "Kernen kom fra tarmen. Alligevel kom der øjne og hale ud af det. Så opskriften på dem havde ligget i tarmcellen hele tiden, bare slukket."@da ;
+  f:sources (
+    [ f:claim "Gurdon klonede en frø med kerner fra haletudsers celler i 1958."@da ; f:title "John Gurdon, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/John_Gurdon> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:gener-chef-eller-haandvaerker a f:EvidenceTask ; f:exercises f:gener ;
+  f:prompt "Hvilken linje viser, at PAX6 kun siger, at der skal bygges, og ikke hvordan?"@da ;
+  f:passage f:tekst-fluen ;
+  f:evidence ( "Øjet var bygget som et flueøje."@da ) ;
+  f:hint "Hvad havde øjet lignet, hvis musens gen bestemte alt?"@da ;
+  f:because "Et musegen gav et flueøje. Altså satte genet kun arbejdet i gang, og fluens egne gener klarede resten."@da ;
+  f:sources (
+    [ f:claim "PAX6 fra mus kan starte dannelsen af flueøjne."@da ; f:title "PAX6, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/PAX6> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:gener-gener-eller-liv a f:SortTask ; f:exercises f:gener ;
+  f:prompt "Hvad bestemmer tingen?"@da ;
+  f:groups (
+    [ f:label "næsten kun gener"@da ; f:cards ( f:kort-gener-oeje f:kort-gener-albino ) ]
+    [ f:label "næsten kun livet"@da ; f:cards ( f:kort-gener-ar f:kort-gener-sprog ) ]
+    [ f:label "begge dele"@da ; f:cards ( f:kort-gener-hoejde f:kort-gener-kraft ) ]
+  ) ;
+  f:hint "Tænk på enæggede tvillinger, der vokser op hver sit sted. Hvad ville være ens?"@da ;
+  f:because "Øjenfarve og albinisme er ens hos enæggede tvillinger, hvor de end bor. Ar og modersmål kommer af det, man oplever. Højde og kræfter har en opskrift, men mad og træning ændrer dem."@da .
+
+f:gener-hvor-lang-tid a f:NumberTask ; f:exercises f:gener ;
+  f:figure "cell-ribosome" ;
+  f:prompt "Et gen er 900 bogstaver langt. Et ribosom sætter 5 perler på i sekundet. Hvor mange sekunder bruger det?"@da ;
+  f:answer 60 ;
+  f:hint "Gå først fra bogstaver til perler."@da ;
+  f:because "900 delt med 3 er 300 perler. 300 delt med 5 er 60, altså ét minut."@da .
+
+f:gener-fra-den-anden-side a f:OrderTask ; f:exercises f:gener ;
+  f:figure "gene-table" ;
+  f:prompt "Kopimaskinen læser den side af dna, hvor der står TAC CTC AAA CAA. Find først makkerbogstaverne. Brug så: ATG er met, GAG er glu, GTT er val, TTT er phe. Læg perlerne i rækkefølge."@da ;
+  f:order ( "met"@da "glu"@da "phe"@da "val"@da ) ;
+  f:hint "Over for T sidder A. Skriv alle 12 bogstaver om, før du oversætter."@da ;
+  f:because "Makkerne er ATG GAG TTT GTT. Det giver met, glu, phe og val. Du brugte både parrene fra stigen og ordene på tre."@da .
+
+f:tekst-froeen a f:Passage ; f:lines (
+    "Et æg fra en frø fik fjernet sin kerne."@da
+    "Så fik det kernen fra en celle i en haletudses tarm."@da
+    "Ægget begyndte at dele sig."@da
+    "Nogle af æggene blev til svømmende haletudser."@da
+    "De fleste af æggene gik til grunde."@da
+    "Forsøget blev lavet af John Gurdon omkring 1960."@da
+  ) .
+
+f:tekst-fluen a f:Passage ; f:lines (
+    "Genet kom fra en mus."@da
+    "Det blev tændt i et ben hos en bananflue."@da
+    "Der voksede et øje på benet."@da
+    "Øjet var bygget som et flueøje."@da
+    "Fluer uden genet får små eller ingen øjne."@da
+    "Fluen kunne ikke rigtig se med det."@da
+  ) .
+
+f:kort-gener-oeje a f:Card ; f:label "øjen-farve"@da ; f:figure "gene-card-eye" ; f:source <https://lex.dk/%C3%B8jenfarve> .
+f:kort-gener-albino a f:Card ; f:label "albinisme"@da ; f:figure "gene-card-mouse-white" ; f:source <https://lex.dk/albinisme> .
+f:kort-gener-ar a f:Card ; f:label "et ar"@da ; f:figure "card-scar" ; f:source <https://lex.dk/s%C3%A5rheling> .
+f:kort-gener-sprog a f:Card ; f:label "modersmål"@da ; f:figure "gene-card-speech" ; f:source <https://lex.dk/genetik> .
+f:kort-gener-hoejde a f:Card ; f:label "højde"@da ; f:figure "gene-card-height" ; f:source <https://en.wikipedia.org/wiki/Human_height> .
+f:kort-gener-kraft a f:Card ; f:label "muskel-kraft"@da ; f:figure "cell-card-muscle" ; f:source <https://lex.dk/genetik> .
