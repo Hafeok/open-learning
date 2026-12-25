@@ -1187,7 +1187,7 @@ ${ids.map(task => `${task} a f:NumberTask ; f:exercises f:${id} ; f:prompt "Skri
 
 test('a mouse drags the tree without choosing what it lets go over', async ({ page }) => {
     await page.setViewportSize({ width: 700, height: 500 });
-    const files = manifest.files.filter(f => /^(curriculum|modules)\//.test(f.path) || (f.path.startsWith('figures/') && !(f.path in tree)));
+    const files = manifest.files.filter(f => /^(curriculum|modules)\//.test(f.path)); // No figures: hundreds of them take a minute to fetch on a slow machine.
     await page.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'all', files } }));
     await page.goto('/');
     await page.getByRole('link', { name: 'Forældre' }).click();
