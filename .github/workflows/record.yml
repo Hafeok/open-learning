@@ -1,0 +1,67 @@
+name: record
+
+# Records the texts that have no recording, on many machines at once. The result is a branch for a person to approve.
+on:
+  workflow_dispatch:
+    inputs:
+      first:
+        description: Modules to record before the others, such as laese-ord,taelle
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency: record
+
+env:
+  OPTIONS: --animals --elements --buttons
+  FIRST: ${{ inputs.first }}
+
+jobs:
+  share:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        share: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: astral-sh/setup-uv@v6
+      # A share that runs out of time still hands over what it has. The next run records the rest.
+      - run: timeout 325m uv run tools/speech.py $OPTIONS --first "$FIRST" --share ${{ matrix.share }}/20 || [ $? -eq 124 ]
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sentences-${{ matrix.share }}
+          path: |
+            ~/.cache/fundament-speech/*.wav
+            ~/.cache/fundament-speech/*.txt
+          retention-days: 3
+
+  collect:
+    needs: share
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: astral-sh/setup-uv@v6
+      - run: sudo apt-get update && sudo apt-get install --yes ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          path: ~/.cache/fundament-speech
+          merge-multiple: true
+      - run: uv run tools/speech.py $OPTIONS --finished --prune | tee "$RUNNER_TEMP/listen.txt"
+      - run: tail -n 300 "$RUNNER_TEMP/listen.txt" >> "$GITHUB_STEP_SUMMARY"
+      - run: |
+          git switch --create "recordings/$GITHUB_RUN_ID"
+          git add --all content/speech
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit --quiet --message "Record the texts that had no recording"
+          git push origin "recordings/$GITHUB_RUN_ID"
