@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver ingenting. Derfor er der ingen tal, man skal tælle eller regne med.
 #
@@ -9,8 +10,8 @@
 # - Hverdagsting: et skub flytter væk fra den, der gør det, og et træk flytter hen mod. Kilden på hvert kort er
 #   definitionen af kraft (størrelse og retning) eller inertiens lov (uden kraft ingen ændring).
 #
-# De nye trin: inertiens lov, kraft og modkraft og friktion er Newtons love (https://lex.dk/Newtons_love).
-# Voyager 1 blev sendt op 5. september 1977 og har kun små dyser til at dreje sig med: https://science.nasa.gov/mission/voyager/
+# De nye trin: inertiens lov, kraft og modkraft og friktion er Newtons love.
+# Voyager 1 blev sendt op 5. september 1977 og har kun små dyser til at dreje sig med.
 
 f:modul-skubbe-traekke a f:Module ;
   f:teaches f:skubbe-traekke ;
@@ -39,7 +40,11 @@ f:modul-skubbe-traekke a f:Module ;
     [ f:figure "force-grass-ice" ;
       f:text "Hvorfor stopper bolden så af sig selv på græs? Det gør den heller ikke. Græsset gnider mod den og bremser den. Is gnider meget lidt, så dér glider {a:pucken} langt."@da ]
     [ f:figure "force-voyager" ;
-      f:text "Hvad nu, hvis slet intet bremsede? Så ville tingen aldrig stoppe. {b:Rumsonden} Voyager 1 blev sendt op i 1977. Den flyver stadig {a:lige ud}, og ingen motor skubber på."@da ]
+      f:text "Hvad nu, hvis slet intet bremsede? Så ville tingen aldrig stoppe. {b:Rumsonden} Voyager 1 blev sendt op i 1977. Den flyver stadig {a:lige ud}, og ingen motor skubber på."@da ;
+      f:sources (
+        [ f:claim "En ting i bevægelse fortsætter med samme fart i en ret linje, når ingen ydre kraft virker på den."@da ; f:title "Inertiens lov" ; f:url <https://lex.dk/inertiens_lov> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Voyager 1 blev sendt op i 1977."@da ; f:title "Rumfart" ; f:url <https://lex.dk/rumfart> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "ship-in-wind" ;
       f:text "Skub og træk hedder med ét ord kræfter. Vinden kan også skubbe. {a:Sejlet} er stort, så der er plads til, at meget vind skubber på én gang. Sådan flytter vinden et helt skib."@da ]
   ) ;

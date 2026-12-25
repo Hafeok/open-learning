@@ -1,14 +1,17 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Kilder:
-# Løbenes længde, fem skiver ad gangen, strafrunden på 150 meter, minuttet i straf og de 30 sekunder mellem starterne: https://www.biathlonworld.com/discover-biathlon/how-it-works/competition-formats
-# Pulsen er cirka 90 procent af det højeste på skiene: https://thieme-connect.com/products/ejournals/abstract/10.1055/s-2007-1021286
-# Sneens temperatur, gnidning og skismøring: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8980609/
 # Regnet: 10 km på 25 minutter er 24 km/t. 25 minutter er et rundt eksempel. 3 gange 150 er 450. 9 ud af 10, fem gange i træk, er 0,59. 18 ud af 20 er 90 procent
 
 f:droem-skiskytte a f:Dream ; f:label "Skiskytte"@da ; f:order 10 ; f:figure "dream-biathlon" ;
   f:question "Hvordan kan den hurtigste på ski tabe løbet?"@da ;
   f:text "En skiskytte dyrker to sportsgrene på én gang. Først løber man på ski, så hurtigt man kan. Så skal man stå helt stille og ramme fem små skiver. Rammer man ved siden af, koster det en ekstra tur på skiene eller et minut. Den ene del kræver et vildt hjerte, den anden et roligt hoved. Det svære er at skifte. Riflen er et rigtigt våben, så man lærer sporten i en klub med en træner."@da ;
+  f:sources (
+    [ f:claim "Hvert skud ved siden af koster et ekstra minut eller en strafrunde på 150 meter."@da ; f:title "Skiskydning" ; f:url <https://lex.dk/skiskydning> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Ved nogle løb starter man med 30 sekunder imellem, og der er fem skiver ad gangen."@da ; f:title "Biathlon" ; f:url <https://en.wikipedia.org/wiki/Biathlon> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "På skiene er pulsen cirka 90 procent af det højeste."@da ; f:title "Forskningsartikel om puls i skiskydning" ; f:url <https://thieme-connect.com/products/ejournals/abstract/10.1055/s-2007-1021286> ]
+    [ f:claim "Sneens temperatur bestemmer, hvor meget den gnider mod skien."@da ; f:title "Forskningsartikel om ski og sne" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC8980609/> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
   f:parts (
     [ f:label "På skiene"@da ; f:uses (
       [ f:concept f:friktion ; f:text "Skien skal glide let hen over sneen, men skubbe godt fra, når man sætter af. For meget gnidning, og man går i stå. For lidt, og foden skrider væk. Hele hold af folk arbejder kun med det."@da ]
