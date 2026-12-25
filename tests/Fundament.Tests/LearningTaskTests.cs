@@ -130,6 +130,39 @@ public class LearningTaskTests
     public void A_place_on_the_line_is_judged_by_its_number(string answer, bool correct) =>
         Assert.Equal(correct, new LineTask("t", "tallinje", "", "", "", 70, 0, 100, 10, [0, 100]).IsCorrect(answer));
 
+    private static PointTask Points(PlanePoint[] points, PlanePoint[] given) =>
+        new("t", "koordinatsystem", "", "", "", points, new(-5, 5, 1), new(0, 50, 10), given);
+
+    [Theory]
+    [InlineData("(-2; 30), (3; 0)", true)]
+    [InlineData("(3; 0), (-2; 30)", true)] // The order they were placed in does not matter
+    [InlineData("(3; 0)", false)]
+    [InlineData("(3; 0), (3; 0)", false)]
+    [InlineData("(0; 3), (30; -2)", false)]
+    [InlineData("", false)]
+    public void Points_are_judged_by_where_they_are(string answer, bool correct) =>
+        Assert.Equal(correct, Points([new(3, 0), new(-2, 30)], []).IsCorrect(answer));
+
+    [Fact]
+    public void Points_must_be_different_and_have_a_crossing()
+    {
+        Assert.True(Points([new(3, 10)], [new(3, 20)]).IsPossible);
+        Assert.False(Points([], []).IsPossible);
+        Assert.False(Points([new(3, 15)], []).IsPossible);
+        Assert.False(Points([new(6, 10)], []).IsPossible);
+        Assert.False(Points([new(3, 10)], [new(3, 10)]).IsPossible);
+        Assert.False((Points([new(3, 10)], []) with { Across = new(0, 4, 1) }).IsPossible); // Few enough to guess
+    }
+
+    [Fact]
+    public void Wrong_points_are_read_back_but_not_points_from_another_plane()
+    {
+        PointTask task = Points([new(3, 10)], []);
+        Assert.Equal([new PlanePoint(-1, 40)], task.Read(PointTask.Format([new(-1, 40)])));
+        Assert.False(task.CanShow("(9; 10)"));
+        Assert.False(task.CanShow("(1; 10), (2; 10)"));
+    }
+
     [Fact]
     public void Tiles_to_order_are_the_same_tiles_in_an_order_that_does_not_change()
     {
@@ -254,6 +287,7 @@ public class LearningTaskTests
                 NumberTask t => $"{t.Answer}",
                 GridTask => GridTask.Format(1, 1),
                 LineTask t => $"{t.Answer}",
+                PointTask t => PointTask.Format(t.Points),
                 OrderTask t => OrderTask.Format(t.Order),
                 GearTask t => GearTask.Format(Enumerable.Range(1, t.Teeth.Count - 1).Select(GearTask.TurnsClockwise)),
                 MirrorTask t => MirrorBoard.Format(t.Board.ImageCells),
