@@ -273,6 +273,12 @@ f:dobbelt-saa-stor a f:Concept ; f:label "Dobbelt så stor"@da ; f:subject f:Mat
   f:related f:skalering ;
   f:goal "Jeg kan regne ud, hvor meget mere der er i noget, når alle mål bliver lige mange gange så lange"@da .
 
+f:to-termometre a f:Concept ; f:label "To termometre"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-3 ;
+  f:requires f:formler, f:regne-negative-tal, f:temperatur ;
+  f:combines f:formler, f:regne-negative-tal, f:temperatur, f:talfoelger ;
+  f:goal "Jeg kan regne grader om mellem celsius og fahrenheit, også under nul"@da .
+
 f:talnavne a f:Concept ; f:label "Million, milliard, billion"@da ; f:subject f:Matematik ;
   f:strand f:strand-numbers ; f:stage f:stage-2 ;
   f:requires f:potenser-af-ti ;
@@ -306,11 +312,12 @@ f:irrationelle-tal a f:Concept ; f:label "Irrationelle og reelle tal"@da ; f:sub
 
 f:moenstre a f:Concept ; f:label "Mønstre"@da ; f:subject f:Matematik ;
   f:strand f:strand-algebra ; f:stage f:stage-0 ; f:gradeBand 3 ;
+  f:requires f:taelle ;
   f:goal "Jeg kan fortsætte et mønster og sige reglen"@da .
 
 f:talfoelger a f:Concept ; f:label "Talfølger"@da ; f:subject f:Matematik ;
   f:strand f:strand-algebra ; f:stage f:stage-1 ; f:gradeBand 3 ;
-  f:requires f:moenstre, f:plus ;
+  f:requires f:moenstre, f:minus ;
   f:goal "Jeg kan finde reglen i 3, 6, 9, 12"@da .
 
 f:lighedstegn a f:Concept ; f:label "Lighedstegnet"@da ; f:subject f:Matematik ;
@@ -321,6 +328,7 @@ f:lighedstegn a f:Concept ; f:label "Lighedstegnet"@da ; f:subject f:Matematik ;
 f:regneregler a f:Concept ; f:label "Bytte om og samle"@da ; f:subject f:Matematik ;
   f:strand f:strand-algebra ; f:stage f:stage-1 ; f:gradeBand 3 ;
   f:requires f:gange ;
+  f:related f:plus-og-gange ;
   f:goal "Jeg kan bruge, at 3 · 5 = 5 · 3"@da .
 
 f:ubekendte a f:Concept ; f:label "Ubekendte"@da ; f:subject f:Matematik ;
@@ -335,12 +343,13 @@ f:variable a f:Concept ; f:label "Variable"@da ; f:subject f:Matematik ;
 
 f:udtryk a f:Concept ; f:label "Udtryk med variable"@da ; f:subject f:Matematik ;
   f:strand f:strand-algebra ; f:stage f:stage-3 ; f:gradeBand 9 ;
-  f:requires f:variable, f:regneraekkefoelge ;
+  f:requires f:variable, f:regneraekkefoelge, f:plus-og-minus ;
   f:goal "Jeg kan samle led som 2a + 3a"@da .
 
 f:formler a f:Concept ; f:label "Formler"@da ; f:subject f:Matematik ;
   f:strand f:strand-algebra ; f:stage f:stage-3 ; f:gradeBand 9 ;
   f:requires f:udtryk ;
+  f:related f:ubekendte ;
   f:goal "Jeg kan sætte tal ind i en formel"@da .
 
 f:parenteser a f:Concept ; f:label "Gange ind i parenteser"@da ; f:subject f:Matematik ;
@@ -753,7 +762,7 @@ f:fibonacci a f:Concept ; f:label "Kaninernes tal"@da ; f:subject f:Matematik ;
 
 f:koenigsberg a f:Concept ; f:label "Broerne i Königsberg"@da ; f:subject f:Matematik ;
   f:strand f:strand-logic ; f:stage f:stage-1 ;
-  f:requires f:taelle, f:moenstre ;
+  f:requires f:moenstre ;
   f:goal "Jeg kan afgøre, om man kan tegne en figur uden at løfte blyanten"@da .
 
 f:kortfarvning a f:Concept ; f:label "Fire farver er nok"@da ; f:subject f:Matematik ;
@@ -841,7 +850,9 @@ f:pascals-trekant a f:Concept ; f:label "Pascals trekant"@da ; f:subject f:Matem
 
 f:taltricks a f:Concept ; f:label "Hvorfor virker tricket?"@da ; f:subject f:Matematik ;
   f:strand f:strand-algebra ; f:stage f:stage-3 ;
-  f:requires f:parenteser ;
+  f:requires f:udtryk, f:regne-negative-tal ;
+  f:combines f:udtryk, f:regneregler, f:regneraekkefoelge, f:regne-negative-tal ;
+  f:related f:parenteser ;
   f:goal "Jeg kan afsløre et tænk-på-et-tal-trick med bogstaver"@da .
 
 f:gauss-sum a f:Concept ; f:label "Læg 1 til 100 sammen"@da ; f:subject f:Matematik ;

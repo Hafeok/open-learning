@@ -1,8 +1,8 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: figurernes areal er regnet ud af hjørnernes koordinater med et script (snørebåndsformlen). Tern i søen er talt af et script, der prøver hvert tern.
 # Største og mindste, og hvor mange rektangler der er, er fundet ved at prøve alle med hele sider.
-# Kilden til et faktum står ved det trin, der bruger det. »Læst« er åbnet og læst. »Ikke åbnet« er kun set i en søgning.
 
 f:modul-areal a f:Module ;
   f:teaches f:areal ;
@@ -10,16 +10,20 @@ f:modul-areal a f:Module ;
   f:steps (
     [ f:figure "area-fences" ;
       f:text "Her er to haver med lige langt hegn. Er der så lige meget plads? Tæl felterne. {a:Den lange} har 5, og {b:den anden} har 9. Kanten og pladsen er to forskellige ting."@da ]
-    # Kilde: størrelsen af en flade: https://lex.dk/areal (læst)
     [ f:figure "area-cover" ;
-      f:text "Hvor meget en figur fylder på fladen, hedder dens areal. Man måler det ved at lægge {a:ens tern} på. De må ikke ligge oven i hinanden, og der må ikke være huller. Så tæller man."@da ]
+      f:text "Hvor meget en figur fylder på fladen, hedder dens areal. Man måler det ved at lægge {a:ens tern} på. De må ikke ligge oven i hinanden, og der må ikke være huller. Så tæller man."@da ;
+      f:sources (
+        [ f:claim "Areal er størrelsen af en flade."@da ; f:title "areal" ; f:url <https://lex.dk/areal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "area-shapes" ;
       f:text "Hvorfor lige tern? {b:Runde plader} kan ikke bruges, for der bliver huller. Trekanter kan godt dække det hele. Men {a:tern} ligger i lige rækker, og det gør dem lette at tælle. Så er tern en aftale, fordi det er nemmest."@da ]
     [ f:figure "area-unit" ;
       f:text "Ternene skal også have en aftalt størrelse. {a:Et tern}, der er 1 centimeter på hver led, hedder en kvadratcentimeter. Man skriver cm². Det lille 2-tal siger, at der er to retninger: hen og op."@da ]
-    # Kilde: produktet af sidelængderne: https://lex.dk/areal (læst)
     [ f:figure "area-rows" ;
-      f:text "Man behøver ikke tælle dem alle. {b:Hver række} har 5 tern, og der er {a:3 rækker}. 3 gange 5 er 15. Den ene side er antallet i en række, og den anden er antallet af rækker. Derfor kan man gange siderne i et rektangel."@da ]
+      f:text "Man behøver ikke tælle dem alle. {b:Hver række} har 5 tern, og der er {a:3 rækker}. 3 gange 5 er 15. Den ene side er antallet i en række, og den anden er antallet af rækker. Derfor kan man gange siderne i et rektangel."@da ;
+      f:sources (
+        [ f:claim "Et rektangels areal er de to sidelængder ganget med hinanden."@da ; f:title "areal" ; f:url <https://lex.dk/areal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "area-turned" ;
       f:text "Drej det. Nu er der {b:5 rækker med 3}. 5 gange 3 er også 15. Der er ikke kommet flere tern af at dreje det. Så det er lige meget, hvilken side du begynder med."@da ]
     [ f:figure "area-ruler" ;
@@ -40,18 +44,25 @@ f:modul-areal a f:Module ;
       f:text "Gør {a:kvadratet} smallere, men behold hegnet. Du tager den nederste række på 3 felter væk. Til gengæld bliver haven 1 længere. {b:Den nye kant} har kun 2 felter, for der er taget en række væk. Du mister altid mere, end du får."@da ]
     [ f:figure "area-twelve-tiles" ;
       f:text "Det går også den anden vej. Alle tre rektangler har 12 tern. {b:Det lange} har 26 ternsider udenom, men {a:det næsten kvadratiske} har kun 14. Når to tern ligger side om side, gemmer de en side for hinanden. I det lange er der færrest gemte."@da ]
-    # Kilde: cirklen omslutter det største areal i forhold til omkredsen: https://lex.dk/omkreds (læst). Regnet: 12 gange 12 delt med 4 pi er 11,5
+    # Regnet: 12 gange 12 delt med 4 pi er 11,5.
     [ f:figure "area-twelve-tiles" ;
-      f:text "Hvilken form har den korteste kant af alle? Det har {b:en cirkel} med lige så meget plads. At ingen form er bedre, kræver matematik på et højt niveau at bevise. En rund have med 12 meter hegn har over 11 kvadratmeter. Det er mere end kvadratets 9."@da ]
+      f:text "Hvilken form har den korteste kant af alle? Det har {b:en cirkel} med lige så meget plads. At ingen form er bedre, kræver matematik på et højt niveau at bevise. En rund have med 12 meter hegn har over 11 kvadratmeter. Det er mere end kvadratets 9."@da ;
+      f:sources (
+        [ f:claim "Cirklen har det største areal i forhold til sin omkreds."@da ; f:title "omkreds" ; f:url <https://lex.dk/omkreds> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "area-lake" ;
       f:text "Hvor stor er søen? Der er {a:7 tern} helt inde i den. {b:Søen} rører ved 27, så arealet er et sted imellem. Med mindre tern fylder dem, som kanten går igennem, ikke så meget. Så kommer de to tal tættere på hinanden, selv for et helt land."@da ]
-    # Kilde: kvadrat med siden 1 meter: https://lex.dk/kvadratmeter (læst)
     [ f:figure "area-square-metre" ;
-      f:text "En kvadratmeter er 1 meter på hver led. Hvor mange kvadratcentimeter er det? Ikke 100, men 100 rækker med 100. 100 hundreder er 10.000. De små tern skal fylde i begge retninger."@da ]
-    # Kilde: 1 hektar er 10.000 m², og den bruges mest om landbrugsjord: https://lex.dk/hektar (læst)
-    # Kilde: banen er 105 gange 68 m: https://da.wikipedia.org/wiki/Fodboldbane (læst)
+      f:text "En kvadratmeter er 1 meter på hver led. Hvor mange kvadratcentimeter er det? Ikke 100, men 100 rækker med 100. 100 hundreder er 10.000. De små tern skal fylde i begge retninger."@da ;
+      f:sources (
+        [ f:claim "En kvadratmeter er et kvadrat med siden 1 meter."@da ; f:title "kvadratmeter" ; f:url <https://lex.dk/kvadratmeter> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "area-field" ;
-      f:text "Marker og skove måler man i hektar. En hektar er 100 gange 100 meter. Den er 10.000 kvadratmeter. {a:En stor fodboldbane} er cirka 7000 kvadratmeter, så den er mindre. En kvadratkilometer, som man måler lande i, er 1000 meter på hver led."@da ]
+      f:text "Marker og skove måler man i hektar. En hektar er 100 gange 100 meter. Den er 10.000 kvadratmeter. {a:En stor fodboldbane} er cirka 7000 kvadratmeter, så den er mindre. En kvadratkilometer, som man måler lande i, er 1000 meter på hver led."@da ;
+      f:sources (
+        [ f:claim "En hektar er 10.000 kvadratmeter og bruges mest om landbrugsjord."@da ; f:title "hektar" ; f:url <https://lex.dk/hektar> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En fodboldbane er 105 meter lang og 68 meter bred."@da ; f:title "Fodboldbane" ; f:url <https://da.wikipedia.org/wiki/Fodboldbane> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:areal-rektangel

@@ -1,16 +1,18 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: linjerne på kortene er givet ved punkter på tern. Et script regner ud, om de er parallelle, vinkelrette eller ingen af delene. Det samme gælder firkanternes sider.
 # Antallet af kryds er talt af et script, der tager to linjer ad gangen.
-# Kilden til et faktum står ved det trin, der bruger det. »Læst« er åbnet og læst. »Ikke åbnet« er kun set i en søgning.
 
 f:modul-linjer a f:Module ;
   f:teaches f:linjer ;
   f:question "Mødes to togskinner et sted langt ude?"@da ;
   f:steps (
-    # Kilde: to hjul på et hjulsæt er fast forbundet med en aksel: https://lex.dk/jernbanemateriel (læst)
     [ f:figure "par-rails" ;
-      f:text "Står du på et spor, ser {a:skinnerne} ud til at mødes langt ude. Men to af togets hjul sidder fast på den samme stang. Så er der lige langt mellem hjulene hele vejen. Det må der også være mellem skinnerne. De mødes aldrig."@da ]
+      f:text "Står du på et spor, ser {a:skinnerne} ud til at mødes langt ude. Men to af togets hjul sidder fast på den samme stang. Så er der lige langt mellem hjulene hele vejen. Det må der også være mellem skinnerne. De mødes aldrig."@da ;
+      f:sources (
+        [ f:claim "To hjul på et tog sidder fast på den samme aksel."@da ; f:title "jernbanemateriel" ; f:url <https://lex.dk/jernbanemateriel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "par-rails" ;
       f:text "Hvorfor ser det så sådan ud? Alt ser mindre ud, jo længere væk det er. Det gælder også afstanden mellem {a:skinnerne}. Til sidst er den så lille, at dit øje ikke kan se den."@da ]
     [ f:figure "par-eye" ;
@@ -19,9 +21,11 @@ f:modul-linjer a f:Module ;
       f:text "To {a:linjer}, der aldrig mødes, uanset hvor lange de bliver, hedder parallelle. De ligger på den samme flade, og {b:afstanden} er ens hele vejen. De behøver ikke være vandrette. De skal bare gå samme vej."@da ]
     [ f:figure "par-almost" ;
       f:text "Er to linjer parallelle, fordi de ikke mødes på papiret? Nej. En linje er tænkt uendelig lang. {a:De her} nærmer sig hinanden lidt efter lidt. Gør dem længere, så mødes de uden for papiret."@da ]
-    # Kilde: en ret vinkel på 90 grader: https://lex.dk/vinkelret (læst)
     [ f:figure "par-perp" ;
-      f:text "Linjer kan også krydse. {a:Den ene} og {b:den anden} laver her en ret vinkel. Så siger man, at de står vinkelret på hinanden. Se: alle fire hjørner i krydset er rette."@da ]
+      f:text "Linjer kan også krydse. {a:Den ene} og {b:den anden} laver her en ret vinkel. Så siger man, at de står vinkelret på hinanden. Se: alle fire hjørner i krydset er rette."@da ;
+      f:sources (
+        [ f:claim "To linjer er vinkelrette, når de danner en vinkel på 90 grader."@da ; f:title "vinkelret" ; f:url <https://lex.dk/vinkelret> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "par-perp-why" ;
       f:text "Hvorfor bliver alle fire rette, når ét er det? En lige linje er en halv omgang. Tag {a:en kvart omgang} væk, og der er {b:en kvart} tilbage. Sådan går det hele vejen rundt om krydset."@da ]
     [ f:figure "par-shortest" ;
@@ -38,29 +42,41 @@ f:modul-linjer a f:Module ;
       f:text "Vinkelret kan også ses. {a:Den ene linje} går 3 hen og 1 op. {b:Den anden} går 1 tilbage og 3 op. De to tal har byttet plads, og den ene retning er vendt om."@da ]
     [ f:figure "par-grid-perp" ;
       f:text "Hvorfor virker det? Drej hele tegningen en kvart omgang mod uret. Det, der gik hen, går nu op, og det, der gik op, går nu tilbage. {a:Den første linje} bliver til {b:den anden}. Og en kvart omgang er en ret vinkel."@da ]
-    # Kilde: netop ét par: https://lex.dk/trapez_-_firkant (læst)
-    # Kilde: to par, og ordet kommer af parallel og linje: https://lex.dk/parallelogram (læst)
     [ f:figure "par-shapes" ;
-      f:text "Et rektangel har to par parallelle sider: {a:et par} og {b:et par til}. Det har et parallelogram også, og det er derfra, det har sit navn. Et trapez har {a:ét par}."@da ]
-    # Kilde: ikke i samme plan, ikke parallelle, og de skærer ikke: https://lex.dk/vindsk%C3%A6ve_linjer (læst)
+      f:text "Et rektangel har to par parallelle sider: {a:et par} og {b:et par til}. Det har et parallelogram også, og det er derfra, det har sit navn. Et trapez har {a:ét par}."@da ;
+      f:sources (
+        [ f:claim "Et trapez har netop ét par parallelle sider."@da ; f:title "trapez (firkant)" ; f:url <https://lex.dk/trapez_-_firkant> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Et parallelogram har to par parallelle sider, og navnet kommer af parallel og linje."@da ; f:title "parallelogram" ; f:url <https://lex.dk/parallelogram> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "par-skew" ;
-      f:text "I rummet kan to linjer undgå at mødes uden at være parallelle. {a:Vejen over broen} og {b:vejen under} mødes ikke, men de går heller ikke samme vej. Sådan to hedder vindskæve. Derfor skal parallelle linjer ligge på den samme flade."@da ]
-    # Kilde: på en kugle krydser to rette linjer altid: https://da.wikipedia.org/wiki/Ikke-euklidisk_geometri (læst)
+      f:text "I rummet kan to linjer undgå at mødes uden at være parallelle. {a:Vejen over broen} og {b:vejen under} mødes ikke, men de går heller ikke samme vej. Sådan to hedder vindskæve. Derfor skal parallelle linjer ligge på den samme flade."@da ;
+      f:sources (
+        [ f:claim "Vindskæve linjer ligger ikke i samme plan. De er ikke parallelle og skærer ikke hinanden."@da ; f:title "vindskæve linjer" ; f:url <https://lex.dk/vindsk%C3%A6ve_linjer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "par-globe" ;
-      f:text "På en kugle er det helt anderledes. {a:To linjer} går begge vinkelret op fra {b:ækvator} og drejer aldrig til siden. På papir ville de være parallelle. På Jorden mødes de i Nordpolen. Trekanten har to rette vinkler, for fladen er krum."@da ]
-    # Kilde: Euklid, cirka 300 f.v.t.: https://lex.dk/Euklid_-_fra_Alexandria (læst)
-    # Kilde: højst én parallel gennem punktet, og formen er senere end Euklids: https://lex.dk/parallelaksiomet (læst)
+      f:text "På en kugle er det helt anderledes. {a:To linjer} går begge vinkelret op fra {b:ækvator} og drejer aldrig til siden. På papir ville de være parallelle. På Jorden mødes de i Nordpolen. Trekanten har to rette vinkler, for fladen er krum."@da ;
+      f:sources (
+        [ f:claim "På en kugle krydser to rette linjer altid hinanden."@da ; f:title "Ikke-euklidisk geometri" ; f:url <https://da.wikipedia.org/wiki/Ikke-euklidisk_geometri> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "par-euclid" ;
-      f:text "For over 2000 år siden skrev grækeren Euklid, hvordan geometri hænger sammen. Han måtte antage noget. Gennem et punkt ved siden af en linje går der kun {a:én parallel}. Han brugte andre ord, men det betyder det samme. I 2000 år prøvede folk at bevise det, men det lykkedes aldrig."@da ]
-    # Kilde: Lobatjevskij i 1829 og Bolyai i 1832: https://lex.dk/geometri (læst)
-    # Kilde: postulatet er uafhængigt af de andre: https://da.wikipedia.org/wiki/Ikke-euklidisk_geometri (læst)
-    # Kilde: masse krummer rummet: https://lex.dk/relativitetsteori (læst)
+      f:text "For over 2000 år siden skrev grækeren Euklid, hvordan geometri hænger sammen. Han måtte antage noget. Gennem et punkt ved siden af en linje går der kun {a:én parallel}. Han brugte andre ord, men det betyder det samme. I 2000 år prøvede folk at bevise det, men det lykkedes aldrig."@da ;
+      f:sources (
+        [ f:claim "Euklid levede cirka 300 år før vores tidsregning."@da ; f:title "Euklid (fra Alexandria)" ; f:url <https://lex.dk/Euklid_-_fra_Alexandria> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Parallelaksiomet siger, at der højst går én parallel linje gennem et punkt uden for linjen."@da ; f:title "parallelaksiomet" ; f:url <https://lex.dk/parallelaksiomet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "par-euclid" ;
-      f:text "For cirka 200 år siden fandt man andre geometrier, hvor det ikke passer. Senere viste man, at de hænger lige så godt sammen. Det er altså en regel, man vælger. På fladt papir passer den. Til rummet omkring stjerner bruger man en krum geometri."@da ]
-    # Kilde: Müller-Lyer-synsbedraget diskuteres stadig: https://lex.dk/illusioner (læst)
-    # Kilde: stregerne her er Zöllners: https://en.wikipedia.org/wiki/Z%C3%B6llner_illusion (ikke åbnet)
+      f:text "For cirka 200 år siden fandt man andre geometrier, hvor det ikke passer. Senere viste man, at de hænger lige så godt sammen. Det er altså en regel, man vælger. På fladt papir passer den. Til rummet omkring stjerner bruger man en krum geometri."@da ;
+      f:sources (
+        [ f:claim "Lobatjevskij i 1829 og Bolyai i 1832 beskrev en geometri, hvor parallelaksiomet ikke gælder."@da ; f:title "geometri" ; f:url <https://lex.dk/geometri> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Parallelaksiomet kan ikke bevises ud fra de andre aksiomer."@da ; f:title "Ikke-euklidisk geometri" ; f:url <https://da.wikipedia.org/wiki/Ikke-euklidisk_geometri> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Masse får rummet til at krumme."@da ; f:title "relativitetsteori" ; f:url <https://lex.dk/relativitetsteori> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "par-illusion" ;
-      f:text "Er {a:de lange linjer} parallelle? De ser skæve ud, men mål afstanden begge steder. Den er ens, for de små streger snyder øjet. Forskere diskuterer stadig, hvordan den slags synsbedrag virker. Derfor måler man, når det skal være rigtigt."@da ]
+      f:text "Er {a:de lange linjer} parallelle? De ser skæve ud, men mål afstanden begge steder. Den er ens, for de små streger snyder øjet. Forskere diskuterer stadig, hvordan den slags synsbedrag virker. Derfor måler man, når det skal være rigtigt."@da ;
+      f:sources (
+        [ f:claim "Man diskuterer stadig, hvorfor øjet bliver snydt af den slags synsbedrag."@da ; f:title "illusioner" ; f:url <https://lex.dk/illusioner> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Skrå småstreger får parallelle linjer til at se skæve ud. Det hedder Zöllners synsbedrag."@da ; f:title "Zöllner illusion" ; f:url <https://en.wikipedia.org/wiki/Z%C3%B6llner_illusion> ]
+      ) ]
   ) ;
   f:tasks (
     f:linjer-sorter

@@ -1,7 +1,7 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: et script bygger hver kasse af terninger og tæller dem. Antal forskellige kasser, malede terninger og flader er også talt, ikke regnet.
-# Kilden til et faktum står ved det trin, der bruger det. »Læst« er åbnet og læst. »Ikke åbnet« er kun set i en søgning.
 
 f:modul-rumfang-kasse a f:Module ;
   f:teaches f:rumfang-kasse ;
@@ -23,15 +23,19 @@ f:modul-rumfang-kasse a f:Module ;
       f:text "Tæller du kun dem, du kan se, mangler der nogle. Her kan du se 19, men der er 27. 8 er gemt. Lagene finder dem alle: 3 lag med 9."@da ]
     [ f:figure "vol-cm" ;
       f:text "En terning på 1 centimeter på hver led hedder {a:en kubikcentimeter}. Man skriver cm³. Det lille 3-tal siger, at der er tre retninger: hen, ind og op. Tre mål bliver til ét tal."@da ]
-    # Kilde: 1 l er 1 dm³: https://lex.dk/liter (læst)
     [ f:figure "vol-litre" ;
-      f:text "Man har aftalt, at en liter er en terning med 10 centimeter på hver led. {b:Ét lag} har 10 gange 10, altså 100. {a:Der er 10 lag}. 10 gange 100 er 1000. Der går 1000 små terninger på en liter!"@da ]
+      f:text "Man har aftalt, at en liter er en terning med 10 centimeter på hver led. {b:Ét lag} har 10 gange 10, altså 100. {a:Der er 10 lag}. 10 gange 100 er 1000. Der går 1000 små terninger på en liter!"@da ;
+      f:sources (
+        [ f:claim "En liter er en kubikdecimeter."@da ; f:title "liter" ; f:url <https://lex.dk/liter> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "vol-litre" ;
       f:text "Så er en kubikcentimeter en tusindedel af en liter. Det hedder også en milliliter. Kubikcentimeter og milliliter er altså to navne for det samme. Formen betyder ikke noget. En liter er en liter, også i en rund flaske."@da ]
-    # Kilde: 1 m³ er 1000 l: https://lex.dk/kubikmeter (læst)
-    # Kilde: vand vejer 1 g for hver cm³: https://lex.dk/vand (læst)
     [ f:figure "vol-cubic-metre" ;
-      f:text "En {a:kubikmeter} er 1 meter på hver led. Der kan stå 10 literterninger langs hver kant. 10 gange 10 gange 10 er 1000 liter. 1 liter vand vejer cirka 1 kilo, så det hele vejer cirka 1000."@da ]
+      f:text "En {a:kubikmeter} er 1 meter på hver led. Der kan stå 10 literterninger langs hver kant. 10 gange 10 gange 10 er 1000 liter. 1 liter vand vejer cirka 1 kilo, så det hele vejer cirka 1000."@da ;
+      f:sources (
+        [ f:claim "En kubikmeter er 1000 liter."@da ; f:title "kubikmeter" ; f:url <https://lex.dk/kubikmeter> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En kubikcentimeter vand vejer 1 gram."@da ; f:title "vand" ; f:url <https://lex.dk/vand> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "vol-steps" ;
       f:text "Er figuren ikke én kasse, så del den i flere. {b:Den lange} er 5 gange 2 gange 1, altså 10. {a:Den høje} er 2 gange 2 gange 2, altså 8. Tilsammen er det 18."@da ]
     [ f:figure "vol-half" ;
