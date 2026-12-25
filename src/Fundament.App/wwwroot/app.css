@@ -61,6 +61,18 @@ input.f-answer{width:320px;text-align:center;color:var(--ink)}
 .app-build p{margin:0}
 @container(max-width:900px){.f-screen main.is-grid{grid-template-columns:minmax(0,1fr)}.f-screen main:has(.f-pad) .app-figure svg{max-height:260px}}
 
+/* A sentence where the words are tapped, or the place just after them */
+.app-sentence{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-2);align-items:center;width:100%}
+.app-sentence:not(:has(.f-btn)){grid-template-columns:minmax(0,1fr)}
+.app-sentence p{display:flex;flex-wrap:wrap;gap:var(--space-1);margin:0}
+.app-sentence button{min-width:calc(.75*var(--target));min-height:calc(.75*var(--target));padding:0 var(--space-1);border:3px solid var(--ink-soft);border-radius:var(--radius-soft);background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.app-sentence button:disabled{cursor:default}
+.app-sentence .is-place{border-color:transparent;border-right-color:var(--ink-soft);border-radius:0}
+.app-sentence button[aria-pressed=true]{background:var(--part-b-tint);border-color:var(--part-b)}
+.app-sentence .is-place[aria-pressed=true]{border-color:transparent;border-right:6px solid var(--part-b)}
+.app-sentence .is-word[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.app-sentence span{align-self:center;padding:0 var(--space-1)}
+
 /* Sort: picture cards go into boxes. A box grows with what lies in it. */
 .app-sort{width:100%}
 .f-screen main.is-single:has(.app-sort){grid-template-columns:minmax(0,900px)}
