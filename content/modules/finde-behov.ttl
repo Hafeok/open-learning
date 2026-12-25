@@ -1,14 +1,12 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver Et spørgsmål, man kan undersøge. Det bruges i de sidste opgaver: et behov er også noget, man kan undersøge.
 #
 # Kontrol af facit: et særskilt script tæller de forskellige bogstaver i hver række og måler, om prikkerne ligger inden for cirklen.
 # Et behov er det, nogen skal kunne. En løsning er en ting eller en måde. Hvert ønske er prøvet med spørgsmålet: findes der to forskellige måder at opfylde det på?
 #
-# Kartoffelskrælleren, Betsey og Sam Farber, 1990: https://www.cooperhewitt.org/2015/12/17/getting-a-grip-on-user-inspired-design/. Kilderne er uenige om, hvem af dem der fik idéen.
-# Louis Braille var 15 år i 1824. Barbiers tegn havde 12 pladser: https://en.wikipedia.org/wiki/Louis_Braille
-# Den svage lim fra 1968 og bogmærket: https://www.npr.org/2014/07/26/335402996/an-idea-that-stuck-how-a-hymnal-bookmark-helped-inspire-the-post-it-note
-# Spørgsmål, der lægger svaret i munden på folk: https://en.wikipedia.org/wiki/Leading_question
+# Kilderne er uenige om, hvem af Betsey og Sam Farber der fik idéen. Derfor siger teksten det ikke.
 
 f:modul-finde-behov a f:Module ;
   f:teaches f:finde-behov ;
@@ -25,19 +23,29 @@ f:modul-finde-behov a f:Module ;
     [ f:figure "need-why" ;
       f:text "Hvornår skal du holde op med at spørge? Et behov kan selv være en løsning på noget dybere. Koppen er jo en løsning på tørsten. Stopper du for tidligt, er der kun én løsning. Går du for dybt, bliver det så stort, at du ikke kan hjælpe. Stop dér, hvor der er mange løsninger, og du kan prøve en af dem."@da ]
     [ f:figure "need-ask" ;
-      f:text "Hvordan spørger man? Sig ikke: Er min idé god? Så siger de fleste ja for at være venlige. Sig: {a:Fortæl om sidste gang.} Så får du at vide, hvad der virkelig skete."@da ]
+      f:text "Hvordan spørger man? Sig ikke: Er min idé god? Så siger de fleste ja for at være venlige. Sig: {a:Fortæl om sidste gang.} Så får du at vide, hvad der virkelig skete."@da ;
+      f:sources (
+        [ f:claim "Et ledende spørgsmål lægger svaret i munden på den, man spørger."@da ; f:title "Leading question" ; f:url <https://lex.dk/leading_question> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "need-ask" ;
       f:text "Lyver folk så? Nej, de vil bare ikke gøre dig ked af det. Og ingen ved helt, hvad de selv vil gøre i morgen. Men de ved, hvad de gjorde i går."@da ]
     [ f:figure "need-workaround" ;
       f:text "Brug også øjnene. Folk vænner sig til det, der driller, og glemmer at sige det. Men de har lavet små nødløsninger. {b:Foldet papir} under et bord fortæller, at bordet vipper."@da ]
     [ f:figure "need-peeler" ;
-      f:text "Betsey Farber havde ondt i hænderne. En almindelig kartoffelskræller var svær at holde på. Hun ville have et bedre håndtag, og hendes mand Sam fandt nogle designere. De lavede {a:et tykt, blødt greb}. Mange uden ondt i hænderne ville også gerne have det."@da ]
+      f:text "Betsey Farber havde ondt i hænderne. En almindelig kartoffelskræller var svær at holde på. Hun ville have et bedre håndtag, og hendes mand Sam fandt nogle designere. De lavede {a:et tykt, blødt greb}. Mange uden ondt i hænderne ville også gerne have det."@da ;
+      f:sources (
+        [ f:claim "Betsey Farber havde ondt i hænderne, og det førte til en kartoffelskræller med tykt, blødt greb."@da ; f:title "Getting a grip on user-inspired design (Cooper Hewitt)" ; f:url <https://www.cooperhewitt.org/2015/12/17/getting-a-grip-on-user-inspired-design/> ] ) ]
     [ f:figure "need-peeler" ;
       f:text "Hvorfor er et tykt greb lettere at holde? Om et tyndt greb skal hånden klemme hårdt, for at det ikke drejer. Et tykt greb fylder hånden ud. Det bløde fordeler trykket, så intet sted gør ondt. Prøv at skrive med en blyant, der har klud viklet om."@da ]
     [ f:figure "need-braille" ;
-      f:text "Louis Braille var blind. Han prøvede en skrift, hvor hvert tegn havde plads til 12 prikker. Det var for stort til en fingerspids. I 1824 var han 15 år og havde lavet sin egen med {b:kun 6}. Den bruges i hele verden i dag."@da ]
+      f:text "Louis Braille var blind. Han prøvede en skrift, hvor hvert tegn havde plads til 12 prikker. Det var for stort til en fingerspids. I 1824 var han 15 år og havde lavet sin egen med {b:kun 6}. Den bruges i hele verden i dag."@da ;
+      f:sources (
+        [ f:claim "Louis Braille lærte en skrift med 12 prikker at kende. Som 15-årig var han færdig med sin egen med 6."@da ; f:title "Louis Braille (dansk Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Louis_Braille> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Et tegn i Brailles skrift kan føles med én fingerspids på én gang."@da ; f:title "Louis Braille" ; f:url <https://lex.dk/Louis_Braille> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Blindeskriften bruges overalt i verden."@da ; f:title "Blindeskrift" ; f:url <https://lex.dk/blindeskrift> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "need-braille" ;
-      f:text "Hvorfor var det netop Braille, der fandt på den? Han havde selv problemet, hver dag. Den, der har problemet, ved noget, som er svært for andre at gætte. Derfor skal du spørge den, det handler om."@da ]
+      f:text "Hvorfor var det netop Braille, der fandt på den? Han havde selv problemet, hver dag. Den, der har problemet, ved noget, som er svært for andre at gætte. Derfor skal du spørge den, det handler om."@da ;
+      f:sources (
+        [ f:claim "Man kan lave en bedre løsning, når de, der skal bruge den, er med til at finde på den."@da ; f:title "Participatory design" ; f:url <https://lex.dk/participatory_design> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "need-worth" ;
       f:text "Er problemet værd at løse? Spørg: {a:Hvor tit} sker det? {b:Hvor slemt} er det? Hvem rammer det? Men et problem behøver ikke ramme mange. Er det slemt nok for én, er det også værd at løse."@da ]
     [ f:figure "need-sentence" ;
@@ -47,7 +55,10 @@ f:modul-finde-behov a f:Module ;
     [ f:figure "need-ask-first" ;
       f:text "Nogle gange er svaret ikke en opfindelse. Måske skal en regel laves om, eller en ting skal flyttes. Og måske vil den anden slet ikke have hjælp. Så spørg først."@da ]
     [ f:figure "need-postit" ;
-      f:text "Sker det altid i den rækkefølge? Nej. I 1968 lavede Spencer Silver en lim, der var for svag til det meste. Flere år senere manglede Art Fry et bogmærke, der ikke faldt ud. Så blev løsningen og behovet sat sammen, og det blev til de små gule sedler."@da ]
+      f:text "Sker det altid i den rækkefølge? Nej. I 1968 lavede Spencer Silver en lim, der var for svag til det meste. Flere år senere manglede Art Fry et bogmærke, der ikke faldt ud. Så blev løsningen og behovet sat sammen, og det blev til de små gule sedler."@da ;
+      f:sources (
+        [ f:claim "De små gule sedler blev opfundet i 1968."@da ; f:title "3M" ; f:url <https://lex.dk/3M> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Spencer Silver lavede en svag lim, og Art Fry manglede et bogmærke, der ikke faldt ud."@da ; f:title "An Idea That Stuck: How A Hymnal Bookmark Helped Inspire The Post-It Note (NPR)" ; f:url <https://www.npr.org/2014/07/26/335402996/an-idea-that-stuck-how-a-hymnal-bookmark-helped-inspire-the-post-it-note> ] ) ]
   ) ;
   f:tasks (
     f:finde-behov-behov-eller-loesning
@@ -158,18 +169,18 @@ f:finde-behov-tael-loesninger a f:NumberTask ; f:exercises f:finde-behov ;
   f:hint "Prøv hvert forslag i hovedet. Får du våde fødder?"@da ;
   f:because "Broen, båden, stenene og springet kan løse det. Et spring er slet ikke en ting. Det er en måde, og den koster ingenting."@da .
 
-f:beh-naa a f:Card ; f:label "at nå noget højt oppe"@da ; f:figure "need-c-high" ; f:source <https://en.wikipedia.org/wiki/Needs_analysis> .
-f:beh-toer a f:Card ; f:label "at holde sig tør i regn"@da ; f:figure "need-c-dry" ; f:source <https://en.wikipedia.org/wiki/Needs_analysis> .
-f:beh-se a f:Card ; f:label "at kunne se i mørke"@da ; f:figure "need-c-dark" ; f:source <https://en.wikipedia.org/wiki/Needs_analysis> .
-f:beh-stige a f:Card ; f:label "en stige"@da ; f:figure "need-c-ladder" ; f:source <https://en.wikipedia.org/wiki/Needs_analysis> .
-f:beh-paraply a f:Card ; f:label "en paraply"@da ; f:figure "tech-umbrella" ; f:source <https://en.wikipedia.org/wiki/Needs_analysis> .
-f:beh-lygte a f:Card ; f:label "en lygte"@da ; f:figure "light-torch" ; f:source <https://en.wikipedia.org/wiki/Needs_analysis> .
-f:spg-driller a f:Card ; f:label "Hvordan får du låget af?"@da ; f:figure "need-c-talk-open" ; f:source <https://en.wikipedia.org/wiki/Leading_question> .
-f:spg-sidst a f:Card ; f:label "Hvad skete der sidste gang?"@da ; f:figure "need-c-talk-open" ; f:source <https://en.wikipedia.org/wiki/Leading_question> .
-f:spg-goer a f:Card ; f:label "Hvad gjorde du så?"@da ; f:figure "need-c-talk-open" ; f:source <https://en.wikipedia.org/wiki/Leading_question> .
-f:spg-god a f:Card ; f:label "Er min idé ikke god?"@da ; f:figure "need-c-talk-nudge" ; f:source <https://en.wikipedia.org/wiki/Leading_question> .
-f:spg-vil a f:Card ; f:label "Du vil vel gerne have den?"@da ; f:figure "need-c-talk-nudge" ; f:source <https://en.wikipedia.org/wiki/Leading_question> .
-f:doer-tael a f:Card ; f:label "Hvor tit smækker den på en time?"@da ; f:figure "need-c-count" ; f:source <https://en.wikipedia.org/wiki/Scientific_method> .
-f:doer-se a f:Card ; f:label "Hvor mange holder den med foden?"@da ; f:figure "need-c-look" ; f:source <https://en.wikipedia.org/wiki/Scientific_method> .
-f:doer-dum a f:Card ; f:label "Er det en dum dør?"@da ; f:figure "need-c-silly" ; f:source <https://en.wikipedia.org/wiki/Scientific_method> .
-f:doer-paen a f:Card ; f:label "Er en grøn dør pænere?"@da ; f:figure "need-c-pretty" ; f:source <https://en.wikipedia.org/wiki/Scientific_method> .
+f:beh-naa a f:Card ; f:label "at nå noget højt oppe"@da ; f:figure "need-c-high" ; f:source <https://lex.dk/behov> .
+f:beh-toer a f:Card ; f:label "at holde sig tør i regn"@da ; f:figure "need-c-dry" ; f:source <https://lex.dk/behov> .
+f:beh-se a f:Card ; f:label "at kunne se i mørke"@da ; f:figure "need-c-dark" ; f:source <https://lex.dk/behov> .
+f:beh-stige a f:Card ; f:label "en stige"@da ; f:figure "need-c-ladder" ; f:source <https://lex.dk/behov> .
+f:beh-paraply a f:Card ; f:label "en paraply"@da ; f:figure "tech-umbrella" ; f:source <https://lex.dk/behov> .
+f:beh-lygte a f:Card ; f:label "en lygte"@da ; f:figure "light-torch" ; f:source <https://lex.dk/behov> .
+f:spg-driller a f:Card ; f:label "Hvordan får du låget af?"@da ; f:figure "need-c-talk-open" ; f:source <https://lex.dk/leading_question> .
+f:spg-sidst a f:Card ; f:label "Hvad skete der sidste gang?"@da ; f:figure "need-c-talk-open" ; f:source <https://lex.dk/leading_question> .
+f:spg-goer a f:Card ; f:label "Hvad gjorde du så?"@da ; f:figure "need-c-talk-open" ; f:source <https://lex.dk/leading_question> .
+f:spg-god a f:Card ; f:label "Er min idé ikke god?"@da ; f:figure "need-c-talk-nudge" ; f:source <https://lex.dk/leading_question> .
+f:spg-vil a f:Card ; f:label "Du vil vel gerne have den?"@da ; f:figure "need-c-talk-nudge" ; f:source <https://lex.dk/leading_question> .
+f:doer-tael a f:Card ; f:label "Hvor tit smækker den på en time?"@da ; f:figure "need-c-count" ; f:source <https://lex.dk/eksperiment> .
+f:doer-se a f:Card ; f:label "Hvor mange holder den med foden?"@da ; f:figure "need-c-look" ; f:source <https://lex.dk/eksperiment> .
+f:doer-dum a f:Card ; f:label "Er det en dum dør?"@da ; f:figure "need-c-silly" ; f:source <https://lex.dk/eksperiment> .
+f:doer-paen a f:Card ; f:label "Er en grøn dør pænere?"@da ; f:figure "need-c-pretty" ; f:source <https://lex.dk/eksperiment> .

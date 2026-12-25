@@ -1,13 +1,9 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver Hvad er teknologi? og En opskrift i trin. Fagordene er input og output. Her står ind og ud først, og fagordene bliver forklaret.
 #
 # Kontrol af facit: et særskilt script lægger 1 til, tæller bogstaverne, tæller blink og følger reglen for varmen gennem de seks målinger.
-# Hvad en del mærker, og hvad den gør, er slået op: https://en.wikipedia.org/wiki/Input/output
-#
-# Følere over døre bruger tit radiobølger, som bliver kastet tilbage (dopplereffekten): https://en.wikipedia.org/wiki/Motion_detector
-# En føler mere, som mærker en, der står stille: https://patents.google.com/patent/US4967083
-# Heron fra Alexandria, 1. århundrede, automaten med vand: https://en.wikipedia.org/wiki/Hero_of_Alexandria
 
 f:modul-input-output a f:Module ;
   f:teaches f:input-output ;
@@ -16,27 +12,45 @@ f:modul-input-output a f:Module ;
     [ f:figure "io-door" ;
       f:text "Døren har {a:en føler}. Den sidder over døren og mærker, at noget bevæger sig. Så sætter den en motor i gang, og døren glider op. Døren har ingen øjne og ved ikke, hvem du er."@da ]
     [ f:figure "io-words" ;
-      f:text "Det, en maskine mærker, går {a:ind}. Det hedder input. Det, den gør, kommer {b:ud}. Det hedder output. I midten ligger der en opskrift, som bestemmer, hvad der skal ske."@da ]
+      f:text "Det, en maskine mærker, går {a:ind}. Det hedder input. Det, den gør, kommer {b:ud}. Det hedder output. I midten ligger der en opskrift, som bestemmer, hvad der skal ske."@da ;
+      f:sources (
+        [ f:claim "En føler tager imod et signal, en styring bestemmer, og en motor eller lignende udfører det."@da ; f:title "Sensor" ; f:url <https://lex.dk/sensor> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "io-kinds" ;
-      f:text "Hvad kan en maskine mærke? Tryk, lys, lyd, varme og bevægelse. Der findes også følere til røg og til magneter. Den del, der mærker, hedder en føler eller en sensor."@da ]
+      f:text "Hvad kan en maskine mærke? Tryk, lys, lyd, varme og bevægelse. Der findes også følere til røg og til magneter. Den del, der mærker, hedder en føler eller en sensor."@da ;
+      f:sources (
+        [ f:claim "En sensor kan mærke fx varme, tryk og bevægelse."@da ; f:title "Sensor" ; f:url <https://lex.dk/sensor> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "io-waves" ;
-      f:text "Hvordan mærker føleren bevægelse? Mange sender {a:usynlige bølger} ud. De rammer dig, og {b:nogle af dem kommer tilbage}. Når du bevæger dig, ændrer bølgerne sig lidt. Det kan føleren mærke."@da ]
+      f:text "Hvordan mærker føleren bevægelse? Mange sender {a:usynlige bølger} ud. De rammer dig, og {b:nogle af dem kommer tilbage}. Når du bevæger dig, ændrer bølgerne sig lidt. Det kan føleren mærke."@da ;
+      f:sources (
+        [ f:claim "Nogle følere sender bølger ud og mærker dem, der bliver kastet tilbage."@da ; f:title "Motion detector (engelsk Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Motion_detector> ]
+        [ f:claim "En radar sender bølger ud og kan mærke på dem, der kommer tilbage, om noget bevæger sig."@da ; f:title "Radar" ; f:url <https://lex.dk/radar> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "io-waves" ;
-      f:text "Hvorfor ændrer de sig? Går du hen mod føleren, møder du hver bølge lidt før. Så kommer de tættere efter hinanden tilbage. Går du væk, kommer de længere fra hinanden. Står du stille, kommer de tilbage, som de blev sendt."@da ]
+      f:text "Hvorfor ændrer de sig? Går du hen mod føleren, møder du hver bølge lidt før. Så kommer de tættere efter hinanden tilbage. Går du væk, kommer de længere fra hinanden. Står du stille, kommer de tilbage, som de blev sendt."@da ;
+      f:sources (
+        [ f:claim "Bølger kommer tættere, når man nærmer sig, og længere fra hinanden, når man går væk. Det hedder dopplereffekten."@da ; f:title "Dopplereffekten" ; f:url <https://lex.dk/dopplereffekten> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "io-dog" ;
       f:text "Kommer der en hund, åbner døren også. Den ved kun, at noget bevæger sig. En maskine kender ikke verden. Den kender kun det, der kommer ind. Derfor er det vigtigt at vælge den rigtige føler."@da ]
     [ f:figure "io-stand" ;
-      f:text "Hvad hvis du står helt stille i døren? Så mærker den føler ingenting, og døren kunne lukke på dig. Derfor har mange døre {a:en føler mere}. Den mærker, at der er nogen, også når de står stille. To følere kan opdage det, én ikke kan."@da ]
+      f:text "Hvad hvis du står helt stille i døren? Så mærker den føler ingenting, og døren kunne lukke på dig. Derfor har mange døre {a:en føler mere}. Den mærker, at der er nogen, også når de står stille. To følere kan opdage det, én ikke kan."@da ;
+      f:sources (
+        [ f:claim "En dør kan have en føler mere, som mærker en, der står stille."@da ; f:title "US-patent 4967083" ; f:url <https://patents.google.com/patent/US4967083> ] ) ]
     [ f:figure "io-computer" ;
       f:text "En computer er bygget på samme måde. {a:Tastatur, mus og mikrofon} sender noget ind. {b:Skærm og højttaler} sender noget ud. En trykskærm gør begge dele: du ser på den, og du trykker på den."@da ]
     [ f:figure "io-chain" ;
       f:text "Maskiner kan sidde i en kæde. Din finger trykker på knappen. Knappen lader strømmen løbe til klokken. Klokken laver lyd, og den går ind i dit øre. Det, der kommer ud af den ene, går ind i den næste."@da ]
     [ f:figure "io-chain" ;
-      f:text "Er en mikrofon så ind eller ud? Det kommer an på, hvem du spørger. For computeren er den noget, der sender ind. Men mikrofonen har selv begge dele: lyd går ind, og et signal kommer ud. Når man siger ind og ud, skal man altid sige: for hvem?"@da ]
+      f:text "Er en mikrofon så ind eller ud? Det kommer an på, hvem du spørger. For computeren er den noget, der sender ind. Men mikrofonen har selv begge dele: lyd går ind, og et signal kommer ud. Når man siger ind og ud, skal man altid sige: for hvem?"@da ;
+      f:sources (
+        [ f:claim "En mikrofon laver lyd om til et elektrisk signal."@da ; f:title "Mikrofon" ; f:url <https://lex.dk/mikrofon> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "io-ring" ;
-      f:text "Kæden kan også gå i ring. {a:Føleren} mærker, at stuen er kold. Så kommer der {b:varme ud}. Varmen gør stuen varmere, og det mærker føleren. Maskinen mærker altså, hvad den selv har gjort. Sådan kan den holde stuen lige varm."@da ]
+      f:text "Kæden kan også gå i ring. {a:Føleren} mærker, at stuen er kold. Så kommer der {b:varme ud}. Varmen gør stuen varmere, og det mærker føleren. Maskinen mærker altså, hvad den selv har gjort. Sådan kan den holde stuen lige varm."@da ;
+      f:sources (
+        [ f:claim "En termostat holder temperaturen, man har valgt."@da ; f:title "Termostat" ; f:url <https://lex.dk/termostat> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "io-heron" ;
-      f:text "Det er ikke nyt. For næsten 2000 år siden beskrev Heron en automat til vand. En mønt faldt ned på {a:en vippe}. Vippen løftede {b:en prop}, så vandet løb ud. Mønten gled af, og proppen faldt i igen. Der var ingen strøm i den."@da ]
+      f:text "Det er ikke nyt. For næsten 2000 år siden beskrev Heron en automat til vand. En mønt faldt ned på {a:en vippe}. Vippen løftede {b:en prop}, så vandet løb ud. Mønten gled af, og proppen faldt i igen. Der var ingen strøm i den."@da ;
+      f:sources (
+        [ f:claim "Heron fra Alexandria levede i det 1. århundrede."@da ; f:title "Heron fra Alexandria" ; f:url <https://lex.dk/Heron_fra_Alexandria> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Heron beskrev en automat, der gav vand for en mønt."@da ; f:title "Hero of Alexandria (engelsk Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Hero_of_Alexandria> ] ) ]
     [ f:figure "io-heron" ;
       f:text "Hvor er opskriften, når der ingen computer er? Den er bygget ind i formen. Går vippen ned i den ene ende, må den anden gå op. Den kan ikke gøre andet. Vil du have en ny opskrift, må du bygge automaten om."@da ]
     [ f:figure "io-power" ;
@@ -148,16 +162,16 @@ f:input-output-begge-dele a f:SortTask ; f:exercises f:input-output ;
   f:hint "Badevægten mærker noget. Fortæller den dig også noget?"@da ;
   f:because "Badevægten mærker din vægt og viser et tal. Trykskærmen mærker din finger og viser et billede."@da .
 
-f:io-mikrofon a f:Card ; f:label "mikrofon"@da ; f:figure "io-c-mic" ; f:source <https://en.wikipedia.org/wiki/Input/output> .
-f:io-kamera a f:Card ; f:label "kamera"@da ; f:figure "io-c-camera" ; f:source <https://en.wikipedia.org/wiki/Input/output> .
-f:io-tastatur a f:Card ; f:label "tastatur"@da ; f:figure "io-c-keyboard" ; f:source <https://en.wikipedia.org/wiki/Input/output> .
-f:io-hoejttaler a f:Card ; f:label "højttaler"@da ; f:figure "io-c-speaker" ; f:source <https://en.wikipedia.org/wiki/Input/output> .
-f:io-motor a f:Card ; f:label "motor"@da ; f:figure "io-c-motor" ; f:source <https://en.wikipedia.org/wiki/Input/output> .
-f:io-lampe a f:Card ; f:label "lampe"@da ; f:figure "word-lamp" ; f:source <https://en.wikipedia.org/wiki/Input/output> .
-f:io-hund a f:Card ; f:label "en hund går forbi"@da ; f:figure "animal-dog" ; f:source <https://en.wikipedia.org/wiki/Motion_detector> .
-f:io-barnevogn a f:Card ; f:label "en barnevogn triller"@da ; f:figure "push-pram" ; f:source <https://en.wikipedia.org/wiki/Motion_detector> .
-f:io-robot a f:Card ; f:label "en robot kører"@da ; f:figure "robot" ; f:source <https://en.wikipedia.org/wiki/Motion_detector> .
-f:io-stol a f:Card ; f:label "en stol står stille"@da ; f:figure "word-chair" ; f:source <https://en.wikipedia.org/wiki/Motion_detector> .
-f:io-sten a f:Card ; f:label "en sten ligger stille"@da ; f:figure "thing-stone" ; f:source <https://en.wikipedia.org/wiki/Motion_detector> .
-f:io-trykskaerm a f:Card ; f:label "trykskærm"@da ; f:figure "io-c-touch" ; f:source <https://en.wikipedia.org/wiki/Input/output> .
-f:io-badevaegt a f:Card ; f:label "badevægt"@da ; f:figure "io-c-scale" ; f:source <https://en.wikipedia.org/wiki/Input/output> .
+f:io-mikrofon a f:Card ; f:label "mikrofon"@da ; f:figure "io-c-mic" ; f:source <https://lex.dk/mikrofon> .
+f:io-kamera a f:Card ; f:label "kamera"@da ; f:figure "io-c-camera" ; f:source <https://lex.dk/sensor> .
+f:io-tastatur a f:Card ; f:label "tastatur"@da ; f:figure "io-c-keyboard" ; f:source <https://lex.dk/sensor> .
+f:io-hoejttaler a f:Card ; f:label "højttaler"@da ; f:figure "io-c-speaker" ; f:source <https://lex.dk/højttaler> .
+f:io-motor a f:Card ; f:label "motor"@da ; f:figure "io-c-motor" ; f:source <https://lex.dk/sensor> .
+f:io-lampe a f:Card ; f:label "lampe"@da ; f:figure "word-lamp" ; f:source <https://lex.dk/sensor> .
+f:io-hund a f:Card ; f:label "en hund går forbi"@da ; f:figure "animal-dog" ; f:source <https://lex.dk/dopplereffekten> .
+f:io-barnevogn a f:Card ; f:label "en barnevogn triller"@da ; f:figure "push-pram" ; f:source <https://lex.dk/dopplereffekten> .
+f:io-robot a f:Card ; f:label "en robot kører"@da ; f:figure "robot" ; f:source <https://lex.dk/dopplereffekten> .
+f:io-stol a f:Card ; f:label "en stol står stille"@da ; f:figure "word-chair" ; f:source <https://lex.dk/dopplereffekten> .
+f:io-sten a f:Card ; f:label "en sten ligger stille"@da ; f:figure "thing-stone" ; f:source <https://lex.dk/dopplereffekten> .
+f:io-trykskaerm a f:Card ; f:label "trykskærm"@da ; f:figure "io-c-touch" ; f:source <https://lex.dk/sensor> .
+f:io-badevaegt a f:Card ; f:label "badevægt"@da ; f:figure "io-c-scale" ; f:source <https://lex.dk/sensor> .
