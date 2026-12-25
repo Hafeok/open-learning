@@ -1,0 +1,275 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hver opgave er regnet med tryk er kraft delt med areal og prøvet efter baglæns: kraft gange vej skal være ens på de to sider.
+# Regnet: 10.000 N på 500 cm2 er 20 N/cm2, så 1 cm2 skal have 20 N. 1 cm op på 500 cm2 er 500 cm3, altså 500 cm ned på 1 cm2.
+# Regnet: 200 bar er 2000 N/cm2, og på 50 cm2 giver det 100.000 N, altså som 10 ton.
+# Tallene regner uden gnidning. Trinnet om gnidning siger det.
+
+f:modul-hydraulik a f:Module ;
+  f:teaches f:hydraulik ;
+  f:question "Hvordan kan en finger løfte en bil?"@da ;
+  f:steps (
+    [ f:figure "hyd-finger" ;
+      f:text "En finger skubber et smalt stempel ned. Ved siden af går et bredt stempel op, og der står en bil på det. Ingen motor, ingen snyd. Kun væske i et rør. Hvor kommer kræfterne fra?"@da ]
+    [ f:figure "hyd-two-same" ;
+      f:text "Begynd med to ens sprøjter med vand og en slange imellem. Tryk {a:den ene} 3 centimeter ind. Så skyder {b:den anden} 3 centimeter ud. Vandet har ikke andre steder at gå hen. At flytte kræfter med en væske hedder hydraulik."@da ]
+    [ f:figure "hyd-air-water" ;
+      f:text "Hvorfor bliver vandet ikke bare klemt sammen? I {b:vand} rører de små dele næsten hinanden. De kan næsten ikke komme tættere på. I {a:luft} er der langt imellem dem, så luften giver efter som en fjeder. Prøv selv: Hold fingeren for spidsen af en sprøjte, og tryk."@da ;
+      f:sources (
+        [ f:claim "En væske bliver kun trykket lidt sammen i forhold til en gas."@da ; f:title "Væske, Lex" ; f:url <https://lex.dk/v%C3%A6ske> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Vands rumfang bliver kun 50 milliontedele mindre for hver atmosfære mere."@da ; f:title "Pressure, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Pressure> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "hyd-spread" ;
+      f:text "{a:Tryk} et sted på en lukket væske, og trykket stiger lige meget overalt. Ikke kun lige under stemplet, men i hver eneste krog. Det fandt Blaise Pascal ud af i 1600-tallet, og det hedder Pascals lov."@da ;
+      f:sources (
+        [ f:claim "Pascals lov: En ændring i tryk i en lukket væske går videre til alle steder i væsken."@da ; f:title "Pascal's law, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Pascal's_law> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "hyd-dots" ;
+      f:text "Hvorfor det? De små dele kan glide forbi hinanden. {a:Skubber} du til nogle, skubber de til naboerne på alle sider. Er der mere tryk ét sted, flytter væsken sig derfra. Den holder først op, når det er ens overalt. Forneden er der lidt mere, for vandet vejer også noget. Men 10 centimeter vand giver kun 0,1 newton på hver kvadratcentimeter."@da ]
+    [ f:figure "hyd-small-big" ;
+      f:text "Nu kommer tricket. {a:Det smalle stempel} er 1 kvadratcentimeter, og du skubber med 10 newton. Så er trykket 10 newton på hver kvadratcentimeter, også under {b:det brede}. Men det har 10 af dem. Så det bliver skubbet op med 100 newton!"@da ;
+      f:sources (
+        [ f:claim "Kraften på hvert stempel passer med dets areal, så et større stempel giver en større kraft."@da ; f:title "Pascals lov, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Pascals_lov> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "hyd-law" ;
+      f:text "Så du regner i to skridt. Find trykket ved det lille stempel: kraft delt med areal. Gang det med {b:arealet} af det store, så har du {a:kraften}. Er det store stempel 10 gange så stort, bliver skubbet 10 gange så stort."@da ]
+    [ f:figure "hyd-cubes" ;
+      f:text "Har du fået kræfter for ingenting? Nej. Skub det smalle stempel 10 centimeter ned. Så skubber du 10 {b:små terninger} vand over. Under det brede stempel fylder de kun ét lag. Det går altså kun 1 centimeter op."@da ]
+    [ f:figure "hyd-table" ;
+      f:text "Du kender den byttehandel. På {a:den ene side} er det langt og let. På {b:den anden} er det kort og stærkt. Kraft gange vej er det samme på begge sider. Vippen kender du fra legepladsen. Yderst på den kan du løfte en, der er tungere og sidder tæt på midten. Ingen maskine slipper uden om det."@da ;
+      f:sources (
+        [ f:claim "Med hydraulik vinder man kraft, men betaler med en længere vej."@da ; f:title "Pascals lov, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Pascals_lov> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "hyd-car-numbers" ;
+      f:text "Lad os løfte bilen. Den vejer 10.000 newton og står på 500 kvadratcentimeter. Det er 20 newton på hver. {a:Dit stempel} er 1 kvadratcentimeter, så du skal skubbe med 20 newton. Det er som at holde to liter mælk."@da ]
+    [ f:figure "hyd-car-numbers" ;
+      f:text "Men hvor langt? Løft {b:bilen} 1 centimeter, og du skal flytte 500 terninger væske. Med {a:dit stempel} er det 500 centimeter ned, altså 5 meter! Prøv efter: 20 gange 500 er 10.000, og 10.000 gange 1 er også 10.000. Men så langt et rør vil ingen have."@da ]
+    [ f:figure "hyd-pump-in" ;
+      f:text "Løsningen er at skubbe mange gange. Der sidder to {a:klapper} i røret, som kun kan åbne den ene vej. De hedder ventiler. Når stemplet går op, bliver der plads under det. Så trykker luften over tanken {b:olie} ind gennem den første. Den anden holder bilen oppe imens."@da ;
+      f:sources (
+        [ f:claim "En hydraulisk donkraft suger olie ind gennem én ventil og skubber den ud gennem en anden."@da ; f:title "Hydraulic jack, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Hydraulic_jack> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "hyd-pump-out" ;
+      f:text "Når stemplet går ned, lukker den første klap. Den anden {a:klap} åbner, og {b:olien} skubber bilen lidt op. Så forfra. Sådan virker en donkraft med et håndtag. 5 meter bliver til 50 små tryk på 10 centimeter. Håndtaget er selv en vippe, så du bliver stærk to gange."@da ]
+    [ f:figure "hyd-pump-out" ;
+      f:text "Hvordan kommer bilen så ned igen? Klapperne lader jo ikke olien løbe tilbage. Derfor er der en lille skrue ved siden af. Drejer man den, åbner der sig en vej hjem til tanken. Bilens vægt presser {b:olien} ud, og bilen synker langsomt ned."@da ]
+    [ f:figure "hyd-digger" ;
+      f:text "I en gravemaskine pumper en motor i stedet for dig. Hver del af armen har sit eget {b:rør med stempel}. Det hedder en cylinder. Ét løfter, ét strækker, og ét drejer skovlen. Føreren åbner og lukker for olien med to håndtag."@da ;
+      f:sources (
+        [ f:claim "Alle bevægelser i en hydraulisk gravemaskine sker med væske, cylindre og motorer."@da ; f:title "Excavator, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Excavator> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "hyd-hose" ;
+      f:text "Hvorfor ikke tandhjul hele vejen? Prøv at føre en stang forbi to led, der bøjer. Det er svært. {b:En slange} er ligeglad med hjørner. Motoren kan sidde ét sted, og kraften kan komme ud et helt andet."@da ]
+    [ f:figure "hyd-strong" ;
+      f:text "Pumpen laver et stort tryk. I store maskiner kan det være 200 bar, og det er 2000 newton på hver kvadratcentimeter. Et stempel på 50 kvadratcentimeter løfter så 100.000 newton. Det er lige så meget som 10 små biler."@da ;
+      f:sources (
+        [ f:claim "Hydrauliske maskiner arbejder tit ved 200 til 250 bar."@da ; f:title "Hydraulic machinery, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Hydraulic_machinery> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "hyd-build" ;
+      f:text "Byg selv en gravearm af pap. Sæt {b:en stor sprøjte} under armen og en lille ved din hånd. Forbind dem med en slange med vand. Tegn først leddene, og prøv, om armen kan bøje. Vil du kende arealet af et stempel? Skub 10 milliliter ud, og mål, hvor mange centimeter det gik. 10 delt med det tal er arealet i kvadratcentimeter."@da ;
+      f:sources (
+        [ f:claim "Sprøjter findes i størrelser fra 1 til 100 milliliter."@da ; f:title "Sprøjte, Lex" ; f:url <https://lex.dk/spr%C3%B8jte> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "hyd-choice" ;
+      f:text "Hvilken sprøjte skal sidde hvor? Lille ved hånden og stor ved armen giver en {b:stærk} arm, der bevæger sig langsomt. Bytter du om, bliver den {a:hurtig} og svag. Det er præcis som at vælge gear på en cykel."@da ]
+    [ f:figure "hyd-bubble" ;
+      f:text "Er armen svampet, er der {a:luft} i vandet. Luften bliver klemt, og dit skub bliver brugt på den i stedet for på armen. Hold spidsen opad, og bank på sprøjten. Boblerne stiger op, og så kan du presse dem ud."@da ]
+    [ f:figure "hyd-double" ;
+      f:text "En sprøjte kan mest skubbe. Hvordan trækker en gravemaskine armen tilbage? Dens rør har olie på begge sider af stemplet. Olie ind {a:bagved} skubber, og olie ind foran trækker. Olien på den anden side løber hjem til tanken imens. Den trækker lidt svagere, for stangen tager noget af arealet."@da ;
+      f:sources (
+        [ f:claim "Stemplet deler cylinderen i to kamre, et i bunden og et på stangens side."@da ; f:title "Hydraulic cylinder, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Hydraulic_cylinder> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "hyd-brakes" ;
+      f:text "I en bil sidder der hydraulik i bremserne. Din fod skubber et lille stempel, og {b:væsken} går ud til alle fire hjul. Trykket er det samme overalt. Så to ens hjul bremser lige hårdt, selv om det ene rør er længere."@da ;
+      f:sources (
+        [ f:claim "En hydraulisk bremse bruger en væske til at føre trykket fra pedalen ud til bremserne."@da ; f:title "Hydraulic brake, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Hydraulic_brake> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "hyd-brake-air" ;
+      f:text "Hvad er det værste, der kan ske med en bremse? At den bliver så varm, at væsken koger. Så er der {a:damp} i røret, og damp kan klemmes. Foden går i bund, men hjulene mærker næsten intet. Derfor bruger man en væske, der først koger ved meget høj varme."@da ;
+      f:sources (
+        [ f:claim "Kommer der damp i systemet, bliver den trykket sammen, og bremserne virker måske ikke."@da ; f:title "Hydraulic brake, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Hydraulic_brake> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "hyd-friction" ;
+      f:text "Man bruger næsten altid olie og ikke vand. Olie smører stemplerne, og den får ikke metallet til at ruste. Men der er stadig {a:gnidning}. Derfor får man altid lidt mindre ud, end man har regnet sig frem til. Resten bliver til varme."@da ;
+      f:sources (
+        [ f:claim "Olie smører og forhindrer rust."@da ; f:title "Hydraulik, Lex" ; f:url <https://lex.dk/hydraulik> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "hyd-rescue" ;
+      f:text "Brandfolk har en saks, der virker med hydraulik. {a:Kæberne} kan klippe og presse en bildør op på få minutter. George Hurst fandt på den omkring 1961. Til et racerløb så han, at det tog over en time at få en fører ud."@da ;
+      f:sources (
+        [ f:claim "George Hurst opfandt redningsværktøjet cirka 1961 efter en ulykke i et racerløb."@da ; f:title "Hydraulic rescue tools, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Hydraulic_rescue_tools> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "hyd-air-hose" ;
+      f:text "Man kan også flytte kræfter med {a:luft}. Det hedder pneumatik. Det er let og hurtigt, og luften må bare slippe ud bagefter. Men meget går tabt, når luften bliver klemt og varm. Lufttrykket er kun 6 til 10 bar. Et hydraulisk stempel med 200 bar kan være 20 gange mindre og lige så stærkt."@da ;
+      f:sources (
+        [ f:claim "Pneumatik bruger luft ved cirka 6 til 10 bar og udnytter kun lidt af energien."@da ; f:title "Pneumatik, Lex" ; f:url <https://lex.dk/pneumatik> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "hyd-air-hose" ;
+      f:text "En lastbil bremser også med {a:luft}. Hvorfor ikke væske, som i en lille bil? Man kan hente mere luft overalt, så et lille hul er ikke så farligt. Og man kan koble en vogn på uden at spilde. Luften ligger klar i en tank, og en motor fylder den op."@da ;
+      f:sources (
+        [ f:claim "Lastbiler har en tank med trykluft, og en påhængsvogn får trykluft fra bilen."@da ; f:title "Air brake (road vehicle), Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Air_brake_(road_vehicle)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "hyd-barrel" ;
+      f:text "Man fortæller, at Pascal satte et langt, tyndt rør i en tønde og hældte vand i. {b:Vandet} i røret vejede næsten intet, men det stod højt. Så steg trykket på alle tøndens sider, og den sprak. Ingen ved, om han virkelig gjorde det. Men det passer med reglen."@da ;
+      f:sources (
+        [ f:claim "Forsøget med tønden bliver fortalt om Pascal, men det er usikkert, om han lavede det."@da ; f:title "Pascal's law, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Pascal's_law> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "hyd-small-big" ;
+      f:text "Der gik over 100 år, før nogen lavede en stor maskine af det. I 1795 fik Joseph Bramah patent på en presse med et {a:lille} og et {b:stort} stempel. Han byggede også toiletter, og derfor læste han meget om vand i rør. Så fandt han idéen dér."@da ;
+      f:sources (
+        [ f:claim "Bramah fik patent på pressen i 1795. Han lavede også toiletter og læste om væsker i bevægelse."@da ; f:title "Hydraulic press, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Hydraulic_press> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "hyd-spider" ;
+      f:text "Edderkopper har også hydraulik. De har muskler til at bøje benene, men næsten ingen til at strække dem. I stedet presser de {b:blod} ud i benene, så de retter sig. Derfor krøller benene sig sammen, når en edderkop er død."@da ;
+      f:sources (
+        [ f:claim "Edderkopper strækker benene med væsketryk, fordi de mangler strækkemuskler."@da ; f:title "Spider, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Spider> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:hydraulik-samme-tryk
+    f:hydraulik-kraft
+    f:hydraulik-vej
+    f:hydraulik-loeft
+    f:hydraulik-pump
+    f:hydraulik-sprojter
+    f:hydraulik-gravemaskine
+    f:hydraulik-byg
+    f:hydraulik-gear
+    f:hydraulik-bremser
+    f:hydraulik-traek
+    f:hydraulik-vaeske-luft
+    f:hydraulik-bloed
+    f:hydraulik-toenden
+    f:hydraulik-stoerrelse
+  ) .
+
+f:hydraulik-samme-tryk a f:NumberTask ; f:exercises f:hydraulik ;
+  f:prompt "En lukket kasse er fuld af vand. Du skubber med 30 newton på et stempel på 3 kvadratcentimeter i låget. Med hvor mange newton bliver et stykke af væggen på 4 kvadratcentimeter skubbet ekstra udad?"@da ;
+  f:answer 40 ;
+  f:hint "Hvor mange newton er der på hver kvadratcentimeter overalt i vandet?"@da ;
+  f:because "30 delt med 3 er 10. Det tryk er der også ved væggen, selv om du skubber nedad. 4 gange 10 er 40."@da .
+
+f:hydraulik-kraft a f:NumberTask ; f:exercises f:hydraulik ;
+  f:figure "hyd-force-task" ;
+  f:prompt "Med hvor mange newton bliver det store stempel skubbet op?"@da ;
+  f:answer 40 ;
+  f:hint "Find trykket under det lille stempel først."@da ;
+  f:because "10 delt med 2 er 5 newton på hver kvadratcentimeter. Det store har 8 af dem, og 8 gange 5 er 40. Arealet er 4 gange så stort, så det er kraften også."@da .
+
+f:hydraulik-vej a f:NumberTask ; f:exercises f:hydraulik ;
+  f:figure "hyd-distance-task" ;
+  f:prompt "Det lille stempel går 20 centimeter ned. Hvor mange centimeter går det store op?"@da ;
+  f:answer 4 ;
+  f:hint "Den samme væske skal nu dække et 5 gange så stort areal."@da ;
+  f:because "20 terninger væske bliver delt på 5 kvadratcentimeter. 20 delt med 5 er 4. Skubbet er til gengæld 5 gange så stort."@da .
+
+f:hydraulik-loeft a f:NumberTask ; f:exercises f:hydraulik ;
+  f:figure "hyd-lift-task" ;
+  f:prompt "Du vil holde de 12.000 newton oppe. Med hvor mange newton skal du skubbe på det lille stempel?"@da ;
+  f:answer 40 ;
+  f:hint "Hvor mange newton er der på hver kvadratcentimeter under det store stempel?"@da ;
+  f:because "12.000 delt med 600 er 20. Dit stempel har 2 kvadratcentimeter, og 2 gange 20 er 40."@da .
+
+f:hydraulik-pump a f:NumberTask ; f:exercises f:hydraulik ;
+  f:prompt "Du pumper med et stempel på 1 kvadratcentimeter, 10 centimeter ad gangen. Det store stempel er 50 kvadratcentimeter. Hvor mange gange skal du pumpe for at løfte det 4 centimeter?"@da ;
+  f:answer 20 ;
+  f:hint "Hvor mange små terninger væske skal der ind under det store stempel?"@da ;
+  f:because "4 lag med 50 er 200 terninger. Hvert pump giver 10. 200 delt med 10 er 20 pump."@da .
+
+f:hydraulik-sprojter a f:SortTask ; f:exercises f:hydraulik ;
+  f:prompt "Tallene er arealet på to sprøjter. Du trykker på den til venstre. Hvordan bliver den til højre?"@da ;
+  f:groups (
+    [ f:label "Stærk og langsom"@da ; f:cards ( f:hydraulik-sprojter-a f:hydraulik-sprojter-b ) ]
+    [ f:label "Hurtig og svag"@da ; f:cards ( f:hydraulik-sprojter-c f:hydraulik-sprojter-d ) ]
+    [ f:label "Helt som din"@da ; f:cards ( f:hydraulik-sprojter-e f:hydraulik-sprojter-f ) ]
+  ) ;
+  f:hint "Er arealet større eller mindre på den anden side?"@da ;
+  f:because "Fra lille til stor bliver skubbet stærkt og vejen kort. Fra stor til lille er det omvendt. Det er forholdet, der tæller, og ikke størrelsen."@da .
+
+f:hydraulik-gravemaskine a f:OrderTask ; f:exercises f:hydraulik ;
+  f:prompt "Føreren trækker i håndtaget. Følg kraften."@da ;
+  f:order ( "En ventil åbner"@da "Olie løber ind i røret"@da "Trykket skubber stemplet"@da "Stangen skubber armen"@da "Skovlen løfter jorden"@da ) ;
+  f:hint "Hvad gør håndtaget ved olien?"@da ;
+  f:because "Håndtaget flytter ikke armen. Det åbner kun for olien, og så gør pumpen arbejdet."@da ;
+  f:sources (
+    [ f:claim "Gravemaskinens bevægelser sker med væske og cylindre."@da ; f:title "Excavator, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Excavator> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:hydraulik-byg a f:OrderTask ; f:exercises f:hydraulik ;
+  f:prompt "Du bygger en arm med sprøjter. Læg i rækkefølge, så der ikke kommer luft i."@da ;
+  f:order ( "Fyld sprøjten med vand"@da "Vend spidsen opad"@da "Bank boblerne op"@da "Pres luften ud"@da "Sæt slangen på"@da "Pres, til vandet løber ud af slangen"@da ) ;
+  f:hint "Hvor går bobler hen i vand? Og hvad er der i en ny slange?"@da ;
+  f:because "Først skal luften ud af sprøjten. Slangen er også fuld af luft, så den skal fyldes, før den anden sprøjte kommer på."@da .
+
+f:hydraulik-gear a f:NumberTask ; f:exercises f:hydraulik ;
+  f:prompt "Et par sprøjter gør dig 6 gange så stærk. Du vil have det samme med to tandhjul. Det lille har 8 tænder. Hvor mange skal det store have?"@da ;
+  f:answer 48 ;
+  f:hint "Forholdet skal være 6 til 1."@da ;
+  f:because "6 gange 8 er 48. Tandhjul og stempler er to måder at bytte vej til kraft på."@da .
+
+f:hydraulik-bremser a f:NumberTask ; f:exercises f:hydraulik ;
+  f:figure "hyd-brakes" ;
+  f:prompt "Foden giver 200 newton på et stempel på 2 kvadratcentimeter. Ved hvert af de fire hjul sidder et stempel på 5 kvadratcentimeter. Hvor mange newton giver de fire stempler tilsammen?"@da ;
+  f:answer 2000 ;
+  f:hint "Find trykket. Find så kraften ved ét hjul."@da ;
+  f:because "200 delt med 2 er 100. 5 gange 100 er 500 ved hvert hjul. 4 gange 500 er 2000."@da .
+
+f:hydraulik-traek a f:NumberTask ; f:exercises f:hydraulik ;
+  f:figure "hyd-pull-task" ;
+  f:prompt "Olien trykker med 100 newton på hver kvadratcentimeter på stangens side. Med hvor mange newton trækker stemplet?"@da ;
+  f:answer 600 ;
+  f:hint "Stangen dækker noget af stemplet. Hvor meget er der tilbage?"@da ;
+  f:because "10 minus 4 er 6 kvadratcentimeter. 6 gange 100 er 600. Den anden vej kunne den skubbe med 1000."@da .
+
+f:hydraulik-vaeske-luft a f:SortTask ; f:exercises f:hydraulik ;
+  f:prompt "Hvad er der i røret eller slangen: væske eller luft?"@da ;
+  f:groups (
+    [ f:label "Væske"@da ; f:cards ( f:hydraulik-vaeske-luft-grave f:hydraulik-vaeske-luft-bremse f:hydraulik-vaeske-luft-saks ) ]
+    [ f:label "Luft"@da ; f:cards ( f:hydraulik-vaeske-luft-lastbil f:hydraulik-vaeske-luft-pumpe f:hydraulik-vaeske-luft-bor ) ]
+  ) ;
+  f:hint "Må det, der flytter kraften, slippe ud bagefter? Kan man hente mere af det overalt?"@da ;
+  f:because "Væske kan næsten ikke klemmes og er god til store kræfter. Luft er let og må gerne slippe ud, og den kan gemmes i en tank."@da .
+
+f:hydraulik-bloed a f:EvidenceTask ; f:exercises f:hydraulik ;
+  f:prompt "Bremsen virker dårligt. Peg på de to linjer, hvor man kan mærke, at noget i røret giver efter."@da ;
+  f:passage f:tekst-hydraulik-bloed ;
+  f:evidence ( "Pedalen føltes blød som en svamp."@da "Når man pumpede hurtigt med foden, blev den lidt hårdere."@da ) ;
+  f:hint "Hvad gør luft, når man trykker på den?"@da ;
+  f:because "Luft og damp giver efter som en fjeder. Når man pumper hurtigt, kommer der mere væske ind i røret. Den fylder det, boblen gav efter. Den lange tur ned ad bjerget kan være årsagen, men den viser det ikke."@da .
+
+f:hydraulik-toenden a f:NumberTask ; f:exercises f:hydraulik ;
+  f:figure "hyd-barrel" ;
+  f:prompt "Et tyndt rør med vand står 10 meter op af en tønde. Trykket fra vandet er 10 newton på hver kvadratcentimeter. Med hvor mange newton bliver et bræt på 1000 kvadratcentimeter skubbet udad?"@da ;
+  f:answer 10000 ;
+  f:hint "Hvor mange kvadratcentimeter bliver der skubbet på?"@da ;
+  f:because "1000 gange 10 er 10.000 newton. Det er lige så meget som en lille bil vejer."@da .
+
+f:hydraulik-stoerrelse a f:NumberTask ; f:exercises f:hydraulik ;
+  f:prompt "Du kan skubbe med 50 newton på et stempel på 2 kvadratcentimeter. Du vil løfte 1000 newton. Hvor mange kvadratcentimeter skal det store stempel være?"@da ;
+  f:answer 40 ;
+  f:hint "Hvor mange gange stærkere skal du blive?"@da ;
+  f:because "1000 delt med 50 er 20 gange stærkere. Så skal arealet være 20 gange så stort, og 20 gange 2 er 40."@da .
+
+f:hydraulik-sprojter-a a f:Card ; f:label "par A"@da ; f:figure "hyd-c-pair-1" ; f:source <https://en.wikipedia.org/wiki/Pascal's_law> .
+f:hydraulik-sprojter-b a f:Card ; f:label "par B"@da ; f:figure "hyd-c-pair-2" ; f:source <https://en.wikipedia.org/wiki/Pascal's_law> .
+f:hydraulik-sprojter-c a f:Card ; f:label "par C"@da ; f:figure "hyd-c-pair-3" ; f:source <https://en.wikipedia.org/wiki/Pascal's_law> .
+f:hydraulik-sprojter-d a f:Card ; f:label "par D"@da ; f:figure "hyd-c-pair-4" ; f:source <https://en.wikipedia.org/wiki/Pascal's_law> .
+f:hydraulik-sprojter-e a f:Card ; f:label "par E"@da ; f:figure "hyd-c-pair-5" ; f:source <https://en.wikipedia.org/wiki/Pascal's_law> .
+f:hydraulik-sprojter-f a f:Card ; f:label "par F"@da ; f:figure "hyd-c-pair-6" ; f:source <https://en.wikipedia.org/wiki/Pascal's_law> .
+f:hydraulik-vaeske-luft-grave a f:Card ; f:label "gravemaskine"@da ; f:figure "hyd-c-digger" ; f:source <https://en.wikipedia.org/wiki/Excavator> .
+f:hydraulik-vaeske-luft-bremse a f:Card ; f:label "bremse i en bil"@da ; f:figure "hyd-c-brake" ; f:source <https://en.wikipedia.org/wiki/Hydraulic_brake> .
+f:hydraulik-vaeske-luft-saks a f:Card ; f:label "brandfolks saks"@da ; f:figure "hyd-c-rescue" ; f:source <https://en.wikipedia.org/wiki/Hydraulic_rescue_tools> .
+f:hydraulik-vaeske-luft-lastbil a f:Card ; f:label "bremser i en lastbil"@da ; f:figure "hyd-c-truck" ; f:source <https://en.wikipedia.org/wiki/Air_brake_(road_vehicle)> .
+f:hydraulik-vaeske-luft-pumpe a f:Card ; f:label "cykelpumpe"@da ; f:figure "hyd-c-bikepump" ; f:source <https://lex.dk/pneumatik> .
+f:hydraulik-vaeske-luft-bor a f:Card ; f:label "nøgle til møtrikker"@da ; f:figure "hyd-c-drill" ; f:source <https://en.wikipedia.org/wiki/Impact_wrench> .
+
+f:tekst-hydraulik-bloed a f:Passage ; f:lines (
+    "Bilen havde kørt ned ad bjerget i en time."@da
+    "Pedalen føltes blød som en svamp."@da
+    "Dækkene var næsten nye."@da
+    "Når man pumpede hurtigt med foden, blev den lidt hårdere."@da
+    "Der sad en myg på ruden."@da
+    "Lygterne virkede fint."@da
+    "Der var fyldt benzin på samme dag."@da
+  ) .
