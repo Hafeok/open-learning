@@ -53,7 +53,7 @@ else
         Progress progress = Progress ?? State.Progress;
         concept = State.Package.Graph[Id];
         state = Shown ?? progress.State(Id);
-        hasModule = State.Package.ModuleFor(Id) is not null;
+        hasModule = State.Package.HasModule(Id);
         bool isGoal = Progress is null && progress.Goal == Id;
 
         (string stateClass, string text) = state switch

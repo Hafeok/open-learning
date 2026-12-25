@@ -86,7 +86,7 @@
 @code {
     private const int MaxCarrying = 3;
 
-    private Module? next;
+    private ModuleSummary? next;
     private string? goal;
     private Dream? dream;
     private IReadOnlyList<Subject> subjects = [];
@@ -110,7 +110,7 @@
 
         subjects = State.Ready.Select(c => c.Subject).Distinct().OrderBy(s => s.Order).ToList();
 
-        next = State.Onward() is { } onward ? State.ModuleFor(onward) : null;
+        next = State.Onward() is { } onward ? State.SummaryFor(onward) : null;
         carrying = State.Graph.Concepts.Select(c => c.Id)
             .Where(c => State.Progress.State(c).IsCarrying())
             .OrderByDescending(State.Progress.State)

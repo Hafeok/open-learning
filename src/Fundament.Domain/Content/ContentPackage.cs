@@ -8,32 +8,41 @@ namespace Fundament.Domain.Content;
 /// <summary>Everything that is published to the devices: the concepts and their modules.</summary>
 public sealed class ContentPackage
 {
-    private readonly Dictionary<string, Module> modules;
+    private readonly Dictionary<string, Entry> modules;
 
-    private ContentPackage(ConceptGraph graph, IEnumerable<Module> modules, IReadOnlyList<Dream> dreams)
+    private ContentPackage(ConceptGraph graph, IEnumerable<Entry> modules, IReadOnlyList<Dream> dreams)
     {
         Graph = graph;
         Dreams = dreams;
-        this.modules = modules.ToDictionary(m => m.ConceptId);
+        this.modules = modules.ToDictionary(m => m.Summary.ConceptId);
     }
+
+    // A module is read when it is opened, and then kept.
+    private sealed record Entry(ModuleSummary Summary, Func<IEnumerable<string>> Recordings, Lazy<Module> Module);
 
     public ConceptGraph Graph { get; }
 
-    public IReadOnlyCollection<Module> Modules => modules.Values;
+    /// <summary>Every module, read in full. That takes seconds in the browser, so the app uses <see cref="Summaries"/>.</summary>
+    public IEnumerable<Module> Modules => modules.Values.Select(m => m.Module.Value);
+
+    public IEnumerable<ModuleSummary> Summaries => modules.Values.Select(m => m.Summary);
+
+    /// <summary>The names of the recordings the texts in the modules would have, each once.</summary>
+    public IEnumerable<string> Recordings => modules.Values.SelectMany(m => m.Recordings()).Distinct();
 
     /// <summary>What a child can want to be, in the order they are shown. Empty when the content has none.</summary>
     public IReadOnlyList<Dream> Dreams { get; }
 
     /// <summary>Every text in the modules that the app can read aloud, without marks.</summary>
-    public IEnumerable<string> ModuleTexts => Modules
-        .SelectMany(m => m.Steps.Select(s => s.Text)
-            .Prepend(m.Question)
-            .Concat(m.Tasks.SelectMany(t => new[] { t.Prompt, t.WhenCorrect, t.WhenWrong }))
-            .Concat(m.Tasks.OfType<FillSentencesTask>().SelectMany(t => t.Sentences.Select(s => s.Whole)))
-            .Concat(m.Tasks.OfType<EvidenceTask>().Where(t => !t.Passage.ReadAlone).SelectMany(t => t.Passage.Lines))
-            .Concat(m.Tasks.OfType<SentenceTask>().Select(t => t.Heard)))
-        .Select(MarkedText.Plain)
-        .Distinct();
+    public IEnumerable<string> ModuleTexts => Modules.SelectMany(TextsOf).Distinct();
+
+    internal static IEnumerable<string> TextsOf(Module module) => module.Steps.Select(s => s.Text)
+        .Prepend(module.Question)
+        .Concat(module.Tasks.SelectMany(t => new[] { t.Prompt, t.WhenCorrect, t.WhenWrong }))
+        .Concat(module.Tasks.OfType<FillSentencesTask>().SelectMany(t => t.Sentences.Select(s => s.Whole)))
+        .Concat(module.Tasks.OfType<EvidenceTask>().Where(t => !t.Passage.ReadAlone).SelectMany(t => t.Passage.Lines))
+        .Concat(module.Tasks.OfType<SentenceTask>().Select(t => t.Heard))
+        .Select(MarkedText.Plain);
 
     /// <summary>Every text about the dreams that the app can read aloud.</summary>
     public IEnumerable<string> DreamTexts => Dreams.SelectMany(d => d.Texts).Select(MarkedText.Plain).Distinct();
@@ -49,24 +58,47 @@ public sealed class ContentPackage
         .Distinct();
 
     /// <summary>The module that teaches the concept, or null when none is approved yet.</summary>
-    public Module? ModuleFor(string conceptId) => modules.GetValueOrDefault(conceptId);
+    public Module? ModuleFor(string conceptId) => modules.GetValueOrDefault(conceptId)?.Module.Value;
+
+    /// <summary>What a card shows of the module, or null when none is approved yet. Costs nothing, unlike the module itself.</summary>
+    public ModuleSummary? SummaryFor(string conceptId) => modules.GetValueOrDefault(conceptId)?.Summary;
+
+    public bool HasModule(string conceptId) => modules.ContainsKey(conceptId);
 
     /// <summary>
     /// Reads the package from its Turtle files. They are parsed as one document, because blank node labels
     /// are only unique within a document. Their IRIs are checked by the tests, before they are published.
     /// </summary>
-    public static ContentPackage Read(IEnumerable<string> turtleFiles)
+    public static ContentPackage Read(IEnumerable<string> turtleFiles) => Read(turtleFiles, []);
+
+    /// <param name="turtleFiles">Files that are read now.</param>
+    /// <param name="indexed">Modules that are in the index, each with the text of its files. They are read when they are opened.</param>
+    public static ContentPackage Read(IEnumerable<string> turtleFiles, IEnumerable<(IndexedModule Module, IEnumerable<string> Texts)> indexed)
     {
         RdfGraph graph = RdfGraph.Parse(string.Join('\n', turtleFiles), validateIris: false);
         return new ContentPackage(
             ConceptGraph.Read(graph),
-            graph.SubjectsOfType("Module").Select(t => ReadModule(graph, t)).ToList(),
+            graph.SubjectsOfType("Module").Select(t => ReadModule(graph, t))
+                .Select(m => new Entry(ModuleSummary.Of(m), () => TextsOf(m).Select(Speech.NameOf), new Lazy<Module>(m)))
+                .Concat(indexed.Select(i => new Entry(
+                    i.Module.Summary,
+                    () => i.Module.Recordings,
+                    new Lazy<Module>(() => ReadModule(string.Join('\n', i.Texts), i.Module.Summary.ConceptId)))))
+                .ToList(),
             graph.SubjectsOfType("Dream").Select(t => ReadDream(graph, t))
                 .OrderBy(d => d.Order).ThenBy(d => d.Id, StringComparer.Ordinal).ToList());
     }
 
-    private static Module ReadModule(RdfGraph graph, RdfTerm module) => new(
-        graph.Objects(module, "teaches").First().LocalName()!,
+    private static Module ReadModule(string turtle, string conceptId)
+    {
+        RdfGraph graph = RdfGraph.Parse(turtle, validateIris: false);
+        return ReadModule(graph, graph.SubjectsOfType("Module").Single(t => ConceptOf(graph, t) == conceptId));
+    }
+
+    private static string ConceptOf(RdfGraph graph, RdfTerm module) => graph.Objects(module, "teaches").First().LocalName()!;
+
+    internal static Module ReadModule(RdfGraph graph, RdfTerm module) => new(
+        ConceptOf(graph, module),
         graph.RequiredText(module, "question"),
         graph.List(module, "steps")
             .Select(s => new ExplanationStep(graph.Text(s, "figure"), graph.RequiredText(s, "text"))
