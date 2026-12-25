@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: hvert svar er regnet efter med et særskilt script. Pilens plads på figurerne er regnet ud fra tallet. LineTask kontrolleres også af testene.
 
@@ -8,52 +9,82 @@ f:modul-negative-tal a f:Module ;
   f:steps (
     [ f:figure "neg-count" ;
       f:text "Tæl ned: 3, 2, 1, {a:nul}. Skal man stoppe dér? På et termometer går det videre, når det bliver koldere: {b:minus 1, minus 2, minus 3}. Tal under nul hedder negative tal."@da ]
-    # Kilde: https://da.wikipedia.org/wiki/Fortegn
     [ f:figure "neg-line" ;
-      f:text "{b:Minus 3} ligger 3 hop til venstre for nul. Stregen foran tallet hedder et fortegn. Den fortæller, hvilken side af nul tallet ligger på. Tal over nul hedder positive."@da ]
-    # Kilde: https://lex.dk/numerisk_værdi
+      f:text "{b:Minus 3} ligger 3 hop til venstre for nul. Stregen foran tallet hedder et fortegn. Den fortæller, hvilken side af nul tallet ligger på. Tal over nul hedder positive."@da ;
+      f:sources (
+        [ f:claim "Et fortegn viser, om et tal er positivt eller negativt."@da ;
+          f:title "Fortegn (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Fortegn> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "neg-opposite" ;
-      f:text "{a:4} og {b:minus 4} ligger lige langt fra nul. De er hinandens modsatte tal. Det er, som om der står et spejl ved nul. Hvert tal har præcis ét modsat tal."@da ]
+      f:text "{a:4} og {b:minus 4} ligger lige langt fra nul. De er hinandens modsatte tal. Det er, som om der står et spejl ved nul. Hvert tal har præcis ét modsat tal."@da ;
+      f:sources (
+        [ f:claim "Et tal under nul og det samme tal over nul er hinandens modsatte tal."@da ;
+          f:title "numerisk værdi (Lex)" ; f:url <https://lex.dk/numerisk_v%C3%A6rdi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "neg-order" ;
       f:text "Længere til venstre er altid mindre. Derfor er {b:minus 8} mindre end {a:minus 3}. Det lyder forkert, for 8 er jo større end 3. Men minus 8 grader er koldere end minus 3."@da ]
     [ f:figure "neg-order" ;
       f:text "Men en gæld på 8 er da større end en gæld på 3? Læg 5 til {b:minus 8}, så er du på {a:minus 3}. Du skal lægge noget til, så minus 3 er størst. Gælden på 8 er bare længere fra nul."@da ]
-    # Kilde: https://lex.dk/numerisk_værdi
     [ f:figure "neg-opposite" ;
-      f:text "Hvor stort er tallet? Og hvor langt er der til nul? Afstanden til nul hedder den numeriske værdi. Den er 4 for både {a:4} og {b:minus 4}. En afstand er aldrig negativ."@da ]
-    # Kilde: https://lex.dk/nul
+      f:text "Hvor stort er tallet? Og hvor langt er der til nul? Afstanden til nul hedder den numeriske værdi. Den er 4 for både {a:4} og {b:minus 4}. En afstand er aldrig negativ."@da ;
+      f:sources (
+        [ f:claim "Et tals numeriske værdi er dets afstand fra nul."@da ;
+          f:title "Numerisk værdi (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Numerisk_v%C3%A6rdi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "neg-count" ;
-      f:text "Hvad med {a:nul}? Det er hverken positivt eller negativt. Det ligger på grænsen. Og nul er sit eget modsatte tal, for der er 0 hop til begge sider."@da ]
-    # Kilde: https://lex.dk/negativt_tal
+      f:text "Hvad med {a:nul}? Det er hverken positivt eller negativt. Det ligger på grænsen. Og nul er sit eget modsatte tal, for der er 0 hop til begge sider."@da ;
+      f:sources (
+        [ f:claim "Nul er hverken positivt eller negativt."@da ;
+          f:title "nul (Lex)" ; f:url <https://lex.dk/nul> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "neg-below" ;
-      f:text "Nu kan du trække mere fra, end du har. {a:2} minus 5 er 5 hop til venstre. Du ender på {b:minus 3}. Før var der ikke noget svar. Med negative tal er der altid et."@da ]
+      f:text "Nu kan du trække mere fra, end du har. {a:2} minus 5 er 5 hop til venstre. Du ender på {b:minus 3}. Før var der ikke noget svar. Med negative tal er der altid et."@da ;
+      f:sources (
+        [ f:claim "Med negative tal kan man altid trække fra, for eksempel er 2 minus 5 minus 3."@da ;
+          f:title "negativt tal (Lex)" ; f:url <https://lex.dk/negativt_tal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "neg-below" ;
       f:text "Minus betyder altså to ting. I 2 minus 5 siger det: gå til venstre. I minus 3 siger det: tallet ligger til venstre for nul. De to passer sammen, for minus 3 er det samme som 0 minus 3."@da ]
     [ f:figure "neg-half" ;
       f:text "Er der noget mellem {a:minus 2} og minus 3? Ja, lige så meget som mellem 2 og 3. {b:Minus 2 og en halv} ligger til venstre for minus 2. Den er altså mindre."@da ]
-    # Kilde: https://da.wikipedia.org/wiki/Lammefjorden
-    # Kilde: https://da.wikipedia.org/wiki/Det_Døde_Hav
-    # Kilde: https://lex.dk/Det_Døde_Hav
     [ f:figure "neg-places" ;
-      f:text "Hvem bestemmer, hvor nul er? Det gør vi selv. I et hus er det stuen, og på et kort er det havets overflade. Lammefjorden i Danmark ligger nogle steder 7 en halv meter {b:under}. Bredden af Det Døde Hav ligger over 400 meter {b:under}."@da ]
+      f:text "Hvem bestemmer, hvor nul er? Det gør vi selv. I et hus er det stuen, og på et kort er det havets overflade. Lammefjorden i Danmark ligger nogle steder 7 en halv meter {b:under}. Bredden af Det Døde Hav ligger over 400 meter {b:under}."@da ;
+      f:sources (
+        [ f:claim "Lammefjordens laveste punkt ligger 7,5 meter under havet."@da ;
+          f:title "Lammefjorden (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Lammefjorden> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Bredden af Det Døde Hav ligger 430,5 meter under havets overflade."@da ;
+          f:title "Det Døde Hav (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Det_D%C3%B8de_Hav> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "neg-owe" ;
       f:text "Kan der ligge minus 3 æbler i en skål? Nej, men du kan skylde 3 æbler. Negative tal passer kun, når noget kan gå to veje: over og under, før og efter, {a:have} og {b:skylde}. Skylder du 3 kroner og får 3, har du 0."@da ]
-    # Kilde: https://da.wikipedia.org/wiki/År_0
-    # Kilde: https://da.wikipedia.org/wiki/Vor_tidsregning
     [ f:figure "neg-years" ;
-      f:text "Pas på årene. Året lige {b:før} år 1 hedder år 1 før vor tidsregning. Der er intet år nul. Fra midt i år 1 {b:før} til midt i år 1 {a:efter} er der kun 1 år. På tallinjen er der 2 hop fra minus 1 til 1."@da ]
-    # Kilde: https://da.wikipedia.org/wiki/År_0
-    # Kilde: https://da.wikipedia.org/wiki/Vor_tidsregning
+      f:text "Pas på årene. Året lige {b:før} år 1 hedder år 1 før vor tidsregning. Der er intet år nul. Fra midt i år 1 {b:før} til midt i år 1 {a:efter} er der kun 1 år. På tallinjen er der 2 hop fra minus 1 til 1."@da ;
+      f:sources (
+        [ f:claim "Året går fra år 1 før til år 1 efter vor tidsregnings begyndelse uden et år 0 imellem."@da ;
+          f:title "År 0 (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/%C3%85r_0> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "neg-years" ;
-      f:text "Hvorfor er der intet år nul? Årene er talt som første år, andet år og tredje år. Der er ikke noget nulte år, ligesom dit første leveår begynder, når du bliver født. Astronomer kalder alligevel året lige før år 1 for år nul. Så er det nemmere at regne ud, hvor lang tid der er gået."@da ]
-    # Kilde: https://lex.dk/negativt_tal
-    # Kilde: https://lex.dk/nul
-    # Kilde: https://da.wikipedia.org/wiki/Fortegn
+      f:text "Hvorfor er der intet år nul? Årene er talt som første år, andet år og tredje år. Der er ikke noget nulte år, ligesom dit første leveår begynder, når du bliver født. Astronomer kalder alligevel året lige før år 1 for år nul. Så er det nemmere at regne ud, hvor lang tid der er gået."@da ;
+      f:sources (
+        [ f:claim "Årstallene er ordenstal: første år, andet år og så videre."@da ;
+          f:title "Vor tidsregning (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Vor_tidsregning> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Astronomer kalder året før år 1 for år 0, så det er nemmere at beregne tidsrum."@da ;
+          f:title "År 0 (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/%C3%85r_0> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "neg-below" ;
-      f:text "Har alle altid troet på negative tal? Nej. I Indien regnede man med dem for omkring 1400 år siden. I Europa kom de langsomt med, og i 1500-tallet kaldte man dem stadig {b:absurde}. Et tal kan være nyttigt, længe før alle tror på det."@da ]
-    # Kilde: https://da.wikipedia.org/wiki/Absolut_nulpunkt
+      f:text "Har alle altid troet på negative tal? Nej. I Indien regnede man med dem for omkring 1400 år siden. I Europa kom de langsomt med, og i 1500-tallet kaldte man dem stadig {b:absurde}. Et tal kan være nyttigt, længe før alle tror på det."@da ;
+      f:sources (
+        [ f:claim "Den indiske matematiker Brahmagupta skrev i 628 regler for at regne med positive og negative tal."@da ;
+          f:title "Fortegn (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Fortegn> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I Europa blev negative tal i 1500-tallet kaldt absurde."@da ;
+          f:title "negativt tal (Lex)" ; f:url <https://lex.dk/negativt_tal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "neg-endless" ;
-      f:text "Hvad er det mindste tal? Der er ikke noget. Sig et negativt tal, og der ligger altid et længere til {b:venstre}. Temperaturen har en bund ved cirka minus 273 grader, men det har tallene ikke. Hvorfor kan du se i emnet Temperatur."@da ]
+      f:text "Hvad er det mindste tal? Der er ikke noget. Sig et negativt tal, og der ligger altid et længere til {b:venstre}. Temperaturen har en bund ved cirka minus 273 grader, men det har tallene ikke. Hvorfor kan du se i emnet Temperatur."@da ;
+      f:sources (
+        [ f:claim "Den lavest mulige temperatur er minus 273,15 grader celsius."@da ;
+          f:title "Absolut nulpunkt (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Absolut_nulpunkt> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:negative-tal-laes-pilen
@@ -213,12 +244,15 @@ f:negative-tal-saet-55 a f:LineTask ; f:exercises f:negative-tal ;
   f:hint "Bliver tallene større eller mindre, når du går mod højre?"@da ;
   f:because "Minus 55 ligger midt mellem minus 60 og minus 50."@da .
 
-# Kilde: https://da.wikipedia.org/wiki/År_0
 f:negative-tal-gammelt-taarn a f:NumberTask ; f:exercises f:negative-tal ;
   f:prompt "Et tårn blev bygget midt i år 5 før vor tidsregning. Det faldt sammen midt i år 5 efter. Hvor gammelt blev det?"@da ;
   f:answer 9 ;
   f:hint "Der er intet år nul. Tæl årene, ét ad gangen."@da ;
-  f:because "Fra midt i år 5 til midt i år 1 før er der 4 år. Så er der 1 år over til år 1 efter og 4 år mere. Det er 9."@da .
+  f:because "Fra midt i år 5 til midt i år 1 før er der 4 år. Så er der 1 år over til år 1 efter og 4 år mere. Det er 9."@da ;
+  f:sources (
+        [ f:claim "Året går fra år 1 før til år 1 efter vor tidsregnings begyndelse uden et år 0 imellem."@da ;
+          f:title "År 0 (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/%C3%85r_0> ; f:read "2026-12-25"^^xsd:date ]
+      ) .
 
 f:negative-tal-gaeld a f:NumberTask ; f:exercises f:negative-tal ;
   f:prompt "Du skylder 12 kroner. Du får 20 kroner og betaler det, du skylder. Hvor mange kroner har du så?"@da ;

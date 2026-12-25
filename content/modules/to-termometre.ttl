@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kobling: formler og negative tal sammen med temperatur, dele, gange og talfølger.
 # Kontrol af facit: hver temperatur er regnet om begge veje i et særskilt script. Går opgaven baglæns, er alle hele tal fra minus 1000 til 1000 prøvet, og præcis ét passer.
@@ -7,16 +8,22 @@ f:modul-to-termometre a f:Module ;
   f:teaches f:to-termometre ;
   f:question "Er der en temperatur, hvor de to slags termometre viser det samme tal?"@da ;
   f:steps (
-    # Kilde: https://lex.dk/fahrenheit
     [ f:figure "thermo-pair" ;
-      f:text "Det samme vand, to termometre. Is smelter ved {a:0 celsius} og {b:32 fahrenheit}. Vand koger ved {a:100 celsius} og {b:212 fahrenheit}. De måler det samme, men med hver sine tal. Mødes tallene nogensinde?"@da ]
+      f:text "Det samme vand, to termometre. Is smelter ved {a:0 celsius} og {b:32 fahrenheit}. Vand koger ved {a:100 celsius} og {b:212 fahrenheit}. De måler det samme, men med hver sine tal. Mødes tallene nogensinde?"@da ;
+      f:sources (
+        [ f:claim "Vand fryser ved 32 og koger ved 212 grader fahrenheit."@da ;
+          f:title "fahrenheit (Lex)" ; f:url <https://lex.dk/fahrenheit> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "thermo-pair-steps" ;
       f:text "Fra is til kogende vand er der 100 trin i celsius og 180 i fahrenheit. Del begge med 20. Så går {a:5 trin} op mod {b:9 trin}. Alle trin er lige store på hver skala, så det passer hele vejen, også under is."@da ]
     [ f:figure "thermo-pair-steps" ;
       f:text "Nu kan du finde 20 grader uden en formel. Begynd ved {b:32}, og læg 9 til fire gange: 41, 50, 59, {b:68}. Det virker, men det er langsomt. Hvor mange gange skulle du lægge til for at nå 200 celsius?"@da ]
-    # Kilde: https://lex.dk/fahrenheit
     [ f:figure "thermo-pair-formula" ;
-      f:text "En formel gør det med det samme. {a:c} er grader i celsius, og {b:f} er grader i fahrenheit. Del c med 5, så ved du, hvor mange spring der er. Gang med 9. Læg de 32 til, som fahrenheit begynder med."@da ]
+      f:text "En formel gør det med det samme. {a:c} er grader i celsius, og {b:f} er grader i fahrenheit. Del c med 5, så ved du, hvor mange spring der er. Gang med 9. Læg de 32 til, som fahrenheit begynder med."@da ;
+      f:sources (
+        [ f:claim "Fahrenheit er celsius gange 9 delt med 5 plus 32."@da ;
+          f:title "fahrenheit (Lex)" ; f:url <https://lex.dk/fahrenheit> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "thermo-pair-formula" ;
       f:text "Prøv med {a:20}. 20 delt med 5 er 4. 4 gange 9 er 36, og 36 plus 32 er {b:68}. Det er det samme, som du fandt med springene."@da ]
     [ f:figure "thermo-pair-formula" ;
@@ -33,19 +40,30 @@ f:modul-to-termometre a f:Module ;
       f:text "Prøv efter med formlen. Minus 40 delt med 5 er minus 8. Minus 8 gange 9 er minus 72. Minus 72 plus 32 er {b:minus 40}. Tabellen viste vejen, og formlen beviste det."@da ]
     [ f:figure "thermo-pair-thumb" ;
       f:text "I hovedet kan du snyde lidt: gang med 2, og læg 30 til. Fra 20 får du 70, og det {b:rigtige} er 68. Ved {a:10} passer det præcist. Jo længere du er fra 10, jo mere tager du fejl."@da ]
-    # Kilde: https://da.wikipedia.org/wiki/Fahrenheit
-    # Kilde: https://lex.dk/Ole_Rømer
     [ f:figure "thermo-pair-fixed" ;
-      f:text "Hvorfor netop 32? Fahrenheit byggede på en skala fra danskeren Ole Rømer. Han gangede tallene med 4, så de blev nemmere at regne med. Til is og vand valgte han 32. En af grundene er, at det kan halveres fem gange uden brøker: 16, 8, 4, 2, 1."@da ]
+      f:text "Hvorfor netop 32? Fahrenheit byggede på en skala fra danskeren Ole Rømer. Han gangede tallene med 4, så de blev nemmere at regne med. Til is og vand valgte han 32. En af grundene er, at det kan halveres fem gange uden brøker: 16, 8, 4, 2, 1."@da ;
+      f:sources (
+        [ f:claim "Fahrenheit gangede tallene på Rømers skala med 4 og valgte blandt andet 32, fordi det kan halveres fem gange uden brøker."@da ;
+          f:title "Fahrenheit (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Fahrenheit> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Ole Rømers arbejde med termometre inspirerede Fahrenheit."@da ;
+          f:title "Ole Rømer (Lex)" ; f:url <https://lex.dk/Ole_R%C3%B8mer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "thermo-pair-fixed" ;
       f:text "Hvorfor er det smart at kunne halvere? Man kan dele stykket fra 0 til 32 på midten igen og igen. Efter fem gange er der en streg for hver grad. Så behøver man kun at kunne finde midten."@da ]
-    # Kilde: https://da.wikipedia.org/wiki/Fahrenheit
-    # Kilde: https://lex.dk/fahrenheit
     [ f:figure "thermo-pair-fixed" ;
-      f:text "Hans nul var is, vand og et salt, der hedder ammoniumklorid. Kroppens varme satte han til {b:96}, og det er 3 gange 32. Men kroppens varme svinger. Derfor brugte man senere kogende vand i stedet, og skalaen blev strakt lidt. Nu er kroppen mellem 98 og 99."@da ]
-    # Kilde: https://da.wikipedia.org/wiki/Absolut_nulpunkt
+      f:text "Hans nul var is, vand og et salt, der hedder ammoniumklorid. Kroppens varme satte han til {b:96}, og det er 3 gange 32. Men kroppens varme svinger. Derfor brugte man senere kogende vand i stedet, og skalaen blev strakt lidt. Nu er kroppen mellem 98 og 99."@da ;
+      f:sources (
+        [ f:claim "Nulpunktet var en blanding af is, vand og ammoniumklorid, og kroppens temperatur blev sat til 96, tre gange 32."@da ;
+          f:title "Fahrenheit (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Fahrenheit> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kroppens temperatur svingede for meget, så senere brugte man vandets kogepunkt, og kroppen blev til 98,6."@da ;
+          f:title "fahrenheit (Lex)" ; f:url <https://lex.dk/fahrenheit> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "thermometer-coldest" ;
-      f:text "Sæt minus 300 celsius ind i formlen. Den svarer minus 508 fahrenheit. Men så koldt kan intet blive. Bunden er cirka minus 273 celsius. Formlen regner rigtigt, men den ved ikke, hvad der findes."@da ]
+      f:text "Sæt minus 300 celsius ind i formlen. Den svarer minus 508 fahrenheit. Men så koldt kan intet blive. Bunden er cirka minus 273 celsius. Formlen regner rigtigt, men den ved ikke, hvad der findes."@da ;
+      f:sources (
+        [ f:claim "Den lavest mulige temperatur er minus 273,15 grader celsius."@da ;
+          f:title "Absolut nulpunkt (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Absolut_nulpunkt> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:to-termometre-tredive

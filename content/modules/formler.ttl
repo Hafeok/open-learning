@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: hver formel er skrevet som en funktion i et særskilt script og regnet ud. Går opgaven baglæns, er alle hele tal fra 0 til 1000 prøvet, og præcis ét passer.
 
@@ -8,9 +9,12 @@ f:modul-formler a f:Module ;
   f:steps (
     [ f:figure "form-scooter" ;
       f:text "Et løbehjul koster {b:10 kroner} at låse op og {a:3 kroner} for hvert minut. Hvad koster turen? Du kan regne det ud, hver gang nogen spørger. Eller du kan svare alle på én gang."@da ]
-    # Kilde: https://lex.dk/formel_-_matematik
     [ f:figure "form-price" ;
-      f:text "p er prisen, og m er antallet af minutter. {b:10} plus {a:3m} er prisen. En regel, der viser, hvordan én størrelse følger af andre, hedder en formel. Tænk på den som en opskrift for tal."@da ]
+      f:text "p er prisen, og m er antallet af minutter. {b:10} plus {a:3m} er prisen. En regel, der viser, hvordan én størrelse følger af andre, hedder en formel. Tænk på den som en opskrift for tal."@da ;
+      f:sources (
+        [ f:claim "En formel er et udsagn skrevet med matematiske symboler, for eksempel om arealet af en cirkel."@da ;
+          f:title "formel (Lex)" ; f:url <https://lex.dk/formel_-_matematik> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "form-insert" ;
       f:text "Turen varer {a:7 minutter}. Sæt 7 ind på m's plads. Så står der 10 plus 3 gange 7. Det er 10 plus 21, altså 31 kroner."@da ]
     [ f:figure "form-slip" ;
@@ -19,9 +23,12 @@ f:modul-formler a f:Module ;
       f:text "Hvad koster {b:1 time}? Ikke 13 kroner. Formlen regner med minutter, så m er {a:60}. Prisen er 190 kroner. En formel er kun rigtig sammen med sine enheder."@da ]
     [ f:figure "form-grow" ;
       f:text "Man kan læse en formel uden at regne. Når m bliver 1 større, bliver p {a:3 større}. 10 er prisen, når m er 0. Så ved du, hvad hvert tal i formlen gør."@da ]
-    # Kilde: https://lex.dk/omkreds
     [ f:figure "form-around" ;
-      f:text "Hvor kommer formler fra? Nogen har set, hvordan tingen er bygget. Gå rundt om rektanglet: {a:l} og {b:b}, {a:l} og {b:b}. Omkredsen er {a:2l} plus {b:2b}. Kan du bygge formlen selv, behøver du ikke huske den."@da ]
+      f:text "Hvor kommer formler fra? Nogen har set, hvordan tingen er bygget. Gå rundt om rektanglet: {a:l} og {b:b}, {a:l} og {b:b}. Omkredsen er {a:2l} plus {b:2b}. Kan du bygge formlen selv, behøver du ikke huske den."@da ;
+      f:sources (
+        [ f:claim "Omkredsen af en firkant er længden af alle siderne lagt sammen."@da ;
+          f:title "omkreds (Lex)" ; f:url <https://lex.dk/omkreds> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "form-check" ;
       f:text "Hvordan ved man, om en formel er rigtig? Prøv den på noget, du har talt. Til 3 firkanter af tændstikker på række skal du bruge 10. {a:3n plus 1} passer. {b:4n} passer for 1 firkant, men ikke for 2."@da ]
     [ f:figure "form-check" ;
@@ -30,28 +37,50 @@ f:modul-formler a f:Module ;
       f:text "Du betalte 40 kroner. Hvor længe kørte du? Gå baglæns. Træk 10 fra, og del med 3. Det er {a:10} minutter."@da ]
     [ f:figure "form-back" ;
       f:text "Hvorfor skal de 10 væk først? Formlen gangede først og lagde 10 til bagefter. Baglæns fjerner du det sidste først, ligesom sko før strømper. Sæt {a:10} ind i formlen, og se, om prisen bliver 40."@da ]
-    # Kilde: https://lex.dk/børn
     [ f:figure "form-limit" ;
-      f:text "En formel kan regne rigtigt og alligevel tage fejl. Lad et barn på 5 år være 110 centimeter og vokse 6 om året. 5 gange 6 er 30, så der er 80 til overs. Formlen bliver 80 plus 6 gange alderen. Men som {b:50-årig} ville du være 380 centimeter høj."@da ]
-    # Kilde: https://lex.dk/børn
+      f:text "En formel kan regne rigtigt og alligevel tage fejl. Lad et barn på 5 år være 110 centimeter og vokse 6 om året. 5 gange 6 er 30, så der er 80 til overs. Formlen bliver 80 plus 6 gange alderen. Men som {b:50-årig} ville du være 380 centimeter høj."@da ;
+      f:sources (
+        [ f:claim "Efter de første to år vokser et barn 5 til 6 centimeter om året."@da ;
+          f:title "børn (Lex)" ; f:url <https://lex.dk/b%C3%B8rn> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "form-limit" ;
-      f:text "Hvorfor gik det galt? Man vokser ikke 6 centimeter om året hele livet. Formlen passer kun for de aldre, den er lavet ud fra. Spørg altid: hvornår holder den op med at gælde?"@da ]
-    # Kilde: https://lex.dk/lyn
-    # Kilde: https://da.wikipedia.org/wiki/Torden
+      f:text "Hvorfor gik det galt? Man vokser ikke 6 centimeter om året hele livet. Formlen passer kun for de aldre, den er lavet ud fra. Spørg altid: hvornår holder den op med at gælde?"@da ;
+      f:sources (
+        [ f:claim "Børn holder som regel op med at vokse, når de er 17 til 18 år."@da ;
+          f:title "børn (Lex)" ; f:url <https://lex.dk/b%C3%B8rn> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "form-thunder" ;
-      f:text "Nogle formler bygger på noget, man har målt. Du ser et lyn og tæller sekunder, til det brager. Kald tallet {a:s}. Del det med 3. Så har du cirka, hvor mange {b:kilometer} der er til lynet."@da ]
-    # Kilde: https://lex.dk/lyn
+      f:text "Nogle formler bygger på noget, man har målt. Du ser et lyn og tæller sekunder, til det brager. Kald tallet {a:s}. Del det med 3. Så har du cirka, hvor mange {b:kilometer} der er til lynet."@da ;
+      f:sources (
+        [ f:claim "Tordenen kommer cirka 3 sekunder senere for hver kilometer, der er til lynet."@da ;
+          f:title "lyn (Lex)" ; f:url <https://lex.dk/lyn> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Man kan regne med omtrent tre sekunder for hver kilometer, når man vil finde afstanden til et lyn."@da ;
+          f:title "Torden (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Torden> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "form-thunder" ;
-      f:text "Hvorfor netop 3? Lyset er der næsten med det samme. Lyden kommer kun cirka 340 meter frem hvert sekund. Efter {a:3 sekunder} er det cirka 1000 meter, altså {b:1 kilometer}. Formlen er ikke helt præcis, men den er nem at huske."@da ]
-    # Kilde: https://lex.dk/masse-energi-relation
+      f:text "Hvorfor netop 3? Lyset er der næsten med det samme. Lyden kommer kun cirka 340 meter frem hvert sekund. Efter {a:3 sekunder} er det cirka 1000 meter, altså {b:1 kilometer}. Formlen er ikke helt præcis, men den er nem at huske."@da ;
+      f:sources (
+        [ f:claim "Lyset fra lynet ses med det samme, og lyden bevæger sig cirka 340 meter i sekundet."@da ;
+          f:title "lyn (Lex)" ; f:url <https://lex.dk/lyn> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "form-einstein" ;
-      f:text "En meget berømt formel er Einsteins. Tag {a:massen}, altså hvor meget stof der er. Gang med {b:lysets fart}. Gang så med lysets fart én gang til. Det er den energi, der ligger i stoffet."@da ]
-    # Kilde: https://lex.dk/lysets_hastighed
+      f:text "En meget berømt formel er Einsteins. Tag {a:massen}, altså hvor meget stof der er. Gang med {b:lysets fart}. Gang så med lysets fart én gang til. Det er den energi, der ligger i stoffet."@da ;
+      f:sources (
+        [ f:claim "Einsteins berømte sammenhæng siger, at energien er massen gange lysets hastighed i anden."@da ;
+          f:title "masse-energi-relation (Lex)" ; f:url <https://lex.dk/masse-energi-relation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "form-einstein" ;
-      f:text "{b:Lysets fart} er cirka 300 millioner meter i sekundet. Derfor ligger der enormt meget energi i selv meget lidt stof. Hvorfor det netop er lysets fart, kræver mere matematik. Det kan du lære senere."@da ]
-    # Kilde: https://lex.dk/regneark
+      f:text "{b:Lysets fart} er cirka 300 millioner meter i sekundet. Derfor ligger der enormt meget energi i selv meget lidt stof. Hvorfor det netop er lysets fart, kræver mere matematik. Det kan du lære senere."@da ;
+      f:sources (
+        [ f:claim "Lysets hastighed i tomt rum er 299.792.458 meter i sekundet."@da ;
+          f:title "lysets hastighed (Lex)" ; f:url <https://lex.dk/lysets_hastighed> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "form-price" ;
-      f:text "Et regneark er fyldt med formler. Skifter du ét tal ud, regner computeren hele arket igen. Men den ved ikke, om formlen er den rigtige. Det skal et menneske finde ud af."@da ]
+      f:text "Et regneark er fyldt med formler. Skifter du ét tal ud, regner computeren hele arket igen. Men den ved ikke, om formlen er den rigtige. Det skal et menneske finde ud af."@da ;
+      f:sources (
+        [ f:claim "Når man skriver et nyt tal i et regneark, regner det hele arket igennem igen."@da ;
+          f:title "regneark (Lex)" ; f:url <https://lex.dk/regneark> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:formler-tolv-minutter
@@ -89,13 +118,15 @@ f:formler-to-timer a f:NumberTask ; f:exercises f:formler ;
   f:hint "Hvad skal m være, når turen varer 2 timer?"@da ;
   f:because "2 timer er 120 minutter. 3 gange 120 er 360, og 10 til er 370."@da .
 
-# Kilde: https://lex.dk/lyn
-# Kilde: https://da.wikipedia.org/wiki/Torden
 f:formler-tordenvejr a f:NumberTask ; f:exercises f:formler ;
   f:prompt "Du ser et lyn og tæller sekunderne, til det brager. Kald tallet s. Del s med 3, så har du cirka afstanden i kilometer. Du når til 12. Hvor mange kilometer er der cirka?"@da ;
   f:answer 4 ;
   f:hint "Sæt 12 ind for s."@da ;
-  f:because "12 delt med 3 er 4. Lyden bruger cirka 3 sekunder på 1 kilometer."@da .
+  f:because "12 delt med 3 er 4. Lyden bruger cirka 3 sekunder på 1 kilometer."@da ;
+  f:sources (
+        [ f:claim "Tordenen kommer cirka 3 sekunder senere for hver kilometer, der er til lynet."@da ;
+          f:title "lyn (Lex)" ; f:url <https://lex.dk/lyn> ; f:read "2026-12-25"^^xsd:date ]
+      ) .
 
 f:formler-baglaens a f:NumberTask ; f:exercises f:formler ;
   f:prompt "Løbehjulet koster 10 plus 3m kroner. Du betalte 55 kroner. Hvor mange minutter kørte du?"@da ;
@@ -103,13 +134,15 @@ f:formler-baglaens a f:NumberTask ; f:exercises f:formler ;
   f:hint "Hvad kostede det at låse op? Tag det væk først."@da ;
   f:because "55 minus 10 er 45, og 45 delt med 3 er 15. Prøv efter: 10 plus 45 er 55."@da .
 
-# Kilde: https://lex.dk/lyn
-# Kilde: https://da.wikipedia.org/wiki/Torden
 f:formler-lyn-baglaens a f:NumberTask ; f:exercises f:formler ;
   f:prompt "Du tæller sekunderne fra lyn til brag. Kald tallet s. Del s med 3, så har du cirka afstanden i kilometer. Et lyn slår ned 7 kilometer væk, og næste lyn kommer 2 minutter senere. Hvor mange sekunder går der cirka, før det brager?"@da ;
   f:answer 21 ;
   f:hint "Hvilken vej skal du bruge formlen nu? Er der et tal i opgaven, du ikke skal bruge?"@da ;
-  f:because "Baglæns ganger du med 3. 7 gange 3 er 21. De 2 minutter skulle du ikke bruge."@da .
+  f:because "Baglæns ganger du med 3. 7 gange 3 er 21. De 2 minutter skulle du ikke bruge."@da ;
+  f:sources (
+        [ f:claim "Man kan regne med omtrent tre sekunder for hver kilometer, når man vil finde afstanden til et lyn."@da ;
+          f:title "Torden (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Torden> ; f:read "2026-12-25"^^xsd:date ]
+      ) .
 
 f:formler-vandretur a f:NumberTask ; f:exercises f:formler ;
   f:prompt "En vandreklub bruger denne formel i bjergene: tiden i timer er k delt med 5 plus h delt med 600. k er kilometer, og h er, hvor mange meter man skal op. Hvor mange timer tager 15 kilometer med 1200 meter op?"@da ;
@@ -124,12 +157,15 @@ f:formler-formel-ud-fra-tabel a f:NumberTask ; f:exercises f:formler ;
   f:hint "Tallet vokser med 2, hver gang n vokser med 1. Hvad skulle der så stå ved n lig med 0?"@da ;
   f:because "Formlen er 2n plus 5. 2 gange 10 er 20, og 5 til er 25."@da .
 
-# Kilde: https://lex.dk/børn
 f:formler-hvornaar-galt a f:NumberTask ; f:exercises f:formler ;
   f:prompt "En formel siger, at et barns højde er 80 plus 6 gange alderen i centimeter. Ved hvilken alder siger den 200 centimeter?"@da ;
   f:answer 20 ;
   f:hint "Hvor meget skal der lægges til 80?"@da ;
-  f:because "200 minus 80 er 120, og 120 delt med 6 er 20. Men de fleste holder op med at vokse før."@da .
+  f:because "200 minus 80 er 120, og 120 delt med 6 er 20. Men de fleste holder op med at vokse før."@da ;
+  f:sources (
+        [ f:claim "Børn holder som regel op med at vokse, når de er 17 til 18 år."@da ;
+          f:title "børn (Lex)" ; f:url <https://lex.dk/b%C3%B8rn> ; f:read "2026-12-25"^^xsd:date ]
+      ) .
 
 f:formler-to-udlejere a f:NumberTask ; f:exercises f:formler ;
   f:prompt "Et løbehjul koster 10 plus 3m kroner. Et andet koster 25 plus 2m. Efter hvor mange minutter koster de lige meget?"@da ;
