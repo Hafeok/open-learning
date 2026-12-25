@@ -1,0 +1,204 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hver brøk er regnet med eksakte brøker i det script, der skrev filen. Bjælker, cirkler og tallinjer er tegnet ud fra tæller og nævner.
+# Rækkefølgerne er sorteret efter brøkernes værdi. LineTask kontrolleres også af testene.
+
+f:modul-broeker a f:Module ;
+  f:teaches f:broeker ;
+  f:question "Hvorfor er en ottendedel mindre end en fjerdedel, når 8 er større end 4?"@da ;
+  f:steps (
+    [ f:figure "frac-quarter" ;
+      f:text "Del en pizza i 4 lige store stykker. Ét af stykkerne er {a:en fjerdedel}. Man skriver 1 over en streg og 4 under den."@da ]
+    [ f:figure "frac-three-quarters" ;
+      f:text "Tager du 3 af stykkerne, har du tre fjerdedele. Tallet under stregen hedder {b:nævneren}. Den siger, hvor mange lige store dele det hele er delt i. Tallet over stregen hedder {a:tælleren}. Den siger, hvor mange af delene du har."@da ;
+      f:sources (
+        [ f:claim "I en brøk a over b hedder a tælleren, og b hedder nævneren."@da ; f:title "brøk" ; f:url <https://lex.dk/br%C3%B8k> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "frac-kinds" ;
+      f:text "Navnene passer godt. Nævneren nævner, hvad slags stykker det er: fjerdedele, femtedele eller ottendedele. Tælleren tæller dem. {a:3} fjerdedele er 3 af en slags, ligesom 3 tiere er 3 af en slags."@da ]
+    [ f:figure "frac-slash" ;
+      f:text "Stregen kan også være skrå. Det betyder {a:det samme}. Når du svarer her, skriver du først tælleren, så skråstregen og så nævneren."@da ;
+      f:sources (
+        [ f:claim "Brøker skrives nogle gange med en skråstreg i stedet for den vandrette brøkstreg."@da ; f:title "Brøk" ; f:url <https://da.wikipedia.org/wiki/Br%C3%B8k> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "frac-unequal" ;
+      f:text "Delene skal være lige store. Her er der 3 stykker, men {b:det store} er ikke en tredjedel. Det kan ligge 2 gange i det hele. Derfor er det en halv."@da ]
+    [ f:figure "frac-shapes" ;
+      f:text "Lige store betyder ikke, at de ligner hinanden. {a:Trekanten} og {a:kvadratet} er begge en fjerdedel af det hele. Hvorfor? De er hver især halvdelen af en halv."@da ]
+    [ f:figure "frac-smaller" ;
+      f:text "Hvorfor er en ottendedel mindst? Tænk på, hvor mange der deler. Deler 4 en pizza, får hver {a:en fjerdedel}. Deler 8 den samme pizza, får hver kun {b:en ottendedel}. Jo flere der deler, jo mindre bliver stykket."@da ]
+    [ f:figure "frac-whole" ;
+      f:text "En brøk siger ikke, hvor stort det hele er. {a:En halv lille pizza} er mindre end {b:en halv stor}. Så spørg altid: en halv af hvad?"@da ]
+    [ f:figure "frac-set" ;
+      f:text "Det hele kan også være mange ting. Hvad er tre fjerdedele af 12 kugler? Del først med 4, så er der 3 i hver bunke. Tag så {a:3 bunker}. Det er 9 kugler."@da ]
+    [ f:figure "frac-share" ;
+      f:text "3 pizzaer skal deles af 4 børn. Del hver pizza i 4, og giv hvert barn {a:ét stykke af hver}. Så får de tre fjerdedele hver. En brøk er altså også et stykke med dele: 3 delt med 4 er tre fjerdedele."@da ]
+    [ f:figure "frac-share" ;
+      f:text "Så nu har 3 delt med 4 et svar, selv om det ikke går lige op. Det har alle stykker med dele, på nær én slags. Nævneren må aldrig være 0, for man kan ikke dele i nul dele."@da ]
+    [ f:figure "frac-more" ;
+      f:text "4 fjerdedele er {a:en hel}. Er tæller og nævner ens, har du alle delene. En brøk kan også være mere end 1. 5 fjerdedele er en hel og {b:en fjerdedel} til."@da ]
+    [ f:figure "frac-whole-numbers" ;
+      f:text "Er 3 også en brøk? Ja, {a:3 over 1}, for 3 delt med 1 er 3. Tælleren må også gerne være 0. {b:0 fjerdedele} er bare 0. Så alle hele tal er brøker."@da ]
+    [ f:figure "frac-mixed" ;
+      f:text "Hvor mange hele er der i 17 femtedele? Der går 5 på hver hel. {a:3 hele} bruger 15, og så er der {b:2 femtedele} tilbage. 17 femtedele og 3 og to femtedele er det samme tal."@da ]
+    [ f:figure "frac-line" ;
+      f:text "En brøk er et tal, ligesom 2 og 7 er det. Så den har en plads på tallinjen. Del stykket fra 0 til 1 i 4 lige store hop. Efter {a:3 hop} står du på tre fjerdedele."@da ]
+    [ f:figure "frac-ticks" ;
+      f:text "Tæl hoppene og ikke stregerne. Fra 0 til 1 er der 5 streger, men kun {a:4 hop}. Hvert hop er en fjerdedel. Tæller du stregerne, tror du, at det er femtedele."@da ]
+    [ f:figure "frac-compare" ;
+      f:text "Hvilken brøk er størst? Er nævnerne ens, så tæl: {a:5 ottendedele} er mere end 3 ottendedele. Er tællerne ens, så se på stykkerne. {b:3 femtedele} er mere end 3 ottendedele, for en femtedel er større end en ottendedel."@da ]
+    [ f:figure "frac-missing" ;
+      f:text "Hvad med {a:7 ottendedele} og {b:9 tiendedele}? Se på det, der mangler op til en hel. Der mangler en ottendedel og en tiendedel. En tiendedel er mindst, så 9 tiendedele er størst."@da ]
+    [ f:figure "frac-half" ;
+      f:text "Du kan også bruge en halv. {a:3 syvendedele} er lidt mindre end en halv. Halvdelen af 7 er jo 3 og en halv. {b:5 niendedele} er lidt mere end en halv. Så er det let at se, hvem der er størst."@da ]
+    [ f:figure "frac-half" ;
+      f:text "Hvad med 3 femtedele og 4 syvendedele? De er begge over en halv, og ingen af de tre måder hjælper. Så skal stykkerne gøres lige store. Det hedder at forlænge, og det er det næste emne."@da ]
+    [ f:figure "frac-halving" ;
+      f:text "Hvad er den mindste brøk over nul? Der er ikke nogen. Sig en brøk, og del {a:det stykke} i 2. Så har du en, der er mindre. Du kan blive ved for altid."@da ]
+    [ f:figure "frac-diagonal" ;
+      f:text "Er alle punkter på tallinjen en brøk? Nej. Tegn et kvadrat med siden 1. {a:Linjen fra hjørne til hjørne} har en længde, som ingen brøk rammer præcist. Hvorfor kræver et bevis, og det kommer i Irrationelle og reelle tal."@da ;
+      f:sources (
+        [ f:claim "Kvadratroden af 2 er et irrationalt tal og kan ikke skrives som en brøk. Den er længden af diagonalen i et kvadrat med siden 1."@da ; f:title "Square root of 2" ; f:url <https://en.wikipedia.org/wiki/Square_root_of_2> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "frac-egypt" ;
+      f:text "I det gamle Egypten brugte man kun brøker med 1 i tælleren. To tredjedele var den eneste undtagelse. Andre brøker blev lagt sammen af flere. Tre fjerdedele er {a:en halv} og {b:en fjerdedel}."@da ;
+      f:sources (
+        [ f:claim "I oldtidens Egypten regnede man kun med stambrøker, altså brøker med tælleren 1, og med to tredjedele som eneste undtagelse. Andre brøker blev skrevet som en sum."@da ; f:title "stambrøk" ; f:url <https://lex.dk/stambr%C3%B8k> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "frac-open" ;
+      f:text "Ingen har løst denne gåde. Skriv 4 i tælleren og et helt tal fra 2 og op i nævneren. Kan det altid laves af {a:tre brøker med 1 i tælleren}? Man tror det, og computere har prøvet enormt mange tal. Men ingen har bevist det."@da ;
+      f:sources (
+        [ f:claim "Det er ikke bevist, at 4 over n altid kan skrives som en sum af tre stambrøker. Computere har prøvet meget store n og har ikke fundet en undtagelse."@da ; f:title "Erdős–Straus conjecture" ; f:url <https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93Straus_conjecture> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:broeker-farvet
+    f:broeker-saet-tre-fjerdedele
+    f:broeker-to-femtedele-af-20
+    f:broeker-stambroeker
+    f:broeker-saet-syv-femtedele
+    f:broeker-fem-til-seks
+    f:broeker-samme-taeller
+    f:broeker-hele-i-23
+    f:broeker-saet-to-tredjedele
+    f:broeker-hele-til-femtedele
+    f:broeker-det-der-mangler
+    f:broeker-firkanten
+    f:broeker-saet-fem-ottendedele
+    f:broeker-mangler-til-hel
+    f:broeker-omkring-en-halv
+    f:broeker-saet-halvanden
+    f:broeker-hele-posen
+    f:broeker-hele-kagen
+  ) .
+
+f:broeker-farvet a f:NumberTask ; f:exercises f:broeker ;
+  f:figure "frac-task-bar" ;
+  f:prompt "Hvor stor en del af bjælken er farvet? Skriv en brøk."@da ;
+  f:answer "5/8" ;
+  f:hint "Hvor mange lige store stykker er der i alt? Det tal står under stregen."@da ;
+  f:because "Der er 8 lige store stykker, og 5 af dem er farvet."@da .
+
+f:broeker-saet-tre-fjerdedele a f:LineTask ; f:exercises f:broeker ;
+  f:prompt "Sæt tre fjerdedele på linjen."@da ;
+  f:answer "3/4" ; f:from 0 ; f:to 2 ; f:step "1/4" ; f:marks ( 0 1 2 ) ;
+  f:hint "Hvor mange hop er der fra 0 til 1? Tæl hoppene og ikke stregerne."@da ;
+  f:because "Der er 4 hop op til 1, så hvert hop er en fjerdedel. Du gik 3 af dem."@da .
+
+f:broeker-to-femtedele-af-20 a f:NumberTask ; f:exercises f:broeker ;
+  f:prompt "Hvad er to femtedele af 20?"@da ;
+  f:answer 8 ;
+  f:hint "Find først én femtedel af 20."@da ;
+  f:because "20 delt med 5 er 4. To af dem er 8."@da .
+
+f:broeker-stambroeker a f:OrderTask ; f:exercises f:broeker ;
+  f:prompt "Læg den mindste brøk først."@da ;
+  f:order ( "1/8"@da "1/5"@da "1/3"@da "1/2"@da ) ;
+  f:hint "Tænk på en pizza. Hvornår får du det største stykke?"@da ;
+  f:because "Jo flere stykker det hele er delt i, jo mindre er hvert stykke."@da .
+
+f:broeker-saet-syv-femtedele a f:LineTask ; f:exercises f:broeker ;
+  f:prompt "Sæt syv femtedele på linjen."@da ;
+  f:answer "7/5" ; f:from 0 ; f:to 2 ; f:step "1/5" ; f:marks ( 0 1 2 ) ;
+  f:hint "Hvor mange femtedele er en hel? Gå videre derfra."@da ;
+  f:because "5 femtedele er 1. Så er der 2 hop mere."@da .
+
+f:broeker-fem-til-seks a f:NumberTask ; f:exercises f:broeker ;
+  f:prompt "6 børn deler 5 ens pandekager, så alle får lige meget. Hvor stor en del af en pandekage får hver?"@da ;
+  f:answer "5/6" ;
+  f:hint "Skær hver pandekage i 6. Hvor mange stykker får hvert barn?"@da ;
+  f:because "Hvert barn får en sjettedel af hver af de 5 pandekager. 5 delt med 6 er 5 sjettedele."@da .
+
+f:broeker-samme-taeller a f:OrderTask ; f:exercises f:broeker ;
+  f:prompt "Læg den mindste brøk først."@da ;
+  f:order ( "2/9"@da "2/7"@da "2/5"@da "2/3"@da ) ;
+  f:hint "Der er 2 stykker af hver. Hvilke stykker er mindst?"@da ;
+  f:because "Alle har 2 stykker. Niendedele er de mindste stykker, og tredjedele er de største."@da .
+
+f:broeker-hele-i-23 a f:NumberTask ; f:exercises f:broeker ;
+  f:prompt "Hvor mange hele er der i 23 fjerdedele?"@da ;
+  f:answer 5 ;
+  f:hint "Hvor mange fjerdedele går der på en hel?"@da ;
+  f:because "5 hele er 20 fjerdedele. De sidste 3 er ikke nok til en hel mere."@da .
+
+f:broeker-saet-to-tredjedele a f:LineTask ; f:exercises f:broeker ;
+  f:prompt "Sæt to tredjedele på linjen."@da ;
+  f:answer "2/3" ; f:from 0 ; f:to 3 ; f:step "1/3" ; f:marks ( 0 1 2 3 ) ;
+  f:hint "Kig kun på stykket mellem 0 og 1. Hvor mange hop er der?"@da ;
+  f:because "Der er 3 hop til 1, og to tredjedele er 2 af dem."@da .
+
+f:broeker-hele-til-femtedele a f:NumberTask ; f:exercises f:broeker ;
+  f:prompt "Hvor mange femtedele er 2 hele og tre femtedele?"@da ;
+  f:answer 13 ;
+  f:hint "Skær de hele i femtedele først."@da ;
+  f:because "2 hele er 10 femtedele, og 3 mere er 13."@da .
+
+f:broeker-det-der-mangler a f:OrderTask ; f:exercises f:broeker ;
+  f:prompt "Læg den mindste brøk først."@da ;
+  f:order ( "2/3"@da "5/6"@da "7/8"@da "11/12"@da ) ;
+  f:hint "Alle mangler ét stykke i en hel. Hvor stort er stykket, der mangler?"@da ;
+  f:because "Der mangler en tredjedel, en sjettedel, en ottendedel og en tolvtedel. Mangler der mindst, er brøken størst."@da .
+
+f:broeker-firkanten a f:NumberTask ; f:exercises f:broeker ;
+  f:figure "frac-task-square" ;
+  f:prompt "Hvor stor en del af kvadratet er farvet?"@da ;
+  f:answer "1/8" ;
+  f:hint "Hvor mange af de farvede stykker skal der til at fylde hele kvadratet?"@da ;
+  f:because "Først er kvadratet halveret, så er en halv halveret, og så er en fjerdedel halveret. Der er plads til 8 af dem."@da .
+
+f:broeker-saet-fem-ottendedele a f:LineTask ; f:exercises f:broeker ;
+  f:prompt "Sæt fem ottendedele på linjen."@da ;
+  f:answer "5/8" ; f:from 0 ; f:to 2 ; f:step "1/8" ; f:marks ( 0 2 ) ;
+  f:hint "Tallet 1 står ikke på linjen. Find det først."@da ;
+  f:because "1 er midt imellem 0 og 2. Der er 8 hop dertil, og du gik 5 af dem."@da .
+
+f:broeker-mangler-til-hel a f:NumberTask ; f:exercises f:broeker ;
+  f:prompt "Hvor meget mangler der, før 11 tolvtedele er en hel?"@da ;
+  f:answer "1/12" ;
+  f:hint "Hvor mange tolvtedele er der i en hel?"@da ;
+  f:because "En hel er 12 tolvtedele, og der er 11."@da .
+
+f:broeker-omkring-en-halv a f:OrderTask ; f:exercises f:broeker ;
+  f:prompt "Læg den mindste brøk først."@da ;
+  f:order ( "3/7"@da "1/2"@da "5/9"@da "9/10"@da ) ;
+  f:hint "Er brøken mere eller mindre end en halv? Hvad er halvdelen af nævneren?"@da ;
+  f:because "Halvdelen af 7 er 3 og en halv, så 3 syvendedele er under en halv. Halvdelen af 9 er 4 og en halv, så 5 niendedele er over."@da .
+
+f:broeker-saet-halvanden a f:LineTask ; f:exercises f:broeker ;
+  f:prompt "Sæt 1 og en halv på linjen. Linjen er delt i sjettedele."@da ;
+  f:answer "3/2" ; f:from 0 ; f:to 2 ; f:step "1/6" ; f:marks ( 0 1 2 ) ;
+  f:hint "Hvor mange sjettedele er halvdelen af en hel?"@da ;
+  f:because "Halvdelen af 6 hop er 3 hop. Så du går 3 hop videre fra 1."@da .
+
+f:broeker-hele-posen a f:NumberTask ; f:exercises f:broeker ;
+  f:prompt "Tre ottendedele af kuglerne i en pose er 12 kugler. Hvor mange kugler er der i hele posen?"@da ;
+  f:answer 32 ;
+  f:hint "Hvor mange kugler er én ottendedel?"@da ;
+  f:because "12 delt med 3 er 4, så en ottendedel er 4 kugler. 8 af dem er 32."@da .
+
+f:broeker-hele-kagen a f:NumberTask ; f:exercises f:broeker ;
+  f:prompt "En kage er skåret i lige store stykker. 3 stykker er en fjerdedel af kagen. Hvor mange stykker er kagen skåret i?"@da ;
+  f:answer 12 ;
+  f:hint "Hvor mange fjerdedele er der i hele kagen?"@da ;
+  f:because "Der er 4 fjerdedele, og hver er 3 stykker. 4 gange 3 er 12."@da .

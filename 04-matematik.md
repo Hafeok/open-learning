@@ -1,8 +1,8 @@
 # Matematik til og med 9. klasse
 
-178 koncepter og 332 afhængigheder. Kilden er `matematik.ttl`. Denne fil er et kort over den.
+179 koncepter og 339 afhængigheder. Kilden er `matematik.ttl`. Denne fil er et kort over den.
 
-Tal og figurer herunder dækker de 122 koncepter fra skolens mål. De 56 koncepter uden for dem står i [Ud over skolens mål](#ud-over-skolens-mål).
+Tal og figurer herunder dækker de 122 koncepter fra skolens mål. De 57 koncepter uden for dem står i [Ud over skolens mål](#ud-over-skolens-mål).
 
 ## Helheden
 
@@ -115,16 +115,19 @@ flowchart BT
   n_store_tal --> n_gange_med_ti
   n_gange --> n_gange_med_ti
   n_regne_store_tal --> n_gange_store_tal
-  n_dele --> n_gange_store_tal
+  n_gange_med_ti --> n_gange_store_tal
+  n_dele_i_bidder --> n_gange_store_tal
+  n_rest --> n_gange_store_tal
   n_regne_store_tal --> n_afrunding
   n_tallinje --> n_afrunding
   n_dele --> n_rest
   n_minus --> n_regneraekkefoelge
   n_dele --> n_regneraekkefoelge
   n_dele --> n_broeker
+  n_minus --> n_broeker
+  n_tallinje --> n_broeker
   n_broeker --> n_ligevaerdige_broeker
   n_ligevaerdige_broeker --> n_plus_broeker
-  n_minus --> n_plus_broeker
   n_ligevaerdige_broeker --> n_gange_broeker
   n_broeker --> n_decimaltal
   n_positionssystem --> n_decimaltal
@@ -136,8 +139,10 @@ flowchart BT
   n_dele --> n_regne_negative_tal
   n_dele --> n_forhold
   n_decimaltal --> n_procent
+  n_ligevaerdige_broeker --> n_procent
+  n_gange_med_ti --> n_procent
   n_procent --> n_broek_decimal_procent
-  n_ligevaerdige_broeker --> n_broek_decimal_procent
+  n_regne_decimaltal --> n_broek_decimal_procent
   n_procent --> n_procent_aendring
   n_regne_decimaltal --> n_procent_aendring
   n_regne_decimaltal --> n_penge
@@ -176,22 +181,22 @@ flowchart BT
 | 1 | Plus og gange sammen | regne 2 + 3 · 4 og forklare, hvorfor gange kommer først | Gange | 9 |
 | 1 | Plus, minus og gange sammen | regne 20 − 3 · 4 + 5 | Plus og minus sammen, Plus og gange sammen | 9 |
 | 1 | Plus og minus med store tal | regne med flercifrede tal | Positionssystem, Minus | 3 |
-| 1 | Gange og dele store tal | gange og dele flercifrede tal | Plus og minus med store tal, Dele | 6 |
+| 1 | Gange og dele store tal | gange og dele flercifrede tal | Plus og minus med store tal, Gange med 10, 100 og 1000, Dele i bidder, Dele med rest | 6 |
 | 1 | Gange med 10, 100 og 1000 | gange med 10, 100 og 1000 og forklare, hvor nullerne kommer fra | Tusind og million, Gange | 6 |
 | 1 | Afrunding og overslag | vurdere, om et resultat kan passe | Plus og minus med store tal, Tallinjen | 6 |
 | 1 | Dele med rest | finde resten, når noget ikke går op | Dele | 6 |
 | 1 | Regnearternes rækkefølge | regne 2 + 12 : 3 · 2 rigtigt | Minus, Dele | 9 |
-| 2 | Brøker | vise en brøk som en del af en helhed | Dele | 6 |
+| 2 | Brøker | vise en brøk som en del af en helhed | Dele, Minus, Tallinjen | 6 |
 | 2 | Forlænge og forkorte | vise, at 1/2 og 2/4 er lige store | Brøker | 6 |
-| 2 | Plus og minus med brøker | finde fællesnævner og regne | Forlænge og forkorte, Minus | 6 |
+| 2 | Plus og minus med brøker | finde fællesnævner og regne | Forlænge og forkorte | 6 |
 | 2 | Gange og dele med brøker | gange og dele med brøker | Forlænge og forkorte | 9 |
 | 2 | Decimaltal | se 0,7 som syv tiendedele | Brøker, Positionssystem | 6 |
 | 2 | Regne med decimaltal | bruge de fire regnearter på decimaltal | Decimaltal, Gange og dele store tal | 6 |
 | 2 | Negative tal | placere og sammenligne tal under nul | Minus, Tallinjen | 6 |
 | 2 | Regne med negative tal | bruge de fire regnearter på negative tal | Negative tal, Dele | 9 |
 | 2 | Forhold | sammenligne to størrelser som fx 3:1 | Dele | 9 |
-| 2 | Procent | se procent som hundrededele og finde 25 % af noget | Decimaltal | 6 |
-| 2 | Brøk, decimaltal og procent | skifte frit mellem de tre skrivemåder | Procent, Forlænge og forkorte | 9 |
+| 2 | Procent | se procent som hundrededele og finde 25 % af noget | Decimaltal, Forlænge og forkorte, Gange med 10, 100 og 1000 | 6 |
+| 2 | Brøk, decimaltal og procent | skifte frit mellem de tre skrivemåder | Procent, Regne med decimaltal | 9 |
 | 2 | Procentvis ændring | lægge procent til og trække procent fra | Procent, Regne med decimaltal | 9 |
 | 2 | Penge og budget | lave et enkelt budget | Regne med decimaltal | 6 |
 | 2 | Rente | beregne rente for ét år | Procentvis ændring | 9 |
@@ -771,6 +776,7 @@ Nyt spor: *Logik og strategi*. Nyt trin øverst: *Beviser og uendelighed*. Mange
 | 2 · Talområder og forhold | Spil med to vindere | Vind hver gang, Tabeller og søjlediagrammer |
 | 2 · Talområder og forhold | Den korteste vej | Broerne i Königsberg, Plus |
 | 2 · Talområder og forhold | Der må være to ens | Dele med rest |
+| 2 · Talområder og forhold | Vælg den nemmeste form | Brøk, decimaltal og procent, Gange og dele med brøker |
 | 2 · Talområder og forhold | Pascals trekant | Tælle kombinationer, Talfølger |
 | 3 · Algebra og formler | Hvorfor virker tricket? | Udtryk med variable, Regne med negative tal |
 | 3 · Algebra og formler | Læg 1 til 100 sammen | Formler, Trekanttal og kvadrattal |

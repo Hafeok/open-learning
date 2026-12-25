@@ -1,7 +1,7 @@
 @prefix f: <https://example.org/fundament#> .
 
 # Kilder:
-# Regnet: 1920 gange 1080 er 2.073.600 punkter. 2 ganget med sig selv 8 gange er 256. 5 plus 3 gange 10 er 35. En skærm med 1920 gange 1080 punkter og 60 billeder i sekundet er almindelig: https://en.wikipedia.org/wiki/1080p
+# Regnet: 1920 gange 1080 er 2.073.600 punkter. Med 4 byte til hvert punkt er det 8.294.400 byte, den almindelige måde at gemme rød, grøn, blå og gennemsigtighed på: https://en.wikipedia.org/wiki/RGBA_color_model (læst). 2 ganget med sig selv 8 gange er 256. 5 plus 3 gange 10 er 35. En skærm med 1920 gange 1080 punkter og 60 billeder i sekundet er almindelig: https://en.wikipedia.org/wiki/1080p
 
 f:droem-spiludvikler a f:Dream ; f:label "Spiludvikler"@da ; f:order 7 ; f:figure "dream-games" ;
   f:question "Hvordan ved computeren, at figuren har ramt en mur?"@da ;
@@ -9,6 +9,8 @@ f:droem-spiludvikler a f:Dream ; f:label "Spiludvikler"@da ; f:order 7 ; f:figur
   f:parts (
     [ f:label "Billedet"@da ; f:uses (
       [ f:concept f:gange ; f:text "En almindelig skærm har 1920 punkter på langs og 1080 på højkant. Hvor mange er det i alt? Mere end 2 millioner. Ingen tæller dem. Man ganger."@da ]
+      [ f:concept f:gange-store-tal ; f:text "Hvor mange punkter er 1920 gange 1080 helt præcist? 2.073.600. Hvert punkt fylder 4 byte i hukommelsen, og en byte er 8 pladser med 0 eller 1. Så ét billede fylder over 8 millioner byte. Det skal man vide, før man bygger spillet."@da ]
+      [ f:concept f:nemmeste-form ; f:text "Spillet hakker. Du halverer billedet på begge led. Er der så 50 procent af punkterne tilbage? Nej, en halv gange en halv er en fjerdedel. Computeren skal kun regne på 25 procent, og ingen har brugt en lommeregner."@da ]
       [ f:concept f:koordinatsystem ; f:text "Alt på skærmen har en plads: så langt hen og så langt op. Computeren ved, at figuren har ramt muren, når deres pladser rører hinanden. Hele spillet er tal, der flytter sig."@da ]
       [ f:concept f:spejling ; f:text "Man tegner kun figuren, når den går til højre. Til venstre spejler computeren den. Men står der et bogstav på trøjen, bliver det forkert, så det skal man tænke på."@da ]
       [ f:concept f:regne-negative-tal ; f:text "En bold har farten 5 mod højre. Så rammer den en mur. Computeren ganger farten med minus 1, og nu er den minus 5: samme fart, men mod venstre. Rammer den muren på den anden side, bliver den 5 igen. Ét gangestykke, og bolden hopper frem og tilbage."@da ]
