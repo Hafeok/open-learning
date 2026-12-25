@@ -1,0 +1,177 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hver opgave er regnet med eksakte brøker i det script, der skrev filen. Tallet på computerskærmen er regnet med almindelige 64-bit tal.
+
+f:modul-regne-decimaltal a f:Module ;
+  f:teaches f:regne-decimaltal ;
+  f:question "Hvorfor er 0,3 gange 0,2 ikke 0,6?"@da ;
+  f:steps (
+    [ f:figure "dcalc-plus" ;
+      f:text "Hvad er 3,45 plus 1,8? Lad ens pladser stå under hinanden, så gør kommaerne det også. 1,8 er det samme som {b:1,80}. 5 og 0 er 5, og 4 og 8 er 12. Med menten bliver svaret {a:5,25}."@da ]
+    [ f:figure "dcalc-trap" ;
+      f:text "Fælden er at stille 3,45 og 1,8 helt til højre. Med hele tal passer det, for dér er det sidste ciffer altid enere. Her lægger du {b:8 tiendedele} til 5 hundrededele. Det er som at lægge 8 tiøringer og 5 enkelte øre sammen og sige 13. {a:Kommaet} viser, hvor enerne er."@da ]
+    [ f:figure "dcalc-minus" ;
+      f:text "Minus går på samme måde. Skriv 4 som 4,00, så der er noget at trække fra. Veksl {b:1 ener til 9 tiendedele og 10 hundrededele}. 4 minus 1,35 er {a:2,65}."@da ]
+    [ f:figure "dcalc-ten" ;
+      f:text "Når du ganger med 10, bliver hvert ciffer 10 gange så meget værd. {a:3,45} bliver til {b:34,5}. Det er cifrene, der rykker til venstre. Kommaet bliver stående mellem enere og tiendedele."@da ]
+    [ f:figure "dcalc-hundred" ;
+      f:text "Deler du med 100, rykker cifrene to pladser til højre. {a:4,2} bliver til {b:0,042}. Der bliver tomme pladser, og dem holder nullerne."@da ]
+    [ f:figure "dcalc-three" ;
+      f:text "3 gange 0,4 er 4 tiendedele tre gange. Det er 12 tiendedele. 10 af dem er en hel, så det er {a:1,2}. Regn med de små dele som hele ting, og veksl til sidst."@da ]
+    [ f:figure "dcalc-area" ;
+      f:text "Hvad er 0,3 gange 0,2? Gange er en plade, også her. Kvadratet er 1 på hver led, og pladen er {a:0,3} på den ene led og {b:0,2} på den anden. Den dækker 6 felter. Hvert felt er en hundrededel, så svaret er 0,06."@da ]
+    [ f:figure "dcalc-area" ;
+      f:text "Så derfor er det ikke 0,6. En tiendedel af en tiendedel er en hundrededel. Du kan også se det uden at regne. 0,3 gange 1 er 0,3. Ganger du med mindre end 1, må svaret blive mindre end 0,3."@da ]
+    [ f:figure "dcalc-count" ;
+      f:text "Hvad er 1,2 gange 3,4? Gang, som om kommaet ikke var der: 12 gange 34 er 408. Tæl så decimalerne. {a:En} her og {b:en} der giver to i svaret, altså 4,08. Er der for få cifre, så sæt nuller foran, som i 0,06."@da ]
+    [ f:figure "dcalc-count" ;
+      f:text "Hvorfor må man det? {a:12} er 10 gange for stort, og {b:34} er 10 gange for stort. Så 408 er 10 gange 10 for stort, altså 100 gange. Del med 100, så er det rigtigt igen."@da ]
+    [ f:figure "dcalc-zero" ;
+      f:text "Pas på nullet til sidst i 0,5 gange 0,4. 5 gange 4 er 20, og med to decimaler er det {a:0,20}. Tæl decimalerne, før du sletter nullet. Bagefter må du gerne skrive {a:0,2}."@da ]
+    [ f:figure "dcalc-divide" ;
+      f:text "Del 7 med 4. Hver får {a:1}, og {b:3} er tilovers. Før stoppede du dér. Nu kan du veksle de 3 til 30 tiendedele. Hver får {a:7}, og {b:2} er tilovers."@da ]
+    [ f:figure "dcalc-divide" ;
+      f:text "Fortsæt på samme måde. {b:De 2 tiendedele} er 20 hundrededele, og hver får {a:5}. Så er der ingen rest, og svaret er 1,75. Skriv kommaet, når du går fra enere til tiendedele. Det gælder også, når det tal, du deler, selv har et komma."@da ]
+    [ f:figure "dcalc-same" ;
+      f:text "Hvad er 6 delt med 0,4? Det er grimt at dele med et decimaltal. Men 6 er 60 tiendedele, og 0,4 er 4 tiendedele. Så {a:6 delt med 0,4} er det samme som {b:60 delt med 4}, altså 15. Har det tal, du deler med, to decimaler, ganger du begge med 100."@da ]
+    [ f:figure "dcalc-fit" ;
+      f:text "Svaret er større end 6. Er det forkert? Nej. Du spørger, hvor mange stykker på 0,4 der er plads til i 6. Små stykker er der plads til mange af."@da ]
+    [ f:figure "dcalc-bigger" ;
+      f:text "{a:Gange 0,5} er at tage 5 tiendedele af noget, altså halvdelen. {b:Delt med 0,5} er at fordoble, for der er 2 halve i hver hel. {a:Gange 0,1} er det samme som delt med 10. {b:Delt med 0,1} er det samme som gange 10, for der er 10 tiendedele i hver hel."@da ]
+    [ f:figure "dcalc-guess" ;
+      f:text "Sæt kommaet med et skøn. 4,9 gange 2,1 er næsten 5 gange 2, altså 10. Cifrene er 1029. Så kan det kun være {a:10,29}. Et skøn fanger de fleste kommafejl."@da ]
+    [ f:figure "dcalc-money" ;
+      f:text "Tre æbler til {a:2,75} stykket. Regn i øre: 3 gange 275 er 825 øre. Det er {b:8,25 kroner}. Du kan altid skifte til en mindre enhed og få hele tal."@da ]
+    [ f:figure "dcalc-inch" ;
+      f:text "Skærme måles i engelske tommer. Sådan en tomme er præcis 2,54 centimeter. Så {a:10 tommer} er 25,4 centimeter. Ganger du med 10, rykker cifrene bare."@da ;
+      f:sources (
+        [ f:claim "Den engelske tomme er 2,54 centimeter. Den gamle danske tomme var 2,61545 centimeter."@da ; f:title "tomme" ; f:url <https://lex.dk/tomme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dcalc-inch" ;
+      f:text "Hvorfor måler man på {a:skrå}? De første fjernsyn havde runde rør, og man målte tværs over. Senere blev skærmene firkantede. Man beholdt det ene tal, og nu går det fra hjørne til hjørne."@da ;
+      f:sources (
+        [ f:claim "En skærms størrelse måles på diagonalen. Det stammer fra de første fjernsyn, der havde runde billedrør."@da ; f:title "Display size" ; f:url <https://en.wikipedia.org/wiki/Display_size> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dcalc-computer" ;
+      f:text "Bed en computer regne 0,1 plus 0,2. Mange programmer svarer {b:0,30000000000000004}. Computeren tæller i toere og ikke i tiere. Dér går 0,1 aldrig op, ligesom en tredjedel ikke gør hos os. Den runder af, og fejlen kan ses."@da ;
+      f:sources (
+        [ f:claim "0,1 kan ikke skrives præcist i det totalssystem, computere regner med, uanset hvor mange cifre der bruges."@da ; f:title "Floating-point arithmetic" ; f:url <https://en.wikipedia.org/wiki/Floating-point_arithmetic> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dcalc-binary" ;
+      f:text "Hvorfor går 0,1 aldrig op dér? Efter kommaet har computeren ikke tiendedele. Den har {a:halve, fjerdedele, ottendedele} og så videre. Du kan ikke lægge dem sammen, så de rammer en tiendedel præcist. Der mangler altid {b:en lille smule}."@da ]
+  ) ;
+  f:tasks (
+    f:regne-decimaltal-laeg-sammen
+    f:regne-decimaltal-traek-fra-fem
+    f:regne-decimaltal-to-smaa-tal
+    f:regne-decimaltal-gange-hundrede
+    f:regne-decimaltal-to-decimaler
+    f:regne-decimaltal-mindst-foerst
+    f:regne-decimaltal-ni-delt-med-fire
+    f:regne-decimaltal-del-et-decimaltal
+    f:regne-decimaltal-delt-med-07
+    f:regne-decimaltal-snore
+    f:regne-decimaltal-fire-boller
+    f:regne-decimaltal-find-fejlen
+    f:regne-decimaltal-tommer
+    f:regne-decimaltal-hvad-gange-04
+    f:regne-decimaltal-kvadratet
+    f:regne-decimaltal-komma-i-svaret
+  ) .
+
+f:regne-decimaltal-laeg-sammen a f:NumberTask ; f:exercises f:regne-decimaltal ;
+  f:prompt "Hvad er 2,7 plus 1,45?"@da ;
+  f:answer 4.15 ;
+  f:hint "Skriv 2,7 med to decimaler først."@da ;
+  f:because "2,70 plus 1,45 er 4,15."@da .
+
+f:regne-decimaltal-traek-fra-fem a f:NumberTask ; f:exercises f:regne-decimaltal ;
+  f:prompt "Hvad er 5 minus 2,36?"@da ;
+  f:answer 2.64 ;
+  f:hint "Skriv 5 som 5,00."@da ;
+  f:because "500 hundrededele minus 236 er 264."@da .
+
+f:regne-decimaltal-to-smaa-tal a f:NumberTask ; f:exercises f:regne-decimaltal ;
+  f:prompt "Hvad er 0,6 gange 0,7?"@da ;
+  f:answer 0.42 ;
+  f:hint "Bliver svaret større eller mindre end 0,6? Hvor mange decimaler skal der være?"@da ;
+  f:because "6 gange 7 er 42, og to decimaler giver 0,42."@da .
+
+f:regne-decimaltal-gange-hundrede a f:NumberTask ; f:exercises f:regne-decimaltal ;
+  f:prompt "Hvad er 0,08 gange 100?"@da ;
+  f:answer 8 ;
+  f:hint "Hvor mange pladser rykker cifrene?"@da ;
+  f:because "8 hundrededele rykker to pladser og bliver til 8 enere."@da .
+
+f:regne-decimaltal-to-decimaler a f:NumberTask ; f:exercises f:regne-decimaltal ;
+  f:prompt "Hvad er 1,5 gange 2,4?"@da ;
+  f:answer 3.6 ;
+  f:hint "Gang 15 med 24. Hvor mange decimaler skal der være?"@da ;
+  f:because "15 gange 24 er 360, og med to decimaler er det 3,60."@da .
+
+f:regne-decimaltal-mindst-foerst a f:OrderTask ; f:exercises f:regne-decimaltal ;
+  f:prompt "Læg det med det mindste svar først."@da ;
+  f:order ( "0,8 gange 0,1"@da "0,5 gange 0,5"@da "0,5 plus 0,5"@da "0,5 delt med 0,1"@da ) ;
+  f:hint "Hvilke svar er under 0,5, og hvilke er over?"@da ;
+  f:because "Svarene er 0,08, 0,25, 1 og 5."@da .
+
+f:regne-decimaltal-ni-delt-med-fire a f:NumberTask ; f:exercises f:regne-decimaltal ;
+  f:prompt "Hvad er 9 delt med 4? Skriv det med komma."@da ;
+  f:answer 2.25 ;
+  f:hint "Hver får 2, og 1 er tilovers. Veksl den."@da ;
+  f:because "1 er 10 tiendedele: 2 til hver og 2 til overs. De er 20 hundrededele: 5 til hver."@da .
+
+f:regne-decimaltal-del-et-decimaltal a f:NumberTask ; f:exercises f:regne-decimaltal ;
+  f:prompt "Hvad er 7,5 delt med 3?"@da ;
+  f:answer 2.5 ;
+  f:hint "Del de 7 enere først. Hvad bliver resten til, når du veksler den?"@da ;
+  f:because "Hver får 2, og 1 er til overs. Med de 5 er det 15 tiendedele, altså 5 til hver."@da .
+
+f:regne-decimaltal-delt-med-07 a f:NumberTask ; f:exercises f:regne-decimaltal ;
+  f:prompt "Hvad er 4,2 delt med 0,7?"@da ;
+  f:answer 6 ;
+  f:hint "Gang begge tal med det samme, så du deler med et helt tal."@da ;
+  f:because "42 delt med 7 er 6."@da .
+
+f:regne-decimaltal-snore a f:NumberTask ; f:exercises f:regne-decimaltal ;
+  f:prompt "En snor er 3 meter. Du klipper den i stykker på 0,25 meter. Hvor mange stykker får du?"@da ;
+  f:answer 12 ;
+  f:hint "Hvor mange stykker går der på 1 meter?"@da ;
+  f:because "Der går 4 på hver meter, og 3 gange 4 er 12."@da .
+
+f:regne-decimaltal-fire-boller a f:NumberTask ; f:exercises f:regne-decimaltal ;
+  f:prompt "En bolle koster 2,35 kroner. Hvor mange kroner koster 4 boller?"@da ;
+  f:answer 9.4 ;
+  f:hint "Regn i øre først."@da ;
+  f:because "4 gange 235 er 940 øre, altså 9,40 kroner."@da .
+
+f:regne-decimaltal-find-fejlen a f:NumberTask ; f:exercises f:regne-decimaltal ;
+  f:prompt "Et svar er forkert: 0,4 gange 0,2 er 0,8. Hvad skulle der have stået?"@da ;
+  f:answer 0.08 ;
+  f:hint "Kan svaret være større end 0,4? Hvad er en tiendedel af en tiendedel?"@da ;
+  f:because "4 gange 2 er 8, og det er hundrededele."@da .
+
+f:regne-decimaltal-tommer a f:NumberTask ; f:exercises f:regne-decimaltal ;
+  f:prompt "En tomme er 2,54 centimeter. Hvor mange centimeter er 5 tommer?"@da ;
+  f:answer 12.7 ;
+  f:hint "Hvor meget er 10 tommer? 5 er halvdelen af 10."@da ;
+  f:because "Halvdelen af 25,4 er 12,7."@da .
+
+f:regne-decimaltal-hvad-gange-04 a f:NumberTask ; f:exercises f:regne-decimaltal ;
+  f:prompt "Hvilket tal skal du gange med 0,4 for at få 1?"@da ;
+  f:answer 2.5 ;
+  f:hint "Vend det om: 1 delt med 0,4."@da ;
+  f:because "10 delt med 4 er 2,5."@da .
+
+f:regne-decimaltal-kvadratet a f:NumberTask ; f:exercises f:regne-decimaltal ;
+  f:prompt "Hvilket tal over nul giver 0,09, når du ganger det med sig selv?"@da ;
+  f:answer 0.3 ;
+  f:hint "Hvor mange decimaler skal hvert af de to tal have, så svaret får to?"@da ;
+  f:because "3 gange 3 er 9, og en tiendedel af en tiendedel er en hundrededel."@da .
+
+f:regne-decimaltal-komma-i-svaret a f:NumberTask ; f:exercises f:regne-decimaltal ;
+  f:prompt "Du ved, at 36 gange 25 er 900. Hvad er 3,6 gange 0,25?"@da ;
+  f:answer 0.9 ;
+  f:hint "Hvor mange decimaler er der i alt i de to tal?"@da ;
+  f:because "Der er tre decimaler, så 900 bliver til 0,900."@da .
