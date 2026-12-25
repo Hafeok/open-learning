@@ -1,15 +1,15 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver kun Tælle. Derfor kan alle talopgaver løses ved at tælle omgange, pletter eller pladser.
 # Med uret og mod uret læres her, fordi Tandhjul bruger ordene.
 #
 # Kontrol af facit: et særskilt script tæller pletter og vindinger i selve SVG-filerne, læser pilenes retning på kortene
-# og regner skivens plads ud. Mønten: en mønt, der ruller hele vejen rundt om en lige så stor, drejer 2 omgange
-# (https://mathworld.wolfram.com/CoinParadox.html).
+# og regner skivens plads ud. Mønten: en mønt, der ruller hele vejen rundt om en lige så stor, drejer 2 omgange.
 #
-# Pi er cirka 3,14 (https://lex.dk/pi). Figuren turn-pi er tegnet med hjulets bredde 120 og sporet 120 gange pi.
-# Månen drejer én omgang om sig selv på samme tid, som den kører én gang rundt om Jorden (https://lex.dk/M%C3%A5nen).
-# Omdrejninger i minuttet: plade 33 og en tredjedel, vaskemaskine cirka 1400, tandlægens turbinebor cirka 400.000 (https://en.wikipedia.org/wiki/Dental_drill).
+# Pi er cirka 3,14. Figuren turn-pi er tegnet med hjulets bredde 120 og sporet 120 gange pi.
+# Månen drejer én omgang om sig selv på samme tid, som den kører én gang rundt om Jorden.
+# Omdrejninger i minuttet: plade 33 og en tredjedel, vaskemaskine cirka 1400, tandlægens turbinebor cirka 400.000.
 # Et døgn er regnet efter Solen. Efter stjernerne drejer Jorden én omgang på 23 timer og 56 minutter. Forskellen er for lille til at ændre svaret 7.
 
 f:modul-omdrejning a f:Module ;
@@ -31,15 +31,26 @@ f:modul-omdrejning a f:Module ;
     [ f:figure "turn-same-way" ;
       f:text "Her har to hjul rullet lige langt. {b:Det store hjul} har drejet 1 omgang. {a:Det lille hjul} kommer et kortere stykke frem for hver omgang, så det må dreje 3 gange."@da ]
     [ f:figure "turn-pi" ;
-      f:text "Hvor langt kommer hjulet på én omgang? Læg {b:hjulets bredde} ned ad vejen. Den er der 3 gange og så {a:lidt til}. Det gælder alle runde hjul, store og små. Tallet hedder pi, og det er lidt over 3."@da ]
+      f:text "Hvor langt kommer hjulet på én omgang? Læg {b:hjulets bredde} ned ad vejen. Den er der 3 gange og så {a:lidt til}. Det gælder alle runde hjul, store og små. Tallet hedder pi, og det er lidt over 3."@da ;
+      f:sources (
+        [ f:claim "Tallet pi er cirka 3,14."@da ; f:title "Pi (matematisk begreb)" ; f:url <https://lex.dk/pi_-_matematisk_begreb> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "turn-disc-two" ;
       f:text "Du sidder {a:yderst} på en karrusel, og en ven sidder {b:inderst}. I drejer lige mange omgange. Men din ring er længere, så du kører hurtigst. Derfor suser det mest yderst."@da ]
     [ f:figure "turn-rpm" ;
-      f:text "Hvor hurtigt noget drejer, siger man i omdrejninger i minuttet. En gammel plade drejer 33. En vaskemaskine kan dreje 1400, når den slynger. Et bor hos tandlægen kan dreje 400.000."@da ]
+      f:text "Hvor hurtigt noget drejer, siger man i omdrejninger i minuttet. En gammel plade drejer 33. En vaskemaskine kan dreje 1400, når den slynger. Et bor hos tandlægen kan dreje 400.000."@da ;
+      f:sources (
+        [ f:claim "En LP-plade drejer 33 og en tredjedel omgang i minuttet."@da ; f:title "LP" ; f:url <https://lex.dk/LP> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Vaskemaskiner i hjemmet slynger med 1000 til 1400 omdrejninger i minuttet."@da ; f:title "Washing machine" ; f:url <https://en.wikipedia.org/wiki/Washing_machine> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Et tandlægebor kan dreje 400.000 gange i minuttet."@da ; f:title "Dental drill" ; f:url <https://en.wikipedia.org/wiki/Dental_drill> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "turn-earth" ;
       f:text "Du sidder selv på noget, der drejer. {b:Jorden} drejer én omgang om sig selv på et døgn. Du mærker det ikke, for alt omkring dig følger med, også luften."@da ]
     [ f:figure "turn-moon-face" ;
-      f:text "Månen kører rundt om {b:Jorden}. Imens drejer den også om sig selv, præcis én omgang for hver tur. Derfor vender {a:den samme side} altid mod os."@da ]
+      f:text "Månen kører rundt om {b:Jorden}. Imens drejer den også om sig selv, præcis én omgang for hver tur. Derfor vender {a:den samme side} altid mod os."@da ;
+      f:sources (
+        [ f:claim "Månen vender altid den samme side mod Jorden."@da ; f:title "Månen" ; f:url <https://lex.dk/Månen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:omdrejning-hele-vejen
@@ -145,7 +156,10 @@ f:omdrejning-moenter a f:NumberTask ; f:exercises f:omdrejning ;
   f:prompt "Gæt først, og prøv så med to ens mønter. Den ene ligger stille, og den anden ruller hele vejen rundt om den. Hvor mange omgange drejer mønten, der ruller?"@da ;
   f:answer 2 ;
   f:hint "Tæl, hver gang billedet på mønten vender rigtigt igen. Hvordan vender det, når du er halvvejs?"@da ;
-  f:because "Halvvejs har mønten allerede drejet 1 hel omgang. Den ene omgang kommer af at rulle, og den anden kommer af, at den kører rundt i en ring."@da .
+  f:because "Halvvejs har mønten allerede drejet 1 hel omgang. Den ene omgang kommer af at rulle, og den anden kommer af, at den kører rundt i en ring."@da ;
+  f:sources (
+    [ f:claim "Mønten, der ruller rundt om en anden, er en kendt gåde."@da ; f:title "Coin rotation paradox" ; f:url <https://en.wikipedia.org/wiki/Coin_rotation_paradox> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
 
 f:rundt-cykelhjul a f:Card ; f:label "cykelhjul"@da ; f:figure "mach-card-bike" ; f:source <https://lex.dk/cykel> .
 f:rundt-propel a f:Card ; f:label "propel"@da ; f:figure "propeller" ; f:source <https://lex.dk/propel> .

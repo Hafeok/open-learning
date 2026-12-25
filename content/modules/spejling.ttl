@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
 # - MirrorTask: spejlbilledet regnes ud af figuren (MirrorBoard.ImageCells). Hver plade er også set igennem som billede.
@@ -6,8 +7,7 @@
 # - Foldninger: rektangel 2, kvadrat 4, ligesidet trekant 3, S 0. Regnet efter ved at spejle hjørnerne i hver
 #   mulig akse gennem midten og se, om de falder oven i hinanden.
 #
-# Spejlvendt skrift foran på ambulancer: https://en.wikipedia.org/wiki/Mirror_writing
-# Spejle og højre og venstre: https://en.wikipedia.org/wiki/Mirror_image. To spejle med 60 grader imellem giver seks billeder i alt: https://en.wikipedia.org/wiki/Kaleidoscope
+# To spejle med 60 grader imellem giver seks billeder i alt.
 
 f:modul-spejling a f:Module ;
   f:teaches f:spejling ;
@@ -16,7 +16,10 @@ f:modul-spejling a f:Module ;
     [ f:figure "mirror-b-and-d" ;
       f:text "Her står et {a:b} ved et spejl. Inde i spejlet er det blevet til et {b:d}."@da ]
     [ f:figure "mirror-front-back" ;
-      f:text "Bytter spejlet om på højre og venstre? Prøv at pege til siden. Dit spejlbillede peger til den samme side. Peg nu ind i {b:spejlet}. Det peger ud mod dig! Et spejl bytter om på for og bag, ikke på højre og venstre."@da ]
+      f:text "Bytter spejlet om på højre og venstre? Prøv at pege til siden. Dit spejlbillede peger til den samme side. Peg nu ind i {b:spejlet}. Det peger ud mod dig! Et spejl bytter om på for og bag, ikke på højre og venstre."@da ;
+      f:sources (
+        [ f:claim "Et spejl bytter om på for og bag og ikke på højre og venstre."@da ; f:title "Mirror image" ; f:url <https://en.wikipedia.org/wiki/Mirror_image> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:word "bil" ; f:sheet "paper" ;
       f:text "Her står et ark papir foran et spejl. Ordet vender ud mod dig, så du kan læse det. Men i spejlet er arket tomt! Et spejl viser den side, der vender ind mod det, og her er det bagsiden."@da ]
     [ f:word "bil" ; f:sheet "paper" ;
@@ -28,7 +31,10 @@ f:modul-spejling a f:Module ;
     [ f:word "TUT" ; f:sheet "paper" ;
       f:text "Skriv dit eget ord, og vend arket. Prøv også TUT og OTTO. De ser rigtige ud i spejlet. Hvert bogstav i dem har to ens halvdele, og ordene er ens forfra og bagfra."@da ]
     [ f:figure "mirror-ambulance" ;
-      f:text "På nogle ambulancer er ordet foran skrevet spejlvendt med vilje. Den, der kører foran, ser det i sit bakspejl. Dér står det rigtigt, så man hurtigt kan læse det og køre til side."@da ]
+      f:text "På nogle ambulancer er ordet foran skrevet spejlvendt med vilje. Den, der kører foran, ser det i sit bakspejl. Dér står det rigtigt, så man hurtigt kan læse det og køre til side."@da ;
+      f:sources (
+        [ f:claim "På nogle ambulancer er ordet foran skrevet spejlvendt."@da ; f:title "Mirror writing" ; f:url <https://en.wikipedia.org/wiki/Mirror_writing> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mirror-distance" ;
       f:text "Hver {a:prik} har en {b:makker} i spejlet. De to er altid lige langt fra spejlet."@da ]
     [ f:cells ( "#..." "#..." "###." "#.#." "###." ) ; f:side "right" ;
@@ -48,9 +54,15 @@ f:modul-spejling a f:Module ;
     [ f:figure "mirror-turn" ;
       f:text "Der er også en anden slags symmetri. Drej {a:S} en halv omgang, og det ser ud som før. {b:Møllen} kan drejes en kvart omgang. Men ingen af dem kan foldes, så det passer. At dreje og at spejle er to forskellige ting."@da ]
     [ f:figure "mirror-animals" ;
-      f:text "De fleste dyr har én symmetriakse. Det er smart, når man skal gå lige ud. {a:En søstjerne} har fem. Den bliver siddende eller kravler i alle retninger. Men inden i dig er du ikke ens. Dit hjerte sidder lidt til venstre."@da ]
+      f:text "De fleste dyr har én symmetriakse. Det er smart, når man skal gå lige ud. {a:De fleste søstjerner} har fem. De bliver siddende eller kravler i alle retninger. Men inden i dig er du ikke ens. Dit hjerte sidder lidt til venstre."@da ;
+      f:sources (
+        [ f:claim "De fleste søstjerner har fem arme."@da ; f:title "Søstjerner" ; f:url <https://lex.dk/søstjerner> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:degrees 60 ;
-      f:text "Stil to {b:spejle} på skrå mod hinanden, og læg {a:én prik} imellem. Nu spejler de også hinandens billeder. Du kan se seks prikker. Sådan virker et kalejdoskop. Gør åbningen smallere, så kommer der flere."@da ]
+      f:text "Stil to {b:spejle} på skrå mod hinanden, og læg {a:én prik} imellem. Nu spejler de også hinandens billeder. Du kan se seks prikker. Sådan virker et kalejdoskop. Gør åbningen smallere, så kommer der flere."@da ;
+      f:sources (
+        [ f:claim "Et kalejdoskop består af to eller tre lange, smalle spejle."@da ; f:title "Kalejdoskop" ; f:url <https://lex.dk/kalejdoskop> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:spejling-trappe
