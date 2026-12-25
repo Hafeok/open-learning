@@ -15,7 +15,7 @@ public sealed record ModuleSummary(string ConceptId, string Question, string? Fi
 
 /// <summary>A module in the index. It is found by the hashes of its files, so it is never used for another version of the module.</summary>
 /// <param name="Files">The file it is in, and then the others it takes something from, such as a card that several modules sort.</param>
-/// <param name="Recordings">The names of the recordings its texts would have, whether they are made or not.</param>
+/// <param name="Recordings">The names of the recordings its texts would have, whether they are made or not. The first is its question.</param>
 public sealed record IndexedModule(IReadOnlyList<string> Files, ModuleSummary Summary, IReadOnlyList<string> Recordings);
 
 /// <summary>
