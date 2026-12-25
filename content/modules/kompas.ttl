@@ -1,0 +1,184 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: et script regner retningerne ud. Et kvart hop med uret går nord, øst, syd, vest. Kortene med nål er tegnet ud fra vinklen, og facit er regnet af den samme vinkel.
+# Hjemvejen i kompas-hjem er regnet baglæns: 5 nord, 2 øst, 3 syd, 4 øst bliver til 4 vest, 3 nord, 2 vest, 5 syd, og summen er nul.
+# Den magnetiske nordpol flytter sig cirka 35 km om året: https://www.iflscience.com/earths-magnetic-north-pole-officially-has-a-new-position-77286
+# Misvisning i Danmark, 18 grader forkert i 1800: https://lex.dk/magnetisk_misvisning
+# Sidste polvending for cirka 780.000 år siden: https://livescience.com/last-earth-magnetic-field-reversal.html
+# Mars har ikke et fælles magnetfelt mere: https://en.wikipedia.org/wiki/Magnetic_field_of_Mars
+# Lava er hård ved cirka 1000 grader, og retningen låser sig først ved cirka 500 grader: https://www.usgs.gov/publications/history-geomagnetic-field
+# Rødhalse, hvor magnetfeltet blev drejet, og fuglene valgte en ny retning: https://link.springer.com/doi/10.1007/s003590050327
+# Strømme af flydende jern, varme og Jordens drejning: https://arxiv.org/pdf/1912.13158
+# kompas-ned er regnet med Jorden som en stangmagnet: cirka 0, 61, 71 og 90 grader nedad.
+
+f:modul-kompas a f:Module ;
+  f:teaches f:kompas ;
+  f:question "Hvordan kan en lille nål vide, hvor nord er?"@da ;
+  f:steps (
+    [ f:figure "compass-needle" ;
+      f:text "I et kompas sidder {a:en nål}, der er en lille magnet. Den hviler på en spids, så den kan dreje næsten frit. Så skal der kun et ganske lille træk til at dreje den."@da ]
+    [ f:figure "compass-rose" ;
+      f:text "Der er fire hovedretninger. Står du med næsen mod nord, har du øst til højre, syd i ryggen og vest til venstre. Drejer du til højre hele vejen rundt, kommer de sådan: nord, øst, syd, vest."@da ]
+    [ f:figure "compass-earth" ;
+      f:text "Hvad er det, der trækker i nålen? Det er {b:Jorden}. Hele Jorden er en stor, svag magnet. {a:Nålen} drejer sig, til dens ene ende peger mod nord og den anden mod syd."@da ]
+    [ f:figure "compass-riddle" ;
+      f:text "Her er en gåde. Nålens {a:nordende} bliver trukket mod nord. Men det er forskellige poler, der trækker. Så den pol, Jorden har oppe mod nord, må være {b:en sydpol}! Nålens ende fik bare navnet først, fordi den peger mod nord."@da ]
+    [ f:figure "compass-earth" ;
+      f:text "Hvorfor sejler {a:nålen} ikke hen til nord? Den ene ende bliver trukket mod nord. Den anden bliver trukket lige så hårdt mod syd. De to træk kan dreje nålen, men de kan ikke flytte den. En magnet tæt på kan godt, for den er nærmest den ene ende."@da ]
+    [ f:figure "compass-use" ;
+      f:text "Sådan gør du. Hold kompasset fladt, og vent, til {a:nålen} står stille. Drej så huset. Det er den runde æske med bogstaverne. Stop, når N står ved nålens nordende. Nu kan du læse alle retninger."@da ]
+    [ f:figure "compass-core" ;
+      f:text "Hvorfor er Jorden en magnet? Den er ikke en stang af magnetisk jern, for dybt nede er det alt for varmt. Men 2900 kilometer nede begynder et lag af {a:flydende jern}. Varmen vil ud, så varmt jern stiger op, og koldere jern synker. Samtidig drejer Jorden og vrider strømmene."@da ]
+    [ f:figure "compass-core" ;
+      f:text "I jern er der elektroner, der kan flytte sig. Når de løber samme vej, hedder det elektrisk strøm. Strøm laver magnetisme, og det kan du prøve i emnet Elektromagnet. Når {a:jernet} strømmer gennem Jordens magnetisme, kommer der ny strøm. Sådan holder Jordens magnet sig selv i gang."@da ]
+    [ f:figure "compass-core" ;
+      f:text "Det koster energi, og den kommer fra varmen dybt nede. Bliver {a:jernet} engang helt fast, går Jordens magnet i stå. Kun store computere kan regne på det. Hvad der satte det i gang allerførst, ved man ikke sikkert."@da ]
+    [ f:figure "compass-off" ;
+      f:text "Nålen peger næsten mod Nordpolen, men ikke helt. {a:Den magnetiske pol} ligger et andet sted. Mange kalder den den magnetiske nordpol, fordi den ligger mod nord. Den flytter sig cirka 35 kilometer om året, fordi jernet dybt nede hele tiden strømmer på nye måder."@da ]
+    [ f:figure "compass-off" ;
+      f:text "Man måler fejlen i grader. Her er det ikke varme, men små dele af en omgang. Der går 360 grader på en hel omgang. I Danmark er fejlen lille nu. I år 1800 pegede nålen 18 grader forkert. Derfor bliver kort rettet."@da ]
+    [ f:figure "compass-flip" ;
+      f:text "Polerne har byttet plads mange gange. Sidst var for cirka 780.000 år siden. Det sker, fordi jernet dybt nede strømmer uroligt. Ingen ved, hvornår det sker næste gang."@da ]
+    [ f:figure "compass-flip" ;
+      f:text "Hvor ved man det fra? Fra gammel lava. Når den er blevet til sten og køler videre ned, bliver små korn i den til magneter. De peger, som Jorden trækker, og så låser de sig fast. Derfor kan stenen vise, hvor nord var dengang."@da ]
+    [ f:figure "compass-dip" ;
+      f:text "Nålen vil faktisk også pege nedad. Trækket går nemlig ikke hen over jorden. Det går skråt ned i den. I Danmark vil {a:nordenden} meget mere ned end hen. Derfor gør man den anden ende lidt tungere, så nålen ligger lige."@da ]
+    [ f:figure "compass-dip" ;
+      f:text "Langt mod syd på Jorden er det omvendt. Dér vil {b:sydenden} ned. Helt oppe ved den magnetiske pol vil nålen stå lodret, og dér kan kompasset ikke vise vej."@da ]
+    [ f:figure "compass-build" ;
+      f:text "Du kan bygge et kompas. Stryg en synål med den samme ende af en magnet, samme vej mange gange. Læg nålen på en skive kork, og lad den flyde i en skål vand. Læg magneten langt væk."@da ]
+    [ f:figure "compass-build" ;
+      f:text "Nu drejer nålen langsomt og peger nord og syd. Hvilken ende er nord? I Danmark står Solen mod syd midt på dagen. Den ende, der peger væk fra Solen, er nord. Kig aldrig direkte på Solen."@da ]
+    [ f:figure "compass-fooled" ;
+      f:text "Kompasset kan blive snydt. {a:Nålen} mærker alle træk på én gang. En magnet, en højttaler eller et stort stykke jern tæt på kan trække den skæv. Hold derfor afstand til biler, hegn og telefoner."@da ]
+    [ f:figure "compass-animals" ;
+      f:text "Nogle dyr kan mærke Jordens magnet. Trækfugle og havskildpadder finder vej med den. Forskere satte rødhalse i bure og drejede magnetfeltet omkring buret. Så valgte fuglene en anden vej. Hvordan sansen virker, er man ikke færdig med at finde ud af."@da ]
+    [ f:figure "compass-gps" ;
+      f:text "Hvad skal man med et kompas, når man har GPS? Satellitterne kan fortælle, {a:hvor} du er. Men står du stille, ved de ikke, {b:hvilken vej} du vender. Derfor har en telefon også et bittelille kompas i sig."@da ]
+    [ f:figure "compass-needle" ;
+      f:text "Så {a:nålen} ved ikke noget. Den er en magnet, der kan dreje frit, og Jorden er en magnet, der drejer den. Resten har mennesker aftalt: navnene, bogstaverne og kortet."@da ]
+  ) ;
+  f:tasks (
+    f:kompas-med-uret
+    f:kompas-hvilken-vej
+    f:kompas-drej
+    f:kompas-hjem
+    f:kompas-forstyrrer
+    f:kompas-skjult-ende
+    f:kompas-byg
+    f:kompas-brug
+    f:kompas-lava
+    f:kompas-hvor-virker-det
+    f:kompas-ned
+  ) .
+
+f:kompas-med-uret a f:OrderTask ; f:exercises f:kompas ;
+  f:prompt "Du står med næsen mod nord. Du drejer til højre, en kvart omgang ad gangen. Læg retningerne i rækkefølge. Begynd med den, du ser mod nu."@da ;
+  f:order ( "nord"@da "øst"@da "syd"@da "vest"@da ) ;
+  f:hint "Hvad har du ved højre hånd, når du ser mod nord?"@da ;
+  f:because "Til højre for nord ligger øst. Så kommer syd og til sidst vest. En gang til, og du ser mod nord igen."@da .
+
+f:kompas-hvilken-vej a f:SortTask ; f:exercises f:kompas ;
+  f:prompt "Den orange ende af nålen peger mod nord. Den sorte pil viser, hvor du går. Går du mod øst, syd eller vest?"@da ;
+  f:groups (
+    [ f:label "Øst"@da ; f:cards ( f:kompas-hvilken-vej-1 f:kompas-hvilken-vej-5 ) ]
+    [ f:label "Syd"@da ; f:cards ( f:kompas-hvilken-vej-2 f:kompas-hvilken-vej-6 ) ]
+    [ f:label "Vest"@da ; f:cards ( f:kompas-hvilken-vej-3 f:kompas-hvilken-vej-4 ) ]
+  ) ;
+  f:hint "Drej hovedet, til den orange ende peger væk fra dig. Hvad er der så til højre?"@da ;
+  f:because "Nålen bestemmer, ikke kortets kanter. Til højre for nord er øst, bagved er syd, og til venstre er vest."@da .
+
+f:kompas-drej a f:SortTask ; f:exercises f:kompas ;
+  f:prompt "Du ser mod nord hver gang. Så drejer du en kvart omgang for hver pil. Pilene viser, om det er til højre eller venstre. Hvor ser du hen til sidst?"@da ;
+  f:groups (
+    [ f:label "Øst"@da ; f:cards ( f:kompas-drej-1 f:kompas-drej-3 ) ]
+    [ f:label "Syd"@da ; f:cards ( f:kompas-drej-2 f:kompas-drej-6 ) ]
+    [ f:label "Vest"@da ; f:cards ( f:kompas-drej-4 f:kompas-drej-5 ) ]
+  ) ;
+  f:hint "Rejs dig op, og drej med. Hvor ender næsen?"@da ;
+  f:because "Tre gange til venstre er det samme som én gang til højre. To gange til samme side er altid bagud."@da .
+
+f:kompas-hjem a f:OrderTask ; f:exercises f:kompas ;
+  f:prompt "Du gik 5 skridt mod nord, 2 mod øst, 3 mod syd og 4 mod øst. Du vil hjem ad præcis den samme vej. Læg turen i rækkefølge."@da ;
+  f:order ( "4 skridt mod vest"@da "3 skridt mod nord"@da "2 skridt mod vest"@da "5 skridt mod syd"@da ) ;
+  f:hint "Hvilket stykke gik du til sidst? Det skal du gå først, den modsatte vej."@da ;
+  f:because "Man vender både rækkefølgen og retningerne om. Det sidste stykke bliver det første, og øst bliver til vest."@da .
+
+f:kompas-forstyrrer a f:SortTask ; f:exercises f:kompas ;
+  f:prompt "Du lægger en ting helt tæt på et kompas. Det er en magnet, et stort jernrør, en højttaler, en træklods, en guldring eller et glas. Hvad kan dreje nålen?"@da ;
+  f:groups (
+    [ f:label "Kan dreje nålen"@da ; f:cards ( f:kompas-forstyrrer-magnet f:kompas-forstyrrer-jern f:kompas-forstyrrer-hoejttaler ) ]
+    [ f:label "Kan ikke"@da ; f:cards ( f:kompas-forstyrrer-trae f:kompas-forstyrrer-guld f:kompas-forstyrrer-glas ) ]
+  ) ;
+  f:hint "Nålen er en magnet. Hvad trækker en magnet i? Og hvad gemmer sig i en højttaler?"@da ;
+  f:because "Nålen og jernet trækker i hinanden. I en højttaler sidder der en magnet. Træ, guld og glas mærker nålen ikke."@da .
+
+f:kompas-skjult-ende a f:SortTask ; f:exercises f:kompas ;
+  f:prompt "Enden af en magnet er pakket ind og ligger ved et kompas. Den orange ende af nålen er dens nordende. Hvad er den skjulte ende?"@da ;
+  f:groups (
+    [ f:label "Nord"@da ; f:cards ( f:kompas-skjult-ende-1 f:kompas-skjult-ende-3 ) ]
+    [ f:label "Syd"@da ; f:cards ( f:kompas-skjult-ende-2 f:kompas-skjult-ende-4 ) ]
+  ) ;
+  f:hint "Hvilken ende af nålen vender hen mod magneten? Hvad trækker i den?"@da ;
+  f:because "Forskellige poler trækker. Peger nålens nordende hen mod magneten, er det en sydpol. Vender den væk, er det en nordpol."@da .
+
+f:kompas-byg a f:OrderTask ; f:exercises f:kompas ;
+  f:prompt "Du bygger et kompas af en synål. Læg det i rækkefølge."@da ;
+  f:order ( "stryg nålen med en magnet, samme vej hver gang"@da "læg nålen på en skive kork"@da "sæt korken med nålen på ned i en skål vand"@da "vent, til nålen ligger stille"@da "se, hvor nålen peger hen"@da ) ;
+  f:hint "Hvad skal være sket med nålen, før Jorden kan dreje den?"@da ;
+  f:because "Først skal nålen være en magnet. Så skal den kunne dreje frit, og det kan den på vandet."@da .
+
+f:kompas-brug a f:OrderTask ; f:exercises f:kompas ;
+  f:prompt "Du vil gå mod øst i skoven. Læg det i rækkefølge."@da ;
+  f:order ( "gå væk fra bilen og hegnet"@da "hold kompasset fladt dér"@da "vent, til nålen står stille"@da "drej huset, til N er ved nålens nordende"@da "gå den vej, der står Ø"@da ) ;
+  f:hint "Hvad kan snyde nålen? Det skal du ordne først."@da ;
+  f:because "Først fjerner man det, der snyder. Så skal nålen kunne dreje. Til sidst kan man læse retningen."@da .
+
+f:kompas-lava a f:OrderTask ; f:exercises f:kompas ;
+  f:prompt "Hvordan kan en sten vise, hvor nord var engang? Læg det i rækkefølge."@da ;
+  f:order ( "lava løber ud af en vulkan"@da "lavaen bliver til hård sten"@da "stenen køler af, og små magneter i den låser sig fast"@da "Jordens poler bytter plads"@da "stenen peger stadig den gamle vej"@da ) ;
+  f:hint "Kan noget være magnetisk, når det er glødende varmt?"@da ;
+  f:because "Glødende lava er for varm til at være magnetisk. Først når stenen er kølet nok af, låser retningen sig fast. Derfor er gamle sten en slags dagbog over Jordens magnet."@da .
+
+f:kompas-hvor-virker-det a f:SortTask ; f:exercises f:kompas ;
+  f:prompt "På Mars er det flydende jern næsten holdt op med at strømme rundt. Kan et kompas vise vej på Mars, i en mørk skov, i tåge på havet, lige ved den magnetiske pol eller klods op ad en stærk magnet?"@da ;
+  f:groups (
+    [ f:label "Viser vej"@da ; f:cards ( f:kompas-hvor-virker-det-skov f:kompas-hvor-virker-det-taage ) ]
+    [ f:label "Viser ikke vej"@da ; f:cards ( f:kompas-hvor-virker-det-mars f:kompas-hvor-virker-det-pol f:kompas-hvor-virker-det-magnet ) ]
+  ) ;
+  f:hint "Nålen skal bruge en hel klode, der er magnet, og et træk, der ikke peger lige ned."@da ;
+  f:because "Nålen behøver ikke lys. Men Mars er ikke en samlet magnet mere, fordi jernet i midten er holdt op med at strømme nok. Ved polen peger trækket nedad."@da .
+
+f:kompas-ned a f:OrderTask ; f:exercises f:kompas ;
+  f:prompt "Du rejser mod nord med en nål, der frit kan dreje op og ned. Læg det sted først, hvor nålen ligger mest vandret."@da ;
+  f:order ( "midt på Jorden, ved ækvator"@da "i Italien, langt syd for Danmark"@da "i Danmark"@da "ved den magnetiske pol"@da ) ;
+  f:hint "Hvordan står nålen helt oppe ved den magnetiske pol? Hvad sker der så på vejen derop?"@da ;
+  f:because "Jo nærmere du kommer den magnetiske pol, jo mere går trækket nedad. Ved polen står nålen lodret."@da .
+
+f:kompas-hvilken-vej-1 a f:Card ; f:label "1"@da ; f:figure "compass-c-walk-1" ; f:source <https://lex.dk/kompas> .
+f:kompas-hvilken-vej-5 a f:Card ; f:label "5"@da ; f:figure "compass-c-walk-5" ; f:source <https://lex.dk/kompas> .
+f:kompas-hvilken-vej-2 a f:Card ; f:label "2"@da ; f:figure "compass-c-walk-2" ; f:source <https://lex.dk/kompas> .
+f:kompas-hvilken-vej-6 a f:Card ; f:label "6"@da ; f:figure "compass-c-walk-6" ; f:source <https://lex.dk/kompas> .
+f:kompas-hvilken-vej-3 a f:Card ; f:label "3"@da ; f:figure "compass-c-walk-3" ; f:source <https://lex.dk/kompas> .
+f:kompas-hvilken-vej-4 a f:Card ; f:label "4"@da ; f:figure "compass-c-walk-4" ; f:source <https://lex.dk/kompas> .
+f:kompas-drej-1 a f:Card ; f:label "højre"@da ; f:figure "compass-c-turn-1" ; f:source <https://lex.dk/kompas> .
+f:kompas-drej-3 a f:Card ; f:label "tre gange venstre"@da ; f:figure "compass-c-turn-3" ; f:source <https://lex.dk/kompas> .
+f:kompas-drej-2 a f:Card ; f:label "højre og højre"@da ; f:figure "compass-c-turn-2" ; f:source <https://lex.dk/kompas> .
+f:kompas-drej-6 a f:Card ; f:label "venstre og venstre"@da ; f:figure "compass-c-turn-6" ; f:source <https://lex.dk/kompas> .
+f:kompas-drej-4 a f:Card ; f:label "venstre"@da ; f:figure "compass-c-turn-4" ; f:source <https://lex.dk/kompas> .
+f:kompas-drej-5 a f:Card ; f:label "tre gange højre"@da ; f:figure "compass-c-turn-5" ; f:source <https://lex.dk/kompas> .
+f:kompas-forstyrrer-magnet a f:Card ; f:label "magnet"@da ; f:figure "magnet-c-pair-0" ; f:source <https://lex.dk/kompas> .
+f:kompas-forstyrrer-jern a f:Card ; f:label "jernrør"@da ; f:figure "magnet-c-pipe" ; f:source <https://lex.dk/kompas> .
+f:kompas-forstyrrer-hoejttaler a f:Card ; f:label "højttaler"@da ; f:figure "compass-c-speaker" ; f:source <https://lex.dk/kompas> .
+f:kompas-forstyrrer-trae a f:Card ; f:label "træklods"@da ; f:figure "wood-block" ; f:source <https://lex.dk/kompas> .
+f:kompas-forstyrrer-guld a f:Card ; f:label "guldring"@da ; f:figure "magnet-c-ring" ; f:source <https://lex.dk/kompas> .
+f:kompas-forstyrrer-glas a f:Card ; f:label "glas"@da ; f:figure "conduct-c-glass" ; f:source <https://lex.dk/kompas> .
+f:kompas-skjult-ende-1 a f:Card ; f:label "1"@da ; f:figure "compass-c-hidden-1" ; f:source <https://lex.dk/kompas> .
+f:kompas-skjult-ende-3 a f:Card ; f:label "3"@da ; f:figure "compass-c-hidden-3" ; f:source <https://lex.dk/kompas> .
+f:kompas-skjult-ende-2 a f:Card ; f:label "2"@da ; f:figure "compass-c-hidden-2" ; f:source <https://lex.dk/kompas> .
+f:kompas-skjult-ende-4 a f:Card ; f:label "4"@da ; f:figure "compass-c-hidden-4" ; f:source <https://lex.dk/kompas> .
+f:kompas-hvor-virker-det-skov a f:Card ; f:label "mørk skov"@da ; f:figure "compass-c-forest" ; f:source <https://lex.dk/kompas> .
+f:kompas-hvor-virker-det-taage a f:Card ; f:label "tåge på havet"@da ; f:figure "compass-c-fog" ; f:source <https://lex.dk/kompas> .
+f:kompas-hvor-virker-det-mars a f:Card ; f:label "på Mars"@da ; f:figure "compass-c-mars" ; f:source <https://en.wikipedia.org/wiki/Magnetic_field_of_Mars> .
+f:kompas-hvor-virker-det-pol a f:Card ; f:label "ved den magnetiske pol"@da ; f:figure "compass-c-pole" ; f:source <https://lex.dk/kompas> .
+f:kompas-hvor-virker-det-magnet a f:Card ; f:label "ved en stærk magnet"@da ; f:figure "magnet-c-pair-0" ; f:source <https://lex.dk/kompas> .

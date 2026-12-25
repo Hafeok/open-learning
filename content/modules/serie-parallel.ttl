@@ -1,0 +1,189 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: et script beskriver hver kreds som serie og parallel, skruer de nævnte pærer ud og finder de pærer, der stadig har en vej fra plus til minus. Tegningerne er lavet af den samme beskrivelse.
+# Det mindste antal pærer i serie-parallel-alt-moerkt er fundet ved at prøve alle kombinationer.
+# Pærerne er ens, og batteriet er godt. Et slidt batteri kan ikke følge med mange pærer på én gang, og så bliver de alle lidt svagere. Det siger teksten.
+# serie-parallel-de-andre er regnet med ens, fast modstand: A og E går fra 0,375 til 0,25, og C og D fra 0,125 til 0,25. En glødetråds modstand ændrer sig med varmen, men retningen er den samme.
+# Laget i genvejen inde i pæren: https://webarchive.library.unt.edu/web/20170108153145/https://www.energy.gov/articles/how-do-holiday-lights-work
+# Gamle lyskæder og genvejen inde i pæren: https://people.howstuffworks.com/culture-traditions/holidays-christmas/christmas-lights1.htm
+
+f:modul-serie-parallel a f:Module ;
+  f:teaches f:serie-parallel ;
+  f:question "Hvorfor går hele den gamle lyskæde ud, når kun én pære går i stykker?"@da ;
+  f:steps (
+    [ f:figure "series-three" ;
+      f:text "Tre pærer sidder efter hinanden i den samme ring. Det hedder {a:serie}. Strømmen skal gennem dem alle sammen for at komme rundt. Der er kun én vej."@da ]
+    [ f:figure "series-broken" ;
+      f:text "Skru én pære ud. Nu er der et hul i ringen, og alle går ud. Det er lige meget, hvilken pære du tager. Sådan er gamle lyskæder bygget. Ville man finde den, der var i stykker, måtte man bytte én pære ad gangen med en, der virkede."@da ]
+    [ f:figure "parallel-three" ;
+      f:text "Her sidder de {a:parallelt}. Ledningen deler sig, så hver pære får sin egen vej. En prik viser, at ledningerne er samlet. Følg den øverste pære med fingeren fra plus til minus. Du kommer ikke forbi de andre pærer."@da ]
+    [ f:figure "parallel-broken" ;
+      f:text "Skru én ud her, og kun den går ud. De andre har stadig en hel ring. Der er et hul, men det sidder på en vej, de ikke bruger."@da ]
+    [ f:figure "series-dimmer" ;
+      f:text "To pærer i serie lyser svagere end én alene. Hver pære bremser strømmen. Er der to, bliver den bremset to gange, så der løber mindre strøm i hele ringen. De to deles også om batteriets skub. Derfor lyser hver mindre end halvt så kraftigt."@da ]
+    [ f:figure "series-three" ;
+      f:text "Lyser den første pære så kraftigst, fordi strømmen kommer til den først? Nej. Strømmen bliver ikke brugt op på vejen. Ladningerne går i takt i hele ringen, så der løber lige meget gennem alle pærer. Er {a:pærerne} ens, lyser de ens."@da ]
+    [ f:figure "parallel-same" ;
+      f:text "To pærer parallelt lyser hver lige så kraftigt som én alene. Hver af dem får hele batteriets skub på sin egen vej. Er batteriet slidt, kan det ikke følge med, og så bliver begge lidt svagere."@da ]
+    [ f:figure "parallel-battery" ;
+      f:text "Er parallel så altid bedst? Nej, for tre ens pærer på tre veje henter tre gange så meget strøm. Så bliver {a:batteriet} hurtigt tomt. I serie løber der lidt strøm, så {b:batteriet} holder længe, men lyset er svagt. Man vælger efter, hvad man har brug for."@da ]
+    [ f:figure "parallel-house" ;
+      f:text "I dit hus sidder lamper og stikkontakter parallelt. Derfor kan du slukke i stuen, uden at køleskabet går ud. Men {a:kontakten} til en lampe sidder i serie med netop den lampe."@da ]
+    [ f:figure "parallel-house" ;
+      f:text "En sikring åbner selv, når der løber for meget strøm. Så når ledningerne ikke at blive for varme. {a:Den} sidder i serie med mange ting på én gang. Derfor kan den stoppe dem alle."@da ]
+    [ f:figure "switches-and-or" ;
+      f:text "Kontakter kan også sidde på de to måder. I serie skal {a:begge} være lukket, før pæren lyser. Parallelt er det nok med den ene. En computer er bygget af milliarder af sådan nogle kontakter. Dér hedder det OG og ELLER."@da ]
+    [ f:figure "mixed-circuit" ;
+      f:text "Man kan blande. A sidder på den fælles vej, og B og C sidder på hver sin. A lyser kraftigst, for den får al strømmen. B og C må dele den."@da ]
+    [ f:figure "mixed-circuit" ;
+      f:text "Skruer du B ud, ændrer de andre sig også. Nu er der én vej i stedet for to, så der løber mindre strøm. Derfor lyser A svagere. Men C skal ikke dele med B mere, så C lyser kraftigere."@da ]
+    [ f:figure "parallel-same" ;
+      f:text "Hvorfor går nye lyskæder så ikke helt ud? Nogle er bygget af mange små dele, der sidder parallelt. Så bliver kun én del mørk."@da ]
+    [ f:figure "string-shunt" ;
+      f:text "Andre har {b:en genvej} inde i hver pære. Det er en tråd med et tyndt lag isolator på. Knækker {a:glødetråden}, ligger hele skubbet over hullet. Så går laget i stykker, og genvejen leder. Resten lyser videre, lidt kraftigere end før."@da ]
+    [ f:figure "string-shunt" ;
+      f:text "Hvad så, hvis du skruer hele pæren ud? Så følger {b:genvejen} med, og ringen er brudt. Derfor går den slags kæde stadig ud, når en pære mangler, men ikke når en tråd knækker."@da ]
+    [ f:figure "parallel-three" ;
+      f:text "Så: i den gamle kæde sidder pærerne i serie. Er der ét hul, er der ingen vej for nogen. Vil du vide, hvem der går ud, så spørg: hvem har stadig en hel ring fra plus til minus?"@da ]
+  ) ;
+  f:tasks (
+    f:serie-parallel-en-ring
+    f:serie-parallel-tre-veje
+    f:serie-parallel-blandet-b
+    f:serie-parallel-blandet-a
+    f:serie-parallel-to-og-to
+    f:serie-parallel-en-to-tre
+    f:serie-parallel-hvem-slukker-alt
+    f:serie-parallel-hvem-var-det
+    f:serie-parallel-de-andre
+    f:serie-parallel-hvor-kraftigt
+    f:serie-parallel-batteri-tomt
+    f:serie-parallel-to-kontakter
+    f:serie-parallel-alt-moerkt
+    f:serie-parallel-leder-paa-vejen
+  ) .
+
+f:serie-parallel-en-ring a f:NumberTask ; f:exercises f:serie-parallel ;
+  f:figure "sp-task-en-ring" ;
+  f:prompt "Alle fire pærer lyser. Du skruer C ud. Hvor mange lyser der nu?"@da ;
+  f:answer 0 ;
+  f:hint "Hvor mange veje er der rundt?"@da ;
+  f:because "De sidder i serie. Der er kun én vej, og den er brudt. Derfor er alle mørke."@da .
+
+f:serie-parallel-tre-veje a f:NumberTask ; f:exercises f:serie-parallel ;
+  f:figure "sp-task-tre-veje" ;
+  f:prompt "Alle fire pærer lyser. Du skruer C ud. Hvor mange lyser der nu?"@da ;
+  f:answer 3 ;
+  f:hint "Hvem brugte den vej, der nu er brudt?"@da ;
+  f:because "De sidder parallelt. A, B og D har stadig hver sin hele ring."@da .
+
+f:serie-parallel-blandet-b a f:NumberTask ; f:exercises f:serie-parallel ;
+  f:figure "sp-task-blandet-b" ;
+  f:prompt "Alle tre pærer lyser. Du skruer B ud. Hvor mange lyser der nu?"@da ;
+  f:answer 2 ;
+  f:hint "Kan strømmen stadig komme gennem A og videre?"@da ;
+  f:because "Strømmen går gennem A og C. Der er kun lukket på B's egen vej. A lyser svagere end før, og C lyser kraftigere."@da .
+
+f:serie-parallel-blandet-a a f:NumberTask ; f:exercises f:serie-parallel ;
+  f:figure "sp-task-blandet-a" ;
+  f:prompt "Alle tre pærer lyser. Du skruer C ud. Hvor mange lyser der nu?"@da ;
+  f:answer 0 ;
+  f:hint "Hvilken pære skal al strømmen igennem?"@da ;
+  f:because "C sidder på den fælles vej. Uden C er der ingen vej rundt for nogen."@da .
+
+f:serie-parallel-to-og-to a f:NumberTask ; f:exercises f:serie-parallel ;
+  f:figure "sp-task-to-og-to" ;
+  f:prompt "Alle fire pærer lyser. Du skruer A ud. Hvor mange lyser der nu?"@da ;
+  f:answer 2 ;
+  f:hint "Hvem er i serie med A?"@da ;
+  f:because "B er i serie med A og går også ud. C og D har deres egen vej og lyser stadig."@da .
+
+f:serie-parallel-en-to-tre a f:NumberTask ; f:exercises f:serie-parallel ;
+  f:figure "sp-task-en-to-tre" ;
+  f:prompt "Alle seks pærer lyser. Du skruer D ud. Hvor mange lyser der nu?"@da ;
+  f:answer 3 ;
+  f:hint "Tag én vej ad gangen. Er den hel?"@da ;
+  f:because "E og F er i serie med D, så de går også ud. A, B og C lyser."@da .
+
+f:serie-parallel-hvem-slukker-alt a f:SortTask ; f:exercises f:serie-parallel ;
+  f:figure "sp-task-which" ;
+  f:prompt "Alle fem pærer lyser. Du skruer én ud ad gangen og sætter den i igen. Hvilke pærer slukker alt, når de bliver skruet ud?"@da ;
+  f:groups (
+    [ f:label "Alt går ud"@da ; f:cards ( f:serie-parallel-hvem-slukker-alt-a f:serie-parallel-hvem-slukker-alt-e ) ]
+    [ f:label "Noget lyser stadig"@da ; f:cards ( f:serie-parallel-hvem-slukker-alt-b f:serie-parallel-hvem-slukker-alt-c f:serie-parallel-hvem-slukker-alt-d ) ]
+  ) ;
+  f:hint "Læg en finger over pæren. Er der stadig en vej fra plus til minus?"@da ;
+  f:because "A og E sidder på den fælles vej. Tager du B, kan strømmen gå gennem C og D, og omvendt."@da .
+
+f:serie-parallel-hvem-var-det a f:NumberTask ; f:exercises f:serie-parallel ;
+  f:figure "sp-task-en-to-tre" ;
+  f:prompt "Alle seks pærer lyste. Nogen har skruet én pære ud, og nu lyser der præcis 4. Hvor mange af de seks pærer kan det have været?"@da ;
+  f:answer 2 ;
+  f:hint "Skru én ud ad gangen i hovedet. Hvor mange lyser der hver gang?"@da ;
+  f:because "Uden A lyser der 5. Uden B eller C lyser der 4. Uden D, E eller F lyser der 3. Så det var B eller C."@da .
+
+f:serie-parallel-de-andre a f:SortTask ; f:exercises f:serie-parallel ;
+  f:figure "sp-task-which" ;
+  f:prompt "Alle fem pærer er ens og lyser. Du skruer B ud. Hvad sker der med de fire andre?"@da ;
+  f:groups (
+    [ f:label "Lyser kraftigere"@da ; f:cards ( f:serie-parallel-de-andre-c f:serie-parallel-de-andre-d ) ]
+    [ f:label "Lyser svagere"@da ; f:cards ( f:serie-parallel-de-andre-a f:serie-parallel-de-andre-e ) ]
+  ) ;
+  f:hint "Hvem delte strømmen med B? Og løber der mere eller mindre strøm i alt, når en vej er væk?"@da ;
+  f:because "Med én vej mindre løber der mindre strøm i alt, så A og E lyser svagere. C og D deler ikke med B mere, så de lyser kraftigere."@da .
+
+f:serie-parallel-hvor-kraftigt a f:SortTask ; f:exercises f:serie-parallel ;
+  f:prompt "Batterierne er ens og gode. Pærerne er ens. To kort har pærer i serie, og to har pærer parallelt. Lyser hver pære lige så kraftigt som én alene, eller svagere?"@da ;
+  f:groups (
+    [ f:label "Lige så kraftigt"@da ; f:cards ( f:serie-parallel-hvor-kraftigt-2p f:serie-parallel-hvor-kraftigt-3p ) ]
+    [ f:label "Svagere"@da ; f:cards ( f:serie-parallel-hvor-kraftigt-2s f:serie-parallel-hvor-kraftigt-3s ) ]
+  ) ;
+  f:hint "Deler pærerne vej, eller har de hver sin?"@da ;
+  f:because "I serie bremser de den samme strøm og deles om skubbet. Parallelt får hver pære hele skubbet."@da .
+
+f:serie-parallel-batteri-tomt a f:OrderTask ; f:exercises f:serie-parallel ;
+  f:prompt "Batterierne og pærerne er ens. Læg det batteri først, der bliver tomt først."@da ;
+  f:order ( "3 pærer parallelt"@da "2 pærer parallelt"@da "1 pære"@da "2 pærer i serie"@da "3 pærer i serie"@da ) ;
+  f:hint "Hvor løber der mest strøm ud af batteriet?"@da ;
+  f:because "Hver ekstra vej henter mere strøm. Hver ekstra pære i serie bremser strømmen. Derfor holder tre i serie længst."@da .
+
+f:serie-parallel-to-kontakter a f:SortTask ; f:exercises f:serie-parallel ;
+  f:prompt "En klokke skal ringe fra to døre. Lyset i en bil skal tænde, når bare én dør er åben. En stor presse må kun køre, når du trykker med begge hænder. En mikroovn må kun køre, når døren er lukket, og der er trykket start. Hvordan skal kontakterne sidde?"@da ;
+  f:groups (
+    [ f:label "I serie"@da ; f:cards ( f:serie-parallel-to-kontakter-presse f:serie-parallel-to-kontakter-mikro ) ]
+    [ f:label "Parallelt"@da ; f:cards ( f:serie-parallel-to-kontakter-klokke f:serie-parallel-to-kontakter-bil ) ]
+  ) ;
+  f:hint "Skal begge kontakter være lukket, eller er én nok? I bilen lukker kontakten, når døren går op."@da ;
+  f:because "I serie skal alt være i orden på én gang, og det gør maskinen sikker. Parallelt kan hver kontakt klare det alene."@da .
+
+f:serie-parallel-alt-moerkt a f:NumberTask ; f:exercises f:serie-parallel ;
+  f:figure "sp-task-dark" ;
+  f:prompt "Alle seks pærer lyser. Du vil have alt mørkt ved at skrue så få pærer ud som muligt. Hvor mange skal du skrue ud?"@da ;
+  f:answer 3 ;
+  f:hint "Hvor mange skal der til for at lukke én vej? Hvor mange veje er der?"@da ;
+  f:because "Én pære lukker en hel vej, for resten på vejen er i serie. Der er tre veje, så det er 3 pærer."@da .
+
+f:serie-parallel-leder-paa-vejen a f:NumberTask ; f:exercises f:serie-parallel ;
+  f:figure "sp-task-things" ;
+  f:prompt "Batteriet sender strøm ad fire veje. På hver vej sidder der en pære og en eller to ting. Hvor mange pærer lyser?"@da ;
+  f:answer 2 ;
+  f:hint "Kan strømmen komme gennem alt på vejen?"@da ;
+  f:because "På vejen med søm og nøgle leder begge. På vejen med folie er der kun folie. Træ og gummi lukker de to andre veje, for tingene på en vej er i serie."@da .
+
+f:serie-parallel-hvem-slukker-alt-a a f:Card ; f:label "A"@da ; f:figure "sp-c-bulb-a" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
+f:serie-parallel-hvem-slukker-alt-e a f:Card ; f:label "E"@da ; f:figure "sp-c-bulb-e" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
+f:serie-parallel-hvem-slukker-alt-b a f:Card ; f:label "B"@da ; f:figure "sp-c-bulb-b" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
+f:serie-parallel-hvem-slukker-alt-c a f:Card ; f:label "C"@da ; f:figure "sp-c-bulb-c" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
+f:serie-parallel-hvem-slukker-alt-d a f:Card ; f:label "D"@da ; f:figure "sp-c-bulb-d" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
+f:serie-parallel-de-andre-c a f:Card ; f:label "C"@da ; f:figure "sp-c-bulb-c" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
+f:serie-parallel-de-andre-d a f:Card ; f:label "D"@da ; f:figure "sp-c-bulb-d" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
+f:serie-parallel-de-andre-a a f:Card ; f:label "A"@da ; f:figure "sp-c-bulb-a" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
+f:serie-parallel-de-andre-e a f:Card ; f:label "E"@da ; f:figure "sp-c-bulb-e" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
+f:serie-parallel-hvor-kraftigt-2p a f:Card ; f:label "2 parallelt"@da ; f:figure "sp-c-2p" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
+f:serie-parallel-hvor-kraftigt-3p a f:Card ; f:label "3 parallelt"@da ; f:figure "sp-c-3p" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
+f:serie-parallel-hvor-kraftigt-2s a f:Card ; f:label "2 i serie"@da ; f:figure "sp-c-2s" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
+f:serie-parallel-hvor-kraftigt-3s a f:Card ; f:label "3 i serie"@da ; f:figure "sp-c-3s" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
+f:serie-parallel-to-kontakter-presse a f:Card ; f:label "presse"@da ; f:figure "sp-c-press" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
+f:serie-parallel-to-kontakter-mikro a f:Card ; f:label "mikroovn"@da ; f:figure "sp-c-micro" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
+f:serie-parallel-to-kontakter-klokke a f:Card ; f:label "klokke ved to døre"@da ; f:figure "sp-c-door" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
+f:serie-parallel-to-kontakter-bil a f:Card ; f:label "lys i bil"@da ; f:figure "sp-c-car" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .

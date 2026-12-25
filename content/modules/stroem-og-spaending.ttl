@@ -1,0 +1,202 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: et script lægger spændingerne sammen hele vejen rundt i hver kreds. Summen er lig batteriets, og et vendt batteri trækkes fra.
+# 1 volt er 1 joule pr. coulomb, og 1 ampere er 1 coulomb i sekundet: https://lex.dk/volt
+# 230 volt i stikkontakten og op til 400.000 volt i de store danske ledninger: https://lex.dk/elektrisk_energioverf%C3%B8ring
+# Et lyn er cirka 100 millioner volt: https://en.wikipedia.org/wiki/Volt
+# Fuglen på ledningen: https://engineering.mit.edu/ask-an-engineer/how-do-birds-sit-on-high-voltage-power-lines-without-getting-electrocuted
+# Forenklet: stikkontaktens spænding skifter retning 100 gange i sekundet. 230 er et slags gennemsnit. Skubbet når op på 230 gange kvadratroden af 2, cirka 325 volt. Emnet Vekselstrøm fortæller resten.
+# Isolatorer, fugle, der rører to steder, og jorden som vej: https://www.usgs.gov/publications/electrocution
+# Målestok for søjlerne: 400.000 delt med 230 er cirka 1.740, og 100 millioner delt med 230 er cirka 435.000. Med 1 centimeter til 230 volt bliver det 17 meter og 4 kilometer.
+# stroem-og-spaending-hvor-mange-batterier: antal fra 2 til 11 er prøvet, og kun 5 giver 9 volt.
+# Der måles kun på små batterier. Teksten siger det to gange.
+
+f:modul-stroem-og-spaending a f:Module ;
+  f:teaches f:stroem-og-spaending ;
+  f:question "Hvorfor kan en fugl sidde på en ledning med 10.000 volt?"@da ;
+  f:steps (
+    [ f:figure "volt-two-numbers" ;
+      f:text "I et kredsløb er der to tal. {a:Ampere} er, hvor meget der løber. {b:Volt} er, hvor hårdt der bliver skubbet, og det hedder spænding. Tænk på et vandtårn. Jo højere vandet står, jo hårdere bliver det skubbet ud."@da ]
+    [ f:figure "volt-between" ;
+      f:text "Spænding er altid en forskel mellem to steder, ligesom højde. Du kan ikke sige, hvor meget højere en hylde er, uden at sige højere end hvad. Et batteri på 9 volt har 9 volt mellem {a:plus} og {b:minus}."@da ]
+    [ f:figure "volt-energy" ;
+      f:text "Mere præcist fortæller volt, hvor meget energi hver portion {a:ladning} har med. Ved 1 volt er det 1 joule. Ved 9 volt er det 9 joule. Ampere fortæller, hvor mange portioner der kommer forbi i sekundet. Portionen hedder en coulomb."@da ]
+    [ f:figure "volt-energy" ;
+      f:text "Men {a:ladningen} kryber langsommere end en snegl. Hvorfor lyser pæren så med det samme? Energien rejser ikke som bagage. Den følger skubbet omkring ledningen, og skubbet er næsten lige så hurtigt som lys. Volt er regnskabet for en hel tur rundt. At regne ud, hvordan skubbet bærer energien, kræver matematik på et højt niveau."@da ]
+    [ f:figure "volt-ladder" ;
+      f:text "Et lille rundt batteri har halvanden volt. Et bilbatteri har 12, og stikkontakten har 230. De største ledninger i Danmark har 400.000. {a:Et lyn} har cirka 100 millioner. Volt er opkaldt efter Alessandro Volta, der byggede det første batteri i år 1800."@da ]
+    [ f:figure "volt-ladder" ;
+      f:text "Søjlerne er ikke tegnet i rigtig højde. Var stikkontakten 1 centimeter høj, skulle de største ledninger være 17 meter. Og {a:lynet} skulle være over 4 kilometer."@da ]
+    [ f:figure "volt-battery-sizes" ;
+      f:text "Et tykt, rundt {b:batteri} har også kun halvanden volt. Hvorfor? Det er stofferne indeni, der bestemmer spændingen, ikke størrelsen. Det tykke har bare mere af stofferne, så det holder længere. Et batteri på 9 volt er seks små i serie."@da ]
+    [ f:figure "volt-no-current" ;
+      f:text "Kan der være volt uden ampere? Ja. Et batteri på bordet har sin spænding, men intet løber, for ringen er åben. Det er som en vandhane, der er lukket."@da ]
+    [ f:figure "volt-no-current" ;
+      f:text "Hvor er spændingen så i en ring med et hul? Fra plus går der ledning hen til den ene side af {a:hullet}. Fra minus går der ledning til den anden side. Så ligger hele spændingen over hullet."@da ]
+    [ f:figure "volt-ladder" ;
+      f:text "Kan der være ampere uden volt? I en almindelig ledning: nej. Der skal skub til hele tiden, fordi alting bremser. Kun i superledere kan strømmen løbe uden."@da ]
+    [ f:figure "volt-mains" ;
+      f:text "I stikkontakten skifter skubbet retning 100 gange i sekundet. {a:Det} vokser til cirka 325 volt, falder til nul og vender. {b:230} er et slags gennemsnit: et batteri på 230 volt ville varme lige så meget. Tråden i en pære bliver varm begge veje. Mere kommer i Vekselstrøm."@da ]
+    [ f:figure "measure-ampere" ;
+      f:text "Vil du måle ampere, skal {b:måleren} sidde inde i ringen, i serie. Al strømmen skal igennem den, ligesom biler gennem en betalings-bro. Måleren bremser næsten ikke, så den ændrer ikke på det, den måler."@da ]
+    [ f:figure "measure-volt" ;
+      f:text "Vil du måle volt, skal {b:måleren} sidde uden om pæren, parallelt. Den spørger: hvor stor er forskellen mellem før og efter? Den bremser rigtig meget, så næsten ingen strøm tager den vej."@da ]
+    [ f:figure "measure-inside" ;
+      f:text "Hvordan kan måleren vide det? I en gammel måler sidder {b:en spole} af ledning ved en magnet. Løber der strøm, bliver spolen selv en magnet og drejer {a:en viser}. Mere strøm drejer den længere. En volt-måler gør det samme, men lader kun en lille smule strøm slippe ind."@da ]
+    [ f:figure "measure-danger" ;
+      f:text "Byt aldrig om på de to. En ampere-måler direkte på batteriet er en genvej uden bremse, altså en kortslutning. Mål kun på små batterier. Stik aldrig noget ind i en stikkontakt, heller ikke en måler. Strømmen derinde kan slå dig ihjel."@da ]
+    [ f:figure "volt-stack" ;
+      f:text "Sæt tre batterier på 3 volt efter hinanden. De skubber samme vej, og skubbene lægges sammen til {a:9 volt}. Vender du ét om, skubber det imod. Så er der kun {b:3 volt} tilbage. Derfor skal batterierne vende rigtigt i en lygte."@da ]
+    [ f:figure "volt-shared" ;
+      f:text "I serie deler pærerne spændingen. Batteriet giver 9 volt. Her er to forskellige pærer. Bruger den ene {a:4}, er der {a:5} til den anden. Det går altid op, for energien forsvinder ikke."@da ]
+    [ f:figure "volt-shared" ;
+      f:text "Hvorfor får den ene pære {a:5 volt} og den anden kun 4? Der løber lige meget strøm gennem dem. Men den ene bremser mere, så der skal mere skub til at komme igennem den. Er pærerne helt ens, deler de lige."@da ]
+    [ f:figure "volt-parallel" ;
+      f:text "Parallelt får begge pærer {a:hele spændingen}. Hver vej går jo fra plus til minus. Til gengæld skal batteriet sende strøm ad begge veje. Derfor kan alle stikkontakter i et hus have 230 volt på én gang."@da ]
+    [ f:figure "ampere-water" ;
+      f:text "Volt skubber, og modstanden bremser. Hvor mange ampere der løber, kommer an på begge dele. Samme spænding og mere modstand giver mindre strøm. Samme modstand og mere spænding giver mere strøm. Den præcise regel hedder Ohms lov, og den kommer senere."@da ]
+    [ f:figure "volt-heat-loss" ;
+      f:text "Hvorfor har de store ledninger så mange volt? Med mange volt bærer hver portion meget energi. Så skal der kun få {a:ampere} til. Og det er ampere, der gør ledningen varm. På den måde går mindre energi tabt på vejen."@da ]
+    [ f:figure "volt-heat-loss" ;
+      f:text "Men gav mere spænding ikke mere {a:strøm}? Jo, gennem den samme ting. En by er anderledes. Den skal bruge en bestemt mængde energi i sekundet. Bærer hver portion mere energi, skal byen bruge færre portioner."@da ]
+    [ f:figure "volt-heat-loss" ;
+      f:text "Hvorfor så ikke 400.000 volt i stikkontakten? Så ville der springe gnister gennem luften. Før dit hus sidder der transformatorer. De laver mange volt og få {a:ampere} om til færre volt og flere ampere. Hvordan de gør, kommer i emnet Transformator."@da ]
+    [ f:figure "volt-bird" ;
+      f:text "Nu til {b:fuglen}. Begge ben sidder på den samme ledning. Der er 10.000 volt fra ledningen til jorden, men næsten ingen forskel mellem de to ben. Så er der næsten intet, der skubber strøm gennem fuglen. Strømmen bliver i ledningen, hvor vejen er let."@da ]
+    [ f:figure "volt-bird" ;
+      f:text "Hvorfor løber strømmen ikke bare ned ad masten? Fordi ledningen ikke rører den. Den hænger i {b:en isolator} af glas, porcelæn eller plast."@da ]
+    [ f:figure "volt-bird-danger" ;
+      f:text "En stor fugl kan røre to ledninger, der ikke skubber i takt, eller en ledning og masten. Så er der pludselig stor forskel, og {a:strømmen} løber gennem fuglen. Det dør den af."@da ]
+    [ f:figure "volt-ground" ;
+      f:text "Men strøm skal jo have en ring? Jorden er en del af {a:ringen}. Elnettet er forbundet med jorden andre steder. Derfor er der spænding mellem ledningen og den jord, du står på. Masten står også i jorden, så den tæller med."@da ]
+    [ f:figure "volt-bird-danger" ;
+      f:text "Ved mange volt behøver man ikke engang røre. {a:Strømmen} kan springe det sidste stykke gennem luften. Derfor må du aldrig klatre i master eller flyve med drage nær ledninger. Ligger en ledning på jorden, så hold dig langt væk, og ring 112."@da ]
+    [ f:figure "volt-sweater" ;
+      f:text "Hvorfor dør man ikke af {a:et stød} fra {b:en trøje}? Det kan være flere tusind volt. Men der er meget lidt ladning, og den er væk på et øjeblik. Et lyn er også hurtigt væk, men dér er ladningen enorm."@da ]
+    [ f:figure "static-spark" ;
+      f:text "Stikkontakten har færre volt end {b:trøjen}, men den bliver ved med at skubbe. Farligt er det, når der løber nok strøm gennem kroppen. Jo mere strøm, jo kortere tid skal der til."@da ]
+    [ f:figure "volt-bird" ;
+      f:text "Så ja, {b:en fugl} kan sidde på en ledning med 10.000 volt. Det er ikke volt alene, der gør noget. Der skal være en forskel mellem to steder på kroppen og en vej imellem dem."@da ]
+  ) ;
+  f:tasks (
+    f:stroem-og-spaending-tre-batterier
+    f:stroem-og-spaending-hvor-mange-batterier
+    f:stroem-og-spaending-to-portioner
+    f:stroem-og-spaending-et-vendt
+    f:stroem-og-spaending-del-spaendingen
+    f:stroem-og-spaending-parallel
+    f:stroem-og-spaending-aaben-kontakt
+    f:stroem-og-spaending-to-veje
+    f:stroem-og-spaending-mellem-to-punkter
+    f:stroem-og-spaending-to-fugleben
+    f:stroem-og-spaending-hvad-maaler-den
+    f:stroem-og-spaending-fugle
+    f:stroem-og-spaending-faerrest-volt
+    f:stroem-og-spaending-mindst-stroem
+  ) .
+
+f:stroem-og-spaending-tre-batterier a f:NumberTask ; f:exercises f:stroem-og-spaending ;
+  f:prompt "Tre batterier på 3 volt sidder efter hinanden og vender samme vej. Hvor mange volt er der i alt?"@da ;
+  f:answer 9 ;
+  f:hint "Alle tre skubber samme vej."@da ;
+  f:because "3 plus 3 plus 3 er 9 volt."@da .
+
+f:stroem-og-spaending-hvor-mange-batterier a f:NumberTask ; f:exercises f:stroem-og-spaending ;
+  f:prompt "Nogle batterier på 3 volt sidder efter hinanden. Præcis ét af dem er vendt om. Der er 9 volt i alt. Hvor mange batterier er der?"@da ;
+  f:answer 5 ;
+  f:hint "Det vendte skubber imod. Hvor mange skal der til bare for at ophæve det?"@da ;
+  f:because "Tre batterier giver 9 volt. Et fjerde ophæver det, der er vendt om. Så er der 5."@da .
+
+f:stroem-og-spaending-to-portioner a f:NumberTask ; f:exercises f:stroem-og-spaending ;
+  f:prompt "Et batteri har 9 volt. 2 coulomb løber hele vejen rundt i ringen. Hvor mange joule afleverer de tilsammen?"@da ;
+  f:answer 18 ;
+  f:hint "Volt fortæller, hvor mange joule der er til hver coulomb."@da ;
+  f:because "Ved 9 volt er det 9 joule for hver coulomb. 9 plus 9 er 18 joule."@da .
+
+f:stroem-og-spaending-et-vendt a f:NumberTask ; f:exercises f:stroem-og-spaending ;
+  f:figure "volt-task-turned" ;
+  f:prompt "Tre batterier på 6 volt sidder efter hinanden, men det sidste er vendt om. Hvor mange volt er der i alt?"@da ;
+  f:answer 6 ;
+  f:hint "To skubber den ene vej, og ét skubber imod."@da ;
+  f:because "6 plus 6 er 12. Det vendte trækker 6 fra, og 12 minus 6 er 6 volt."@da .
+
+f:stroem-og-spaending-del-spaendingen a f:NumberTask ; f:exercises f:stroem-og-spaending ;
+  f:figure "volt-task-share" ;
+  f:prompt "Batteriet giver 12 volt, og to forskellige pærer sidder i serie. Over den ene er der 5 volt. Hvor mange volt er der over den anden?"@da ;
+  f:answer 7 ;
+  f:hint "Tilsammen har pærerne lige så meget som batteriet."@da ;
+  f:because "12 minus 5 er 7 volt. Ladningen afleverer alt det, den fik."@da .
+
+f:stroem-og-spaending-parallel a f:NumberTask ; f:exercises f:stroem-og-spaending ;
+  f:figure "volt-task-parallel" ;
+  f:prompt "Batteriet giver 9 volt, og de to pærer sidder parallelt. Hvor mange volt er der over den øverste pære?"@da ;
+  f:answer 9 ;
+  f:hint "Følg den øverste vej fra plus til minus. Er der andet end pæren på den?"@da ;
+  f:because "Hver vej går fra plus til minus, så begge pærer har alle 9 volt."@da .
+
+f:stroem-og-spaending-aaben-kontakt a f:NumberTask ; f:exercises f:stroem-og-spaending ;
+  f:figure "volt-task-open" ;
+  f:prompt "Batteriet giver 9 volt, og kontakten er åben. Hvor mange volt er der over den åbne kontakt?"@da ;
+  f:answer 9 ;
+  f:hint "Der løber ingen strøm, så pæren bruger ingen spænding. Hvor er den så?"@da ;
+  f:because "Pæren har 0 volt, når intet løber. Så ligger alle 9 volt over hullet."@da .
+
+f:stroem-og-spaending-to-veje a f:NumberTask ; f:exercises f:stroem-og-spaending ;
+  f:figure "volt-task-mixed" ;
+  f:prompt "Batteriet giver 12 volt. På den midterste vej sidder to forskellige pærer i serie, og over den ene er der 4 volt. Hvor mange volt er der over den anden?"@da ;
+  f:answer 8 ;
+  f:hint "Den midterste vej går også fra plus til minus. Hvor meget er der at dele?"@da ;
+  f:because "Hver vej har alle 12 volt. 12 minus 4 er 8 volt. Den øverste vej ændrer ikke på det."@da .
+
+f:stroem-og-spaending-mellem-to-punkter a f:NumberTask ; f:exercises f:stroem-og-spaending ;
+  f:figure "volt-task-potential" ;
+  f:prompt "Alle tre punkter er målt fra batteriets minus. A er på 9 volt, B er på 5, og C er på 2. En måler sidder mellem B og C. Hvor mange volt viser den?"@da ;
+  f:answer 3 ;
+  f:hint "Måleren ser kun de to steder, den rører."@da ;
+  f:because "Spænding er en forskel. 5 minus 2 er 3 volt. A har intet med det at gøre."@da .
+
+f:stroem-og-spaending-to-fugleben a f:NumberTask ; f:exercises f:stroem-og-spaending ;
+  f:prompt "En fugl står på en ledning. Der er 400 volt fra ledningen til jorden. Hvor mange volt er der cirka mellem fuglens to ben?"@da ;
+  f:answer 0 ;
+  f:hint "Begge ben er på det samme stykke metal. Hvor stor er forskellen?"@da ;
+  f:because "400 minus 400 er 0. Der er en meget lille forskel, fordi ledningen bremser en smule. Den er alt for lille til at mærke."@da .
+
+f:stroem-og-spaending-hvad-maaler-den a f:SortTask ; f:exercises f:stroem-og-spaending ;
+  f:prompt "Den grønne cirkel er en måler. Se, hvor den sidder. Skal den måle ampere eller volt?"@da ;
+  f:groups (
+    [ f:label "Ampere"@da ; f:cards ( f:stroem-og-spaending-hvad-maaler-den-2 f:stroem-og-spaending-hvad-maaler-den-3 f:stroem-og-spaending-hvad-maaler-den-5 ) ]
+    [ f:label "Volt"@da ; f:cards ( f:stroem-og-spaending-hvad-maaler-den-1 f:stroem-og-spaending-hvad-maaler-den-4 ) ]
+  ) ;
+  f:hint "Skal al strømmen gennem måleren, eller sidder den på sin egen vej udenom?"@da ;
+  f:because "I serie går al strømmen gennem måleren, og så måler den ampere. Parallelt mærker den forskellen mellem to steder, og det er volt."@da .
+
+f:stroem-og-spaending-fugle a f:SortTask ; f:exercises f:stroem-og-spaending ;
+  f:prompt "Fugl 1 har begge ben på én ledning. To fugle sidder på den samme ledning på kort 2. Fugl 3 rører to ledninger med forskellig spænding. Fugl 4 rører en ledning og masten af metal. Hvem får stød?"@da ;
+  f:groups (
+    [ f:label "Får ikke stød"@da ; f:cards ( f:stroem-og-spaending-fugle-en f:stroem-og-spaending-fugle-par ) ]
+    [ f:label "Får stød"@da ; f:cards ( f:stroem-og-spaending-fugle-to f:stroem-og-spaending-fugle-mast ) ]
+  ) ;
+  f:hint "Er der to steder på fuglen med stor forskel i volt?"@da ;
+  f:because "De to ledninger har forskellig spænding, og masten står på jorden. Så er der en forskel og en vej gennem fuglen."@da .
+
+f:stroem-og-spaending-faerrest-volt a f:OrderTask ; f:exercises f:stroem-og-spaending ;
+  f:prompt "Læg det med færrest volt først."@da ;
+  f:order ( "et lille rundt batteri"@da "et bilbatteri"@da "en stikkontakt"@da "de største ledninger i Danmark"@da "et lyn"@da ) ;
+  f:hint "Hvad må du røre ved, og hvad skal kunne nå hundredvis af kilometer?"@da ;
+  f:because "Halvanden, 12, 230, 400.000 og cirka 100 millioner volt."@da .
+
+f:stroem-og-spaending-mindst-stroem a f:OrderTask ; f:exercises f:stroem-og-spaending ;
+  f:prompt "Det samme batteri driver fire ting, én ad gangen. Pærerne er ens. Læg det først, hvor der løber mindst strøm ud af batteriet."@da ;
+  f:order ( "et viskelæder"@da "3 pærer i serie"@da "1 pære"@da "2 pærer parallelt"@da ) ;
+  f:hint "Skubbet er det samme. Hvor er der mest, der bremser?"@da ;
+  f:because "Viskelæderet er en isolator. Tre i serie bremser mere end én. To veje slipper dobbelt så meget strøm igennem."@da .
+
+f:stroem-og-spaending-hvad-maaler-den-2 a f:Card ; f:label "2"@da ; f:figure "volt-c-meter-2" ; f:source <https://lex.dk/elektrisk_sp%C3%A6nding> .
+f:stroem-og-spaending-hvad-maaler-den-3 a f:Card ; f:label "3"@da ; f:figure "volt-c-meter-3" ; f:source <https://lex.dk/elektrisk_sp%C3%A6nding> .
+f:stroem-og-spaending-hvad-maaler-den-5 a f:Card ; f:label "5"@da ; f:figure "volt-c-meter-5" ; f:source <https://lex.dk/elektrisk_sp%C3%A6nding> .
+f:stroem-og-spaending-hvad-maaler-den-1 a f:Card ; f:label "1"@da ; f:figure "volt-c-meter-1" ; f:source <https://lex.dk/elektrisk_sp%C3%A6nding> .
+f:stroem-og-spaending-hvad-maaler-den-4 a f:Card ; f:label "4"@da ; f:figure "volt-c-meter-4" ; f:source <https://lex.dk/elektrisk_sp%C3%A6nding> .
+f:stroem-og-spaending-fugle-en a f:Card ; f:label "1: én ledning"@da ; f:figure "volt-c-bird-one" ; f:source <https://lex.dk/elektrisk_sp%C3%A6nding> .
+f:stroem-og-spaending-fugle-par a f:Card ; f:label "2: to fugle"@da ; f:figure "volt-c-bird-pair" ; f:source <https://lex.dk/elektrisk_sp%C3%A6nding> .
+f:stroem-og-spaending-fugle-to a f:Card ; f:label "3: to ledninger"@da ; f:figure "volt-c-bird-two" ; f:source <https://lex.dk/elektrisk_sp%C3%A6nding> .
+f:stroem-og-spaending-fugle-mast a f:Card ; f:label "4: ledning og mast"@da ; f:figure "volt-c-bird-mast" ; f:source <https://lex.dk/elektrisk_sp%C3%A6nding> .
