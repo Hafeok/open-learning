@@ -6,15 +6,15 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 
 | | Emner |
 |---|---|
-| På kortet | 1207 |
-| Har et modul | 256 |
-| Mangler til 1.0 | 98 |
-| Venter til efter 1.0 | 853 |
+| På kortet | 1206 |
+| Har et modul | 255 |
+| Mangler til 1.0 | 97 |
+| Venter til efter 1.0 | 854 |
 
 ```mermaid
 flowchart LR
-  A["Bølge 1: alle krav er bygget<br/>15 emner"]
-  B["Bølge 2: står på bølge 1<br/>47 emner"]
+  A["Bølge 1: alle krav er bygget<br/>23 emner"]
+  B["Bølge 2: står på bølge 1<br/>38 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
   V(("1.0"))
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 64 |
-| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 49 |
-| Mindst én af dem | | 98 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 69 |
+| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 42 |
+| Mindst én af dem | | 97 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -40,14 +40,14 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 | Mål | Emner på vejen | Mangler |
 |---|---|---|
 | Astronaut | 87 | 0 |
-| Opfinder | 96 | 0 |
-| Racerkører | 68 | 0 |
+| Opfinder | 99 | 0 |
 | Brandmand | 90 | 2 |
-| Skiskytte | 52 | 2 |
-| Jægersoldat | 75 | 8 |
-| Spiludvikler | 98 | 11 |
-| Pilot | 78 | 12 |
-| Dyrlæge | 85 | 14 |
+| Racerkører | 68 | 2 |
+| Skiskytte | 50 | 7 |
+| Spiludvikler | 87 | 9 |
+| Jægersoldat | 76 | 12 |
+| Pilot | 78 | 13 |
+| Dyrlæge | 80 | 15 |
 | Forfatter | 66 | 30 |
 
 ## Platformen først
@@ -65,7 +65,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Pakke | Emner | Står på |
 |---|---|---|
 | **A1 Figurer og rum** (0) | ~~Plane figurer~~, ~~Rumlige figurer~~, ~~Samle former~~, ~~Vinkler~~, ~~Areal med tern~~, ~~Parallelle og vinkelrette linjer~~, ~~Rumfang af kasser~~ | - |
-| **A2 Brøker, decimaltal og store stykker** (0) | ~~Plus og minus med store tal~~, ~~Brøker~~, ~~Decimaltal~~, ~~Forlænge og forkorte~~, ~~Gange og dele store tal~~, ~~Gange og dele med brøker~~, ~~Procent~~, ~~Regne med decimaltal~~ | - |
+| **A2 Brøker, decimaltal og store stykker** (8) | Plus og minus med store tal, Brøker, Gange og dele store tal, Decimaltal, Forlænge og forkorte, Gange og dele med brøker, Procent, Regne med decimaltal | - |
 | **A3 Spil, chance og data** (0) | ~~Placering i gitter~~, ~~Chance~~, ~~Labyrinter~~, ~~Riddere og løgnere~~, ~~Vind hver gang~~, ~~Tabeller og søjlediagrammer~~, ~~Tælle kombinationer~~, ~~Tænke flere træk frem~~, ~~Chanceforsøg~~ | - |
 | **A4 Mønstre, negative tal og bogstaver** (0) | ~~Mønstre~~, ~~Bytte om og samle~~, ~~Negative tal~~, ~~Talfølger~~, ~~Regne med negative tal~~, ~~Variable~~, ~~Udtryk med variable~~, ~~Formler~~ | - |
 | **A5 Kræfter og rummet** (0) | ~~Gnidning~~, ~~Ting falder ned~~, ~~Dag og nat~~, ~~Måle kræfter~~, ~~Solsystemet~~, ~~Kræfter i ligevægt~~, ~~Masse og tyngdekraft~~, ~~Hvorfor flyver et fly?~~, ~~Hvorfor planeter bliver i deres bane~~ | - |
@@ -89,7 +89,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **B4 Kemiens sprog og batterier** (0) | ~~Grundstoffer~~, ~~Det periodiske system~~, ~~Ioner~~, ~~Kemiens alfabet~~, ~~Salte~~, ~~Reaktionsskemaer~~, ~~Forbrænding~~, ~~Rust og redox~~, ~~Batteri~~, ~~Elektrolyse~~ | A4, A6, A7 |
 | **B5 Celler og gener** (8) | Se det meget små, Cellen, Celledeling, DNA, Immunforsvaret, Gener, Kønsceller, Mutationer | A8, A9 |
 | **B6 Sanser, følelser og hukommelse** (0) | ~~Følelsernes navne~~, ~~Hvad ved de andre?~~, ~~Følelser i kroppen~~, ~~Hvor meget kan jeg huske?~~, ~~Sanserne~~, ~~De fem smage~~, ~~Hvordan øver man bedst?~~, ~~Når følelsen er for stor~~, ~~Synsbedrag~~, ~~Opmærksomhed~~, ~~Sanser, vi ikke har~~, ~~Hvorfor gør dyr sådan?~~ | A8, A9 |
-| **B7 Løkker, koder, køkken og værksted** (9) | Sikkert værksted °, Skære sikkert °, Stærkt papir °, Følge en opskrift °, Mærke materialer °, Flette og knytte °, Gentagelser, Hemmelige koder, Variable i kode | A4, A7, A10 |
+| **B7 Løkker, koder, køkken og værksted** (0) | ~~Sikkert værksted~~, ~~Skære sikkert~~, ~~Stærkt papir~~, ~~Følge en opskrift~~, ~~Mærke materialer~~, ~~Flette og knytte~~, ~~Gentagelser~~, ~~Hemmelige koder~~, ~~Variable i kode~~ | A4, A7, A10 |
 | **B8 Forstå en historie** (14) | Lytte efter, Sige hvorfor, Genfortælle, Påstand og belæg, Hvad føler personen?, Regne ud, hvad der ikke bliver sagt, Virkelig eller opdigtet °, Hvad vil personen?, Historiens problem, Læse med forståelse, Historiens form, Hvem fortæller?, Læse mellem linjerne, Synsvinkel | A11, A12 |
 | **B9 Bolde, balance og vand** (0) | ~~Kaste og gribe~~, ~~Løbe, hoppe og lande~~, ~~Balancere~~, ~~Drible~~, ~~Flyde eller synke~~, ~~Rulle, klatre og hænge~~, ~~Sparke og ramme~~, ~~Tryg i vand~~, ~~Aflevere i fart~~, ~~Svømme~~, ~~Finde det frie rum~~, ~~Taktik~~ | A3, A5 |
 | **B10 Billeder og lyd** (10) | Farver °, Hvad ser du? °, Klippe og sætte sammen °, Lyd er noget, der ryster °, Modellere °, Puls °, Streger °, Hvem spiller? °, Høj og dyb °, Kraftig og svag ° | - |
@@ -120,15 +120,15 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Geografi | 72 | 4 | 7 | 61 |
 | Historie | 73 | 4 | 0 | 69 |
 | Hjernen og sindet | 27 | 8 | 0 | 19 |
-| Håndværk og design | 30 | 0 | 4 | 26 |
+| Håndværk og design | 30 | 4 | 0 | 26 |
 | Idræt | 35 | 13 | 0 | 22 |
 | Kemi | 58 | 25 | 0 | 33 |
-| Madkundskab | 29 | 2 | 2 | 25 |
-| Matematik | 185 | 87 | 5 | 93 |
+| Madkundskab | 29 | 4 | 0 | 25 |
+| Matematik | 184 | 77 | 13 | 94 |
 | Musik | 35 | 0 | 5 | 30 |
 | Religion | 33 | 5 | 0 | 28 |
 | Samfund | 52 | 5 | 1 | 46 |
-| Teknologi | 60 | 9 | 3 | 48 |
+| Teknologi | 60 | 12 | 0 | 48 |
 | Tysk | 33 | 0 | 3 | 30 |
 
 ### Billedkunst
@@ -215,7 +215,6 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Håndværk og design
 
-- *Prøve materialer:* **Sikkert værksted**, **Stærkt papir**, **Mærke materialer**, **Flette og knytte**
 - *Grundteknikker:* Snitte, Sy i hånden, Måle to gange, Knob, Save, file og slibe, Væve
 - *Samle:* Metallers karakter, Symaskinen, Bøje og forme metal, Strikke og hækle, Søm, skruer og lim, Arbejdstegning, Mønster og pynt, Stærke former
 - *Designe:* Lave noget til en anden, Lodde, Reparere, Ting, der bevæger sig, Form og funktion, Samle uden søm, Snitmønster
@@ -238,7 +237,6 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Madkundskab
 
-- *I køkkenet:* **Skære sikkert**, **Følge en opskrift**
 - *Grundteknikker:* Fra jord til bord, Måle og veje i køkkenet, Smage til, Bage, Koge
 - *Teknik og forståelse:* Mad til fest, Næsen smager med, Hvad får dejen til at hæve?, Hvorfor bliver mad dårlig?, Kostrådene, Opskrift til mange, Jævne, Stege og brune
 - *Undersøge:* Verdens køkkener, Brug resterne, Mad og klima, Få olie og vand til at blive venner, Læse en vare, Hvorfor smager skorpen bedst?, Mad, der lever, Når ægget stivner
@@ -246,8 +244,8 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Matematik
 
-- *Regnearter:* Broerne i Königsberg, Cirklen, Omkreds, Fire farver er nok, Foldning, Gemte klodser, Tal på andre måder, Afrunding og overslag, Egen undersøgelse, Gennemsnit, Kaninernes tal, Magiske kvadrater, Median, typetal og variationsbredde, **Måle vinkler**, Og, eller, ikke, Trekanttal og kvadrattal, Flytninger, Polygoner, Mønstre, der dækker gulvet, Polyedre og cylindre
-- *Talområder og forhold:* Den korteste vej, Linjer i cirkler, Papiret med kun én side, Pascals trekant, Spil med to vindere, Der må være to ens, Kvadratrod, Kvartiler og boksplot, Primtal og faktorer, **Udfald og sandsynlighed**, Vinkler ved linjer, Areal af trekanter og firkanter, Kongruens, Linjer i trekanter, Plus og minus med brøker, Tricks med delelighed, Vinkelsum, De fem perfekte legemer, Hjørner, kanter og flader, Hyppighed og frekvens, **Omregne enheder**, Penge og budget, Pi og cirklens omkreds, Procentvis ændring, Præcise konstruktioner, Tegne rum på papir, Cirkeldiagram, Grupperede data, **Målestoksforhold**, Rente, Sammensatte enheder, Simulere chance, Stikprøver, Sumkurver, Teori mod forsøg
+- *Regnearter:* Broerne i Königsberg, Cirklen, Omkreds, Fire farver er nok, Foldning, Gemte klodser, **Plus og minus med store tal**, Tal på andre måder, Afrunding og overslag, Egen undersøgelse, **Gange og dele store tal**, Gennemsnit, Kaninernes tal, Magiske kvadrater, Median, typetal og variationsbredde, **Måle vinkler**, Og, eller, ikke, Trekanttal og kvadrattal, Flytninger, Polygoner, Mønstre, der dækker gulvet, Polyedre og cylindre
+- *Talområder og forhold:* Den korteste vej, **Brøker**, Linjer i cirkler, Papiret med kun én side, Pascals trekant, Spil med to vindere, **Decimaltal**, Der må være to ens, **Forlænge og forkorte**, Kvadratrod, Kvartiler og boksplot, Primtal og faktorer, **Udfald og sandsynlighed**, Vinkler ved linjer, Areal af trekanter og firkanter, **Gange og dele med brøker**, Kongruens, Linjer i trekanter, Plus og minus med brøker, **Procent**, **Regne med decimaltal**, Tricks med delelighed, Vinkelsum, Brøk, decimaltal og procent, De fem perfekte legemer, Hjørner, kanter og flader, Hyppighed og frekvens, **Omregne enheder**, Penge og budget, Pi og cirklens omkreds, Procentvis ændring, Præcise konstruktioner, Tegne rum på papir, Cirkeldiagram, Grupperede data, **Målestoksforhold**, Rente, Sammensatte enheder, Simulere chance, Stikprøver, Sumkurver, Teori mod forsøg
 - *Algebra og formler:* Gange ind i parenteser, Potensregler, Uligheder, Læg 1 til 100 sammen, Meget store og små tal, Sætte uden for parentes, Cirklens areal, Overfladeareal, Rumfang af prismer og cylindre, Rumfang af kegler, pyramider og kugler
 - *Sammenhænge:* Det gyldne snit, Fraktaler, Ligedannethed, Pythagoras, Afstand mellem punkter, Irrationelle og reelle tal, Omvendt proportionalitet, Længde-, areal- og rumfangsforhold, Sammenhæng mellem datasæt, To ligninger med to ubekendte, Kritisk blik på statistik
 - *Modeller:* Den fjerde dimension, **Sammensat sandsynlighed**, Kan spillet betale sig?, Trigonometri, Eksponentiel vækst, Parabler, Sandsynlighedsmodeller, Andengradsligninger, Hvor stejl er kurven lige her?, Renters rente, lån og opsparing
@@ -279,9 +277,8 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Teknologi
 
-- *Trin og regler:* **Hemmelige koder**
-- *De første programmer:* Tegne en algoritme, **Gentagelser**, Gode kodeord, Vand, varme og strøm til huset
-- *Styring:* Dele et problem op, Fra idé til færdig ting, Livets spil, Når noget sker, Sandt og falsk, Tal med 0 og 1, **Variable i kode**, Logiske porte, Sensorer, Bygge en robot, Tegne med gentagelser
+- *De første programmer:* Tegne en algoritme, Gode kodeord, Vand, varme og strøm til huset
+- *Styring:* Dele et problem op, Fra idé til færdig ting, Livets spil, Når noget sker, Sandt og falsk, Tal med 0 og 1, Logiske porte, Sensorer, Bygge en robot, Tegne med gentagelser
 - *Data og maskiner:* Hvem styrer din opmærksomhed?, Inde i computeren, Lave et spil, Lave sine egne kommandoer, Lister, Tal, tekst og sandt/falsk, Billeder, lyd og tekst som tal, En maskine, der lægger sammen, Se, hvordan andre bruger det, Verden som data, Noget, der kalder på sig selv, Simulere virkeligheden
 - *Netværk og design:* Internettet, Koder, der retter sig selv, Svindel og sikkerhed, Hvad kan en computer ikke?, Kode som tekst, Søge og sortere, Databaser, Hvor hurtig er en algoritme?, Kryptering, Styring, der retter sig selv, Gøre filer mindre, Knække en kode, Tegne til 3D-print
 - *Teknologi og samfund:* Opfindelser, der ændrede verden, Kvantecomputere, Opfindelser med følger, Forestille sig fremtiden, Hvem ved hvad om dig?, Maskiner, der lærer, AI, der skriver og tegner, Neurale netværk, Kode sammen med en AI, Skæve data
