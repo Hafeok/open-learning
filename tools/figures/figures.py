@@ -1,0 +1,273 @@
+"""Draws the figures of the modules with the colours and rules of the design system.
+
+    from figures import *
+    figure("lever-long", "En vippe med en lang og en kort arm",
+           line(80, 200, 620, 200), arrow(120, 90, 120, 190, A), label(120, 70, "let", A))
+
+Every shape is a string of svg, so shapes are put together with + and moved with group(). A figure is checked before
+it is written: see check(). Look at the result with sheet.py.
+"""
+
+import html
+import math
+import pathlib
+import re
+import subprocess
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+FOLDER = ROOT / "content" / "figures"
+
+INK, SOFT = "var(--ink)", "var(--ink-soft)"
+SURFACE, GROUND = "var(--surface)", "var(--ground)"
+# At most two parts in a figure. The text marks the same parts with {a:...} and {b:...}.
+A, A_TINT = "var(--part-a)", "var(--part-a-tint)"
+B, B_TINT = "var(--part-b)", "var(--part-b-tint)"
+NONE = "none"
+
+WIDTH, HEIGHT = 700, 320
+CARD_WIDTH, CARD_HEIGHT = 160, 104
+
+written = []
+
+
+def tint(colour):
+    """The fill that belongs to a line colour."""
+    return {A: A_TINT, B: B_TINT}.get(colour, SURFACE)
+
+
+def number(value):
+    return f"{round(value, 1):g}"
+
+
+# --- Shapes --------------------------------------------------------------------------------------
+
+
+def path(d, colour=INK, fill=NONE, width=4, dash=None):
+    dashes = f' stroke-dasharray="{dash}"' if dash else ""
+    return (f'<path d="{d}" fill="{fill}" stroke="{colour}" stroke-width="{number(width)}"{dashes}'
+            ' stroke-linejoin="round" stroke-linecap="round"/>')
+
+
+def line(x1, y1, x2, y2, colour=INK, width=4, dash=None):
+    return path(f"M{number(x1)} {number(y1)}L{number(x2)} {number(y2)}", colour, NONE, width, dash)
+
+
+def shape(points, colour=INK, fill=NONE, width=4, dash=None, closed=True):
+    """A polygon, or an open line through the points."""
+    d = "M" + "L".join(f"{number(x)} {number(y)}" for x, y in points)
+    return path(d + ("z" if closed else ""), colour, fill, width, dash)
+
+
+def polygon(sides, x, y, radius, colour=INK, fill=None, width=4, turn=0):
+    """A regular polygon around its middle, with a corner at the top."""
+    corners = [around(x, y, radius, turn + 360 * i / sides) for i in range(sides)]
+    return shape(corners, colour, tint(colour) if fill is None else fill, width)
+
+
+def circle(x, y, radius, colour=INK, fill=None, width=4):
+    return (f'<circle cx="{number(x)}" cy="{number(y)}" r="{number(radius)}" fill="{tint(colour) if fill is None else fill}"'
+            f' stroke="{colour}" stroke-width="{number(width)}"/>')
+
+
+def dot(x, y, radius=8, colour=INK):
+    return f'<circle cx="{number(x)}" cy="{number(y)}" r="{number(radius)}" fill="{colour}"/>'
+
+
+def ellipse(x, y, rx, ry, colour=INK, fill=None, width=4):
+    return (f'<ellipse cx="{number(x)}" cy="{number(y)}" rx="{number(rx)}" ry="{number(ry)}"'
+            f' fill="{tint(colour) if fill is None else fill}" stroke="{colour}" stroke-width="{number(width)}"/>')
+
+
+def rect(x, y, width, height, colour=INK, fill=None, stroke=4, corner=4, dash=None):
+    dashes = f' stroke-dasharray="{dash}"' if dash else ""
+    return (f'<rect x="{number(x)}" y="{number(y)}" width="{number(width)}" height="{number(height)}" rx="{number(corner)}"'
+            f' fill="{tint(colour) if fill is None else fill}" stroke="{colour}" stroke-width="{number(stroke)}"{dashes}/>')
+
+
+def text(x, y, words, colour=INK, size=28, anchor="middle"):
+    """Text on its baseline. Part b is underlined as in the explanation, so the colour never stands alone."""
+    under = ' text-decoration="underline"' if colour == B else ""
+    return (f'<text x="{number(x)}" y="{number(y)}" text-anchor="{anchor}" font-size="{number(size)}" font-weight="700"'
+            f' fill="{colour}"{under}>{html.escape(str(words), quote=False)}</text>')
+
+
+def label(x, y, words, colour=INK, to=None, size=26):
+    """A name beside its part, never in a list. With `to`, a thin line runs to the part."""
+    if to is None:
+        return text(x, y, words, colour, size)
+    left = x < to[0]
+    return line(x + (6 if left else -6), y - size * .32, *to, colour, 2.5) + text(x, y, words, colour, size, "end" if left else "start")
+
+
+def around(x, y, radius, degrees):
+    """The point at an angle on a circle. 0 is at the top, and the angle grows with the clock."""
+    a = math.radians(degrees)
+    return x + radius * math.sin(a), y - radius * math.cos(a)
+
+
+def _head(x, y, angle, size):
+    ends = [(x - size * math.cos(angle + s), y - size * math.sin(angle + s)) for s in (.55, -.55)]
+    return f"M{number(ends[0][0])} {number(ends[0][1])}L{number(x)} {number(y)}L{number(ends[1][0])} {number(ends[1][1])}"
+
+
+def arrow(x1, y1, x2, y2, colour=INK, width=5, head=None):
+    angle = math.atan2(y2 - y1, x2 - x1)
+    size = min(head or 7 + 1.6 * width, .6 * math.hypot(x2 - x1, y2 - y1))
+    return path(f"M{number(x1)} {number(y1)}L{number(x2)} {number(y2)}" + _head(x2, y2, angle, size), colour, NONE, width)
+
+
+def arc(x, y, radius, start, end, colour=INK, width=5, head=True, dash=None):
+    """A turn around a point, from one angle to another. It goes against the clock when end is less than start."""
+    (x1, y1), (x2, y2) = around(x, y, radius, start), around(x, y, radius, end)
+    way = 1 if end > start else -1
+    r = number(radius)
+    d = f"M{number(x1)} {number(y1)}A{r} {r} 0 {int(abs(end - start) > 180)} {int(way > 0)} {number(x2)} {number(y2)}"
+    size = 7 + 1.6 * width
+    if head:
+        # The chord of the last bit of the circle, so the head follows the curve.
+        bx, by = around(x, y, radius, end - way * math.degrees(size / radius) / 2)
+        d += _head(x2, y2, math.atan2(y2 - by, x2 - bx), size)
+    return path(d, colour, NONE, width, dash)
+
+
+def hop(x1, x2, y, height=44, colour=A, words=None, width=4):
+    """A jump from one place to another on a line, with what the jump is worth above it."""
+    middle, top = (x1 + x2) / 2, y - 2 * height
+    angle = math.atan2(2 * height, x2 - middle)
+    d = f"M{number(x1)} {number(y)}Q{number(middle)} {number(top)} {number(x2)} {number(y)}" + _head(x2, y, angle, 13)
+    return path(d, colour, NONE, width) + (text(middle, y - height - 12, words, colour, 26) if words else "")
+
+
+def group(body, x=0, y=0, scale=1, turn=0, middle=(0, 0), flip=None):
+    """Moves shapes, and then makes them larger, turns them around `middle`, or mirrors them inside the width `flip`."""
+    how = f"translate({number(x)} {number(y)})"
+    how += f" scale({scale:g})" if scale != 1 else ""
+    how += f" rotate({number(turn)} {number(middle[0])} {number(middle[1])})" if turn else ""
+    how += f" translate({number(flip)} 0) scale(-1 1)" if flip else ""
+    return f'<g transform="{how}">{body}</g>'
+
+
+def reuse(name, x=0, y=0, scale=1, part=None, **how):
+    """A drawing that is there already, such as "animal-cow". With `part` A or B it gets the colours of that part."""
+    body = re.sub(r"^<svg[^>]*>|</svg>$", "", (FOLDER / f"{name}.svg").read_text(encoding="utf-8").strip()).strip()
+    if part:
+        body = body.replace(INK, part).replace(SURFACE, tint(part))
+    return group(body, x, y, scale, **how)
+
+
+# --- What many figures are built of --------------------------------------------------------------
+
+
+def shown(value):
+    """A number as the texts write it: a comma, a real minus sign, and a point between the thousands from five digits on."""
+    if isinstance(value, str):
+        return value
+    whole, _, rest = f"{abs(value):.10g}".partition(".")
+    if len(whole) > 4:
+        whole = f"{int(whole):,}".replace(",", ".")
+    return ("−" if value < 0 else "") + whole + ("," + rest if rest else "")
+
+
+def number_line(x1, x2, y, low, high, step=1, marks=None, size=26, colour=INK):
+    """A line with ticks. Returns the drawing, and a function from a number to its x."""
+    def at(value):
+        return x1 + (x2 - x1) * (value - low) / (high - low)
+    body = line(x1 - 20, y, x2 + 20, y, colour)
+    for i in range(round((high - low) / step) + 1):
+        value = round(low + i * step, 10)
+        is_marked = marks is None or value in marks
+        reach = 14 if is_marked else 9
+        body += line(at(value), y - reach, at(value), y + reach, colour, 3)
+        body += text(at(value), y + 20 + size, shown(value), colour, size) if is_marked else ""
+    return body, at
+
+
+def boxes(values, x, y, width=70, gap=20, colours=None, height=54, size=30):
+    """Values in a row, and "?" as an empty box. Returns the drawing, and the middle of each box."""
+    body, middles = "", []
+    for i, value in enumerate(values):
+        colour, left = (colours or {}).get(i, INK), x + i * (width + gap)
+        middles.append(left + width / 2)
+        body += rect(left, y, width, height, colour, corner=6, dash="8 8" if value == "?" else None)
+        body += text(left + width / 2, y + height / 2 + size * .36, shown(value), colour, size)
+    return body, middles
+
+
+def table(columns, x, y, width=120, row=50, size=26, colours=None):
+    """Columns with a heading first. `width` is one number, or one for each column."""
+    widths = width if isinstance(width, list) else [width] * len(columns)
+    body = ""
+    for i, column in enumerate(columns):
+        colour, left = (colours or {}).get(i, INK), x + sum(widths[:i])
+        for j, value in enumerate(column):
+            fill = GROUND if j == 0 and colour == INK else tint(colour) if j == 0 else SURFACE
+            body += rect(left, y + j * row, widths[i], row, INK, fill, 2.5, 0)
+            body += text(left + widths[i] / 2, y + j * row + row / 2 + size * .36, shown(value), colour, size)
+    return body
+
+
+def steps(items, x=10, y=24, width=WIDTH - 20, colours=None, height=70, size=24, across=None):
+    """Boxes joined by arrows, in as many rows as it takes. "|" breaks a line."""
+    across = across or (3 if len(items) > 4 else len(items))
+    box = (width - (across - 1) * 46) / across
+    body = ""
+    for i, item in enumerate(items):
+        row, column = divmod(i, across)
+        left, top, colour = x + column * (box + 46), y + row * (height + 56), (colours or {}).get(i, INK)
+        lines = item.split("|")
+        body += rect(left, top, box, height, colour, corner=8)
+        body += "".join(text(left + box / 2, top + height / 2 + size * .36 + (k - (len(lines) - 1) / 2) * size * 1.1, t, colour, size)
+                        for k, t in enumerate(lines))
+        if i == len(items) - 1:
+            break
+        if column < across - 1:
+            body += arrow(left + box + 6, top + height / 2, left + box + 40, top + height / 2)
+        else:
+            turn = top + height + 27
+            body += path(f"M{number(left + box / 2)} {number(top + height + 4)}V{number(turn)}H{number(x + box / 2)}", INK, NONE, 5)
+            body += arrow(x + box / 2, turn, x + box / 2, top + height + 52)
+    return body
+
+
+# --- Writing a figure ----------------------------------------------------------------------------
+
+
+def figure(name, seen, *parts, width=WIDTH, height=HEIGHT, replace=False):
+    """Writes a figure for a step or a task. `seen` says what one sees, and never the answer."""
+    if not seen:
+        raise ValueError(f"{name}: say what the figure shows")
+    _write(name, f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(seen)}">', parts, replace)
+
+
+def card(name, *parts, replace=False):
+    """Writes a drawing for a card or beside a word. The name stands next to it, so it has no label."""
+    _write(name, f'<svg viewBox="0 0 {CARD_WIDTH} {CARD_HEIGHT}" aria-hidden="true">', parts, replace)
+
+
+def check(name, body):
+    """What a machine can see. The rules are F1 to F6 in 11-indholdsspecifikation.md."""
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
+        raise ValueError(f"{name}: a name is English, in small letters, with hyphens")
+    drawn = re.sub(r">[^<]*<", "><", body)
+    if found := re.search(r"#[0-9a-fA-F]{3,8}\b|rgb|hsl", drawn):
+        raise ValueError(f"{name}: {found[0]} is a fixed colour. Use the names in figures.py")
+    if "--hue-" in drawn and not name.startswith("colour-"):
+        raise ValueError(f"{name}: only a figure about colours, named colour-..., uses the hues")
+    if re.search(r"\b(nan|inf)\b", drawn):
+        raise ValueError(f"{name}: a coordinate is not a number")
+
+
+def _write(name, start, parts, replace):
+    body = "".join(parts)
+    check(name, body)
+    if name in written:
+        raise ValueError(f"{name}: drawn twice in the same script")
+    if not replace and _is_published(name):
+        raise ValueError(f"{name}: is on main already, and another module may use it. Say replace=True to draw it again")
+    written.append(name)
+    (FOLDER / f"{name}.svg").write_text(f"{start}\n{body}\n</svg>\n", encoding="utf-8", newline="\n")
+
+
+def _is_published(name):
+    found = subprocess.run(["git", "cat-file", "-e", f"origin/main:content/figures/{name}.svg"], cwd=ROOT, capture_output=True)
+    return found.returncode == 0
