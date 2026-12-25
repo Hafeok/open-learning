@@ -488,11 +488,11 @@ public class ContentTests
     {
         ShaclOptions options = new() { Extensions = [SparqlConstraints.Extension()] };
         ShapesLoad shapes = ShapesGraph.Load(
-            RdfGraph.Parse(ContentFiles.Read("shapes/fundament-shapes.ttl")).Source, GraphPattern.DefaultGraph, options);
+            new IndexedSource(RdfGraph.Parse(ContentFiles.Read("shapes/fundament-shapes.ttl")).Source), GraphPattern.DefaultGraph, options);
         Assert.True(shapes.Succeeded, string.Join('\n', shapes.Problems.Select(p => p.Message)));
 
         ValidationOutcome outcome = ShaclValidator.Validate(
-            shapes.Shapes!, RdfGraph.Parse(turtle).Source, GraphPattern.DefaultGraph, options);
+            shapes.Shapes!, new IndexedSource(RdfGraph.Parse(turtle).Source), GraphPattern.DefaultGraph, options);
         Assert.True(outcome.Succeeded, string.Join('\n', outcome.Problems.Select(p => p.Message)));
 
         return outcome.Report!.Results
