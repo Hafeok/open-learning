@@ -1,0 +1,146 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: a og b er regnet ud af de to målinger i et script, og begge målinger er sat ind igen.
+
+f:modul-to-maalinger a f:Module ;
+  f:teaches f:to-maalinger ;
+  f:question "Hvordan kan man finde det koldeste, der findes, uden at være der?"@da ;
+  f:steps (
+    [ f:figure "twopoint-candle" ;
+      f:text "Nogen tændte et lys, før du kom. Efter {a:2 timer} er det 17 centimeter højt. Efter {b:5 timer} er det 11. Hvor højt var det fra begyndelsen, og hvornår er det brændt ned? Du har kun to målinger."@da ]
+    [ f:figure "twopoint-steps" ;
+      f:text "Løs det først uden formel. Fra 2 til 5 timer er der {a:3 trin}, og der forsvandt 6 centimeter. Så hvert trin er 2 ned. Gå 2 trin baglæns fra 17: 19, og så 21. Lyset var 21 centimeter."@da ]
+    [ f:figure "twopoint-steps" ;
+      f:text "Og hvornår er det brændt ned? Gå frem fra 11: 9, 7, 5, 3, 1. Det er 5 trin mere, altså 10 timer. Så er der 1 centimeter tilbage, og det tager en halv time. Det virker, men det tager tid."@da ]
+    [ f:figure "twopoint-triangle" ;
+      f:text "Løs så det samme med en linje. De to målinger er to punkter: 2 og 17, og 5 og 11. Der er 3 hen og {a:6 ned}. Så a er minus 6 delt med 3, altså minus 2."@da ]
+    [ f:figure "twopoint-start" ;
+      f:text "b er højden ved 0 timer. Ved 2 timer er 2x lig med 4, og 17 plus 4 er 21. Så reglen er y er 21 minus 2x. Lyset er væk, når 2x er 21. Det er efter {b:10 og en halv time}, ligesom før."@da ]
+    [ f:figure "twopoint-both" ;
+      f:text "Hvad blev nemmere? Et tårn er 14 meter efter 3 dage og 29 meter efter 8 dage. Hvor højt er det efter 100 dage? {a:Skridt for skridt} skal du videre 92 gange. {b:Med en regel} skal du kun regne én gang."@da ]
+    [ f:figure "twopoint-tower" ;
+      f:text "5 dage gav 15 meter, så a er 3. 3 dage giver 9 meter, og der var 14. Så b er 5. Reglen er y er 3x plus 5, og 100 dage giver 305 meter."@da ]
+    [ f:figure "twopoint-row" ;
+      f:text "Hvorfor passer de to ting så godt sammen? En talfølge med ens trin er punkter på en ret linje. Trinet er a, og tallet før det første trin er b. Følgen kender kun {b:de hele skridt}. {a:Linjen} kender også alt imellem."@da ]
+    [ f:figure "twopoint-doubling" ;
+      f:text "Men det virker kun, når trinene er ens. Fordobler noget sig hver dag, går det {b:en helt anden vej}. Efter 0 og 1 dag kan du ikke se forskel. {a:Linjen} siger 6 efter 5 dage. Fordoblingen siger 32."@da ]
+    [ f:figure "twopoint-third" ;
+      f:text "Så mål en gang mere. Ligger den tredje måling på {a:linjen}, tror du mere på reglen. {b:Den her} ligger ikke. Så enten er en måling forkert, eller også er sammenhængen ikke en ret linje. To punkter kan aldrig sige dig, at de tager fejl."@da ]
+    [ f:figure "twopoint-error" ;
+      f:text "Ingen måling er helt præcis. Hver {b:streg} viser, hvor det rigtige tal kan ligge. Måler du to gange tæt på hinanden, kan {a:linjen} pege næsten hvorhen den vil. Måler du langt fra hinanden, ligger den næsten fast."@da ]
+    [ f:figure "twopoint-meet" ;
+      f:text "To regler kan også mødes. {a:Et tyndt lys} er 30 centimeter og brænder 3 ned i timen. {b:Et tykt} er 22 og brænder 1 ned. Det første er 8 højere, og forskellen bliver 2 mindre hver time. Efter 4 timer er de lige høje."@da ]
+    [ f:figure "twopoint-gas" ;
+      f:text "Nu til det store spørgsmål. Varm luft op i en beholder med et låg, der kan glide. Delene farer hurtigere rundt og skubber låget op. Ved 0 grader fylder luften 273 milliliter, og ved 100 grader fylder den 373. Så hver grad giver 1 mere."@da ;
+      f:sources (
+        [ f:claim "Når trykket er det samme, vokser en gas' volumen lineært med temperaturen."@da ; f:title "Charles' lov (Lex)" ; f:url <https://lex.dk/Charles'_lov> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "twopoint-gas" ;
+      f:text "Så er reglen: y er x plus 273. Er det ikke mærkeligt, at tallene er så lette? Nej, vi har selv valgt, hvor meget luft der er i beholderen. Om lidt prøver vi med andre mængder."@da ]
+    [ f:figure "twopoint-gas-back" ;
+      f:text "Gå nu baglæns ad {b:linjen}. Hver grad koldere giver 1 mindre, så ved minus 273 grader fylder luften 0. Er der en bund dér? Eller holder reglen bare op, ligesom da lyset var væk? Én linje kan ikke afgøre det."@da ]
+    [ f:figure "twopoint-gases" ;
+      f:text "Prøv med andre mængder og andre luftarter. Linjerne er ikke lige stejle. Men de peger alle på {b:det samme punkt}. Det er ikke et tilfælde. Punktet hører til kulden selv og ikke til luften."@da ;
+      f:sources (
+        [ f:claim "Målinger af tryk mod temperatur på tre gasser peger på det samme punkt. For en ideal gas gør volumen det også."@da ; f:title "Absolute zero (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Absolute_zero> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "twopoint-gases" ;
+      f:text "Hvorfor det samme punkt? Luft fylder, fordi delene farer rundt og skubber. Jo koldere det er, jo langsommere går det. Det gælder alle luftarter. Ved bunden er delene så stille, som de kan blive, og så er der ikke mere varme at tage væk."@da ;
+      f:sources (
+        [ f:claim "Ved det absolutte nulpunkt er der ikke mere varmebevægelse at tage væk."@da ; f:title "det absolutte nulpunkt (Lex)" ; f:url <https://lex.dk/det_absolutte_nulpunkt> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "twopoint-gas-back" ;
+      f:text "Punktet hedder det absolutte nulpunkt. Helt præcist er det 273,15 grader under nul. Koldere kan noget ikke blive. Man kan komme meget tæt på, men aldrig helt derned."@da ;
+      f:sources (
+        [ f:claim "Det absolutte nulpunkt er −273,15 °C, den lavest mulige temperatur."@da ; f:title "det absolutte nulpunkt (Lex)" ; f:url <https://lex.dk/det_absolutte_nulpunkt> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "twopoint-liquid" ;
+      f:text "Forsvinder luften så ved minus 273? Nej. Længe før, ved cirka {b:minus 194 grader}, bliver den flydende. Så passer reglen ikke mere. {a:Linjen} peger rigtigt, men luften følger den ikke helt derned."@da ;
+      f:sources (
+        [ f:claim "Flydende luft koger ved cirka −194 °C."@da ; f:title "Liquid air (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Liquid_air> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "twopoint-inside" ;
+      f:text "Hvornår må man stole på linjen? {a:Mellem} målingerne er det ret sikkert, når noget ændrer sig jævnt. {b:Udenfor} er det et gæt. Nogle gange finder man det absolutte nulpunkt. Andre gange får man et lys på minus 1 centimeter, som reglen sagde efter 11 timer."@da ]
+  ) ;
+  f:tasks (
+    f:to-maalinger-traeets-vaekst
+    f:to-maalinger-vandtanken-start
+    f:to-maalinger-vandtanken-tom
+    f:to-maalinger-to-maal-tre
+    f:to-maalinger-fra-nulpunktet
+    f:to-maalinger-linjen-tager-fejl
+    f:to-maalinger-hvilken-maaling
+    f:to-maalinger-hvem-er-foerst-tom
+    f:to-maalinger-hvor-moedes-de
+    f:to-maalinger-lav-din-egen
+    f:to-maalinger-byg-et-lys
+  ) .
+
+f:to-maalinger-traeets-vaekst a f:NumberTask ; f:exercises f:to-maalinger ;
+  f:prompt "Et træ var 6 meter for 2 år siden og er 10 meter nu. Det vokser lige meget hvert år. Hvor højt er det om 3 år?"@da ;
+  f:answer 16 ;
+  f:hint "Hvor meget voksede det på ét år?"@da ;
+  f:because "4 meter på 2 år er 2 om året. 10 plus 3 gange 2 er 16."@da .
+
+f:to-maalinger-vandtanken-start a f:NumberTask ; f:exercises f:to-maalinger ;
+  f:prompt "En tank bliver tømt lige hurtigt hele tiden. Efter 4 minutter er der 68 liter. Efter 9 minutter er der 48. Hvor meget var der fra begyndelsen?"@da ;
+  f:answer 84 ;
+  f:hint "Hvor mange liter løber der ud på ét minut?"@da ;
+  f:because "20 liter på 5 minutter er 4 i minuttet. 4 minutter før var der 16 mere, altså 84."@da .
+
+f:to-maalinger-vandtanken-tom a f:NumberTask ; f:exercises f:to-maalinger ;
+  f:prompt "En tank bliver tømt lige hurtigt hele tiden. Efter 4 minutter er der 68 liter. Efter 9 minutter er der 48. Efter hvor mange minutter er den tom?"@da ;
+  f:answer 21 ;
+  f:hint "Der er 48 liter tilbage efter 9 minutter. Hvor længe rækker de?"@da ;
+  f:because "48 delt med 4 er 12, og 9 plus 12 er 21."@da .
+
+f:to-maalinger-to-maal-tre a f:PointTask ; f:exercises f:to-maalinger ;
+  f:prompt "Efter 1 time er der 2 grader. Efter 3 timer er der minus 4. Det falder lige hurtigt. Sæt punkterne for 0, 2 og 4 timer."@da ;
+  f:points ( "0 5" "2 -1" "4 -7" ) ; f:across ( 0 6 1 ) ; f:up ( -7 5 1 ) ; f:given ( "1 2" "3 -4" ) ;
+  f:acrossName "timer"@da ; f:upName "grader"@da ;
+  f:hint "Hvor mange grader falder det på 2 timer? Og på 1?"@da ;
+  f:because "Det falder 6 grader på 2 timer, altså 3 i timen. Så der er 5, minus 1 og minus 7."@da .
+
+f:to-maalinger-fra-nulpunktet a f:NumberTask ; f:exercises f:to-maalinger ;
+  f:prompt "Luften i en beholder fylder 546 milliliter ved 0 grader. Linjen rammer 0 ved minus 273 grader, som alle de andre. Hvor mange milliliter fylder den ved 50 grader?"@da ;
+  f:answer 646 ;
+  f:hint "Nu har du to punkter. Hvor meget mere fylder den for hver grad?"@da ;
+  f:because "546 delt med 273 er 2 for hver grad. 50 grader giver 100 mere."@da .
+
+f:to-maalinger-linjen-tager-fejl a f:NumberTask ; f:exercises f:to-maalinger ;
+  f:prompt "Der er 3 åkander i en sø. Dagen efter er der 6. Antallet bliver fordoblet hver dag. En anden tror, det er en ret linje. Hvor mange for lidt siger linjen efter 4 dage?"@da ;
+  f:answer 33 ;
+  f:hint "Regn begge ud. Hvad siger linjen, og hvad siger fordoblingen?"@da ;
+  f:because "Fordoblingen giver 48. Linjen giver 3 plus 4 gange 3, altså 15. Der mangler 33."@da .
+
+f:to-maalinger-hvilken-maaling a f:NumberTask ; f:exercises f:to-maalinger ;
+  f:prompt "Fire målinger skulle ligge på en ret linje. x er 1, 2, 4 og 7. y er 9, 13, 20 og 33. Ét y er forkert. Hvad skulle det have været?"@da ;
+  f:answer 21 ;
+  f:hint "Hvad er trinet fra 1 til 2? Passer det med resten?"@da ;
+  f:because "Trinet er 4. Så er y 9, 13, 21 og 33."@da .
+
+f:to-maalinger-hvem-er-foerst-tom a f:OrderTask ; f:exercises f:to-maalinger ;
+  f:prompt "Fire tanke bliver tømt lige hurtigt hele tiden. Læg den, der først er tom, først."@da ;
+  f:order ( "20 liter, 5 i minuttet" "30 liter, 5 i minuttet" "16 liter, 2 i minuttet" "60 liter, 6 i minuttet" ) ;
+  f:hint "Hvor mange minutter rækker vandet i hver tank?"@da ;
+  f:because "De er tomme efter 4, 6, 8 og 10 minutter."@da .
+
+f:to-maalinger-hvor-moedes-de a f:NumberTask ; f:exercises f:to-maalinger ;
+  f:prompt "En plante er 5 centimeter og vokser 4 om ugen. En anden er 26 centimeter og vokser 1 om ugen. Efter hvor mange uger er de lige høje?"@da ;
+  f:answer 7 ;
+  f:hint "Hvor stor er forskellen, og hvor meget mindre bliver den hver uge?"@da ;
+  f:because "Forskellen er 21, og den bliver 3 mindre hver uge. 21 delt med 3 er 7."@da .
+
+f:to-maalinger-lav-din-egen a f:PointTask ; f:exercises f:to-maalinger ;
+  f:prompt "En ret linje går gennem de to punkter i figuren. Find selv en regel. Sæt så punkterne, hvor x er minus 2, og hvor x er 3."@da ;
+  f:points ( "-2 -5" "3 5" ) ; f:across ( -4 5 1 ) ; f:up ( -6 6 1 ) ; f:given ( "-1 -3" "1 1" ) ;
+  f:acrossName "x"@da ; f:upName "y"@da ;
+  f:hint "Find a, og find b. Så kan du regne ud, hvad y er for begge x."@da ;
+  f:because "Fra minus 1 til 1 er der 2 hen og 4 op, så a er 2. Ved x lig med 0 er y minus 1. Reglen er 2x minus 1."@da .
+
+f:to-maalinger-byg-et-lys a f:NumberTask ; f:exercises f:to-maalinger ;
+  f:prompt "Du skal lave et lys, der er 14 centimeter efter 3 timer og helt væk efter 10 timer. Det brænder lige hurtigt hele tiden. Hvor højt skal det være fra begyndelsen?"@da ;
+  f:answer 20 ;
+  f:hint "De sidste 14 centimeter skal brænde på 7 timer."@da ;
+  f:because "14 delt med 7 er 2 i timen. 10 timer gange 2 er 20 centimeter."@da .
