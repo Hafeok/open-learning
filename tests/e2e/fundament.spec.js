@@ -302,6 +302,15 @@ test('a mirror follows what the child does, and the child makes the image alone 
     await page.getByRole('button', { name: 'Visk ud' }).click();
     await expect(page.getByRole('button', { name: 'Visk ud' })).toBeDisabled();
 
+    // Paper hides its word from the mirror until the child turns it. Clear plastic shows it on both sides.
+    await page.getByRole('button', { name: 'Næste' }).click();
+    await expect(page.getByRole('img', { name: 'I spejlet ses arkets tomme bagside' })).toBeVisible();
+    await page.getByRole('button', { name: 'Vend arket' }).click();
+    await expect(page.getByRole('img', { name: 'Ordet bil vender ind mod spejlet' })).toBeVisible();
+    await page.getByRole('button', { name: 'Gennemsigtig plast' }).click();
+    await page.getByRole('textbox', { name: 'Skriv et ord' }).fill('TUT');
+    await expect(page.getByRole('img', { name: 'Ordet TUT står spejlvendt både på plasten og i spejlet' })).toBeVisible();
+
     // In a task the figure stays as it is. A copy is wrong, and it stays, so it can be put right.
     await page.getByRole('button', { name: 'Prøv selv' }).click();
     await expect(figureCell(1, 1)).toHaveCount(0);

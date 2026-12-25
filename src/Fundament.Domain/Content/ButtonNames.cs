@@ -14,6 +14,7 @@ public static class ButtonNames
         "Gå i gang", "Gå til forsiden", "Se hvordan", "Til opgaven", "Næste", "Tilbage", "Prøv selv", "Tal", "Figur",
         "Svar", "En anden opgave", "Næste opgave", "Prøv igen", "Se, hvad du har bygget", "En opgave til",
         "Færre spejlbilleder", "Flere spejlbilleder", "Se det ægte stykke", "Drej", "Stop", "Nyt glas", "Visk ud",
+        "Vend arket", "Papir", "Gennemsigtig plast",
     ];
 
     /// <summary>The animals a child can choose for their own door, by the name of the drawing.</summary>

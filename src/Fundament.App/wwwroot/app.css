@@ -321,6 +321,30 @@ button.app-pixel:not(:disabled):hover{background:#ffffff26}
 .app-kaleidoscope-door i{display:block;width:72px;height:72px;border-radius:50%;border:3px solid var(--ink);
   background:radial-gradient(circle,#fff 0 7%,#fff0 8%),repeating-conic-gradient(#ffffff59 0 15deg,#fff0 0 30deg),repeating-radial-gradient(circle,#ff7a1f 0 7px,#c2305c 0 13px,#7a2bd6 0 20px,#1b5fe0 0 27px,#0fb5a8 0 34px)}
 
+/* A word before a mirror. All lengths are in em, so the room keeps its proportions on every screen. */
+.app-wordmirror{--target:60px;container-type:inline-size;width:100%;border-radius:var(--radius-soft);overflow:hidden;background:#0d0716;color:#fff}
+.app-wordscene{--depth:9em;--slot:min(3.3em,calc(15em/var(--count)));--turning:.9s cubic-bezier(.45,0,.55,1);font-size:min(3.6cqw,calc((var(--screen) - 400px)/23),20px);height:23em;display:grid;place-items:center;perspective:52em;perspective-origin:50% 40%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#4a3468,#0d0716 75%)}
+.app-room{position:relative;width:24em;height:9em;margin-top:3em;transform-style:preserve-3d;transform:rotateX(-27deg)}
+.app-room>*{position:absolute}
+.app-wordglass{inset:-6.5em 0 -1em;border:.35em solid #dfe9f5;border-radius:.5em;background:linear-gradient(115deg,#9cc4ee38 20%,#ffffff57 34%,#9cc4ee2b 46%,#9cc4ee38 70%,#ffffff40 78%,#9cc4ee2b);box-shadow:0 0 2.5em #9cc4ee73,inset 0 0 2em #cfe6ff4d}
+.app-sheet{inset:1.6em 4em;display:grid;place-items:center;border-radius:.4em;background:#fffaf0;box-shadow:0 0 1.2em #0006;transition:transform var(--turning),background-color .3s}
+.app-sheet.is-sheet{transform:translateZ(var(--depth))}
+.is-turned .app-sheet.is-sheet{transform:translateZ(var(--depth)) rotateY(180deg)}
+.app-sheet.is-image{filter:brightness(.88);transform:translateZ(calc(-1*var(--depth)))}
+.is-turned .app-sheet.is-image{transform:translateZ(calc(-1*var(--depth))) rotateY(-180deg)}
+.is-clear .app-sheet{background:#bfe9ff3d;box-shadow:inset 0 0 0 .12em #e6f7ffb3}
+/* Paper shows its word on one side only. It comes and goes when the sheet is seen from the edge. */
+.app-inkletters{display:flex;opacity:1;transition:opacity 0s .45s}
+.app-inkletters b{text-align:center;font:700 calc(var(--slot)*1.2)/1 var(--font-read);width:calc(1em/1.2);color:hsl(var(--hue) 85% 36%)}
+.is-clear .app-inkletters b{color:hsl(var(--hue) 95% 72%);text-shadow:0 0 .2em #0008}
+.is-image .app-inkletters,.is-turned .is-sheet .app-inkletters{opacity:0}
+.is-turned .is-image .app-inkletters,.is-clear .app-sheet .app-inkletters{opacity:1}
+.app-beam{left:calc(50% + (var(--at) - (var(--count) - 1)/2)*var(--slot) - .09em);bottom:calc(1.6em - var(--depth));width:.18em;height:calc(2*var(--depth));transform:rotateX(90deg);background:repeating-linear-gradient(hsl(var(--hue) 95% 68%) 0 .55em,#fff0 .55em 1em)}
+.app-wordmirror input{width:9.5em;min-width:0;height:var(--target);padding:0 var(--space-2);border:3px solid #a99bc0;border-radius:var(--radius-soft);background:#fffaf0;color:var(--ink);font-weight:700}
+@media(prefers-reduced-motion:no-preference){.app-beam{animation:app-beam .4s .85s both}}
+@keyframes app-beam{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.app-sheet,.app-inkletters{transition:none}}
+
 /* The elements. A phase is a shape before it is a colour: a full block, liquid at the bottom, loose dots. */
 .app-element{display:grid;place-items:center;width:100%;height:100%;border:2px solid var(--ink);border-radius:var(--radius-block);background:var(--surface);color:var(--ink);font-weight:700}
 .app-element.is-solid{background:var(--bedrock);color:var(--on-bedrock)}

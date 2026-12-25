@@ -1,0 +1,77 @@
+@using System.Globalization
+
+@* One flat mirror, seen a little from above. The image is the sheet itself with only front and back changed, so it is
+   always true: nothing here turns the letters around. Each letter has its own colour and a line straight to its partner. *@
+<div class="app-wordmirror">
+    <div class="app-wordscene @(isTurned ? "is-turned" : "") @(isClear ? "is-clear" : "")" role="img" aria-label="@Description" style="--count:@letters.Count">
+        <div class="app-room">
+            <div class="app-wordglass"></div>
+            @Sheet("is-image")
+            @for (int i = 0; i < letters.Count; i++)
+            {
+                <i @key="(isTurned, i)" class="app-beam" style="--at:@i;--hue:@Hue(isTurned ? letters.Count - 1 - i : i)"></i>
+            }
+            @Sheet("is-sheet")
+        </div>
+    </div>
+    <div class="app-kaleidoscope-bar label">
+        <input class="read-medium" maxlength="@WordSheet.MaxLength" value="@word" aria-label="Skriv et ord" autocomplete="off" autocapitalize="off" spellcheck="false" @oninput="Write" />
+        <div class="f-row">
+            <ActionButton Icon="turn" Name="Vend arket" aria-pressed="@(isTurned ? "true" : "false")" OnClick="() => isTurned = !isTurned" />
+            <div class="f-switch" role="group" aria-label="Arket er af">
+                <ActionButton Icon="paper" Name="Papir" aria-pressed="@(isClear ? "false" : "true")" OnClick="() => isClear = false" />
+                <ActionButton Icon="clear" Name="Gennemsigtig plast" aria-pressed="@(isClear ? "true" : "false")" OnClick="() => isClear = true" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string word = "";
+    private bool isTurned;
+    private bool isClear;
+    private IReadOnlyList<string> letters = [];
+
+    [Parameter, EditorRequired] public WordSheet Begin { get; set; } = null!;
+
+    private string Description => (isTurned, isClear) switch
+    {
+        (false, false) => $"Ordet {word} vender ud mod dig. I spejlet ses arkets tomme bagside",
+        (true, false) => $"Ordet {word} vender ind mod spejlet. I spejlet står det spejlvendt",
+        (false, true) => $"Ordet {word} kan læses både på plasten og i spejlet",
+        (true, true) => $"Ordet {word} står spejlvendt både på plasten og i spejlet",
+    };
+
+    protected override void OnInitialized()
+    {
+        isClear = Begin.IsClear;
+        Write(new ChangeEventArgs { Value = Begin.Word });
+    }
+
+    // The word is only on the screen. It can be a name, so it is never kept.
+    private void Write(ChangeEventArgs e)
+    {
+        word = e.Value?.ToString() ?? "";
+        TextElementEnumerator elements = StringInfo.GetTextElementEnumerator(word);
+        List<string> read = [];
+        while (elements.MoveNext())
+        {
+            read.Add(elements.GetTextElement());
+        }
+
+        letters = read;
+    }
+
+    private RenderFragment Sheet(string css) =>
+        @<div class="app-sheet @css">
+            <div class="app-inkletters">
+                @for (int i = 0; i < letters.Count; i++)
+                {
+                    <b style="--hue:@Hue(i)">@letters[i]</b>
+                }
+            </div>
+        </div>;
+
+    // Neighbours are far apart on the colour wheel.
+    private static int Hue(int letter) => (25 + letter * 150) % 360;
+}
