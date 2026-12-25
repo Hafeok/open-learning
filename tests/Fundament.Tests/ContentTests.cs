@@ -17,10 +17,10 @@ public class ContentTests
     private static readonly string[] TaskTypes =
     [
         "BuildWordTask", "SplitWordTask", "NumberTask", "GridTask", "LineTask", "OrderTask", "GearTask", "MirrorTask",
-        "SortTask", "MatchWordsTask", "FillSentencesTask", "CalculationTemplate",
+        "SortTask", "MatchWordsTask", "FillSentencesTask", "EvidenceTask", "CalculationTemplate",
     ];
 
-    private static readonly string[] DescribedTypes = [.. TaskTypes, "Concept", "Module", "Card", "Dream"];
+    private static readonly string[] DescribedTypes = [.. TaskTypes, "Concept", "Module", "Card", "Passage", "Dream"];
 
     /// <summary>Enough to show that a rule catches a mistake, and much faster to check than everything.</summary>
     private static readonly string Mathematics = ContentFiles.Read("curriculum/matematik.ttl");
@@ -236,6 +236,32 @@ public class ContentTests
             Assert.Equal(t.Tiles.Count, t.Tiles.Distinct().Count());
             Assert.NotEqual(t.Sentences.Select(s => s.Word), t.Tiles.Where(w => !t.Distractors.Contains(w)));
         });
+
+    [Fact]
+    public void Evidence_stands_in_its_text_and_is_not_given_away() =>
+        Assert.All(ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<EvidenceTask>(), t =>
+        {
+            Assert.True(t.IsPossible, t.Id);
+            Assert.All(t.Evidence, line => Assert.DoesNotContain(line.TrimEnd('.', '!', '?'), t.Hint, StringComparison.OrdinalIgnoreCase));
+        });
+
+    [Fact]
+    public void Every_text_to_point_in_is_used() =>
+        Assert.Empty(ContentGraph.SubjectsOfType("Passage").Select(p => p.LocalName())
+            .Except(ContentGraph.SubjectsOfType("EvidenceTask").SelectMany(t => ContentGraph.Objects(t, "passage")).Select(p => p.LocalName())));
+
+    [Fact]
+    public void A_text_that_is_too_short_or_has_no_evidence_is_refused()
+    {
+        List<string> violations = Violations("""
+            @prefix f: <https://example.org/fundament#> .
+            f:tekst a f:Passage ; f:lines ( "En."@da "To."@da ) ; f:titel "x" .
+            f:opgave a f:EvidenceTask ; f:passage f:tekst ; f:evidence () .
+            """);
+        Assert.Contains(violations, m => m.Contains("6 til 12"));
+        Assert.Contains(violations, m => m.Contains("titel"));
+        Assert.Contains(violations, m => m.Contains("1 til 3 linjer"));
+    }
 
     [Fact]
     public void A_card_belongs_to_one_group() =>

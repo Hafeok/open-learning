@@ -153,7 +153,7 @@ Rammen kræver 5 rigtige og et kontrolleret facit. Det kan bruges til mere, end 
 |---|---|---|
 | Regel | *Hvad er en hushund?* | Reglen i skabelonen, plus en liste med afprøvede ord |
 | Aftale | *Hvilket bogstav mangler: _jul?* | Slås op i Retskrivningsordbogen |
-| Belæg | *Peg på den sætning, der viser, at det har regnet* | Redaktøren godkender hvert facit. Flere steder kan være rigtige |
+| Belæg | *Peg på den sætning, der viser, at det har regnet* | Redaktøren godkender hvert facit. Viser flere linjer det, beder opgaven om dem alle (`EvidenceTask`) |
 | Skabelse | Ingen. Kun rammer kan tjekkes: *Er der punktum?* | - |
 
 - Spørg om **sporet**, ikke om meningen. *Hvad betyder digtet?* har ikke et facit. *Hvilken linje taler imod, at Bo venter en gæst?* har.

@@ -358,3 +358,44 @@ public sealed record FillSentencesTask(
     public IReadOnlyList<string>? Read(string? answer) =>
         FindTiles(answer, Tiles, Sentences.Count, (index, word) => Sentences[index].With(word), " ");
 }
+
+/// <summary>A text to point in. Several tasks can ask about the same one.</summary>
+/// <param name="ReadAlone">Reading is what the task is about, so the lines are never read aloud.</param>
+public sealed record Passage(IReadOnlyList<string> Lines, bool ReadAlone = false);
+
+/// <summary>
+/// Point at the lines in a text that show the answer. What a text means cannot be worked out by a machine, but which
+/// line says it can be judged.
+/// </summary>
+/// <param name="Evidence">The lines to point at, word for word as they stand in the passage.</param>
+public sealed record EvidenceTask(
+    string Id, string ConceptId, string Prompt, string Hint, string Because, Passage Passage, IReadOnlyList<string> Evidence)
+    : LearningTask(Id, ConceptId, Prompt, Hint, Because)
+{
+    /// <summary>With fewer lines the child could guess, and with more the text is too long for the screen.</summary>
+    public const int MinLines = 6;
+    public const int MaxLines = 12;
+    public const int MaxEvidence = 3;
+
+    /// <summary>Whether no two lines are the same, and the evidence stands in the text.</summary>
+    public bool IsPossible =>
+        Passage.Lines.Count is >= MinLines and <= MaxLines && Passage.Lines.Distinct().Count() == Passage.Lines.Count
+        && Evidence.Count is >= 1 and <= MaxEvidence && Evidence.Distinct().Count() == Evidence.Count
+        && Evidence.All(Passage.Lines.Contains);
+
+    public override bool IsCorrect(string answer) => answer == Format(Evidence);
+
+    public override bool CanShow(string answer) => Read(answer) is not null;
+
+    /// <summary>The lines as the log keeps them: in the order of the text, whatever order they were pointed at.</summary>
+    public string Format(IEnumerable<string> lines) =>
+        string.Join(Separator, Passage.Lines.Where(lines.ToHashSet().Contains));
+
+    /// <summary>The lines of an answer, or null when it is not an answer to this task.</summary>
+    public IReadOnlyList<string>? Read(string? answer) =>
+        FindTiles(answer, Passage.Lines, Evidence.Count, (_, line) => line, Separator) is { } lines && Format(lines) == answer
+            ? lines
+            : null;
+
+    private const string Separator = " / ";
+}

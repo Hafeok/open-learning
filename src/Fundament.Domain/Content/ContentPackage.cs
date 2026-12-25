@@ -29,7 +29,8 @@ public sealed class ContentPackage
         .SelectMany(m => m.Steps.Select(s => s.Text)
             .Prepend(m.Question)
             .Concat(m.Tasks.SelectMany(t => new[] { t.Prompt, t.WhenCorrect, t.WhenWrong }))
-            .Concat(m.Tasks.OfType<FillSentencesTask>().SelectMany(t => t.Sentences.Select(s => s.Whole))))
+            .Concat(m.Tasks.OfType<FillSentencesTask>().SelectMany(t => t.Sentences.Select(s => s.Whole)))
+            .Concat(m.Tasks.OfType<EvidenceTask>().Where(t => !t.Passage.ReadAlone).SelectMany(t => t.Passage.Lines)))
         .Select(MarkedText.Plain)
         .Distinct();
 
@@ -153,11 +154,16 @@ public sealed class ContentPackage
                         graph.RequiredText(s, "text"), graph.RequiredText(s, "word"), graph.RequiredText(s, "figure")))
                     .ToList(),
                 Texts("distractors")),
+            "EvidenceTask" => new EvidenceTask(
+                id, concept, prompt, hint, because, ReadPassage(graph.Objects(task, "passage").First()), Texts("evidence")),
             _ => throw new FormatException($"Unknown task type {type}"),
         };
         return read with { Figure = graph.Text(task, "figure") };
 
         List<string> Texts(string localName) => graph.List(task, localName).Select(t => t.Value()).ToList();
+
+        Passage ReadPassage(RdfTerm passage) => new(
+            graph.List(passage, "lines").Select(l => l.Value()).ToList(), graph.Text(passage, "readAlone") == "true");
 
         SortGroup ReadGroup(RdfTerm group) => new(
             graph.RequiredText(group, "label"),
