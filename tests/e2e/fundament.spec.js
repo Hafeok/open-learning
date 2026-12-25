@@ -20,6 +20,7 @@ const sizes = await readFile(new URL('./sizes.ttl', import.meta.url), 'utf8');
 const match = await readFile(new URL('./match.ttl', import.meta.url), 'utf8');
 const line = await readFile(new URL('./line.ttl', import.meta.url), 'utf8');
 const fill = await readFile(new URL('./fill.ttl', import.meta.url), 'utf8');
+const evidence = await readFile(new URL('./evidence.ttl', import.meta.url), 'utf8');
 const mirror = await readFile(new URL('./mirror.ttl', import.meta.url), 'utf8');
 const dream = await readFile(new URL('./dream.ttl', import.meta.url), 'utf8');
 const attempts = await readFile(new URL('./try.ttl', import.meta.url), 'utf8');
@@ -598,6 +599,51 @@ test('a word goes into the gap of each sentence @touch', async ({ page, context,
     await place(page, 'jeg', 3);
     await answer(page);
     await expect(page.getByRole('status')).toContainText('Ja. Fordi s1.');
+});
+
+test('the child points at the lines that show the answer @touch', async ({ page, context, isMobile }) => {
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('modules/evidence.ttl', evidence), hashed('figures/test.svg', figure));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'evidence', files } }));
+    await context.route('**/content/modules/evidence.ttl', route => route.fulfill({ body: evidence }));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: evidence')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page);
+    await openConcept(page, 'Sprog', /^Testbelæg/);
+    await page.getByRole('link', { name: 'Gå i gang' }).click();
+    await page.getByRole('button', { name: 'Til opgaven' }).click();
+    const line = name => page.getByRole('button', { name });
+    const send = page.getByRole('button', { name: 'Svar' });
+    if (isMobile) {
+        await expectAllOnScreen(page);
+    }
+
+    // One line to find: pointing at another moves the mark, and pointing again takes it away.
+    await line(/^Hunden/).click();
+    await line(/^Klokken/).click();
+    await expect(line(/^Hunden/)).toHaveAttribute('aria-pressed', 'false');
+    await line(/^Klokken/).click();
+    await expect(send).toHaveAttribute('aria-disabled', 'true');
+    await line(/^Klokken/).click();
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ikke endnu. Vink e1.');
+    await page.getByRole('button', { name: 'Prøv igen' }).click();
+    await expect(line(/^Klokken/)).toHaveAttribute('aria-pressed', 'true');
+    await line(/^Han tog to boller/).click();
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi e1.');
+    await next(page);
+
+    // Two lines to find, in any order.
+    await line(/^Den slikkede/).click();
+    await expect(send).toHaveAttribute('aria-disabled', 'true');
+    await expect(page.getByText('1 af 2 linjer')).toBeVisible();
+    await line(/^Klokken/).click();
+    await line(/^Han rystede/).click();
+    await expect(line(/^Klokken/)).toHaveAttribute('aria-pressed', 'false');
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi e2.');
 });
 
 test('cards are sorted into boxes by tapping and dragging @touch', async ({ page, isMobile }) => {

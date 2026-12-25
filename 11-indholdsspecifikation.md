@@ -64,6 +64,7 @@ flowchart TD
 | D3 | En forenkling er sand. Er den kun næsten sand, siger teksten det | Læs |
 | D4 | Dybden ligger i flere trin og flere opgaver, ikke i lange sætninger eller tætte skærme | Læs |
 | D5 | Opgaverne prøver også dybden, ikke kun den første idé | Læs |
+| D6 | Hvert *hvorfor*, et nysgerrigt barn vil stille til forklaringen, har et svar i modulet eller i fundamentet under det. Har det ikke, mangler der et trin, et krav eller et emne. Er svaret en aftale, ukendt eller høj matematik, siger teksten det | Læs, med læreren |
 
 Matematik på et højt niveau er matematik, der selv kræver en lang vej i grafen, fx ligninger med flere ubekendte eller differentialregning i et emne om fart. Plus, gange og et forhold er det ikke. Mindstealderen på tunge emner (E8) gælder stadig.
 
@@ -164,7 +165,7 @@ stateDiagram-v2
   Emne --> Klar: alt under det har modul (E7)
   Klar --> Udkast: forklaring, opgaver, figurer, facit
   Udkast --> Grøn: dotnet test
-  Grøn --> Læst: tjeklisten nederst
+  Grøn --> Læst: læreren og tjeklisten nederst
   Læst --> PR: kun indhold
   PR --> Main: redaktøren merger, og det er godkendelsen
   Grøn --> Udkast: noget skal rettes
@@ -289,6 +290,7 @@ flowchart TD
   R -->|Ja| MW[MatchWordsTask]
   R -->|Nej| FS[FillSentencesTask]
   Q -->|At barnet kan stave eller dele ord| BW[BuildWordTask, SplitWordTask]
+  Q -->|Hvor i en tekst det står| EV[EvidenceTask]
   Q -->|En form eller bevægelse| SP[GridTask, MirrorTask, GearTask]
   Q -->|Noget, barnet selv laver, uden facit| TT[TryTask]
 ```
@@ -305,6 +307,7 @@ flowchart TD
 | `FillSentencesTask` | Lægger et ord i hullet i hver sætning | `sentences` med `text` (hullet er `_`), `word` og `figure`, `distractors` | Mindst 3 sætninger og 2 for meget | `Det er en ko. …` |
 | `BuildWordTask` | Bygger et ord af brikker | `word`, `parts`, `distractors` | Delene giver ordet, mindst 1 for meget | `hus+båd` |
 | `SplitWordTask` | Deler et ord | `word`, `parts` | Præcis 2 dele | `brand+bil` |
+| `EvidenceTask` | Peger på de linjer i en tekst, der viser svaret | `passage`: teksten. `evidence`: linjerne, ordret som i teksten | Teksten har 6 til 12 forskellige linjer. Belægget er 1 til 3 af dem | `Bo rystede paraplyen.` |
 | `GridTask` | Fylder lige lange rækker | `cells` | 2 til 24, højst 4 rækker med 6 | `3 · 4` |
 | `MirrorTask` | Fylder den anden side af et spejl | `cells`: række for række, `#` er fyldt. `side`: `right`, `left`, `down`, `up` | Højst 4 ud fra spejlet og 6 langs det. Figuren er ikke sit eget spejlbillede | `..#/###/#.#` |
 | `GearTask` | Forudsiger, hvilken vej hjulene drejer | `teeth`: antal tænder på hvert hjul | Mindst 5 hjul med 6 til 24 tænder | `mod uret, …` |
@@ -325,6 +328,30 @@ f:streger-glad-og-sur a f:TryTask ; f:exercises f:streger ;
 Opgaven kan gøres igen, og det tæller som et nyt forsøg. Derfor skal hver opgave være værd at gøre to gange.
 
 Et kort i `SortTask` er en `Card` med `label`, `figure` og `source`. Kilden er en adresse, for hvad noget *er*, kan ikke regnes ud.
+
+En tekst, man peger i, er en `Passage` med `lines` og evt. `readAlone`. Flere opgaver kan spørge til den samme tekst. Hver linje har en knap, der læser den op. Med `readAlone true` er knappen væk, og det bruges kun, når opgaven er at læse selv.
+
+```turtle
+f:tekst-bo-kommer-hjem a f:Passage ; f:lines (
+    "Bo åbnede døren."@da
+    "Han rystede sin paraply på måtten."@da
+    # fire linjer mere
+  ) .
+f:regne-det-ud-vejret a f:EvidenceTask ; f:exercises f:regne-det-ud ;
+  f:prompt "Hvordan er vejret udenfor? Peg på den linje, der viser det."@da ;
+  f:passage f:tekst-bo-kommer-hjem ; f:evidence ( "Han rystede sin paraply på måtten."@da ) ;
+  f:hint "Led efter en ting, man kun bruger i en slags vejr."@da ;
+  f:because "Man ryster en paraply, når den er våd. Så det regner."@da .
+```
+
+| # | Regel | Kontrol |
+|---|---|---|
+| B1 | Prøv hver af de andre linjer som svar. Kan én af dem også vise det, så ret teksten eller spørgsmålet (O6) | Læs |
+| B2 | Er der mere end én linje at finde, siger `prompt` hvor mange | Læs |
+| B3 | Vinket gengiver ikke linjen | Test |
+| B4 | En linje er en hel sætning eller et vers, og den kan forstås, når den bliver læst op alene | Læs |
+| B5 | Teksten er skrevet til opgaven eller fri at bruge. Er den hentet, står kilden i en kommentar | Læs |
+| B6 | Hver tekst bruges af mindst én opgave | Test |
 
 | # | Regel | Kontrol |
 |---|---|---|
@@ -388,6 +415,7 @@ Et forkert facit er værre end ingen opgave. Hvordan det kontrolleres, afhænger
 | Talt på en figur | Et script tæller i svg-filen | *Hvor mange hjul drejer med uret?* |
 | Et faktum | En kilde, man kan åbne. Læs den, og skriv adressen i `source` eller i kommentaren | *En flagermus er et pattedyr* |
 | Der er intet facit | Skriv det i kommentaren, og hvorfor emnet ikke har noget. Kontrollér de fakta, der står i forklaringen, som alle andre | *Skriv en historie om en drage* |
+| Belæg i en tekst | Hver linje i teksten prøves som svar (B1) | *Hvilken linje viser, at det regner?* |
 | En sprogregel eller aftale | Slås op i en ordbog. Hvert ord prøves i hvert hul | *Lad os _ ud* |
 
 Er kilderne uenige, så vælg et andet eksempel, eller sig i teksten, at forskerne er uenige.
@@ -409,7 +437,7 @@ dotnet run --project src/Fundament.App                  # løs hver opgave, ogs�
 **Tjeklisten.** Alt, der er mærket *Læs*, samlet i den rækkefølge, det er lettest at se:
 
 0. Hvad vil man bruge emnet til i et af målene? Mangler linjen, så skriv den. (R3-R5, R9)
-1. Hvad ville et barn, der vil vide alt, spørge om bagefter? Kan det besvares uden høj matematik, mangler det i modulet. (D1-D3, D5)
+1. Hvad ville et barn, der vil vide alt, spørge om bagefter? Kan det besvares uden høj matematik, mangler det i modulet. (D1-D3, D5, D6)
 2. Læs forklaringen højt. Svarer den på spørgsmålet, og bruger den noget, der hverken er forklaret eller i fundamentet? (M2, M5, T2-T5)
 3. Løs alle opgaver i app'en. Findes der et svar til, som også er rigtigt? (O6)
 4. Svar forkert på dem alle. Hjælper vinket uden at give svaret? (O3)
@@ -418,14 +446,24 @@ dotnet run --project src/Fundament.App                  # løs hver opgave, ogs�
 7. Er målet det, opgaverne faktisk prøver? (E2, M6)
 8. Hvad kan barnet nu, som barnet ikke kunne med delene hver for sig? Findes der en kobling, der viser det? (M9, K2-K6)
 
-Skriv i PR'en, hvad modulet lærer fra sig, hvad det står på, hvordan facit er kontrolleret, og hvad der ikke er prøvet.
+**Læreren.** Kør altid agenten `laerer` på hvert nyt eller ændret modul, før PR'en vises til redaktøren (beslutning 69).
+
+| Læreren finder | Så gør du |
+|---|---|
+| En fejl | Efterprøv den, og ret den. Kan kilden ikke åbnes, så ret ikke, men skriv det i PR'en |
+| Et *hvorfor* uden svar (D6) | Svar i modulet eller i fundamentet. Er svaret en hel evne for sig, så foreslå et nyt emne eller krav |
+| En anden mangel efter D1 til D5 eller M9 | Udfyld den, eller skriv i PR'en, hvorfor den venter |
+| Et nyt forslag | Skriv det i PR'en. Redaktøren vælger |
+
+Læreren erstatter ikke tjeklisten: den, der skriver, løser stadig opgaverne i app'en. Den erstatter heller ikke redaktørens ja.
+
+Skriv i PR'en, hvad læreren fandt, hvad modulet lærer fra sig, hvad det står på, hvordan facit er kontrolleret, og hvad der ikke er prøvet.
 
 ## Det kan specifikationen ikke endnu
 
 | Hul | Følge |
 |---|---|
 | En `TryTask` gemmer ikke det, barnet laver | Barnet kan ikke se sine gamle tekster og tegninger i app'en. De ligger på papiret |
-| Ingen form til at pege på belæg i en tekst | De 42 emner med `f:answer-evidence` mangler en svarform, før de kan få et godt modul |
 | Emner uden facit er kun mærket i dansk | Et emne i et andet fag mærkes i samme pull request som dets modul (E10) |
 | Slettede id'er opdages ikke af testene | Kør linjen med `git diff` ovenfor |
 

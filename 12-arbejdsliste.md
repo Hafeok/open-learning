@@ -16,7 +16,7 @@ flowchart LR
   A["Bølge 1: alle krav er bygget<br/>123 emner"]
   B["Bølge 2: står på bølge 1<br/>107 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
-  P["Platform: P2, P3"]
+  P["Platform: P3"]
   V(("1.0"))
   A --> B --> C --> V
   P --> B
@@ -54,7 +54,6 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 
 | # | Hvad | Uden det |
 |---|---|---|
-| P2 | **Belæg i en tekst.** En svarform, hvor barnet peger på den linje, der viser svaret | Venter B8, C2 |
 | P3 | **Stemmer til fremmedsprog.** Oplæsning på engelsk, tysk og fransk. Den danske stemme kan kun dansk | Venter C3, C4 |
 
 ## Pakkerne
@@ -91,7 +90,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **B5 Celler og gener** (8) | Se det meget små, Cellen, Celledeling, Immunforsvaret, DNA, Gener, Kønsceller, Mutationer | A8, A9 |
 | **B6 Sanser, følelser og hukommelse** (12) | Følelsernes navne, Hvad ved de andre? °, Følelser i kroppen, Hvor meget kan jeg huske?, Sanserne, De fem smage °, Hvordan øver man bedst?, Når følelsen er for stor, Synsbedrag, Opmærksomhed, Sanser, vi ikke har, Hvorfor gør dyr sådan? | A8, A9 |
 | **B7 Løkker, koder, køkken og værksted** (9) | Sikkert værksted °, Skære sikkert °, Stærkt papir °, Flette og knytte °, Følge en opskrift °, Hemmelige koder, Mærke materialer °, Gentagelser, Variable i kode | A4, A7, A10 |
-| **B8 Forstå en historie** (14) | Lytte efter, Sige hvorfor, Genfortælle, Påstand og belæg, Hvad føler personen?, Regne ud, hvad der ikke bliver sagt, Virkelig eller opdigtet °, Hvad vil personen?, Historiens problem, Læse med forståelse, Historiens form, Hvem fortæller?, Læse mellem linjerne, Synsvinkel | P2, A11, A12 |
+| **B8 Forstå en historie** (14) | Lytte efter, Sige hvorfor, Genfortælle, Påstand og belæg, Hvad føler personen?, Regne ud, hvad der ikke bliver sagt, Virkelig eller opdigtet °, Hvad vil personen?, Historiens problem, Læse med forståelse, Historiens form, Hvem fortæller?, Læse mellem linjerne, Synsvinkel | A11, A12 |
 | **B9 Bolde, balance og vand** (12) | Balancere, Flyde eller synke, Kaste og gribe, Løbe, hoppe og lande, Rulle, klatre og hænge °, Tryg i vand, Drible, Sparke og ramme, Svømme, Aflevere i fart, Finde det frie rum, Taktik | A3 |
 | **B10 Billeder og lyd** (10) | Farver °, Hvad ser du? °, Klippe og sætte sammen °, Lyd er noget, der ryster °, Modellere °, Puls °, Streger °, Hvem spiller? °, Høj og dyb °, Kraftig og svag ° | - |
 | **B11 Fair, regler og store spørgsmål** (11) | Er det fair? °, Godt og ondt °, Hvem gør hvad i byen? °, Mine fællesskaber °, Spørgsmål uden facit °, Drømmer jeg? °, Liv og død °, Regler og love °, Aftale en leg °, Bytte og penge °, Børns rettigheder ° | - |
@@ -101,7 +100,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Pakke | Emner | Står på |
 |---|---|---|
 | **C1 Arv og evolution** (3) | Krydsningsskemaer, Evolution med gener, Resistente bakterier | A9, B2, B5 |
-| **C2 Skrive og undersøge kilder** (15) | Fortælle °, Samtale, Bestemme sammen °, Søge information, Skrive en sætning, Afsender og modtager, Afsnit, Beskrive en ting, Finde oplysninger i en tekst, Kan man stole på det?, Ord, der binder teksten sammen, Skrive en historie, Skrive til en bestemt læser, Skrive en fagtekst, Rette sin egen tekst | P2, A11, A12, B8 |
+| **C2 Skrive og undersøge kilder** (15) | Fortælle °, Samtale, Bestemme sammen °, Søge information, Skrive en sætning, Afsender og modtager, Afsnit, Beskrive en ting, Finde oplysninger i en tekst, Kan man stole på det?, Ord, der binder teksten sammen, Skrive en historie, Skrive til en bestemt læser, Skrive en fagtekst, Rette sin egen tekst | A11, A12, B8 |
 | **C3 Engelsk** (11) | Engelsk omkring mig, Hello!, Sange og rim °, Tal, farver og dyr, Please and thank you, This is me, Hvem gør hvad, Where is it?, He runs, Do you like it?, Holde samtalen i gang | P3, A12, B8 |
 | **C4 Fransk, tysk og sang** (7) | Fransk, du allerede kan °, Ord, der ligner °, Bonjour! °, Hallo! °, Synge sammen °, Lyde i næsen °, Tyske lyde ° | P3, B8 |
 
