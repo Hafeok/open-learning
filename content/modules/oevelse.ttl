@@ -1,0 +1,226 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Emnet kræver Hvor meget kan jeg huske? og gennem det Tælle. Alle tal bliver talt på en figur.
+#
+# Kontrol af facit:
+# - Felter, dage og kort på figurerne er talt af det script, der tegner dem.
+# - Rækkefølgen af glemsel følger Ebbinghaus og gentagelsen fra 2015: Jo længere tid, jo mindre er tilbage.
+# - Belæg: hver linje i teksten er prøvet som svar.
+
+f:modul-oevelse a f:Module ;
+  f:teaches f:oevelse ;
+  f:question "Hvorfor glemmer du det, du kunne i går?"@da ;
+  f:steps (
+    [ f:figure "practice-gone" ;
+      f:text "I går kunne du jonglere med tre bolde. I dag driller det. Det er ikke dig, der er noget galt med. Alle glemmer, og de glemmer mest i begyndelsen. Der findes måder at øve sig på, som virker bedre end andre."@da ]
+    [ f:figure "practice-syllables" ;
+      f:text "Hermann Ebbinghaus ville måle, hvordan man glemmer. Han brugte sig selv. Han lærte rækker af ord uden mening, for eksempel BOF, LEK, TUD. Så ventede han og prøvede igen."@da ;
+      f:sources (
+        [ f:claim "Ebbinghaus undersøgte sin egen hukommelse med rækker af meningsløse stavelser."@da ; f:title "Hermann Ebbinghaus, Lex" ; f:url <https://lex.dk/Hermann_Ebbinghaus> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "practice-syllables" ;
+      f:text "Hvorfor uden mening? Et ord som HUND minder dig om noget, du kender. Så bliver det lettere, og målingen bliver skæv. BOF minder ikke om ret meget. Så er alle ordene lige svære."@da ;
+      f:sources (
+        [ f:claim "De meningsløse stavelser skulle holde tidligere erfaringer og interesser ude af målingen."@da ; f:title "Hermann Ebbinghaus, Lex" ; f:url <https://lex.dk/Hermann_Ebbinghaus> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "practice-curve" ;
+      f:text "Her er det, han fandt. Kurven falder {a:stejlt} den første time. Derefter flader den ud. Du glemmer altså stadig, bare langsommere og langsommere."@da ;
+      f:sources (
+        [ f:claim "Glemselskurven beskriver, hvordan glemsel forløber over tid."@da ; f:title "Hermann Ebbinghaus, Lex" ; f:url <https://lex.dk/Hermann_Ebbinghaus> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kurven falder hurtigt i begyndelsen og derefter langsommere."@da ; f:title "Replication and Analysis of Ebbinghaus’ Forgetting Curve, PLoS ONE" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "practice-curve" ;
+      f:text "Kan man stole på én mand, der målte på sig selv? I 2015 gjorde forskere forsøget om med en ny person. Det tog 70 timer. Kurven lignede den gamle. Kun efter en måned var der mindre tilbage end hos Ebbinghaus."@da ;
+      f:sources (
+        [ f:claim "Forsøget blev gentaget og gav en kurve som Ebbinghaus’. En person brugte 70 timer på det."@da ; f:title "Replication and Analysis of Ebbinghaus’ Forgetting Curve, PLoS ONE" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "practice-interfere" ;
+      f:text "Hvorfor glemmer hjernen? Der er flere forklaringer. En af dem er, at det nye og det gamle forstyrrer hinanden. Lærer du to koder på samme dag, blander du dem nemt sammen."@da ;
+      f:sources (
+        [ f:claim "En forklaring på glemsel er interferens: Minder, der ligner hinanden, forstyrrer hinanden."@da ; f:title "interferens – glemselsteori, Lex" ; f:url <https://lex.dk/interferens_-_glemselsteori> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "practice-relearn" ;
+      f:text "Men det glemte er ikke altid helt væk. Når du lærer det samme {b:anden gang}, går det hurtigere. Ebbinghaus målte netop, hvor meget tid han sparede. Så gårsdagens øvelse var ikke spildt."@da ;
+      f:sources (
+        [ f:claim "Ebbinghaus målte glemsel ved, hvor meget tid der blev sparet, når rækken skulle læres igen."@da ; f:title "Replication and Analysis of Ebbinghaus’ Forgetting Curve, PLoS ONE" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "practice-sawtooth" ;
+      f:text "Nu kommer tricket. Øv det igen, {b:lige før} du har glemt det. Det ser ud til at virke bedst. Så falder kurven langsommere bagefter, og der kan gå længere tid til næste gang."@da ;
+      f:sources (
+        [ f:claim "Mennesker husker bedre, når øvelsen er spredt ud over tid. Det kaldes spredningseffekten."@da ; f:title "Distributed practice, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Distributed_practice> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Gentagelser, der ligger lige før man glemmer, ser ud til at virke bedst."@da ; f:title "Spacing Repetitions Over Long Timescales, Frontiers in Psychology" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC5476736> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "practice-when" ;
+      f:text "Hvordan ved du, hvornår du er lige ved at glemme? Forskere prøvede mange pauser. Skulle man huske noget {a:7 dage} efter sidste øvelse, var 3 dage mellem øvelserne bedst. Skulle man huske det i {b:35 dage}, var 8 dage bedst. Så jo længere du vil huske, jo længere må pausen være."@da ;
+      f:sources (
+        [ f:claim "Skulle man huske i 7 dage, var 3 dage mellem gangene bedst. Ved 35 dage var det 8 dage."@da ; f:title "Spacing Repetitions Over Long Timescales, Frontiers in Psychology" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC5476736> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "practice-spread" ;
+      f:text "Det vil sige: {a:Lidt ad gangen} på mange dage slår {b:meget på én dag}. Du bruger lige så mange minutter. De er bare lagt et andet sted hen."@da ;
+      f:sources (
+        [ f:claim "Øvelse fordelt på flere korte gange giver bedre indlæring end få lange."@da ; f:title "Distributed practice, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Distributed_practice> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "practice-sawtooth" ;
+      f:text "Hvorfor virker spredt øvelse? Det er forskerne ikke enige om. En idé er, at du husker lidt mere omkring det hver gang: stedet, stemningen, det, du tænkte på. Så er der flere spor at finde tilbage ad."@da ;
+      f:sources (
+        [ f:claim "Der er flere forklaringer. En af dem er, at spredt øvelse giver flere ledetråde at huske ud fra."@da ; f:title "Distributed practice, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Distributed_practice> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "practice-postmen" ;
+      f:text "Det blev prøvet med postbude i 1978. De skulle lære at skrive på maskine. Nogle øvede længe hver dag, andre kun lidt. De, der øvede lidt hver dag, brugte flere dage på det. Til gengæld skrev de hurtigere og med færre fejl."@da ;
+      f:sources (
+        [ f:claim "Postbude, der øvede kort tid ad gangen over flere dage, skrev hurtigere og mere præcist end dem med lange øvetimer."@da ; f:title "Distributed practice, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Distributed_practice> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "practice-spread" ;
+      f:text "Hvorfor øver mange så alligevel alt på én aften? Fordi det føles, som om det virker. Lige bagefter kan man det jo. Man opdager først ugen efter, hvor meget der er væk."@da ]
+    [ f:figure "practice-gaps" ;
+      f:text "Kan der gå for lang tid? Ja. Venter du for kort, lærer du ikke noget nyt, for du kan det endnu. Venter du for længe, må du begynde forfra. Det bedste ligger midt imellem."@da ;
+      f:sources (
+        [ f:claim "Virkningen vokser først med afstanden mellem gentagelserne og falder så igen."@da ; f:title "Spacing Repetitions Over Long Timescales, Frontiers in Psychology" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC5476736> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "practice-recall" ;
+      f:text "Hvad skal du gøre, når du øver? {a:Hent det frem fra hovedet}, før du kigger. Det er sværere end at {b:læse det igen}. En idé er, at netop det svære gør mindet stærkere, når det lykkes. Læsning føles bedst lige efter, men senere vinder den, der hentede det frem."@da ;
+      f:sources (
+        [ f:claim "En hypotese siger, at en svær hentning, der lykkes, er bedre for hukommelsen end en let."@da ; f:title "Testing effect, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Testing_effect> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Man husker bedre på længere sigt, når en del af øvelsen går med at hente stoffet frem fra hukommelsen."@da ; f:title "Testing effect, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Testing_effect> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "practice-sleep" ;
+      f:text "Hjernen øver videre, mens du sover. Om natten bliver dagens indtryk sorteret og lagt på plads. Derfor er det en dårlig handel at øve hele natten."@da ;
+      f:sources (
+        [ f:claim "Søvn er vigtig for, at minder bliver sorteret, lagret og sat fast."@da ; f:title "søvn, Lex" ; f:url <https://lex.dk/s%C3%B8vn> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "practice-mix" ;
+      f:text "Man behøver ikke øve én ting færdig ad gangen. Skift mellem skud, dribling og aflevering i stedet for kun skud. Det går dårligere, mens du øver, men tit bedre bagefter. Hvorfor ved man ikke helt. Er noget meget svært, er det bedst at begynde med én ting."@da ;
+      f:sources (
+        [ f:claim "Hvorfor blandet øvelse virker, er ikke godt forstået. Ved svære opgaver er virkningen mindre eller væk."@da ; f:title "Varied practice, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Varied_practice> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Blandet øvelse giver ofte dårligere resultater undervejs og bedre bagefter end øvelse af én ting ad gangen."@da ; f:title "Varied practice, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Varied_practice> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "practice-feedback" ;
+      f:text "Øvelse gør ikke altid god. Øver du det forkerte, bliver du god til det forkerte. Derfor skal du vide, om det gik rigtigt. Spørg en, der kan, film dig selv, eller tjek med facit."@da ;
+      f:sources (
+        [ f:claim "Øvelse uden brugbar tilbagemelding virker ofte ikke og kan endda skade indlæringen."@da ; f:title "Practice (learning method), engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Practice_(learning_method)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "practice-plan" ;
+      f:text "Nu kan du lave din egen plan. Vælg én ting. Øv den i dag, i morgen, om nogle dage og om en uge. Prøv hver gang uden at kigge først. Så er det dig, der bestemmer over kurven."@da ]
+  ) ;
+  f:tasks (
+    f:oevelse-hvor-mange-kort
+    f:oevelse-hvornaar-mest
+    f:oevelse-oevedage
+    f:oevelse-laengste-pause
+    f:oevelse-spredt-eller-samlet
+    f:oevelse-god-oevelse
+    f:oevelse-hente-eller-kigge
+    f:oevelse-oevedagbog
+    f:oevelse-hjaelper
+    f:oevelse-minutter-gange
+    f:oevelse-hvornaar-igen
+  ) .
+
+f:oevelse-hvor-mange-kort a f:NumberTask ; f:exercises f:oevelse ;
+  f:figure "practice-task-words" ;
+  f:prompt "Mia lærte ti nye ord. På figuren er de ord, hun stadig kan efter én dag, farvet. Hvor mange er det?"@da ;
+  f:answer 4 ;
+  f:hint "Tæl kun de farvede kort."@da ;
+  f:because "Hun kan 4 af de 10. Så hurtigt går det, når man kun øver én gang."@da .
+
+f:oevelse-hvornaar-mest a f:OrderTask ; f:exercises f:oevelse ;
+  f:prompt "Bo lærer en række ord uden mening og øver ikke igen. Hvornår kan han flest? Læg tidspunkterne i orden med flest ord først."@da ;
+  f:order ( "lige bagefter"@da "efter én time"@da "efter én dag"@da "efter én måned"@da ) ;
+  f:hint "Hvad sker der med kurven, når tiden går?"@da ;
+  f:because "Der bliver færre og færre tilbage. Det største fald kommer i begyndelsen."@da .
+
+f:oevelse-oevedage a f:NumberTask ; f:exercises f:oevelse ;
+  f:figure "practice-task-calendar" ;
+  f:prompt "Her er Livs kalender. Et kryds betyder, at hun øvede violin den dag. Hvor mange dage øvede hun?"@da ;
+  f:answer 6 ;
+  f:hint "Gå én uge ad gangen, og tæl krydsene."@da ;
+  f:because "Der er 6 kryds. De er spredt over tre uger, og det er godt for hukommelsen."@da .
+
+f:oevelse-laengste-pause a f:NumberTask ; f:exercises f:oevelse ;
+  f:figure "practice-task-calendar" ;
+  f:prompt "Se på Livs kalender igen. Hvor mange dage uden øvelse var der i den længste pause?"@da ;
+  f:answer 5 ;
+  f:hint "Tæl de tomme felter mellem to kryds. Find det sted, hvor der er flest."@da ;
+  f:because "Der er 5 tomme dage i træk. Pauserne bliver længere og længere, og det er sådan, en god plan ser ud."@da .
+
+f:oevelse-spredt-eller-samlet a f:SortTask ; f:exercises f:oevelse ;
+  f:prompt "Du skal huske noget til næste måned. Kortene viser fire måder at øve på: hele natten, lidt hver uge, én aften eller lidt hver anden dag. Hvad er spredt øvelse, og hvad er samlet?"@da ;
+  f:groups (
+    [ f:label "Spredt"@da ; f:cards ( f:oev-tre f:oev-uge ) ]
+    [ f:label "Samlet"@da ; f:cards ( f:oev-aften f:oev-nat ) ]
+  ) ;
+  f:hint "Er der pauser mellem gangene, hvor man kan nå at glemme lidt?"@da ;
+  f:because "Spredt øvelse giver kurven flere skub. Samlet øvelse giver kun ét skub, og så falder den igen."@da .
+
+f:oevelse-god-oevelse a f:OrderTask ; f:exercises f:oevelse ;
+  f:prompt "Læg en god måde at lære et digt på i rækkefølge."@da ;
+  f:order ( "læs første vers"@da "læg bogen væk"@da "sig verset uden at kigge"@da "kig efter, hvad der manglede"@da "tag næste vers i morgen"@da ) ;
+  f:hint "Hvornår giver det mening at kigge i bogen igen?"@da ;
+  f:because "Først prøver du selv at hente det frem. Så viser bogen dig, hvad du skal øve."@da .
+
+f:oevelse-hente-eller-kigge a f:SortTask ; f:exercises f:oevelse ;
+  f:prompt "Læs det igen, svar på spørgsmål, sæt streger under, eller sig det uden at kigge. Hvornår henter du det frem fra hovedet?"@da ;
+  f:groups (
+    [ f:label "Henter det frem"@da ; f:cards ( f:oev-quiz f:oev-sige ) ]
+    [ f:label "Ser på det"@da ; f:cards ( f:oev-laese f:oev-streg ) ]
+  ) ;
+  f:hint "Hvor kommer ordene fra, når du gør det: fra bogen eller fra dig?"@da ;
+  f:because "At hente det frem er hårdere, men det virker bedre. At læse igen føles let, men det sætter sig ikke lige så godt fast."@da .
+
+f:oevelse-oevedagbog a f:EvidenceTask ; f:exercises f:oevelse ;
+  f:prompt "Hvilken linje viser, at det glemte ikke var helt væk?"@da ;
+  f:passage f:oev-tekst-oevedagbog ;
+  f:evidence ( "Men onsdag fik han fat i det dobbelt så hurtigt som mandag."@da ) ;
+  f:hint "Led efter noget, der gik hurtigere anden gang."@da ;
+  f:because "Det går hurtigere at lære igen. Den tid, man sparer, viser, at noget sad fast."@da .
+
+f:oevelse-hjaelper a f:SortTask ; f:exercises f:oevelse ;
+  f:prompt "Du øver dig i håndbold. Hvad hjælper dig på længere sigt, og hvad hjælper ikke?"@da ;
+  f:groups (
+    [ f:label "Hjælper"@da ; f:cards ( f:oev-bland f:oev-sov f:oev-tilbage ) ]
+    [ f:label "Hjælper ikke"@da ; f:cards ( f:oev-samme f:oev-vaage ) ]
+  ) ;
+  f:hint "Hvad laver hjernen om natten? Og hvad bliver du god til, når du gentager en fejl?"@da ;
+  f:because "Man bliver god til det, man gør mange gange. Derfor skal man vide, om det er det rigtige."@da .
+
+f:oevelse-minutter-gange a f:NumberTask ; f:exercises f:oevelse ;
+  f:figure "practice-task-tiles" ;
+  f:prompt "Ea har 20 minutter til at øve i denne uge. Hver brik er 5 minutter. Hun vil kun øve én gang om dagen og 5 minutter ad gangen. Hvor mange dage kan hun så øve?"@da ;
+  f:answer 4 ;
+  f:hint "Læg én brik på hver dag. Hvor mange dage får en brik?"@da ;
+  f:because "Der er 4 brikker, så det bliver 4 dage. Hun bruger lige så lang tid, men husker mere."@da .
+
+f:oevelse-hvornaar-igen a f:NumberTask ; f:exercises f:oevelse ;
+  f:figure "practice-task-week" ;
+  f:prompt "Ea øver et digt den 4. Hun vil øve én gang til og så huske det i 7 dage. Brug forsøget med pauserne. Hvilken dato er det bedst at øve igen?"@da ;
+  f:answer 7 ;
+  f:hint "Hvor mange dage var bedst, når man skulle huske noget i 7 dage? Tæl så mange dage frem fra den 4."@da ;
+  f:because "Ved 7 dage var 3 dage mellem gangene bedst. Den 5., 6. og 7. er tre dage frem."@da ;
+  f:sources (
+    [ f:claim "Skulle man huske i 7 dage, var 3 dage mellem gangene bedst."@da ; f:title "Spacing Repetitions Over Long Timescales, Frontiers in Psychology" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC5476736> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:oev-tekst-oevedagbog a f:Passage ; f:lines (
+    "Ali ville lære at jonglere."@da
+    "Mandag øvede han i ti minutter."@da
+    "Tirsdag tabte han alle boldene igen."@da
+    "Han var ved at give op."@da
+    "Men onsdag fik han fat i det dobbelt så hurtigt som mandag."@da
+    "Hans nabo spillede trompet imens."@da
+    "Søndag kunne han tyve kast i træk."@da
+  ) .
+
+f:oev-aften a f:Card ; f:label "alt på én aften"@da ; f:figure "card-practice-evening" ; f:source <https://en.wikipedia.org/wiki/Distributed_practice> .
+f:oev-tre a f:Card ; f:label "lidt hver anden dag"@da ; f:figure "card-practice-every" ; f:source <https://en.wikipedia.org/wiki/Distributed_practice> .
+f:oev-nat a f:Card ; f:label "hele natten før prøven"@da ; f:figure "card-practice-night" ; f:source <https://lex.dk/s%C3%B8vn> .
+f:oev-uge a f:Card ; f:label "lidt hver uge"@da ; f:figure "card-practice-week" ; f:source <https://en.wikipedia.org/wiki/Distributed_practice> .
+f:oev-sige a f:Card ; f:label "sige det uden at kigge"@da ; f:figure "card-practice-say" ; f:source <https://en.wikipedia.org/wiki/Testing_effect> .
+f:oev-laese a f:Card ; f:label "læse det en gang til"@da ; f:figure "card-practice-read" ; f:source <https://en.wikipedia.org/wiki/Testing_effect> .
+f:oev-quiz a f:Card ; f:label "svare på spørgs-mål"@da ; f:figure "card-practice-quiz" ; f:source <https://en.wikipedia.org/wiki/Testing_effect> .
+f:oev-streg a f:Card ; f:label "sætte streg under"@da ; f:figure "card-practice-line" ; f:source <https://en.wikipedia.org/wiki/Testing_effect> .
+f:oev-sov a f:Card ; f:label "sove godt"@da ; f:figure "card-gut-rest" ; f:source <https://lex.dk/s%C3%B8vn> .
+f:oev-tilbage a f:Card ; f:label "få at vide, hvad der gik galt"@da ; f:figure "card-practice-coach" ; f:source <https://en.wikipedia.org/wiki/Practice_(learning_method)> .
+f:oev-bland a f:Card ; f:label "skifte mellem tre slags kast"@da ; f:figure "card-practice-mix" ; f:source <https://en.wikipedia.org/wiki/Varied_practice> .
+f:oev-samme a f:Card ; f:label "øve den samme fejl igen og igen"@da ; f:figure "card-practice-same" ; f:source <https://en.wikipedia.org/wiki/Practice_(learning_method)> .
+f:oev-vaage a f:Card ; f:label "øve i stedet for at sove"@da ; f:figure "card-practice-night" ; f:source <https://lex.dk/s%C3%B8vn> .

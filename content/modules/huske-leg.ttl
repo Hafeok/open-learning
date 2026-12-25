@@ -1,0 +1,192 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Emnet kræver Tælle. Alle tal bliver talt og aldrig regnet.
+#
+# Kontrol af facit:
+# - Et script tæller bogstaver, bidder og flueben på figurerne og i opgaverne.
+# - RFMESOIEMRE har præcis de samme 11 bogstaver som SOMMERFERIE. Det er kontrolleret af et script.
+# - Belæg: hver linje i teksten er prøvet som svar.
+
+f:modul-huske-leg a f:Module ;
+  f:teaches f:huske-leg ;
+  f:question "Hvorfor kan du huske SOMMERFERIE, men ikke RFMESOIEMRE?"@da ;
+  f:steps (
+    [ f:figure "mem-tray-full" ;
+      f:text "Vi begynder med et forsøg. Se på de syv ting, og tæl langsomt til ti. Tryk så på Næste. Du må ikke skrive noget ned."@da ]
+    [ f:figure "mem-tray-empty" ;
+      f:text "Sig alle de ting højt, du kan huske. Hold øje med, hvor mange det blev. Gå så et skridt tilbage, og se efter."@da ]
+    [ f:figure "mem-tray-empty" ;
+      f:text "Det, du holder i hovedet lige nu, ligger i korttidshukommelsen. Den er lille, og den bliver hurtigt tom. Gentager du ikke tingene, er de tit væk inden for et minut."@da ;
+      f:sources (
+        [ f:claim "Korttidshukommelsen holder på indtryk i op til cirka et minut."@da ; f:title "hukommelse, Lex" ; f:url <https://lex.dk/hukommelse> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-ladder" ;
+      f:text "Sådan måler man den. En ven læser tal op, ét i sekundet. Du siger dem igen i samme rækkefølge. Så prøver I med et tal mere. Den længste række, du kan, er dit mål."@da ;
+      f:sources (
+        [ f:claim "Man måler, hvor lang en række man kan gentage i rigtig rækkefølge lige efter. Tallene bliver læst med ét i sekundet."@da ; f:title "Memory span, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Memory_span> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-tries" ;
+      f:text "Hvorfor må man prøve flere gange? Du kan være uheldig og blive forstyrret. Du kan også være heldig og gætte. Forskere har aftalt at bruge den længste række, man klarer mindst halvdelen af gangene."@da ;
+      f:sources (
+        [ f:claim "Spændvidden er den længste række, man kan gentage rigtigt i halvdelen af forsøgene."@da ; f:title "Memory span, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Memory_span> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-seven" ;
+      f:text "Hvor langt kommer folk? George Miller skrev i 1956, at unge voksne kan cirka {a:syv}. Nogle kan fem, andre ni. Børn kan lidt færre. Måske er det sværere for dem at holde forstyrrelser ude."@da ;
+      f:sources (
+        [ f:claim "Hukommelsens spændvidde er normalt cirka syv enheder plus eller minus to."@da ; f:title "hukommelse, Lex" ; f:url <https://lex.dk/hukommelse> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Miller skrev i 1956, at unge voksne kan gentage cirka syv ting. Børn og ældre kan færre."@da ; f:title "The Magical Number Seven, Plus or Minus Two, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Hukommelsens spændvidde vokser gennem barndommen. Små børn har sværere ved at overse forstyrrelser, og det kan spille ind."@da ; f:title "Memory span, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Memory_span> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-chunk-word" ;
+      f:text "Se nu på RFMESOIEMRE. Det er alt for mange bogstaver. Men de samme elleve bogstaver kan blive til SOMMERFERIE, og det er kun {a:ét ord}. Hukommelsen tæller nemlig ikke bogstaver. Den tæller bidder."@da ;
+      f:sources (
+        [ f:claim "Miller kom frem til, at grænsen ikke er et antal bogstaver, men et antal bidder."@da ; f:title "The Magical Number Seven, Plus or Minus Two, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-chunk-word" ;
+      f:text "En bid er det største stykke, du allerede kender som én ting. Derfor kommer det an på, hvem du er. For en, der ikke kan dansk, er SOMMERFERIE stadig elleve bogstaver. Jo mere du ved, jo større bidder kan du lave."@da ;
+      f:sources (
+        [ f:claim "Hvad der er en bid, afhænger af, hvad personen ved. Et ord er kun én bid for den, der kan sproget."@da ; f:title "The Magical Number Seven, Plus or Minus Two, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-phone" ;
+      f:text "Det hjælper at sige et telefonnummer i par. {a:Otte cifre} er mange. Fire tal er nemmere. Cifrene er de samme, men der er færre bidder at holde fast."@da ]
+    [ f:figure "mem-loop" ;
+      f:text "Hvorfor er der en grænse? Det ved man ikke helt. Måske holder du ordene i live ved at sige dem inde i hovedet. Der er kun plads til cirka to sekunders tale. Når du når til enden, er begyndelsen ved at være væk."@da ;
+      f:sources (
+        [ f:claim "En forklaring er, at hukommelsen har plads til cirka to sekunders lyd."@da ; f:title "The Magical Number Seven, Plus or Minus Two, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-loop" ;
+      f:text "Prøv det efter. Husk: ko, bi, is, sø, æg. Husk så: flodhest, elevator, regnjakke, trompet, paraply. De lange ord er sværere for de fleste, for de tager længere tid at sige. Antallet af bidder er altså ikke det eneste, der tæller."@da ;
+      f:sources (
+        [ f:claim "Antallet af bidder er ikke helt fast: cirka syv cifre, seks bogstaver eller fem ord."@da ; f:title "The Magical Number Seven, Plus or Minus Two, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Man kan huske færre lange ord end korte ord."@da ; f:title "The Magical Number Seven, Plus or Minus Two, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-seven" ;
+      f:text "Men hvad, hvis man ikke må gentage eller lave bidder? Så er der hos unge voksne kun plads til {b:tre til fem ting}. Det fandt Nelson Cowan. Resten op til syv kommer af at gentage og lave bidder. Hvorfor det lige er tre til fem, ved man ikke."@da ;
+      f:sources (
+        [ f:claim "Uden gentagelse og gruppering er der plads til tre til fem ting hos unge voksne."@da ; f:title "The Magical Mystery Four, Current Directions in Psychological Science" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Hvorfor grænsen er tre til fem, er stadig uklart."@da ; f:title "The Magical Mystery Four, Current Directions in Psychological Science" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-record" ;
+      f:text "En mand øvede sig, til han kunne gentage {a:80 cifre}. Var hans hukommelse blevet større? Nej. Eksperter i tal er ikke bedre end andre til at huske snefnug. Han var blevet god til at lave tal om til bidder, han kendte."@da ;
+      f:sources (
+        [ f:claim "En øvet person kom op på 80 cifre ved at lave grupper. Eksperter er ikke bedre end andre til ting, de ikke kan gruppere."@da ; f:title "Mnemonist, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Mnemonist> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-groups" ;
+      f:text "Men 80 cifre er jo stadig tyve bidder med fire i hver. Hvordan går det? Tricket er at lave {a:bidder af bidder}. En ekspert samlede cifre i grupper, grupperne i større grupper og dem i endnu større. Så skal du kun holde fast i de få øverste."@da ;
+      f:sources (
+        [ f:claim "Hukommelseseksperter samler tre eller fire cifre ad gangen. En ekspert samlede grupperne i større grupper og dem i endnu større."@da ; f:title "Mnemonist, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Mnemonist> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-ladder" ;
+      f:text "Et mål skal være fair, hvis du vil sammenligne. Læs lige hurtigt op hver gang. Brug nye tal, for gamle tal sidder måske fast. Skift kun én ting ad gangen. Ellers ved du ikke, hvad der gjorde forskellen."@da ]
+    [ f:figure "mem-use" ;
+      f:text "Hvad bruger du den til? Når du regner i hovedet, skal du både huske tallene og flytte rundt på dem. Så hedder den arbejdshukommelsen. Er hovedet fyldt, så skriv ned. Det er ikke snyd, for det giver plads til at tænke."@da ;
+      f:sources (
+        [ f:claim "Når man regner i hovedet, skal man både huske tallene og arbejde med dem. Det kaldes arbejdshukommelse."@da ; f:title "hukommelse, Lex" ; f:url <https://lex.dk/hukommelse> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:huske-leg-laengste-raekke
+    f:huske-leg-halvdelen
+    f:huske-leg-bidder-dyr
+    f:huske-leg-bogstaver-dyr
+    f:huske-leg-telefon
+    f:huske-leg-flest-bidder
+    f:huske-leg-fair-maaling
+    f:huske-leg-maal-det
+    f:huske-leg-noegle
+    f:huske-leg-ny-ting
+    f:huske-leg-baglaens
+  ) .
+
+f:huske-leg-laengste-raekke a f:NumberTask ; f:exercises f:huske-leg ;
+  f:figure "mem-task-table" ;
+  f:prompt "Se på tabellen. Hver linje er en række tal, der blev læst op for Ea. Et flueben betyder, at hun gentog den rigtigt. Hvor mange tal er der i den længste række, hun klarede?"@da ;
+  f:answer 6 ;
+  f:hint "Find det nederste flueben. Tæl så tallene i den linje."@da ;
+  f:because "Hun klarede rækken med 6 tal, men ikke den med 7."@da .
+
+f:huske-leg-halvdelen a f:NumberTask ; f:exercises f:huske-leg ;
+  f:figure "mem-task-tries" ;
+  f:prompt "Bo fik fire forsøg med hver længde. Målet er den længste række, han klarede mindst to ud af fire gange. Hvor lang er den?"@da ;
+  f:answer 5 ;
+  f:hint "Find de linjer, hvor der er mindst to flueben. Tag den længste af dem."@da ;
+  f:because "Med 6 tal klarede han kun ét forsøg ud af fire. Det kan være held."@da .
+
+f:huske-leg-bidder-dyr a f:NumberTask ; f:exercises f:huske-leg ;
+  f:prompt "Her står HESTKOFÅRGRIS. Hvor mange bidder er det for en, der kan dansk?"@da ;
+  f:answer 4 ;
+  f:hint "Sig det højt. Hører du nogle ord, du kender?"@da ;
+  f:because "Hest, ko, får, gris. Det er 4 bidder, selv om der er 13 bogstaver."@da .
+
+f:huske-leg-bogstaver-dyr a f:NumberTask ; f:exercises f:huske-leg ;
+  f:prompt "Ea husker tre ord: KAT, BIL og LAMPE. Hvor mange bogstaver har hun så fået med i alt?"@da ;
+  f:answer 11 ;
+  f:hint "Skriv ordene ned, og tæl alle bogstaverne."@da ;
+  f:because "Hun husker 3 bidder og får 11 bogstaver med. Det er mere, end de fleste kan huske, hvis bogstaverne ikke giver mening."@da .
+
+f:huske-leg-telefon a f:NumberTask ; f:exercises f:huske-leg ;
+  f:prompt "Et telefonnummer er 71 06 52 98. Hvor mange bidder er det, når man siger det i par?"@da ;
+  f:answer 4 ;
+  f:hint "Hvert par er én bid. Tæl parrene."@da ;
+  f:because "Der er 8 cifre, men kun 4 bidder."@da .
+
+f:huske-leg-flest-bidder a f:OrderTask ; f:exercises f:huske-leg ;
+  f:prompt "Læg rækkerne i orden. Den med færrest bidder for en, der kan dansk, kommer først."@da ;
+  f:order ( "TROMPET"@da "SOLKAT"@da "BILKOHUS"@da "XQZFTP"@da ) ;
+  f:hint "Find de længste ord, du kender. Tæl dem i hver række."@da ;
+  f:because "Trompet er ét ord. Så kommer to ord og tre ord. I den sidste er der ingen ord, så der er seks bogstaver at huske."@da .
+
+f:huske-leg-fair-maaling a f:SortTask ; f:exercises f:huske-leg ;
+  f:prompt "Du vil måle, hvem af jer der husker flest tal. Her er seks måder at gøre det på. Hvilke gør målingen fair, og hvilke ødelægger den?"@da ;
+  f:groups (
+    [ f:label "Fair"@da ; f:cards ( f:husk-nye f:husk-ro f:husk-tempo ) ]
+    [ f:label "Ødelægger målingen"@da ; f:cards ( f:husk-hurtig f:husk-samme f:husk-skriv ) ]
+  ) ;
+  f:hint "Spørg om hver måde: Er det lige svært for alle, og er det hukommelsen, I måler?"@da ;
+  f:because "Har én øvet tallene, er det ikke lige svært. Skriver man ned, måler man papiret."@da .
+
+f:huske-leg-maal-det a f:OrderTask ; f:exercises f:huske-leg ;
+  f:prompt "Læg trinene i den rækkefølge, man måler i."@da ;
+  f:order ( "læs en række op"@da "personen gentager den"@da "sæt flueben eller kryds"@da "prøv samme længde et par gange til"@da "gør rækken ét tal længere"@da "stop, når det går galt hver gang"@da ) ;
+  f:hint "Hvad skal personen høre, før der er noget at gentage?"@da ;
+  f:because "Rækken skal vokse langsomt. Ellers springer man over det rigtige mål."@da .
+
+f:huske-leg-noegle a f:EvidenceTask ; f:exercises f:huske-leg ;
+  f:prompt "Liv holdt koden i live ved at gentage den. Hvilken linje viser det?"@da ;
+  f:passage f:husk-tekst-noegle ;
+  f:evidence ( "Hun gik op ad trappen og sagde den inde i hovedet."@da ) ;
+  f:hint "Hvad gjorde hun på vejen op?"@da ;
+  f:because "Da hun skulle svare naboen, kunne hun ikke gentage imens. Så forsvandt koden."@da .
+
+f:huske-leg-ny-ting a f:NumberTask ; f:exercises f:huske-leg ;
+  f:figure "mem-task-trays" ;
+  f:prompt "Se på de to bakker. Hvor mange ting er skiftet ud på den anden bakke?"@da ;
+  f:answer 2 ;
+  f:hint "Tag én ting ad gangen på den første bakke, og find den på den anden."@da ;
+  f:because "Nøglen og fisken er skiftet ud med en klokke og en hat. De andre fem er der stadig."@da .
+
+f:huske-leg-baglaens a f:NumberTask ; f:exercises f:huske-leg ;
+  f:prompt "Mia hører tallene 3, 8, 1, 6 og skal sige dem baglæns. Hvilket tal siger hun som nummer to?"@da ;
+  f:answer 1 ;
+  f:hint "Begynd med det sidste tal, og gå mod det første."@da ;
+  f:because "Baglæns er det 6, 1, 8, 3. Det er sværere, fordi man både skal huske og flytte rundt."@da ;
+  f:sources (
+    [ f:claim "At gentage en række baglæns er sværere end forlæns."@da ; f:title "Memory span, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Memory_span> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:husk-tekst-noegle a f:Passage ; f:lines (
+    "Liv fik koden 4 9 2 7 af Ali."@da
+    "Hun gik op ad trappen og sagde den inde i hovedet."@da
+    "På anden sal hilste en nabo på hende."@da
+    "»Hvad er klokken?« spurgte naboen."@da
+    "Liv svarede og gik videre."@da
+    "Foran døren var koden væk."@da
+  ) .
+
+f:husk-tempo a f:Card ; f:label "ét tal i sekundet"@da ; f:figure "card-mem-clock" ; f:source <https://en.wikipedia.org/wiki/Memory_span> .
+f:husk-nye a f:Card ; f:label "nye tal for alle"@da ; f:figure "card-mem-new" ; f:source <https://en.wikipedia.org/wiki/Memory_span> .
+f:husk-skriv a f:Card ; f:label "skrive tallene ned"@da ; f:figure "card-mem-pencil" ; f:source <https://en.wikipedia.org/wiki/Memory_span> .
+f:husk-hurtig a f:Card ; f:label "hurtigere for hver gang"@da ; f:figure "card-mem-fast" ; f:source <https://en.wikipedia.org/wiki/Memory_span> .
+f:husk-ro a f:Card ; f:label "ro i rummet"@da ; f:figure "card-mem-quiet" ; f:source <https://en.wikipedia.org/wiki/Memory_span> .
+f:husk-samme a f:Card ; f:label "tal, som én har øvet"@da ; f:figure "card-mem-same" ; f:source <https://en.wikipedia.org/wiki/Memory_span> .
