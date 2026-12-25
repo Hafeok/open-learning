@@ -16,7 +16,7 @@ string files = string.Join(",\n", Directory.GetFiles(root, "*", SearchOption.All
     .Select(file => (File: file, Path: Path.GetRelativePath(root, file).Replace('\\', '/')))
     .Where(f => f.Path != Manifest)
     .OrderBy(f => f.Path, StringComparer.Ordinal)
-    .Select(f => $$"""    { "path": {{JsonSerializer.Serialize(f.Path)}}, "sha256": "{{HashOf(File.ReadAllBytes(f.File))}}" }"""));
+    .Select(f => $$"""    { "path": {{JsonSerializer.Serialize(f.Path)}}, "sha256": "{{HashOf(File.ReadAllBytes(f.File))}}", "size": {{new FileInfo(f.File).Length}} }"""));
 string version = HashOf(Encoding.UTF8.GetBytes(files))[..8];
 File.WriteAllText(
     Path.Combine(root, Manifest),
