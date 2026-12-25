@@ -485,6 +485,29 @@ button.app-pixel:not(:disabled):hover{background:#ffffff26}
 .app-ahead svg{transform:scaleX(-1)}
 .app-line .f-btn:disabled{border-color:var(--ink-soft);color:var(--ink-soft);opacity:.45;cursor:default}
 
+/* The coordinate system. One unit is the way from one line to the next, and there is one unit more for the numbers. */
+.app-plane{display:grid;grid-template-columns:max-content;gap:var(--space-1);justify-items:center;justify-self:center;--rest:350px;--unit:min(64px,(100cqw - 40px)/(var(--cols) + 1),(100dvh - var(--rest))/(var(--rows) + 1))}
+@container(max-width:900px){.app-plane{--rest:600px}}
+.app-board{position:relative;display:grid;grid-template:repeat(calc(var(--rows) + 1),var(--unit))/repeat(calc(var(--cols) + 1),var(--unit));grid-row:2}
+.app-board svg{position:absolute;pointer-events:none;inset:0;width:100%;height:100%}
+.app-board path{stroke:var(--ink-soft);stroke-width:.025;opacity:.55}
+.app-board path.is-axis{stroke:var(--ink);stroke-width:.08;opacity:1}
+.app-board span{align-self:center;justify-self:end;padding-right:6px;font-size:clamp(16px,calc(var(--unit)*.42),24px);font-weight:700;line-height:1;white-space:nowrap}
+.app-board .is-across{align-self:start;justify-self:center;padding:4px 0 0}
+.app-board .is-given{fill:var(--part-b)}
+.app-board button{position:relative;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.app-board button:disabled{cursor:default}
+.app-board button::after{content:"";position:absolute;inset:27%;border-radius:50%}
+.app-board button:not(:disabled,[aria-pressed=true]):hover::after{background:var(--part-a-tint)}
+.app-board button[aria-pressed=true]::after{inset:22%;background:var(--part-a)}
+.app-board button.is-last:not(:disabled)::after{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--part-a)}
+.app-up-name{grid-row:1;justify-self:start}
+.app-across-name{grid-row:3;justify-self:end}
+.app-plane>.f-row{grid-row:4;flex-wrap:nowrap}
+.app-plane .is-up svg{transform:rotate(90deg)}
+.app-plane .is-down svg{transform:rotate(-90deg)}
+.app-plane .f-btn:disabled{border-color:var(--ink-soft);color:var(--ink-soft);opacity:.45;cursor:default}
+
 /* Order: the slots stand on one line, like the numbers do */
 .f-screen main:has(.app-order){grid-template-columns:minmax(0,1000px)}
 .f-screen main:has(.app-order)>.f-stack{max-width:none}

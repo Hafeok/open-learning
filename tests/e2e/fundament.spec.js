@@ -1155,6 +1155,24 @@ test('puts a number on a line and tiles in order @touch', async ({ page, context
     await expect(tick(7)).toHaveText('3/4');
     await answer(page);
     await expect(page.getByRole('status')).toContainText('Ja. Fordi l2.');
+    await next(page);
+
+    // Two points. All of the board and the answer button are on the screen, and a wrong point can be put right.
+    const crossing = (column, row) => page.getByRole('button', { name: `Kryds: linje ${column} fra venstre, linje ${row} nedefra`, exact: true });
+    await expect(crossing(6, 5)).toBeDisabled();
+    await crossing(9, 3).click();
+    await expect(page.getByRole('button', { name: 'Svar', exact: true })).toHaveAttribute('aria-disabled', 'true');
+    await crossing(4, 9).click();
+    await expect(page.getByRole('button', { name: 'Svar', exact: true })).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => document.scrollingElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(1);
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ikke endnu. Vink p1.');
+    await page.getByRole('button', { name: 'Prøv igen' }).click();
+    await expect(page.locator('.app-board [aria-pressed=true]')).toHaveCount(2);
+    await crossing(4, 9).click();
+    await crossing(5, 9).click();
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi p1.');
 });
 
 test('writes a number with a comma, and a fraction @touch', async ({ page, context }) => {
