@@ -1,0 +1,208 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Emnet kræver mønstre og at tælle. Derfor bliver der talt frem i kerner og ikke ganget.
+#
+# Kontrol af facit: et script flytter tre bogstaver efter reglen og skriver rækkefølgen op efter hvert træk. Efter 6 træk står de som i begyndelsen.
+# Tråden i midten er 1, 3, 2, 1, 3, 2, og så videre. Fejlen i tegningen er sat ind af scriptet i træk 5.
+# Knuderne er tegnet af et script, der ved, hvilken snor der ligger øverst i hvert kryds. I råbåndsknobet er de to halvdele spejlet, og i kællingeknuden er de ens.
+
+f:modul-flette a f:Module ;
+  f:teaches f:flette ;
+  f:question "Hvorfor falder en fletning ikke fra hinanden, når der ikke er lim i?"@da ;
+  f:steps (
+    [ f:figure "braid-whole" ;
+      f:text "Her er tre tråde. Der er ingen lim, ingen knude og ingen hæftning. Alligevel hænger de sammen. Du kan trække i dem, og de går ikke fra hinanden. Hvad holder på dem?"@da ]
+    [ f:figure "braid-two" ;
+      f:text "Prøv først med to tråde. Læg {a:den ene} over {b:den anden}. Der er kun en venstre og en højre. Der er ingen midte at lægge noget ind i. Er den samme øverst hver gang, ligger de bare oven på hinanden. Skiftes de, er det en snoning og ikke en fletning. En fletning kræver mindst tre."@da ;
+      f:sources (
+        [ f:claim "En fletning består af mindst tre tråde eller strenge."@da ; f:title "Fletning i Lex" ; f:url <https://lex.dk/fletning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "braid-move-1" ;
+      f:text "Læg tre tråde ved siden af hinanden. Tag den yderste til venstre, {a:nummer 1}. Løft den over den midterste, {b:nummer 2}. Nu er nummer 1 i midten, og nummer 2 er kommet yderst."@da ;
+      f:sources (
+        [ f:claim "Man fletter ved at føre den yderste streng ind over den midterste."@da ; f:title "Fletning i Lex" ; f:url <https://lex.dk/fletning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "braid-move-2" ;
+      f:text "Nu er det højre sides tur. Tag den yderste til højre, nummer 3, og løft den over midten. Så er nummer 3 i midten. Og nu? Venstre igen. Det er hele reglen: venstre over midten, højre over midten. Den kerne kommer igen og igen."@da ]
+    [ f:figure "braid-press" ;
+      f:text "Følg én tråd med fingeren. Den går over, under, over, under. Den kan ikke lette fra de andre. Lige om lidt ligger der en anden oven på den. Og den kan ikke falde ned, for der er også en nedenunder. Alle holder hinanden på plads."@da ]
+    [ f:figure "braid-pull" ;
+      f:text "Hvad sker der, når du trækker? Trådene ligger skråt. Når de bliver strakt, vil de være lige, og så {a:trykker de ind} mod midten. Jo mere du trækker, jo hårdere klemmer de. Dér, hvor de rører, gnider de mod hinanden. Gnidningen er det, der gør det ud for lim."@da ]
+    [ f:figure "braid-end" ;
+      f:text "Men enden er et svagt sted. Den sidste tråd har ikke nogen oven på sig. Så hopper den af, og så har den næste heller ingen. Sådan løber det hele op bagfra. Derfor kommer der {a:en elastik} om enden. Den er den sidste, der holder."@da ]
+    [ f:figure "braid-six" ;
+      f:text "Hold øje med tallene. Efter 1 træk står der 2 1 3. Efter 2 træk står der 2 3 1. Efter 6 træk står der 1 2 3 igen! Alle er kommet hjem. Fletningen ligner sig selv hver anden gang, men trådene skal bruge 6 træk for at komme hjem."@da ]
+    [ f:figure "braid-six" ;
+      f:text "Hvem ligger i midten? Først 1, så 3, så 2, så 1, så 3, så 2. Kernen er 1, 3, 2. Hver tråd kommer altså i midten hver tredje gang. De arbejder lige meget, og derfor er fletningen lige tyk hele vejen."@da ]
+    [ f:figure "braid-backwards" ;
+      f:text "Kan man flette op igen? Ja, men du skal begynde bagfra. Det sidste træk skal gøres om først. Det er ligesom med sko og sokker: det sidste, du tog på, skal af først. Prøver du at gøre det første træk om, ligger alle de andre i vejen."@da ;
+      f:sources (
+        [ f:claim "En fletning kan gøres om ved at lave de modsatte træk i omvendt rækkefølge."@da ; f:title "Braid group på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Braid_group> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "rope-layers" ;
+      f:text "Et reb kan være snoet i stedet for flettet. Snor du én tråd, vil den dreje tilbage. Så hvorfor gør rebet ikke det? {b:Trådene} er snoet den ene vej, og {a:delene} er snoet sammen den anden vej. Begge vil dreje sig op, men hver sin vej. Så holder de hinanden fast."@da ;
+      f:sources (
+        [ f:claim "I et snoet reb er lagene snoet hver sin vej, så kræfterne holder hinanden i balance."@da ; f:title "Rope på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Rope> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "braid-climb" ;
+      f:text "Hæng en tung vægt i {a:et snoet reb}. Vægten trækker de snoede dele lidt mere lige, og så drejer rebet. {b:Et flettet reb} hænger stille, for halvdelen af trådene går hver sin vej. En klatrer vil ikke snurre rundt i luften. Derfor er klatrereb flettet uden på."@da ;
+      f:sources (
+        [ f:claim "Flettede reb drejer ikke, når de bliver belastet, i modsætning til snoede reb."@da ; f:title "Braid på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Braid> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "knot-overhand" ;
+      f:text "Hvad er en knude? Lav en ring med snoren, stik enden igennem, og træk til. Nu klemmer snoren på sin egen ende. Jo hårdere du trækker, jo hårdere klemmer den. Det er som i fletningen: ru flader, der bliver presset sammen, glider dårligt."@da ]
+    [ f:figure "knot-reef" ;
+      f:text "Her er to snore bundet sammen. Bind højre over venstre, og bind så venstre over højre. Så får du et råbåndsknob. De to halvdele er spejlbilleder af hinanden. Se på {a:den ene snor}: begge dens ender kommer ud på samme side af {b:den anden}. Den ligger fladt."@da ;
+      f:sources (
+        [ f:claim "Et råbåndsknob bliver bundet højre over venstre og så venstre over højre."@da ; f:title "Reef knot på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Reef_knot> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "knot-granny" ;
+      f:text "Bind højre over venstre to gange. Det føles rigtigt, men så er halvdelene ikke spejlet. Det hedder en kællingeknude. Den ligger skævt, og den kan glide op. Der er kun ét valg til forskel: hvilken ende der går over anden gang."@da ;
+      f:sources (
+        [ f:claim "Bliver begge halvdele bundet samme vej, får man en kællingeknude, og den kan glide."@da ; f:title "Granny knot på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Granny_knot> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "knot-shoes" ;
+      f:text "Går dine snørebånd tit op? Se på sløjfen. Ligger den {a:på tværs} af skoen, er det et råbåndsknob med løkker. Ligger den på langs, er det en kællingeknude med løkker. Bind den første del modsat næste gang, så retter det sig."@da ;
+      f:sources (
+        [ f:claim "Er sløjfen bundet som en kællingeknude, lægger den sig på langs af skoen og går lettere op."@da ; f:title "Shoelaces på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Shoelaces> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "knot-shoes" ;
+      f:text "Skal et råbåndsknob holde et menneske? Nej, aldrig. Det er kun til at binde noget sammen, som en pakke eller en forbinding. Hiver noget i den forkerte ende, vælter knuden og glider af. En klatrer bruger andre knuder."@da ;
+      f:sources (
+        [ f:claim "Råbåndsknobet må ikke bruges til at binde to reb sammen, der skal bære."@da ; f:title "Reef knot på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Reef_knot> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "knot-pole" ;
+      f:text "Vikl en snor om en stang. {a:Et let træk} kan nu holde en tung sten. Hver omgang gnider lidt og hjælper hånden. Den næste begynder med det, den forrige allerede holder, og lægger mere til. Derfor kan et menneske holde et skib med et reb om en pæl."@da ;
+      f:sources (
+        [ f:claim "En lille kraft kan holde en meget større, når rebet er viklet om en pæl, og hver omgang øger virkningen."@da ; f:title "Capstan equation på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Capstan_equation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "knot-cord" ;
+      f:text "Hvor længe har mennesker kunnet det? I Frankrig fandt man et stykke snor, der er over 41.000 år gammelt. Tre små snoede tråde er snoet sammen den modsatte vej. Det er neandertalere, der har lavet det. Forskerne mener, at de må have haft styr på tal og rækkefølge."@da ;
+      f:sources (
+        [ f:claim "En snor af tre bundter fibre fra Abri du Maras i Frankrig er mellem 41.000 og 52.000 år gammel og er lavet af neandertalere."@da ; f:title "Direct evidence of Neanderthal fibre technology, Scientific Reports" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC7145842/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "knot-quipu" ;
+      f:text "Inkaerne i Sydamerika gemte tal i knuder. Snoren hed en quipu. Hvor knuden sad, og hvor mange der var, fortalte tallet. En knude kan altså også huske."@da ;
+      f:sources (
+        [ f:claim "Inkaerne brugte quipu, snore med knuder, til at gemme tal."@da ; f:title "Quipu på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Quipu> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "knot-closed" ;
+      f:text "Matematikere har deres egen slags knude. De limer enderne sammen, så den ikke kan bindes op. Så spørger de: kan {a:den her} laves om til en almindelig ring uden at klippe? Det kan den ikke. Vores rum har tre retninger. I et rum med fire kan alle den slags knuder løses op."@da ;
+      f:sources (
+        [ f:claim "I matematikken er enderne af en knude samlet. I fire dimensioner kan alle sådanne knuder løses op."@da ; f:title "Knot theory på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Knot_theory> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "braid-try" ;
+      f:text "Prøv selv! Bind tre snore i hver sin farve sammen i den ene ende. Flet 6 træk, og se, om farverne er kommet hjem. Prøv så med fire snore. Kan du finde en regel, der virker?"@da ]
+  ) ;
+  f:tasks (
+    f:flette-midten-efter-4
+    f:flette-yderst-efter-8
+    f:flette-fejl-i-fletningen
+    f:flette-hvad-holder
+    f:flette-flet-op
+    f:flette-ord-om-knuder
+    f:flette-midten-efter-9
+    f:flette-hvor-mange-gange-i-midten
+    f:flette-selmas-sko
+    f:flette-snoren-om-paelen
+  ) .
+
+f:flette-midten-efter-4 a f:NumberTask ; f:exercises f:flette ;
+  f:figure "braid-t-start" ;
+  f:prompt "Du begynder med venstre over midten. Hvilken tråd ligger i midten efter 4 træk?"@da ;
+  f:answer 1 ;
+  f:hint "Tag tre snore, eller skriv tallene op: 1 2 3. Byt om, ét træk ad gangen."@da ;
+  f:because "I midten ligger 1, 3, 2 og så 1 igen. Kernen begynder forfra efter 3 træk."@da .
+
+f:flette-yderst-efter-8 a f:NumberTask ; f:exercises f:flette ;
+  f:figure "braid-t-start" ;
+  f:prompt "Hvilken tråd ligger yderst til venstre efter 8 træk?"@da ;
+  f:answer 2 ;
+  f:hint "Hvornår er alle trådene kommet hjem? Hvor mange træk er der så tilbage?"@da ;
+  f:because "Efter 6 træk står der 1 2 3 igen. Så er der 2 træk tilbage. De giver 2 1 3 og 2 3 1, så tråd 2 ligger yderst."@da .
+
+f:flette-fejl-i-fletningen a f:NumberTask ; f:exercises f:flette ;
+  f:figure "braid-t-wrong" ;
+  f:prompt "Et sted er en yderste tråd gået under midten i stedet for over. Hvilket træk er forkert?"@da ;
+  f:answer 5 ;
+  f:hint "Den yderste skal ligge øverst i hvert kryds. Gå ned ét kryds ad gangen."@da ;
+  f:because "I kryds 5 ligger den yderste nederst. Alle andre steder ligger den øverst. For at rette det må du flette op bagfra, til du når dertil."@da .
+
+f:flette-hvad-holder a f:SortTask ; f:exercises f:flette ;
+  f:prompt "Hvad holder det sammen: tråde, der gnider mod hinanden, eller noget, der klistrer?"@da ;
+  f:groups (
+    [ f:label "Gnider"@da ; f:cards ( f:fl-fletning f:fl-knude f:fl-reb f:fl-vaevet ) ]
+    [ f:label "Klistrer"@da ; f:cards ( f:fl-lim f:fl-tape ) ]
+  ) ;
+  f:hint "Kan du skille det ad igen og få helt rene tråde?"@da ;
+  f:because "I de fire første er der kun tråde. De ligger over og under hinanden og klemmer. Derfor kan de også løsnes igen."@da .
+
+f:flette-flet-op a f:OrderTask ; f:exercises f:flette ;
+  f:prompt "Du flettede sådan: først elastik øverst, så 1 over 2, så 3 over 1 og til sidst elastik nederst. Nu skal alt laves om igen. Den øverste elastik skal holde trådene, mens du arbejder. Læg trinnene i rækkefølge."@da ;
+  f:order ( "tag nederste elastik af"@da "løft 3 tilbage"@da "løft 1 tilbage"@da "tag øverste elastik af"@da ) ;
+  f:hint "Hvad var det sidste, du gjorde?"@da ;
+  f:because "Det sidste skal gøres om først. Tråd 3 ligger oven på 1, så 1 kan ikke flyttes før 3."@da .
+
+f:flette-ord-om-knuder a f:FillSentencesTask ; f:exercises f:flette ;
+  f:prompt "Læg det ord i hvert hul, der passer."@da ;
+  f:sentences (
+    [ f:text "En fletning skal have mindst _ tråde."@da ; f:word "tre" ; f:figure "braid-c-braid" ]
+    [ f:text "Uden en _ i enden løber fletningen op."@da ; f:word "elastik" ; f:figure "braid-c-elastic" ]
+    [ f:text "Et råbåndsknob ligger _ på skoen."@da ; f:word "på tværs" ; f:figure "braid-c-bow" ]
+    [ f:text "Hver omgang om pælen giver mere _."@da ; f:word "gnidning" ; f:figure "braid-c-pole" ]
+  ) ;
+  f:distractors ( "to" "på langs" ) ;
+  f:hint "Læs sætningen højt med ordet i."@da ;
+  f:because "Gnidning går igen i dem alle. Trådene holder, fordi de klemmer på hinanden."@da .
+
+f:flette-midten-efter-9 a f:NumberTask ; f:exercises f:flette ;
+  f:figure "braid-t-start" ;
+  f:prompt "Du fletter videre med den samme regel. Hvilken tråd ligger i midten efter 9 træk?"@da ;
+  f:answer 2 ;
+  f:hint "Kernen er 1, 3, 2. Tæl frem i kerner på 3."@da ;
+  f:because "En kerne slutter efter 3, 6 og 9 træk. Den sidste i kernen er 2. Du behøver ikke flette dem alle."@da .
+
+f:flette-hvor-mange-gange-i-midten a f:NumberTask ; f:exercises f:flette ;
+  f:figure "braid-t-start" ;
+  f:prompt "Du fletter 12 træk. Hvor mange gange kommer tråd 1 ind i midten?"@da ;
+  f:answer 4 ;
+  f:hint "Tråd 1 kommer i midten ved træk 1. Hvornår kommer den igen?"@da ;
+  f:because "Den kommer i midten ved træk 1, 4, 7 og 10. De to andre gør det lige så tit, så arbejdet er delt lige."@da .
+
+f:flette-selmas-sko a f:EvidenceTask ; f:exercises f:flette ;
+  f:prompt "Peg på den linje, der viser fejlen i det, hænderne gjorde."@da ;
+  f:passage f:tekst-selmas-sko ; f:evidence ( "Så lavede hun sløjfen, også med højre over venstre."@da ) ;
+  f:sources (
+    [ f:claim "En sløjfe bundet som en kællingeknude lægger sig på langs og går lettere op."@da ; f:title "Shoelaces på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Shoelaces> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
+  f:hint "Hvordan bliver de to halvdele spejlet? Hvor er de ens i historien?"@da ;
+  f:because "Begge halvdele gik samme vej, så det blev en kællingeknude. At sløjfen lå på langs, var tegnet på fejlen og ikke selve fejlen."@da .
+
+f:flette-snoren-om-paelen a f:NumberTask ; f:exercises f:flette ;
+  f:figure "knot-pole" ;
+  f:prompt "Et reb er viklet om en pæl. Med netop det reb og den pæl går det sådan. 1 omgang: du kan holde 2 sække. 2 omgange: 4 sække. 3 omgange: 8 sække. Sækkene bliver dobbelt så mange, hver gang der kommer en omgang mere. Hvor mange sække kan du holde med 4 omgange?"@da ;
+  f:answer 16 ;
+  f:sources (
+    [ f:claim "Den kraft, der kan holdes, vokser eksponentielt med antallet af omgange."@da ; f:title "Capstan equation på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Capstan_equation> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
+  f:hint "Se på 2, 4, 8. Hvad sker der hver gang?"@da ;
+  f:because "Det er et mønster, der vokser: 2, 4, 8, 16. Hver omgang fordobler det, den forrige kunne. Derfor er få omgange nok til et skib."@da .
+
+f:fl-fletning a f:Card ; f:label "fletning"@da ; f:figure "braid-c-braid" ; f:source <https://lex.dk/fletning> .
+f:fl-knude a f:Card ; f:label "knude"@da ; f:figure "braid-c-knot" ; f:source <https://en.wikipedia.org/wiki/Capstan_equation> .
+f:fl-reb a f:Card ; f:label "snoet reb"@da ; f:figure "braid-c-rope" ; f:source <https://en.wikipedia.org/wiki/Rope> .
+f:fl-vaevet a f:Card ; f:label "vævet stof"@da ; f:figure "braid-c-woven" ; f:source <https://en.wikipedia.org/wiki/Braid> .
+f:fl-lim a f:Card ; f:label "lim"@da ; f:figure "braid-c-glue" ; f:source <https://en.wikipedia.org/wiki/Adhesive_tape> .
+f:fl-tape a f:Card ; f:label "tape"@da ; f:figure "braid-c-tape" ; f:source <https://en.wikipedia.org/wiki/Adhesive_tape> .
+
+f:tekst-selmas-sko a f:Passage ; f:lines (
+    "Selma bandt sine sko om morgenen."@da
+    "Først lagde hun højre bånd over venstre."@da
+    "Så lavede hun sløjfen, også med højre over venstre."@da
+    "Sløjfen lå på langs af skoen."@da
+    "Klokken 10 var den gået op."@da
+    "Hun bandt den om igen."@da
+    "Denne gang lagde hun venstre over højre til sidst."@da
+    "Så holdt den hele dagen."@da
+  ) .
