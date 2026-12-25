@@ -1,0 +1,155 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: hver opgave er skrevet om til en regel og regnet efter i et særskilt script. Tændstikkerne på figurerne er tegnet ud fra reglen og talt.
+# François Viète og bogstaver i 1591: https://mathshistory.st-andrews.ac.uk/Biographies/Viete/ (fundet med en søgning. Siden kunne ikke åbnes herfra)
+# Teksten siger rækkefølgen med ord, når plus og gange er blandet, for den lærer man først i Regnearternes rækkefølge.
+
+f:modul-variable a f:Module ;
+  f:teaches f:variable ;
+  f:question "Hvorfor bruger man bogstaver i matematik?"@da ;
+  f:steps (
+    [ f:figure "var-ages" ;
+      f:text "En ven er 3 år ældre end {a:dig}. Hvor gammel er {b:vennen}? Det kommer an på, hvor gammel du er. Er du 5, er vennen 8, og er du 40, er vennen 43. Tallene skifter hele tiden, men reglen er den samme."@da ]
+    [ f:figure "var-letter" ;
+      f:text "Skriv {a:a} i stedet for din alder. Så er vennen {b:a plus 3}. Nu står hele tabellen på én linje. Den passer i dag, om 10 år og for alle andre med sådan en ven."@da ]
+    [ f:figure "var-box" ;
+      f:text "Et bogstav, der står for et tal, som kan ændre sig, hedder en variabel. Tænk på en kasse med et navn på. Navnet er det samme, men {a:tallet i kassen} kan skiftes ud."@da ]
+    [ f:figure "var-same" ;
+      f:text "Det samme bogstav er det samme tal hele vejen gennem et stykke. Er {a:a} lig med 5, så er a plus a lig med 10. Du må ikke sætte 5 ind det ene sted og {b:9} det andet. Ellers kunne ingen vide, hvad a plus a er. Skal det være to tal, bruger man to bogstaver."@da ]
+    [ f:figure "var-any" ;
+      f:text "To forskellige bogstaver må gerne være forskellige tal. De må også gerne være det samme tal. {a:a} plus {b:b} er lig med {b:b} plus {a:a}. Én linje siger noget om uendeligt mange stykker."@da ]
+    [ f:figure "var-letter" ;
+      f:text "Er {a:a} en forkortelse for alder? Nej. Bogstavet er altid et tal. Skriver man æ for æbler, er det antallet af æbler og ikke selve æblerne. Man må vælge det bogstav, man vil."@da ]
+    [ f:figure "var-three-n" ;
+      f:text "Nu kan du gøre noget nyt med en talfølge. 3, 6, 9, 12. Tal nummer 4 er 3 gange 4, og tal nummer {a:n} er {b:3 gange n}. Så er tal nummer 100 lig med 300. Du skal ikke skrive de første 99."@da ]
+    [ f:figure "var-write" ;
+      f:text "3 gange n skriver man kort: {a:3n}. Gangetegnet er udeladt. Mellem to tal må man ikke udelade det, for 3 gange 5 ville ligne {b:35}. Ved et bogstav kan man ikke tage fejl. Er n lig med 5, er 3n lig med 15."@da ]
+    [ f:figure "var-matches" ;
+      f:text "Læg firkanter af tændstikker. {b:Én tændstik} står først, og hver firkant bruger 3 mere. Med n firkanter er det 3 gange n, og så 1 til. For 100 firkanter er det 301. Du fandt reglen ved at se, hvordan figuren er bygget."@da ]
+    [ f:figure "var-box" ;
+      f:text "Må der stå hvad som helst i kassen? Det bestemmer historien. Er {a:a} et antal børn, kan det ikke være en halv. Er det en temperatur, kan det være under nul. Er det bare et tal, må det være alle tal."@da ]
+    [ f:figure "var-counter" ;
+      f:text "Er n plus n altid større end n? Det passer for 1, 2 og 3. Men med {a:0} er det 0 plus 0, og det er ikke større. Ét tal, der ikke passer, er nok. Så er reglen ikke sand for alle tal."@da ]
+    [ f:figure "var-history" ;
+      f:text "Før skrev man det meste med ord, og kun nogle få brugte bogstaver. I 1591 gjorde franskmanden Viète det til et system. Han brugte bogstaver både for tal, man kender, og tal, man leder efter. Han skrev ikke helt som os, men idéen er den samme."@da ]
+    [ f:figure "var-any" ;
+      f:text "Er et bogstav altid et tal, der ændrer sig? Nej, nogle gange gemmer det ét bestemt tal, som du skal finde. Så kalder man det en ubekendt. Her står {a:a} og {b:b} for alle tal på én gang. Se efter, hvad bogstavet bliver brugt til."@da ]
+  ) ;
+  f:tasks (
+    f:variable-ven
+    f:variable-tabellen
+    f:variable-fem-n
+    f:variable-tre-ens
+    f:variable-stole
+    f:variable-find-reglen
+    f:variable-trekanter
+    f:variable-baglaens
+    f:variable-ben
+    f:variable-summen-er-fast
+    f:variable-nummer-tyve
+    f:variable-samme-tal
+    f:variable-modeksempler
+    f:variable-stoerst
+    f:variable-altid-samme-raekke
+    f:variable-hold-to
+  ) .
+
+f:variable-ven a f:NumberTask ; f:exercises f:variable ;
+  f:prompt "En ven er 3 år ældre end dig. Du er a år, og vennen er a plus 3. Hvor gammel er vennen, når a er 9?"@da ;
+  f:answer 12 ;
+  f:hint "Sæt 9 ind, hvor der står a."@da ;
+  f:because "9 plus 3 er 12."@da .
+
+f:variable-tabellen a f:NumberTask ; f:exercises f:variable ;
+  f:figure "var-task-table" ;
+  f:prompt "Hvad skal der stå i stedet for spørgsmålstegnet?"@da ;
+  f:answer 14 ;
+  f:hint "Hvad gør reglen ved n hver gang? Den gør det samme ved 10."@da ;
+  f:because "Tallet er altid n plus 4. 10 plus 4 er 14."@da .
+
+f:variable-fem-n a f:NumberTask ; f:exercises f:variable ;
+  f:prompt "Hvad er 5n, når n er 6?"@da ;
+  f:answer 30 ;
+  f:hint "Der er et gangetegn, som ikke er skrevet."@da ;
+  f:because "5n er 5 gange n. 5 gange 6 er 30."@da .
+
+f:variable-tre-ens a f:NumberTask ; f:exercises f:variable ;
+  f:prompt "Hvad er x plus x plus x, når x er 8?"@da ;
+  f:answer 24 ;
+  f:hint "Det samme bogstav er det samme tal alle tre steder."@da ;
+  f:because "8 plus 8 plus 8 er 24. Det er også 3 gange 8."@da .
+
+f:variable-stole a f:NumberTask ; f:exercises f:variable ;
+  f:prompt "Et bord har 4 stole. b borde har 4b stole. Hvor mange stole er der til 25 borde?"@da ;
+  f:answer 100 ;
+  f:hint "Hvad står b for? Er det et bord eller et antal?"@da ;
+  f:because "b er antallet af borde. 4 gange 25 er 100."@da .
+
+f:variable-find-reglen a f:NumberTask ; f:exercises f:variable ;
+  f:prompt "7, 14, 21, 28. Tal nummer n er et tal gange n. Hvad er tal nummer 50?"@da ;
+  f:answer 350 ;
+  f:hint "Hvad skal du gange 1 med for at få 7? Og 2 med for at få 14?"@da ;
+  f:because "Tal nummer n er 7n. 7 gange 50 er 350."@da .
+
+f:variable-trekanter a f:NumberTask ; f:exercises f:variable ;
+  f:figure "var-task-triangles" ;
+  f:prompt "Læg trekanter af tændstikker på en række. Hvor mange tændstikker skal du bruge til 10 trekanter?"@da ;
+  f:build "Læg de tre rækker med tændstikker. Læg så en række med 4 trekanter."@da ;
+  f:answer 21 ;
+  f:hint "Én tændstik står først. Hvor mange mere bruger hver trekant?"@da ;
+  f:because "Hver trekant bruger 2 mere. 2 gange 10 er 20, og 1 til er 21."@da .
+
+f:variable-baglaens a f:NumberTask ; f:exercises f:variable ;
+  f:prompt "Tallet 5n er 45. Hvad er n?"@da ;
+  f:answer 9 ;
+  f:hint "5 gange hvad er 45?"@da ;
+  f:because "5 gange 9 er 45."@da .
+
+f:variable-ben a f:NumberTask ; f:exercises f:variable ;
+  f:prompt "Der er h hunde og f fugle. Gang h med 4 og f med 2, og læg de to sammen. Så har du antallet af ben. Hvor mange ben er der, når h er 3 og f er 5?"@da ;
+  f:answer 22 ;
+  f:hint "Find hundenes ben først. Find så fuglenes."@da ;
+  f:because "3 hunde har 12 ben. 5 fugle har 10 ben. Det er 22."@da .
+
+f:variable-summen-er-fast a f:NumberTask ; f:exercises f:variable ;
+  f:prompt "a plus b er 12 hele tiden. a stiger fra 5 til 9. Hvad ender b på?"@da ;
+  f:answer 3 ;
+  f:hint "Hvad var b, da a var 5? Hvad må der ske med b, når a vokser?"@da ;
+  f:because "9 plus 3 er 12. a blev 4 større, så b blev 4 mindre."@da .
+
+f:variable-nummer-tyve a f:NumberTask ; f:exercises f:variable ;
+  f:figure "var-task-table-steps" ;
+  f:prompt "Se på tabellen. Hvad er tallet, når n er 20?"@da ;
+  f:answer 39 ;
+  f:hint "Sammenlign med 2, 4, 6, 8. Hvor meget mangler der hver gang?"@da ;
+  f:because "Tallet er altid 1 mindre end 2n. 2 gange 20 er 40, og 1 mindre er 39."@da .
+
+f:variable-samme-tal a f:NumberTask ; f:exercises f:variable ;
+  f:prompt "n plus n er lig med n gange n. Det passer, når n er 0. For hvilket andet tal passer det?"@da ;
+  f:answer 2 ;
+  f:hint "Prøv 1. Prøv så det næste."@da ;
+  f:because "2 plus 2 er 4, og 2 gange 2 er 4. For 3 er det 6 og 9, og derfra vokser gange hurtigst."@da .
+
+f:variable-modeksempler a f:NumberTask ; f:exercises f:variable ;
+  f:prompt "Nogen siger: n gange n er altid større end n. Prøv de hele tal 0, 1, 2, 3 og videre. For hvor mange af dem passer det ikke?"@da ;
+  f:answer 2 ;
+  f:hint "Begynd helt fra bunden."@da ;
+  f:because "0 gange 0 er 0, og 1 gange 1 er 1. De er ikke større. Fra 2 og op passer det."@da .
+
+f:variable-stoerst a f:NumberTask ; f:exercises f:variable ;
+  f:prompt "Et tal hedder n. Et andet er n plus 7. Et tredje er n plus 2. Hvor langt er der fra det mindste til det største?"@da ;
+  f:answer 7 ;
+  f:hint "Prøv med n lig med 10. Prøv så et andet tal."@da ;
+  f:because "Der er altid 7 fra n til n plus 7. Du behøver ikke vide, hvad n er."@da .
+
+f:variable-altid-samme-raekke a f:OrderTask ; f:exercises f:variable ;
+  f:prompt "n er et helt tal, der er større end 5. Du ved ikke mere. Læg det mindste først."@da ;
+  f:order ( "n plus 1"@da "n plus 5"@da "2n"@da "3n"@da "5n"@da ) ;
+  f:hint "2n er n plus n. Sammenlign det med de andre, der har n plus noget."@da ;
+  f:because "n er større end 5. Derfor er n plus n mere end n plus 5. Rækkefølgen er den samme for alle de tal."@da .
+
+f:variable-hold-to a f:NumberTask ; f:exercises f:variable ;
+  f:prompt "To følger begynder ens: 5, 10, 15 og 5, 10, 20. I den ene er tal nummer n lig med 5n. Hvad er tal nummer 5 i den anden, når hvert tal bliver fordoblet?"@da ;
+  f:answer 80 ;
+  f:hint "Gå videre fra 20. Er 5n reglen her?"@da ;
+  f:because "5, 10, 20, 40, 80. Den følger ikke 5n. De to første tal er ikke nok til at kende reglen."@da .
