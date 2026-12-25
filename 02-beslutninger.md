@@ -82,6 +82,8 @@
 | 59 | Dyr, tal/figur og talstørrelse er events. Navn og alder er stadig indstillinger på enheden | Det nyeste valg gælder, også efter en import. Det, der er skrevet i loggen, bliver i dens historik, og derfor holdes navn og alder ude |
 | 72 | Et svar med belæg gives ved at pege på de linjer i en tekst, der viser det. Viser flere linjer det, skal barnet finde dem alle. Linjerne kan læses højt, undtagen når opgaven er at læse selv | Hvad en tekst betyder, kan en maskine ikke afgøre, men den kan se, om linjen er den rigtige. Med mindst 6 linjer kan svaret ikke let gættes |
 | 73 | Det samme forsøg må gøres igen og tæller hver gang mod de 5 (præciserer 29). App'en gemmer kun, at forsøget er færdigt, ikke det, barnet lavede. Et emne uden facit har kun opgaver af formen `TryTask` | Historie nummer to er lige så meget arbejde som den første. Barnet laver det på papir, med stemmen eller med kroppen, og så skal loggen ikke gemme private tekster. Blandede et emne begge slags, kunne barnet ikke se, hvad der tæller |
+| 74 | Kilder er indhold: hver har en påstand, en titel, en adresse og den dag, nogen læste siden. App'en viser dem på hvert modul, også dem, ingen har læst endnu | Et barn, der tænker hurtigt, spørger *hvor ved du det fra?* I en kommentar kunne kun den, der skrev, se svaret, og ingen kunne se, om siden var læst eller kun fundet |
+| 75 | Et råd om sikkerhed eller sundhed er kun med, hvor det giver mening og øger forståelsen af emnet | Modulet lærer et emne fra sig og er ikke en liste med advarsler. *Vand gør en oliebrand værre, fordi vandet synker ned og koger* forklarer noget. Et råd uden sit hvorfor gør ikke |
 
 ### Kontrol af opgaver
 
