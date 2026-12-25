@@ -64,6 +64,31 @@ public sealed class RdfGraph
                 $"Invalid Turtle at line {result.FirstError.Position.Line}, column {result.FirstError.Position.Column}: {result.FirstError.Kind}");
     }
 
+    /// <summary>The ids of everything that is described here.</summary>
+    public IEnumerable<string> Ids => triples.Keys.Select(s => s.LocalName()).OfType<string>();
+
+    /// <summary>The id of a subject, and then of everything it leads to, directly or through others.</summary>
+    public IEnumerable<string> IdsFrom(RdfTerm subject)
+    {
+        HashSet<RdfTerm> seen = new(RdfTerm.Comparer) { subject };
+        Queue<RdfTerm> next = new(seen);
+        while (next.TryDequeue(out RdfTerm? term))
+        {
+            if (term.LocalName() is { } id)
+            {
+                yield return id;
+            }
+
+            foreach ((_, RdfTerm about) in triples.GetValueOrDefault(term) ?? [])
+            {
+                if (seen.Add(about))
+                {
+                    next.Enqueue(about);
+                }
+            }
+        }
+    }
+
     public IEnumerable<RdfTerm> SubjectsOfType(string localName)
     {
         RdfTerm type = Vocabulary.Term(localName);
