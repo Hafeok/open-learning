@@ -83,14 +83,24 @@
             <div class="f-feedback"><Icon Name="not-yet" /><p class="read-medium">f-feedback er ikke endnu. Der er ingen farve for forkert.</p></div>
         </section>
 
+        <section>
+            <h2 class="question">NumberAnswer med alle taster</h2>
+            <NumberAnswer HasMinus HasComma HasBar />
+        </section>
+
         @foreach (LearningTask task in Tasks)
         {
             <section @key="task.Id" data-form="@task.GetType().Name">
                 <h2 class="question">TaskAnswer: @task.GetType().Name</h2>
-                <TaskAnswer Task="task" HasMinus="true" AnswerChanged="a => answers[task.Id] = a" />
+                <TaskAnswer Task="task" AnswerChanged="a => answers[task.Id] = a" />
                 <p class="adult">Svar: @(answers.GetValueOrDefault(task.Id) ?? "ikke færdigt")</p>
             </section>
         }
+
+        <section>
+            <h2 class="question">SourceList</h2>
+            <SourceList Sources="@([new("Det, kilden er belæg for.", "Titel på kilden", "https://lex.dk/", new DateOnly(2026, 12, 25))])" />
+        </section>
 
         <section>
             <h2 class="question">KaleidoscopeView</h2>

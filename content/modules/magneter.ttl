@@ -1,0 +1,236 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et script regner ud, om to ender trækker eller skubber (ens skubber, forskellige trækker), og hvilken ende der er hvad, når en magnet knækker.
+# magneter-find-magneten er prøvet for alle muligheder af magnet og jern på A, B, C og D.
+# magneter-to-vogne: magnet mod magnet følger reglen om ender, jern bliver altid trukket, og jern mod jern gør ingenting.
+# Forenklet: også andre stoffer bliver påvirket af magneter, men så svagt, at det skal måles. Det siger teksten.
+# Områderne i jern hedder domæner. Teksten kalder hvert område en lille magnet.
+# Kilderne til engelsk Wikipedia er læst i Wikimedias egen udgave af artiklerne fra 1. november 2023.
+
+f:modul-magneter a f:Module ;
+  f:teaches f:magneter ;
+  f:question "Hvad får du, hvis du knækker en magnet midt over?"@da ;
+  f:steps (
+    [ f:figure "magnet-through" ;
+      f:text "En magnet kan trække i et søm uden at røre det. Den kan også trække gennem papir, træ, glas og din hånd. Men en tyk plade af jern skærmer, for jernet tager selv imod trækket."@da ;
+      f:sources (
+        [ f:claim "En skærm af jern stopper ikke feltet. Den trækker det ind i sig og leder det udenom."@da ; f:title "Electromagnetic shielding, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Electromagnetic_shielding> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "magnet-which" ;
+      f:text "Den trækker kraftigt i {a:jern}, nikkel og kobolt. Stål er mest jern, så det meste stål hænger fast. {b:Kobber, guld og aluminium} er også metaller, men de bliver påvirket så svagt, at det skal måles."@da ;
+      f:sources (
+        [ f:claim "Jern, kobolt og nikkel er stærkt magnetiske."@da ; f:title "Ferromagnetisme, Lex" ; f:url <https://lex.dk/ferromagnetisme> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Andre stoffer bliver påvirket meget svagt af en magnet."@da ; f:title "Magnetisme, Lex" ; f:url <https://lex.dk/magnetisme> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "magnet-poles" ;
+      f:text "En magnet er stærkest i enderne. De hedder poler. Hænger magneten frit i en snor, drejer den ene ende sig mod nord. Den hedder {a:nordpolen} og skrives N. Den anden er {b:sydpolen} og skrives S. Hvorfor den drejer, kommer i emnet Kompasset."@da ;
+      f:sources (
+        [ f:claim "En magnet er stærkest ved polerne."@da ; f:title "Magnet, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Magnet> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En magnet, der hænger frit, peger mod nord med sin nordpol."@da ; f:title "Kompas, Lex" ; f:url <https://lex.dk/kompas> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "magnet-pairs" ;
+      f:text "Sæt to magneter ud for hinanden. Nord og syd {a:trækker} i hinanden. Nord og nord {b:skubber}, og det gør syd og syd også. Prøv at presse to ens ender sammen. Det føles som en usynlig pude."@da ]
+    [ f:figure "magnet-field" ;
+      f:text "Hvordan kan en magnet trække uden at røre? Rundt om den er der noget usynligt, der hedder et felt. Feltet kan skubbe og trække i andre magneter. På tegningen er feltet vist med streger. I virkeligheden er der ingen streger."@da ]
+    [ f:figure "magnet-field-pairs" ;
+      f:text "Møder {a:nord} en {b:syd}, går feltet lige over fra den ene til den anden. Så trækker det. Møder to ens ender hinanden, må feltet bøje væk, og så skubber det. Du kan tegne feltet i emnet Magnetfelter. Hvorfor der overhovedet findes felter, ved ingen."@da ]
+    [ f:figure "magnet-broken" ;
+      f:text "Knæk nu en magnet midt over. Får du {a:en nordpol} i den ene hånd og {b:en sydpol} i den anden? Nej. Du får to hele magneter. Begge har nord i den ene ende og syd i den anden."@da ;
+      f:sources (
+        [ f:claim "Bliver en stangmagnet brækket over, er begge stykker hele magneter med to poler."@da ; f:title "Magnet, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Magnet> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "magnet-tiny" ;
+      f:text "Hvorfor? Alt er bygget af atomer. De er så små, at du ikke kan se dem. I jern er hvert atom en lille magnet. I en stor magnet peger de fleste samme vej."@da ]
+    [ f:figure "magnet-broken" ;
+      f:text "Inde i magneten ligger {a:nord} op ad {b:syd}, så de ophæver hinanden. Kun i enderne mangler der en nabo. Derfor er magneten stærkest dér. Knækker du den, får bruddet to nye ender uden nabo: en {a:nord} og en {b:syd}."@da ]
+    [ f:figure "magnet-tiny" ;
+      f:text "Hvorfor er alt jern så ikke magneter? I almindeligt jern er der mange små områder. I hvert område peger atomerne samme vej. Men områderne peger hver sin vej, så de ophæver hinanden. Kald hvert område en lille magnet."@da ;
+      f:sources (
+        [ f:claim "I jern er der små områder, domæner. I almindeligt jern ophæver de hinanden."@da ; f:title "Ferromagnetisme, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Ferromagnetisme> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "magnet-nail-turns" ;
+      f:text "Kommer en magnet tæt på, vokser de områder, der peger dens vej. Andre drejer sig. Så er sømmet selv en magnet, så længe den er der. Derfor kan det løfte et søm mere."@da ;
+      f:sources (
+        [ f:claim "Når en magnet kommer tæt på, drejer nogle områder sig, og de områder, der allerede vender rigtigt, vokser."@da ; f:title "Ferromagnetisme, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Ferromagnetisme> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "magnet-nail-turns" ;
+      f:text "Hvorfor skærmer en tyk jernplade så for en magnet? Den bliver også selv en magnet. Men pladen er bred, så feltet drejer af inde i jernet og løber ud til siderne. Kun lidt når igennem. Et søm er smalt, så dér kommer feltet ud i den anden ende."@da ;
+      f:sources (
+        [ f:claim "En jernplade trækker feltet ind i sig og leder det udenom."@da ; f:title "Electromagnetic shielding, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Electromagnetic_shielding> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "magnet-which" ;
+      f:text "Skeer og gafler er drilske. Nogle slags rustfrit stål hænger ikke fast, selv om det er mest {a:jern}. Dér sidder atomerne i et andet mønster, og så vender de små magneter ikke ens."@da ;
+      f:sources (
+        [ f:claim "Rustfrit stål med atomerne i et bestemt mønster, austenit, er ikke magnetisk."@da ; f:title "Rustfrit stål, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Rustfrit_st%C3%A5l> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "magnet-always-pull" ;
+      f:text "De små magneter vender altid sådan, at nord møder syd. Derfor bliver jern trukket af begge ender og aldrig skubbet væk. Prøver du en ting med en magnet, er det kun et skub, der beviser, at tingen også er en magnet. Et træk kan bare være jern."@da ]
+    [ f:figure "magnet-make" ;
+      f:text "Du kan lave en magnet. Stryg {a:den samme ende} af en magnet hen ad et søm, samme vej mange gange. Løft magneten på vejen tilbage. Mange af de små magneter bliver stående. Slår du hårdt på sømmet, kommer de i uorden igen."@da ;
+      f:sources (
+        [ f:claim "Man kan lave en magnet ved at stryge samme vej flere gange. Hårde slag gør den svagere."@da ; f:title "Magnet, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Magnet> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "magnet-tiny" ;
+      f:text "Hvorfor mister sømmet kraften, når en rigtig magnet bliver ved? I blødt jern vender de små magneter sig let. Så kommer de også let i uorden igen. I hårdt stål og i færdige magneter sidder de næsten fast."@da ;
+      f:sources (
+        [ f:claim "Bløde magnetiske stoffer skifter let retning. Hårde stoffer som stål holder på den."@da ; f:title "Magnetisme, Lex" ; f:url <https://lex.dk/magnetisme> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "magnet-hot" ;
+      f:text "Varme gør det samme. Når jern bliver over cirka {a:770 grader}, ryster atomerne så meget, at de små magneter ikke kan holde retningen. Så hænger jernet slet ikke fast. Når det køler af, kan det igen. Men var det en magnet, er kraften væk, for nu peger de hver sin vej."@da ;
+      f:sources (
+        [ f:claim "Jern er ikke magnetisk over 770 grader."@da ; f:title "Ferromagnetisme, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Ferromagnetisme> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "magnet-electrons" ;
+      f:text "Hvorfor er atomer små magneter? Inde i dem er der elektroner, og hver elektron er selv en magnet. I de fleste stoffer sidder de to og to, hver sin vej, og ophæver hinanden. I jern er der nogle tilovers. Hvorfor de så vender ens, kræver meget svær matematik."@da ;
+      f:sources (
+        [ f:claim "Jerns magnetisme kommer af elektroner, der ikke sidder i par."@da ; f:title "Ferromagnetisme, Lex" ; f:url <https://lex.dk/ferromagnetisme> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Sidder alle elektroner i par, ophæver de hinanden."@da ; f:title "Curie temperature, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Curie_temperature> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "magnet-near-far" ;
+      f:text "Trækket bliver hurtigt svagt, når afstanden vokser. Lige ved magneten er det stort. Lidt væk er det næsten ingenting. Derfor kan et tykt stykke papir være nok til, at en seddel falder ned fra køleskabet."@da ]
+    [ f:figure "magnet-near-far" ;
+      f:text "Hvorfor så hurtigt? Magneten har to ender, og de virker hver sin vej. Tæt på er den ene ende meget nærmere end den anden, så den vinder. Langt væk er de næsten lige langt fra dig. Så ophæver de næsten hinanden."@da ]
+    [ f:figure "magnet-alone" ;
+      f:text "Kan man slet ikke få {a:en nordpol} alene? Ingen har nogensinde fundet en. Men der er intet, vi kender, der forbyder den. Forskere leder stadig i store forsøg. Finder de én, bliver det en verdensnyhed."@da ;
+      f:sources (
+        [ f:claim "Ingen har set en magnet med kun én pol, men flere teorier har plads til den."@da ; f:title "Magnetisk monopol, Lex" ; f:url <https://lex.dk/magnetisk_monopol> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Forskere leder efter den i store forsøg."@da ; f:title "Magnetic monopole, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Magnetic_monopole> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "magnet-broken" ;
+      f:text "Så hvad får du, når du knækker en magnet? To mindre magneter. Knæk dem igen, og du har fire. Du kan blive ved helt ned til det enkelte atom. Det har også både {a:nord} og {b:syd}."@da ]
+  ) ;
+  f:tasks (
+    f:magneter-haenger-fast
+    f:magneter-par
+    f:magneter-knaekket
+    f:magneter-find-magneten
+    f:magneter-soem-kaede
+    f:magneter-afstand
+    f:magneter-mister-kraften
+    f:magneter-gennem
+    f:magneter-skrot
+    f:magneter-lav-en-magnet
+    f:magneter-to-vogne
+  ) .
+
+f:magneter-haenger-fast a f:SortTask ; f:exercises f:magneter ;
+  f:prompt "Her er et søm af jern, en clips af stål, en guldring, en kobberledning, aluminiums-folie og en træklods. Hvad hænger fast i en magnet?"@da ;
+  f:groups (
+    [ f:label "Hænger fast"@da ; f:cards ( f:magneter-haenger-fast-soem f:magneter-haenger-fast-clips ) ]
+    [ f:label "Hænger ikke fast"@da ; f:cards ( f:magneter-haenger-fast-guld f:magneter-haenger-fast-kobber f:magneter-haenger-fast-folie f:magneter-haenger-fast-trae ) ]
+  ) ;
+  f:hint "Er det nok, at noget er metal?"@da ;
+  f:because "Jern trækkes kraftigt, og stål er mest jern. Guld, kobber og aluminium er også metaller, men dér ophæver de små magneter næsten hinanden."@da .
+
+f:magneter-par a f:SortTask ; f:exercises f:magneter ;
+  f:prompt "To magneter ligger ud for hinanden. Se på de to ender i midten. Trækker de, eller skubber de?"@da ;
+  f:groups (
+    [ f:label "Trækker"@da ; f:cards ( f:magneter-par-1 f:magneter-par-4 ) ]
+    [ f:label "Skubber"@da ; f:cards ( f:magneter-par-2 f:magneter-par-3 ) ]
+  ) ;
+  f:hint "Er de to ender i midten ens?"@da ;
+  f:because "Ens ender skubber, og forskellige ender trækker. Bogstaverne yderst betyder ikke noget her."@da .
+
+f:magneter-knaekket a f:SortTask ; f:exercises f:magneter ;
+  f:prompt "En magnet er knækket i tre stykker, og de ligger, som de sad. Enden længst til venstre er nord. Hvad er den ende, pilen peger på?"@da ;
+  f:groups (
+    [ f:label "Nord"@da ; f:cards ( f:magneter-knaekket-2 f:magneter-knaekket-4 ) ]
+    [ f:label "Syd"@da ; f:cards ( f:magneter-knaekket-1 f:magneter-knaekket-3 f:magneter-knaekket-5 ) ]
+  ) ;
+  f:hint "Hvert stykke er en hel magnet. Hvad er der så i den anden ende af det første stykke?"@da ;
+  f:because "Hvert stykke har nord til venstre og syd til højre, for de små magneter indeni peger alle samme vej."@da .
+
+f:magneter-find-magneten a f:SortTask ; f:exercises f:magneter ;
+  f:prompt "Fire stænger ligner hinanden. Hver stang er enten en magnet eller almindeligt jern. A og B skubber til hinanden. C trækker i A. Begge ender af D trækker i den samme ende af A. Hvad ved du helt sikkert?"@da ;
+  f:groups (
+    [ f:label "Er en magnet"@da ; f:cards ( f:magneter-find-magneten-a f:magneter-find-magneten-b ) ]
+    [ f:label "Er jern"@da ; f:cards ( f:magneter-find-magneten-d ) ]
+    [ f:label "Det kan man ikke vide"@da ; f:cards ( f:magneter-find-magneten-c ) ]
+  ) ;
+  f:hint "Kan jern skubbe? Og hvad ville der ske med den ene ende af D, hvis D var en magnet?"@da ;
+  f:because "Kun magneter kan skubbe, så A og B er magneter. Var D en magnet, ville den ene ende skubbe. C har kun trukket, så det kan man ikke vide."@da .
+
+f:magneter-soem-kaede a f:OrderTask ; f:exercises f:magneter ;
+  f:prompt "Du løfter to søm efter hinanden med en magnet. Læg det, der sker, i rækkefølge."@da ;
+  f:order ( "magneten kommer tæt på det første søm"@da "de små magneter i sømmet vender ens"@da "det første søm løfter et søm mere"@da "du tager magneten væk"@da "sømmene falder fra hinanden"@da ) ;
+  f:hint "Hvorfor kan et søm løfte et andet søm?"@da ;
+  f:because "Sømmet blev selv en magnet, så længe den rigtige magnet var der. Bagefter peger de fleste små magneter igen hver sin vej."@da .
+
+f:magneter-afstand a f:OrderTask ; f:exercises f:magneter ;
+  f:prompt "Et søm kan ligge fire steder. Læg det sted først, hvor magneten trækker mest."@da ;
+  f:order ( "helt inde ved magneten"@da "en fingerbredde fra magneten"@da "en håndsbredde fra magneten"@da "en arms længde fra magneten"@da ) ;
+  f:hint "Hvor føles trækket tydeligst, når du prøver?"@da ;
+  f:because "Trækket falder meget hurtigt med afstanden. En arms længde væk kan sømmet slet ikke mærke det."@da .
+
+f:magneter-mister-kraften a f:SortTask ; f:exercises f:magneter ;
+  f:prompt "En stang af magnetisk jern ligger i et bål, får hårde slag, ligger i sne, ligger i vand eller er pakket ind i papir. Hvor mister den kraft?"@da ;
+  f:groups (
+    [ f:label "Mister kraft"@da ; f:cards ( f:magneter-mister-kraften-baal f:magneter-mister-kraften-slag ) ]
+    [ f:label "Mister næsten intet"@da ; f:cards ( f:magneter-mister-kraften-sne f:magneter-mister-kraften-vand f:magneter-mister-kraften-papir ) ]
+  ) ;
+  f:hint "Hvad kan ryste de små magneter ud af retning?"@da ;
+  f:because "Varme og slag ryster de små magneter. Kulde gør det modsatte: atomerne ryster mindre. Papir og vand gør ingenting ved dem."@da .
+
+f:magneter-gennem a f:SortTask ; f:exercises f:magneter ;
+  f:prompt "Du holder en stærk magnet på den ene side og et søm på den anden. Imellem er der papir, en hånd, glas, et tyndt bræt eller en tyk jernplade. Kan magneten trække i sømmet?"@da ;
+  f:groups (
+    [ f:label "Ja"@da ; f:cards ( f:magneter-gennem-papir f:magneter-gennem-haand f:magneter-gennem-glas f:magneter-gennem-braet ) ]
+    [ f:label "Næsten ikke"@da ; f:cards ( f:magneter-gennem-jern ) ]
+  ) ;
+  f:hint "Hvilken af tingene bliver selv trukket af magneten?"@da ;
+  f:because "Papir, hånd, glas og træ gør ingenting ved magneten. I jernpladen drejer de små magneter sig og tager imod trækket."@da .
+
+f:magneter-skrot a f:SortTask ; f:exercises f:magneter ;
+  f:prompt "På en skrotplads løfter en kran med en stor magnet. I bunken ligger en konservesdåse af stål, et jernrør, en dåse af aluminium, et kobberrør og en flaske af plast. Hvad følger med op?"@da ;
+  f:groups (
+    [ f:label "Følger med op"@da ; f:cards ( f:magneter-skrot-daase f:magneter-skrot-jern ) ]
+    [ f:label "Bliver liggende"@da ; f:cards ( f:magneter-skrot-alu f:magneter-skrot-kobber f:magneter-skrot-plast ) ]
+  ) ;
+  f:hint "Du kan ikke se det på formen. Hvad er tingene lavet af?"@da ;
+  f:because "To dåser kan ligne hinanden, men kun stål er mest jern. Kranens magnet virker kun, når der er strøm på. Derfor kan den slippe igen. Hvordan det går til, kommer i emnet Elektromagnet."@da ;
+  f:sources (
+    [ f:claim "En kran på en skrotplads bruger en elektromagnet."@da ; f:title "Magnet, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Magnet> ; f:read "2026-12-25"^^xsd:date ] ) .
+
+f:magneter-lav-en-magnet a f:OrderTask ; f:exercises f:magneter ;
+  f:prompt "Du laver et søm om til en magnet og ødelægger den igen. Læg det i rækkefølge."@da ;
+  f:order ( "de små magneter peger hver sin vej"@da "du stryger med en magnet, samme vej mange gange"@da "de fleste små magneter peger samme vej"@da "sømmet løfter en clips"@da "du slår på sømmet, og clipsen falder"@da ) ;
+  f:hint "Hvordan er de små magneter i et helt almindeligt søm?"@da ;
+  f:because "Du ordnede de små magneter, og slagene bragte dem i uorden igen. Der er ikke kommet noget nyt ind i sømmet."@da .
+
+f:magneter-to-vogne a f:SortTask ; f:exercises f:magneter ;
+  f:prompt "To små vogne holder tæt på hinanden. På hver vogn ligger en magnet eller et stykke almindeligt jern. Du slipper dem. Hvad gør vognene?"@da ;
+  f:groups (
+    [ f:label "Ruller mod hinanden"@da ; f:cards ( f:magneter-to-vogne-1 f:magneter-to-vogne-4 ) ]
+    [ f:label "Ruller fra hinanden"@da ; f:cards ( f:magneter-to-vogne-2 f:magneter-to-vogne-5 ) ]
+    [ f:label "Bliver stående"@da ; f:cards ( f:magneter-to-vogne-3 ) ]
+  ) ;
+  f:hint "Er der en magnet med? Og når den trækker i noget, hvad gør det andet så ved magneten?"@da ;
+  f:because "Magneten trækker i jernet, og jernet trækker lige så hårdt i magneten. Derfor ruller begge vogne. To stykker almindeligt jern gør ingenting ved hinanden."@da .
+
+f:magneter-haenger-fast-soem a f:Card ; f:label "jernsøm"@da ; f:figure "thing-nail" ; f:source <https://lex.dk/ferromagnetisme> .
+f:magneter-haenger-fast-clips a f:Card ; f:label "stålclips"@da ; f:figure "conduct-c-clip" ; f:source <https://lex.dk/magnetisme> .
+f:magneter-haenger-fast-guld a f:Card ; f:label "guldring"@da ; f:figure "magnet-c-ring" ; f:source <https://lex.dk/magnetisme> .
+f:magneter-haenger-fast-kobber a f:Card ; f:label "kobberledning"@da ; f:figure "magnet-c-copper" ; f:source <https://lex.dk/magnetisme> .
+f:magneter-haenger-fast-folie a f:Card ; f:label "folie"@da ; f:figure "conduct-c-foil" ; f:source <https://lex.dk/magnetisme> .
+f:magneter-haenger-fast-trae a f:Card ; f:label "træklods"@da ; f:figure "wood-block" ; f:source <https://lex.dk/magnetisme> .
+f:magneter-par-1 a f:Card ; f:label "1"@da ; f:figure "magnet-c-pair-1" ; f:source <https://da.wikipedia.org/wiki/Magnet> .
+f:magneter-par-4 a f:Card ; f:label "4"@da ; f:figure "magnet-c-pair-4" ; f:source <https://da.wikipedia.org/wiki/Magnet> .
+f:magneter-par-2 a f:Card ; f:label "2"@da ; f:figure "magnet-c-pair-2" ; f:source <https://da.wikipedia.org/wiki/Magnet> .
+f:magneter-par-3 a f:Card ; f:label "3"@da ; f:figure "magnet-c-pair-3" ; f:source <https://da.wikipedia.org/wiki/Magnet> .
+f:magneter-knaekket-2 a f:Card ; f:label "2"@da ; f:figure "magnet-c-end-2" ; f:source <https://en.wikipedia.org/wiki/Magnet> .
+f:magneter-knaekket-4 a f:Card ; f:label "4"@da ; f:figure "magnet-c-end-4" ; f:source <https://en.wikipedia.org/wiki/Magnet> .
+f:magneter-knaekket-1 a f:Card ; f:label "1"@da ; f:figure "magnet-c-end-1" ; f:source <https://en.wikipedia.org/wiki/Magnet> .
+f:magneter-knaekket-3 a f:Card ; f:label "3"@da ; f:figure "magnet-c-end-3" ; f:source <https://en.wikipedia.org/wiki/Magnet> .
+f:magneter-knaekket-5 a f:Card ; f:label "5"@da ; f:figure "magnet-c-end-5" ; f:source <https://en.wikipedia.org/wiki/Magnet> .
+f:magneter-find-magneten-a a f:Card ; f:label "A"@da ; f:figure "magnet-c-bar-a" ; f:source <https://lex.dk/magnetisme> .
+f:magneter-find-magneten-b a f:Card ; f:label "B"@da ; f:figure "magnet-c-bar-b" ; f:source <https://lex.dk/magnetisme> .
+f:magneter-find-magneten-d a f:Card ; f:label "D"@da ; f:figure "magnet-c-bar-d" ; f:source <https://lex.dk/magnetisme> .
+f:magneter-find-magneten-c a f:Card ; f:label "C"@da ; f:figure "magnet-c-bar-c" ; f:source <https://lex.dk/magnetisme> .
+f:magneter-mister-kraften-baal a f:Card ; f:label "i et bål"@da ; f:figure "camp-fire" ; f:source <https://en.wikipedia.org/wiki/Magnet> .
+f:magneter-mister-kraften-slag a f:Card ; f:label "får hårde slag"@da ; f:figure "energy-c-hammer" ; f:source <https://en.wikipedia.org/wiki/Magnet> .
+f:magneter-mister-kraften-sne a f:Card ; f:label "i sne"@da ; f:figure "magnet-c-freeze" ; f:source <https://en.wikipedia.org/wiki/Magnet> .
+f:magneter-mister-kraften-vand a f:Card ; f:label "i vand"@da ; f:figure "thing-water" ; f:source <https://en.wikipedia.org/wiki/Magnet> .
+f:magneter-mister-kraften-papir a f:Card ; f:label "i papir"@da ; f:figure "magnet-c-paper" ; f:source <https://en.wikipedia.org/wiki/Magnet> .
+f:magneter-gennem-papir a f:Card ; f:label "papir"@da ; f:figure "magnet-c-paper" ; f:source <https://lex.dk/magnetisme> .
+f:magneter-gennem-haand a f:Card ; f:label "en hånd"@da ; f:figure "magnet-c-hand" ; f:source <https://lex.dk/magnetisme> .
+f:magneter-gennem-glas a f:Card ; f:label "glas"@da ; f:figure "conduct-c-glass" ; f:source <https://lex.dk/magnetisme> .
+f:magneter-gennem-braet a f:Card ; f:label "tyndt bræt"@da ; f:figure "magnet-c-board" ; f:source <https://lex.dk/magnetisme> .
+f:magneter-gennem-jern a f:Card ; f:label "tyk jernplade"@da ; f:figure "magnet-c-plate" ; f:source <https://en.wikipedia.org/wiki/Electromagnetic_shielding> .
+f:magneter-skrot-daase a f:Card ; f:label "ståldåse"@da ; f:figure "magnet-c-can" ; f:source <https://lex.dk/ferromagnetisme> .
+f:magneter-skrot-jern a f:Card ; f:label "jernrør"@da ; f:figure "magnet-c-pipe" ; f:source <https://lex.dk/ferromagnetisme> .
+f:magneter-skrot-alu a f:Card ; f:label "aluminiums-dåse"@da ; f:figure "magnet-c-can" ; f:source <https://lex.dk/magnetisme> .
+f:magneter-skrot-kobber a f:Card ; f:label "kobberrør"@da ; f:figure "magnet-c-pipe" ; f:source <https://lex.dk/magnetisme> .
+f:magneter-skrot-plast a f:Card ; f:label "plastflaske"@da ; f:figure "thing-empty-bottle" ; f:source <https://lex.dk/magnetisme> .
+f:magneter-to-vogne-1 a f:Card ; f:label "1"@da ; f:figure "magnet-c-cart-1" ; f:source <https://da.wikipedia.org/wiki/Magnet> .
+f:magneter-to-vogne-4 a f:Card ; f:label "4"@da ; f:figure "magnet-c-cart-4" ; f:source <https://da.wikipedia.org/wiki/Magnet> .
+f:magneter-to-vogne-2 a f:Card ; f:label "2"@da ; f:figure "magnet-c-cart-2" ; f:source <https://da.wikipedia.org/wiki/Magnet> .
+f:magneter-to-vogne-5 a f:Card ; f:label "5"@da ; f:figure "magnet-c-cart-5" ; f:source <https://da.wikipedia.org/wiki/Magnet> .
+f:magneter-to-vogne-3 a f:Card ; f:label "3"@da ; f:figure "magnet-c-cart-3" ; f:source <https://da.wikipedia.org/wiki/Magnet> .
