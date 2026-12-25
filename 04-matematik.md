@@ -285,9 +285,9 @@ flowchart BT
   n_formler --> n_funktioner
   n_funktioner --> n_proportionalitet
   n_forhold --> n_proportionalitet
+  n_regne_negative_tal --> n_proportionalitet
   n_proportionalitet --> n_omvendt_proportionalitet
   n_proportionalitet --> n_lineaere_funktioner
-  n_regne_negative_tal --> n_lineaere_funktioner
   n_lineaere_funktioner --> n_ligningssystemer
   n_ligninger --> n_ligningssystemer
   n_lineaere_funktioner --> n_andengradsfunktioner
@@ -316,9 +316,9 @@ flowchart BT
 | 3 | Uligheder | løse 2x < 10 og vise løsningen på tallinjen | Ligninger, Tallinjen | 9 |
 | 3 | Grafer | aflæse og tegne en sammenhæng | Koordinatsystemet, Variable | 6 |
 | 4 | Funktioner | se en funktion som en regel fra input til output | Grafer, Formler | 9 |
-| 4 | Ligefrem proportionalitet | genkende y = ax | Funktioner, Forhold | 9 |
+| 4 | Ligefrem proportionalitet | genkende y = ax | Funktioner, Forhold, Regne med negative tal | 9 |
 | 4 | Omvendt proportionalitet | genkende, at x · y er konstant | Ligefrem proportionalitet | 9 |
-| 4 | Lineære funktioner | forklare a og b i y = ax + b | Ligefrem proportionalitet, Regne med negative tal | 9 |
+| 4 | Lineære funktioner | forklare a og b i y = ax + b | Ligefrem proportionalitet | 9 |
 | 4 | To ligninger med to ubekendte | finde skæringspunktet mellem to linjer | Lineære funktioner, Ligninger | 9 |
 | 5 | Parabler | undersøge grafen for y = x² | Lineære funktioner, Potenser | 9 |
 | 5 | Eksponentiel vækst | sammenligne fast tilvækst med fast procent | Lineære funktioner, Procentvis ændring, Potenser | 9 |
@@ -730,6 +730,10 @@ flowchart BT
   fm[Formler] --> te([To termometre])
   ne --> te
   mt[Måle temperatur] --> te
+  lf[Lineære funktioner] --> tm([To målinger])
+  tf[Talfølger] --> tm
+  ne --> tm
+  mt --> tm
   lb[Labyrinter] --> ta([Tårnet i hjørnet])
   st[Tænke flere træk frem] --> ta
   cf[Chanceforsøg] --> op([Det opdigtede møntkast])
@@ -766,6 +770,7 @@ flowchart BT
 | Spejl på tallinjen | minus, midten af to tal og lange plusstykker | 1 + 2 + … + 1000 = 500.500 |
 | Hvorfor virker tricket? | at vide, at noget passer for alle tal, uden at prøve dem | Tænk på et tal … nu har du 1 |
 | To termometre | at regne om med det samme i stedet for trin for trin | −40 celsius = −40 fahrenheit |
+| To målinger | at kende hele linjen, når man kun har målt to steder | Luft: 273 ved 0 grader og 373 ved 100. Linjen rammer 0 ved −273 |
 | To terninger | at se, hvad der sker oftest, før man kaster | 7 på 6 af 36 måder |
 | Tårnet i hjørnet | at vide, hvem der vinder, uden at tænke mange træk frem | Fra F4 går tårnet til D4 |
 | Det opdigtede møntkast | at kende forskel på ægte og opdigtede tal | 40 kast uden 3 i træk: 3 ud af 10.000 rækker |
