@@ -25,6 +25,12 @@ public sealed record Module(
     /// <summary>The largest number of the calculations, for the child to choose from, smallest first. Empty without templates.</summary>
     public IReadOnlyList<int> Sizes { get; init; } = [];
 
+    /// <summary>
+    /// Whether a number in this module can be below zero. The child gets a minus key in all its tasks, because a key
+    /// that came and went would give the sign away.
+    /// </summary>
+    public bool HasNegativeAnswers => Tasks.OfType<NumberTask>().Any(t => t.Answer < 0);
+
     /// <summary>The task with this id, also when it was made from a template.</summary>
     public LearningTask? FindTask(string id) =>
         Tasks.FirstOrDefault(t => t.Id == id) ?? Templates.Select(t => t.Find(id)).FirstOrDefault(t => t is not null);
