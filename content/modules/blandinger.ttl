@@ -1,0 +1,140 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Konceptet kræver Opløse. Partikler kommer først i Rene stoffer. Her hedder de bare dele.
+#
+# Kontrol af facit: sorteringerne er fakta med kilde på kortet. Skålene i figuren er talt i svg-filen. Tal er regnet efter af et særskilt script.
+# - Mælk: fedtkugler på 1 til 5 tusindedele millimeter og klumper af protein kaster lyset til alle sider
+#   (https://www.mcgill.ca/oss/article/general-science-you-asked/why-milk-white-and-not-green-grass).
+# - Bronze er kobber med tin, cirka 88 og 12 dele: https://en.wikipedia.org/wiki/Bronze. Hvorfor den er hårdere: https://en.wikipedia.org/wiki/Solid_solution_strengthening
+# - Æggeblomme og olie: https://en.wikipedia.org/wiki/Emulsion og https://en.wikipedia.org/wiki/Lecithin
+# - Kalk i kedlen er mest calciumkarbonat, der bliver fast, når vandet bliver varmt: https://en.wikipedia.org/wiki/Limescale
+
+f:modul-blandinger a f:Module ;
+  f:teaches f:blandinger ;
+  f:question "Er mælk ét stof eller mange?"@da ;
+  f:steps (
+    [ f:figure "mix-two" ;
+      f:text "{a:Salt} er ét stof. {b:Vand} er ét stof. Rør dem sammen, så har du en blanding. I en blanding er der mindst to stoffer. Hvert af dem er stadig sig selv."@da ]
+    [ f:figure "mix-muesli" ;
+      f:text "Nogle blandinger kan du se. I müsli kan du pege på {b:havregrynene} og på {a:rosinerne}. I granit kan du pege på kornene."@da ]
+    [ f:figure "mix-look-same" ;
+      f:text "Andre blandinger ligner ét stof. Saltvand ser ud som vand. Det er ens øverst, i midten og nederst. Så øjnene er ikke nok."@da ]
+    [ f:figure "mix-dry" ;
+      f:text "Hvordan finder man så ud af det? Prøv, om det kan skilles ad. Lad saltvandet tørre. {a:Saltet} bliver tilbage, så der var mindst to stoffer. {b:Rent vand} tørrer væk uden at efterlade noget."@da ]
+    [ f:figure "mix-amount" ;
+      f:text "I en blanding bestemmer du selv, hvor meget der er af hvert. Lidt {a:salt} eller meget: det er stadig saltvand. Sådan er det ikke med ét stof. Rent sukker er sukker hele vejen igennem, helt ned til de mindste dele."@da ]
+    [ f:figure "mix-milk" ;
+      f:text "Og mælken? Den ser ud som ét stof. Men i et mikroskop kan du se små {a:kugler af fedt} i {b:vandet}. Der er også sukker, salte og protein i. Protein er noget, kroppen bygger sig selv af. Så mælk er en blanding af mange stoffer."@da ]
+    [ f:figure "mix-white" ;
+      f:text "Hvorfor er mælk hvid, når vand er klart? Fedtkuglerne og klumperne af protein er store nok til at ramme {a:lyset}. De kaster det til alle sider, og så ser det hvidt ud. Opløst sukker er meget mindre. Det rammer næsten ikke lyset. Derfor er sukkervand klart."@da ]
+    [ f:figure "mix-size" ;
+      f:text "Så det kommer an på, hvor store delene er. Er de bittesmå, er det en opløsning. Den er klar og bliver ved med at være blandet. Er de større, bliver det uklart. Er de store som sandkorn, falder de til bunds."@da ]
+    [ f:figure "mix-size" ;
+      f:text "Hvorfor falder bittesmå dele ikke til bunds? Vandets egne dele støder til dem hele tiden, fra alle sider. Noget lille bliver sparket rundt og når aldrig ned. Et sandkorn er så tungt, at det ikke mærker det."@da ]
+    [ f:figure "mix-emulsion" ;
+      f:text "{a:Olie} og {b:vand} vil ikke blandes. Olien er lettest og lægger sig øverst. Ryster du, får du små dråber. Men dråberne finder sammen igen, og så er der to lag."@da ]
+    [ f:figure "mix-emulsion" ;
+      f:text "Æggeblomme kan holde dem blandet. I den er der et stof med to ender. Den ene ende holder fast i {a:olien} og den anden i {b:vandet}. Så får hver dråbe en skal, og dråberne kan ikke finde sammen. Sådan laver man mayonnaise. Sæbe gør det samme med fedt."@da ]
+    [ f:figure "mix-bronze" ;
+      f:text "Metaller kan også blandes. Man smelter dem sammen. {a:Kobber} og lidt {b:tin} bliver til bronze. Det er hårdere end både kobber og tin. En blanding kan altså noget, som delene ikke kan alene. Metaller, der er blandet, hedder en legering."@da ]
+    [ f:figure "mix-why-hard" ;
+      f:text "Hvorfor er bronze hårdere? Når {a:kobber} bliver bøjet, glider lagene i det hen over hinanden. {b:Tinnets} dele er større. De stikker op som sten på en vej, og lagene sidder fast."@da ]
+    [ f:figure "mix-kettle" ;
+      f:text "Næsten alt omkring dig er en blanding: luft, jord, te, blod og træ. Selv vandet fra hanen er. Du kan se det i en gammel kedel. {a:Den hvide skorpe} er mest kalk, som var opløst i vandet. Ét stof helt alene er faktisk sjældent."@da ]
+  ) ;
+  f:tasks (
+    f:blandinger-hvad-er-blandet
+    f:blandinger-ligner-et-stof
+    f:blandinger-fire-skaale
+    f:blandinger-kan-man-se-igennem
+    f:blandinger-i-morgen
+    f:blandinger-to-kander
+    f:blandinger-tin-i-bronze
+    f:blandinger-stoerrelse
+    f:blandinger-hvidt-pulver
+    f:blandinger-flest-stoffer
+  ) .
+
+f:blandinger-hvad-er-blandet a f:SortTask ; f:exercises f:blandinger ;
+  f:prompt "Her er mælk, müsli, saltvand, salt og sukker. Saltet og sukkeret er helt rene. Hvad er en blanding, og hvad er ét stof?"@da ;
+  f:groups (
+    [ f:label "Blanding"@da ; f:cards ( f:stof-maelk f:mix-muesli f:mix-saltvand ) ]
+    [ f:label "Ét stof"@da ; f:cards ( f:mad-salt f:stof-sukker ) ]
+  ) ;
+  f:hint "Prøv at nævne to ting, der er i det."@da ;
+  f:because "I mælk, müsli og saltvand er der mindst to stoffer. Rent salt er kun salt, og rent sukker er kun sukker."@da .
+
+f:blandinger-ligner-et-stof a f:SortTask ; f:exercises f:blandinger ;
+  f:prompt "Her er luft, en klokke af bronze, en ring af helt rent guld, te og is af helt rent vand. De ligner alle sammen ét stof. Hvem snyder?"@da ;
+  f:groups (
+    [ f:label "Blanding"@da ; f:cards ( f:stof-luft f:mix-bronze f:mix-te ) ]
+    [ f:label "Ét stof"@da ; f:cards ( f:mix-guld f:vand-is ) ]
+  ) ;
+  f:hint "Hvad er bronze smeltet sammen af? Og hvad har vandet trukket ud af teen?"@da ;
+  f:because "Luft er flere gasser, bronze er kobber og tin, og te er vand med stoffer fra bladene. Guldet og isen er hver kun ét stof."@da .
+
+f:blandinger-fire-skaale a f:NumberTask ; f:exercises f:blandinger ;
+  f:figure "mix-four-dry" ;
+  f:prompt "Der stod en klar væske i hver skål. Nu er de tørret helt ud. Hvor mange af de 4 væsker var helt sikkert blandinger?"@da ;
+  f:answer 3 ;
+  f:hint "Hvad betyder det, når der ligger noget tilbage?"@da ;
+  f:because "I skål 1, 3 og 4 ligger der noget, som var opløst. Skål 2 kan vi ikke vide noget sikkert om. Dér kan der have været to stoffer, der begge tørrede væk."@da .
+
+f:blandinger-kan-man-se-igennem a f:SortTask ; f:exercises f:blandinger ;
+  f:prompt "Her er mælk, mudret vand, olie rystet i vand, saltvand og sukkervand. Du holder glasset op foran en bog. Kan du læse gennem det?"@da ;
+  f:groups (
+    [ f:label "Klart"@da ; f:cards ( f:mix-saltvand f:mix-sukkervand ) ]
+    [ f:label "Uklart"@da ; f:cards ( f:stof-maelk f:mix-mudder f:mix-rystet ) ]
+  ) ;
+  f:hint "Hvor store er de dele, der er blandet i vandet?"@da ;
+  f:because "Opløst salt og sukker er for småt til at ramme lyset. Fedt, mudder og dråber af olie er store nok til at kaste det rundt."@da .
+
+f:blandinger-i-morgen a f:SortTask ; f:exercises f:blandinger ;
+  f:prompt "Du rører olie, salt, sand, småsten og sukker i hvert sit glas vand. Glassene står stille til i morgen. Hvor er det så?"@da ;
+  f:groups (
+    [ f:label "På bunden"@da ; f:cards ( f:stof-sand f:mix-smaasten ) ]
+    [ f:label "Øverst"@da ; f:cards ( f:stof-olie ) ]
+    [ f:label "Overalt i vandet"@da ; f:cards ( f:mad-salt f:stof-sukker ) ]
+  ) ;
+  f:hint "Hvad er tungt, hvad er let, og hvad er for småt til at falde?"@da ;
+  f:because "Sand og sten er tunge korn. Olie er lettere end vand. Opløst salt og sukker bliver sparket rundt af vandet hele tiden."@da .
+
+f:blandinger-to-kander a f:NumberTask ; f:exercises f:blandinger ;
+  f:prompt "I en kande er der kun rent vand og salt. I en anden er der kun rent vand og sukker. Du hælder dem sammen. Hvor mange forskellige stoffer er der nu?"@da ;
+  f:answer 3 ;
+  f:hint "Skriv stofferne op. Er der et, du har skrevet to gange?"@da ;
+  f:because "Salt, sukker og vand. Vandet er i begge kander, men det er det samme stof."@da .
+
+f:blandinger-tin-i-bronze a f:NumberTask ; f:exercises f:blandinger ;
+  f:prompt "En klokke af bronze vejer 100 gram. De 88 gram er kobber. Resten er tin. Hvor mange gram tin er der?"@da ;
+  f:answer 12 ;
+  f:hint "Hvor langt er der fra 88 op til 100?"@da ;
+  f:because "88 plus 12 er 100. Lidt tin er nok til at gøre kobberet hårdt."@da .
+
+f:blandinger-stoerrelse a f:OrderTask ; f:exercises f:blandinger ;
+  f:prompt "Læg den mindste del først."@da ;
+  f:order ( "en del af opløst sukker"@da "en fedtkugle i mælk"@da "et sandkorn"@da "en rosin"@da ) ;
+  f:hint "Hvad kan man slet ikke se? Og hvad skal man bruge et mikroskop til?"@da ;
+  f:because "Opløst sukker rammer ikke lyset. En fedtkugle kan ses i et mikroskop. Et sandkorn og en rosin kan du se med øjnene."@da .
+
+f:blandinger-hvidt-pulver a f:NumberTask ; f:exercises f:blandinger ;
+  f:prompt "Du rører 20 gram salt og 30 gram sukker i 500 gram rent vand. Alt vandet tørrer væk. Hvor mange gram hvidt pulver er der?"@da ;
+  f:answer 50 ;
+  f:hint "Hvad kom du i vandet? Er noget af det forsvundet?"@da ;
+  f:because "20 plus 30 er 50. Pulveret er selv en blanding, for der er både salt og sukker i."@da .
+
+f:blandinger-flest-stoffer a f:NumberTask ; f:exercises f:blandinger ;
+  f:prompt "I glas 1 er der rent vand og is af rent vand. I glas 2 er der rent vand og salt. I glas 3 er der kun rent vand. Hvor mange af de tre glas er en blanding?"@da ;
+  f:answer 1 ;
+  f:hint "Hvad er is lavet af?"@da ;
+  f:because "Kun glas 2. Is er vand, der er frosset. I glas 1 er der to ting at se, men kun ét stof."@da .
+
+f:mix-muesli a f:Card ; f:label "müsli"@da ; f:figure "card-muesli" ; f:source <https://lex.dk/blanding> .
+f:mix-saltvand a f:Card ; f:label "saltvand"@da ; f:figure "card-saltwater" ; f:source <https://lex.dk/opl%C3%B8sning> .
+f:mix-sukkervand a f:Card ; f:label "sukkervand"@da ; f:figure "card-sugarwater" ; f:source <https://lex.dk/opl%C3%B8sning> .
+f:mix-bronze a f:Card ; f:label "klokke af bronze"@da ; f:figure "card-bell" ; f:source <https://lex.dk/bronze> .
+f:mix-te a f:Card ; f:label "te"@da ; f:figure "card-tealeaf" ; f:source <https://lex.dk/te> .
+f:mix-guld a f:Card ; f:label "ring af rent guld"@da ; f:figure "card-ring-24" ; f:source <https://lex.dk/guld> .
+f:mix-mudder a f:Card ; f:label "mudret vand"@da ; f:figure "card-muddy" ; f:source <https://en.wikipedia.org/wiki/Suspension_(chemistry)> .
+f:mix-rystet a f:Card ; f:label "olie rystet i vand"@da ; f:figure "card-shaken-oil" ; f:source <https://en.wikipedia.org/wiki/Emulsion> .
+f:mix-smaasten a f:Card ; f:label "småsten"@da ; f:figure "card-pebbles" ; f:source <https://en.wikipedia.org/wiki/Suspension_(chemistry)> .
