@@ -1,0 +1,153 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Konceptet kræver En opskrift i trin. Gentagelser og valg kommer senere (f:loekke, f:betingelse).
+#
+# Kontrol af facit: et særskilt script kører hvert program på gitteret. Felterne er nummereret fra øverst til venstre, og robotten drejer på stedet.
+# - Rækkefølgerne: alle 120 måder at lægge de fem brikker på er prøvet. Kun én går til målet uden at ramme en sten.
+# - Færrest kommandoer: alle programmer med op til 8 kommandoer er prøvet.
+# Om to trin kan byttes, er prøvet ved at gøre dem i begge rækkefølger: https://en.wikipedia.org/wiki/Commutative_property
+#
+# Et signal er cirka 3 til 22 minutter om at nå Mars. Afstanden er 55 til 401 millioner kilometer, og lyset når 18 millioner kilometer på et minut. Bilerne får en hel dags kommandoer ad gangen: https://www.universetoday.com/22689/how-to-drive-a-mars-rover-part-2
+# Ada Lovelace 1843: https://en.wikipedia.org/wiki/Note_G. Om det var det allerførste program, er der uenighed om: https://en.wikipedia.org/wiki/Ada_Lovelace
+
+f:modul-sekvens a f:Module ;
+  f:teaches f:sekvens ;
+  f:question "Hvorfor kan man ikke styre en robot på Mars med et joystick?"@da ;
+  f:steps (
+    [ f:figure "seq-commands" ;
+      f:text "Her er en robot, der kører på felter. Den kan tre ting: gå {a:frem}, {a:dreje til højre} og {a:dreje til venstre}. En ordre, robotten kan forstå, hedder en kommando."@da ]
+    [ f:figure "seq-turn" ;
+      f:text "Frem 1 betyder ét felt i den retning, {a:næsen} peger. Når robotten drejer, bliver den stående på sit felt. Den drejer næsen et kvart af vejen rundt. Fire af den slags drej er en hel omgang."@da ]
+    [ f:figure "seq-order" ;
+      f:text "Kommandoer i rækkefølge er et program. Selve rækkefølgen hedder en sekvens. Her er to programmer. Det ene går 2 frem først, og det andet går 1 frem først. De ender på hvert sit felt."@da ]
+    [ f:figure "seq-state" ;
+      f:text "Hvorfor betyder rækkefølgen noget? Fordi hver kommando begynder dér, hvor den sidste sluttede. {a:Felt og næse} er robottens tilstand. En kommando laver tilstanden om, og den næste kommando må tage den, som den er."@da ]
+    [ f:figure "seq-swap" ;
+      f:text "Nogle gange er rækkefølgen lige meget. {b:Venstre sok og højre sok} kan byttes, for den ene ændrer ikke noget for den anden. {a:Sok og sko} kan ikke."@da ]
+    [ f:figure "seq-swap" ;
+      f:text "Er der en regel? Laver et trin noget om, som det andet bruger, så pas på. Så ender det tit anderledes. Prøv begge veje. Men frem 1 og frem 2 kan godt byttes, for det bliver 3 frem hver gang."@da ]
+    [ f:figure "seq-swap" ;
+      f:text "Kan to trin ske på samme tid? Ja, hvis de ikke har brug for hinanden. To venner kan tage hver sin sok på dig. Men skoen må vente på sokken. Store computere deler arbejdet på samme måde."@da ]
+    [ f:figure "seq-facing" ;
+      f:text "Hvad er højre? Det er {a:robottens højre}, ikke dit. Peger næsen ned mod dig, er dens højre til venstre på papiret. Er du i tvivl, så drej papiret, til næsen peger væk fra dig."@da ]
+    [ f:figure "seq-four" ;
+      f:text "Drej til højre {a:fire gange}, så peger næsen som før. Drej til højre tre gange, så er det det samme som én gang til venstre. En robot, der kun kan dreje til højre, kan altså komme alle steder hen."@da ]
+    [ f:figure "seq-short" ;
+      f:text "Mange programmer kan nå det samme mål. Hvilket er bedst? Det korte er nemt at læse og hurtigt at køre. Men et længere kan være bedre, hvis den korte vej går gennem en vandpyt."@da ]
+    [ f:figure "seq-order" ;
+      f:text "Læs programmet, før du kører det. Sæt fingeren på robotten, og gør én kommando ad gangen. Så kan du sige, hvor den ender, uden at den har rørt sig. Det kan alle programmører."@da ]
+    [ f:figure "seq-mars" ;
+      f:text "Nu til Mars. {a:En kommando} går med lysets fart og er alligevel 3 til 22 minutter om vejen. {b:Svaret} er lige så længe om at komme tilbage. Ser du en kløft på skærmen, kan robotten allerede være kørt i den."@da ]
+    [ f:figure "seq-mars" ;
+      f:text "Kan man ikke sende hurtigere? Nej. Intet kan gå hurtigere end lyset. Tiden skifter, fordi Jorden og Mars kører rundt om Solen hver for sig. Nogle gange er de tæt på hinanden, og andre gange er de på hver sin side af Solen."@da ]
+    [ f:figure "seq-mars" ;
+      f:text "Derfor skriver man hele dagens program på Jorden og sender det på én gang. Robotten kører det alene. Den kigger også selv efter farlige sten og stopper, hvis noget ser galt ud."@da ]
+    [ f:figure "seq-ada" ;
+      f:text "Man skrev programmer, før der var computere. I 1843 udgav Ada Lovelace en sekvens af trin til en regnemaskine. Maskinen blev aldrig bygget. Mange kalder det verdens første program, men det er folk uenige om."@da ]
+    [ f:figure "seq-commands" ;
+      f:text "Prøv selv! Læg papir på gulvet som felter. Én er robot, og én giver kommandoer. Skriv hele programmet, før robotten går. Det er meget sværere end at sige det undervejs."@da ]
+  ) ;
+  f:tasks (
+    f:sekvens-foerste-program
+    f:sekvens-naesen-ned
+    f:sekvens-programmer-og-veje
+    f:sekvens-byg-programmet
+    f:sekvens-kan-de-byttes
+    f:sekvens-frem-hvor-meget
+    f:sekvens-syv-drej
+    f:sekvens-rammer-stenen
+    f:sekvens-noeglen-og-doeren
+    f:sekvens-faerrest-kommandoer
+    f:sekvens-mars-kloeften
+  ) .
+
+f:sekvens-foerste-program a f:NumberTask ; f:exercises f:sekvens ;
+  f:figure "seq-task-a" ;
+  f:prompt "Kør programmet. Hvilket felt ender robotten på?"@da ;
+  f:answer 9 ;
+  f:hint "Gå 2 felter op. Hvilken vej peger næsen, når den har drejet?"@da ;
+  f:because "Den går fra 16 til 6. Så peger næsen til højre, og den går over 7 og 8 til 9."@da .
+
+f:sekvens-naesen-ned a f:NumberTask ; f:exercises f:sekvens ;
+  f:figure "seq-task-b" ;
+  f:prompt "Nu peger næsen ned. Hvilket felt ender robotten på?"@da ;
+  f:answer 12 ;
+  f:hint "Drej papiret, til næsen peger væk fra dig. Hvor er robottens højre?"@da ;
+  f:because "Den går fra 3 til 13. Når den kigger nedad, er dens højre side til venstre på tegningen. Derfor ender den på 12 og ikke på 14."@da .
+
+f:sekvens-programmer-og-veje a f:MatchWordsTask ; f:exercises f:sekvens ;
+  f:prompt "Hver tegning viser den vej, robotten kørte. Læg programmet ved vejen. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "Frem 2, drej til højre, frem 1." ; f:figure "seq-path-1" ]
+    [ f:word "Frem 1, drej til højre, frem 2." ; f:figure "seq-path-2" ]
+    [ f:word "Drej til højre, frem 2, drej til venstre, frem 1." ; f:figure "seq-path-3" ]
+    [ f:word "Drej til højre, frem 1, drej til venstre, frem 2." ; f:figure "seq-path-4" ]
+  ) ;
+  f:distractors ( "Frem 1, drej til højre, frem 1." ) ;
+  f:hint "Hvad gør robotten allerførst?"@da ;
+  f:because "To af vejene ender på samme felt, og de to andre gør også. Men det er fire forskellige programmer."@da .
+
+f:sekvens-byg-programmet a f:OrderTask ; f:exercises f:sekvens ;
+  f:figure "seq-task-order" ;
+  f:prompt "Robotten skal til stjernen uden at ramme en sten. Læg kommandoerne i rækkefølge."@da ;
+  f:order ( "frem 1"@da "drej til højre"@da "frem 3"@da "drej til venstre"@da "frem 2"@da ) ;
+  f:hint "Hvilke af kommandoerne ville ramme en sten, hvis de kom først?"@da ;
+  f:because "Stenene lukker de andre veje. De fem kommandoer kan lægges på 120 måder, og kun denne når stjernen."@da .
+
+f:sekvens-kan-de-byttes a f:SortTask ; f:exercises f:sekvens ;
+  f:prompt "Kan de to trin byttes om, uden at det ender anderledes?"@da ;
+  f:groups (
+    [ f:label "Kan byttes"@da ; f:cards ( f:sek-sokker f:sek-salt f:sek-frem-frem ) ]
+    [ f:label "Kan ikke byttes"@da ; f:cards ( f:sek-sko f:sek-doer f:sek-frem-drej ) ]
+  ) ;
+  f:hint "Prøv dem i den anden rækkefølge i hovedet. Ender det ens?"@da ;
+  f:because "Drejer robotten først, går den en anden vej. At dreje laver om på det, som frem bruger: næsens retning."@da .
+
+f:sekvens-frem-hvor-meget a f:NumberTask ; f:exercises f:sekvens ;
+  f:figure "seq-task-missing" ;
+  f:prompt "Et tal er blevet visket ud. Robotten skal ende på stjernen. Hvad skal der stå ved spørgsmålstegnet?"@da ;
+  f:answer 2 ;
+  f:hint "Følg de to første kommandoer. Hvor mange felter op er der så til stjernens række?"@da ;
+  f:because "Efter frem 3 er den på 17 og kigger op. 2 frem giver 7, og så er der 1 til venstre til 6."@da .
+
+f:sekvens-syv-drej a f:NumberTask ; f:exercises f:sekvens ;
+  f:figure "seq-four" ;
+  f:prompt "En robot drejer til højre 7 gange. Hvor mange gange til venstre skal der mindst til for at få det samme?"@da ;
+  f:answer 1 ;
+  f:hint "Hvor peger næsen efter 4 gange til højre? Hvor mange er der tilbage?"@da ;
+  f:because "Efter 4 peger næsen som før. De sidste 3 til højre er det samme som 1 til venstre."@da .
+
+f:sekvens-rammer-stenen a f:NumberTask ; f:exercises f:sekvens ;
+  f:figure "seq-task-crash" ;
+  f:prompt "Her er et program med 7 kommandoer. Robotten rammer stenen undervejs. Hvilket nummer har den kommando, hvor det sker?"@da ;
+  f:answer 5 ;
+  f:hint "Følg med fingeren, og sig nummeret højt for hver kommando."@da ;
+  f:because "Efter nummer 4 står den på 13 med næsen op. Nummer 5 siger 2 frem, og stenen ligger på 8."@da .
+
+f:sekvens-noeglen-og-doeren a f:OrderTask ; f:exercises f:sekvens ;
+  f:figure "seq-task-key" ;
+  f:prompt "Robotten skal hente nøglen og låse døren op. Den kan kun låse op, når den har nøglen, og når næsen peger mod døren lige foran. Læg kommandoerne i rækkefølge."@da ;
+  f:order ( "frem 2"@da "saml nøglen op"@da "frem 1"@da "drej til højre"@da "lås døren op"@da ) ;
+  f:hint "Hvor ligger nøglen? Hvor skal robotten stå for at have døren lige foran sig?"@da ;
+  f:because "På felt 6 samler den nøglen op. Fra felt 1 med næsen til højre er døren lige foran. Alle trin bruger noget, de forrige har gjort."@da .
+
+f:sekvens-faerrest-kommandoer a f:NumberTask ; f:exercises f:sekvens ;
+  f:figure "seq-task-few" ;
+  f:prompt "Du må kun bruge frem 1, drej til højre og drej til venstre. Hvor mange kommandoer skal der mindst til for at nå stjernen?"@da ;
+  f:answer 8 ;
+  f:hint "Der er kun én vej ud fra starten. Husk at tælle hvert drej med."@da ;
+  f:because "Drej til højre, frem, drej til venstre, frem, frem, drej til højre, frem, frem. Det er 8, og det kan ikke gøres med færre."@da .
+
+f:sekvens-mars-kloeften a f:NumberTask ; f:exercises f:sekvens ;
+  f:figure "seq-mars" ;
+  f:prompt "Et signal er 10 minutter om at nå Mars. Du ser på din skærm, at robotten kører mod en kløft. Du sender stop med det samme. Hvor mange minutter er der gået fra det, du ser, skete, til dit stop når frem?"@da ;
+  f:answer 20 ;
+  f:hint "Billedet skal også rejse. Hvor gammelt er det, når du ser det?"@da ;
+  f:because "Billedet var 10 minutter om at komme, og dit stop er 10 minutter om at nå frem. Det er 20. Derfor må robotten selv kunne stoppe."@da .
+
+f:sek-sokker a f:Card ; f:label "venstre sok og så højre"@da ; f:figure "seq-c-socks" ; f:source <https://en.wikipedia.org/wiki/Commutative_property> .
+f:sek-salt a f:Card ; f:label "salt i suppen og så peber"@da ; f:figure "seq-c-salt" ; f:source <https://en.wikipedia.org/wiki/Commutative_property> .
+f:sek-frem-frem a f:Card ; f:label "frem 1 og så frem 2"@da ; f:figure "seq-c-ff" ; f:source <https://en.wikipedia.org/wiki/Commutative_property> .
+f:sek-sko a f:Card ; f:label "sok på og så sko på"@da ; f:figure "seq-c-sock-shoe" ; f:source <https://en.wikipedia.org/wiki/Commutative_property> .
+f:sek-doer a f:Card ; f:label "åbn døren og gå ind"@da ; f:figure "seq-c-open" ; f:source <https://en.wikipedia.org/wiki/Commutative_property> .
+f:sek-frem-drej a f:Card ; f:label "frem 1 og så til højre"@da ; f:figure "seq-c-fr" ; f:source <https://en.wikipedia.org/wiki/Commutative_property> .

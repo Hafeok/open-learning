@@ -1,0 +1,158 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: hver følge er bygget ud fra sin regel i et særskilt script, som regner alle led ud.
+
+f:modul-talfoelger a f:Module ;
+  f:teaches f:talfoelger ;
+  f:question "Hvorfor bliver 1, 2, 4, 8 så hurtigt kæmpestort?"@da ;
+  f:steps (
+    [ f:figure "seq-rule" ;
+      f:text "En talfølge er tal i en bestemt rækkefølge. Tit er der en regel. Her er 3, 6, 9, 12. Reglen er: {a:læg 3 til}. Så er det næste tal 15."@da ]
+    [ f:figure "seq-line" ;
+      f:text "Hvordan finder man reglen? Se på {a:springene} mellem tallene. Fra 3 til 6 er der 3. Fra 6 til 9 er der også 3. Er alle spring lige store, har du reglen."@da ]
+    [ f:figure "seq-start" ;
+      f:text "Reglen alene er ikke nok. Begge følger her har reglen {a:læg 3 til}. Alligevel har de ingen tal til fælles. Du skal også vide, {b:hvor følgen begynder}."@da ]
+    [ f:figure "seq-tenth" ;
+      f:text "Hvad er tal {a:nummer 10}? Der er kun 9 spring fra nummer 1 til nummer 10. Det er, fordi det første tal er der, før du springer. Så læg 3 til 9 gange, ikke 10."@da ]
+    [ f:figure "seq-down" ;
+      f:text "En følge kan også gå nedad. Her bliver der taget {b:3 væk} hver gang. Læser du den bagfra, er reglen: læg 3 til. Hvert stykke af en følge kan læses begge veje."@da ]
+    [ f:figure "seq-down" ;
+      f:text "Følgen kan gå videre: 8, 5, 2. Og hvad så? Så kommer der tal under nul. Dem kan du møde i emnet Negative tal."@da ]
+    [ f:figure "seq-growing" ;
+      f:text "Springene må gerne ændre sig. 1, 2, 4, 7, 11 har springene {a:1, 2, 3, 4}. Springene er selv en talfølge. Kan du ikke se reglen, så skriv springene op, og led dér."@da ]
+    [ f:figure "seq-double" ;
+      f:text "Så er der 1, 2, 4, 8. Hvert tal er det forrige plus sig selv. Man siger, at det bliver fordoblet. Se på {a:springene}: 1, 2, 4, 8. Det er den samme følge igen!"@da ]
+    [ f:figure "seq-race" ;
+      f:text "Læg 10 til hver gang, eller fordobl hver gang. Fordobling er langt bagud i starten. Ved nummer 8 er den foran. Springet på 10 bliver aldrig større. Men når man fordobler, vokser springet sammen med tallet."@da ]
+    [ f:figure "seq-double" ;
+      f:text "Begynder du med 1, bliver fordobling altid størst til sidst, uanset hvor meget den anden lægger til. Du skal kun fordoble 20 gange, så er du over 1 million. Rygter og sygdomme kan vokse på den måde, når hver ny fører til flere nye."@da ]
+    [ f:figure "seq-double" ;
+      f:text "Læg 1, 2, 4 og 8 sammen. Det er 15, altså 1 mindre end 16. Er det et tilfælde? Lån 1 mere, og se."@da ]
+    [ f:figure "seq-double" ;
+      f:text "Den lånte 1 og den første 1 bliver til 2. 2 og 2 bliver til 4, 4 og 4 til 8, og 8 og 8 til 16. Giv den lånte tilbage, så er der 15. Begynder du med 1, er alle tallene før tilsammen altid 1 mindre end det næste."@da ]
+    [ f:figure "seq-sum-two" ;
+      f:text "En regel kan bruge mere end ét tal. Her er det næste tal {b:de to sidste} lagt sammen: 1, 1, 2, 3, 5, 8, 13. Så skal du kende to tal for at komme i gang."@da ]
+    [ f:figure "seq-two-rules" ;
+      f:text "Er der kun én regel til hver følge? Nej. 1, 2, 3 kan fortsætte med {a:4}. Den kan også fortsætte med {b:5}, hvis man lægger de to sidste sammen."@da ]
+    [ f:figure "seq-two-rules" ;
+      f:text "Hvad gør man så? Flere tal gør dit gæt bedre, men aldrig helt sikkert. Står reglen der ikke, leder man efter {a:den enkleste}."@da ]
+    [ f:figure "seq-dice" ;
+      f:text "Har alle rækker af tal en regel? Slå med en terning, og skriv tallene ned. Du kan altid finde på en regel bagefter. Men den kan ikke fortælle dig det næste slag. Terningen husker ikke noget."@da ]
+  ) ;
+  f:tasks (
+    f:talfoelger-naeste-fire
+    f:talfoelger-naeste-syv
+    f:talfoelger-hullet
+    f:talfoelger-nedad
+    f:talfoelger-det-forkerte
+    f:talfoelger-voksende-spring
+    f:talfoelger-begyndelsen
+    f:talfoelger-nummer-elleve
+    f:talfoelger-frem-og-tilbage
+    f:talfoelger-to-foelger-i-en
+    f:talfoelger-to-sidste
+    f:talfoelger-moedes
+    f:talfoelger-fold-papir
+    f:talfoelger-hvilken-dag
+    f:talfoelger-uden-at-vokse
+    f:talfoelger-sum-af-syv
+  ) .
+
+f:talfoelger-naeste-fire a f:NumberTask ; f:exercises f:talfoelger ;
+  f:prompt "4, 8, 12, 16. Hvad er det næste tal?"@da ;
+  f:answer 20 ;
+  f:hint "Hvor langt er der fra det ene tal til det næste?"@da ;
+  f:because "Reglen er læg 4 til. 16 plus 4 er 20."@da .
+
+f:talfoelger-naeste-syv a f:NumberTask ; f:exercises f:talfoelger ;
+  f:prompt "5, 12, 19, 26. Hvad er det næste tal?"@da ;
+  f:answer 33 ;
+  f:hint "Find springet fra 5 til 12. Er det det samme hele vejen?"@da ;
+  f:because "Reglen er læg 7 til. 26 plus 7 er 33."@da .
+
+f:talfoelger-hullet a f:NumberTask ; f:exercises f:talfoelger ;
+  f:figure "seq-task-hole" ;
+  f:prompt "Et tal mangler. Hvilket?"@da ;
+  f:answer 13 ;
+  f:hint "Find springet et sted, hvor to tal står ved siden af hinanden."@da ;
+  f:because "Fra 19 til 25 er der 6. 7 plus 6 er 13, og 13 plus 6 er 19."@da .
+
+f:talfoelger-nedad a f:NumberTask ; f:exercises f:talfoelger ;
+  f:prompt "50, 44, 38, 32. Hvad er det næste tal?"@da ;
+  f:answer 26 ;
+  f:hint "Følgen går nedad. Hvor meget bliver der taget væk hver gang?"@da ;
+  f:because "Der bliver taget 6 væk. Prøv efter: 26 plus 6 er 32."@da .
+
+f:talfoelger-det-forkerte a f:NumberTask ; f:exercises f:talfoelger ;
+  f:figure "seq-task-wrong" ;
+  f:prompt "Ét af tallene er forkert. Hvad skulle der have stået?"@da ;
+  f:answer 17 ;
+  f:hint "Skriv springene op. To af dem passer ikke med de andre."@da ;
+  f:because "Reglen er læg 4 til. 13 plus 4 er 17, og 17 plus 4 er 21."@da .
+
+f:talfoelger-voksende-spring a f:NumberTask ; f:exercises f:talfoelger ;
+  f:prompt "2, 3, 5, 8, 12. Hvad er det næste tal?"@da ;
+  f:answer 17 ;
+  f:hint "Skriv springene op. Hvad er reglen for dem?"@da ;
+  f:because "Springene er 1, 2, 3, 4. Så er det næste spring 5, og 12 plus 5 er 17."@da .
+
+f:talfoelger-begyndelsen a f:NumberTask ; f:exercises f:talfoelger ;
+  f:prompt "En følge har reglen læg 6 til. Tal nummer 4 er 20. Hvad er tal nummer 1?"@da ;
+  f:answer 2 ;
+  f:hint "Gå baglæns. Hvor mange spring er der fra nummer 4 tilbage til nummer 1?"@da ;
+  f:because "Der er 3 spring tilbage: 14, 8, 2. Prøv efter forfra: 2, 8, 14, 20."@da .
+
+f:talfoelger-nummer-elleve a f:NumberTask ; f:exercises f:talfoelger ;
+  f:prompt "En følge begynder med 10. Reglen er læg 5 til. Hvad er tal nummer 11?"@da ;
+  f:answer 60 ;
+  f:hint "Det første tal er der, før du springer. Hvor mange spring er der så til nummer 11?"@da ;
+  f:because "Der er 10 spring på 5. Det er 50. 10 plus 50 er 60."@da .
+
+f:talfoelger-frem-og-tilbage a f:OrderTask ; f:exercises f:talfoelger ;
+  f:prompt "Følgen begynder med 10. Reglen skifter: læg 4 til, tag 1 væk, læg 4 til, tag 1 væk. Læg de seks første tal i rækkefølge."@da ;
+  f:order ( "10"@da "14"@da "13"@da "17"@da "16"@da "20"@da ) ;
+  f:hint "Tallene bliver ikke større hele vejen. Følg reglen ét skridt ad gangen."@da ;
+  f:because "10, op til 14, ned til 13, op til 17, ned til 16, op til 20."@da .
+
+f:talfoelger-to-foelger-i-en a f:NumberTask ; f:exercises f:talfoelger ;
+  f:prompt "1, 10, 2, 20, 3, 30. Hvad er det næste tal?"@da ;
+  f:answer 4 ;
+  f:hint "Læs kun hvert andet tal. Hvad ser du så?"@da ;
+  f:because "Der er to følger flettet sammen: 1, 2, 3 og 10, 20, 30. Nu er det den første, der skal videre."@da .
+
+f:talfoelger-to-sidste a f:NumberTask ; f:exercises f:talfoelger ;
+  f:prompt "3, 4, 7, 11, 18. Hvert tal er de to sidste lagt sammen. Hvad er det næste?"@da ;
+  f:answer 29 ;
+  f:hint "Hvilke to tal står sidst?"@da ;
+  f:because "11 plus 18 er 29."@da .
+
+f:talfoelger-moedes a f:NumberTask ; f:exercises f:talfoelger ;
+  f:prompt "To følger går samtidig. Den ene begynder med 2 og lægger 3 til. Den anden begynder med 22 og tager 2 væk. På et tidspunkt er de lige store. Hvilket tal er de så?"@da ;
+  f:answer 14 ;
+  f:hint "Skriv de to følger under hinanden. Se, hvor de når hen efter lige mange spring."@da ;
+  f:because "2, 5, 8, 11, 14 og 22, 20, 18, 16, 14. De mødes efter 4 spring."@da .
+
+f:talfoelger-fold-papir a f:NumberTask ; f:exercises f:talfoelger ;
+  f:figure "seq-task-fold" ;
+  f:prompt "Fold et stykke papir på midten. Så er der 2 lag. Fold igen, så er der 4. Hvor mange lag er der efter 6 foldninger?"@da ;
+  f:answer 64 ;
+  f:hint "Hvad sker der med antallet af lag, hver gang du folder?"@da ;
+  f:because "Det bliver fordoblet: 2, 4, 8, 16, 32, 64. Prøv selv. Det bliver svært at folde ret hurtigt."@da .
+
+f:talfoelger-hvilken-dag a f:NumberTask ; f:exercises f:talfoelger ;
+  f:prompt "Du får 1 krone den første dag, 2 den anden, 4 den tredje, og sådan fordobles det. Hvilken dag får du for første gang over 100 kroner på én dag?"@da ;
+  f:answer 8 ;
+  f:hint "Skriv dagene op med beløbet ved siden af."@da ;
+  f:because "Dag 7 giver 64 kroner. Dag 8 giver 128."@da .
+
+f:talfoelger-uden-at-vokse a f:NumberTask ; f:exercises f:talfoelger ;
+  f:prompt "Du fordobler et tal igen og igen. Det ændrer sig aldrig. Hvilket tal begyndte du med?"@da ;
+  f:answer 0 ;
+  f:hint "Et tal ændrer sig, når der bliver lagt noget til. Hvad bliver der lagt til, når du fordobler?"@da ;
+  f:because "Der bliver lagt lige så meget til, som der var. Var der 0, kommer der ikke noget."@da .
+
+f:talfoelger-sum-af-syv a f:NumberTask ; f:exercises f:talfoelger ;
+  f:prompt "Du får 1 krone den første dag, 2 den anden og 4 den tredje, og sådan fordobles det. Hvor mange kroner har du fået i alt efter 7 dage?"@da ;
+  f:answer 127 ;
+  f:hint "Du kan lægge syv tal sammen. Eller du kan låne 1 krone først."@da ;
+  f:because "Dag 7 giver 64, og dag 8 ville give 128. Alle dagene før er tilsammen 1 mindre, altså 127."@da .

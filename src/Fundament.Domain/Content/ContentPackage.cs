@@ -31,7 +31,7 @@ public sealed class ContentPackage
             .Concat(m.Tasks.SelectMany(t => new[] { t.Prompt, t.WhenCorrect, t.WhenWrong }))
             .Concat(m.Tasks.OfType<FillSentencesTask>().SelectMany(t => t.Sentences.Select(s => s.Whole)))
             .Concat(m.Tasks.OfType<EvidenceTask>().Where(t => !t.Passage.ReadAlone).SelectMany(t => t.Passage.Lines))
-            .Concat(m.Tasks.OfType<SentenceTask>().Select(t => t.Whole)))
+            .Concat(m.Tasks.OfType<SentenceTask>().Select(t => t.Heard)))
         .Select(MarkedText.Plain)
         .Distinct();
 
