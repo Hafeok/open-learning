@@ -4,12 +4,12 @@
         @for (int i = 0; i < Task.Ticks.Count; i++)
         {
             int tick = i;
-            int number = Task.Ticks[tick];
+            Numeral number = Task.Ticks[tick];
             bool isMarked = Task.Marks.Contains(number);
             <button class="app-tick @(isMarked ? "is-marked" : "")" disabled="@Disabled" aria-pressed="@(tick == chosen ? "true" : "false")"
-                    aria-label="@(isMarked ? $"Stregen ved {NumberTask.Show(LineTask.Format(number))}" : $"Streg {tick + 1}")" @onclick="() => ChooseAsync(tick)">
-                <span class="app-flag">@(tick == chosen ? NumberTask.Show(LineTask.Format(Task.Answer)) : null)</span>
-                <span class="app-under">@(isMarked ? NumberTask.Show(LineTask.Format(number)) : null)</span>
+                    aria-label="@(isMarked ? $"Stregen ved {NumberTask.Show(number.ToString())}" : $"Streg {tick + 1}")" @onclick="() => ChooseAsync(tick)">
+                <span class="app-flag">@(tick == chosen ? NumberTask.Show(Task.Answer.ToString()) : null)</span>
+                <span class="app-under">@(isMarked ? NumberTask.Show(number.ToString()) : null)</span>
             </button>
         }
     </div>
@@ -32,11 +32,11 @@
     [Parameter] public EventCallback<string?> AnswerChanged { get; set; }
 
     protected override void OnInitialized() =>
-        chosen = Task.Ticks.Index().Where(t => LineTask.Format(t.Item) == Initial).Select(t => (int?)t.Index).FirstOrDefault();
+        chosen = Task.Ticks.Index().Where(t => t.Item.ToString() == Initial).Select(t => (int?)t.Index).FirstOrDefault();
 
     private Task ChooseAsync(int tick)
     {
         chosen = tick;
-        return AnswerChanged.InvokeAsync(LineTask.Format(Task.Ticks[tick]));
+        return AnswerChanged.InvokeAsync(Task.Ticks[tick].ToString());
     }
 }

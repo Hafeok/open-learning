@@ -351,6 +351,19 @@ public class ContentTests
             f:test-et a f:{type} ; f:exercises f:test .
             """).Any(m => m.Contains("uden facit")));
 
+    [Theory]
+    [InlineData("12", false)]
+    [InlineData("-0.75", false)]
+    [InlineData("\"3/4\"", false)]
+    [InlineData("\"3/0\"", true)]
+    [InlineData("\"0,7\"", true)]
+    [InlineData("1234567890", true)]
+    public void An_answer_is_a_number_the_child_can_write(string answer, bool isRefused) =>
+        Assert.Equal(isRefused, Violations($"""
+            @prefix f: <https://example.org/fundament#> .
+            f:test a f:NumberTask ; f:answer {answer} .
+            """).Any(m => m.Contains("højst 9 cifre")));
+
     [Fact]
     public void A_card_without_a_source_is_refused() =>
         Assert.Contains(
@@ -438,11 +451,11 @@ public class ContentTests
 
                         string calculation = template.CalculationOf(task.Id)!;
                         object result = calculator.Compute(calculation.Replace('−', '-').Replace('·', '*').Replace(':', '/'), null);
-                        Assert.Equal(Convert.ToDouble(result), task.Answer);
+                        Assert.Equal(Convert.ToDecimal(result), task.Answer.Value);
 
                         string[] shown = Numbers(calculation);
                         Assert.True(shown.All(Numbers(task.Prompt).Contains), $"{task.Prompt} does not show {calculation}");
-                        Assert.InRange(task.Answer, 1, 999_999);
+                        Assert.InRange(task.Answer.Value, 1, 999_999);
                         Assert.Equal(task, module.FindTask(task.Id));
                     }
                 }
