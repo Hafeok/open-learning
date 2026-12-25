@@ -68,10 +68,21 @@ f:ModuleShape a sh:NodeShape ;
       SELECT $this ?value WHERE {
         $this f:teaches ?concept ; (f:tasks|f:templates)/rdf:rest*/rdf:first ?value .
         FILTER NOT EXISTS { ?value f:exercises ?concept }
+      }""" ] ;
+  sh:sparql [
+    sh:message "Et emne uden facit har kun opgaver af formen TryTask, og kun et emne uden facit har dem" ;
+    sh:select """
+      PREFIX f: <https://example.org/fundament#>
+      PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+      SELECT $this ?value WHERE {
+        $this f:teaches ?concept ; (f:tasks|f:templates)/rdf:rest*/rdf:first ?value .
+        BIND (EXISTS { ?concept f:answerKind f:answer-creation } AS ?isCreation)
+        BIND (EXISTS { ?value a f:TryTask } AS ?isTry)
+        FILTER (?isCreation != ?isTry)
       }""" ] .
 
 f:TaskShape a sh:NodeShape ;
-  sh:targetClass f:BuildWordTask, f:SplitWordTask, f:SortTask, f:NumberTask, f:GridTask, f:GearTask, f:MatchWordsTask, f:FillSentencesTask, f:MarkWordsTask, f:PunctuateTask, f:MirrorTask, f:LineTask, f:OrderTask, f:EvidenceTask, f:CalculationTemplate ;
+  sh:targetClass f:TryTask, f:BuildWordTask, f:SplitWordTask, f:SortTask, f:NumberTask, f:GridTask, f:GearTask, f:MatchWordsTask, f:FillSentencesTask, f:MarkWordsTask, f:PunctuateTask, f:MirrorTask, f:LineTask, f:OrderTask, f:EvidenceTask, f:CalculationTemplate ;
   sh:property [ sh:path f:exercises ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:Concept ] ;
   sh:property [ sh:path f:prompt ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ] ;
   sh:property [ sh:path f:hint ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ] ;
@@ -260,6 +271,11 @@ f:CardFields a sh:NodeShape ;
   sh:targetClass f:Card ;
   sh:closed true ;
   sh:ignoredProperties ( rdf:type f:label f:figure f:source ) .
+
+f:TryTaskFields a sh:NodeShape ;
+  sh:targetClass f:TryTask ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure ) .
 
 f:BuildWordTaskFields a sh:NodeShape ;
   sh:targetClass f:BuildWordTask ;

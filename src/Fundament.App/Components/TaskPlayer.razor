@@ -29,7 +29,7 @@ else if (showMastery)
                 }
                 <ConceptNode Id="@ConceptId" />
             </div>
-            <MasteryTrack Correct="Progress.CorrectToMaster" />
+            <MasteryTrack Laid="Progress.CorrectToMaster" IsAttempts="State.Progress.IsCountedInAttempts(ConceptId)" />
             <p class="read-large f-measure">Nu kan du bygge videre på <b>@State.Graph[ConceptId].Label</b>.</p>
             <DreamFrame Id="@ConceptId" />
             <div class="f-row label">
@@ -102,6 +102,11 @@ else
                     break;
             }
 
+            @if (task is TryTask && showHint && correct is null)
+            {
+                <ReadAloud Text="@task.WhenWrong" Style="read-medium" />
+            }
+
             @if (failed)
             {
                 <p class="read-medium" role="alert">Svaret blev ikke gemt. Prøv en gang til, eller hent en voksen.</p>
@@ -114,7 +119,11 @@ else
                     {
                         <ActionButton Icon="back" Name="Tilbage" OnClick="GoBack" />
                     }
-                    <ActionButton Icon="check" Name="Svar" IsMain aria-disabled="@(answer is null ? "true" : "false")" OnClick="AnswerAsync" />
+                    <ActionButton Icon="check" Name="@(task is TryTask ? "Færdig" : "Svar")" IsMain aria-disabled="@(answer is null ? "true" : "false")" OnClick="AnswerAsync" />
+                    @if (task is TryTask && !showHint)
+                    {
+                        <ActionButton Icon="hint" Name="Et vink" OnClick="() => showHint = true" />
+                    }
                     @if (lookingAt is not null)
                     {
                         <ActionButton Icon="next" Name="Næste" OnClick="GoForward" data-aside />
@@ -127,11 +136,11 @@ else
             }
             else if (correct.Value)
             {
-                <div class="f-feedback f-feedback--correct" role="status" @ref="reply">
+                <div class="f-feedback @(task is TryTask ? "" : "f-feedback--correct")" role="status" @ref="reply">
                     <Icon Name="check" />
                     <ReadAloud Text="@task.WhenCorrect" />
                     <div class="f-row label">
-                        @if (justMastered)
+                        @if (justDone)
                         {
                             <ActionButton Icon="built" Name="Se, hvad du har bygget" IsMain OnClick="ShowMastery" />
                         }
@@ -168,7 +177,8 @@ else
     private bool? correct;
     private bool failed;
     private bool saving;
-    private bool justMastered;
+    private bool showHint;
+    private bool justDone;
     private bool showMastery;
     private IReadOnlyList<string> opened = [];
     private int attempt;
@@ -190,7 +200,7 @@ else
     protected override void OnInitialized()
     {
         current = State.CurrentTask(ConceptId) is { } id ? Practice.Find(id) : null;
-        ShowCurrent(current is null || IsSolved(current) ? Practice.Next(null, IsSolved) : current);
+        ShowCurrent(current is null || IsSolved(current) ? NextAfter(null) : current);
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -211,6 +221,10 @@ else
     }
 
     private bool IsSolved(LearningTask t) => State.Progress.HasSolved(ConceptId, t.Id);
+
+    // What has no right answer can always be done once more, so it never runs out.
+    private LearningTask? NextAfter(LearningTask? after) => Practice.Next(after, IsSolved)
+        ?? (State.Graph[ConceptId].IsCreation ? Practice.Next(after, _ => false) : null);
 
     private bool CanGoBack => (lookingAt ?? earlier.Count) > 0;
 
@@ -261,10 +275,12 @@ else
     {
         task = next;
         attempt++;
-        answer = previous = kept;
+        previous = kept;
+        answer = next is TryTask ? "" : kept; // The child only says when it is finished.
+        showHint = false;
         correct = null;
         failed = false;
-        justMastered = false;
+        justDone = false;
         showMastery = false;
     }
 
@@ -275,7 +291,7 @@ else
     {
         if (lookingAt is null)
         {
-            ShowCurrent(Practice.Next(current, IsSolved));
+            ShowCurrent(NextAfter(current));
         }
         else
         {
@@ -303,7 +319,7 @@ else
         saving = true;
         failed = false;
         ILookup<ConceptState, string> before = StatesAbove();
-        bool wasMastered = State.Progress.State(ConceptId) == ConceptState.Mastered;
+        bool wasDone = State.Progress.State(ConceptId).IsDone();
         try
         {
             await State.AnswerAsync(task!, answer);
@@ -325,7 +341,7 @@ else
             earlier = [.. earlier.Select((given, i) => i == changed ? given with { Answer = answer } : given)];
         }
 
-        justMastered = !wasMastered && State.Progress.State(ConceptId) == ConceptState.Mastered;
+        justDone = !wasDone && State.Progress.State(ConceptId).IsDone();
         opened = StatesAbove()[ConceptState.Open].Except(before[ConceptState.Open]).ToList();
         await Answered.InvokeAsync();
     }

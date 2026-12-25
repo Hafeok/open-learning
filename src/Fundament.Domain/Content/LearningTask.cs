@@ -9,10 +9,10 @@ namespace Fundament.Domain.Content;
 public abstract record LearningTask(string Id, string ConceptId, string Prompt, string Hint, string Because)
 {
     /// <summary>What the child is told after a correct answer.</summary>
-    public string WhenCorrect => $"Ja. {Because}";
+    public virtual string WhenCorrect => $"Ja. {Because}";
 
     /// <summary>What the child is told after a wrong answer.</summary>
-    public string WhenWrong => $"Ikke endnu. {Hint}";
+    public virtual string WhenWrong => $"Ikke endnu. {Hint}";
 
     /// <summary>A drawing beside the task.</summary>
     public string? Figure { get; init; }
@@ -57,6 +57,22 @@ public enum AnswerForm
 {
     Number,
     Figure,
+}
+
+/// <summary>
+/// Something to make, say or do away from the screen. Nothing in it is right or wrong, so the child says when it is
+/// finished. The hint is there from the start, for the one who cannot begin.
+/// </summary>
+public sealed record TryTask(string Id, string ConceptId, string Prompt, string Hint, string Because)
+    : LearningTask(Id, ConceptId, Prompt, Hint, Because)
+{
+    /// <summary>What the child is told when it is finished: what to look for in what the child made.</summary>
+    public override string WhenCorrect => Because;
+
+    public override string WhenWrong => Hint;
+
+    /// <summary>No attempt is wrong.</summary>
+    public override bool IsCorrect(string answer) => true;
 }
 
 /// <summary>A task about a compound word. The answer is its parts joined with <see cref="Separator"/>.</summary>
