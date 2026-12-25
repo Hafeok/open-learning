@@ -7,11 +7,12 @@ using Fundament.Domain.Tree;
 
 namespace Fundament.Domain.Content;
 
+/// <param name="Figures">The published figures, as name and file. They may not be on the device yet.</param>
 /// <param name="Speech">The recordings that are published, as path and hash. They may not be on the device yet.</param>
 public sealed record LoadedContent(
     string Version,
     ContentPackage Package,
-    IReadOnlyDictionary<string, string> Figures,
+    IReadOnlyDictionary<string, ManifestFile> Figures,
     IReadOnlyDictionary<string, string> Speech)
 {
     /// <summary>The animals, or null when the content has no tree.</summary>
@@ -20,8 +21,25 @@ public sealed record LoadedContent(
     /// <summary>The periodic table, or null when the content has none.</summary>
     public SubstanceTable? Elements { get; init; }
 
+    /// <summary>The modules that are read when they are opened. Empty when the content has no index, and then all are read at once.</summary>
+    public ContentIndex Index { get; init; } = ContentIndex.Empty;
+
     /// <summary>The files with the many species, as path and hash. Like the recordings, they come after the rest.</summary>
     public IReadOnlyDictionary<string, string> Species { get; init; } = new Dictionary<string, string>();
+}
+
+/// <summary>One published file and the hash of what is in it.</summary>
+public sealed record ManifestFile(string Path, string Sha256)
+{
+    [JsonIgnore]
+    public bool IsSpeech => Path.StartsWith(Speech.Folder, StringComparison.Ordinal);
+
+    [JsonIgnore]
+    public bool IsFigure => Path.EndsWith(".svg", StringComparison.Ordinal);
+
+    /// <summary>Whether the app cannot open without it. The number of the others grows by dozens with every module.</summary>
+    [JsonIgnore]
+    public bool IsNeededToOpen => !IsSpeech && !IsFigure && !AnimalTree.IsSpecies(Path);
 }
 
 /// <summary>Where the published content comes from.</summary>
@@ -43,7 +61,8 @@ public interface IContentCache
 
     Task WriteFileAsync(string sha256, string text);
 
-    Task<bool> HasFileAsync(string sha256);
+    /// <summary>Those of the files the device lacks. None on a device that cannot keep any.</summary>
+    Task<IReadOnlyCollection<string>> FindMissingAsync(IReadOnlyCollection<string> sha256);
 
     Task WriteSpeechAsync(string sha256, byte[] recording);
 
@@ -54,12 +73,16 @@ public interface IContentCache
 public sealed class ContentRejectedException(string message, Exception? inner = null) : Exception(message, inner);
 
 /// <summary>
-/// Keeps one whole version of the content on the device. The cached manifest is the switch: it is written
-/// last, so an update that stops halfway leaves the old version in place.
+/// Keeps one version of the content on the device. The cached manifest is the switch: it is written last, so an
+/// update that stops halfway leaves the old version in place. The first visit only waits for what the app needs to
+/// open. Figures, recordings and species come after it, and a figure that is shown before then is fetched on its own.
 /// </summary>
 public sealed partial class ContentLibrary(IContentSource source, IContentCache cache)
 {
     public const int SupportedSchema = 1;
+
+    // The browser fetches about this many from one host at a time anyway.
+    private const int AtOnce = 6;
 
     private string? current;
 
@@ -74,7 +97,7 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
         try
         {
             Manifest manifest = ReadManifest(text);
-            string?[] files = await Task.WhenAll(manifest.Texts.Select(f => cache.ReadFileAsync(f.Sha256)));
+            string?[] files = await Task.WhenAll(manifest.NeededToOpen.Select(f => cache.ReadFileAsync(f.Sha256)));
             if (files.Contains(null))
             {
                 return null;
@@ -103,12 +126,15 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
         }
 
         Manifest manifest = ReadManifest(text);
-        string[] files = await Task.WhenAll(manifest.Texts.Select(FetchAsync));
+        HashSet<string>? before = await ReadHashesInUseAsync();
+        ManifestFile[] needed = manifest.NeededToOpen.ToArray();
+        string[] files = await Task.WhenAll(needed.Select(FetchAndKeepAsync));
         LoadedContent content = Load(manifest, files);
-
-        foreach ((ManifestFile file, string body) in manifest.Texts.Zip(files))
+        if (before is not null)
         {
-            await cache.WriteFileAsync(file.Sha256, body);
+            // The old version works, so the new one must be whole before it takes over.
+            await Task.WhenAll(manifest.Files.Where(f => f.IsFigure && !before.Contains(f.Sha256)).Select(FetchAndKeepAsync));
+            await ReadModulesAsync(content.Package, content.Index.Modules.Where(m => !before.IsSupersetOf(m.Files)));
         }
 
         await cache.WriteManifestAsync(text);
@@ -117,46 +143,79 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
         return content;
     }
 
+    /// <summary>What the version on the device consists of, or null when there is none.</summary>
+    private async Task<HashSet<string>?> ReadHashesInUseAsync()
+    {
+        try
+        {
+            return (current ?? await cache.ReadManifestAsync()) is { } text
+                ? ReadManifest(text).Files.Select(f => f.Sha256).ToHashSet()
+                : null;
+        }
+        catch (ContentRejectedException)
+        {
+            return null;
+        }
+    }
+
+    // A module can need a newer app, and that only shows when it is read. The pauses let the screen react.
+    private static async Task ReadModulesAsync(ContentPackage package, IEnumerable<IndexedModule> modules)
+    {
+        try
+        {
+            foreach (IndexedModule module in modules)
+            {
+                package.ModuleFor(module.Summary.ConceptId);
+                await Task.Yield();
+            }
+        }
+        catch (Exception e)
+        {
+            throw new ContentRejectedException("A module cannot be read", e);
+        }
+    }
+
     /// <summary>
-    /// Fetches the recordings this device lacks. Called after the content is in use, so nothing waits for
-    /// them. A damaged one is skipped, and what is missing is tried again the next time.
+    /// Fetches the figures, recordings and species this device lacks. Called after the content is in use, so nothing
+    /// waits for them. A damaged one is skipped, and what is missing is tried again the next time.
     /// </summary>
-    public async Task FetchSpeechAsync(LoadedContent content)
+    public async Task FetchTheRestAsync(LoadedContent content)
     {
-        foreach ((string path, string sha256) in content.Speech)
+        ManifestFile[] rest =
+        [
+            .. content.Figures.Values,
+            .. content.Speech.Select(f => new ManifestFile(f.Key, f.Value)),
+            .. content.Species.Select(f => new ManifestFile(f.Key, f.Value)),
+        ];
+        HashSet<string> missing = [.. await cache.FindMissingAsync([.. rest.Select(f => f.Sha256)])];
+        foreach (ManifestFile[] some in rest.Where(f => missing.Contains(f.Sha256)).DistinctBy(f => f.Sha256).Chunk(AtOnce))
         {
-            if (await cache.HasFileAsync(sha256))
+            await Task.WhenAll(some.Select(KeepAsync));
+        }
+
+        async Task KeepAsync(ManifestFile file)
+        {
+            byte[] bytes = await source.ReadFileAsync(file.Path);
+            if (HashOf(bytes) != file.Sha256)
             {
-                continue;
+                return;
             }
 
-            byte[] recording = await source.ReadFileAsync(path);
-            if (HashOf(recording) == sha256)
-            {
-                await cache.WriteSpeechAsync(sha256, recording);
-            }
+            await (file.IsSpeech ? cache.WriteSpeechAsync(file.Sha256, bytes) : cache.WriteFileAsync(file.Sha256, Encoding.UTF8.GetString(bytes)));
         }
     }
 
-    /// <summary>Fetches the species this device lacks, in the same way. They are read in <see cref="ReadSpeciesAsync"/>.</summary>
-    public async Task FetchSpeciesAsync(LoadedContent content)
-    {
-        foreach ((string path, string sha256) in content.Species)
-        {
-            if (!await cache.HasFileAsync(sha256))
-            {
-                await cache.WriteFileAsync(sha256, await FetchAsync(new ManifestFile(path, sha256)));
-            }
-        }
-    }
+    /// <summary>Reads a figure from the device, or from the source when it is not there yet. Null when the content has no such figure.</summary>
+    public async Task<string?> ReadFigureAsync(LoadedContent content, string figure) =>
+        content.Figures.TryGetValue(figure, out ManifestFile? file) ? await FetchAndKeepAsync(file) : null;
 
     /// <summary>Reads species from the device, or from the source when they are not there yet.</summary>
     public Task<string> ReadSpeciesAsync(LoadedContent content, string path) =>
-        FetchAsync(new ManifestFile(path, content.Species[path]));
+        FetchAndKeepAsync(new ManifestFile(path, content.Species[path]));
 
     private static string HashOf(byte[] bytes) => Convert.ToHexStringLower(SHA256.HashData(bytes));
 
-    private async Task<string> FetchAsync(ManifestFile file)
+    private async Task<string> FetchAndKeepAsync(ManifestFile file)
     {
         if (await cache.ReadFileAsync(file.Sha256) is { } cached)
         {
@@ -164,9 +223,14 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
         }
 
         byte[] bytes = await source.ReadFileAsync(file.Path);
-        return HashOf(bytes) == file.Sha256
-            ? Encoding.UTF8.GetString(bytes)
-            : throw new ContentRejectedException($"{file.Path} does not match its hash");
+        if (HashOf(bytes) != file.Sha256)
+        {
+            throw new ContentRejectedException($"{file.Path} does not match its hash");
+        }
+
+        string text = Encoding.UTF8.GetString(bytes);
+        await cache.WriteFileAsync(file.Sha256, text);
+        return text;
     }
 
     private static Manifest ReadManifest(string text)
@@ -188,19 +252,25 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
 
     private static LoadedContent Load(Manifest manifest, IReadOnlyList<string> texts)
     {
-        (string Path, string Text)[] files = manifest.Texts.Zip(texts, (f, t) => (f.Path, t)).ToArray();
-        Dictionary<string, string> byPath = files.ToDictionary(f => f.Path, f => f.Text);
+        (ManifestFile File, string Text)[] files = manifest.NeededToOpen.Zip(texts).ToArray();
+        Dictionary<string, string> byPath = files.ToDictionary(f => f.File.Path, f => f.Text);
         try
         {
+            Dictionary<string, string> byHash = files.DistinctBy(f => f.File.Sha256).ToDictionary(f => f.File.Sha256, f => f.Text);
+            ContentIndex index = byPath.TryGetValue(ContentIndex.FileName, out string? json) ? ContentIndex.Parse(json) : ContentIndex.Empty;
+            index = new([.. index.Modules.Where(m => m.Files.All(byHash.ContainsKey))]);
+            HashSet<string> later = [.. index.Modules.Select(m => m.Files[0])];
             return new LoadedContent(
                 manifest.Version,
-                ContentPackage.Read(files.Where(f => f.Path.EndsWith(".ttl", StringComparison.Ordinal)).Select(f => f.Text)),
-                files.Where(f => f.Path.EndsWith(".svg", StringComparison.Ordinal))
-                    .ToDictionary(f => Path.GetFileNameWithoutExtension(f.Path), f => f.Text),
+                ContentPackage.Read(
+                    files.Where(f => f.File.Path.EndsWith(".ttl", StringComparison.Ordinal) && !later.Contains(f.File.Sha256)).Select(f => f.Text),
+                    index.Modules.Select(m => (m, m.Files.Select(f => byHash[f])))),
+                manifest.Files.Where(f => f.IsFigure).ToDictionary(f => Path.GetFileNameWithoutExtension(f.Path)),
                 manifest.Files.Where(f => f.IsSpeech).ToDictionary(f => f.Path, f => f.Sha256))
             {
                 Tree = AnimalTree.Read(byPath),
                 Elements = SubstanceTable.Read(byPath),
+                Index = index,
                 Species = manifest.Files.Where(f => AnimalTree.IsSpecies(f.Path)).ToDictionary(f => f.Path, f => f.Sha256),
             };
         }
@@ -213,15 +283,8 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
 
     internal sealed record Manifest(string Version, int Schema, IReadOnlyList<ManifestFile> Files)
     {
-        /// <summary>The files the content cannot be used without.</summary>
         [JsonIgnore]
-        public IEnumerable<ManifestFile> Texts => Files.Where(f => !f.IsSpeech && !AnimalTree.IsSpecies(f.Path));
-    }
-
-    internal sealed record ManifestFile(string Path, string Sha256)
-    {
-        [JsonIgnore]
-        public bool IsSpeech => Path.StartsWith(Speech.Folder, StringComparison.Ordinal);
+        public IEnumerable<ManifestFile> NeededToOpen => Files.Where(f => f.IsNeededToOpen);
     }
 
     [JsonSourceGenerationOptions(

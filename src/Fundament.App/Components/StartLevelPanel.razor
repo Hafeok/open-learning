@@ -35,7 +35,7 @@
         ConceptGraph graph = State.GraphOf(Profile);
         Progress progress = State.ProgressOf(Profile);
         HashSet<string> chosen = [.. progress.StartLevel.Select(c => graph[c].Subject.Id)];
-        HashSet<string> taught = [.. graph.Concepts.Where(c => State.Package.ModuleFor(c.Id) is not null).Select(c => c.Subject.Id)];
+        HashSet<string> taught = [.. graph.Concepts.Where(c => State.Package.HasModule(c.Id)).Select(c => c.Subject.Id)];
         ILookup<bool, Subject> subjects = graph.Subjects
             .Where(s => graph.Stages(s.Id).Count > 0)
             .ToLookup(s => taught.Contains(s.Id) || chosen.Contains(s.Id) || progress.Level(s.Id) is not null);

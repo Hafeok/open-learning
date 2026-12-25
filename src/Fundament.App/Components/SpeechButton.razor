@@ -26,6 +26,8 @@
 
     private bool CanSpeak => Recording is not null || HasVoice;
 
+    protected override void OnInitialized() => Device.VoiceFound += StateHasChanged;
+
     [JSInvokable]
     public Task OnWord(int index) => Word.InvokeAsync(index);
 
@@ -43,6 +45,7 @@
 
     public async ValueTask DisposeAsync()
     {
+        Device.VoiceFound -= StateHasChanged;
         if (hasSpoken)
         {
             await Device.StopSpeakingAsync();
