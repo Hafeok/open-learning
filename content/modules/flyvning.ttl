@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # To nye krav i grafen: Luft er noget, fordi en vinge virker ved at skubbe til luften, og Gange, fordi dobbelt fart giver 2 gange 2 så meget opdrift.
 #
@@ -7,11 +8,7 @@
 # - Opdriften vokser med farten gange farten, når vingen står ens: dobbelt fart giver 4 gange så meget.
 # - Talopgaverne er regnet efter i et særskilt script.
 #
-# Kilder: opdrift og den forkerte forklaring om lige lang tid: https://www.grc.nasa.gov/WWW/K-12/VirtualAero/BottleRocket/airplane/wrong1.html
-# Hvorfor luften følger oversiden, og hvorfor den er hurtigst dér: https://www3.eng.cam.ac.uk/outreach/Project-resources/Wind-turbine/howwingswork.pdf
-# Helikopteren Ingenuity, over 2400 omdrejninger i minuttet, 72 ture, luft på 1 procent: https://www.astronomy.com/space-exploration/ingenuity-helicopter-nears-50th-flight-on-mars/
-# Luftens ligninger og prisen på en million dollar: https://www.claymath.org/millennium/navier-stokes-equation/
-# Siderne er fundet med søgning eller kendt i forvejen. De kunne ikke åbnes, da modulet blev skrevet.
+# Helikopteren Ingenuity: over 2400 omdrejninger i minuttet, 72 ture, luft på 1 procent.
 
 f:modul-flyvning a f:Module ;
   f:teaches f:flyvning ;
@@ -26,7 +23,10 @@ f:modul-flyvning a f:Module ;
     [ f:figure "flight-air-weight" ;
       f:text "Kan luft virkelig holde et fly? Ja, for {b:luft} vejer noget. En kasse luft, der er 1 meter på hver led, vejer godt {a:1 kilo}. En stor vinge i høj fart når forbi rigtig mange af dem hvert sekund. Og den skubber dem alle nedad."@da ]
     [ f:figure "flight-four" ;
-      f:text "Fire kræfter virker på et fly. {a:Opdriften} løfter, og {b:Jorden} trækker ned. {a:Motoren} skubber luft bagud, og så skubber luften flyet frem. Den samme luft {b:bremser} også. Flyver det lige ud med jævn fart, er de i ligevægt, to og to."@da ]
+      f:text "Fire kræfter virker på et fly. {a:Opdriften} løfter, og {b:Jorden} trækker ned. {a:Motoren} skubber luft bagud, og så skubber luften flyet frem. Den samme luft {b:bremser} også. Flyver det lige ud med jævn fart, er de i ligevægt, to og to."@da ;
+      f:sources (
+        [ f:claim "Fire kræfter virker på et fly: opdrift, tyngdekraft, luftmodstand og trækkraft."@da ; f:title "Flyvemaskine" ; f:url <https://lex.dk/flyvemaskine> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "flight-speed" ;
       f:text "Farten er det vigtigste. Flyver man dobbelt så hurtigt, når vingen forbi dobbelt så meget luft. Den skubber også luften dobbelt så hårdt. Tilsammen giver det 4 gange så meget {a:opdrift}. Derfor skal et fly køre så hurtigt, før det kan lette."@da ]
     [ f:figure "flight-angle" ;
@@ -36,9 +36,15 @@ f:modul-flyvning a f:Module ;
     [ f:figure "flight-press" ;
       f:text "Man kan fortælle det samme med tryk. På oversiden skråner vingen væk fra luften, så dér trykker luften {b:mindre}. På undersiden er vingen i vejen, så dér trykker den {a:mere}. Forskellen er opdriften. Begge historier er rigtige, og de giver det samme tal."@da ]
     [ f:figure "flight-top" ;
-      f:text "I mange bøger står der, at {b:luften} over vingen skal nå frem samtidig med luften under. Derfor skulle den skynde sig. Det er forkert. Ingen har bedt de to om at mødes. Målinger viser, at luften over vingen når frem først."@da ]
+      f:text "I mange bøger står der, at {b:luften} over vingen skal nå frem samtidig med luften under. Derfor skulle den skynde sig. Det er forkert. Ingen har bedt de to om at mødes. Målinger viser, at luften over vingen når frem først."@da ;
+      f:sources (
+        [ f:claim "Forklaringen om, at luften over og under vingen skal nå frem samtidig, er forkert."@da ; f:title "Lift (force)" ; f:url <https://en.wikipedia.org/wiki/Lift_(force)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "flight-top" ;
-      f:text "Hvorfor er {b:luften} så hurtigst over vingen? Lige over vingen er trykket lavt, og foran vingen er det højere. Så bliver luften skubbet hårdere bagfra end forfra. Derfor får den mere fart på."@da ]
+      f:text "Hvorfor er {b:luften} så hurtigst over vingen? Lige over vingen er trykket lavt, og foran vingen er det højere. Så bliver luften skubbet hårdere bagfra end forfra. Derfor får den mere fart på."@da ;
+      f:sources (
+        [ f:claim "Lavere tryk får luften til at løbe hurtigere, og fart og tryk påvirker hinanden begge veje."@da ; f:title "Lift (force)" ; f:url <https://en.wikipedia.org/wiki/Lift_(force)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "flight-upside" ;
       f:text "Kan et fly flyve på hovedet? Ja, et kunstfly kan. Det løfter bare næsen, så vingen stadig sender {b:luft nedad}. Så er der stadig {a:opdrift}. En rund overside gør vingen bedre, men det er ikke den, der er hemmeligheden."@da ]
     [ f:figure "flight-glide" ;
@@ -52,13 +58,25 @@ f:modul-flyvning a f:Module ;
     [ f:figure "flight-clip" ;
       f:text "Sæt {a:en papirclips} på næsen. En papirflyver skal være tungest foran. Svinger bagenden ud, skubber luften den på plads igen, ligesom fjerene på en pil. Er den tung bagi, vender den sig og tumler."@da ]
     [ f:figure "flight-moon" ;
-      f:text "På Månen er der ingen luft, så dér kan intet fly lette. En raket kan. Den skubber {a:sin egen gas} bagud, og gassen skubber raketten fremad."@da ]
+      f:text "På Månen er der ingen luft, så dér kan intet fly lette. En raket kan. Den skubber {a:sin egen gas} bagud, og gassen skubber raketten fremad."@da ;
+      f:sources (
+        [ f:claim "Månen er for lille til at holde på en atmosfære."@da ; f:title "Månen" ; f:url <https://lex.dk/Månen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mach-helicopter" ;
-      f:text "Helikopter er bygget af de græske ord for {a:spiral} og {b:vinge}. Bladene er vinger, der drejer, så hele helikopteren behøver ikke fart for at få opdrift."@da ]
+      f:text "Helikopter er bygget af de græske ord for {a:spiral} og {b:vinge}. Bladene er vinger, der drejer, så hele helikopteren behøver ikke fart for at få opdrift."@da ;
+      f:sources (
+        [ f:claim "Helikopter kommer af de græske ord for spiral og vinge."@da ; f:title "Helikopter" ; f:url <https://lex.dk/helikopter> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mach-helicopter" ;
-      f:text "På Mars er luften meget tynd. En lille helikopter fløj der alligevel i 2021. Dens blade drejede over 2400 omgange i minuttet."@da ]
+      f:text "På Mars er luften meget tynd. En lille helikopter fløj der alligevel i 2021. Dens blade drejede over 2400 omgange i minuttet."@da ;
+      f:sources (
+        [ f:claim "Helikopteren på Mars drejede sine blade over 2400 omgange i minuttet."@da ; f:title "Ingenuity (helicopter)" ; f:url <https://en.wikipedia.org/wiki/Ingenuity_(helicopter)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "flight-swirl" ;
-      f:text "Kan man regne præcist ud, hvordan luften løber? Reglerne har været kendt i næsten 200 år. Men {b:luften} snurrer i utrolig mange hvirvler. Selv store computere må nøjes med næsten rigtige svar. Beviser du noget helt grundlæggende om reglerne, får du en præmie på en million dollar."@da ]
+      f:text "Kan man regne præcist ud, hvordan luften løber? Reglerne har været kendt i næsten 200 år. Men {b:luften} snurrer i utrolig mange hvirvler. Selv store computere må nøjes med næsten rigtige svar. I 2000 blev der lovet en million dollar til den, der beviser noget helt grundlæggende om reglerne. I 2026 kom der to bud på beviser. De skal først kontrolleres grundigt af andre."@da ;
+      f:sources (
+        [ f:claim "Præmien blev udlovet i 2000, og i 2026 kom der to bud på beviser."@da ; f:title "Navier–Stokes existence and smoothness" ; f:url <https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:flyvning-boej-bagkanten
@@ -154,19 +172,19 @@ f:flyvning-langsomst a f:OrderTask ; f:exercises f:flyvning ;
   f:hint "Hvem skal bruge mest opdrift? Hvem får mindst luft at skubbe til?"@da ;
   f:because "Små vinger, mere vægt og tynd luft skal alle opvejes af mere fart. Derfor lander tunge fly med høj fart."@da .
 
-f:flyver-1 a f:Card ; f:label "flyver 1"@da ; f:figure "flight-dart-a" ; f:source <https://lex.dk/flyvning> .
-f:flyver-6 a f:Card ; f:label "flyver 6"@da ; f:figure "flight-dart-f" ; f:source <https://lex.dk/flyvning> .
-f:flyver-2 a f:Card ; f:label "flyver 2"@da ; f:figure "flight-dart-b" ; f:source <https://lex.dk/flyvning> .
-f:flyver-3 a f:Card ; f:label "flyver 3"@da ; f:figure "flight-dart-c" ; f:source <https://lex.dk/flyvning> .
-f:flyver-4 a f:Card ; f:label "flyver 4"@da ; f:figure "flight-dart-d" ; f:source <https://lex.dk/flyvning> .
-f:flyver-5 a f:Card ; f:label "flyver 5"@da ; f:figure "flight-dart-e" ; f:source <https://lex.dk/flyvning> .
-f:vinge-hurtig a f:Card ; f:label "hurtigt"@da ; f:figure "flight-wing-fast" ; f:source <https://lex.dk/flyvning> .
-f:vinge-stor a f:Card ; f:label "større vinge"@da ; f:figure "flight-wing-big" ; f:source <https://lex.dk/flyvning> .
-f:vinge-skraa a f:Card ; f:label "lidt mere skrå"@da ; f:figure "flight-wing-steep" ; f:source <https://lex.dk/flyvning> .
-f:vinge-langsom a f:Card ; f:label "langsomt"@da ; f:figure "flight-wing-slow" ; f:source <https://lex.dk/flyvning> .
-f:vinge-lodret a f:Card ; f:label "helt lodret"@da ; f:figure "flight-wing-upright" ; f:source <https://lex.dk/flyvning> .
-f:fly-raket a f:Card ; f:label "raket"@da ; f:figure "flight-card-rocket" ; f:source <https://lex.dk/flyvning> .
-f:fly-bold a f:Card ; f:label "kastet bold"@da ; f:figure "flight-card-ball" ; f:source <https://lex.dk/flyvning> .
-f:fly-helikopter a f:Card ; f:label "helikopter"@da ; f:figure "flight-card-heli" ; f:source <https://lex.dk/flyvning> .
-f:fly-fugl a f:Card ; f:label "fugl"@da ; f:figure "flight-card-bird" ; f:source <https://lex.dk/flyvning> .
-f:fly-ballon a f:Card ; f:label "luftballon"@da ; f:figure "flight-card-balloon" ; f:source <https://lex.dk/flyvning> .
+f:flyver-1 a f:Card ; f:label "flyver 1"@da ; f:figure "flight-dart-a" ; f:source <https://lex.dk/flyvemaskine> .
+f:flyver-6 a f:Card ; f:label "flyver 6"@da ; f:figure "flight-dart-f" ; f:source <https://lex.dk/flyvemaskine> .
+f:flyver-2 a f:Card ; f:label "flyver 2"@da ; f:figure "flight-dart-b" ; f:source <https://lex.dk/flyvemaskine> .
+f:flyver-3 a f:Card ; f:label "flyver 3"@da ; f:figure "flight-dart-c" ; f:source <https://lex.dk/flyvemaskine> .
+f:flyver-4 a f:Card ; f:label "flyver 4"@da ; f:figure "flight-dart-d" ; f:source <https://lex.dk/flyvemaskine> .
+f:flyver-5 a f:Card ; f:label "flyver 5"@da ; f:figure "flight-dart-e" ; f:source <https://lex.dk/flyvemaskine> .
+f:vinge-hurtig a f:Card ; f:label "hurtigt"@da ; f:figure "flight-wing-fast" ; f:source <https://lex.dk/flyvemaskine> .
+f:vinge-stor a f:Card ; f:label "større vinge"@da ; f:figure "flight-wing-big" ; f:source <https://lex.dk/flyvemaskine> .
+f:vinge-skraa a f:Card ; f:label "lidt mere skrå"@da ; f:figure "flight-wing-steep" ; f:source <https://lex.dk/flyvemaskine> .
+f:vinge-langsom a f:Card ; f:label "langsomt"@da ; f:figure "flight-wing-slow" ; f:source <https://lex.dk/flyvemaskine> .
+f:vinge-lodret a f:Card ; f:label "helt lodret"@da ; f:figure "flight-wing-upright" ; f:source <https://lex.dk/flyvemaskine> .
+f:fly-raket a f:Card ; f:label "raket"@da ; f:figure "flight-card-rocket" ; f:source <https://lex.dk/raket> .
+f:fly-bold a f:Card ; f:label "kastet bold"@da ; f:figure "flight-card-ball" ; f:source <https://lex.dk/inertiens_lov> .
+f:fly-helikopter a f:Card ; f:label "helikopter"@da ; f:figure "flight-card-heli" ; f:source <https://lex.dk/helikopter> .
+f:fly-fugl a f:Card ; f:label "fugl"@da ; f:figure "flight-card-bird" ; f:source <https://lex.dk/fugle> .
+f:fly-ballon a f:Card ; f:label "luftballon"@da ; f:figure "flight-card-balloon" ; f:source <https://lex.dk/luftballon> .

@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
 # - Tryk og plads: tryk gange rumfang er det samme før og efter, når temperaturen er den samme (Boyles lov).
@@ -9,7 +10,7 @@
 # - Cykeldæk 3-4 bar, racercykel 5-8 bar. Bildæk lidt over 2 bar er et almindeligt tal. Det rigtige står i bilen.
 # - Propan er flydende ved cirka 8 bar og 20 grader (Linde, datablad for propan).
 #
-# Halvkuglerne fra Magdeburg blev vist i 1654 og med heste i 1657 (https://en.wikipedia.org/wiki/Magdeburg_hemispheres). 1 bar svarer til cirka 1 kilo på hver kvadratcentimeter (https://lex.dk/lufttryk).
+# Halvkuglerne fra Magdeburg blev vist i 1654 og med heste i 1657. 1 bar svarer til cirka 1 kilo på hver kvadratcentimeter.
 # En fodbold er pumpet cirka 0,6 til 1,1 bar op over luften udenfor, altså cirka 2 bar i alt.
 
 f:modul-luft-under-tryk a f:Module ;
@@ -23,27 +24,48 @@ f:modul-luft-under-tryk a f:Module ;
     [ f:figure "air-around-us" ;
       f:text "Luften omkring os trykker også. Det tryk er cirka 1 bar. Du mærker det ikke, for det trykker lige meget fra alle sider, og din krop trykker igen."@da ]
     [ f:figure "press-column" ;
-      f:text "Hvor kommer den ene bar fra? Fra {a:luften over dig}. Den når mange kilometer op, og den vejer noget. Over en firkant så stor som en fingernegl står der cirka 1 kilo luft."@da ]
+      f:text "Hvor kommer den ene bar fra? Fra {a:luften over dig}. Den når mange kilometer op, og den vejer noget. Over en firkant så stor som en fingernegl står der cirka 1 kilo luft."@da ;
+      f:sources (
+        [ f:claim "Lufttrykket kommer af vægten af al luften ovenover."@da ; f:title "Lufttryk" ; f:url <https://lex.dk/lufttryk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "press-straw" ;
       f:text "Når du drikker med sugerør, suger du faktisk ikke saften op. Du tager luften ud af røret. Så trykker {a:luften udenfor} på saften i glasset, og {b:saften} bliver skubbet op til dig."@da ]
     [ f:figure "press-magdeburg" ;
-      f:text "I 1657 satte Otto von Guericke to halvkugler sammen og pumpede luften ud. {b:16 heste} kunne ikke trække dem fra hinanden. Der var ingen lim. Det var kun {a:luften udenfor}, der trykkede dem sammen."@da ]
+      f:text "Omkring 1657 satte Otto von Guericke to halvkugler sammen og pumpede luften ud. {b:16 heste} kunne ikke trække dem fra hinanden. Der var ingen lim. Det var kun {a:luften udenfor}, der trykkede dem sammen."@da ;
+      f:sources (
+        [ f:claim "Otto von Guericke lod to hold på 8 heste trække i halvkuglerne i Magdeburg i 1656. Lex skriver 1657."@da ; f:title "Magdeburg hemispheres" ; f:url <https://en.wikipedia.org/wiki/Magdeburg_hemispheres> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "gauges" ;
       f:text "En måler på et dæk viser, hvor meget højere trykket er inde i dækket end udenfor. Et bildæk har lidt over 2 bar. En racercykel har cirka 7. Dens dæk er smalt, så der er kun lidt gummi til at bære."@da ]
     [ f:figure "half-space" ;
       f:text "Pres luften sammen, så den kun har den {a:halve plads}. Så rammer partiklerne siderne dobbelt så tit, og trykket bliver dobbelt så stort."@da ]
     [ f:figure "press-curve" ;
-      f:text "Det bliver ved. Halv plads giver 2 bar, og en fjerdedel giver 4. Reglen hedder Boyles lov. Den er næsten helt præcis i en cykelpumpe. Ved meget store tryk passer den dårligere, for så fylder partiklerne selv noget."@da ]
+      f:text "Det bliver ved. Halv plads giver 2 bar, og en fjerdedel giver 4. Reglen hedder Boyles lov. Den er næsten helt præcis i en cykelpumpe. Ved meget store tryk passer den dårligere, for så fylder partiklerne selv noget."@da ;
+      f:sources (
+        [ f:claim "Tryk gange rumfang er det samme før og efter, når temperaturen er den samme."@da ; f:title "Boyle-Mariottes lov" ; f:url <https://lex.dk/Boyle-Mariottes_lov> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "press-column" ;
-      f:text "Kør op ad et bjerg, eller flyv, og mærk dine ører. Der er mindre luft over dig, så trykket udenfor falder. Luften inde bag trommehinden trykker så udad. Når du synker eller gaber, slipper den ud, og det siger klik."@da ]
+      f:text "Kør op ad et bjerg, eller flyv, og mærk dine ører. Der er mindre luft over dig, så trykket udenfor falder. Luften inde bag trommehinden trykker så udad. Når du synker eller gaber, slipper den ud, og det siger klik."@da ;
+      f:sources (
+        [ f:claim "Når trykket udenfor falder, er trykket i mellemøret højere end udenfor."@da ; f:title "Barotraume" ; f:url <https://lex.dk/barotraume> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "dive-tank" ;
-      f:text "I en dykkers tank er der 200 bar. Tanken er ikke større end en rygsæk, men luften i den ville fylde cirka {a:12 badekar}, hvis den slap ud."@da ]
+      f:text "I en dykkers tank er der 200 bar. Tanken er ikke større end en rygsæk, men luften i den ville fylde cirka {a:12 badekar}, hvis den slap ud."@da ;
+      f:sources (
+        [ f:claim "En dykkerflaske har et tryk på 200 bar."@da ; f:title "Dykning" ; f:url <https://lex.dk/dykning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "round-tank" ;
       f:text "Tanke er runde. Luften trykker lige hårdt til alle sider. En flad side ville bule ud, og et hjørne kunne revne. En rund væg holder lige godt imod overalt."@da ]
     [ f:figure "warm-tyre" ;
-      f:text "Når luften bliver {a:varm}, støder partiklerne hårdere og oftere. Så stiger trykket. Derfor må man aldrig varme en spraydåse op. Den kan eksplodere."@da ]
+      f:text "Når luften bliver {a:varm}, støder partiklerne hårdere og oftere. Så stiger trykket. Derfor må man aldrig varme en spraydåse op. Den kan eksplodere."@da ;
+      f:sources (
+        [ f:claim "Gasserne i spraydåser kan give brand og eksplosioner."@da ; f:title "Aerosol spray dispenser" ; f:url <https://en.wikipedia.org/wiki/Aerosol_spray_dispenser> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "gas-bottle" ;
-      f:text "I gasflasken til en grill er gassen presset så hårdt sammen, at det meste er blevet {b:flydende}. Når man åbner for hanen, falder trykket, og så bliver den til {a:gas} igen."@da ]
+      f:text "I gasflasken til en grill er gassen presset så hårdt sammen, at det meste er blevet {b:flydende}. Når man åbner for hanen, falder trykket, og så bliver den til {a:gas} igen."@da ;
+      f:sources (
+        [ f:claim "I en flaske med flaskegas er gassen presset sammen, så den er flydende."@da ; f:title "Propan" ; f:url <https://lex.dk/propan> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:luft-under-tryk-op-eller-ned

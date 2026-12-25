@@ -60,10 +60,18 @@ jobs:
           name: site
           path: site
       - name: Replace the published branch
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then
-            echo "main has moved on. The newer run publishes."
-            exit 0
+          # A run can be overtaken by a newer one, and an older site must never replace a newer. It publishes even if
+          # main has moved on: with many merges in a row, main always has.
+          if git fetch --quiet --depth=1 origin published; then
+            newest=$(git log -1 --format=%s FETCH_HEAD | sed 's/^Site from //')
+            order=$(gh api "repos/$GITHUB_REPOSITORY/compare/$newest...$GITHUB_SHA" --jq .status)
+            if [ "$order" != ahead ]; then
+              echo "The published site is from $newest, and this one is $order."
+              exit 0
+            fi
           fi
           git switch --orphan published
           git --work-tree=site add --all --force

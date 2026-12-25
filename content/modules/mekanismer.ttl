@@ -1,15 +1,10 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver Skubbe og trække. Hvorfor det er lettere langt fra hængslet, bliver regnet ud i Vægtstangsreglen. Her prøver man det.
 #
 # Kontrol af facit: et særskilt script tegner låsene og nøglerne af tal. Det tæller de delinger, der er ved kanten, og finder den ene nøgle, hvor stift og nøgle er lige høje tilsammen.
 # Stængerne på række vender bevægelsen én gang hver. Det er regnet efter for 1 til 5 stænger. Nøglerne med to højder er skrevet op én for én.
-#
-# Stiftlåsen, patent af Linus Yale 1848: https://en.wikipedia.org/wiki/Pin_tumbler_lock
-# Sakse til venstre hånd er spejlvendt: https://www.howitworksdaily.com/?p=32752
-# Armen bag på låsen og låse, der kan snydes: https://patents.google.com/patent/US5964111. Magnetlåse: https://en.wikipedia.org/wiki/Electromagnetic_lock
-# Den venstre pedal er skåret modsat: https://www.sheldonbrown.com/brandt/left.html
-# Klemmer og tænger: https://en.wikipedia.org/wiki/Clothespin, https://en.wikipedia.org/wiki/Binder_clip og https://en.wikipedia.org/wiki/Pliers
 
 f:modul-mekanismer a f:Module ;
   f:teaches f:mekanismer ;
@@ -18,11 +13,15 @@ f:modul-mekanismer a f:Module ;
     [ f:figure "mech-parts" ;
       f:text "En saks, en skuffe og en lås har noget til fælles. De har dele, der rører hinanden. Du flytter én del, og så flytter en anden sig. Det hedder en mekanisme."@da ]
     [ f:figure "mech-hinge" ;
-      f:text "Et hængsel er en af de enkleste. {b:En stift} går gennem to plader. Den ene plade sidder på karmen og den anden på døren. Døren kan dreje om stiften, men ikke falde ned. En god mekanisme tillader den bevægelse, man vil have, og stopper de andre."@da ]
+      f:text "Et hængsel er en af de enkleste. {b:En stift} går gennem to plader. Den ene plade sidder på karmen og den anden på døren. Døren kan dreje om stiften, men ikke falde ned. En god mekanisme tillader den bevægelse, man vil have, og stopper de andre."@da ;
+      f:sources (
+        [ f:claim "Det enkleste hængsel er to plader, der drejer om en tap."@da ; f:title "Hængsel" ; f:url <https://lex.dk/hængsel> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "mech-far" ;
       f:text "Prøv at skubbe en dør op {b:tæt på hængslet}. Det er tungt. Prøv så {a:langt fra}. Det er let, men hånden skal flytte sig meget længere. Du bytter en kort, tung vej for en lang, let vej. Derfor sidder håndtaget yderst."@da ]
     [ f:figure "mech-lever" ;
-      f:text "Lad en stang hvile på midten. Skub den ene ende ned, så går den anden op. Stangen vender bevægelsen om. Den kan ikke andet, for den drejer om punktet i midten."@da ]
+      f:text "Lad en stang hvile på midten. Skub den ene ende ned, så går den anden op. Stangen vender bevægelsen om. Den kan ikke andet, for den drejer om punktet i midten."@da ;
+      f:sources (
+        [ f:claim "En stang, der kan dreje om et punkt, hedder en vægtstang. En vippe er en vægtstang."@da ; f:title "Vægtstang" ; f:url <https://lex.dk/vægtstang> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "mech-lever-two" ;
       f:text "Sæt en stang mere efter, og bind enderne sammen. Nu bliver bevægelsen vendt to gange, og {b:den sidste ende} går ned igen. For hver stang skifter det."@da ]
     [ f:figure "mech-scissors" ;
@@ -32,29 +31,48 @@ f:modul-mekanismer a f:Module ;
     [ f:figure "mech-shear" ;
       f:text "Hvorfor skal klingerne være skarpe? En skarp kant er meget tynd. Så rammer hele dit skub et bitte lille sted. En sløv kant spreder det samme skub ud over et større sted."@da ]
     [ f:figure "mech-shear" ;
-      f:text "Derfor findes der sakse til venstre hånd. Når du klipper, skubber fingrene også lidt til siden. I højre hånd presser det klingerne sammen. Bruger du den samme saks i venstre hånd, presser det dem fra hinanden."@da ]
+      f:text "Derfor findes der sakse til venstre hånd. Når du klipper, skubber fingrene også lidt til siden. I højre hånd presser det klingerne sammen. Bruger du den samme saks i venstre hånd, presser det dem fra hinanden."@da ;
+      f:sources (
+        [ f:claim "Sakse til venstre hånd er bygget omvendt, så hånden presser klingerne sammen."@da ; f:title "Scissors (engelsk Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Scissors> ] ) ]
     [ f:figure "mech-bolt" ;
-      f:text "En låst dør holdes af {b:en rigel}. Det er en klods, der går fra døren og ind i et hul i karmen. Døren vil svinge den ene vej, og riglen spærrer på tværs. Nøglen skubber riglen frem og tilbage."@da ]
+      f:text "En låst dør holdes af {b:en rigel}. Det er en klods, der går fra døren og ind i et hul i karmen. Døren vil svinge den ene vej, og riglen spærrer på tværs. Nøglen skubber riglen frem og tilbage."@da ;
+      f:sources (
+        [ f:claim "Riglen er den del af låsen, der holder døren fast til karmen."@da ; f:title "Lås" ; f:url <https://lex.dk/lås> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "mech-pins" ;
-      f:text "Men hvad stopper den forkerte nøgle? Inde i låsen sidder der små stifter, som hver er {a:to} {b:stykker}. Fjedre skubber dem ned. Uden nøgle sidder de på tværs af kanten, så låsen ikke kan dreje."@da ]
+      f:text "Men hvad stopper den forkerte nøgle? Inde i låsen sidder der små stifter, som hver er {a:to} {b:stykker}. Fjedre skubber dem ned. Uden nøgle sidder de på tværs af kanten, så låsen ikke kan dreje."@da ;
+      f:sources (
+        [ f:claim "I en cylinderlås er der stifter i to stykker, som fjedre skubber til."@da ; f:title "Lås" ; f:url <https://lex.dk/lås> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "mech-spring" ;
-      f:text "Hvorfor skubber en fjeder? Den vil tilbage til sin egen form. {a:Trykker du den sammen}, {b:skubber den igen}. Trækker du i den, trækker den tilbage. Men trækker du for hårdt, bliver den bøjet for altid."@da ]
+      f:text "Hvorfor skubber en fjeder? Den vil tilbage til sin egen form. {a:Trykker du den sammen}, {b:skubber den igen}. Trækker du i den, trækker den tilbage. Men trækker du for hårdt, bliver den bøjet for altid."@da ;
+      f:sources (
+        [ f:claim "En fjeder ændrer form, når man trykker eller trækker i den, og går tilbage, når man slipper."@da ; f:title "Fjeder" ; f:url <https://lex.dk/fjeder> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "mech-pins-ok" ;
-      f:text "Den rigtige nøgle løfter hver stift lige præcis så meget, at delingen er ved kanten. Så kan den nederste del dreje rundt. Er bare én stift for høj eller for lav, sidder den på tværs, og låsen er stadig låst."@da ]
+      f:text "Den rigtige nøgle løfter hver stift lige præcis så meget, at delingen er ved kanten. Så kan den nederste del dreje rundt. Er bare én stift for høj eller for lav, sidder den på tværs, og låsen er stadig låst."@da ;
+      f:sources (
+        [ f:claim "Kun når nøglen passer med delingen af alle stifter, kan låsen drejes."@da ; f:title "Lås" ; f:url <https://lex.dk/lås> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "mech-key-lift" ;
       f:text "Nøglens takker er altså stifternes modsætning. Hvor {a:stiften} er lang, er {b:nøglen} lav. Hvor stiften er kort, er nøglen høj. En nøgle er en besked skrevet i metal."@da ]
     [ f:figure "mech-cam" ;
       f:text "Nøglen drejer rundt, men riglen skal lige ud. Hvordan? Bag på den del, der drejer, sidder {a:en lille arm}. Når du drejer nøglen, svinger armen med. Den skubber til {b:riglen}, så den glider."@da ]
     [ f:figure "mech-pins" ;
-      f:text "Kan en lås snydes? Ja. Ingen kan lave stifterne helt præcise. Den, der har øvet sig længe, kan mærke dem én ad gangen. En lås stopper ikke alle. Den gør det langsomt og svært."@da ]
+      f:text "Kan en lås snydes? Ja. Ingen kan lave stifterne helt præcise. Den, der har øvet sig længe, kan mærke dem én ad gangen. En lås stopper ikke alle. Den gør det langsomt og svært."@da ;
+      f:sources (
+        [ f:claim "En øvet kan sætte stifterne én ad gangen, fordi låsen ikke er helt præcis."@da ; f:title "Lock picking (engelsk Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Lock_picking> ] ) ]
     [ f:figure "mech-screw" ;
       f:text "Et skruelåg laver drejning om til ned. {b:Rillen} går skråt rundt om glasset, som en vej op ad et bjerg. Drejer du låget, må det følge rillen, og så går det {a:ned}."@da ]
     [ f:figure "mech-screw" ;
-      f:text "Hvorfor lukker næsten alle låg samme vej? Det er en aftale. Rillen kunne lige så godt gå den anden vej, men så ville du altid gætte forkert. Få ting har den omvendte rille, fx den venstre pedal på en cykel. Ellers kunne den skrue sig løs, når man cykler."@da ]
+      f:text "Hvorfor lukker næsten alle låg samme vej? Det er en aftale. Rillen kunne lige så godt gå den anden vej, men så ville du altid gætte forkert. Få ting har den omvendte rille, fx den venstre pedal på en cykel. Ellers kunne den skrue sig løs, når man cykler."@da ;
+      f:sources (
+        [ f:claim "Den venstre pedal på en cykel har omvendt gevind, så den ikke skruer sig løs."@da ; f:title "Gevind (dansk Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Gevind> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "mech-rust" ;
-      f:text "Hvorfor går en mekanisme i stå? Delene gnider mod hinanden. Rust og snavs gør dem ru. {b:Olie} lægger sig imellem, så de glider. I en skrue skal der til gengæld være noget gnidning. Ellers ville den skrue sig ud igen."@da ]
+      f:text "Hvorfor går en mekanisme i stå? Delene gnider mod hinanden. Rust og snavs gør dem ru. {b:Olie} lægger sig imellem, så de glider. I en skrue skal der til gengæld være noget gnidning. Ellers ville den skrue sig ud igen."@da ;
+      f:sources (
+        [ f:claim "Olie lægger sig som en film mellem delene, så de glider lettere."@da ; f:title "Smøremidler" ; f:url <https://lex.dk/smøremidler> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "mech-code" ;
-      f:text "Ikke alle låse har stifter. Nogle kodelåse har skiver, du selv drejer. I andre taster du tal, og en motor trækker riglen. Nogle døre har slet ingen rigel. De bliver holdt af en stærk magnet, så længe der er strøm."@da ]
+      f:text "Ikke alle låse har stifter. Nogle kodelåse har skiver, du selv drejer. I andre taster du tal, og en motor trækker riglen. Nogle døre har slet ingen rigel. De bliver holdt af en stærk magnet, så længe der er strøm."@da ;
+      f:sources (
+        [ f:claim "Nogle låse åbnes med tal eller kode, og nogle bliver åbnet med strøm."@da ; f:title "Lås" ; f:url <https://lex.dk/lås> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En magnetlås holder kun døren, så længe der er strøm."@da ; f:title "Electromagnetic lock (engelsk Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Electromagnetic_lock> ] ) ]
     [ f:figure "mech-look" ;
       f:text "Sådan undersøger du en mekanisme: Bevæg den langsomt. {a:Hvad bevæger sig?} {b:Hvad sidder fast?} {a:Hvad stopper det?} Prøv med en kuglepen, der klikker, eller en gammel lås. Læg delene på en række, når du skiller noget ad."@da ]
   ) ;
@@ -150,7 +168,9 @@ f:mekanismer-tre-stifter a f:NumberTask ; f:exercises f:mekanismer ;
   f:prompt "Nu har låsen 3 stifter, og hver af dem kan være kort eller lang. Hvor mange forskellige nøgler kan man lave?"@da ;
   f:answer 8 ;
   f:hint "Tag de 4 nøgler fra 2 stifter. Hver af dem kan få en kort eller en lang til sidst."@da ;
-  f:because "Der bliver dobbelt så mange for hver stift: 2, 4, 8. Rigtige låse har 5 eller 6 stifter med mange højder. Derfor passer naboens nøgle næsten aldrig hos dig."@da .
+  f:because "Der bliver dobbelt så mange for hver stift: 2, 4, 8. Rigtige låse har 5 eller 6 stifter med mange højder. Derfor passer naboens nøgle næsten aldrig hos dig."@da ;
+  f:sources (
+    [ f:claim "En cylinderlås har normalt fem eller seks stifter."@da ; f:title "Lås" ; f:url <https://lex.dk/lås> ; f:read "2026-12-25"^^xsd:date ] ) .
 
 f:mekanismer-traek-eller-skub a f:NumberTask ; f:exercises f:mekanismer ;
   f:prompt "En dør har en fjeder, der trækker den i. Du vil have den til at blive åben uden at holde den. Her er fem idéer. 1: sæt en kile under døren. 2: smør hængslet med olie. 3: sæt en krog fra døren til væggen. 4: mal døren. 5: stil en tung sten foran. Hvor mange af idéerne virker?"@da ;
@@ -158,18 +178,18 @@ f:mekanismer-traek-eller-skub a f:NumberTask ; f:exercises f:mekanismer ;
   f:hint "Fjederen trækker hele tiden. Hvad kan holde imod?"@da ;
   f:because "Kilen, krogen og stenen holder imod fjederens træk. Olien gør det kun lettere for fjederen at lukke døren."@da .
 
-f:mek-doer a f:Card ; f:label "en dør med hængsler"@da ; f:figure "word-door" ; f:source <https://en.wikipedia.org/wiki/Hinge> .
-f:mek-saks a f:Card ; f:label "en saks"@da ; f:figure "word-scissors" ; f:source <https://en.wikipedia.org/wiki/Scissors> .
-f:mek-vippe a f:Card ; f:label "en vippe"@da ; f:figure "tool-seesaw" ; f:source <https://en.wikipedia.org/wiki/Seesaw> .
-f:mek-skuffe a f:Card ; f:label "en skuffe"@da ; f:figure "drawer-open" ; f:source <https://en.wikipedia.org/wiki/Drawer_(furniture)> .
-f:mek-slaa a f:Card ; f:label "en slå"@da ; f:figure "mech-c-bolt" ; f:source <https://en.wikipedia.org/wiki/Latch> .
-f:mek-gardin a f:Card ; f:label "et gardin på en stang"@da ; f:figure "mech-c-curtain" ; f:source <https://en.wikipedia.org/wiki/Curtain_rod> .
-f:mek-tang a f:Card ; f:label "en tang"@da ; f:figure "mech-c-pliers" ; f:source <https://en.wikipedia.org/wiki/Pliers> .
-f:mek-saks-klem a f:Card ; f:label "en saks"@da ; f:figure "mech-c-scissors" ; f:source <https://en.wikipedia.org/wiki/Scissors> .
-f:mek-toejklemme a f:Card ; f:label "en tøjklemme"@da ; f:figure "mech-c-peg" ; f:source <https://en.wikipedia.org/wiki/Clothespin> .
-f:mek-papirklemme a f:Card ; f:label "en papirklemme"@da ; f:figure "mech-c-binder" ; f:source <https://en.wikipedia.org/wiki/Binder_clip> .
-f:mek-1 a f:Card ; f:label "1 stang"@da ; f:figure "mech-c-chain-1" ; f:source <https://en.wikipedia.org/wiki/Lever> .
-f:mek-3 a f:Card ; f:label "3 stænger"@da ; f:figure "mech-c-chain-3" ; f:source <https://en.wikipedia.org/wiki/Lever> .
-f:mek-5 a f:Card ; f:label "5 stænger"@da ; f:figure "mech-c-chain-5" ; f:source <https://en.wikipedia.org/wiki/Lever> .
-f:mek-2 a f:Card ; f:label "2 stænger"@da ; f:figure "mech-c-chain-2" ; f:source <https://en.wikipedia.org/wiki/Lever> .
-f:mek-4 a f:Card ; f:label "4 stænger"@da ; f:figure "mech-c-chain-4" ; f:source <https://en.wikipedia.org/wiki/Lever> .
+f:mek-doer a f:Card ; f:label "en dør med hængsler"@da ; f:figure "word-door" ; f:source <https://lex.dk/hængsel> .
+f:mek-saks a f:Card ; f:label "en saks"@da ; f:figure "word-scissors" ; f:source <https://lex.dk/saks> .
+f:mek-vippe a f:Card ; f:label "en vippe"@da ; f:figure "tool-seesaw" ; f:source <https://lex.dk/vægtstang> .
+f:mek-skuffe a f:Card ; f:label "en skuffe"@da ; f:figure "drawer-open" ; f:source <https://lex.dk/mekanik> .
+f:mek-slaa a f:Card ; f:label "en slå"@da ; f:figure "mech-c-bolt" ; f:source <https://lex.dk/lås> .
+f:mek-gardin a f:Card ; f:label "et gardin på en stang"@da ; f:figure "mech-c-curtain" ; f:source <https://lex.dk/mekanik> .
+f:mek-tang a f:Card ; f:label "en tang"@da ; f:figure "mech-c-pliers" ; f:source <https://lex.dk/vægtstang> .
+f:mek-saks-klem a f:Card ; f:label "en saks"@da ; f:figure "mech-c-scissors" ; f:source <https://lex.dk/saks> .
+f:mek-toejklemme a f:Card ; f:label "en tøjklemme"@da ; f:figure "mech-c-peg" ; f:source <https://lex.dk/fjeder> .
+f:mek-papirklemme a f:Card ; f:label "en papirklemme"@da ; f:figure "mech-c-binder" ; f:source <https://lex.dk/fjeder> .
+f:mek-1 a f:Card ; f:label "1 stang"@da ; f:figure "mech-c-chain-1" ; f:source <https://lex.dk/vægtstang> .
+f:mek-3 a f:Card ; f:label "3 stænger"@da ; f:figure "mech-c-chain-3" ; f:source <https://lex.dk/vægtstang> .
+f:mek-5 a f:Card ; f:label "5 stænger"@da ; f:figure "mech-c-chain-5" ; f:source <https://lex.dk/vægtstang> .
+f:mek-2 a f:Card ; f:label "2 stænger"@da ; f:figure "mech-c-chain-2" ; f:source <https://lex.dk/vægtstang> .
+f:mek-4 a f:Card ; f:label "4 stænger"@da ; f:figure "mech-c-chain-4" ; f:source <https://lex.dk/vægtstang> .

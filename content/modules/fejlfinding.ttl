@@ -1,14 +1,10 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver Rækkefølgen betyder noget. Robotten og gitteret er de samme.
 #
 # Kontrol af facit: et særskilt script kører programmerne. I hver opgave er alle andre kommandoer prøvet på alle pladser, og kun én rettelse giver den prikkede vej.
 # Halveringen er talt efter: 1000, 500, 250, 125, 63, 32, 16, 8, 4, 2, 1 er 10 kig.
-#
-# Møllet i computeren Harvard Mark II, 9. september 1947: https://www.si.edu/object/log-book-computer-bug%3Anmah_334663. Ordet bug er ældre. Edison brugte det i 1878: https://en.wikipedia.org/wiki/Software_bug
-# Prøver kan vise, at der er fejl, men ikke at der ingen er. Det skrev Edsger Dijkstra: https://en.wikipedia.org/wiki/Edsger_W._Dijkstra
-# Gummianden: https://en.wikipedia.org/wiki/Rubber_duck_debugging
-# Ada Lovelace fandt en fejl hos Babbage: https://en.wikipedia.org/wiki/Note_G
 
 f:modul-fejlfinding a f:Module ;
   f:teaches f:fejlfinding ;
@@ -37,17 +33,27 @@ f:modul-fejlfinding a f:Module ;
     [ f:figure "bug-kinds" ;
       f:text "Der er få slags fejl. En kommando kan være forkert. Der kan mangle én. Der kan være én for meget. Eller to kan være byttet om. Når du ved, hvad du leder efter, finder du det hurtigere."@da ]
     [ f:figure "bug-moth" ;
-      f:text "På engelsk hedder en fejl a bug. Det betyder et insekt. I 1947 fandt man et rigtigt møl i en computer og tapede det ind i logbogen. Men ordet er ældre. Opfinderen Edison brugte det i 1878."@da ]
+      f:text "På engelsk hedder en fejl a bug. Det betyder et insekt. I 1947 fandt man et rigtigt møl i en computer og tapede det ind i logbogen. Men ordet er ældre. Opfinderen Edison brugte det i 1878."@da ;
+      f:sources (
+        [ f:claim "Den første bug i en computer blev skrevet ned den 9. september 1947."@da ; f:title "Grace Hopper (dansk Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Grace_Hopper> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Det var et rigtigt møl, og det blev tapet ind i logbogen."@da ; f:title "Log Book With Computer Bug (Smithsonian)" ; f:url <https://www.si.edu/object/log-book-computer-bug%3Anmah_334663> ]
+        [ f:claim "Edison brugte ordet bug om fejl i 1878."@da ; f:title "Software bug (engelsk Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Software_bug> ] ) ]
     [ f:figure "bug-duck" ;
-      f:text "Sidder du fast, så forklar programmet højt, linje for linje. Nogle programmører taler til en gummiand. Hvorfor hjælper det? Når du læser stille, springer du over det, du tror, du ved. Når du taler, må du sige det hele."@da ]
+      f:text "Sidder du fast, så forklar programmet højt, linje for linje. Nogle programmører taler til en gummiand. Hvorfor hjælper det? Når du læser stille, springer du over det, du tror, du ved. Når du taler, må du sige det hele."@da ;
+      f:sources (
+        [ f:claim "Nogle programmører forklarer deres program til en gummiand."@da ; f:title "Rubber duck debugging (engelsk Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Rubber_duck_debugging> ] ) ]
     [ f:figure "bug-edges" ;
       f:text "Nogle fejl viser sig kun nogle gange. Programmet går godt fra midten, men fra {b:et hjørne} kører robotten ud over kanten. Prøv derfor de steder, der er yderst, størst eller mindst."@da ]
     [ f:figure "bug-never" ;
       f:text "Kan man vide, at der slet ingen fejl er? Ja, hvis du kan prøve alt. Robotten har 20 felter og 4 retninger. Det er 80 måder at begynde på, og dem kan du nå. Men de fleste programmer har alt for mange."@da ]
     [ f:figure "bug-never" ;
-      f:text "Så kan en prøve vise, at der er en fejl, men ikke at der ingen er. {a:Den ene}, du ikke prøvede, kan gå galt. Nogle programmer kan man bevise med matematik, men det er et stort arbejde."@da ]
+      f:text "Så kan en prøve vise, at der er en fejl, men ikke at der ingen er. {a:Den ene}, du ikke prøvede, kan gå galt. Nogle programmer kan man bevise med matematik, men det er et stort arbejde."@da ;
+      f:sources (
+        [ f:claim "En prøve kan vise, at der er fejl i et program, men aldrig, at der ingen er."@da ; f:title "Edsger Dijkstra (dansk Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Edsger_Dijkstra> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bug-two-questions" ;
-      f:text "Alle laver fejl. Ada Lovelace fandt en i Charles Babbages regnestykker, og han var en af tidens dygtigste. Men i hendes eget trykte program var der også en. To tal var byttet om, og måske var det trykkeren. En fejl er bare et sted, hvor programmet og din tanke ikke er ens."@da ]
+      f:text "Alle laver fejl. Ada Lovelace fandt en i Charles Babbages regnestykker, og han var en af tidens dygtigste. Men i hendes eget trykte program var der også en. To tal var byttet om, og måske var det trykkeren. En fejl er bare et sted, hvor programmet og din tanke ikke er ens."@da ;
+      f:sources (
+        [ f:claim "Ada Lovelace fandt en fejl hos Babbage, og i hendes eget trykte program var to tal byttet om. Måske var det trykkeren."@da ; f:title "Note G (engelsk Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Note_G> ] ) ]
   ) ;
   f:tasks (
     f:fejlfinding-foerste-fejl
@@ -148,9 +154,9 @@ f:fejlfinding-hvor-virker-det a f:NumberTask ; f:exercises f:fejlfinding ;
   f:hint "Prøv hvert felt. Er der 2 felter over? Er der 1 felt til højre?"@da ;
   f:because "Fra 11, 13 og 17 går det godt. Fra 8 kører den ud foroven, og fra 15 og 20 kører den ud til højre. Et program kan være rigtigt ét sted og forkert et andet."@da .
 
-f:fejl-m1 a f:Card ; f:label "program A"@da ; f:figure "bug-c-m1" ; f:source <https://en.wikipedia.org/wiki/Software_bug> .
-f:fejl-m2 a f:Card ; f:label "program B"@da ; f:figure "bug-c-m2" ; f:source <https://en.wikipedia.org/wiki/Software_bug> .
-f:fejl-x1 a f:Card ; f:label "program C"@da ; f:figure "bug-c-x1" ; f:source <https://en.wikipedia.org/wiki/Software_bug> .
-f:fejl-x2 a f:Card ; f:label "program D"@da ; f:figure "bug-c-x2" ; f:source <https://en.wikipedia.org/wiki/Software_bug> .
-f:fejl-s1 a f:Card ; f:label "program E"@da ; f:figure "bug-c-s1" ; f:source <https://en.wikipedia.org/wiki/Software_bug> .
-f:fejl-s2 a f:Card ; f:label "program F"@da ; f:figure "bug-c-s2" ; f:source <https://en.wikipedia.org/wiki/Software_bug> .
+f:fejl-m1 a f:Card ; f:label "program A"@da ; f:figure "bug-c-m1" ; f:source <https://lex.dk/computerprogram> .
+f:fejl-m2 a f:Card ; f:label "program B"@da ; f:figure "bug-c-m2" ; f:source <https://lex.dk/computerprogram> .
+f:fejl-x1 a f:Card ; f:label "program C"@da ; f:figure "bug-c-x1" ; f:source <https://lex.dk/computerprogram> .
+f:fejl-x2 a f:Card ; f:label "program D"@da ; f:figure "bug-c-x2" ; f:source <https://lex.dk/computerprogram> .
+f:fejl-s1 a f:Card ; f:label "program E"@da ; f:figure "bug-c-s1" ; f:source <https://lex.dk/computerprogram> .
+f:fejl-s2 a f:Card ; f:label "program F"@da ; f:figure "bug-c-s2" ; f:source <https://lex.dk/computerprogram> .

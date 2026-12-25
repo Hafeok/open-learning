@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kobling: at dele med rest sammen med klokken og tid.
 # Kontrol af facit: alle svar er regnet efter i et særskilt script.
@@ -30,7 +31,10 @@ f:modul-modulo a f:Module ;
     [ f:figure "ring-year" ;
       f:text "Et almindeligt år har 365 dage. Det er 52 uger og {b:1 dag}. Derfor flytter din fødselsdag én ugedag for hvert år. Er der en 29. februar imellem, flytter den to."@da ]
     [ f:figure "ring-codes" ;
-      f:text "Computere bruger ringe til at lave hemmelige koder. De ringe har så mange tal, at tallet har flere hundrede cifre. Det er let at gå frem og meget svært at finde tilbage. Hvordan det virker, kræver primtal og potenser."@da ]
+      f:text "Computere bruger ringe til at lave hemmelige koder. De ringe har så mange tal, at tallet har flere hundrede cifre. Det er let at gå frem og meget svært at finde tilbage. Hvordan det virker, kræver primtal og potenser."@da ;
+      f:sources (
+        [ f:claim "Hemmelige koder på computere bruger regning i ringe med meget store tal."@da ; f:title "RSA cryptosystem" ; f:url <https://en.wikipedia.org/wiki/RSA_cryptosystem> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:modulo-9-plus-7
