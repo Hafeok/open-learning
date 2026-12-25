@@ -1,9 +1,10 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: potenserne er regnet efter, og figurernes ark, felter og grene er talt op med et særskilt script.
 #
-# 42 foldninger af papir på 0,1 mm: 2^42 · 0,1 mm = 439.805 km. Månen er i snit 384.400 km væk. Rekorden på 12 foldninger er Britney Gallivans fra 2002, https://en.wikipedia.org/wiki/Britney_Gallivan
-# Det sidste felt på skakbrættet: 2^63 korn a 25 mg er 230 milliarder ton. Verden høster cirka en halv milliard ton ris om året, https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem
+# 42 foldninger af papir på 0,1 mm: 2^42 · 0,1 mm = 439.805 km. Månen er i snit 384.400 km væk.
+# Det sidste felt på skakbrættet: 2^63 korn a 25 mg er 230 milliarder ton. Verden høster cirka en halv milliard ton ris om året.
 
 f:modul-potenser a f:Module ;
   f:teaches f:potenser ;
@@ -30,9 +31,17 @@ f:modul-potenser a f:Module ;
     [ f:figure "power-grows" ;
       f:text "Potenser vokser stille i begyndelsen og så meget hurtigt. Efter {b:10} foldninger er der {a:1024} lag papir. Prøv selv! Det bliver hurtigt for tykt at folde."@da ]
     [ f:figure "power-chess" ;
-      f:text "Læg 1 riskorn på det første felt på et skakbræt. Læg 2 på det næste, så 4, og bliv ved med at doble. På det sidste felt skal der ligge mere ris, end alle bønder på Jorden kan høste på hundrede år."@da ]
+      f:text "Læg 1 riskorn på det første felt på et skakbræt. Læg 2 på det næste, så 4, og bliv ved med at doble. På det sidste felt skal der ligge mere ris, end alle bønder på Jorden kan høste på hundrede år."@da ;
+      f:sources (
+        [ f:claim "Verden høstede 738 millioner ton ris i 2012."@da ; f:title "Ris (græsart)" ; f:url <https://lex.dk/ris_-_græsart> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Hvedekornene på skakbrættet vejer over 1400 gange så meget som verdens høst på et år."@da ; f:title "Wheat and chessboard problem" ; f:url <https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "power-moon" ;
-      f:text "Tænk, at du kunne blive ved med at folde. Efter {a:42 foldninger} ville papiret nå helt op til Månen. Men i virkeligheden er 12 gange rekorden. Hver gang bliver papiret både tykkere og mindre, og så er der ikke mere at folde."@da ]
+      f:text "Tænk, at du kunne blive ved med at folde. Efter {a:42 foldninger} ville papiret nå helt op til Månen. Men i virkeligheden er 12 gange rekorden. Hver gang bliver papiret både tykkere og mindre, og så er der ikke mere at folde."@da ;
+      f:sources (
+        [ f:claim "Månen er i snit 384.400 kilometer fra Jorden."@da ; f:title "Månen" ; f:url <https://lex.dk/Månen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Rekorden for at folde et stykke papir er 12 gange."@da ; f:title "Britney Gallivan" ; f:url <https://en.wikipedia.org/wiki/Britney_Gallivan> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "power-grows" ;
       f:text "Det er sådan, rygter og bakterier vokser. En bakterie deler sig i to, og de to deler sig igen. Men det bliver aldrig ved for evigt. På et tidspunkt mangler der mad eller plads."@da ]
   ) ;
