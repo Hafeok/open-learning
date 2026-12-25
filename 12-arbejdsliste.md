@@ -6,14 +6,14 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 
 | | Emner |
 |---|---|
-| På kortet | 1199 |
-| Har et modul | 78 |
-| Mangler til 1.0 | 266 |
-| Venter til efter 1.0 | 855 |
+| På kortet | 1200 |
+| Har et modul | 116 |
+| Mangler til 1.0 | 230 |
+| Venter til efter 1.0 | 854 |
 
 ```mermaid
 flowchart LR
-  A["Bølge 1: alle krav er bygget<br/>123 emner"]
+  A["Bølge 1: alle krav er bygget<br/>87 emner"]
   B["Bølge 2: står på bølge 1<br/>107 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 202 |
-| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 109 |
-| Mindst én af dem | | 266 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 167 |
+| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 101 |
+| Mindst én af dem | | 230 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -39,16 +39,16 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 
 | Mål | Emner på vejen | Mangler |
 |---|---|---|
-| Opfinder | 44 | 5 |
-| Spiludvikler | 50 | 23 |
-| Brandmand | 63 | 24 |
-| Racerkører | 59 | 28 |
-| Pilot | 72 | 30 |
-| Skiskytte | 46 | 30 |
-| Dyrlæge | 61 | 34 |
-| Astronaut | 76 | 38 |
+| Opfinder | 58 | 3 |
+| Brandmand | 66 | 11 |
+| Astronaut | 82 | 17 |
+| Racerkører | 62 | 18 |
+| Spiludvikler | 59 | 21 |
+| Pilot | 77 | 25 |
+| Skiskytte | 48 | 27 |
+| Dyrlæge | 65 | 29 |
+| Jægersoldat | 67 | 30 |
 | Forfatter | 54 | 41 |
-| Jægersoldat | 67 | 42 |
 
 ## Platformen først
 
@@ -67,11 +67,11 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **A1 Figurer og rum** (7) | Plane figurer, Rumlige figurer, Samle former °, Vinkler, Parallelle og vinkelrette linjer, Areal med tern, Rumfang af kasser | - |
 | **A2 Brøker, decimaltal og store stykker** (8) | Plus og minus med store tal, Brøker, Gange og dele store tal, Decimaltal, Forlænge og forkorte, Gange og dele med brøker, Procent, Regne med decimaltal | - |
 | **A3 Spil, chance og data** (9) | Chance, Riddere og løgnere °, Placering i gitter, Vind hver gang, Labyrinter °, Tabeller og søjlediagrammer, Tænke flere træk frem, Chanceforsøg, Tælle kombinationer | - |
-| **A4 Mønstre, negative tal og bogstaver** (8) | Mønstre, Talfølger, Bytte om og samle, Negative tal, Regne med negative tal, Variable, Udtryk med variable, Formler | - |
-| **A5 Kræfter og rummet** (9) | Gnidning, Ting falder ned, Dag og nat, Måle kræfter, Solsystemet, Kræfter i ligevægt, Masse og tyngdekraft, Hvorfor flyver et fly?, Hvorfor planeter bliver i deres bane | - |
+| **A4 Mønstre, negative tal og bogstaver** (0) | ~~Mønstre~~, ~~Bytte om og samle~~, ~~Negative tal~~, ~~Talfølger~~, ~~Regne med negative tal~~, ~~Variable~~, ~~Udtryk med variable~~, ~~Formler~~ | - |
+| **A5 Kræfter og rummet** (0) | ~~Gnidning~~, ~~Ting falder ned~~, ~~Dag og nat~~, ~~Måle kræfter~~, ~~Solsystemet~~, ~~Kræfter i ligevægt~~, ~~Masse og tyngdekraft~~, ~~Hvorfor flyver et fly?~~, ~~Hvorfor planeter bliver i deres bane~~ | - |
 | **A6 Energi, strøm og magneter** (8) | Hvad er energi?, Ledere og isolatorer, Magneter, Energiformer, Kompasset, Serie og parallel, Strøm og spænding, Varme flytter sig | - |
-| **A7 Materialer, blandinger og ild** (9) | Hvad er det lavet af?, Opløse, Blandinger, Materialers egenskaber, Ild, Skille blandinger ad, Rene stoffer, Nyt stof eller samme stof?, Intet forsvinder | - |
-| **A8 Kroppen** (10) | Kroppens dele, Hjertet og blodet, Skelettet, Vask hænder, Vejrtrækning, Bakterier, virus og svampe, Muskler og led, Rent køkken °, Kondition og motion, Udholdenhed | - |
+| **A7 Materialer, blandinger og ild** (0) | ~~Hvad er det lavet af?~~, ~~Materialers egenskaber~~, ~~Opløse~~, ~~Blandinger~~, ~~Ild~~, ~~Skille blandinger ad~~, ~~Rene stoffer~~, ~~Nyt stof eller samme stof?~~, ~~Intet forsvinder~~ | - |
+| **A8 Kroppen** (0) | ~~Kroppens dele~~, ~~Skelettet~~, ~~Vask hænder~~, ~~Vejrtrækning~~, ~~Muskler og led~~, ~~Bakterier, virus og svampe~~, ~~Hjertet og blodet~~, ~~Rent køkken~~, ~~Kondition og motion~~, ~~Udholdenhed~~ | - |
 | **A9 Dyr, planter og arv** (10) | Levesteder, Naturen året rundt °, Plantens dele °, Fødekæder, Ingen er helt ens, Livets gang, Hvordan nyt liv opstår, Tilpasning, Unger ligner deres forældre, Naturlig udvælgelse | - |
 | **A10 Programmer og opfindelser** (10) | En opskrift i trin, Et spørgsmål, man kan undersøge, Hvad er teknologi?, Et problem, der er værd at løse, Ind og ud, Rækkefølgen betyder noget, Åbne, lukke, dreje °, Finde fejlen, Hvis, så, Prototyper | - |
 | **A11 Ord og deres betydning** (9) | Først, så, til sidst, Hvad ord betyder, Rim °, Stavelser °, Alfabetisk orden, Ord med to betydninger °, Overbegreber, Synonymer og modsætninger °, Slå op i ordbogen | - |
@@ -87,9 +87,9 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **B2 Måle, målestok og sandsynlighed** (6) | Måle vinkler, Udfald og sandsynlighed, Omregne enheder, Sammensat sandsynlighed, Målestoksforhold, Afstande på kort | A1, A2, A3, A13 |
 | **B3 Tryk, vejr og differentiale** (8) | Vejret i dag, Måle vejret, Tryk, Hvorfor det blæser, Snekke, kegle og tandstang, Differentialet, Hydraulik, Lufttryk og fronter | A1, A3, A5, A6 |
 | **B4 Kemiens sprog og batterier** (10) | Grundstoffer, Det periodiske system, Ioner, Kemiens alfabet, Salte, Reaktionsskemaer, Forbrænding, Rust og redox, Batteri, Elektrolyse | A4, A6, A7 |
-| **B5 Celler og gener** (8) | Se det meget små, Cellen, Celledeling, Immunforsvaret, DNA, Gener, Kønsceller, Mutationer | A8, A9 |
+| **B5 Celler og gener** (8) | Se det meget små, Cellen, Celledeling, DNA, Immunforsvaret, Gener, Kønsceller, Mutationer | A8, A9 |
 | **B6 Sanser, følelser og hukommelse** (12) | Følelsernes navne, Hvad ved de andre? °, Følelser i kroppen, Hvor meget kan jeg huske?, Sanserne, De fem smage °, Hvordan øver man bedst?, Når følelsen er for stor, Synsbedrag, Opmærksomhed, Sanser, vi ikke har, Hvorfor gør dyr sådan? | A8, A9 |
-| **B7 Løkker, koder, køkken og værksted** (9) | Sikkert værksted °, Skære sikkert °, Stærkt papir °, Flette og knytte °, Følge en opskrift °, Hemmelige koder, Mærke materialer °, Gentagelser, Variable i kode | A4, A7, A10 |
+| **B7 Løkker, koder, køkken og værksted** (9) | Sikkert værksted °, Skære sikkert °, Stærkt papir °, Følge en opskrift °, Mærke materialer °, Flette og knytte °, Gentagelser, Hemmelige koder, Variable i kode | A4, A7, A10 |
 | **B8 Forstå en historie** (14) | Lytte efter, Sige hvorfor, Genfortælle, Påstand og belæg, Hvad føler personen?, Regne ud, hvad der ikke bliver sagt, Virkelig eller opdigtet °, Hvad vil personen?, Historiens problem, Læse med forståelse, Historiens form, Hvem fortæller?, Læse mellem linjerne, Synsvinkel | A11, A12 |
 | **B9 Bolde, balance og vand** (12) | Balancere, Flyde eller synke, Kaste og gribe, Løbe, hoppe og lande, Rulle, klatre og hænge °, Tryg i vand, Drible, Sparke og ramme, Svømme, Aflevere i fart, Finde det frie rum, Taktik | A3 |
 | **B10 Billeder og lyd** (10) | Farver °, Hvad ser du? °, Klippe og sætte sammen °, Lyd er noget, der ryster °, Modellere °, Puls °, Streger °, Hvem spiller? °, Høj og dyb °, Kraftig og svag ° | - |
@@ -111,20 +111,20 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Fag | På kortet | Har modul | Mangler til 1.0 | Venter |
 |---|---|---|---|---|
 | Billedkunst | 31 | 0 | 5 | 26 |
-| Biologi | 92 | 2 | 32 | 58 |
+| Biologi | 92 | 10 | 24 | 58 |
 | Dansk | 120 | 8 | 48 | 64 |
 | Engelsk | 47 | 0 | 11 | 36 |
 | Filosofi | 36 | 0 | 5 | 31 |
 | Fransk | 30 | 0 | 3 | 27 |
-| Fysik | 129 | 22 | 26 | 81 |
+| Fysik | 129 | 31 | 17 | 81 |
 | Geografi | 72 | 0 | 11 | 61 |
 | Historie | 73 | 0 | 4 | 69 |
 | Hjernen og sindet | 27 | 0 | 8 | 19 |
 | Håndværk og design | 30 | 0 | 4 | 26 |
-| Idræt | 35 | 0 | 13 | 22 |
-| Kemi | 58 | 6 | 19 | 33 |
-| Madkundskab | 29 | 0 | 4 | 25 |
-| Matematik | 177 | 40 | 42 | 95 |
+| Idræt | 35 | 1 | 12 | 22 |
+| Kemi | 58 | 15 | 10 | 33 |
+| Madkundskab | 29 | 1 | 3 | 25 |
+| Matematik | 178 | 50 | 34 | 94 |
 | Musik | 35 | 0 | 5 | 30 |
 | Religion | 33 | 0 | 5 | 28 |
 | Samfund | 52 | 0 | 6 | 46 |
@@ -141,11 +141,11 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Biologi
 
-- *Se og sortere:* **Kroppens dele**, **Levesteder**, **Naturen året rundt**, **Plantens dele**, **Sanserne**
-- *Organismer:* **Hjertet og blodet**, Madens vej gennem kroppen, **Skelettet**, Søvn og hvile, **Vask hænder**, **Vejrtrækning**, **Fødekæder**, Hvad planter har brug for, **Muskler og led**, Hvilken art er det?, **Ingen er helt ens**, **Livets gang**, **Sanser, vi ikke har**, Svampe, orme og andre oprydere, Læse spor, **Unger ligner deres forældre**
-- *Samspil:* **Se det meget små**, **Bakterier, virus og svampe**, Have det godt, Fossiler, Grænser og samtykke, Hvad kroppen bruger mad til, **Kondition og motion**, Livsbetingelser, Nerver og hjerne, Fødenet, **Hvordan nyt liv opstår**, **Tilpasning**, Undersøge et stykke natur, Arter, der hjælper hinanden, Dinosaurer, **Hvorfor gør dyr sådan?**, Livet i dybhavet, Livets familie, **Naturlig udvælgelse**, Pubertet, Økosystemer, Superorganismer
-- *Celler og stofskifte:* **Cellen**, Øret, Fra celle til krop, **Immunforsvaret**, Plante-, dyre- og bakterieceller, Hjernens dele, Hormoner, Nikotin, alkohol og hjernen, Fra ulv til hund, Fra æg til barn, Tekniske idéer fra naturen, Biodiversitet, Fotosyntese, Hvorfor har påfuglen en hale?, Prævention og sygdomme, Respiration, Øjet, Gæring
-- *Arv og udvikling:* **Celledeling**, Livets historie, Vacciner, De store udryddelser, **DNA**, Kroppen i balance, Bestande, der vokser og falder, **Gener**, Nye arter, Energi gennem naturen, **Kønsceller**, Landbrug og natur, **Mutationer**, Stoffer går i ring, **Krydsningsskemaer**, Livsstil og levevilkår, Når sygdom breder sig
+- *Se og sortere:* **Levesteder**, **Naturen året rundt**, **Plantens dele**, **Sanserne**
+- *Organismer:* Madens vej gennem kroppen, Søvn og hvile, **Fødekæder**, Hvad planter har brug for, Hvilken art er det?, **Ingen er helt ens**, **Livets gang**, **Sanser, vi ikke har**, Svampe, orme og andre oprydere, Læse spor, **Unger ligner deres forældre**
+- *Samspil:* **Se det meget små**, Have det godt, Fossiler, Grænser og samtykke, Hvad kroppen bruger mad til, Livsbetingelser, Nerver og hjerne, Fødenet, **Hvordan nyt liv opstår**, **Tilpasning**, Undersøge et stykke natur, Arter, der hjælper hinanden, Dinosaurer, **Hvorfor gør dyr sådan?**, Livet i dybhavet, Livets familie, **Naturlig udvælgelse**, Pubertet, Økosystemer, Superorganismer
+- *Celler og stofskifte:* **Cellen**, Øret, Hjernens dele, Nikotin, alkohol og hjernen, Plante-, dyre- og bakterieceller, Fra celle til krop, Fra ulv til hund, Fra æg til barn, Hormoner, **Immunforsvaret**, Tekniske idéer fra naturen, Biodiversitet, Fotosyntese, Hvorfor har påfuglen en hale?, Prævention og sygdomme, Respiration, Øjet, Gæring
+- *Arv og udvikling:* **Celledeling**, Livets historie, De store udryddelser, **DNA**, Bestande, der vokser og falder, **Gener**, Kroppen i balance, Nye arter, Vacciner, Energi gennem naturen, **Kønsceller**, Landbrug og natur, **Mutationer**, Stoffer går i ring, **Krydsningsskemaer**, Livsstil og levevilkår, Når sygdom breder sig
 - *Liv i forandring:* Hvordan begyndte livet?, Læse et helt genom, Menneskets udvikling, Fra gen til protein, Når arter forsvinder, Hvem bestemmer over naturen?, Kræft, Ændre gener, **Evolution med gener**, Levende fabrikker, Må vi?, **Resistente bakterier**
 
 ### Dansk
@@ -185,12 +185,12 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Fysik
 
-- *Opdage:* **Et spørgsmål, man kan undersøge**, **Flyde eller synke**, **Lyd er noget, der ryster**, **Magneter**, **Ting falder ned**, **Dag og nat**
-- *Måle og forudsige:* **Gnidning**, Gæt med en grund, **Hvad er energi?**, Høje og dybe toner, **Ledere og isolatorer**, Hjul og aksel, **Kompasset**, Lys og spejle, Skråplan, Hvorfor falder snurretoppen ikke?, **Måle kræfter**, Månens former, **Solsystemet**, Trisse og talje, Gynger og penduler
-- *Sammenhænge:* Farver i lyset, Modeller af virkeligheden, **Energiformer**, Et fair forsøg, **Serie og parallel**, Energikæder, Knaster og krumtap, Magnetfelter, Energikilder, Formørkelser, Hvorfor vi har årstider, **Masse og tyngdekraft**, **Varme flytter sig**, Varme får ting til at fylde mere, Massefylde, **Snekke, kegle og tandstang**, Broer, der holder, Kæde, rem og cykelgear, Urværket
-- *Love:* Bølger, Konkludere ud fra data, Arbejde, Fra Jorden i midten til Solen i midten, **Kræfter i ligevægt**, **Strøm og spænding**, **Tryk**, Dampmaskinen, Elektromagnet, Energi forsvinder ikke, Hvor præcist måler vi?, **Hvorfor flyver et fly?**, Linser og brydning, Lydens fart, Resonans, Sol, vind og vand, Tidevand, **Differentialet**, Enheder bygget af enheder, **Grafer over bevægelse**, Hvorfor skibe flyder, **Hydraulik**, Maskinernes gyldne regel, Effekt
-- *Det usynlige:* Bølger, der lægger sammen, Usynligt lys, Jordens magnetfelt og nordlys, Motoren i en bil, Galakser og lysår, **Hvorfor planeter bliver i deres bane**, Isotoper, Kaos, Elmotor, Hvorfor går tiden kun én vej?, Induktion, Radioaktivitet, Beliggenheds- og bevægelsesenergi, Fra energikilde til stikkontakt, Hvor meget varme skal der til?, Vekselstrøm, Ohms lov, **Acceleration**, Bølgeligningen, Elektroniske komponenter, Nyttevirkning, Watt og kilowatt-timer, Newtons love
-- *Store systemer:* Bølge og partikel på én gang, Liv andre steder?, Superledere, Mindre end atomet, Raketter og sammenstød, Big Bang, Kernesammensmeltning, Satellitter og rumfart, Sorte huller, Stjerners liv, Tiden går ikke lige hurtigt, Tyngdekraft som krumt rum, Halveringstid, Kernespaltning, Stråling, der skader og helbreder, Kernekraft, Transformator, Gemme energi, Danmarks energiforsyning, Trådløs kommunikation
+- *Opdage:* **Et spørgsmål, man kan undersøge**, **Flyde eller synke**, **Lyd er noget, der ryster**, **Magneter**
+- *Måle og forudsige:* Gæt med en grund, **Hvad er energi?**, Høje og dybe toner, **Ledere og isolatorer**, Hjul og aksel, **Kompasset**, Lys og spejle, Skråplan, Hvorfor falder snurretoppen ikke?, Månens former, Trisse og talje, Gynger og penduler
+- *Sammenhænge:* Farver i lyset, Modeller af virkeligheden, **Energiformer**, Et fair forsøg, **Serie og parallel**, Energikæder, Knaster og krumtap, Magnetfelter, Energikilder, Formørkelser, Hvorfor vi har årstider, **Varme flytter sig**, Varme får ting til at fylde mere, Massefylde, **Snekke, kegle og tandstang**, Broer, der holder, Kæde, rem og cykelgear, Urværket
+- *Love:* Bølger, Konkludere ud fra data, Arbejde, Fra Jorden i midten til Solen i midten, **Strøm og spænding**, **Tryk**, Dampmaskinen, Elektromagnet, Energi forsvinder ikke, Hvor præcist måler vi?, Linser og brydning, Lydens fart, Resonans, Sol, vind og vand, Tidevand, **Differentialet**, Enheder bygget af enheder, **Grafer over bevægelse**, Hvorfor skibe flyder, **Hydraulik**, Maskinernes gyldne regel, Effekt
+- *Det usynlige:* Bølger, der lægger sammen, Usynligt lys, Jordens magnetfelt og nordlys, Galakser og lysår, Isotoper, Kaos, Motoren i en bil, Elmotor, Hvorfor går tiden kun én vej?, Induktion, Radioaktivitet, Beliggenheds- og bevægelsesenergi, Fra energikilde til stikkontakt, Hvor meget varme skal der til?, Vekselstrøm, Ohms lov, **Acceleration**, Bølgeligningen, Elektroniske komponenter, Nyttevirkning, Watt og kilowatt-timer, Newtons love
+- *Store systemer:* Bølge og partikel på én gang, Liv andre steder?, Superledere, Mindre end atomet, Raketter og sammenstød, Big Bang, Kernesammensmeltning, Satellitter og rumfart, Sorte huller, Stjerners liv, Tiden går ikke lige hurtigt, Tyngdekraft som krumt rum, Halveringstid, Kernespaltning, Stråling, der skader og helbreder, Kernekraft, Transformator, Trådløs kommunikation, Gemme energi, Danmarks energiforsyning
 
 ### Geografi
 
@@ -219,46 +219,45 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Håndværk og design
 
-- *Prøve materialer:* **Sikkert værksted**, **Stærkt papir**, **Flette og knytte**, **Mærke materialer**
-- *Grundteknikker:* Snitte, Sy i hånden, Knob, Måle to gange, Væve, Save, file og slibe
-- *Samle:* Metallers karakter, Strikke og hækle, Symaskinen, Bøje og forme metal, Søm, skruer og lim, Arbejdstegning, Mønster og pynt, Stærke former
+- *Prøve materialer:* **Sikkert værksted**, **Stærkt papir**, **Mærke materialer**, **Flette og knytte**
+- *Grundteknikker:* Snitte, Sy i hånden, Måle to gange, Knob, Save, file og slibe, Væve
+- *Samle:* Metallers karakter, Symaskinen, Bøje og forme metal, Strikke og hækle, Søm, skruer og lim, Arbejdstegning, Mønster og pynt, Stærke former
 - *Designe:* Lave noget til en anden, Lodde, Reparere, Ting, der bevæger sig, Form og funktion, Samle uden søm, Snitmønster
-- *Mester:* Et materiales liv, Lave det, som de gjorde, Automaten, Design, der holder, Laserskærer og 3D-printer
+- *Mester:* Lave det, som de gjorde, Et materiales liv, Automaten, Design, der holder, Laserskærer og 3D-printer
 
 ### Idræt
 
 - *Grundbevægelser:* **Balancere**, **Kaste og gribe**, **Løbe, hoppe og lande**, **Rulle, klatre og hænge**, **Tryg i vand**, **Aftale en leg**
 - *Sammensatte bevægelser:* **Drible**, Ruller og hovedstand, **Sparke og ramme**, **Svømme**, Trin til rytmen, Tage imod hinanden, Vinde og tabe
-- *Spille og skabe:* **Aflevere i fart**, **Finde det frie rum**, Finde vej i skoven, Håndstand og vejrmølle, Lave en dans, Varme op, Kæmpe med respekt, **Udholdenhed**
+- *Spille og skabe:* **Aflevere i fart**, **Finde det frie rum**, Finde vej i skoven, Håndstand og vejrmølle, Lave en dans, Varme op, Kæmpe med respekt
 - *Forstå:* Redde en anden, Tyngdepunkt, Fairplay, Spring, **Taktik**, Parkour, Sådan bliver man bedre
 - *Undersøge og skabe:* Dans i verden, Hvorfor drejer man hurtigere?, Kroppen som maskine, Hvem får lov at være med?, Opfind et spil, Styrke og restitution, Kropsidealer
 
 ### Kemi
 
-- *Materialer:* **Hvad er det lavet af?**, **Materialers egenskaber**
-- *Blande og skille:* **Opløse**, Sikkert i laboratoriet, **Blandinger**, Krystaller, Farvernes hemmelighed, **Ild**, **Skille blandinger ad**, Sortere og genbruge
-- *Partikler:* Surt og basisk, **Rene stoffer**, Rent vand, **Nyt stof eller samme stof?**, Stoffers fingeraftryk
+- *Blande og skille:* Sikkert i laboratoriet, Krystaller, Sortere og genbruge, Farvernes hemmelighed
+- *Partikler:* Surt og basisk, Rent vand, Stoffers fingeraftryk
 - *Atomer og grundstoffer:* **Grundstoffer**, **Det periodiske system**, **Ioner**, Hvorfor metaller leder, Jagten på grundstofferne, **Kemiens alfabet**, **Salte**, Hvad er luft lavet af?
-- *Reaktioner:* Hurtige og langsomme reaktioner, **Intet forsvinder**, Reaktioner med varme, Diamant og grafit, Kemisk detektiv, Kulbrinter, **Reaktionsskemaer**, Vand er mærkeligt, **Forbrænding**, Koncentration, **Rust og redox**, Fyrværkeri, pH-skalaen, Reaktioner begge veje, Syre møder base
-- *Kemi i verden:* Vi er lavet af stjerner, Katalysator, Alkoholer og organiske syrer, Kvælstoffets kredsløb, Ozonlaget, Plast, **Batteri**, Fra råstof til produkt, Gødning, Kulstoffets kredsløb, Madens molekyler, Materialer, der husker, Drivhusgasser, **Elektrolyse**
+- *Reaktioner:* Diamant og grafit, Kulbrinter, Vand er mærkeligt, Hurtige og langsomme reaktioner, Kemisk detektiv, Koncentration, Reaktioner med varme, pH-skalaen, Reaktioner begge veje, **Reaktionsskemaer**, **Forbrænding**, **Rust og redox**, Syre møder base, Fyrværkeri
+- *Kemi i verden:* Vi er lavet af stjerner, Alkoholer og organiske syrer, Kvælstoffets kredsløb, Ozonlaget, Plast, Gødning, Katalysator, Madens molekyler, Materialer, der husker, **Batteri**, Fra råstof til produkt, Kulstoffets kredsløb, Drivhusgasser, **Elektrolyse**
 
 ### Madkundskab
 
-- *I køkkenet:* **Skære sikkert**, **Følge en opskrift**, **De fem smage**, **Rent køkken**
-- *Grundteknikker:* Fra jord til bord, Koge, Måle og veje i køkkenet, Smage til, Bage
-- *Teknik og forståelse:* Mad til fest, Hvorfor bliver mad dårlig?, Næsen smager med, Jævne, Kostrådene, Stege og brune, Hvad får dejen til at hæve?, Opskrift til mange
-- *Undersøge:* Brug resterne, Verdens køkkener, Få olie og vand til at blive venner, Mad og klima, Hvorfor smager skorpen bedst?, Læse en vare, Mad, der lever, Når ægget stivner
+- *I køkkenet:* **Skære sikkert**, **Følge en opskrift**, **De fem smage**
+- *Grundteknikker:* Fra jord til bord, Måle og veje i køkkenet, Smage til, Bage, Koge
+- *Teknik og forståelse:* Mad til fest, Næsen smager med, Kostrådene, Hvad får dejen til at hæve?, Hvorfor bliver mad dårlig?, Opskrift til mange, Jævne, Stege og brune
+- *Undersøge:* Verdens køkkener, Mad og klima, Brug resterne, Få olie og vand til at blive venner, Læse en vare, Hvorfor smager skorpen bedst?, Mad, der lever, Når ægget stivner
 - *Skabe:* Fremtidens mad, Krydderier, der ændrede verden, Opfinde en ret, Et helt måltid
 
 ### Matematik
 
-- *Tal og former:* **Chance**, **Mønstre**, **Plane figurer**, **Riddere og løgnere**, **Placering i gitter**, **Rumlige figurer**, **Samle former**, **Vind hver gang**, **Labyrinter**, **Tabeller og søjlediagrammer**
-- *Regnearter:* Broerne i Königsberg, **Vinkler**, Cirklen, Fire farver er nok, Foldning, Omkreds, **Parallelle og vinkelrette linjer**, **Talfølger**, **Tænke flere træk frem**, **Areal med tern**, **Bytte om og samle**, **Chanceforsøg**, Egen undersøgelse, Gemte klodser, Kaninernes tal, Magiske kvadrater, Median, typetal og variationsbredde, Og, eller, ikke, **Plus og minus med store tal**, Tal på andre måder, Trekanttal og kvadrattal, Afrunding og overslag, **Gange og dele store tal**, Gennemsnit, **Måle vinkler**, Flytninger, Polygoner, Mønstre, der dækker gulvet, Polyedre og cylindre
-- *Talområder og forhold:* Den korteste vej, Linjer i cirkler, **Negative tal**, Papiret med kun én side, Spil med to vindere, **Tælle kombinationer**, **Brøker**, **Koordinatsystemet**, Pascals trekant, **Regne med negative tal**, **Rumfang af kasser**, **Decimaltal**, Der må være to ens, **Forlænge og forkorte**, Kvadratrod, Kvartiler og boksplot, Primtal og faktorer, **Udfald og sandsynlighed**, Vinkler ved linjer, Areal af trekanter og firkanter, **Gange og dele med brøker**, Kongruens, Linjer i trekanter, Plus og minus med brøker, **Procent**, **Regne med decimaltal**, Tricks med delelighed, Vinkelsum, Brøk, decimaltal og procent, De fem perfekte legemer, Hjørner, kanter og flader, Hyppighed og frekvens, **Omregne enheder**, Penge og budget, Pi og cirklens omkreds, Procentvis ændring, Præcise konstruktioner, Tegne rum på papir, Cirkeldiagram, Grupperede data, **Målestoksforhold**, Rente, Sammensatte enheder, Simulere chance, Stikprøver, Sumkurver, Teori mod forsøg
-- *Algebra og formler:* **Variable**, **Grafer**, **Udtryk med variable**, **Formler**, Gange ind i parenteser, Potensregler, Uligheder, Hvorfor virker tricket?, Læg 1 til 100 sammen, Meget store og små tal, Sætte uden for parentes, Cirklens areal, Overfladeareal, Rumfang af prismer og cylindre, Rumfang af kegler, pyramider og kugler
+- *Tal og former:* **Chance**, **Plane figurer**, **Riddere og løgnere**, **Placering i gitter**, **Rumlige figurer**, **Samle former**, **Vind hver gang**, **Labyrinter**, **Tabeller og søjlediagrammer**
+- *Regnearter:* **Vinkler**, Broerne i Königsberg, Cirklen, Foldning, Omkreds, **Parallelle og vinkelrette linjer**, **Tænke flere træk frem**, **Areal med tern**, **Chanceforsøg**, Egen undersøgelse, Fire farver er nok, Gemte klodser, Median, typetal og variationsbredde, Og, eller, ikke, **Plus og minus med store tal**, Tal på andre måder, Afrunding og overslag, **Gange og dele store tal**, Gennemsnit, Kaninernes tal, Magiske kvadrater, **Måle vinkler**, Trekanttal og kvadrattal, Flytninger, Polygoner, Mønstre, der dækker gulvet, Polyedre og cylindre
+- *Talområder og forhold:* Den korteste vej, Linjer i cirkler, Papiret med kun én side, Spil med to vindere, **Tælle kombinationer**, **Brøker**, **Koordinatsystemet**, Pascals trekant, **Rumfang af kasser**, **Decimaltal**, Der må være to ens, **Forlænge og forkorte**, Kvadratrod, Kvartiler og boksplot, Primtal og faktorer, **Udfald og sandsynlighed**, Vinkler ved linjer, Areal af trekanter og firkanter, **Gange og dele med brøker**, Kongruens, Linjer i trekanter, Plus og minus med brøker, **Procent**, **Regne med decimaltal**, Tricks med delelighed, Vinkelsum, Brøk, decimaltal og procent, De fem perfekte legemer, Hjørner, kanter og flader, Hyppighed og frekvens, **Omregne enheder**, Penge og budget, Pi og cirklens omkreds, Procentvis ændring, Præcise konstruktioner, Tegne rum på papir, Cirkeldiagram, Grupperede data, **Målestoksforhold**, Rente, Sammensatte enheder, Simulere chance, Stikprøver, Sumkurver, Teori mod forsøg
+- *Algebra og formler:* **Grafer**, Gange ind i parenteser, Potensregler, Uligheder, Læg 1 til 100 sammen, Meget store og små tal, Sætte uden for parentes, Cirklens areal, Overfladeareal, Rumfang af prismer og cylindre, Rumfang af kegler, pyramider og kugler
 - *Sammenhænge:* Det gyldne snit, Fraktaler, **Funktioner**, Ligedannethed, Pythagoras, Afstand mellem punkter, Irrationelle og reelle tal, **Ligefrem proportionalitet**, **Lineære funktioner**, Omvendt proportionalitet, Længde-, areal- og rumfangsforhold, Sammenhæng mellem datasæt, To ligninger med to ubekendte, Kritisk blik på statistik
 - *Modeller:* Den fjerde dimension, **Sammensat sandsynlighed**, Kan spillet betale sig?, Trigonometri, Eksponentiel vækst, Parabler, Sandsynlighedsmodeller, Andengradsligninger, Hvor stejl er kurven lige her?, Renters rente, lån og opsparing
-- *Beviser og uendelighed:* Hilberts hotel, Et bevis, Bevis ved modstrid, Dominobeviset, En halv plus en kvart plus, Ét modeksempel er nok, Der er altid et primtal mere, Større end uendelig, Symmetriens regning, Bevis for Pythagoras, Tallet, der ikke er en brøk, Et tal, der ganget med sig selv giver minus 1
+- *Beviser og uendelighed:* Et bevis, Hilberts hotel, Bevis ved modstrid, Dominobeviset, En halv plus en kvart plus, Ét modeksempel er nok, Der er altid et primtal mere, Større end uendelig, Symmetriens regning, Bevis for Pythagoras, Tallet, der ikke er en brøk, Et tal, der ganget med sig selv giver minus 1
 
 ### Musik
 
@@ -287,9 +286,9 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Teknologi
 
-- *Trin og regler:* **En opskrift i trin**, **Hvad er teknologi?**, **Et problem, der er værd at løse**, **Hemmelige koder**, **Åbne, lukke, dreje**
-- *De første programmer:* **Ind og ud**, **Rækkefølgen betyder noget**, Tegne en algoritme, **Finde fejlen**, **Gentagelser**, Gode kodeord, **Prototyper**, Vand, varme og strøm til huset
-- *Styring:* **Hvis, så**, Tal med 0 og 1, Dele et problem op, Fra idé til færdig ting, Livets spil, Når noget sker, Sandt og falsk, **Variable i kode**, Logiske porte, Sensorer, Bygge en robot, Tegne med gentagelser
+- *Trin og regler:* **En opskrift i trin**, **Hvad er teknologi?**, **Et problem, der er værd at løse**, **Åbne, lukke, dreje**, **Hemmelige koder**
+- *De første programmer:* **Ind og ud**, **Rækkefølgen betyder noget**, Tegne en algoritme, **Finde fejlen**, **Gentagelser**, **Prototyper**, Gode kodeord, Vand, varme og strøm til huset
+- *Styring:* **Hvis, så**, Dele et problem op, Fra idé til færdig ting, Livets spil, Når noget sker, Sandt og falsk, Tal med 0 og 1, **Variable i kode**, Logiske porte, Sensorer, Bygge en robot, Tegne med gentagelser
 - *Data og maskiner:* Hvem styrer din opmærksomhed?, Inde i computeren, Lave et spil, Lave sine egne kommandoer, Lister, Se, hvordan andre bruger det, Tal, tekst og sandt/falsk, Billeder, lyd og tekst som tal, En maskine, der lægger sammen, Verden som data, Noget, der kalder på sig selv, Simulere virkeligheden
 - *Netværk og design:* Internettet, Koder, der retter sig selv, Svindel og sikkerhed, Hvad kan en computer ikke?, Kode som tekst, Søge og sortere, Databaser, Hvor hurtig er en algoritme?, Kryptering, Styring, der retter sig selv, Gøre filer mindre, Knække en kode, Tegne til 3D-print
 - *Teknologi og samfund:* Opfindelser, der ændrede verden, Kvantecomputere, Opfindelser med følger, Forestille sig fremtiden, Hvem ved hvad om dig?, Maskiner, der lærer, AI, der skriver og tegner, Neurale netværk, Kode sammen med en AI, Skæve data

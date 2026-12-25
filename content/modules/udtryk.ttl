@@ -1,0 +1,156 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: hvert udtryk er regnet ud for alle hele tal fra 1 til 50, både før og efter at det blev samlet, i et særskilt script. De to er ens hver gang.
+
+f:modul-udtryk a f:Module ;
+  f:teaches f:udtryk ;
+  f:question "Kan man lægge bogstaver sammen?"@da ;
+  f:steps (
+    [ f:figure "expr-bags" ;
+      f:text "Her er {a:2 poser} og {a:3 poser}. Der er lige meget i alle poser, men du ved ikke hvor meget. Det tal kalder vi a. Alligevel ved du, at der er {a:5 poser} i alt. 2a plus 3a er 5a."@da ]
+    [ f:figure "expr-long" ;
+      f:text "Hvorfor passer det? 2a er kort for {a:a plus a}. 3a er kort for {a:a plus a plus a}. Tæl dem: der er fem i alt. Det gælder, uanset hvilket tal a er."@da ]
+    [ f:figure "expr-terms" ;
+      f:text "Et regnestykke med bogstaver hedder et udtryk. Det er delt i bidder af plus og minus. Hver bid hedder et led, og tegnet foran hører med. Her er der 3 led: {a:5a}, {b:plus 2b} og minus 7."@da ]
+    [ f:figure "expr-mixed" ;
+      f:text "Hvad er {a:2a} plus {b:3b}? Der er to slags poser, og der kan være forskelligt antal i dem. Du kan ikke sige, at det er fem af noget. Så lader du det stå. Kun led af samme slags kan samles."@da ]
+    [ f:figure "expr-mixed" ;
+      f:text "Mange skriver 5ab. Men ab betyder a gange b, og her er intet ganget sammen. Prøv med {a:a} lig med 10 og {b:b} lig med 1. 2a plus 3b er 23, men 5 gange a gange b er 50."@da ]
+    [ f:figure "expr-loose" ;
+      f:text "Hvad er {a:2a} plus 3? Mange skriver 5a. Prøv efter med a lig med 10. 2a plus 3 er 23, men 5a er 50. De 3 klodser ligger løse og er ikke poser."@da ]
+    [ f:figure "expr-test" ;
+      f:text "Men se her: når a er 1, giver {a:2a plus 3} og {b:5a} det samme. De mødes i ét tal. Man må kun skrive det ene i stedet for det andet, når de er lige store for alle tal. Ét tal kan vælte en regel, men det kan ikke bevise den."@da ]
+    [ f:figure "expr-sort" ;
+      f:text "Er der mange led, så saml dem slags for slags. Læg {a:poserne} sammen og {b:klodserne} sammen. 2a plus 3 plus 4a plus 1 bliver til 6a plus 4. Det må du, for du må bytte om og samle, når du lægger til."@da ]
+    [ f:figure "expr-minus" ;
+      f:text "{a:5a} minus {b:2a} er 3a. Du tager 2 poser væk. Et a alene er 1a, vi skriver bare ikke 1-tallet. Og 3a minus 3a er 0, uanset hvor meget der var i poserne."@da ]
+    [ f:figure "expr-minus" ;
+      f:text "Med minus skal du passe på, når du bytter om. {b:Minus 2a} betyder: tag 2 poser væk. De skal væk, uanset hvornår du gør det. Derfor følger tegnet med, når du flytter et led."@da ]
+    [ f:figure "expr-big" ;
+      f:text "Se på 7a plus 5 minus 3a minus 5 plus a. Flyt {a:minus 3a} hen til 7a, og tag tegnet med. {b:De to femmere} går op, for 5 minus 5 er 0. 7a minus 3a plus a er 5a."@da ]
+    [ f:figure "expr-order" ;
+      f:text "Gange kommer før plus, også når gangetegnet ikke er skrevet. 2 plus {a:3a} er 2 klodser og 3 poser. Er a lig med 10, er det 2 plus 30, altså 32. Det er ikke 5 gange 10."@da ]
+    [ f:figure "expr-square" ;
+      f:text "{a:a plus a} er to striber, altså 2a. {b:a gange a} er et helt kvadrat. Det kan ikke samles med 2a, for det vokser på en anden måde. Er a lig med 3, er det 6 og 9. Er a lig med 10, er det 20 og 100."@da ]
+    [ f:figure "expr-done" ;
+      f:text "Mangler der ikke et svar? Nej. 2a plus 3 er et færdigt svar. Det er ét svar for hvert tal, du kan sætte ind. Det føles underligt i starten, for man er vant til, at et svar er ét tal."@da ]
+    [ f:figure "expr-big" ;
+      f:text "Hvorfor gøre sig umage med at samle? Fordi det er færre regnestykker. Vil du kende 7a plus 5 minus 3a minus 5 plus a for hundrede tal, er det meget nemmere at regne 5 gange a."@da ]
+  ) ;
+  f:tasks (
+    f:udtryk-saml-to
+    f:udtryk-traek-fra
+    f:udtryk-det-stille-ettal
+    f:udtryk-poser-og-klodser
+    f:udtryk-to-bogstaver
+    f:udtryk-hvor-mange-led
+    f:udtryk-gaar-op
+    f:udtryk-hvornaar-ens
+    f:udtryk-vaelt-reglen
+    f:udtryk-omkreds
+    f:udtryk-pyramide
+    f:udtryk-manglende-led
+    f:udtryk-raekkefoelge
+    f:udtryk-naboer
+    f:udtryk-firkant-eller-striber
+    f:udtryk-hemmeligt-tal
+  ) .
+
+f:udtryk-saml-to a f:NumberTask ; f:exercises f:udtryk ;
+  f:prompt "4a plus 5a er lig med et tal gange a. Hvilket tal?"@da ;
+  f:answer 9 ;
+  f:hint "Tænk på 4 poser og 5 poser."@da ;
+  f:because "4 poser og 5 poser er 9 poser. Det er 9a."@da .
+
+f:udtryk-traek-fra a f:NumberTask ; f:exercises f:udtryk ;
+  f:prompt "9a minus 4a er lig med et tal gange a. Hvilket tal?"@da ;
+  f:answer 5 ;
+  f:hint "Hvor mange poser er der tilbage?"@da ;
+  f:because "9 poser minus 4 poser er 5 poser."@da .
+
+f:udtryk-det-stille-ettal a f:NumberTask ; f:exercises f:udtryk ;
+  f:prompt "6a plus a minus 2a er lig med et tal gange a. Hvilket tal?"@da ;
+  f:answer 5 ;
+  f:hint "Hvor mange poser er a, når der ikke står noget tal foran?"@da ;
+  f:because "a er 1a. 6 plus 1 minus 2 er 5."@da .
+
+f:udtryk-poser-og-klodser a f:NumberTask ; f:exercises f:udtryk ;
+  f:figure "expr-task-bags" ;
+  f:prompt "Læg det hele sammen. Der er 10 klodser i hver pose. Hvor mange klodser er det i alt?"@da ;
+  f:answer 47 ;
+  f:hint "Saml poserne først, og saml så de løse klodser."@da ;
+  f:because "Det er 4a plus 7. 4 gange 10 er 40, og 40 plus 7 er 47."@da .
+
+f:udtryk-to-bogstaver a f:NumberTask ; f:exercises f:udtryk ;
+  f:prompt "Hvad er 2a plus 3b, når a er 4 og b er 5?"@da ;
+  f:answer 23 ;
+  f:hint "Sæt tallene ind hver for sig. Gang, før du lægger sammen."@da ;
+  f:because "2 gange 4 er 8, og 3 gange 5 er 15. 8 plus 15 er 23."@da .
+
+f:udtryk-hvor-mange-led a f:NumberTask ; f:exercises f:udtryk ;
+  f:prompt "5a plus 2b minus 7 plus a. Saml det, der kan samles. Hvor mange led er der så?"@da ;
+  f:answer 3 ;
+  f:hint "Hvilke led er af samme slags?"@da ;
+  f:because "5a og a bliver til 6a. Så er der 6a, plus 2b og minus 7 tilbage."@da .
+
+f:udtryk-gaar-op a f:NumberTask ; f:exercises f:udtryk ;
+  f:prompt "Hvad er 8a plus 3 minus 8a, når a er 1234?"@da ;
+  f:answer 3 ;
+  f:hint "Skal du virkelig bruge 1234?"@da ;
+  f:because "8a minus 8a er 0. Der er kun 3 tilbage, uanset hvad a er."@da .
+
+f:udtryk-hvornaar-ens a f:NumberTask ; f:exercises f:udtryk ;
+  f:prompt "2a plus 6 og 5a er kun lige store for ét tal. Hvad er a?"@da ;
+  f:answer 2 ;
+  f:hint "Prøv små tal i begge udtryk."@da ;
+  f:because "Er a lig med 2, er begge 10. For alle andre tal er de forskellige."@da .
+
+f:udtryk-vaelt-reglen a f:NumberTask ; f:exercises f:udtryk ;
+  f:prompt "Nogen siger, at 2a plus 3b er lig med 5 gange a gange b. Det passer, når a og b begge er 1. Sæt nu a lig med 2 og b lig med 1. Hvor langt er der mellem de to resultater?"@da ;
+  f:answer 3 ;
+  f:hint "Regn 2a plus 3b først. Regn så 5 gange a gange b."@da ;
+  f:because "Det ene er 4 plus 3, altså 7. Det andet er 5 gange 2 gange 1, altså 10. Ét sted, hvor det ikke passer, er nok."@da .
+
+f:udtryk-omkreds a f:NumberTask ; f:exercises f:udtryk ;
+  f:figure "expr-task-rectangle" ;
+  f:prompt "Den ene side er a, og den anden er 2a. Hele vejen rundt er et tal gange a. Hvilket tal?"@da ;
+  f:answer 6 ;
+  f:hint "Gå rundt med fingeren. Hvor mange sider kommer du forbi?"@da ;
+  f:because "a plus 2a plus a plus 2a er 6a."@da .
+
+f:udtryk-pyramide a f:NumberTask ; f:exercises f:udtryk ;
+  f:figure "expr-task-pyramid" ;
+  f:prompt "I pyramiden er hvert felt summen af de to felter lige under. Øverst står et tal gange a. Hvilket tal?"@da ;
+  f:answer 9 ;
+  f:hint "Fyld den midterste række ud først."@da ;
+  f:because "Den midterste række er 5a og 4a. Tilsammen er de 9a."@da .
+
+f:udtryk-manglende-led a f:NumberTask ; f:exercises f:udtryk ;
+  f:prompt "6a plus et tal gange a minus 4a er lig med 9a. Hvilket tal mangler?"@da ;
+  f:answer 7 ;
+  f:hint "Hvad er 6a minus 4a?"@da ;
+  f:because "6a minus 4a er 2a. 2a plus 7a er 9a."@da .
+
+f:udtryk-raekkefoelge a f:OrderTask ; f:exercises f:udtryk ;
+  f:prompt "Sæt a lig med 2 i hvert udtryk. Læg det først, der giver mindst."@da ;
+  f:order ( "a gange a"@da "3a"@da "10 minus a"@da "a plus 9"@da "7a"@da ) ;
+  f:hint "Skriv resultatet ved hvert udtryk, før du flytter noget."@da ;
+  f:because "Resultaterne er 4, 6, 8, 11 og 14. Med et større a bliver rækkefølgen en anden."@da .
+
+f:udtryk-naboer a f:NumberTask ; f:exercises f:udtryk ;
+  f:prompt "Tre tal følger lige efter hinanden: n, n plus 1 og n plus 2. Saml dem, når de bliver lagt sammen. Hvad er summen, når n er 50?"@da ;
+  f:answer 153 ;
+  f:hint "Hvor mange n er der? Og hvor meget er der ved siden af?"@da ;
+  f:because "Det er 3n plus 3. 3 gange 50 er 150, og 3 til er 153."@da .
+
+f:udtryk-firkant-eller-striber a f:NumberTask ; f:exercises f:udtryk ;
+  f:prompt "Hvor meget større er a gange a end 2a, når a er 12?"@da ;
+  f:answer 120 ;
+  f:hint "Regn de to udtryk hver for sig."@da ;
+  f:because "12 gange 12 er 144, og 2 gange 12 er 24. 144 minus 24 er 120."@da .
+
+f:udtryk-hemmeligt-tal a f:NumberTask ; f:exercises f:udtryk ;
+  f:prompt "To hemmelige tal hedder a og b. 3a plus 2b minus a minus 2b er 18. Hvad er a?"@da ;
+  f:answer 9 ;
+  f:hint "Du kan ikke finde b. Behøver du det?"@da ;
+  f:because "De to led med b går op. 2a er 18, så a er 9."@da .
