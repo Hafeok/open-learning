@@ -30,10 +30,12 @@ public sealed class ContentPackage
     /// <summary>The names of the recordings the texts in the modules would have, each once.</summary>
     public IEnumerable<string> Recordings => modules.Values.SelectMany(m => m.Recordings()).Distinct();
 
-    /// <summary>The names of the recordings the texts in one module would have. None when there is no such module.</summary>
-    public IEnumerable<string> RecordingsOf(string conceptId) => modules.GetValueOrDefault(conceptId)?.Recordings() ?? [];
+    /// <summary>The names of the recordings the texts in the modules of these subjects would have.</summary>
+    internal IEnumerable<string> RecordingsIn(Func<Subject, bool> isChosen) => modules.Values
+        .Where(m => Graph.Contains(m.Summary.ConceptId) && isChosen(Graph[m.Summary.ConceptId].Subject))
+        .SelectMany(m => m.Recordings());
 
-    // The question is the first text in a module, so the index already has the hash.
+    // The question is the first text in a module, so the index already has its hash.
     internal IEnumerable<string> QuestionRecordings => modules.Values.Select(m => m.Recordings().First());
 
     /// <summary>What a child can want to be, in the order they are shown. Empty when the content has none.</summary>
