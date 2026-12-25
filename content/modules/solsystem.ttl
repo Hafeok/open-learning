@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Tre nye krav i grafen: Måle længde, fordi modellen bliver bygget i centimeter og meter, Tusind og million, fordi afstandene er i millioner kilometer, og Ting falder ned, fordi trinnene om gas, runde kloder og baner bruger tyngdekraften.
 #
@@ -6,22 +7,17 @@
 # - Modellen er 1 centimeter for 100.000 kilometer. Så er 1 meter 10 millioner kilometer. Et script regner alle størrelser og afstande om fra NASA's tabel:
 #   Solen 13,9 cm. Jorden 1,3 mm. Jupiter 1,4 cm. Merkur 5,8 m, Venus 10,8 m, Jorden 15,0 m, Mars 22,8 m, Jupiter 77,8 m, Saturn 143 m, Uranus 287 m, Neptun 450 m. Månen 3,8 cm fra Jorden.
 # - Proxima Centauri er 40 millioner millioner kilometer væk. Det er 4000 kilometer i modellen.
-# - Nordstjernen er cirka 447 lysår væk. Det er 423.000 kilometer i modellen: https://en.wikipedia.org/wiki/Polaris
+# - Nordstjernen er cirka 430 lysår væk. Det er over 400.000 kilometer i modellen.
 # - Omløbstider: Merkur 88 døgn, Mars 687 døgn, Jupiter 12 år, Saturn 29 år, Neptun 165 år.
 #
-# Kilder: https://nssdc.gsfc.nasa.gov/planetary/factsheet/ og https://lex.dk/Solsystemet
-# Reglen om planeter fra 2006: https://lex.dk/Pluto_-_dv%C3%A6rgplanet
-# Runde planeter: https://spaceplace.nasa.gov/planets-round
-# Månens tilblivelse: https://en.wikipedia.org/wiki/Giant-impact_hypothesis
-# Solens indre: https://pwg.gsfc.nasa.gov/istp/outreach/workshop/thompson/facts.html
-# En omgang på 23 timer og 56 minutter: https://openstax.org/books/astronomy/pages/4-3-keeping-time
 # Ikke slået op: hvorfor en komets hale peger væk fra Solen, og hvordan de andre måner blev til.
-# Galilei og Jupiters måner i 1610: https://lex.dk/Galileo_Galilei
-# Siderne er fundet med søgning eller kendt i forvejen. De kunne ikke åbnes, da modulet blev skrevet.
 
 f:modul-solsystem a f:Module ;
   f:teaches f:solsystem ;
   f:question "Hvor langt væk er Jorden, hvis Solen er så lille som en bold?"@da ;
+  f:sources (
+    [ f:claim "Tabel over planeternes størrelse og afstand til Solen."@da ; f:title "Planetary Fact Sheet" ; f:url <https://nssdc.gsfc.nasa.gov/planetary/factsheet/> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
   f:steps (
     [ f:figure "planets-row" ;
       f:text "Solsystemet er Solen og alt det, der kører rundt om den. Der er otte planeter. Tættest på Solen er {a:Merkur, Venus, Jorden og Mars}. Længere ude er {b:Jupiter, Saturn, Uranus og Neptun}."@da ]
@@ -32,15 +28,27 @@ f:modul-solsystem a f:Module ;
     [ f:figure "planets-frost" ;
       f:text "Hvorfor er de så forskellige? Tæt på den helt nye Sol var der {a:varmt}. Dér kunne kun sten og metal blive til faste klumper. Længere ude var der {b:koldt}, og dér var der også is at bygge af. De klumper blev så tunge, at de kunne trække gas til sig."@da ]
     [ f:figure "planets-round" ;
-      f:text "Hvorfor er planeter runde? Alt i {b:en stor klode} bliver trukket ind mod midten. Stikker noget for langt ud, falder det ned. Så ender kloden som en kugle. {a:En lille asteroide} trækker for svagt, så den kan ligne en kartoffel."@da ]
+      f:text "Hvorfor er planeter runde? Alt i {b:en stor klode} bliver trukket ind mod midten. Stikker noget for langt ud, falder det ned. Så ender kloden som en kugle. {a:En lille asteroide} trækker for svagt, så den kan ligne en kartoffel."@da ;
+      f:sources (
+        [ f:claim "Store kloder er runde, fordi tyngdekraft og tryk holder hinanden i balance."@da ; f:title "Hydrostatic equilibrium" ; f:url <https://en.wikipedia.org/wiki/Hydrostatic_equilibrium> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "planets-lit" ;
       f:text "Solen er en stjerne, og den laver sit eget lys. Planeterne lyser ikke selv. Vi ser dem, fordi {a:Solens lys} rammer dem og fortsætter til os. Stjernerne på himlen er andre sole, bare meget længere væk."@da ]
     [ f:figure "planets-sun-core" ;
-      f:text "Hvorfor lyser {a:Solen}? Den er så tung, at den presser sig selv sammen. {b:Inderst inde} er der 15 millioner grader. Dér bliver stoffet brint presset sammen til stoffet helium. Det giver lys og varme."@da ]
+      f:text "Hvorfor lyser {a:Solen}? Den er så tung, at den presser sig selv sammen. {b:Inderst inde} er der 15 millioner grader. Dér bliver stoffet brint presset sammen til stoffet helium. Det giver lys og varme."@da ;
+      f:sources (
+        [ f:claim "I midten af Solen er der 15,7 millioner grader, og brint smelter sammen til helium."@da ; f:title "Solen" ; f:url <https://lex.dk/Solen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "planets-sun-core" ;
-      f:text "Det er ikke ild som i et bål. Så stort et bål ville være brændt ud for længe siden. {a:Solen} har lyst i 4600 millioner år, og der er nok til cirka 5000 millioner mere. Hvordan der kommer så meget ud af så lidt, kan du se i emnet Kernesammensmeltning."@da ]
+      f:text "Det er ikke ild som i et bål. Så stort et bål ville være brændt ud for længe siden. {a:Solen} har lyst i 4600 millioner år, og der er nok til cirka 5000 millioner mere. Hvordan der kommer så meget ud af så lidt, kan du se i emnet Kernesammensmeltning."@da ;
+      f:sources (
+        [ f:claim "Solen har brint nok til cirka 5 milliarder år mere."@da ; f:title "Solen" ; f:url <https://lex.dk/Solen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "planets-sun-size" ;
-      f:text "{a:Solen} er enorm. Der kan ligge 109 jordkloder på række tværs over den. Den fylder mere end en million gange så meget som Jorden."@da ]
+      f:text "{a:Solen} er enorm. Der kan ligge 109 jordkloder på række tværs over den. Den fylder mere end en million gange så meget som Jorden."@da ;
+      f:sources (
+        [ f:claim "Solens radius er 695.510 kilometer."@da ; f:title "Solen" ; f:url <https://lex.dk/Solen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "planets-model" ;
       f:text "Lad os bygge en model. Vælg en bold på 14 centimeter til {a:Solen}. Så er {b:Jorden} et knappenålshoved på godt 1 millimeter. {b:Jupiter} er en glaskugle på godt 1 centimeter. Mars er halvt så bred som Jorden, og Månen er endnu mindre."@da ]
     [ f:figure "planets-distance" ;
@@ -48,35 +56,73 @@ f:modul-solsystem a f:Module ;
     [ f:figure "planets-cheat" ;
       f:text "Derfor snyder næsten alle tegninger af Solsystemet, også dem her. Skal både størrelser og afstande passe, bliver planeterne for små til at se på papiret. Solsystemet er mest tomt."@da ]
     [ f:figure "planets-year" ;
-      f:text "En tur rundt om Solen er et år på planeten. {b:Jorden} er 365 døgn om det. Merkur er kun 88 døgn, {a:Mars} næsten 2 af vores år og Neptun 165. Hvorfor så stor forskel? De yderste har længere vej og kører langsommere, for Solen trækker svagere derude."@da ]
+      f:text "En tur rundt om Solen er et år på planeten. {b:Jorden} er 365 døgn om det. Merkur er kun 88 døgn, {a:Mars} næsten 2 af vores år og Neptun 165. Hvorfor så stor forskel? De yderste har længere vej og kører langsommere, for Solen trækker svagere derude."@da ;
+      f:sources (
+        [ f:claim "Neptun er cirka 165 år om en tur rundt om Solen."@da ; f:title "Neptun (planet)" ; f:url <https://lex.dk/Neptun_-_planet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "planets-leap" ;
-      f:text "Efter 365 døgn mangler Jorden næsten 6 timer af turen. På 4 år bliver det til næsten et helt døgn. Derfor får hvert fjerde år en ekstra dag, 29. februar. Men næsten er ikke helt, så i år 2100 springer man den over."@da ]
+      f:text "Efter 365 døgn mangler Jorden næsten 6 timer af turen. På 4 år bliver det til næsten et helt døgn. Derfor får hvert fjerde år en ekstra dag, 29. februar. Men næsten er ikke helt, så i år 2100 springer man den over."@da ;
+      f:sources (
+        [ f:claim "År 2100 bliver ikke et skudår."@da ; f:title "Skuddag" ; f:url <https://lex.dk/skuddag> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "planets-sidereal" ;
-      f:text "{b:Jorden} er faktisk kun 23 timer og 56 minutter om at dreje én omgang. Men imens er den kørt et stykke rundt om {a:Solen}. Så må den dreje 4 minutter mere, før Solen står samme sted på himlen. Det giver 24 timer. På et år drejer Jorden derfor cirka 366 omgange og ikke 365."@da ]
+      f:text "{b:Jorden} er faktisk kun 23 timer og 56 minutter om at dreje én omgang. Men imens er den kørt et stykke rundt om {a:Solen}. Så må den dreje 4 minutter mere, før Solen står samme sted på himlen. Det giver 24 timer. På et år drejer Jorden derfor cirka 366 omgange og ikke 365."@da ;
+      f:sources (
+        [ f:claim "Jorden drejer én omgang på 23 timer, 56 minutter og 4 sekunder."@da ; f:title "Siderisk omløbstid" ; f:url <https://lex.dk/siderisk_omløbstid> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "planets-pull" ;
       f:text "Hvorfor falder planeterne ikke ind i Solen? {a:Solen trækker} i dem hele tiden. Men de har {b:fart til siden}, så de falder forbi den igen og igen. Det kan du bygge videre på i emnet Hvorfor planeter bliver i deres bane."@da ]
     [ f:figure "planets-moons" ;
-      f:text "{a:En måne} kører rundt om {b:en planet}, mens planeten kører rundt om Solen. Jorden har én, og Jupiter har omkring hundrede. Saturns måne Titan er større end planeten Merkur. Man finder stadig nye små måner."@da ]
+      f:text "{a:En måne} kører rundt om {b:en planet}, mens planeten kører rundt om Solen. Jorden har én, og Jupiter har over hundrede. Saturns måne Titan er større end planeten Merkur. Man finder stadig nye små måner."@da ;
+      f:sources (
+        [ f:claim "Jupiter har 115 kendte måner i december 2026."@da ; f:title "Moons of Jupiter" ; f:url <https://en.wikipedia.org/wiki/Moons_of_Jupiter> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Titan er større end Merkur."@da ; f:title "Titan" ; f:url <https://lex.dk/Titan_-_måne> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "planets-moon-birth" ;
-      f:text "Hvor kommer vores måne fra? De fleste forskere mener, at {a:en klode på størrelse med Mars} ramte {b:den helt nye Jord}. Stumperne samlede sig til Månen. Andre måner blev til rundt om deres planet, eller de blev fanget, da de fløj forbi."@da ]
+      f:text "Hvor kommer vores måne fra? De fleste forskere mener, at {a:en klode på størrelse med Mars} ramte {b:den helt nye Jord}. Stumperne samlede sig til Månen. Andre måner blev til rundt om deres planet, eller de blev fanget, da de fløj forbi."@da ;
+      f:sources (
+        [ f:claim "En teori siger, at Månen blev til, da en planet på størrelse med Mars ramte Jorden."@da ; f:title "Månen" ; f:url <https://lex.dk/Månen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "planets-belt" ;
       f:text "Der er mere end planeter. Mellem {a:Mars} og {b:Jupiter} kører over en million store sten, som hedder asteroider. Hvorfor blev de ikke til en planet? Den store Jupiter trak i dem, så de ikke kunne samle sig."@da ]
     [ f:figure "planets-belt" ;
-      f:text "En komet er en klump af is og støv. Når den kommer tæt på Solen, bliver isen til gas, og så får den en hale. Solen skubber til halen med sit lys og med små dele, den sender ud. Derfor peger halen væk fra Solen."@da ]
+      f:text "En komet er en klump af is og støv. Når den kommer tæt på Solen, bliver isen til gas, og så får den en hale. Solen skubber til halen med sit lys og med små dele, den sender ud. Derfor peger halen væk fra Solen."@da ;
+      f:sources (
+        [ f:claim "En komets hale bliver blæst væk fra kometen af solvinden."@da ; f:title "Komet" ; f:url <https://lex.dk/komet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "planets-pluto" ;
-      f:text "{a:Pluto} blev kaldt en planet indtil 2006. Så havde man fundet {b:andre små kloder} derude, og en var næsten lige så stor. Skulle de så alle sammen hedde planeter?"@da ]
+      f:text "{a:Pluto} blev kaldt en planet indtil 2006. Så havde man fundet {b:andre små kloder} derude, og en var næsten lige så stor. Skulle de så alle sammen hedde planeter?"@da ;
+      f:sources (
+        [ f:claim "Pluto skiftede fra planet til dværgplanet i 2006."@da ; f:title "Pluto" ; f:url <https://lex.dk/Pluto> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "planets-pluto" ;
-      f:text "Astronomerne lavede en regel: En planet skal have ryddet sin bane. Den skal have samlet de andre kloder op eller smidt dem væk. Det har {a:Pluto} ikke, så den er en dværgplanet. Nogle forskere er stadig uenige i reglen."@da ]
+      f:text "Astronomerne lavede en regel: En planet skal have ryddet sin bane. Den skal have samlet de andre kloder op eller smidt dem væk. Det har {a:Pluto} ikke, så den er en dværgplanet. Nogle forskere er stadig uenige i reglen."@da ;
+      f:sources (
+        [ f:claim "En planet skal have ryddet omegnen af sin bane."@da ; f:title "Planet" ; f:url <https://lex.dk/planet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "planets-venus" ;
-      f:text "Er den inderste planet så den varmeste? Nej, det er Venus med cirka 460 grader. Den har et tykt lag luft, som holder på {a:varmen}. Merkur har næsten ingen luft. Dér er det brændende varmt om dagen og iskoldt om natten."@da ]
+      f:text "Er den inderste planet så den varmeste? Nej, det er Venus med cirka 460 grader. Den har et tykt lag luft, som holder på {a:varmen}. Merkur har næsten ingen luft. Dér er det brændende varmt om dagen og iskoldt om natten."@da ;
+      f:sources (
+        [ f:claim "Venus er i gennemsnit 457 grader varm."@da ; f:title "Venus (planet)" ; f:url <https://lex.dk/Venus_-_planet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "planets-plate" ;
       f:text "Alle otte kører samme vej rundt og næsten i samme flade, som på en tallerken. Det er et spor. De blev til af den samme sky, og den drejede. Oppefra og nedefra kunne støvet falde sammen, men det, der kørte rundt, blev ude. Så blev skyen til en flad skive."@da ]
     [ f:figure "planets-plate" ;
-      f:text "Det skete for cirka 4600 millioner år siden. Hvor ved man det fra? Fra sten, der er faldet ned fra rummet. Nogle stoffer i dem ændrer sig langsomt til andre stoffer, altid i samme takt. Så kan man bruge dem som et ur."@da ]
+      f:text "Det skete for cirka 4600 millioner år siden. Hvor ved man det fra? Fra sten, der er faldet ned fra rummet. Nogle stoffer i dem ændrer sig langsomt til andre stoffer, altid i samme takt. Så kan man bruge dem som et ur."@da ;
+      f:sources (
+        [ f:claim "Jorden blev dannet for cirka 4,6 milliarder år siden."@da ; f:title "Jorden" ; f:url <https://lex.dk/Jorden> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "planets-wander" ;
-      f:text "Hvordan fandt man ud af det? Planet betyder vandrer. Fra aften til aften flytter {a:en planet} sig mellem stjernerne. I 1610 så Galilei i sin kikkert, at fire måner kørte rundt om Jupiter. Så kørte alt altså ikke rundt om Jorden."@da ]
+      f:text "Hvordan fandt man ud af det? Planet betyder vandrer. Fra aften til aften flytter {a:en planet} sig mellem stjernerne. I 1610 så Galilei i sin kikkert, at fire måner kørte rundt om Jupiter. Så kørte alt altså ikke rundt om Jorden."@da ;
+      f:sources (
+        [ f:claim "Ordet planet betyder omvandrende."@da ; f:title "Planet" ; f:url <https://lex.dk/planet> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Galilei opdagede Jupiters fire store måner i 1610."@da ; f:title "Jupiter (planet)" ; f:url <https://lex.dk/Jupiter_-_planet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "planets-next-star" ;
-      f:text "Hvor er {a:den næste stjerne} i modellen? Neptun ligger 450 meter fra bolden. Den næste bold ligger 4000 kilometer væk. Det er længere end fra Danmark til Egypten."@da ]
+      f:text "Hvor er {a:den næste stjerne} i modellen? Neptun ligger 450 meter fra bolden. Den næste bold ligger 4000 kilometer væk. Det er længere end fra Danmark til Egypten."@da ;
+      f:sources (
+        [ f:claim "Proxima Centauri er Solens nærmeste nabostjerne og 4,22 lysår væk."@da ; f:title "Proxima Centauri" ; f:url <https://lex.dk/Proxima_Centauri> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:solsystem-inderst
@@ -174,7 +220,10 @@ f:solsystem-taettest-paa-os a f:OrderTask ; f:exercises f:solsystem ;
   f:prompt "Hvad er tættest på os? Læg det først."@da ;
   f:order ( "Månen"@da "Solen"@da "Neptun"@da "Nordstjernen"@da ) ;
   f:hint "Månen ligger 4 centimeter fra Jorden i modellen. Hvor langt væk er de andre?"@da ;
-  f:because "I modellen er der 4 centimeter til Månen, 15 meter til Solen, og cirka 450 meter til Neptun. Nordstjernen ligger omkring 400.000 kilometer væk. Så langt er der til den rigtige Måne."@da .
+  f:because "I modellen er der 4 centimeter til Månen, 15 meter til Solen, og cirka 450 meter til Neptun. Nordstjernen ligger omkring 400.000 kilometer væk. Så langt er der til den rigtige Måne."@da ;
+  f:sources (
+    [ f:claim "Nordstjernen er cirka 430 lysår væk."@da ; f:title "Nordstjernen" ; f:url <https://lex.dk/Nordstjernen> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
 
 f:solsystem-lille-model a f:NumberTask ; f:exercises f:solsystem ;
   f:prompt "Modellen er for stor til en skolegård. Du gør alting 10 gange mindre, så Solen er 14 millimeter bred. Før lå Neptun 450 meter væk. Hvor mange meter væk skal den ligge nu?"@da ;

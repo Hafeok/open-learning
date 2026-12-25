@@ -1,23 +1,29 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
-# - Ulige deling og træk mellem vandmolekyler: https://lex.dk/hydrogenbinding
 # - Antallet af fælles par følger af de tomme pladser i den yderste skal: brint 1, ilt og svovl 2, kvælstof 3,
-#   kulstof og silicium 4. Det passer med H2, H2O, O2, N2, F2, Cl2, CO2, CH4, SiH4 og H2S (https://lex.dk/oktetreglen).
+#   kulstof og silicium 4. Det passer med H2, H2O, O2, N2, F2, Cl2, CO2, CH4, SiH4 og H2S.
 # - Prikkerne på figurerne er tegnet af et script og talt efter i svg-filerne.
-# - Vand er knækket, 104,5 grader, fordi de frie par skubber (https://lex.dk/vand).
+# - Vand er knækket, 104,5 grader, fordi de frie par skubber.
 # Kun den yderste skal er tegnet. Farven på en prik viser, hvilket atom elektronen kom fra.
 
 f:modul-elektronparbinding a f:Module ;
   f:teaches f:elektronparbinding ;
   f:question "Hvad holder atomerne i et molekyle sammen?"@da ;
+  f:sources (
+    [ f:claim "De fleste atomer binder sig, så de har otte elektroner i den yderste skal."@da ; f:title "Oktetreglen" ; f:url <https://lex.dk/oktetreglen> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
   f:steps (
     [ f:figure "share-hydrogen-alone" ;
       f:text "Et brintatom har én {a:elektron}. I skallen er der plads til 2, så der er en tom plads."@da ]
     [ f:figure "share-hydrogen" ;
       f:text "To brintatomer kan dele deres {a:elektroner}. Så tæller begge elektroner med hos begge atomer, og begge skaller er fulde."@da ]
     [ f:figure "share-glue" ;
-      f:text "Hvorfor holder det? {a:Kernerne} er plus, og de to {b:elektroner} imellem dem er minus. Begge kerner trækker i det samme par. Det holder dem sammen."@da ]
+      f:text "Hvorfor holder det? {a:Kernerne} er plus, og de to {b:elektroner} imellem dem er minus. Begge kerner trækker i det samme par. Det holder dem sammen."@da ;
+      f:sources (
+        [ f:claim "I en elektronparbinding deler to atomer et par elektroner."@da ; f:title "Kemisk binding" ; f:url <https://lex.dk/kemisk_binding> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "share-line" ;
       f:text "To elektroner, som to atomer deler, hedder et elektronpar. Det er det, en streg mellem to atomer betyder."@da ]
     [ f:figure "share-water" ;
@@ -29,11 +35,21 @@ f:modul-elektronparbinding a f:Module ;
     [ f:figure "share-bent" ;
       f:text "Ilten i vand har også to par for sig selv. Alle fire par er minus, så de skubber til hinanden. De to egne par fylder mest. Derfor er vandmolekylet knækket og ikke en lige linje."@da ]
     [ f:figure "share-uneven" ;
-      f:text "De deler ikke altid lige. {b:Ilt} trækker hårdere i elektronerne end {a:brint}. Derfor er vandmolekylet lidt minus ved ilten og lidt plus ved brinten."@da ]
+      f:text "De deler ikke altid lige. {b:Ilt} trækker hårdere i elektronerne end {a:brint}. Derfor er vandmolekylet lidt minus ved ilten og lidt plus ved brinten."@da ;
+      f:sources (
+        [ f:claim "I et vandmolekyle er der lidt minus ved ilten og lidt plus ved de to brintatomer."@da ; f:title "Vand" ; f:url <https://lex.dk/vand> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "share-drop" ;
-      f:text "Så trækker vandmolekyler i hinanden. {a:Brinten} i det ene vender mod {b:ilten} i det næste. Det er derfor, vand samler sig i dråber. Uden det ville vand være en gas i din stue."@da ]
+      f:text "Så trækker vandmolekyler i hinanden. {a:Brinten} i det ene vender mod {b:ilten} i det næste. Det er derfor, vand samler sig i dråber. Uden det ville vand være en gas i din stue."@da ;
+      f:sources (
+        [ f:claim "Hydrogenbindinger mellem vandmolekyler gør, at vand koger ved en meget højere temperatur end ventet."@da ; f:title "Hydrogenbinding" ; f:url <https://lex.dk/hydrogenbinding> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "share-other-ways" ;
-      f:text "Der er også andre måder at sidde sammen på. I salt er {a:en elektron} hoppet helt over til naboen. Så er den ene plus og den anden minus, og de trækker i hinanden. I metal er mange elektroner fælles for alle atomerne."@da ]
+      f:text "Der er også andre måder at sidde sammen på. I salt er {a:en elektron} hoppet helt over til naboen. Så er den ene plus og den anden minus, og de trækker i hinanden. I metal er mange elektroner fælles for alle atomerne."@da ;
+      f:sources (
+        [ f:claim "I et metal kan en del af elektronerne bevæge sig frit."@da ; f:title "Metal" ; f:url <https://lex.dk/metal> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I en ionbinding trækker plus og minus i hinanden."@da ; f:title "Kemisk binding" ; f:url <https://lex.dk/kemisk_binding> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:elektronparbinding-metan
