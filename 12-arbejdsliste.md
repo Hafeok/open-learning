@@ -6,10 +6,10 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 
 | | Emner |
 |---|---|
-| På kortet | 1213 |
+| På kortet | 1215 |
 | Har et modul | 324 |
 | Mangler til 1.0 | 36 |
-| Venter til efter 1.0 | 853 |
+| Venter til efter 1.0 | 855 |
 
 ```mermaid
 flowchart LR
@@ -77,7 +77,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **A11 Ord og deres betydning** (0) | ~~Først, så, til sidst~~, ~~Hvad ord betyder~~, ~~Rim~~, ~~Stavelser~~, ~~Alfabetisk orden~~, ~~Ord med to betydninger~~, ~~Overbegreber~~, ~~Slå op i ordbogen~~, ~~Synonymer og modsætninger~~ | - |
 | **A12 Sætninger og tegn** (0) | ~~Hvad er en sætning?~~, ~~Bindeord~~, ~~Navneord~~, ~~Punktum og stort bogstav~~, ~~Udsagnsord~~, ~~Grundled og udsagnsled~~, ~~Stedord~~, ~~Tillægsord~~, ~~Udsagnsleddets faste plads~~, ~~Hovedsætning og ledsætning~~, ~~Komma~~ | - |
 | **A13 Kort og steder** (0) | ~~Hvor kommer det fra?~~, ~~Set oppefra~~, ~~By og land~~, ~~Kortets tegn~~, ~~Sten og jord~~, ~~Højdekurver~~ | - |
-| **A14 Før i tiden og store fortællinger** (0) | ~~Fortællinger om Jesus~~, ~~Før og nu~~, ~~Hellige steder~~, ~~Hvordan begyndte verden?~~, ~~Hvorfor fejrer vi det?~~, ~~Odin, Thor og Loke~~, ~~At være barn før~~, ~~Hvad fortæller en ting?~~, ~~Min families historie~~ | - |
+| **A14 Før i tiden og store fortællinger** (0) | ~~Før og nu~~, ~~Hellige steder~~, ~~Hvordan begyndte verden?~~, ~~Hvorfor fejrer vi det?~~, ~~Jesu lignelser~~, ~~Odin, Thor og Loke~~, ~~At være barn før~~, ~~Hvad fortæller en ting?~~, ~~Min families historie~~ | - |
 
 ### Bølge 2: står på bølge 1
 
@@ -117,8 +117,8 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Filosofi | 36 | 5 | 0 | 31 |
 | Fransk | 30 | 0 | 3 | 27 |
 | Fysik | 130 | 49 | 0 | 81 |
-| Geografi | 73 | 12 | 0 | 61 |
-| Historie | 73 | 4 | 0 | 69 |
+| Geografi | 74 | 12 | 0 | 62 |
+| Historie | 74 | 4 | 0 | 70 |
 | Hjernen og sindet | 27 | 8 | 0 | 19 |
 | Håndværk og design | 30 | 4 | 0 | 26 |
 | Idræt | 35 | 13 | 0 | 22 |
@@ -192,7 +192,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 - *Kort og vejr:* Skyer og regn, Verdenshjørnerne, Danmarkskortet, Globus og fladt kort, Vand former landet, Vandets kredsløb, Tegn din egen verden, Verdensdele og have
 - *Jordens mønstre:* Derfor ligger byen der, Istiden formede Danmark, Jorden under os, Jordens indre, Kort, der viser data, Grundvand, Huler, grotter og havgrave, Hvor mange bor hvor?, Lande og hovedstæder, Længde og bredde, Vejr er ikke klima, Klimazoner, Plantebælter, Verdens yderste steder
-- *Kræfter og processer:* Jordens lange tid, Danske landskaber, Jordens plader, Alle verdenskort lyver, Bjerge, Drivhuseffekten, Folk flytter, Havstrømme, Jordskælv og tsunamier, Orkaner og tornadoer, Vulkaner, Befolkningspyramider, Jordens store vinde, Klimadiagrammer, Stenenes kredsløb, Hvad lever folk af?
+- *Kræfter og processer:* Jordens lange tid, Danske landskaber, Jordens plader, Alle verdenskort lyver, Bjerge, Drivhuseffekten, Folk flytter, Havstrømme, Jordskælv og tsunamier, Orkaner og tornadoer, Vulkaner, Befolkningspyramider, Jordens store vinde, Klimadiagrammer, Stenenes kredsløb, Hvad lever folk af?, Stens og Jordens alder
 - *Mennesker og ressourcer:* Råstoffer, Grænser, Klimaet før mennesker, Kul, olie og gas, Byer, der vokser, Hvorfor ligger magten der?, Klimaforandringer, Mad til verden, Vulkaner på andre planeter, For lidt og for meget vand, Levevilkår, Digitale kort, Når et land skifter fart
 - *Verden hænger sammen:* Bæredygtighed, Den grønne omstilling, Klimaets fremtid, Leve med et nyt klima, En T-shirts rejse, Kamp om ressourcer, Hvem laver hvad i verden?, Rige og fattige lande, Hjælp mellem lande, Virksomheder i mange lande
 
@@ -201,7 +201,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 - *Spor og tidslinje:* Jægere og samlere, Spor bliver til kilder, De første billeder, Ertebøllefolket, Grave som en arkæolog, Årstal og århundreder
 - *De første riger:* Runer, Da mennesker blev bønder, Demokratiet i Athen, Kejser Augustus og Rom, Kina og Indien i oldtiden, Skriften bliver opfundet, Solvognen og bronzealderen, Tutankhamon og Egypten, Vikingerne, Jellingstenen, Romernes byggeri, Silkevejen og andre ruter
 - *Middelalder og nye verdener:* Aztekere og inkaer, Bagdads visdomshus, Columbus, Livet i middelalderen, Mongolerne, Reformationen, Renæssancen, Riger i Afrika, Absalon og byerne, Bogtrykket, Borge og belejring, Den sorte død, Kalmarunionen
-- *Enevælde og oplysning:* Christian 4., Industrialiseringen, Oplysningstiden, Slavehandlen og dens ophør, Statskuppet 1660, Den Westfalske Fred, Galilei og Newton, Kolonier og imperier, Stavnsbåndets ophævelse, Stormen på Bastillen, Københavns bombardement
+- *Enevælde og oplysning:* Christian 4., Hekseprocesserne, Industrialiseringen, Oplysningstiden, Slavehandlen og dens ophør, Statskuppet 1660, Den Westfalske Fred, Galilei og Newton, Kolonier og imperier, Stavnsbåndets ophævelse, Stormen på Bastillen, Københavns bombardement
 - *Den moderne verden:* 11. september 2001, Dybbøl 1864, Grønland, Færøerne og Danmark, Kapløbet til Månen, Den russiske revolution, Genforeningen, Grundloven 1849, Kampen for lige rettigheder, Slaget på Fælleden, Energikrisen 1973, Første Verdenskrig, Kanslergadeforliget, Kvinders valgret, Lande bliver frie, Systemskiftet 1901, Hvem fortæller?, Hvordan demokratier dør, Kvindekamp og ungdomsoprør, Maastricht 1992, Anden Verdenskrig, Historie bruges, Holocaust og redningen i 1943, Hvad nu, hvis?, Danmark besat, Den kolde krig, FN's menneskerettigheder, Murens fald
 
 ### Hjernen og sindet
