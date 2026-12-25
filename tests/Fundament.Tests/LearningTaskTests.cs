@@ -20,6 +20,53 @@ public class LearningTaskTests
     public void A_number_below_zero_needs_its_minus(string answer, bool correct) =>
         Assert.Equal(correct, new NumberTask("t", "negative-tal", "", "", "", -12).IsCorrect(answer));
 
+    [Theory]
+    [InlineData("3/4", "3/4", true)]
+    [InlineData("3/4", "6/8", true)]
+    [InlineData("3/4", "0,75", true)]
+    [InlineData("3/4", "4/3", false)]
+    [InlineData("0.7", "0,7", true)]
+    [InlineData("0.7", "0,70", true)]
+    [InlineData("0.7", "0,07", false)]
+    [InlineData("0.7", "7", false)]
+    [InlineData("0.7", "0,", false)]
+    [InlineData("3/4", "3/", false)]
+    [InlineData("3/4", "3/0", false)]
+    [InlineData("2", "4/2", true)]
+    [InlineData("-0.5", "-1/2", true)]
+    public void Every_way_to_write_the_same_number_is_correct(string written, string answer, bool correct) =>
+        Assert.Equal(correct, new NumberTask("t", "broeker", "", "", "", Numeral.Parse(written)!.Value).IsCorrect(answer));
+
+    [Theory]
+    [InlineData("8/12", true)]
+    [InlineData("2/3", false)]
+    [InlineData("16/24", false)]
+    public void An_exact_fraction_must_be_written_just_so(string answer, bool correct) =>
+        Assert.Equal(correct, new NumberTask("t", "broeker", "", "", "", Numeral.Parse("8/12")!.Value) { IsExact = true }.IsCorrect(answer));
+
+    [Theory]
+    [InlineData("0", "2", "1/4", "3/2", "0 1/4 1/2 3/4 1 5/4 3/2 7/4 2")]
+    [InlineData("-0.4", "0.4", "0.1", "0.3", "-0,4 -0,3 -0,2 -0,1 0 0,1 0,2 0,3 0,4")]
+    public void The_ticks_are_written_like_the_step(string from, string to, string step, string answer, string ticks)
+    {
+        LineTask task = new("t", "broeker", "", "", "", Read(answer), Read(from), Read(to), Read(step), [Read(from), Read(to)]);
+        Assert.Equal(ticks.Split(' '), task.Ticks.Select(t => $"{t}"));
+        Assert.True(task.IsPossible);
+        Assert.True(task.CanShow($"{task.Answer}"));
+
+        static Numeral Read(string text) => Numeral.Parse(text)!.Value;
+    }
+
+    [Fact]
+    public void One_decimal_or_fraction_gives_the_whole_module_its_key()
+    {
+        Assert.True(ModuleOf("3", "0.5") is { HasDecimalAnswers: true, HasFractionAnswers: false });
+        Assert.True(ModuleOf("3", "1/2") is { HasDecimalAnswers: false, HasFractionAnswers: true });
+
+        static Module ModuleOf(params string[] answers) => new(
+            "broeker", "", [], [.. answers.Select(a => new NumberTask($"t{a}", "broeker", "", "", "", Numeral.Parse(a)!.Value))]);
+    }
+
     [Fact]
     public void One_answer_below_zero_gives_the_whole_module_a_minus_key()
     {
@@ -40,6 +87,10 @@ public class LearningTaskTests
     [InlineData("-5", "−5")]
     [InlineData("-2000", "−2000")]
     [InlineData("-25000", "−25.000")]
+    [InlineData("0,", "0,")]
+    [InlineData("12500,12345", "12.500,12345")]
+    [InlineData("3/", "3/")]
+    [InlineData("1/25000", "1/25.000")]
     public void Long_numbers_are_shown_in_groups_of_three(string digits, string shown) =>
         Assert.Equal(shown, NumberTask.Show(digits));
 
@@ -201,7 +252,7 @@ public class LearningTaskTests
                 WordTask t => WordTask.Format(t.Parts),
                 NumberTask t => $"{t.Answer}",
                 GridTask => GridTask.Format(1, 1),
-                LineTask t => LineTask.Format(t.Answer),
+                LineTask t => $"{t.Answer}",
                 OrderTask t => OrderTask.Format(t.Order),
                 GearTask t => GearTask.Format(Enumerable.Range(1, t.Teeth.Count - 1).Select(GearTask.TurnsClockwise)),
                 MirrorTask t => MirrorBoard.Format(t.Board.ImageCells),
