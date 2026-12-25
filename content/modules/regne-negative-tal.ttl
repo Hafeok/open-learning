@@ -1,0 +1,207 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: hvert stykke er regnet efter med et særskilt script. I opgaver med et ukendt tal er alle hele tal fra minus 1000 til 1000 prøvet, og præcis ét passer.
+# Et stykke med to minusser efter hinanden bliver altid sagt med ord, så det kan læses højt.
+
+f:modul-regne-negative-tal a f:Module ;
+  f:teaches f:regne-negative-tal ;
+  f:question "Hvorfor bliver minus gange minus til plus?"@da ;
+  f:steps (
+    [ f:figure "negc-pair" ;
+      f:text "Her er to slags klodser. En {a:varm} klods er 1. En {b:kold} klods er minus 1. En varm og en kold går lige op. Tilsammen er de nul."@da ]
+    [ f:figure "negc-plus" ;
+      f:text "{a:5} plus {b:minus 3}. Læg 5 varme og 3 kolde. Tre par går op i nul. Der er {a:2} varme tilbage. At lægge minus 3 til er altså det samme som at trække 3 fra."@da ]
+    [ f:figure "negc-both" ;
+      f:text "{b:Minus 4} plus {b:minus 3}. Nu er alle klodser kolde, så intet går op. Der er 7 kolde klodser i alt. Svaret er {b:minus 7}."@da ]
+    [ f:figure "negc-remain" ;
+      f:text "{b:Minus 5} minus {b:minus 3}. Der ligger 5 kolde klodser. Tag 3 af dem væk. Så er der 2 kolde tilbage, og det er {b:minus 2}."@da ]
+    [ f:figure "negc-take" ;
+      f:text "Nu det svære: {a:2} minus {b:minus 3}. Du skal tage 3 kolde væk, men der ligger ingen. Læg tre par til. De er nul, så det ændrer ikke noget. Tag så de 3 kolde væk, og der er {a:5} tilbage."@da ]
+    [ f:figure "negc-ladder" ;
+      f:text "Mønstret siger det samme. 2 minus 2 er 0, 2 minus 1 er 1, og 2 minus 0 er 2. Hver gang du trækker 1 mindre fra, bliver svaret {b:1 større}. Så må {a:2 minus minus 1} være 3."@da ]
+    [ f:figure "neg-owe" ;
+      f:text "Tænk også på penge. Skylder du 3 kroner, og nogen siger, at du ikke behøver betale, så er der taget minus 3 væk. Du er 3 kroner rigere. {a:At trække fra er at lægge det modsatte til}. Det gælder altid."@da ]
+    [ f:figure "negc-both" ;
+      f:text "Hvad er {b:minus 4} minus 3? Her tager du ikke noget negativt væk. Du går bare 3 længere ned. Det er det samme som minus 4 plus minus 3, altså {b:minus 7}."@da ]
+    [ f:figure "negc-times" ;
+      f:text "3 gange {b:minus 4} er 3 rækker med 4 kolde. Det er {b:minus 12}. Må man bytte om? Ja, det skal stadig gælde. Så er minus 4 gange 3 også minus 12."@da ]
+    [ f:figure "negc-ladder-times" ;
+      f:text "Hvad så med to negative tal? Følg stigen. 3, 2, 1 og 0 gange minus 4. Svaret bliver {b:4 større} for hvert trin. Så {a:minus 1 gange minus 4 er 4}, og minus 2 gange minus 4 er 8."@da ]
+    [ f:figure "negc-proof" ;
+      f:text "Kunne man bare vedtage noget andet? Nej, ikke hvis reglerne fra før skal holde. En af dem er, at du må dele et gangestykke op. 4 gange 13 er 4 gange 10 plus 4 gange 3."@da ]
+    [ f:figure "negc-proof" ;
+      f:text "3 plus minus 3 er 0, så minus 4 gange det hele er 0. Del det op. Minus 4 gange 3 er {a:minus 12}. Minus 4 gange minus 3 er {b:den anden del}. Tilsammen skal de give 0, så den må være 12."@da ]
+    [ f:figure "negc-film" ;
+      f:text "Et badekar taber 4 liter i minuttet, altså minus 4. {b:Om 3 minutter} er der 12 liter mindre. {a:For 3 minutter siden} er minus 3 minutter. Da var der 12 liter mere. Minus 3 gange minus 4 er 12."@da ]
+    [ f:figure "negc-turn" ;
+      f:text "Du kan også se det på tallinjen. At gange med minus 1 {b:vender tallet om} på den anden side af nul. Gør du det {a:to gange}, er du tilbage."@da ]
+    [ f:figure "negc-turn" ;
+      f:text "Minus 5 er 5 gange minus 1. At gange med minus 5 er altså at gange med 5 og så {b:vende om}. Når du ganger, går to minusser op, og tre giver minus."@da ]
+    [ f:figure "negc-turn" ;
+      f:text "Kan et tal ganget med sig selv blive minus 9? 3 gange 3 er 9. Minus 3 gange minus 3 er også 9. De to fortegn er altid ens, så svaret kommer aldrig under nul. Sådan et tal findes ikke på tallinjen."@da ]
+    [ f:figure "negc-divide" ;
+      f:text "At dele er at gange baglæns. {b:Minus 12} delt med 3 er {b:minus 4}, for 3 gange minus 4 er minus 12. Og minus 12 delt med minus 4 er 3. Så er fortegnene de samme som ved gange."@da ]
+    [ f:figure "negc-divide-back" ;
+      f:text "Hvad er 12 delt med {b:minus 3}? Du kan ikke dele ud til minus 3 børn. Men du kan gå baglæns. Hvilket tal gange minus 3 er 12? Det er {b:minus 4}."@da ]
+    [ f:figure "negc-care" ;
+      f:text "Mange siger: minus og minus giver plus. Pas på! {b:Minus 3 plus minus 4} er minus 7. Så reglen gælder ikke altid."@da ]
+    [ f:figure "negc-care" ;
+      f:text "Ganger eller deler du to negative tal, er svaret {a:positivt}. Trækker du et negativt tal fra, er det som at lægge til. Men så kan svaret stadig være under nul. Minus 9 minus minus 4 er minus 5."@da ]
+  ) ;
+  f:tasks (
+    f:regne-negative-tal-klodser
+    f:regne-negative-tal-plus-minus-ti
+    f:regne-negative-tal-to-kolde
+    f:regne-negative-tal-fra-kold
+    f:regne-negative-tal-minus-minus
+    f:regne-negative-tal-minus-ti-minus-minus-tre
+    f:regne-negative-tal-minus-tre-minus-fem
+    f:regne-negative-tal-minus-to-minus-ni
+    f:regne-negative-tal-gange
+    f:regne-negative-tal-to-negative
+    f:regne-negative-tal-dele
+    f:regne-negative-tal-dele-to-negative
+    f:regne-negative-tal-positiv-delt-med-negativ
+    f:regne-negative-tal-stoerrelse
+    f:regne-negative-tal-for-fire-timer-siden
+    f:regne-negative-tal-fem-minusser
+    f:regne-negative-tal-taenker-paa
+    f:regne-negative-tal-elleve-tal
+    f:regne-negative-tal-laeg-dem-sammen
+    f:regne-negative-tal-to-krav
+    f:regne-negative-tal-gennemsnit
+    f:regne-negative-tal-gange-sig-selv
+  ) .
+
+f:regne-negative-tal-klodser a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:figure "negc-task-tiles" ;
+  f:prompt "Varme klodser er 1, og kolde klodser er minus 1. Hvad er de tilsammen?"@da ;
+  f:answer -3 ;
+  f:hint "Tag par væk, en varm og en kold ad gangen. Hvad er der tilbage?"@da ;
+  f:because "4 par går op. Der er 3 kolde klodser tilbage."@da .
+
+f:regne-negative-tal-plus-minus-ti a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Hvad er 7 plus minus 10?"@da ;
+  f:answer -3 ;
+  f:hint "Læg 7 varme og 10 kolde. Hvad er der flest af?"@da ;
+  f:because "At lægge minus 10 til er at trække 10 fra. 7 minus 10 er minus 3."@da .
+
+f:regne-negative-tal-to-kolde a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Hvad er minus 6 plus minus 5?"@da ;
+  f:answer -11 ;
+  f:hint "Er der nogen varme klodser, der kan gå op med de kolde?"@da ;
+  f:because "Alle klodser er kolde. 6 og 5 er 11 kolde."@da .
+
+f:regne-negative-tal-fra-kold a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Hvad er minus 8 plus 3?"@da ;
+  f:answer -5 ;
+  f:hint "Begynd på minus 8. Hvilken vej går du?"@da ;
+  f:because "3 varme går op med 3 kolde. Der er 5 kolde tilbage."@da .
+
+f:regne-negative-tal-minus-minus a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Hvad er 4 minus minus 6?"@da ;
+  f:answer 10 ;
+  f:hint "Du tager 6 kolde klodser væk. Bliver der så varmere eller koldere?"@da ;
+  f:because "At trække minus 6 fra er at lægge 6 til."@da .
+
+f:regne-negative-tal-minus-ti-minus-minus-tre a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Hvad er minus 10 minus minus 3?"@da ;
+  f:answer -7 ;
+  f:hint "Der ligger 10 kolde klodser. Hvor mange af dem skal væk?"@da ;
+  f:because "Der er 7 kolde tilbage. At trække minus 3 fra er at lægge 3 til, men 3 er ikke nok til at nå op over nul."@da .
+
+f:regne-negative-tal-minus-tre-minus-fem a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Hvad er minus 3 minus 5?"@da ;
+  f:answer -8 ;
+  f:hint "Du står på minus 3 på tallinjen. Hvilken vej går du, når du trækker 5 fra?"@da ;
+  f:because "5 hop til venstre for minus 3 er minus 8. Der er ikke noget negativt tal at tage væk."@da .
+
+f:regne-negative-tal-minus-to-minus-ni a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Hvad er minus 2 minus minus 9?"@da ;
+  f:answer 7 ;
+  f:hint "Skriv det om. Hvad er det samme som at trække minus 9 fra?"@da ;
+  f:because "Minus 2 plus 9 er 7."@da .
+
+f:regne-negative-tal-gange a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Hvad er 6 gange minus 7?"@da ;
+  f:answer -42 ;
+  f:hint "Læg 6 rækker med 7 kolde klodser."@da ;
+  f:because "6 gange 7 er 42, og alle klodserne er kolde."@da .
+
+f:regne-negative-tal-to-negative a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Hvad er minus 5 gange minus 8?"@da ;
+  f:answer 40 ;
+  f:hint "Hvor mange gange bliver der vendt om på den anden side af nul?"@da ;
+  f:because "5 gange 8 er 40. To minusser vender to gange, så svaret er over nul."@da .
+
+f:regne-negative-tal-dele a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Hvad er minus 36 delt med 4?"@da ;
+  f:answer -9 ;
+  f:hint "Hvilket tal ganget med 4 giver minus 36?"@da ;
+  f:because "4 gange minus 9 er minus 36."@da .
+
+f:regne-negative-tal-dele-to-negative a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Hvad er minus 45 delt med minus 9?"@da ;
+  f:answer 5 ;
+  f:hint "Gå baglæns: minus 9 gange hvad er minus 45?"@da ;
+  f:because "Minus 9 gange 5 er minus 45."@da .
+
+f:regne-negative-tal-positiv-delt-med-negativ a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Hvad er 28 delt med minus 7?"@da ;
+  f:answer -4 ;
+  f:hint "Gå baglæns. Hvilket tal ganget med minus 7 giver 28?"@da ;
+  f:because "Minus 4 gange minus 7 er 28."@da .
+
+f:regne-negative-tal-stoerrelse a f:OrderTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Regn stykkerne. Læg det mindste resultat først."@da ;
+  f:order ( "minus 3 gange 4"@da "minus 2 plus minus 5"@da "minus 9 delt med 3"@da "minus 1 minus minus 3"@da "minus 2 gange minus 4"@da ) ;
+  f:hint "Find fortegnet først i hvert stykke. Regn så."@da ;
+  f:because "Resultaterne er minus 12, minus 7, minus 3, 2 og 8."@da .
+
+f:regne-negative-tal-for-fire-timer-siden a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Det er minus 3 grader. Temperaturen er faldet 2 grader hver time. Hvor mange grader var det for 4 timer siden?"@da ;
+  f:answer 5 ;
+  f:hint "Var det varmere eller koldere dengang?"@da ;
+  f:because "Minus 4 timer gange minus 2 grader er 8 grader. Minus 3 plus 8 er 5."@da .
+
+f:regne-negative-tal-fem-minusser a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Skriv minus 2 fem gange, og gang dem alle sammen. Hvad bliver det?"@da ;
+  f:answer -32 ;
+  f:hint "Fortegnet vender hver gang. Hvor ender det efter fem?"@da ;
+  f:because "2, 4, 8, 16, 32. Fem minusser er et ulige antal, så svaret er under nul."@da .
+
+f:regne-negative-tal-taenker-paa a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Et tal ganget med minus 6 er 24. Hvilket tal?"@da ;
+  f:answer -4 ;
+  f:hint "Kan tallet være over nul? Hvad ville der så ske?"@da ;
+  f:because "Minus 6 gange minus 4 er 24."@da .
+
+f:regne-negative-tal-elleve-tal a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Tag alle hele tal fra minus 5 til 5. Gang dem alle sammen. Hvad bliver det?"@da ;
+  f:answer 0 ;
+  f:hint "Skriv dem op i rækkefølge. Se på det i midten, før du regner."@da ;
+  f:because "Nul er et af tallene. Alt gange nul er nul."@da .
+
+f:regne-negative-tal-laeg-dem-sammen a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Tag alle hele tal fra minus 20 til 22. Læg dem alle sammen. Hvad bliver det?"@da ;
+  f:answer 43 ;
+  f:hint "Mange af dem går op i par."@da ;
+  f:because "Minus 20 og 20 er nul, og sådan er det helt ind til midten. Kun 21 og 22 er tilbage. Det er 43."@da .
+
+f:regne-negative-tal-to-krav a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "To hele tal giver 1, når du lægger dem sammen. De giver minus 12, når du ganger dem. Hvad er det største af dem?"@da ;
+  f:answer 4 ;
+  f:hint "Det ene må være under nul. Hvilke par giver 12?"@da ;
+  f:because "4 og minus 3. 4 plus minus 3 er 1, og 4 gange minus 3 er minus 12."@da .
+
+f:regne-negative-tal-gennemsnit a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Fire dage var det minus 4, 3, minus 8 og minus 3 grader. Læg de fire tal sammen, og del med 4. Hvad er gennemsnittet?"@da ;
+  f:answer -3 ;
+  f:hint "Læg de kolde sammen for sig. Tag så den varme med."@da ;
+  f:because "Tallene er minus 12 tilsammen. Minus 12 delt med 4 er minus 3."@da .
+
+f:regne-negative-tal-gange-sig-selv a f:NumberTask ; f:exercises f:regne-negative-tal ;
+  f:prompt "Hvor mange hele tal fra minus 10 til 10 giver mere end 20 og mindre end 50, når du ganger tallet med sig selv?"@da ;
+  f:answer 6 ;
+  f:hint "Har du ledt på begge sider af nul?"@da ;
+  f:because "5, 6 og 7 giver 25, 36 og 49. Minus 5, minus 6 og minus 7 giver det samme."@da .

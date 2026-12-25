@@ -1,8 +1,8 @@
 # Matematik til og med 9. klasse
 
-180 koncepter og 337 afhængigheder. Kilden er `matematik.ttl`. Denne fil er et kort over den.
+181 koncepter og 345 afhængigheder. Kilden er `matematik.ttl`. Denne fil er et kort over den.
 
-Tal og figurer herunder dækker de 122 koncepter fra skolens mål. De 58 koncepter uden for dem står i [Ud over skolens mål](#ud-over-skolens-mål).
+Tal og figurer herunder dækker de 122 koncepter fra skolens mål. De 59 koncepter uden for dem står i [Ud over skolens mål](#ud-over-skolens-mål).
 
 ## Helheden
 
@@ -247,6 +247,7 @@ flowchart BT
   n_koordinatsystem(["Koordinatsystemet"]):::ext
   n_minus(["Minus"]):::ext
   n_plus(["Plus"]):::ext
+  n_plus_og_minus(["Plus og minus sammen"]):::ext
   n_potenser(["Potenser"]):::ext
   n_primtal(["Primtal og faktorer"]):::ext
   n_procent_aendring(["Procentvis ændring"]):::ext
@@ -254,8 +255,10 @@ flowchart BT
   n_regneraekkefoelge(["Regnearternes rækkefølge"]):::ext
   n_rente(["Rente"]):::ext
   n_sammenligne_tal(["Større og mindre"]):::ext
+  n_taelle(["Tælle"]):::ext
+  n_taelle --> n_moenstre
   n_moenstre --> n_talfoelger
-  n_plus --> n_talfoelger
+  n_minus --> n_talfoelger
   n_plus --> n_lighedstegn
   n_sammenligne_tal --> n_lighedstegn
   n_gange --> n_regneregler
@@ -267,6 +270,7 @@ flowchart BT
   n_talfoelger --> n_variable
   n_variable --> n_udtryk
   n_regneraekkefoelge --> n_udtryk
+  n_plus_og_minus --> n_udtryk
   n_udtryk --> n_formler
   n_udtryk --> n_parenteser
   n_regne_negative_tal --> n_parenteser
@@ -298,13 +302,13 @@ flowchart BT
 
 | Trin | Koncept | Jeg kan … | Kræver | Kl. |
 |---|---|---|---|---|
-| 0 | Mønstre | fortsætte et mønster og sige reglen | - | 3 |
-| 1 | Talfølger | finde reglen i 3, 6, 9, 12 | Mønstre, Plus | 3 |
+| 0 | Mønstre | fortsætte et mønster og sige reglen | Tælle | 3 |
+| 1 | Talfølger | finde reglen i 3, 6, 9, 12 | Mønstre, Minus | 3 |
 | 1 | Lighedstegnet | se = som balance, ikke som "nu kommer svaret" | Plus, Større og mindre | 3 |
 | 1 | Bytte om og samle | bruge, at 3 · 5 = 5 · 3 | Gange | 3 |
 | 3 | Ubekendte | finde det manglende tal i 3 · ? = 12 | Lighedstegnet, Minus, Dele | 6 |
 | 3 | Variable | bruge et bogstav om et tal, der kan ændre sig | Bytte om og samle, Lighedstegnet, Talfølger | 6 |
-| 3 | Udtryk med variable | samle led som 2a + 3a | Variable, Regnearternes rækkefølge | 9 |
+| 3 | Udtryk med variable | samle led som 2a + 3a | Variable, Regnearternes rækkefølge, Plus og minus sammen | 9 |
 | 3 | Formler | sætte tal ind i en formel | Udtryk med variable | 9 |
 | 3 | Gange ind i parenteser | omskrive 3(a + 2) | Udtryk med variable, Regne med negative tal | 9 |
 | 3 | Sætte uden for parentes | omskrive 3a + 6 til 3(a + 2) | Gange ind i parenteser, Primtal og faktorer | 9 |
@@ -718,6 +722,11 @@ flowchart BT
   sd[Sortere og tælle data] --> tt([To terninger])
   pl[Plus] --> tt
   ga[Gange] --> tt
+  ud[Udtryk med variable] --> tr([Hvorfor virker tricket?])
+  ne[Regne med negative tal] --> tr
+  fm[Formler] --> te([To termometre])
+  ne --> te
+  mt[Måle temperatur] --> te
   lb[Labyrinter] --> ta([Tårnet i hjørnet])
   st[Tænke flere træk frem] --> ta
   cf[Chanceforsøg] --> op([Det opdigtede møntkast])
@@ -738,6 +747,8 @@ flowchart BT
 | Fra milligram til megaton | at skifte enhed uden at gange sig igennem | 1 ton = 10⁹ milligram |
 | Tæl alt sandet | at tælle det, ingen kan tælle | 1 km³ = 10¹⁸ sandkorn på 1 mm |
 | Spejl på tallinjen | minus, midten af to tal og lange plusstykker | 1 + 2 + … + 1000 = 500.500 |
+| Hvorfor virker tricket? | at vide, at noget passer for alle tal, uden at prøve dem | Tænk på et tal … nu har du 1 |
+| To termometre | at regne om med det samme i stedet for trin for trin | −40 celsius = −40 fahrenheit |
 | To terninger | at se, hvad der sker oftest, før man kaster | 7 på 6 af 36 måder |
 | Tårnet i hjørnet | at vide, hvem der vinder, uden at tænke mange træk frem | Fra F4 går tårnet til D4 |
 | Det opdigtede møntkast | at kende forskel på ægte og opdigtede tal | 40 kast uden 3 i træk: 3 ud af 10.000 rækker |
@@ -758,7 +769,7 @@ Nyt spor: *Logik og strategi*. Nyt trin øverst: *Beviser og uendelighed*. Mange
 | 1 · Regnearter | Magiske kvadrater | Talfølger |
 | 1 · Regnearter | Trekanttal og kvadrattal | Talfølger, Gange |
 | 1 · Regnearter | Kaninernes tal | Talfølger |
-| 1 · Regnearter | Broerne i Königsberg | Tælle, Mønstre |
+| 1 · Regnearter | Broerne i Königsberg | Mønstre |
 | 1 · Regnearter | Fire farver er nok | Broerne i Königsberg |
 | 1 · Regnearter | Mønstre, der dækker gulvet | Polygoner, Flytninger |
 | 1 · Regnearter | Foldning | Spejling og symmetri, Vinkler |
@@ -777,7 +788,7 @@ Nyt spor: *Logik og strategi*. Nyt trin øverst: *Beviser og uendelighed*. Mange
 | 2 · Talområder og forhold | Den korteste vej | Broerne i Königsberg, Plus |
 | 2 · Talområder og forhold | Der må være to ens | Dele med rest |
 | 2 · Talområder og forhold | Pascals trekant | Tælle kombinationer, Talfølger |
-| 3 · Algebra og formler | Hvorfor virker tricket? | Gange ind i parenteser |
+| 3 · Algebra og formler | Hvorfor virker tricket? | Udtryk med variable, Regne med negative tal |
 | 3 · Algebra og formler | Læg 1 til 100 sammen | Formler, Trekanttal og kvadrattal |
 | 4 · Sammenhænge | Det gyldne snit | Kaninernes tal, Forhold |
 | 4 · Sammenhænge | Fraktaler | Polygoner, Potenser |
