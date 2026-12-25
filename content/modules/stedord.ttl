@@ -1,0 +1,189 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hvert stedord er sat i forbindelse med hvert navneord i teksten. Kun ét passer i køn, tal og mening.
+# Opgaverne om kassen og bilen er bygget efter de par af sætninger, der hedder Winograd-skemaer. Engelsk har kun his.
+# Ordene står i den danske Hunspell-ordbog (Ubuntu-pakken hunspell-da). De opfundne ord står der ikke.
+
+f:modul-stedord a f:Module ;
+  f:teaches f:stedord ;
+  f:question "Hvordan kan ordet den betyde en mus nu og en bil om lidt?"@da ;
+  f:steps (
+    [ f:figure "pro-without" ;
+      f:text "Kongen fandt kongens hat, og kongen tog hatten på kongens hoved. Sådan taler ingen. Vi siger {a:han} og {b:den} i stedet. Et stedord står i stedet for et navneord og alt det, der hører til. Den gamle mus bliver til den. Så skal du ikke sige det samme igen og igen."@da ;
+      f:sources (
+        [ f:claim "Et stedord kan stå i stedet for et navneord."@da ; f:title "pronomen, Lex" ; f:url <https://lex.dk/pronomen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pro-arrow" ;
+      f:text "Et stedord er som en pil. {b:Den} betyder ikke noget alene. Den peger tilbage på noget, der lige er nævnt, her {a:en ost}. Derfor kan det samme ord betyde en ost nu og en bil om lidt. Det er pilen, der flytter sig."@da ]
+    [ f:figure "pro-match" ;
+      f:text "Hvordan ved du, hvor pilen peger hen? Det første spor er formen. {b:En} bil bliver til {a:den}. {b:Et} hus bliver til {a:det}. Er der flere, bliver det til {a:de}. En bil holdt ved et hus, og det var gult. Så er det huset, der er gult."@da ]
+    [ f:figure "pro-the" ;
+      f:text "Sig: den røde bil. Hvad peger ordet {b:den} på? Ikke på noget. Bilen er der jo selv. Her er ordet {b:den} et lille ord foran navneordet, ligesom en. Sig nu: Den er rød. Så er det et stedord, og du skal lede efter bilen et andet sted."@da ]
+    [ f:figure "pro-people" ;
+      f:text "Om mennesker siger man han eller hun. Ved man ikke, hvem det er, kan man sige de eller han eller hun. Nogle siger også hen, og nogle vil helst kaldes hen. Om et dyr siger man den eller det. Men kender man dyret, bliver den tit til han eller hun."@da ;
+      f:sources (
+        [ f:claim "Hen bruges også på dansk, men ikke så meget som på svensk."@da ; f:title "Hen (pronomen), Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Hen_(pronomen)> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Nogle nonbinære bruger hen eller de om sig selv."@da ; f:title "nonbinær, Lex" ; f:url <https://lex.dk/nonbinær> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Om en hund kan man sige den, han eller hun."@da ; f:title "køn – grammatisk begreb, Lex" ; f:url <https://lex.dk/køn_-_grammatisk_begreb> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pro-child" ;
+      f:text "Et barn er et et-ord. Hvorfor bruger man så ikke altid ordet det? Om et barn, man ikke kender, kan man godt sige {a:det}. Men kender man barnet, siger man {a:han} eller {a:hun}. Så vinder mennesket over formen."@da ;
+      f:sources (
+        [ f:claim "Om et barn kan man sige det, han eller hun."@da ; f:title "køn – grammatisk begreb, Lex" ; f:url <https://lex.dk/køn_-_grammatisk_begreb> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pro-meaning" ;
+      f:text "Nogle gange passer formen på flere. Musen gav {b:katten} en ost, fordi {b:den} var sulten. Både mus og kat kan være den. Hvem var sulten? Det var {b:katten}, for den fik osten."@da ]
+    [ f:figure "pro-meaning-kind" ;
+      f:text "Skift nu kun det sidste ord. {a:Musen} gav katten en ost, fordi {a:den} var flink. Nu er det {a:musen}. Sætningen er bygget helt ens. Du brugte det, du ved om at give og om at være sulten."@da ]
+    [ f:figure "pro-computer" ;
+      f:text "Du bruger det, du ved om verden. Det var i mange år svært for computere, for reglerne for ord er ikke nok. Forskere brugte netop sådan nogle sætninger til at prøve computere. I 2019 svarede de bedste programmer rigtigt på mere end 90 ud af 100. Mennesker ligger på 92 til 96."@da ;
+      f:sources (
+        [ f:claim "Sætninger, hvor ét ord skifter, hvem stedordet peger på, blev brugt til at prøve computere. I 2019 svarede de bedste rigtigt på over 90 procent. Mennesker ligger på 92 til 96 procent."@da ; f:title "Winograd schema challenge, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Winograd_schema_challenge> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pro-i-you" ;
+      f:text "Jeg og du er også stedord, men de peger på en anden måde. De peger på {a:den, der taler}, og {b:den, der lytter}. Når jeg siger jeg, er det mig. Når du siger jeg, er det dig. Ordet skifter ejer, hver gang en ny begynder at tale."@da ;
+      f:sources (
+        [ f:claim "Jeg og du får deres betydning af, hvem der taler, og hvem der lytter."@da ; f:title "pronomen, Lex" ; f:url <https://lex.dk/pronomen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pro-two-forms" ;
+      f:text "Mange stedord har to former. {a:Han} vinker, og jeg vinker til {b:ham}. Han bruges om den, der vinker. Ham bruges om den, der bliver vinket til. Engang skiftede også navneord form på den måde på dansk. Nu er det næsten kun stedordene, der gør det endnu."@da ;
+      f:sources (
+        [ f:claim "Danske stedord har to former, som jeg og mig, og navneordene mistede deres gamle former."@da ; f:title "det danske sprogs historie, Lex" ; f:url <https://lex.dk/det_danske_sprogs_historie> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pro-sin-hans" ;
+      f:text "Kongen tog {a:sin} hat. Så er det hans egen. Kongen tog {b:hans} hat. Så er det en andens. Et lille ord afgør, om kongen er en tyv. På engelsk hedder begge dele his. Dér må man gætte eller spørge."@da ;
+      f:sources (
+        [ f:claim "Sin peger tilbage på grundleddet i sætningen."@da ; f:title "refleksiv, Lex" ; f:url <https://lex.dk/refleksiv> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pro-theirs" ;
+      f:text "Gælder det altid? Nej. Sin bruges kun, når ejeren er én. Ridderne kom, og kongerne tog {b:deres} hatte. Det kan være kongernes egne, og det kan være riddernes. Nu må man også gætte på dansk. Det er en gammel vane i sproget."@da ;
+      f:sources (
+        [ f:claim "Når ejeren er flere, bruger man deres i stedet for sin."@da ; f:title "refleksiv, Lex" ; f:url <https://lex.dk/refleksiv> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pro-his-dog" ;
+      f:text "{a:Kongen} og {b:hans} hund kom. Det kan godt være kongens egen hund. Hvorfor så ikke sin? Sin peger på den, der gør noget. Her er hunden selv med til at gøre det, for den kom også. Så kan sin ikke bruges."@da ]
+    [ f:figure "pro-forward" ;
+      f:text "Pilen kan også pege fremad. Da {b:den} vågnede, var {a:musen} alene. Du må vente lidt, før du får at vide, hvem den er. Forfattere bruger det, når de vil gøre dig nysgerrig."@da ]
+    [ f:figure "pro-whole" ;
+      f:text "{a:Musen vandt over katten.} {b:Det} havde ingen ventet. Her peger det ikke på musen eller katten. Det peger på alt det, der skete. Og i det regner peger det slet ikke på noget. Så holder det bare en plads i sætningen."@da ]
+    [ f:figure "pro-more" ;
+      f:text "Der er flere slags. Hvem og hvad er tomme pladser, som svaret skal fylde ud. Nogen, ingen og alle peger på en mængde og ikke på en bestemt. Ingen kom er en hel sætning, og alligevel er der ikke nogen i den."@da ]
+  ) ;
+  f:tasks (
+    f:stedord-han
+    f:stedord-den-flad
+    f:stedord-det-gammelt
+    f:stedord-de-loeb
+    f:stedord-den-det-de
+    f:stedord-kassen-stor
+    f:stedord-kassen-lille
+    f:stedord-to-former
+    f:stedord-frem
+    f:stedord-sin
+    f:stedord-hans
+    f:stedord-find-dem
+    f:stedord-det-hele
+    f:stedord-du
+    f:stedord-blonken
+  ) .
+
+f:stedord-han a f:MarkWordsTask ; f:exercises f:stedord ;
+  f:prompt "Hvem eller hvad peger ordet han på? Tryk på navneordet."@da ;
+  f:text "[Kongen] gav dronningen en hund, og så lo han højt."@da ;
+  f:hint "Der er tre at vælge imellem. Hvad siger man om en dronning? Og om en hund, man ikke kender?"@da ;
+  f:because "Han er kongen. Om dronningen siger man hun, og om en hund, man ikke kender, siger man den."@da .
+
+f:stedord-den-flad a f:MarkWordsTask ; f:exercises f:stedord ;
+  f:prompt "Hvem eller hvad peger ordet den på? Tryk på navneordet."@da ;
+  f:text "Her ligger en [bold] ved et hus, og den er helt flad."@da ;
+  f:hint "Hedder det en bold eller et bold? Hedder det en hus eller et hus?"@da ;
+  f:because "En bold bliver til den. Et hus ville blive til det."@da .
+
+f:stedord-det-gammelt a f:MarkWordsTask ; f:exercises f:stedord ;
+  f:prompt "Hvem eller hvad peger ordet det på? Tryk på navneordet."@da ;
+  f:text "Bilen holder ved [slottet], og det er meget gammelt."@da ;
+  f:hint "Hedder det en eller et? Se også på det sidste ord i sætningen."@da ;
+  f:because "Et slot bliver til det, og derfor hedder det gammelt. Om bilen ville der stå: og den er meget gammel."@da .
+
+f:stedord-de-loeb a f:MarkWordsTask ; f:exercises f:stedord ;
+  f:prompt "Hvem eller hvad peger ordet de på? Tryk på navneordet."@da ;
+  f:text "En ko så to [mus] på vejen, og de løb væk."@da ;
+  f:hint "De er mere end én."@da ;
+  f:because "To mus er flere, og flere bliver til de. Der er kun én ko og én vej."@da .
+
+f:stedord-den-det-de a f:FillSentencesTask ; f:exercises f:stedord ;
+  f:prompt "Læg et stedord i hver sætning."@da ;
+  f:sentences (
+    [ f:text "Bilen er rød, og _ er hurtig."@da ; f:word "den" ; f:figure "word-car" ]
+    [ f:text "Huset er højt, og _ er gult."@da ; f:word "det" ; f:figure "word-house" ]
+    [ f:text "Kattene er mætte, og _ sover."@da ; f:word "de" ; f:figure "word-cat" ]
+  ) ;
+  f:distractors ( "dem" "ham" ) ;
+  f:hint "Hedder det en eller et? Eller er der flere?"@da ;
+  f:because "En bil bliver til den, et hus bliver til det, og flere katte bliver til de."@da .
+
+f:stedord-kassen-stor a f:MarkWordsTask ; f:exercises f:stedord ;
+  f:prompt "Hvem eller hvad peger ordet den på? Tryk på navneordet."@da ;
+  f:text "[Kassen] kan ikke være i bilen, fordi den er for stor."@da ;
+  f:hint "Ordet den passer på både kassen og bilen. Hvad er det, der er for stort?"@da ;
+  f:because "Kassen er for stor. Formen hjalp dig ikke. Du måtte tænke på, hvordan det er at pakke en bil."@da .
+
+f:stedord-kassen-lille a f:MarkWordsTask ; f:exercises f:stedord ;
+  f:prompt "Hvem eller hvad peger ordet den på? Tryk på navneordet."@da ;
+  f:text "Kassen kan ikke være i [bilen], fordi den er for lille."@da ;
+  f:hint "Hvad skulle være større, for at det gik?"@da ;
+  f:because "Bilen er for lille. Kun ét ord er skiftet fra stor til lille, og pilen peger et nyt sted hen."@da .
+
+f:stedord-to-former a f:FillSentencesTask ; f:exercises f:stedord ;
+  f:prompt "Læg den rigtige form i hver sætning."@da ;
+  f:sentences (
+    [ f:text "Dér står kongen, og nu vinker _ til mig."@da ; f:word "han" ; f:figure "word-hat" ]
+    [ f:text "Dér står kongen, og nu vinker jeg til _."@da ; f:word "ham" ; f:figure "word-hat" ]
+    [ f:text "Dér står dronningen, og nu vinker jeg til _."@da ; f:word "hende" ; f:figure "word-hat" ]
+  ) ;
+  f:distractors ( "hun" "sig" ) ;
+  f:hint "Er det den, der vinker, eller den, der bliver vinket til?"@da ;
+  f:because "Han vinker selv. Ham og hende bliver vinket til."@da .
+
+f:stedord-frem a f:MarkWordsTask ; f:exercises f:stedord ;
+  f:prompt "Hvem eller hvad peger ordet den på? Tryk på navneordet."@da ;
+  f:text "Da den vågnede, var [musen] helt alene i skoven."@da ;
+  f:hint "Denne gang peger pilen fremad. Hvem vågnede?"@da ;
+  f:because "Den er musen. Stedordet kom først, og så måtte du vente på navneordet."@da .
+
+f:stedord-sin a f:MarkWordsTask ; f:exercises f:stedord ;
+  f:prompt "Hvem ejer hatten? Tryk på ejeren."@da ;
+  f:text "Ridderen kom ind, og [kongen] tog sin hat og gik."@da ;
+  f:hint "Sin peger på den, der selv gør noget i det stykke. Hvem tog hatten?"@da ;
+  f:because "Kongen tog hatten, og sin peger tilbage på ham, der tog den. Det er hans egen hat."@da .
+
+f:stedord-hans a f:MarkWordsTask ; f:exercises f:stedord ;
+  f:prompt "Kun ét ord er skiftet. Hvem ejer hatten nu?"@da ;
+  f:text "[Ridderen] kom ind, og kongen tog hans hat og gik."@da ;
+  f:hint "Var det kongens egen, ville der stå sin. Hvem er der så tilbage?"@da ;
+  f:because "Ridderen. Hans siger, at hatten er en andens. Nu går kongen med en hat, der ikke er kongens."@da .
+
+f:stedord-find-dem a f:MarkWordsTask ; f:exercises f:stedord ;
+  f:prompt "Tryk på alle stedordene. Der er fire."@da ;
+  f:text "[Hun] gav [ham] en stor kage, og [han] spiste [den]."@da ;
+  f:hint "Hvilke ord kan betyde hvem eller hvad som helst, til du får mere at vide?"@da ;
+  f:because "Hun, ham, han og den. Uden mere tekst ved du ikke, hvem de er. Kage er et navneord og siger det selv."@da .
+
+f:stedord-det-hele a f:MarkWordsTask ; f:exercises f:stedord ;
+  f:prompt "Hvad er det, ingen havde ventet? Tryk på alle de ord, som ordet det peger på."@da ;
+  f:text "[Musen] [vandt] [over] [katten], og det havde ingen ventet."@da ;
+  f:hint "Var det kun musen, ingen havde ventet? Eller var det noget, der skete?"@da ;
+  f:because "Det peger på det hele: at musen vandt over katten. Et stedord kan stå i stedet for en hel sætning."@da .
+
+f:stedord-du a f:MarkWordsTask ; f:exercises f:stedord ;
+  f:prompt "Hvem peger ordet du på? Tryk på navneordet."@da ;
+  f:text "Kongen sagde til [dronningen]: Jeg tror, at du har min hat."@da ;
+  f:hint "Hvem taler, og hvem lytter?"@da ;
+  f:because "Kongen taler, så jeg er kongen. Dronningen lytter, så du er dronningen. Svarer hun, bytter ordene ejer."@da .
+
+f:stedord-blonken a f:MarkWordsTask ; f:exercises f:stedord ;
+  f:prompt "Hvem eller hvad peger ordet de på? Tryk på navneordet."@da ;
+  f:text "En blonk mødte tre [snurfer], og de var alle tre blå."@da ;
+  f:hint "Nogle af ordene findes ikke, men tal og form virker stadig."@da ;
+  f:because "Tre snurfer er flere, og de var alle tre blå. Du fandt pilen uden at vide, hvad en snurf er."@da .

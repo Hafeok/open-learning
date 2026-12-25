@@ -1,0 +1,186 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hver sætning er delt op i hovedsætninger og ledsætninger, og kommaerne er sat efter Retskrivningsordbogen, paragraf 45 til 51.
+# Et komma før en ledsætning er valgfrit. Det er skrevet i parentes, og app'en tager imod det begge dele. Ordene står i den danske Hunspell-ordbog (Ubuntu-pakken hunspell-da).
+# Her er især brugt 46.1 (remser), 47.3 (tiltale, ja og nej), 47.5 (ekstra oplysninger),
+# 47.6 (men), 48.1 (hovedsætninger) og 49 (ledsætninger).
+
+f:modul-komma a f:Module ;
+  f:teaches f:komma ;
+  f:question "Er et komma bare en pause?"@da ;
+  f:steps (
+    [ f:figure "comma-pause" ;
+      f:text "Mange siger, at man skal sætte komma, hvor man holder pause. Engang var det en rigtig regel, man kunne vælge. Den gjaldt fra 1918 til 1996. Men to mennesker holder ikke pause de samme steder. De danske regler spørger om noget andet: Hvor slutter én sætning, og hvor begynder den næste?"@da ;
+      f:sources (
+        [ f:claim "Pausekommaet var tilladt fra 1918 til 1996."@da ; f:title "pausekomma, Lex" ; f:url <https://lex.dk/pausekomma> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "comma-how" ;
+      f:text "Sådan gør du. Find først udsagnsleddene, her {b:blæser} og {b:letter}. Find så grundled til hvert af dem, her vinden og taget. Nu har du to sætninger. Kommaet står på grænsen, lige før bindeordet."@da ]
+    [ f:figure "comma-shared" ;
+      f:text "Skal der så altid komma før og? Nej. {a:Katten} gaber og strækker sig. Her er to udsagnsled, men kun ét grundled. Der kommer ikke en ny sætning efter og. Skriver du og den strækker sig, har den anden del sit eget grundled. Så skal kommaet være der."@da ;
+      f:sources (
+        [ f:claim "Der er komma mellem hovedsætninger, der er bundet sammen med og."@da ; f:title "Retskrivningsordbogen, § 48.1" ; f:url <https://ro.dsn.dk/?type=rulesearch&sektion=45-51> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Der er ikke komma mellem led, der er bundet sammen med og."@da ; f:title "Retskrivningsordbogen, § 46.1" ; f:url <https://ro.dsn.dk/?type=rulesearch&sektion=45-51> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "comma-after-sub" ;
+      f:text "Når ulven spiser får katten en ost. Spiser ulven et får? Nej, men det tror man, til man er halvvejs. {a:Når ulven spiser}{b:,} får katten en ost. Hvor ledsætningen slutter, og hovedsætningen går videre, skal der altid komma. Så ved læseren, hvor den ene holder op."@da ;
+      f:sources (
+        [ f:claim "Der skal normalt altid være komma, hvor en ledsætning slutter."@da ; f:title "Retskrivningsordbogen, § 49.1" ; f:url <https://ro.dsn.dk/?type=rulesearch&sektion=45-51> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "comma-optional" ;
+      f:text "Hvor en ledsætning begynder, må du selv vælge. Du kan skrive: Jeg tror, at det regner. Du kan også skrive det uden komma. Begge er rigtige. Reglen siger kun, at du skal gøre det samme i hele teksten. I opgaverne her er begge dele i orden. Der er én undtagelse, og den kommer om lidt."@da ;
+      f:sources (
+        [ f:claim "Kommaet før en ledsætning er valgfrit, og man skal gøre det samme i hele teksten."@da ; f:title "Retskrivningsordbogen, § 49" ; f:url <https://ro.dsn.dk/?type=rulesearch&sektion=45-51> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kommaet foran en ledsætning er valgfrit."@da ; f:title "Kommareglerne i kort form, Dansk Sprognævn" ; f:url <https://dsn.dk/wp-content/uploads/2024/12/Komma-basisreglerne_september-2025.pdf> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "comma-both-sides" ;
+      f:text "Der er mange mus, og du vil sige hvilken. Musen, der bor i skoen, sover. Nu står ledsætningen i midten og har to grænser. Det første komma vælger du selv, for dér begynder den. Det sidste skal være der, for dér slutter den. Den sidste grænse er let at glemme."@da ;
+      f:sources (
+        [ f:claim "Kommaet efter en ledsætning skal være der, også når den står midt i."@da ; f:title "Retskrivningsordbogen, § 49" ; f:url <https://ro.dsn.dk/?type=rulesearch&sektion=45-51> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "comma-list" ;
+      f:text "Kommaet har også andet arbejde. Når du remser op, står det i stedet for og. Mel{b:,} æg{b:,} sukker og mælk. Før det sidste og er der ikke noget komma, for dér står ordet jo selv."@da ;
+      f:sources (
+        [ f:claim "Der er komma mellem leddene i en remse, men normalt ikke før og."@da ; f:title "Retskrivningsordbogen, § 46.1" ; f:url <https://ro.dsn.dk/?type=rulesearch&sektion=45-51> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "comma-but" ;
+      f:text "Før men skal der komma, når der kommer en hel sætning bagefter. {a:Musen er lille}{b:,} {a:men den er stærk}. Kommer der kun et stykke, må du selv vælge: lille, men stærk. Hvorfor vælge kommaet? Men vender tanken om, og kommaet varsler svinget. Før og sætter man normalt ikke noget: lille og stærk."@da ;
+      f:sources (
+        [ f:claim "Før men skal der være komma, når der kommer en hovedsætning. Ellers er det valgfrit."@da ; f:title "Retskrivningsordbogen, § 47.6" ; f:url <https://ro.dsn.dk/?type=rulesearch&sektion=45-51> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "comma-call" ;
+      f:text "Når du kalder på nogen, er navnet ikke en del af sætningen. Derfor får det komma omkring sig. Kom{b:,} kat! Det samme gælder små ord som ja, nej og av. Ja{b:,} det vil jeg gerne."@da ;
+      f:sources (
+        [ f:claim "Der er komma omkring tiltale og ved ord som ja og nej."@da ; f:title "Retskrivningsordbogen, § 47.3" ; f:url <https://ro.dsn.dk/?type=rulesearch&sektion=45-51> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "comma-meaning" ;
+      f:text "Kan et komma ændre meningen? Musene der var sultne, fik ost. Uden det første komma er det kun de sultne, der fik. Musene, der var sultne, fik ost. Nu kan det betyde, at alle musene var sultne, og at alle fik."@da ]
+    [ f:figure "comma-extra" ;
+      f:text "Her er undtagelsen. Solen{b:,} {a:som er en stjerne}{b:,} skinner. Der er kun én sol, så ledsætningen siger ikke hvilken. Den er kun en ekstra oplysning. Så skal begge kommaer være der. De virker som en parentes, man kan løfte ud."@da ;
+      f:sources (
+        [ f:claim "Der skal være komma på begge sider af en ledsætning, der kun giver en ekstra oplysning."@da ; f:title "Retskrivningsordbogen, § 47.5" ; f:url <https://ro.dsn.dk/?type=rulesearch&sektion=45-51> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Solen er en stjerne."@da ; f:title "Solen, Lex" ; f:url <https://lex.dk/Solen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "comma-war" ;
+      f:text "Hvem har bestemt det? Det har Dansk Sprognævn. I 1996 tog man pausekommaet væk og lavede et nyt komma i stedet. Så skændtes folk om det i otte år. Det gjaldt mest kommaet før en ledsætning. Nævnet ville gøre det lettere, og andre ville beholde det komma, de kendte."@da ;
+      f:sources (
+        [ f:claim "I 1996 kom nyt komma i stedet for pausekommaet, og striden varede til 2004. Den handlede mest om kommaet før ledsætninger."@da ; f:title "kommakrigen, Lex" ; f:url <https://lex.dk/kommakrigen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "comma-peace" ;
+      f:text "Hvordan endte det? I 2004 blev det til ét sæt regler, hvor man selv vælger kommaet før en ledsætning. I 20 år rådede nævnet til at lade det være. Det råd forsvandt i 2024. Tegn er en aftale, og aftaler kan laves om."@da ;
+      f:sources (
+        [ f:claim "I 2004 blev de to systemer slået sammen. Sprognævnet rådede til at udelade kommaet før ledsætninger frem til 2024."@da ; f:title "kommakrigen, Lex" ; f:url <https://lex.dk/kommakrigen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "comma-languages" ;
+      f:text "På tysk ser man på, hvordan sætningen er bygget, når man sætter komma. På engelsk ser man mere på meningen. Danmark fik sin måde fra de tysktalende lande sammen med de trykte bøger. Men nu må du selv vælge kommaet før en ledsætning. Tre sprog har altså tre aftaler."@da ;
+      f:sources (
+        [ f:claim "Tysk sætter komma efter sætningens bygning, og engelsk mere efter meningen. Princippet bredte sig fra de tysktalende lande til Danmark med bogtrykkerkunsten."@da ; f:title "Komma, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Komma> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Tysk har komma i er hofft, dass sie bald abreist. Engelsk har ikke komma i he hopes that she will leave soon. På dansk kan man gøre begge dele."@da ; f:title "tegnsætning, Lex" ; f:url <https://lex.dk/tegnsætning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:komma-vinden
+    f:komma-regn
+    f:komma-indkoeb
+    f:komma-katten-gaber
+    f:komma-myren
+    f:komma-fuglene
+    f:komma-jeg-tror
+    f:komma-hunden
+    f:komma-kat-paa-taget
+    f:komma-skal-vaere-der
+    f:komma-doeren
+    f:komma-ulven-spiser
+    f:komma-punktum-og-komma
+  ) .
+
+f:komma-vinden a f:PunctuateTask ; f:exercises f:komma ;
+  f:prompt "Sæt komma, hvor det mangler."@da ;
+  f:text "Vinden blæser, og taget letter fra huset."@da ;
+  f:mark "," ;
+  f:hint "Find de to ting, der sker. Har de hvert sit grundled?"@da ;
+  f:because "Vinden blæser, og taget letter. To grundled og to udsagnsled giver to sætninger, og grænsen er før og."@da .
+
+f:komma-regn a f:PunctuateTask ; f:exercises f:komma ;
+  f:prompt "Sæt komma, hvor det mangler."@da ;
+  f:text "Når det regner, bliver vejen våd."@da ;
+  f:mark "," ;
+  f:hint "Hvor slutter ledsætningen?"@da ;
+  f:because "Når det regner er ledsætningen. Hovedsætningen går videre bagefter."@da .
+
+f:komma-indkoeb a f:PunctuateTask ; f:exercises f:komma ;
+  f:prompt "Sæt komma, hvor det mangler."@da ;
+  f:text "Vi køber mel, æg, sukker og mælk."@da ;
+  f:mark "," ;
+  f:hint "Hvor ville du sige og, hvis du ikke havde andet?"@da ;
+  f:because "Kommaerne står i stedet for og. Før det sidste står ordet og selv."@da .
+
+f:komma-katten-gaber a f:PunctuateTask ; f:exercises f:komma ;
+  f:prompt "Sæt komma, hvor det mangler. Der er kun ét."@da ;
+  f:text "Katten gaber og strækker sig, men musen sover."@da ;
+  f:mark "," ;
+  f:hint "Kommer der et nyt grundled efter og? Hvad med efter men?"@da ;
+  f:because "Katten gaber og strækker sig er én sætning med ét grundled. Efter men kommer musen, og det er et nyt."@da .
+
+f:komma-myren a f:PunctuateTask ; f:exercises f:komma ;
+  f:prompt "Sæt komma, hvor det skal være. Ét sted må du selv vælge."@da ;
+  f:text "Myren er lille(,) men meget stærk, og den bliver aldrig træt."@da ;
+  f:mark "," ;
+  f:hint "Hvor kommer der et nyt grundled? Dér skal kommaet være."@da ;
+  f:because "Den bliver aldrig træt er en ny sætning med sit eget grundled. Før men kommer der kun et stykke, så dér vælger du selv."@da .
+
+f:komma-fuglene a f:PunctuateTask ; f:exercises f:komma ;
+  f:prompt "Sæt komma, hvor det mangler. Der er to."@da ;
+  f:text "Hvis du fodrer fuglene, kommer de igen, og så bliver de tamme."@da ;
+  f:mark "," ;
+  f:hint "Hvor slutter ledsætningen med hvis? Hvor begynder en ny sætning?"@da ;
+  f:because "Det første komma lukker ledsætningen. Det andet skiller to hovedsætninger."@da .
+
+f:komma-jeg-tror a f:PunctuateTask ; f:exercises f:komma ;
+  f:prompt "Sæt komma, hvor det skal være. Ét sted må du selv vælge."@da ;
+  f:text "Jeg tror(,) at musen sover, men katten er vågen."@da ;
+  f:mark "," ;
+  f:hint "Hvilket komma står ved en ny hovedsætning?"@da ;
+  f:because "Kommaet før men skal være der. Før at bestemmer du selv."@da .
+
+f:komma-hunden a f:PunctuateTask ; f:exercises f:komma ;
+  f:prompt "Der er mange hunde ved havet. Sæt komma, hvor det skal være. Ét sted må du selv vælge."@da ;
+  f:text "Hunden(,) som bor ved havnen, er meget gammel."@da ;
+  f:mark "," ;
+  f:hint "Ledsætningen står i midten. Hvor slutter den?"@da ;
+  f:because "Kommaet efter havnen skal være der, for dér slutter ledsætningen. Det første vælger du selv."@da .
+
+f:komma-kat-paa-taget a f:PunctuateTask ; f:exercises f:komma ;
+  f:prompt "Sæt komma, hvor det mangler."@da ;
+  f:text "Kom ned nu, kat, og sov i din egen kurv!"@da ;
+  f:mark "," ;
+  f:hint "Hvem bliver der kaldt på?"@da ;
+  f:because "Kat er ikke en del af sætningen. Man kalder på den, og derfor står der komma på begge sider."@da .
+
+f:komma-skal-vaere-der a f:NumberTask ; f:exercises f:komma ;
+  f:prompt "Der er mange mus og mange katte. En sætning uden komma siger: Musen som bor i skoen sover men katten som bor i kurven er vågen. Sæt kun de kommaer, der skal være der. Hvor mange bliver det?"@da ;
+  f:answer 3 ;
+  f:hint "Hvor slutter hver ledsætning? Hvad skal der stå før men, når der kommer en hel sætning bagefter?"@da ;
+  f:because "Efter skoen, før men og efter kurven. Før som vælger du selv, så de tæller ikke med."@da .
+
+f:komma-doeren a f:PunctuateTask ; f:exercises f:komma ;
+  f:prompt "Sæt komma, hvor det skal være. Ét sted må du selv vælge."@da ;
+  f:text "Da vi kom hjem, opdagede vi(,) at døren stod åben, og at katten var væk."@da ;
+  f:mark "," ;
+  f:hint "Der er tre ledsætninger. Den første står forrest. De to sidste begynder med at."@da ;
+  f:because "Det første komma lukker ledsætningen med da. Det sidste skiller to ledsætninger, der står side om side."@da .
+
+f:komma-ulven-spiser a f:PunctuateTask ; f:exercises f:komma ;
+  f:prompt "Der er ingen får i historien. Sæt kommaet, så man kan se det."@da ;
+  f:text "Når ulven spiser, får katten en ost."@da ;
+  f:mark "," ;
+  f:hint "Et af ordene kan være både et dyr og et udsagnsord. Hvor slutter ledsætningen, hvis det er et udsagnsord?"@da ;
+  f:because "Når ulven spiser er ledsætningen. Efter kommaet er får et udsagnsord, og det står på plads 2."@da .
+
+f:komma-punktum-og-komma a f:PunctuateTask ; f:exercises f:komma ;
+  f:prompt "Her er kommaerne sat, men punktummerne mangler. Sæt dem."@da ;
+  f:text "Da solen stod op, vågnede fuglene. Vi spiste brød, og så gik vi ud. Hunden løb foran, fordi den kendte vejen."@da ;
+  f:mark "." ;
+  f:hint "Et komma skiller sætninger, der hører sammen. Hvor begynder noget helt nyt?"@da ;
+  f:because "Tre store sætninger, der hver er bygget af to små. Kommaet er grænsen indeni, og punktummet er grænsen udenom."@da .

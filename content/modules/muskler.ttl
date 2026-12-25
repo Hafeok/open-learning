@@ -1,15 +1,7 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
-# - En muskel kan kun trække, og derfor sidder musklerne i par: https://en.wikipedia.org/wiki/Anatomical_terms_of_muscle
-# - Trådene, der glider ind mellem hinanden: https://en.wikipedia.org/wiki/Sliding_filament_theory
-# - Armen som vægtstang. Er der 4 til 5 cm fra albuen til senen og cirka 35 cm til hånden, trækker musklen 7 til 9 gange
-#   så hårdt som bolden: https://openoregon.pressbooks.pub/bodyphysics2ed/chapter/body-levers/
-# - Ømhed dagen efter kommer ikke af mælkesyre: https://theconversation.com/why-are-my-muscles-sore-after-exercise-hint-its-nothing-to-do-with-lactic-acid-214638
-# - En muskel, der bremser: https://en.wikipedia.org/wiki/Eccentric_training. Den præcise årsag til ømheden er ukendt:
-#   https://pubmed.ncbi.nlm.nih.gov/30537791/. Om der kommer flere fibre: https://pubmed.ncbi.nlm.nih.gov/38875487/
-# - Tungen: https://pmc.ncbi.nlm.nih.gov/articles/PMC2637026. Fingrenes inderste led: https://en.wikipedia.org/wiki/Metacarpophalangeal_joint
-# - Over 600 skeletmuskler: https://en.wikipedia.org/wiki/List_of_skeletal_muscles_of_the_human_body
 # - Paparmene på kortene er tegnet af et script: snoren foran bøjer, snoren bagpå strækker, uanset hvordan armen er drejet
 
 f:modul-muskler a f:Module ;
@@ -17,59 +9,111 @@ f:modul-muskler a f:Module ;
   f:question "Hvordan strækker du armen, når en muskel kun kan trække?"@da ;
   f:steps (
     [ f:figure "muscle-two" ;
-      f:text "Læg en hånd på din overarm, og bøj albuen. Musklen foran bliver kort og hård. Den hedder {a:biceps}, og den trækker underarmen op. Der er lige så meget muskel som før, så den må blive tykkere. Når du strækker armen, bliver den lang og tynd igen."@da ]
+      f:text "Læg en hånd på din overarm, og bøj albuen. Musklen foran bliver kort og hård. Den hedder {a:biceps}, og den trækker underarmen op. Der er lige så meget muskel som før, så den må blive tykkere. Når du strækker armen, bliver den lang og tynd igen."@da ;
+      f:sources (
+        [ f:claim "Biceps ligger foran på overarmen og bøjer armen i albuen."@da ; f:title "Musculus biceps brachii, Lex" ; f:url <https://lex.dk/musculus_biceps_brachii> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "muscle-slide" ;
-      f:text "Hvorfor kan en muskel kun trække? Inde i den ligger der milliarder af små tråde. {b:De tykke tråde} griber fat i {a:de tynde} og hiver dem ind mellem sig. Så bliver musklen kortere. Grebene kan kun bøje den ene vej."@da ]
+      f:text "Hvorfor kan en muskel kun trække? Inde i den ligger der milliarder af små tråde. {b:De tykke tråde} griber fat i {a:de tynde} og hiver dem ind mellem sig. Så bliver musklen kortere. Grebene kan kun hive den ene vej."@da ;
+      f:sources (
+        [ f:claim "De tykke tråde binder sig til de tynde og trækker i dem."@da ; f:title "Tværbrocyklus, Lex" ; f:url <https://lex.dk/tv%C3%A6rbrocyklus> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "muscle-slide" ;
-      f:text "Hvad sætter det i gang? Hjernen sender en besked gennem en nerve. Så griber {b:de tykke tråde} fat, hiver, slipper og griber igen. Hvert greb skal have ny energi for at slippe. Når beskeden stopper, holder de op, og musklen kan trækkes lang."@da ]
+      f:text "Hvad sætter det i gang? Hjernen sender en besked gennem en nerve. Så griber {b:de tykke tråde} fat, hiver, slipper og griber igen. Hvert greb skal have ny energi for at slippe. Når beskeden stopper, holder de op, og musklen kan trækkes lang."@da ;
+      f:sources (
+        [ f:claim "Et nyt stykke energi skal til, før grebet slipper igen."@da ; f:title "Tværbrocyklus, Lex" ; f:url <https://lex.dk/tv%C3%A6rbrocyklus> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "muscle-two" ;
-      f:text "Så skal nogen trække den anden vej. Bag på overarmen sidder {b:triceps}. Når den bliver kort, strækker den armen og hiver {a:biceps} lang. Derfor arbejder muskler i par. Den ene trækker, og den anden giver efter."@da ]
+      f:text "Så skal nogen trække den anden vej. Bag på overarmen sidder {b:triceps}. Når den bliver kort, strækker den armen og hiver {a:biceps} lang. Derfor arbejder muskler i par. Den ene trækker, og den anden giver efter."@da ;
+      f:sources (
+        [ f:claim "Triceps sidder bag på overarmen og strækker armen, mens andre muskler bøjer den."@da ; f:title "Musculus triceps brachii, Lex" ; f:url <https://lex.dk/musculus_triceps_brachii> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "muscle-seesaw" ;
       f:text "Begge muskler trækker op mod skulderen. Hvorfor gør de så ikke det samme? {a:Biceps} sidder fast foran albuen, og {b:triceps} sidder fast bagved. Tænk på en vippe. Trækker du den ene ende op, går den anden ned."@da ]
     [ f:figure "muscle-two" ;
       f:text "Men du kan jo skubbe til en dør? Ja, hånden skubber. Inde i armen er det {b:triceps}, der trækker bag på albuen. Så bliver armen strakt, og hånden bliver presset frem. Alle dine skub er lavet af træk."@da ]
     [ f:figure "muscle-brake" ;
-      f:text "Sæt en tung kop langsomt ned. Armen bliver strakt, men mærk efter: {a:biceps} er hård. Jorden trækker koppen ned, og biceps bremser. En muskel kan altså trække, mens den bliver længere. Under biceps ligger der en muskel mere, som også bøjer albuen."@da ]
+      f:text "Sæt en tung kop langsomt ned. Armen bliver strakt, men mærk efter: {a:biceps} er hård. Jorden trækker koppen ned, og biceps bremser. En muskel kan altså trække, mens den bliver længere. Under biceps ligger der en muskel mere, som også bøjer albuen."@da ;
+      f:sources (
+        [ f:claim "En muskel kan trække, mens den bliver længere, hvis belastningen er større end dens egen kraft."@da ; f:title "Kontraktionsformer, Lex" ; f:url <https://lex.dk/kontraktionsformer> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "muscle-tongue" ;
-      f:text "Hvad så med tungen? Den har ingen knogle, men du kan række den frem. Muskler på tværs {a:klemmer} tungen smal. Så må den blive {b:lang}, ligesom ler, du klemmer om. Selv dét skub er lavet af træk."@da ]
+      f:text "Hvad så med tungen? Den har ingen knogle, men du kan række den frem. Muskler på tværs {a:klemmer} tungen smal. Så må den blive {b:lang}, ligesom ler, du klemmer om. Selv dét skub er lavet af træk."@da ;
+      f:sources (
+        [ f:claim "Tungen er bygget af muskler, der kan ændre dens form og trække den frem."@da ; f:title "Tungen – hos mennesker, Lex" ; f:url <https://lex.dk/tungen_-_hos_mennesker> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Tungen beholder sit rumfang, så den bliver lang, når den bliver klemt smal."@da ; f:title "PMC2637026" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC2637026> ] ) ]
     [ f:figure "muscle-tendon" ;
-      f:text "De fleste muskler sidder fast på knogler med {b:sener}. En sene er som et stærkt reb. Musklen går hen over et led, ellers ville den ikke kunne flytte noget. {a:Musklerne}, der bøjer dine fingre, sidder i underarmen. Læg en hånd på den, og vrik med fingrene."@da ]
+      f:text "De fleste muskler sidder fast på knogler med {b:sener}. En sene er som et stærkt reb. Musklen går hen over et led, ellers ville den ikke kunne flytte noget. {a:Musklerne}, der bøjer dine fingre, sidder i underarmen. Læg en hånd på den, og vrik med fingrene."@da ;
+      f:sources (
+        [ f:claim "De lange muskler til fingrene ligger i underarmen."@da ; f:title "Hånden, Lex" ; f:url <https://lex.dk/h%C3%A5nden> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "muscle-ankle" ;
-      f:text "Den tykkeste {b:sene} i kroppen er akillessenen. Den går fra {a:lægmusklen} til hælen. Når læggen trækker, bliver hælen løftet, og så står du på tæer. Foran på skinnebenet sidder den muskel, der løfter tæerne igen."@da ]
+      f:text "Den tykkeste {b:sene} i kroppen er akillessenen. Den går fra {a:lægmusklen} til hælen. Når læggen trækker, bliver hælen løftet, og så står du på tæer. Foran på skinnebenet sidder den muskel, der løfter tæerne igen."@da ;
+      f:sources (
+        [ f:claim "Akillessenen går fra læggens muskler til hælen, og når læggen trækker, løfter hælen sig."@da ; f:title "Akillessene, Lex" ; f:url <https://lex.dk/akillessene> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "muscle-joints" ;
-      f:text "Dér, hvor to knogler mødes, er der et led. Skulder og hofte er kugleled. {a:En kugle} sidder i en skål og kan dreje alle veje. Albue og {b:knæ} er hængselled. De bøjer næsten kun frem og tilbage, som en dør."@da ]
+      f:text "Dér, hvor to knogler mødes, er der et led. Skulder og hofte er kugleled. {a:En kugle} sidder i en skål og kan dreje alle veje. Albuen er et hængselled, der bøjer frem og tilbage som en dør. {b:Knæet} ligner et hængsel, men det kan også dreje en lille smule."@da ;
+      f:sources (
+        [ f:claim "Hofte og skulder er kugleled, der kan dreje i alle retninger."@da ; f:title "Kugleled, Lex" ; f:url <https://lex.dk/kugleled> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Mellem overarmen og albuebenet virker albuen som et hængselled."@da ; f:title "Albueleddet, Lex" ; f:url <https://lex.dk/albueleddet> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Knæet kan mest strækkes og bøjes, men det er ikke et ægte hængselled."@da ; f:title "Knæet, Lex" ; f:url <https://lex.dk/kn%C3%A6et> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "muscle-joints" ;
-      f:text "Spred fingrene. De inderste led kan også gå til siden, men de yderste er rene hængsler. Hvorfor er ikke alle led {a:kugleled}? Et led, der kan dreje alle veje, skal holdes fast fra alle sider. {b:Et hængsel} er lettere at holde stift."@da ]
+      f:text "Spred fingrene. De inderste led kan også gå til siden, men de yderste er rene hængsler. Hvorfor er ikke alle led {a:kugleled}? Et led, der kan dreje alle veje, skal holdes fast fra alle sider. {b:Et hængsel} er lettere at holde stift."@da ;
+      f:sources (
+        [ f:claim "Et hængselled bevæger sig kun om én akse, og fingrenes yderste led er af den slags."@da ; f:title "Hængselled, Lex" ; f:url <https://lex.dk/h%C3%A6ngselled> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "muscle-inside-joint" ;
-      f:text "Hvorfor slider knoglerne ikke på hinanden? Enderne er dækket af glat {a:brusk}. Imellem er der {b:ledvæske}, som smører."@da ]
+      f:text "Hvorfor slider knoglerne ikke på hinanden? Enderne er dækket af glat {a:brusk}. Imellem er der {b:ledvæske}, som smører."@da ;
+      f:sources (
+        [ f:claim "Ledvæske og glat brusk gør, at knoglerne glider næsten uden at slide."@da ; f:title "Led – anatomi, Lex" ; f:url <https://lex.dk/led_-_anatomi> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "muscle-inside-joint" ;
-      f:text "Uden om sidder ledbånd. De holder knogle til knogle, så leddet ikke hopper af. En sene holder muskel til knogle. Forstuver du foden, er det et ledbånd, der er blevet revet lidt."@da ]
+      f:text "Uden om sidder ledbånd. De holder knogle til knogle, så leddet ikke hopper af. En sene holder muskel til knogle. Forstuver du foden, er det et ledbånd, der er blevet revet lidt."@da ;
+      f:sources (
+        [ f:claim "Ved en forstuvning kan ledbånd revne helt eller delvist."@da ; f:title "Forstuvning, Lex" ; f:url <https://lex.dk/forstuvning> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "muscle-lever" ;
-      f:text "Senen fra biceps sidder kun få centimeter fra albuen. {b:Bolden} ligger langt ude i hånden. Når {a:musklen} bliver 1 centimeter kortere, flytter hånden sig cirka 8. Det koster. Musklen må trække cirka 8 gange så hårdt, som bolden trækker."@da ]
+      f:text "Senen fra biceps sidder kun få centimeter fra albuen. {b:Bolden} ligger langt ude i hånden. Når {a:musklen} bliver 1 centimeter kortere, flytter hånden sig cirka 8. Det koster. Musklen må trække cirka 8 gange så hårdt, som bolden trækker."@da ;
+      f:sources (
+        [ f:claim "Biceps må trække mange gange så hårdt som det, hånden holder."@da ; f:title "Body Levers, Body Physics" ; f:url <https://openoregon.pressbooks.pub/bodyphysics2ed/chapter/body-levers/> ] ) ]
     [ f:figure "muscle-lever" ;
       f:text "Hvorfor er armen bygget sådan? En muskel kan kun blive lidt kortere. Med senen tæt på albuen bliver {a:det lille ryk} til en stor bevægelse. Derfor kan du kaste hurtigt. Sad senen ude ved håndleddet, ville den stå som en streng tværs over den bøjede arm."@da ]
     [ f:figure "muscle-kinds" ;
-      f:text "Du har over 600 muskler, du selv styrer. De fleste sidder på skelettet. Nogle i ansigtet trækker i huden, når du smiler."@da ]
+      f:text "Du har over 600 muskler, du selv styrer. De fleste sidder på skelettet. Nogle i ansigtet trækker i huden, når du smiler."@da ;
+      f:sources (
+        [ f:claim "Der er skeletmuskler, hjertemuskel og glatte muskler."@da ; f:title "Muskel, Lex" ; f:url <https://lex.dk/muskel> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Et menneske har over 600 skeletmuskler."@da ; f:title "List of skeletal muscles, Wikipedia" ; f:url <https://en.wikipedia.org/wiki/List_of_skeletal_muscles_of_the_human_body> ] ) ]
     [ f:figure "muscle-kinds" ;
-      f:text "Hjertet er en anden slags muskel. Den tredje slags er glatte muskler i mavesæk, tarme og blodårer. De to sidste arbejder, uden at du tænker på det."@da ]
+      f:text "Hjertet er en anden slags muskel. Den tredje slags er glatte muskler i mavesæk, tarme og blodårer. De to sidste arbejder, uden at du tænker på det."@da ;
+      f:sources (
+        [ f:claim "Glatte muskler i blodårer og organer arbejder, uden at man selv styrer dem."@da ; f:title "Glat muskulatur, Lex" ; f:url <https://lex.dk/glat_muskulatur> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "muscle-kinds" ;
       f:text "Nogle muskler kan begge dele. Mellemgulvet trækker vejret for dig, også når du sover. Men du kan selv tage over og synge en lang tone. Hjertet kan du ikke stoppe sådan."@da ]
     [ f:figure "muscle-heat" ;
-      f:text "{a:En muskel} skal have brændstof. Den bruger mad og ilt, som blodet kommer med. Kun en mindre del bliver til bevægelse. Resten bliver til varme."@da ]
+      f:text "{a:En muskel} skal have brændstof. Den bruger mad og ilt, som blodet kommer med. Kun en mindre del bliver til bevægelse. Resten bliver til varme."@da ;
+      f:sources (
+        [ f:claim "Kun 15 til 25 procent af energien bliver til arbejde, og resten bliver til varme."@da ; f:title "Muskel, Lex" ; f:url <https://lex.dk/muskel> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "muscle-heat" ;
-      f:text "Hvorfor bliver ikke det hele til bevægelse? Energien i maden bliver lavet om flere gange på vejen til {a:musklen}. Hver gang bliver noget til varme. Sådan er det også i en bilmotor."@da ]
+      f:text "Hvorfor bliver ikke det hele til bevægelse? Energien i maden bliver lavet om flere gange på vejen til {a:musklen}. Hver gang bliver noget til varme. Sådan er det også i en bilmotor."@da ;
+      f:sources (
+        [ f:claim "En stor del af energien bliver til varme undervejs."@da ; f:title "Arbejdsfysiologi, Lex" ; f:url <https://lex.dk/arbejdsfysiologi> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "muscle-heat" ;
-      f:text "Derfor sveder du, når du løber. Og derfor ryster kroppen, når du fryser. Det er hjernen, der sætter det i gang. {a:Musklerne} trækker hurtigt frem og tilbage uden at flytte dig. Så bliver næsten alt til varme."@da ]
+      f:text "Derfor sveder du, når du løber. Og derfor ryster kroppen, når du fryser. Det er hjernen, der sætter det i gang. {a:Musklerne} trækker hurtigt frem og tilbage uden at flytte dig. Så bliver næsten alt til varme."@da ;
+      f:sources (
+        [ f:claim "Når man er for kold, får hjernen musklerne til at ryste for at holde varmen."@da ; f:title "Kulderystelser, Lex" ; f:url <https://lex.dk/kulderystelser> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "muscle-grow" ;
-      f:text "En muskel er et bundt af fibre. {a:En fiber} er en lang celle, tyndere end de fleste hår. En celle er en af de små levende dele, kroppen er bygget af. Hver fiber er fuld af de små tråde, der glider."@da ]
+      f:text "En muskel er et bundt af fibre. {a:En fiber} er en lang celle, tyndere end de fleste hår. En celle er en af de små levende dele, kroppen er bygget af. Hver fiber er fuld af de små tråde, der glider."@da ;
+      f:sources (
+        [ f:claim "En muskel kan bestå af flere millioner fibre."@da ; f:title "Muskelfiber, Lex" ; f:url <https://lex.dk/muskelfiber> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "muscle-grow" ;
-      f:text "Hvordan bliver man stærkere? Fibrene mærker, når de må trække hårdere, end de plejer. Så bygger de flere små tråde, og {a:fibrene} bliver tykkere. Det sker mest, mens du hviler. Om der også kommer flere fibre, er forskerne ikke enige om."@da ]
+      f:text "Hvordan bliver man stærkere? Fibrene mærker, når de må trække hårdere, end de plejer. Så bygger de flere små tråde, og {a:fibrene} bliver tykkere. Det sker mest, mens du hviler. Om der også kommer flere fibre, er forskerne ikke enige om."@da ;
+      f:sources (
+        [ f:claim "Styrketræning får musklen til at lave tykkere og stærkere fibre."@da ; f:title "Styrketræning, Lex" ; f:url <https://lex.dk/styrketr%C3%A6ning> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Forskerne er ikke enige om, hvorvidt træning giver flere fibre."@da ; f:title "PubMed 38875487" ; f:url <https://pubmed.ncbi.nlm.nih.gov/38875487/> ] ) ]
     [ f:figure "muscle-grow" ;
-      f:text "De første uger er det mest hjernen, der lærer. Den bruger flere {a:fibre} på én gang. Derfor kan man løfte mere, før musklen ser større ud."@da ]
+      f:text "De første uger er det mest hjernen, der lærer. Den bruger flere {a:fibre} på én gang. Derfor kan man løfte mere, før musklen ser større ud."@da ;
+      f:sources (
+        [ f:claim "Nervesystemet ændrer sig, før fibrene bliver tykkere."@da ; f:title "Styrketræning, Lex" ; f:url <https://lex.dk/styrketr%C3%A6ning> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "muscle-brake" ;
-      f:text "Hvorfor bliver man øm dagen efter? Mange siger mælkesyre. Det passer ikke, for den er væk efter cirka en time. Ømheden begynder nok med bittesmå skader i fibrene. De kommer mest, når {a:musklen} bremser, som når du går ned ad bakke."@da ]
+      f:text "Hvorfor bliver man øm dagen efter? Mange siger mælkesyre. Det passer ikke, for den er væk efter cirka en time. Ømheden begynder nok med bittesmå skader i fibrene. De kommer mest, når {a:musklen} bremser, som når du går ned ad bakke."@da ;
+      f:sources (
+        [ f:claim "Ømhed kommer især, når musklen har arbejdet, mens den blev længere, og den giver små skader i fibrene."@da ; f:title "Muskelømhed, Lex" ; f:url <https://lex.dk/muskel%C3%B8mhed> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Mælkesyre er ikke grunden til, at man er øm dagen efter."@da ; f:title "Why are my muscles sore after exercise?, The Conversation" ; f:url <https://theconversation.com/why-are-my-muscles-sore-after-exercise-hint-its-nothing-to-do-with-lactic-acid-214638> ] ) ]
     [ f:figure "muscle-grow" ;
-      f:text "Hvorfor først dagen efter? Kroppen sender væske og celler hen for at rydde op. Det tager mange timer, og imens bliver stedet ømt. Præcis hvad der gør ondt, ved man ikke helt. Bagefter tåler {a:fibrene} mere."@da ]
+      f:text "Hvorfor først dagen efter? Kroppen sender væske og celler hen for at rydde op. Det tager mange timer, og imens bliver stedet ømt. Præcis hvad der gør ondt, ved man ikke helt. Bagefter tåler {a:fibrene} mere."@da ;
+      f:sources (
+        [ f:claim "Ømheden er størst efter 24 til 48 timer."@da ; f:title "Muskelømhed, Lex" ; f:url <https://lex.dk/muskel%C3%B8mhed> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "muscle-model" ;
       f:text "Byg en arm. Sæt to stykker pap sammen med en clips som albue. Lad underarmen stikke lidt ud bag clipsen. Sæt {b:snoren bagpå} fast på det lille stykke. Sæt {a:snoren foran} fast på den anden side af clipsen."@da ]
     [ f:figure "muscle-model" ;
@@ -112,11 +156,11 @@ f:muskler-hvem-bremser a f:SortTask ; f:exercises f:muskler ;
 f:muskler-hvilket-led a f:SortTask ; f:exercises f:muskler ;
   f:prompt "Her er albuen, hoften, knæet, skulderen og det midterste led i en finger. Hvilke kan dreje alle veje?"@da ;
   f:groups (
-    [ f:label "Kugleled"@da ; f:cards ( f:muskel-hofte f:muskel-skulder ) ]
-    [ f:label "Hængselled"@da ; f:cards ( f:muskel-albue f:muskel-finger f:muskel-knae ) ]
+    [ f:label "Alle veje"@da ; f:cards ( f:muskel-hofte f:muskel-skulder ) ]
+    [ f:label "Næsten kun én vej"@da ; f:cards ( f:muskel-albue f:muskel-finger f:muskel-knae ) ]
   ) ;
   f:hint "Prøv at tegne en cirkel i luften. Hvor sidder det led, der gør det muligt?"@da ;
-  f:because "Skulder og hofte er en kugle i en skål. De andre bøjer som en dør på hængsler."@da .
+  f:because "Skulder og hofte er en kugle i en skål. De andre bøjer næsten kun én vej, som en dør. Knæet kan også dreje en lille smule."@da .
 
 f:muskler-boejer-armen a f:OrderTask ; f:exercises f:muskler ;
   f:prompt "Du bøjer armen. Læg det, der sker, i rækkefølge."@da ;
@@ -182,35 +226,35 @@ f:muskler-uden-triceps a f:SortTask ; f:exercises f:muskler ;
   f:hint "Hvor skal albuen strækkes imod noget tungt? Og hvad kan Jorden hjælpe med?"@da ;
   f:because "Når armen hænger, trækker Jorden den strakt. Men skal albuen strækkes mod noget tungt, er det triceps, der gør arbejdet."@da .
 
-f:muskel-kop a f:Card ; f:label "løfte en kop"@da ; f:figure "muscle-card-cup" ; f:source <https://en.wikipedia.org/wiki/Biceps> .
-f:muskel-reb a f:Card ; f:label "trække i et reb"@da ; f:figure "muscle-card-rope" ; f:source <https://en.wikipedia.org/wiki/Biceps> .
-f:muskel-armboejning a f:Card ; f:label "skubbe sig op fra gulvet"@da ; f:figure "muscle-card-pushup" ; f:source <https://en.wikipedia.org/wiki/Triceps> .
-f:muskel-doer a f:Card ; f:label "skubbe til en dør"@da ; f:figure "muscle-card-thrust" ; f:source <https://en.wikipedia.org/wiki/Triceps> .
-f:muskel-kasse a f:Card ; f:label "løfte en kasse fra brystet op over hovedet"@da ; f:figure "muscle-card-press" ; f:source <https://en.wikipedia.org/wiki/Triceps> .
-f:muskel-kop-ned a f:Card ; f:label "sætte en tung kop langsomt ned"@da ; f:figure "muscle-card-cup-down" ; f:source <https://en.wikipedia.org/wiki/Eccentric_training> .
+f:muskel-kop a f:Card ; f:label "løfte en kop"@da ; f:figure "muscle-card-cup" ; f:source <https://lex.dk/musculus_biceps_brachii> .
+f:muskel-reb a f:Card ; f:label "trække i et reb"@da ; f:figure "muscle-card-rope" ; f:source <https://lex.dk/musculus_biceps_brachii> .
+f:muskel-armboejning a f:Card ; f:label "skubbe sig op fra gulvet"@da ; f:figure "muscle-card-pushup" ; f:source <https://lex.dk/musculus_triceps_brachii> .
+f:muskel-doer a f:Card ; f:label "skubbe til en dør"@da ; f:figure "muscle-card-thrust" ; f:source <https://lex.dk/musculus_triceps_brachii> .
+f:muskel-kasse a f:Card ; f:label "løfte en kasse fra brystet op over hovedet"@da ; f:figure "muscle-card-press" ; f:source <https://lex.dk/musculus_triceps_brachii> .
+f:muskel-kop-ned a f:Card ; f:label "sætte en tung kop langsomt ned"@da ; f:figure "muscle-card-cup-down" ; f:source <https://lex.dk/kontraktionsformer> .
 f:muskel-gulv-ned a f:Card ; f:label "sænke sig langsomt ned mod gulvet"@da ; f:figure "muscle-card-pushup-down" ; f:source <https://en.wikipedia.org/wiki/Push-up> .
-f:muskel-taske a f:Card ; f:label "bære en taske med strakt arm"@da ; f:figure "muscle-card-bag" ; f:source <https://en.wikipedia.org/wiki/Triceps> .
-f:muskel-falde a f:Card ; f:label "lade under-armen falde ned"@da ; f:figure "muscle-card-drop" ; f:source <https://en.wikipedia.org/wiki/Triceps> .
-f:muskel-albue a f:Card ; f:label "albuen"@da ; f:figure "muscle-spot-elbow" ; f:source <https://en.wikipedia.org/wiki/Hinge_joint> .
-f:muskel-knae a f:Card ; f:label "knæet"@da ; f:figure "muscle-spot-knee" ; f:source <https://en.wikipedia.org/wiki/Hinge_joint> .
-f:muskel-finger a f:Card ; f:label "det midterste led i en finger"@da ; f:figure "muscle-spot-finger" ; f:source <https://en.wikipedia.org/wiki/Hinge_joint> .
-f:muskel-skulder a f:Card ; f:label "skulderen"@da ; f:figure "muscle-spot-shoulder" ; f:source <https://en.wikipedia.org/wiki/Ball-and-socket_joint> .
-f:muskel-hofte a f:Card ; f:label "hoften"@da ; f:figure "muscle-spot-hip" ; f:source <https://en.wikipedia.org/wiki/Ball-and-socket_joint> .
-f:muskel-biceps a f:Card ; f:label "biceps"@da ; f:figure "muscle-card-biceps-only" ; f:source <https://en.wikipedia.org/wiki/Biceps> .
-f:muskel-triceps a f:Card ; f:label "triceps"@da ; f:figure "muscle-card-triceps-only" ; f:source <https://en.wikipedia.org/wiki/Triceps> .
+f:muskel-taske a f:Card ; f:label "bære en taske med strakt arm"@da ; f:figure "muscle-card-bag" ; f:source <https://lex.dk/musculus_triceps_brachii> .
+f:muskel-falde a f:Card ; f:label "lade under-armen falde ned"@da ; f:figure "muscle-card-drop" ; f:source <https://lex.dk/musculus_triceps_brachii> .
+f:muskel-albue a f:Card ; f:label "albuen"@da ; f:figure "muscle-spot-elbow" ; f:source <https://lex.dk/h%C3%A6ngselled> .
+f:muskel-knae a f:Card ; f:label "knæet"@da ; f:figure "muscle-spot-knee" ; f:source <https://lex.dk/h%C3%A6ngselled> .
+f:muskel-finger a f:Card ; f:label "det midterste led i en finger"@da ; f:figure "muscle-spot-finger" ; f:source <https://lex.dk/h%C3%A6ngselled> .
+f:muskel-skulder a f:Card ; f:label "skulderen"@da ; f:figure "muscle-spot-shoulder" ; f:source <https://lex.dk/kugleled> .
+f:muskel-hofte a f:Card ; f:label "hoften"@da ; f:figure "muscle-spot-hip" ; f:source <https://lex.dk/kugleled> .
+f:muskel-biceps a f:Card ; f:label "biceps"@da ; f:figure "muscle-card-biceps-only" ; f:source <https://lex.dk/musculus_biceps_brachii> .
+f:muskel-triceps a f:Card ; f:label "triceps"@da ; f:figure "muscle-card-triceps-only" ; f:source <https://lex.dk/musculus_triceps_brachii> .
 f:muskel-overarmsben a f:Card ; f:label "overarms-benet"@da ; f:figure "muscle-card-upper-bone" ; f:source <https://en.wikipedia.org/wiki/Humerus> .
-f:muskel-underarmsben a f:Card ; f:label "under-armens knogler"@da ; f:figure "muscle-card-fore-bone" ; f:source <https://en.wikipedia.org/wiki/Forearm> .
-f:muskel-tunge a f:Card ; f:label "tungen"@da ; f:figure "body-part-tongue" ; f:source <https://en.wikipedia.org/wiki/Tongue> .
-f:muskel-laeg a f:Card ; f:label "læggen"@da ; f:figure "muscle-card-calf" ; f:source <https://en.wikipedia.org/wiki/Calf_(leg)> .
-f:muskel-hjerte a f:Card ; f:label "hjertet"@da ; f:figure "organ-heart" ; f:source <https://en.wikipedia.org/wiki/Cardiac_muscle> .
-f:muskel-mave a f:Card ; f:label "mave-sækken"@da ; f:figure "organ-stomach" ; f:source <https://en.wikipedia.org/wiki/Smooth_muscle_tissue> .
-f:muskel-tarm a f:Card ; f:label "tarmene"@da ; f:figure "organ-gut" ; f:source <https://en.wikipedia.org/wiki/Smooth_muscle_tissue> .
-f:muskel-s-biceps a f:Card ; f:label "biceps og under-armen"@da ; f:figure "muscle-card-biceps" ; f:source <https://en.wikipedia.org/wiki/Tendon> .
-f:muskel-s-laeg a f:Card ; f:label "læggen og hælen"@da ; f:figure "muscle-card-calf" ; f:source <https://en.wikipedia.org/wiki/Achilles_tendon> .
-f:muskel-b-knae a f:Card ; f:label "lårbenet og skinne-benet"@da ; f:figure "muscle-card-knee-band" ; f:source <https://en.wikipedia.org/wiki/Ligament> .
-f:muskel-b-albue a f:Card ; f:label "overarms-benet og under-armen"@da ; f:figure "muscle-card-elbow-band" ; f:source <https://en.wikipedia.org/wiki/Ligament> .
-f:muskel-pap-a a f:Card ; f:label "arm a"@da ; f:figure "muscle-model-a" ; f:source <https://en.wikipedia.org/wiki/Anatomical_terms_of_muscle> .
-f:muskel-pap-b a f:Card ; f:label "arm b"@da ; f:figure "muscle-model-b" ; f:source <https://en.wikipedia.org/wiki/Anatomical_terms_of_muscle> .
-f:muskel-pap-c a f:Card ; f:label "arm c"@da ; f:figure "muscle-model-c" ; f:source <https://en.wikipedia.org/wiki/Anatomical_terms_of_muscle> .
-f:muskel-pap-d a f:Card ; f:label "arm d"@da ; f:figure "muscle-model-d" ; f:source <https://en.wikipedia.org/wiki/Anatomical_terms_of_muscle> .
-f:muskel-pap-e a f:Card ; f:label "arm e"@da ; f:figure "muscle-model-e" ; f:source <https://en.wikipedia.org/wiki/Anatomical_terms_of_muscle> .
+f:muskel-underarmsben a f:Card ; f:label "under-armens knogler"@da ; f:figure "muscle-card-fore-bone" ; f:source <https://lex.dk/underarmen> .
+f:muskel-tunge a f:Card ; f:label "tungen"@da ; f:figure "body-part-tongue" ; f:source <https://lex.dk/tungen_-_hos_mennesker> .
+f:muskel-laeg a f:Card ; f:label "læggen"@da ; f:figure "muscle-card-calf" ; f:source <https://lex.dk/musculus_gastrocnemius> .
+f:muskel-hjerte a f:Card ; f:label "hjertet"@da ; f:figure "organ-heart" ; f:source <https://lex.dk/myocardium> .
+f:muskel-mave a f:Card ; f:label "mave-sækken"@da ; f:figure "organ-stomach" ; f:source <https://lex.dk/glat_muskulatur> .
+f:muskel-tarm a f:Card ; f:label "tarmene"@da ; f:figure "organ-gut" ; f:source <https://lex.dk/glat_muskulatur> .
+f:muskel-s-biceps a f:Card ; f:label "biceps og under-armen"@da ; f:figure "muscle-card-biceps" ; f:source <https://lex.dk/sene> .
+f:muskel-s-laeg a f:Card ; f:label "læggen og hælen"@da ; f:figure "muscle-card-calf" ; f:source <https://lex.dk/akillessene> .
+f:muskel-b-knae a f:Card ; f:label "lårbenet og skinne-benet"@da ; f:figure "muscle-card-knee-band" ; f:source <https://lex.dk/ledb%C3%A5nd> .
+f:muskel-b-albue a f:Card ; f:label "overarms-benet og under-armen"@da ; f:figure "muscle-card-elbow-band" ; f:source <https://lex.dk/ledb%C3%A5nd> .
+f:muskel-pap-a a f:Card ; f:label "arm a"@da ; f:figure "muscle-model-a" ; f:source <https://lex.dk/skeletmuskulatur> .
+f:muskel-pap-b a f:Card ; f:label "arm b"@da ; f:figure "muscle-model-b" ; f:source <https://lex.dk/skeletmuskulatur> .
+f:muskel-pap-c a f:Card ; f:label "arm c"@da ; f:figure "muscle-model-c" ; f:source <https://lex.dk/skeletmuskulatur> .
+f:muskel-pap-d a f:Card ; f:label "arm d"@da ; f:figure "muscle-model-d" ; f:source <https://lex.dk/skeletmuskulatur> .
+f:muskel-pap-e a f:Card ; f:label "arm e"@da ; f:figure "muscle-model-e" ; f:source <https://lex.dk/skeletmuskulatur> .

@@ -138,14 +138,6 @@ public sealed class Device(IJSRuntime js)
 
     public ValueTask JumpAsync(string id) => Module.InvokeVoidAsync("jump", id);
 
-    public ValueTask EnableDragAsync<T>(
-        Microsoft.AspNetCore.Components.ElementReference root, DotNetObjectReference<T> listener) where T : class =>
-        Module.InvokeVoidAsync("enableDrag", root, listener);
-
-    public ValueTask EnableDrawAsync<T>(
-        Microsoft.AspNetCore.Components.ElementReference root, DotNetObjectReference<T> listener) where T : class =>
-        Module.InvokeVoidAsync("enableDraw", root, listener);
-
     private IJSObjectReference Module => module ?? throw new InvalidOperationException("The device is not started");
 
     private Task<string?> ReadAsync(string key) => Module.InvokeAsync<string?>("readSetting", key).AsTask();
