@@ -1,0 +1,55 @@
+@* A concept as a stone. The subject gives its colours, the family its shape, and the state its fill and edge. *@
+@if (OnClick.HasDelegate)
+{
+    <button class="f-node label @css" style="@Style" aria-label="@name" aria-pressed="@(IsRinged ? "true" : "false")" @onclick="OnClick">@content</button>
+}
+else if (Href is null)
+{
+    <span class="f-node label @css" style="@Style" role="img" aria-label="@name">@content</span>
+}
+else
+{
+    <a class="f-node label @css" style="@Style" aria-label="@name" href="@Href">@content</a>
+}
+
+@code {
+    private string css = "";
+    private string name = "";
+    private RenderFragment content = null!;
+
+    [Parameter, EditorRequired] public Subject Subject { get; set; } = null!;
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public ConceptState State { get; set; }
+
+    /// <summary>On the drawing board: the concept has no module yet. It can be visited, but not started.</summary>
+    [Parameter] public bool IsUnbuilt { get; set; }
+
+    [Parameter] public bool IsGoal { get; set; }
+
+    /// <summary>Chosen on this screen. Looks like a goal, but is not called one.</summary>
+    [Parameter] public bool IsRinged { get; set; }
+
+    /// <summary>Makes it a link. Without it and without a click, the stone leads nowhere.</summary>
+    [Parameter] public string? Href { get; set; }
+    [Parameter] public EventCallback OnClick { get; set; }
+
+    /// <summary>Its place on a map.</summary>
+    [Parameter] public string? Style { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        (string stateClass, string text) = State switch
+        {
+            _ when IsUnbuilt => ("is-unbuilt", "på tegnebrættet"),
+            ConceptState.Mastered => ("is-mastered", "mestret"),
+            ConceptState.Tried => ("is-mastered", "prøvet"),
+            ConceptState.Known => ("is-known", "kendt"),
+            ConceptState.Open => ("is-open", "åben"),
+            _ => ("is-later", "står på noget nyt"),
+        };
+        css = $"{SubjectTheme.Of(Subject)} {stateClass} {(IsGoal || IsRinged ? "is-goal" : "")}";
+        name = $"{Label}, {text}{(IsGoal ? ", dit mål" : "")}";
+        string icon = IsUnbuilt ? "pencil" : State.IsDone() ? "check" : Subject.Id;
+        content = @<text><Icon Name="@icon" /><span>@Label</span></text>;
+    }
+}

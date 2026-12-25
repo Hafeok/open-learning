@@ -382,15 +382,7 @@ public class ContentTests
     [Fact]
     public void Every_fixed_name_of_a_button_is_in_the_list_of_names()
     {
-        string root = AppContext.BaseDirectory;
-        while (!File.Exists(Path.Combine(root, "Fundament.slnx")))
-        {
-            root = Path.GetDirectoryName(root)!;
-        }
-
-        IEnumerable<string> names = Directory
-            .EnumerateFiles(Path.Combine(root, "src", "Fundament.App"), "*.razor", SearchOption.AllDirectories)
-            .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
+        IEnumerable<string> names = Repository.Components("Fundament.App").Concat(Repository.Components("Fundament.Design"))
             .SelectMany(f => System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(f), "<ActionButton[^>]*? Name=\"(?<name>[^\"@]+)\""))
             .Select(m => m.Groups["name"].Value);
 

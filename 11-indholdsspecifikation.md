@@ -422,7 +422,7 @@ Et modul med ren regning har skabeloner i stedet for opgaver. Barnet vælger sel
 | F5 | Tegningen passer: 24 tænder er 24 tænder, og en mængde, der skal tælles, kan tælles | Læs, og helst et script |
 | F6 | Kan figuren undværes, uden at tanken bliver sværere, så er den for meget | Læs |
 
-Et kort og en tegning ved et ord har `aria-hidden`, fordi navnet står ved siden af, eller fordi tegningen er selve opgaven. Mål og udtryk står i `designsystem/README.md`.
+Et kort og en tegning ved et ord har `aria-hidden`, fordi navnet står ved siden af, eller fordi tegningen er selve opgaven. Mål og udtryk står i [designsystemet](src/Fundament.Design/README.md). Tegn med `tools/figures`, som har farverne, reglerne og de ting, der går igen, så et modul ikke skal have sit eget tegneværktøj.
 
 ## Facit
 
