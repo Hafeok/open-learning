@@ -12,6 +12,7 @@ public sealed class Device(IJSRuntime js)
 {
     private const string IdKey = "fundament.device";
     private const string LastExportKey = "fundament.last-export";
+    private const string SilentKey = "fundament.no-speech";
     private const string ProfilesKey = "fundament.profiles";
 
     private IJSObjectReference? module;
@@ -53,6 +54,12 @@ public sealed class Device(IJSRuntime js)
     public async Task<IReadOnlyList<string>?> ReadProfilesAsync() => (await ReadAsync(ProfilesKey))?.Split(';');
 
     public Task WriteProfilesAsync(IEnumerable<string> profiles) => WriteAsync(ProfilesKey, string.Join(';', profiles));
+
+    /// <summary>The subjects this device fetches no recordings for.</summary>
+    public async Task<IReadOnlyList<string>> ReadSilentSubjectsAsync() =>
+        (await ReadAsync(SilentKey))?.Split(';', StringSplitOptions.RemoveEmptyEntries) ?? [];
+
+    public Task WriteSilentSubjectsAsync(IEnumerable<string> subjects) => WriteAsync(SilentKey, string.Join(';', subjects));
 
     /// <summary>The settings of a profile that have a value, by the name they are kept under.</summary>
     public async Task<Dictionary<string, string>> ReadSettingsAsync(string profile, IEnumerable<string> names)
