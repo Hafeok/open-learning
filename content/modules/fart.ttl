@@ -6,6 +6,16 @@
 #
 # Lyd i luft er cirka 340 meter i sekundet (https://lex.dk/lyd). Lys er 299.792 kilometer i sekundet (https://lex.dk/lysets_hastighed), og Jordens omkreds er cirka 40.000 kilometer, så lyset når 7,5 gange rundt.
 # Jorden kører cirka 30 kilometer i sekundet rundt om Solen (https://lex.dk/Jorden). 100 plus 5 er ikke helt præcist efter relativitetsteorien, men fejlen er langt mindre end noget, man kan måle på et tog.
+#
+# Kilder til de nye trin. De er set som uddrag i en søgning og ikke åbnet:
+# - Geparden: Hetem m.fl. 2013 målte på fire vilde geparder. De stoppede ikke, fordi de blev for varme (https://pmc.ncbi.nlm.nih.gov/articles/PMC3971684). Uddraget fra lex.dk/gepard siger det modsatte. Forsøget er nyere og målt på vilde dyr.
+# - Jordens bevægelse kan ikke mærkes: ændringen er cirka 0,006 m/s2, og Jorden er i frit fald (https://coolcosmos.ipac.caltech.edu/ask/60-Why-don-t-we-feel-Earth-move-).
+# - Hvert skub giver mindre fart tæt på lysets: https://www1.phys.vt.edu/~jhs/faq/sr.html. Trinnene i speed-push er lige store skub i impuls: v/c = n/2 : kvadratroden af (1 + (n/2)^2).
+# - Lys fra partikler med over 0,999 af lysets fart har samme fart: Alväger m.fl. 1964 (https://doi.org/10.1016/0031-9163(64)91095-9).
+# - I vand går lys langsommere og kan overhales (https://www.energy.gov/ne/articles/cherenkov-radiation-explained). Derfor står der i tomt rum. I vand cirka tre fjerdedele: 0,75 gange 300.000 er 225.000.
+# - Et ur i fart går langsommere, set fra en, der ikke følger med: Hafele og Keating 1971 (https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html).
+# - Et speedometer bruger omdrejninger og hjulets omkreds (https://auto.howstuffworks.com/car-driving-safety/safety-regulatory-devices/speedometer.htm).
+# - Ole Rømer 1676. Hans 22 minutter tværs over banen giver cirka 227.000 kilometer i sekundet (https://www.amnh.org/learn-teach/curriculum-collections/cosmic-horizons-book/ole-roemer-speed-of-light).
 
 f:modul-fart a f:Module ;
   f:teaches f:fart ;
@@ -18,21 +28,59 @@ f:modul-fart a f:Module ;
     [ f:figure "speed-sign" ;
       f:text "Du finder farten ved at dele {a:vejen} med {b:tiden}. 20 meter på 5 sekunder er 4 meter for hvert sekund. Man skriver m/s. Stregen betyder: for hver."@da ]
     [ f:figure "speed-kmh" ;
-      f:text "Biler måler man i kilometer i timen. 1 kilometer er 1000 meter. Skiltet siger, at man højst må køre så hurtigt, at man når 50 kilometer på en time."@da ]
+      f:text "Bilers fart måler man i kilometer i timen. Man skriver km/t. 1 kilometer er 1000 meter. Skiltet siger, at man højst må køre så hurtigt, at man når 50 kilometer på en time."@da ]
+    [ f:figure "speed-if-kept" ;
+      f:text "Skal man så køre en hel time? Nej. Farten siger, hvor langt du ville nå, hvis du blev ved. Du kan køre 50 kilometer i timen i bare {a:1 minut}. {b:Resten af vejen} tænker du dig til."@da ]
     [ f:figure "speed-convert" ;
-      f:text "Hvordan passer de to sammen? En time er 3600 sekunder. {a:10 meter i sekundet} bliver til 10 gange 3600, altså 36.000 meter på en time. Det er {b:36 kilometer i timen}. Så 1 m/s er 3,6 km/t."@da ]
+      f:text "Hvordan passer meter i sekundet og kilometer i timen sammen? En time er 3600 sekunder. {a:10 meter i sekundet} bliver til 10 gange 3600, altså 36.000 meter på en time. Det er {b:36 kilometer i timen}."@da ]
     [ f:figure "speed-average" ;
-      f:text "Næsten ingen kører lige hurtigt hele vejen. Deler du hele vejen med hele tiden, får du gennemsnitsfarten. Den tæller også {b:stoppet} ved det røde lys med. Speedometeret viser farten lige nu."@da ]
+      f:text "Næsten ingen kører lige hurtigt hele vejen. Deler du hele vejen med hele tiden, får du gennemsnitsfarten. Den tæller også {b:stoppet} ved trafiklyset med."@da ]
+    [ f:figure "speed-now" ;
+      f:text "Speedometeret viser farten lige nu. Men hvor lang tid er lige nu? Mål, hvor langt bilen når på {a:en time}, på et minut og på {b:et sekund}. Del hver gang vejen med tiden. Når tiden bliver meget kort, kommer du meget tæt på farten lige nu."@da ]
+    [ f:figure "speed-now" ;
+      f:text "Men tiden må ikke blive 0, for man kan ikke dele med 0. Hvordan kommer man så helt i mål? Det har matematikere fundet ud af. Det kræver matematik, som kommer meget senere."@da ]
+    [ f:figure "speed-wheel" ;
+      f:text "Hvordan ved bilen det selv? Den måler, hvor hurtigt noget drejer rundt sammen med hjulene. Den ved også, hvor langt den kommer på {b:én omgang}. Så kan den regne farten ud mange gange i sekundet."@da ]
     [ f:figure "speed-direction" ;
-      f:text "{a:Den ene bil} og {b:den anden bil} har samme fart, men de kører hver sin vej. Når man også siger retningen, kalder man det hastighed. Mellem de to biler bliver der 100 kilometer mere for hver time."@da ]
+      f:text "{a:Den ene bil} og {b:den anden bil} kører begge 50 kilometer i timen, men de kører hver sin vej. Når man også siger retningen, kalder man det hastighed. Mellem de to biler bliver der 100 kilometer mere for hver time."@da ]
     [ f:figure "speed-city-cheetah" ;
       f:text "En {a:gepard} kan løbe cirka 100 kilometer i timen. {b:En bil i byen} må køre 50. Geparden kunne overhale, men den kan kun holde farten i kort tid."@da ]
+    [ f:figure "speed-cheetah-warm" ;
+      f:text "Hvorfor kan geparden kun løbe så hurtigt i kort tid? Længe troede man, at den fik det for varmt. Så målte forskere varmen inde i fire vilde geparder. De var ikke for varme, {a:da de stoppede}. Den rigtige grund kender man ikke helt endnu."@da ]
     [ f:figure "speed-train" ;
-      f:text "Fart er altid i forhold til noget. {a:Barnet} går 5 kilometer i timen inde i toget. {b:Toget} kører 100. For dem i toget går barnet stille og roligt. For dem på perronen suser det forbi med 105."@da ]
+      f:text "Fart er altid i forhold til noget. {a:Barnet} går 5 kilometer i timen fremad i toget. {b:Toget} kører 100. For dem i toget går barnet stille og roligt. For dem på perronen suser det forbi med næsten præcis 105."@da ]
     [ f:figure "speed-earth" ;
       f:text "Lige nu sidder du stille. Og dog suser Jorden rundt om Solen med cirka 30 kilometer hvert sekund, og du er med. Der er ikke noget sted i verden, der står helt stille for alle."@da ]
+    [ f:figure "speed-earth" ;
+      f:text "Hvorfor mærker du det ikke? Du mærker kun, når farten eller retningen ændrer sig hurtigt, som når en bil bremser. {b:Jorden} ændrer retning hele tiden, men meget langsomt. Den er et helt år om at komme rundt. Og huset, luften og du følger med."@da ]
+    [ f:figure "speed-earth" ;
+      f:text "Hvorfor mærker man kun ændringer? Din krop fortsætter af sig selv med den fart, den har. Når bilen bremser, skal selen bremse dig, og det mærker du. Kører bilen jævnt ligeud, er der ikke noget, der skal bremse dig."@da ]
     [ f:figure "speed-light" ;
-      f:text "Er der en grænse? {b:Lyd} når cirka 340 meter på et sekund. {a:Lys} når næsten 300.000 kilometer. Intet kan komme hurtigere frem end lys. Det er prøvet igen og igen, og det har passet hver gang."@da ]
+      f:text "Er der en grænse? {b:Lyd} i luft når cirka 340 meter på et sekund. {a:Lys} når næsten 300.000 kilometer. Intet kan komme hurtigere frem end lys i tomt rum. Det er prøvet igen og igen, og det har passet hver gang."@da ]
+    [ f:figure "speed-light" ;
+      f:text "Hvorfor lige i tomt rum? Vand sinker lyset, så dér når det kun cirka 225.000 kilometer på et sekund. I vand kan bittesmå partikler godt overhale lyset. Men de er stadig langsommere end lys i tomt rum."@da ]
+    [ f:figure "speed-light" ;
+      f:text "Hvorfor er {b:lyden} så meget langsommere? Lyd er luft, der skubber til luft. Skubbet skal gives videre fra sted til sted hele vejen. {a:Lyset} behøver ingen luft. Det kommer frem, selv om der er helt tomt."@da ]
+    [ f:figure "speed-romer" ;
+      f:text "Hvordan måler man lysets fart? Danskeren Ole Rømer brugte en måne ved Jupiter. Den gemmer sig bag Jupiter igen og igen, næsten som et ur. Men når {b:Jorden var langt væk}, kom månen for sent frem."@da ]
+    [ f:figure "speed-romer" ;
+      f:text "Månen var ikke langsom. {b:Lyset skulle rejse længere} for at nå hen til Rømer. I 1676 fortalte han derfor, at lys har en fart. Før troede mange, at det var fremme med det samme."@da ]
+    [ f:figure "speed-romer" ;
+      f:text "Rømer regnede med, at lyset er 22 minutter om at krydse hele Jordens bane. Det rigtige er cirka 17. Derfor bliver farten for lav, når man bruger hans tal. Men tanken var rigtig."@da ]
+    [ f:figure "speed-push" ;
+      f:text "Hvorfor kan intet overhale lyset? Tænk dig, at du skubber til den samme ting igen og igen. De første skub giver {a:meget ekstra fart}. Men tæt på {b:lysets fart} giver hvert skub mindre og mindre. Tingen kommer tættere på, men aldrig helt derop."@da ]
+    [ f:figure "speed-push" ;
+      f:text "Hvorfor kan lyset selv nå derop? Fordi det ikke vejer noget. Alt, der vejer noget, bliver under {b:lysets fart}, lige meget hvor mange skub det får."@da ]
+    [ f:figure "speed-lamp" ;
+      f:text "Hvad nu, hvis {a:barnet} tænder en lygte i toget? Får lyset så togets fart lagt til? Nej, her er lyset anderledes end alt andet. Det har samme fart for dem i toget og for dem på perronen."@da ]
+    [ f:figure "speed-lamp" ;
+      f:text "Hvordan ved man det? Forskere målte lys fra bittesmå partikler, der selv fløj næsten lige så hurtigt som lys. Lyset kom frem med helt sin sædvanlige fart."@da ]
+    [ f:figure "speed-lamp" ;
+      f:text "Så kan man ikke bare lægge farter sammen. Heller ikke 100 og 5. For et tog er fejlen så lille, at ingen kan mærke den. Men tæt på lysets fart er den stor."@da ]
+    [ f:figure "speed-lamp" ;
+      f:text "Hvordan kan alle få samme fart for det samme lys? Fart er vejen delt med tiden. Så må de være uenige om vejen og tiden. Det er de også. Ser du et ur fare forbi, går det lidt langsommere end dit eget."@da ]
+    [ f:figure "speed-push" ;
+      f:text "I 1905 viste Albert Einstein, at det hænger sammen. Når lyset har samme fart for alle, må der være en grænse, som intet, der vejer noget, kan nå. Beregningen kræver matematik, som kommer senere. Men hvorfor lyset har samme fart for alle, kan ingen forklare helt til bunds."@da ]
   ) ;
   f:tasks (
     f:fart-loeb-20
@@ -51,6 +99,8 @@ f:modul-fart a f:Module ;
     f:fart-i-toget
     f:fart-torden
     f:fart-moedes
+    f:fart-seks-minutter
+    f:fart-lygte-rumskib
   ) .
 
 f:fart-loeb-20 a f:NumberTask ; f:exercises f:fart ;
@@ -70,7 +120,7 @@ f:fart-sprint a f:NumberTask ; f:exercises f:fart ;
   f:prompt "En løber løber 100 meter på 10 sekunder. Hvor mange meter i sekundet er det?"@da ;
   f:answer 10 ;
   f:hint "Del 100 med 10."@da ;
-  f:because "100 delt med 10 er 10. Det er næsten så hurtigt, som et menneske kan løbe."@da .
+  f:because "100 delt med 10 er 10. Det er gennemsnitsfarten. De allerhurtigste løbere når over 12 midt i løbet."@da .
 
 f:fart-to-timer-tog a f:NumberTask ; f:exercises f:fart ;
   f:prompt "Et tog kører 120 kilometer i timen. Hvor mange kilometer når det på 2 timer?"@da ;
@@ -86,7 +136,7 @@ f:fart-langsomst-foerst a f:OrderTask ; f:exercises f:fart ;
 
 f:fart-to-bolde a f:NumberTask ; f:exercises f:fart ;
   f:figure "speed-two-balls" ;
-  f:prompt "Boldene er tegnet for hvert sekund. Hvor mange meter i sekundet er B hurtigere end A?"@da ;
+  f:prompt "Boldene er tegnet for hvert sekund. Tallene er meter. Hvor mange meter i sekundet er B hurtigere end A?"@da ;
   f:answer 1 ;
   f:hint "Find først farten for hver bold."@da ;
   f:because "A har farten 2 meter i sekundet, og B har 3. Forskellen er 1."@da .
@@ -128,13 +178,13 @@ f:fart-omregne-20 a f:NumberTask ; f:exercises f:fart ;
   f:because "20 er 2 gange 10, og 2 gange 36 er 72 kilometer i timen."@da .
 
 f:fart-gennemsnit a f:NumberTask ; f:exercises f:fart ;
-  f:prompt "Du cykler 6 kilometer på en halv time. Så holder du pause i en halv time. Så cykler du 6 kilometer på en time. Hvor mange kilometer i timen er gennemsnitsfarten for hele turen, også pausen?"@da ;
+  f:prompt "Du cykler 8 kilometer på en halv time. Så holder du pause i en halv time. Så cykler du 4 kilometer på en time. Hvor mange kilometer i timen er gennemsnitsfarten for hele turen, også pausen?"@da ;
   f:answer 6 ;
   f:hint "Find hele vejen og hele tiden. Del dem så."@da ;
   f:because "Vejen er 12 kilometer, og tiden er 2 timer. 12 delt med 2 er 6 kilometer i timen."@da .
 
 f:fart-i-toget a f:NumberTask ; f:exercises f:fart ;
-  f:prompt "Et tog kører 90 kilometer i timen. En konduktør går 4 kilometer i timen bagud gennem toget. Hvor hurtigt kommer konduktøren frem, set fra perronen?"@da ;
+  f:prompt "Et tog kører 90 kilometer i timen. En konduktør går 4 kilometer i timen bagud gennem toget. Hvor mange kilometer i timen kommer konduktøren frem, set fra perronen?"@da ;
   f:answer 86 ;
   f:hint "Går konduktøren samme vej som toget eller imod?"@da ;
   f:because "Konduktøren går imod togets retning. 90 minus 4 er 86 kilometer i timen."@da .
@@ -142,11 +192,23 @@ f:fart-i-toget a f:NumberTask ; f:exercises f:fart ;
 f:fart-torden a f:NumberTask ; f:exercises f:fart ;
   f:prompt "Lyd når cirka 340 meter på et sekund. Du ser et lyn, og 5 sekunder efter hører du tordenen. Hvor mange meter væk var lynet?"@da ;
   f:answer 1700 ;
-  f:hint "Lyset er her med det samme. Hvor langt når lyden på de 5 sekunder?"@da ;
-  f:because "5 gange 340 er 1700 meter. Lyset nåede frem med det samme."@da .
+  f:hint "Lyset er her næsten med det samme. Hvor langt når lyden på de 5 sekunder?"@da ;
+  f:because "5 gange 340 er 1700 meter. Lyset nåede frem næsten med det samme."@da .
 
 f:fart-moedes a f:NumberTask ; f:exercises f:fart ;
   f:prompt "To cykler starter 60 kilometer fra hinanden og kører mod hinanden. Den ene kører 20 kilometer i timen, den anden 10. Hvor mange timer går der, før de mødes?"@da ;
   f:answer 2 ;
   f:hint "Hvor mange kilometer kommer de tættere på hinanden på en time?"@da ;
   f:because "De kommer 30 kilometer tættere på hver time. 60 delt med 30 er 2 timer."@da .
+
+f:fart-seks-minutter a f:NumberTask ; f:exercises f:fart ;
+  f:prompt "En bil kører lige hurtigt i 6 minutter. Den når 8 kilometer. Hvor mange kilometer i timen er farten?"@da ;
+  f:answer 80 ;
+  f:hint "Bilen behøver ikke køre en hel time. Hvor mange gange går 6 minutter op i en time?"@da ;
+  f:because "Der er 10 gange 6 minutter på en time. Blev bilen ved, ville den nå 10 gange 8 kilometer. Det er 80."@da .
+
+f:fart-lygte-rumskib a f:NumberTask ; f:exercises f:fart ;
+  f:prompt "Regn med, at lys når 300.000 kilometer på et sekund i tomt rum. Et rumskib flyver væk fra Jorden med 100.000 kilometer i sekundet. Det tænder en lygte, der lyser fremad. Hvor mange kilometer når lyset på et sekund, målt fra Jorden?"@da ;
+  f:answer 300000 ;
+  f:hint "Det virker rigtigt at lægge farterne sammen. Hvad skete der med lyset fra lygten i toget?"@da ;
+  f:because "Lyset får ikke rumskibets fart lagt til. Lys i tomt rum har samme fart for alle, også når lygten selv flyver."@da .

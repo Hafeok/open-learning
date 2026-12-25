@@ -1,17 +1,19 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: vinklerne på kortene er tegnet ud fra deres gradtal, og et script har delt dem i spids, ret og stump.
 # Vinklen mellem urets visere er regnet ud af klokkeslættet. Den lille viser flytter sig 30 grader i timen. Trekanternes største vinkel er regnet ud af hjørnerne.
 # At en omgang er 360 grader, og hvorfor, står i Omdrejning, som emnet kræver.
-# Kilden til et faktum står ved det trin, der bruger det. »Læst« er åbnet og læst. »Ikke åbnet« er kun set i en søgning.
 
 f:modul-vinkler a f:Module ;
   f:teaches f:vinkler ;
   f:question "Bliver en vinkel større, når dens ben bliver længere?"@da ;
   f:steps (
-    # Kilde: toppunkt, og hvad en vinkel er: https://lex.dk/vinkel (læst)
     [ f:figure "angle-parts" ;
-      f:text "Tegn to lige streger fra det samme punkt. {a:Åbningen} mellem dem er en vinkel. Stregerne hedder vinkelben, og punktet hedder {b:toppunktet}. I hvert hjørne af en mangekant er der en vinkel."@da ]
+      f:text "Tegn to lige streger fra det samme punkt. {a:Åbningen} mellem dem er en vinkel. Stregerne hedder vinkelben, og punktet hedder {b:toppunktet}. I hvert hjørne af en mangekant er der en vinkel."@da ;
+      f:sources (
+        [ f:claim "En vinkel har to vinkelben, der mødes i et toppunkt."@da ; f:title "vinkel" ; f:url <https://lex.dk/vinkel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "angle-turn" ;
       f:text "Tænk på det ene ben som en viser. Hvor meget skal den dreje for at ramme det andet ben? {a:Det}, den skal dreje, er vinklen. En vinkel er altså ikke en længde. Den er et stykke af en omgang."@da ]
     [ f:figure "angle-long-legs" ;
@@ -20,14 +22,18 @@ f:modul-vinkler a f:Module ;
       f:text "En kvart omgang har sit eget navn: {a:en ret vinkel}. Du finder den i hjørnet på et ark papir, en dør og et vindue. På tegninger viser man den med en lille firkant."@da ]
     [ f:figure "angle-fold" ;
       f:text "Har du ikke noget hjørne at måle med? Fold et iturevet stykke papir. {b:Folden} er lige, altså en halv omgang. Fold så folden midt over, så kanten ligger oven på sig selv. Halvdelen af en halv omgang er {a:en kvart omgang}."@da ]
-    # Kilde: spids og stump: https://lex.dk/vinkel (læst)
     [ f:figure "angle-kinds" ;
-      f:text "Alle andre vinkler sammenligner man med den rette. Er vinklen mindre, hedder den {a:spids}. Er den større, hedder den {b:stump}. Tænk på en blyant: er den spids, er vinklen lille."@da ]
+      f:text "Alle andre vinkler sammenligner man med den rette. Er vinklen mindre, hedder den {a:spids}. Er den større, hedder den {b:stump}. Tænk på en blyant: er den spids, er vinklen lille."@da ;
+      f:sources (
+        [ f:claim "En spids vinkel er mindre end en ret vinkel, og en stump vinkel er større."@da ; f:title "vinkel" ; f:url <https://lex.dk/vinkel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "angle-straight" ;
       f:text "Hvor stor kan en stump vinkel blive? Den må ikke nå {a:en halv omgang}. For så ligger de to ben på én lige linje, og hjørnet er væk. Den vinkel hedder en lige vinkel."@da ]
-    # Kilde: 360, 180 og 90 grader: https://lex.dk/vinkel (læst)
     [ f:figure "angle-degrees" ;
-      f:text "En hel omgang er 360 grader. Så er en ret vinkel 90 grader, og en halv omgang er 180. {a:En spids vinkel} er under 90. {b:En stump vinkel} ligger mellem 90 og 180."@da ]
+      f:text "En hel omgang er 360 grader. Så er en ret vinkel 90 grader, og en halv omgang er 180. {a:En spids vinkel} er under 90. {b:En stump vinkel} ligger mellem 90 og 180."@da ;
+      f:sources (
+        [ f:claim "En hel omgang er 360 grader, og en ret vinkel er 90 grader."@da ; f:title "vinkel" ; f:url <https://lex.dk/vinkel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "angle-hak" ;
       f:text "Kan en vinkel være mere end en halv omgang? Ja. Hvor en figur har et hak ind, er vinklen indeni {b:større end 180 grader}."@da ]
     [ f:figure "angle-hak" ;
@@ -42,18 +48,26 @@ f:modul-vinkler a f:Module ;
       f:text "Hvordan ved du, at {a:siderne} aldrig mødes? Gør dem lange begge veje, og vend tegningen på hovedet. Den ser ens ud. Mødtes de foroven, så mødtes de altså også forneden. Men to lige linjer kan kun krydse ét sted, så de mødes slet ikke."@da ]
     [ f:figure "angle-around" ;
       f:text "Gå rundt om et kvadrat. I hvert hjørne {a:drejer} du en kvart omgang. Når du er tilbage, vender du samme vej som før. Så har du drejet præcis én hel omgang. Derfor passer det med fire rette hjørner."@da ]
-    # Kilde: 75 grader: https://humanfocus.co.uk/blog/ladder-angle-what-is-the-rule-for-safe-ladder-work (ikke åbnet)
     [ f:figure "angle-ladder" ;
-      f:text "En stige skal stå rigtigt. Er den {b:for flad}, kan foden glide væk. Er den for stejl, kan den vælte bagud. Den bedste vinkel med jorden er {a:cirka 75 grader}. Den er spids, men tæt på at være ret."@da ]
-    # Kilde: 4 op og 1 ud: https://humanfocus.co.uk/blog/ladder-angle-what-is-the-rule-for-safe-ladder-work (ikke åbnet). Regnet: det giver 76 grader
+      f:text "En stige skal stå rigtigt. Er den {b:for flad}, kan foden glide væk. Er den for stejl, kan den vælte bagud. Den bedste vinkel med jorden er {a:cirka 75 grader}. Den er spids, men tæt på at være ret."@da ;
+      f:sources (
+        [ f:claim "En stige skal stå ved en vinkel på cirka 75 grader."@da ; f:title "Ladder angle: what is the rule for safe ladder work" ; f:url <https://humanfocus.co.uk/blog/ladder-angle-what-is-the-rule-for-safe-ladder-work> ]
+      ) ]
+    # Regnet: 4 op og 1 ud giver 76 grader.
     [ f:figure "angle-ladder" ;
-      f:text "Hvorfor netop 75? Det er et sted midt imellem de to farer. Du kan finde {a:vinklen} uden at måle den. Når stigen 4 meter op ad muren, skal foden stå 1 meter ude."@da ]
+      f:text "Hvorfor netop 75? Det er et sted midt imellem de to farer. Du kan finde {a:vinklen} uden at måle den. Når stigen 4 meter op ad muren, skal foden stå 1 meter ude."@da ;
+      f:sources (
+        [ f:claim "Tommelfingerreglen for en stige er 4 op for hver 1 ud."@da ; f:title "Ladder angle: what is the rule for safe ladder work" ; f:url <https://humanfocus.co.uk/blog/ladder-angle-what-is-the-rule-for-safe-ladder-work> ]
+      ) ]
     [ f:figure "angle-pizza" ;
       f:text "Del en pizza mellem flere, og hvert stykke får en mindre vinkel. {a:4 stykker} giver rette vinkler. {b:8 stykker} giver halvt så store. En større pizza har de samme vinkler, men der er meget mere at spise."@da ]
-    # Kilde: hældningen er 3,97 grader: https://da.wikipedia.org/wiki/Det_sk%C3%A6ve_t%C3%A5rn_i_Pisa (læst)
-    # Kilde: tårnet er 55 m højt: https://lex.dk/Pisa (læst). Regnet: så er toppen knap 4 m ude
+    # Regnet: så er toppen knap 4 m ude.
     [ f:figure "angle-pisa" ;
-      f:text "Små vinkler kan betyde meget. Det skæve tårn i Pisa hælder kun {a:cirka 4 grader}. Det er næsten ingenting på en tegning. Men tårnet er højt, så toppen er flere meter ude til siden. Vinklen er lille, men benene er lange."@da ]
+      f:text "Små vinkler kan betyde meget. Det skæve tårn i Pisa hælder kun {a:cirka 4 grader}. Det er næsten ingenting på en tegning. Men tårnet er højt, så toppen er flere meter ude til siden. Vinklen er lille, men benene er lange."@da ;
+      f:sources (
+        [ f:claim "Det skæve tårn i Pisa hælder 3,97 grader."@da ; f:title "Det skæve tårn i Pisa" ; f:url <https://da.wikipedia.org/wiki/Det_sk%C3%A6ve_t%C3%A5rn_i_Pisa> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Tårnet i Pisa er 55 meter højt."@da ; f:title "Pisa" ; f:url <https://lex.dk/Pisa> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:vinkler-sorter

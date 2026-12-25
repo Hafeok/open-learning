@@ -2,12 +2,14 @@
 
 # Kilder:
 # Regnet: 1920 gange 1080 er 2.073.600 punkter. 2 ganget med sig selv 8 gange er 256. 5 plus 3 gange 10 er 35. En skærm med 1920 gange 1080 punkter og 60 billeder i sekundet er almindelig: https://en.wikipedia.org/wiki/1080p
-# Tre punkter ligger altid i samme plan, og derfor tegner computeren med trekanter: https://en.wikipedia.org/wiki/Polygon_mesh (ikke åbnet)
-# Rammen om en trekant: https://en.wikipedia.org/wiki/Rasterisation (ikke åbnet)
 
 f:droem-spiludvikler a f:Dream ; f:label "Spiludvikler"@da ; f:order 7 ; f:figure "dream-games" ;
   f:question "Hvordan ved computeren, at figuren har ramt en mur?"@da ;
   f:text "En spiludvikler bygger verdener, som andre kan gå ind i. Computeren kender hverken mure eller helte. Den kender kun tal. Så alt skal laves om til tal og regler: hvor ting er, hvor hurtigt de bevæger sig, og hvad der sker, når to ting er på samme sted. Bagefter prøver man spillet igen og igen, til det både virker og er sjovt."@da ;
+  f:sources (
+    [ f:claim "Figurer på skærmen er bygget af trekanter, fordi tre punkter altid ligger i samme plan."@da ; f:title "Polygon mesh" ; f:url <https://en.wikipedia.org/wiki/Polygon_mesh> ]
+    [ f:claim "Computeren finder ud af, hvilke felter en trekant dækker, før den farver dem."@da ; f:title "Rasterisation" ; f:url <https://en.wikipedia.org/wiki/Rasterisation> ]
+  ) ;
   f:parts (
     [ f:label "Billedet"@da ; f:uses (
       [ f:concept f:gange ; f:text "En almindelig skærm har 1920 punkter på langs og 1080 på højkant. Hvor mange er det i alt? Mere end 2 millioner. Ingen tæller dem. Man ganger."@da ]
@@ -15,6 +17,7 @@ f:droem-spiludvikler a f:Dream ; f:label "Spiludvikler"@da ; f:order 7 ; f:figur
       [ f:concept f:spejling ; f:text "Man tegner kun figuren, når den går til højre. Til venstre spejler computeren den. Men står der et bogstav på trøjen, bliver det forkert, så det skal man tænke på."@da ]
       [ f:concept f:plane-figurer ; f:text "En drage på skærmen er lavet af tusindvis af trekanter. Hvorfor lige trekanter? Tre hjørner ligger altid på en flad flade. Med fire hjørner kan fladen være bøjet, og så ved computeren ikke, hvordan den skal tegnes."@da ]
       [ f:concept f:skaeve-figurer ; f:text "Hvilke felter skal computeren farve, når en skæv trekant dækker en del af skærmen? Den lægger en lige ramme om og prøver kun felterne inden i den. Hvor mange prøver er spildt? Rammens areal minus trekantens."@da ]
+      [ f:concept f:regne-negative-tal ; f:text "En bold har farten 5 mod højre. Så rammer den en mur. Computeren ganger farten med minus 1, og nu er den minus 5: samme fart, men mod venstre. Rammer den muren på den anden side, bliver den 5 igen. Ét gangestykke, og bolden hopper frem og tilbage."@da ]
       [ f:concept f:lys-og-skygge ; f:text "En figur uden skygge ser ud, som om den svæver. Computeren regner ud, hvor lyset kommer fra, og lægger skyggen på den anden side. Først da tror øjet på det."@da ]
       [ f:concept f:tid ; f:text "Et spil viser ofte 60 billeder på ét sekund. Så har computeren kun en lille brøkdel af et sekund til at regne det næste. Når den det ikke, hakker spillet."@da ]
     ) ]
@@ -22,6 +25,9 @@ f:droem-spiludvikler a f:Dream ; f:label "Spiludvikler"@da ; f:order 7 ; f:figur
       [ f:concept f:betingelse ; f:text "Hvis figuren rører en mønt, så forsvinder mønten. Hvis den ikke har flere liv, så er spillet slut. Et spil er tusindvis af små »hvis, så«."@da ]
       [ f:concept f:loekke ; f:text "Spillet gør det samme igen og igen: læs knapperne, flyt alt, tegn billedet. Den løkke kører, til man slukker. Går den i stå, fryser hele verden."@da ]
       [ f:concept f:ubekendte ; f:text "Hvor hurtigt skal figuren hoppe for lige netop at nå op på hylden? Man kender hylden og tyngden, men ikke farten. Det ukendte tal finder man, i stedet for at prøve sig frem."@da ]
+      [ f:concept f:formler ; f:text "Hvor meget liv mister fjenden, når du rammer? Det bestemmer en formel, for eksempel din styrke gange 2 minus fjendens skjold. Skifter du 2-tallet ud med 3, bliver hele spillet nemmere."@da ]
+      [ f:concept f:moenstre ; f:text "Fjenden hopper, hopper og skyder. Så begynder den forfra. Første gang bliver man ramt. Når man har set mønstret, ved man, hvornår man skal dukke sig. Er mønstret for nemt, bliver spillet kedeligt."@da ]
+      [ f:concept f:taltricks ; f:text "En troldmand i spillet siger: tænk på et tal, læg 3 til, og gang med 2. Til sidst gætter han dit tal, og han skal ramme hver gang. Man kan ikke prøve alle tal. Så skriver man n og regner efter."@da ]
       [ f:concept f:plus-og-gange ; f:text "5 point, plus 3 mønter gange 10. Er det 35 eller 80? Spilleren opdager det med det samme, hvis computeren og reglerne ikke er enige."@da ]
       [ f:concept f:rest ; f:text "Figuren løber rundt på en bane med 12 felter. Den står på felt 0 og går 15 frem. Hvor ender den? Computeren deler med 12 og beholder kun resten: felt 3. Så løber den aldrig ud over kanten."@da ]
       [ f:concept f:variabel-i-kode ; f:text "Computeren skal huske, hvor mange liv der er tilbage. Det gør den i en kasse med et navn på. Hver gang noget sker, bliver tallet i kassen skiftet ud."@da ]

@@ -1,10 +1,10 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kobling: Samle former, Areal med tern, Parallelle og vinkelrette linjer, Dele og Minus.
 # Kontrol af facit: alle arealer er regnet ud af hjørnernes koordinater med et script (snørebåndsformlen), altså på en anden måde end den, modulet lærer fra sig.
 # Hvilke arealer der findes, er fundet ved at prøve alle trin op til 5.
 # At det skæve kvadrat er summen af to kvadrater, er Pythagoras, som har sit eget emne senere. Her vises det ved at flytte fire trekanter i den samme ramme.
-# Kilden til et faktum står ved det trin, der bruger det. »Læst« er åbnet og læst. »Ikke åbnet« er kun set i en søgning.
 
 f:modul-skaeve-figurer a f:Module ;
   f:teaches f:skaeve-figurer ;
@@ -28,9 +28,11 @@ f:modul-skaeve-figurer a f:Module ;
       f:text "Derfor kan rammen klare næsten alt. {a:Trekanten} her har ingen rette vinkler og ingen side langs ternene. Rammen er 16. {b:De tre trekanter} udenom er 4, 2 og 4. Der er 6 tilbage."@da ]
     [ f:figure "skew-split" ;
       f:text "Ligger et af {a:trekantens} hjørner inde i rammen, er ét stykke udenom ikke en trekant. Så deler du det bare. {b:Stykkerne} er 8, 1, 2 og 3, og det er 14. Rammen er 16, så der er 2 tilbage."@da ]
-    # Kilde: en trekant flyttes fra den ene ende til den anden: https://lex.dk/areal (læst)
     [ f:figure "skew-para" ;
-      f:text "Andre gange er det nemmere at klippe og flytte, som i et tangram. Klip {a:en trekant} af parallelogrammet, og sæt den på i den anden ende. Nu er det et rektangel. Der er ikke forsvundet noget, så arealet er 4 gange 3."@da ]
+      f:text "Andre gange er det nemmere at klippe og flytte, som i et tangram. Klip {a:en trekant} af parallelogrammet, og sæt den på i den anden ende. Nu er det et rektangel. Der er ikke forsvundet noget, så arealet er 4 gange 3."@da ;
+      f:sources (
+        [ f:claim "Et parallelogram bliver til et rektangel, når en trekant flyttes fra den ene ende til den anden."@da ; f:title "areal" ; f:url <https://lex.dk/areal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "skew-books" ;
       f:text "Det passer, uanset hvor skævt det er. Skub en stak kort skæv, og {a:kortene} er stadig de samme. Men højden skal måles vinkelret op og ikke langs den skrå side. Den skrå side bliver længere, når du skubber. Det gør højden ikke."@da ]
     [ f:figure "skew-list" ;
@@ -41,12 +43,16 @@ f:modul-skaeve-figurer a f:Module ;
       f:text "Ligger kvadratet lige, er det ene trin 0. {a:4} er altså 4 plus 0. Men {b:3, 6 og 7} kan ikke laves af to kvadrattal, heller ikke med 0. Derfor findes de kvadrater ikke."@da ]
     [ f:figure "skew-proof" ;
       f:text "Hvorfor passer det altid? Tag den samme ramme og de samme {a:fire trekanter}. Skub dem sammen til to rektangler. Nu er der {b:to lige kvadrater} tilbage i stedet for ét skævt. Rammen og trekanterne er de samme, så resten er lige stor."@da ]
-    # Kilde: beviset med billeder, og at sætningen er kendt før Pythagoras: https://da.wikipedia.org/wiki/Pythagoras%27_l%C3%A6res%C3%A6tning (læst)
     [ f:figure "skew-proof" ;
-      f:text "Det virker for alle trin, for {a:trekanterne} kan altid skubbes sammen sådan. Reglen er over 2000 år gammel og hedder Pythagoras. Den har sit eget emne, når du har lært lidt mere."@da ]
-    # Kilde: https://en.wikipedia.org/wiki/Pick%27s_theorem (ikke åbnet)
+      f:text "Det virker for alle trin, for {a:trekanterne} kan altid skubbes sammen sådan. Reglen er over 2000 år gammel og hedder Pythagoras. Den har sit eget emne, når du har lært lidt mere."@da ;
+      f:sources (
+        [ f:claim "Sætningen om de tre kvadrater kan bevises med billeder, og den var kendt før Pythagoras."@da ; f:title "Den pythagoræiske læresætning" ; f:url <https://da.wikipedia.org/wiki/Pythagoras%27_l%C3%A6res%C3%A6tning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "skew-pick" ;
-      f:text "Er der ingen huller, findes der en genvej. Tæl prikkerne {a:indeni}, læg halvdelen af dem {b:på kanten} til, og træk 1 fra. 6 plus 5 minus 1 er 10. Georg Pick fandt den i 1899. Prøv den på figurerne her."@da ]
+      f:text "Er der ingen huller, findes der en genvej. Tæl prikkerne {a:indeni}, læg halvdelen af dem {b:på kanten} til, og træk 1 fra. 6 plus 5 minus 1 er 10. Georg Pick fandt den i 1899. Prøv den på figurerne her."@da ;
+      f:sources (
+        [ f:claim "Georg Pick beskrev reglen om prikkerne i 1899."@da ; f:title "Pick's theorem" ; f:url <https://en.wikipedia.org/wiki/Pick%27s_theorem> ]
+      ) ]
     [ f:figure "skew-pick" ;
       f:text "Hvorfor halvdelen, og hvorfor minus 1? {a:En prik indeni} har figuren hele vejen rundt om sig og tæller 1. {b:På kanten} er figuren kun på den ene side, og prikken tæller en halv."@da ]
     [ f:figure "skew-pick" ;

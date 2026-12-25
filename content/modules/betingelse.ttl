@@ -1,0 +1,178 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Konceptet kræver Rækkefølgen betyder noget og Ind og ud. Gentagelser kommer senere (f:loekke). Derfor står der gør dette 8 gange i almindelige ord.
+# Og, eller og ikke får deres eget koncept (f:sande-udsagn). Her står kun ordet og, som man bruger det til daglig.
+#
+# Kontrol af facit: et særskilt script kører reglen på gitteret og viser hvert skridt. Reglerne for tal er kørt med tallene i opgaven, også dem på grænsen.
+# Kortene med katten er Wasons opgave: https://en.wikipedia.org/wiki/Wason_selection_task. Alle fire kort er prøvet med begge slags bagsider.
+#
+# Hvis a, så b betyder ikke hvis b, så a: https://en.wikipedia.org/wiki/Affirming_the_consequent
+# To grænser, så varmen ikke tænder og slukker hele tiden: https://en.wikipedia.org/wiki/Hysteresis
+
+f:modul-betingelse a f:Module ;
+  f:teaches f:betingelse ;
+  f:question "Hvordan kan et program vælge, når det ikke kan tænke?"@da ;
+  f:steps (
+    [ f:figure "if-fork" ;
+      f:text "Du går mod døren. {a:Regner det}, tager du støvler på. {b:Regner det ikke}, tager du sko på. Vejen deler sig, og du går kun den ene. Bagefter samles vejene igen."@da ]
+    [ f:figure "if-words" ;
+      f:text "Et program siger det med to ord: hvis og så. Efter hvis står {a:betingelsen}. Den er enten sand eller falsk, aldrig midt imellem. Efter så står {b:handlingen}. Den sker kun, når betingelsen er sand."@da ]
+    [ f:figure "if-words" ;
+      f:text "Hvordan kan programmet vide, om det regner? Det får det ind fra en føler. Føleren giver et tal eller et signal, og programmet sammenligner. Det tænker ikke. Du har tænkt på forhånd, og programmet følger det."@da ]
+    [ f:figure "if-tip" ;
+      f:text "Hvordan kan en ting sammenligne uden at tænke? Husk Herons automat. I den ene ende hænger proppen og holder imod. Er mønten tung nok, går vippen. Er den for let, sker der ingenting. Så er det vægten, der vælger."@da ]
+    [ f:figure "if-tip" ;
+      f:text "Inde i en computer er der ingen vipper. Dér er det små kontakter, der er åbne eller lukkede. Men tanken er den samme. Nogen har bygget dem, så det, der kommer ind, afgør, hvad der sker."@da ]
+    [ f:figure "if-words" ;
+      f:text "Er støvregn så regn? Det må du bestemme, før programmet kører. Du vælger en grænse, fx mere end 5 dråber på føleren. Så er svaret altid sandt eller falsk. Verden er ikke altid så skarp, men betingelsen er."@da ]
+    [ f:figure "if-else" ;
+      f:text "Hvad skal der ske, når betingelsen er falsk? Det skriver man efter {b:ellers}. Står der intet ellers, gør programmet ingenting og går videre til næste linje."@da ]
+    [ f:figure "if-robot" ;
+      f:text "Nu kan robotten klare sig selv. {a:Hvis en sten er foran, så drej til højre.} {b:Ellers gå 1 frem.} Før skulle du kende alle sten på forhånd. Nu virker det samme program på mange baner."@da ]
+    [ f:figure "if-stuck" ;
+      f:text "Kan den så klare alt? Nej. Reglen siger intet om kanten, så dér kører den ud. Er der sten på alle fire sider, drejer den rundt for evigt. Hver ny slags problem kræver en ny regel."@da ]
+    [ f:figure "if-once" ;
+      f:text "Hvornår kigger programmet? Kun når det når til linjen. {a:Det kigger, og der er tørvejr.} {b:Begynder det at regne} et øjeblik efter, ved programmet det ikke. Derfor må det spørge igen og igen."@da ]
+    [ f:figure "if-first-wins" ;
+      f:text "Regler kan hænge sammen med ellers. Så går man oppefra og tager den første, der passer. Er det 25 grader, passer nummer 1, og så kigger man ikke på resten. Derfor skal den regel, der passer på færrest, stå øverst."@da ]
+    [ f:figure "if-first-wins" ;
+      f:text "Står reglerne hver for sig uden ellers, bliver de alle prøvet. Så kan to af dem ske lige efter hinanden. Læg derfor mærke til, om der står ellers imellem."@da ]
+    [ f:figure "if-edge" ;
+      f:text "Pas på grænsen. {a:Over 20} er ikke det samme som {b:20 eller mere}. Forskellen er kun ét tal: 20 selv. Mange fejl i programmer ligger lige dér. Prøv altid tallet på grænsen."@da ]
+    [ f:figure "if-back" ;
+      f:text "Hvis det regner, bliver græsset vådt. Græsset er vådt. Har det så regnet? Ikke sikkert. Det kan være en vandslange. En hvis-regel går kun den ene vej, og den må ikke bare vendes om."@da ]
+    [ f:figure "if-back" ;
+      f:text "Men én ting kan du regne ud baglæns. Er græsset helt tørt, så har det ikke lige regnet. For havde det regnet, var græsset vådt. Falsk i enden betyder falsk i begyndelsen."@da ]
+    [ f:figure "if-nested" ;
+      f:text "Man kan sætte et spørgsmål inden i et andet. {a:Regner det?} Og bagefter: {b:Er det koldt?} To spørgsmål giver fire ender. Hver ende har sin egen handling."@da ]
+    [ f:figure "if-two-limits" ;
+      f:text "En varmeovn har to grænser. {a:Under 18 tænder den. Over 22 slukker den.} Imellem gør den ingenting og bliver, som den er. "@da ]
+    [ f:figure "if-two-limits" ;
+      f:text "Hvorfor ikke bare én grænse? Er den 20, slukker ovnen ved 20. Lidt efter er der 19, og så tænder den igen. Den ville tænde og slukke hele tiden og blive slidt."@da ]
+    [ f:figure "if-many" ;
+      f:text "Ét spørgsmål er dumt. Mange er noget andet. For hvert spørgsmål kan der blive dobbelt så mange veje. Et stort spil har tusindvis af hvis og så. Udefra ligner det, at spillet tænker."@da ]
+    [ f:figure "if-many" ;
+      f:text "Nogle opgaver er for svære at skrive som regler. Hvordan ser en kat ud? Så lader man maskinen øve sig på millioner af billeder. Når den gætter forkert, bliver nogle tal inde i den ændret lidt. Til sidst gætter den for det meste rigtigt. Men tallene ligner ikke en regel, et menneske kan læse."@da ]
+    [ f:figure "if-else" ;
+      f:text "Prøv selv! Aftal en regel med en anden: Hvis jeg klapper, så hop. Ellers stå stille. Lav så én regel mere. Hvad sker der, når to regler passer på samme tid?"@da ]
+  ) ;
+  f:tasks (
+    f:betingelse-tael-ettaller
+    f:betingelse-lampen-ved-doeren
+    f:betingelse-find-graensen
+    f:betingelse-elevatoren
+    f:betingelse-robot-og-sten
+    f:betingelse-doer-med-kode
+    f:betingelse-moent-og-ild
+    f:betingelse-forkert-orden
+    f:betingelse-hvem-gjorde-det-vaadt
+    f:betingelse-hvor-mange-ender
+    f:betingelse-ovn-med-to-graenser
+    f:betingelse-robot-paa-ny-bane
+    f:betingelse-hvilke-kort-vendes
+  ) .
+
+f:betingelse-tael-ettaller a f:NumberTask ; f:exercises f:betingelse ;
+  f:prompt "En maskine har reglen: Er tallet over 10, så skriv 1. Ellers skriv 0. Den får tallene 4, 15, 10, 12 og 7. Hvor mange gange skriver den 1?"@da ;
+  f:answer 2 ;
+  f:hint "Er 10 over 10?"@da ;
+  f:because "Kun 15 og 12 er over 10. Tallet 10 er på grænsen og er ikke over."@da .
+
+f:betingelse-lampen-ved-doeren a f:SortTask ; f:exercises f:betingelse ;
+  f:prompt "Lampen har reglen: Hvis det er mørkt, og noget bevæger sig, så tænd. Ellers sluk. Hvad gør lampen?"@da ;
+  f:groups (
+    [ f:label "Tænder"@da ; f:cards ( f:lampe-kat f:lampe-person ) ]
+    [ f:label "Er slukket"@da ; f:cards ( f:lampe-stol f:lampe-dag-person f:lampe-dag-kat ) ]
+  ) ;
+  f:hint "Begge dele skal være sande på samme tid. Tjek dem hver for sig."@da ;
+  f:because "Om dagen er det ikke mørkt, og stolen bevæger sig ikke. Så er én af delene falsk, og lampen er slukket."@da .
+
+f:betingelse-find-graensen a f:NumberTask ; f:exercises f:betingelse ;
+  f:prompt "En ovn har reglen: Er der under et bestemt tal grader, så varm. Tallet er helt. Den varmer ved 15, 18 og 20 grader. Den varmer ikke ved 21, 22 og 25 grader. Hvad er tallet?"@da ;
+  f:answer 21 ;
+  f:hint "20 grader er under tallet. Er 21 grader?"@da ;
+  f:because "20 er under 21, så dér varmer den. 21 er ikke under 21. Intet andet helt tal passer på alle seks målinger."@da .
+
+f:betingelse-elevatoren a f:NumberTask ; f:exercises f:betingelse ;
+  f:prompt "En elevator har reglen: Er der mere end 8 personer, så bip, og bliv stående. Hvor mange personer kan højst køre med, uden at den bipper?"@da ;
+  f:answer 8 ;
+  f:hint "Prøv tallet på grænsen. Er 8 mere end 8?"@da ;
+  f:because "8 er ikke mere end 8, så den kører. Ved 9 bipper den."@da .
+
+f:betingelse-robot-og-sten a f:NumberTask ; f:exercises f:betingelse ;
+  f:figure "if-task-one" ;
+  f:prompt "Robotten bruger reglen 8 gange. Hvilket felt står den på til sidst?"@da ;
+  f:answer 14 ;
+  f:hint "Skriv op for hver gang: gik den, eller drejede den?"@da ;
+  f:because "11, 6, drej, 7, 8, 9, drej, 14. Et drej tæller også som en gang."@da .
+
+f:betingelse-doer-med-kode a f:OrderTask ; f:exercises f:betingelse ;
+  f:prompt "Skriv programmet til en dør med kode. Læg linjerne i rækkefølge."@da ;
+  f:order ( "vent på, at nogen skriver en kode"@da "sammenlign koden med den rigtige"@da "hvis den passer, så lås op"@da "vent 5 sekunder"@da "lås døren igen"@da ) ;
+  f:hint "Hvad skal programmet have ind, før det kan sammenligne?"@da ;
+  f:because "Koden går ind, betingelsen bliver prøvet, og døren er det, der kommer ud. Glemmer man den sidste linje, står døren åben for alle."@da .
+
+f:betingelse-moent-og-ild a f:NumberTask ; f:exercises f:betingelse ;
+  f:prompt "Et spil har to regler, og begge bliver prøvet hver gang. Hvis figuren rører en mønt, så læg 1 til pointene. Hvis den rører ild, så sæt pointene til 0. Figuren rører: mønt, mønt, ild, mønt, mønt, mønt. Hvor mange point har den?"@da ;
+  f:answer 3 ;
+  f:hint "Hvad sker der med de første to point?"@da ;
+  f:because "2 point bliver til 0 ved ilden. Så kommer der 3 nye. Rækkefølgen betyder noget, også når der er regler."@da .
+
+f:betingelse-forkert-orden a f:NumberTask ; f:exercises f:betingelse ;
+  f:figure "if-task-order" ;
+  f:prompt "Reglerne hænger sammen med ellers. Man tager den første, der passer. Det er 25 grader. Hvilket nummer bliver brugt?"@da ;
+  f:answer 1 ;
+  f:hint "Begynd øverst. Er 25 over 10?"@da ;
+  f:because "25 er også over 10, så nummer 1 vinder. Nummer 2 bliver aldrig brugt til noget. De to regler skulle bytte plads."@da .
+
+f:betingelse-hvem-gjorde-det-vaadt a f:SortTask ; f:exercises f:betingelse ;
+  f:prompt "Reglen er: Hvis det regner, bliver græsset vådt. Græsset er vådt. Hvad kan have gjort det?"@da ;
+  f:groups (
+    [ f:label "Kan have gjort det"@da ; f:cards ( f:vaad-regn f:vaad-slange f:vaad-dug ) ]
+    [ f:label "Kan ikke have gjort det"@da ; f:cards ( f:vaad-lygte f:vaad-sten ) ]
+  ) ;
+  f:hint "Siger reglen, at kun regn kan gøre græsset vådt?"@da ;
+  f:because "Reglen siger, hvad regn gør. Den siger ikke, at intet andet kan gøre det samme."@da .
+
+f:betingelse-hvor-mange-ender a f:NumberTask ; f:exercises f:betingelse ;
+  f:prompt "Et program stiller tre spørgsmål efter hinanden. Hvert har svaret ja eller nej, og hvert svar giver sin egen vej. Hvor mange forskellige veje er der gennem programmet?"@da ;
+  f:answer 8 ;
+  f:hint "Med ét spørgsmål er der 2 veje. Hvad sker der med hver af dem ved det næste spørgsmål?"@da ;
+  f:because "2, 4, 8. Hver vej deler sig i to ved hvert spørgsmål. Skal programmet prøves helt, skal alle 8 prøves."@da .
+
+f:betingelse-ovn-med-to-graenser a f:NumberTask ; f:exercises f:betingelse ;
+  f:prompt "En ovn er slukket fra starten. Under 18 grader tænder den. Over 22 slukker den. Ellers gør den ingenting. Den måler 21, 19, 17, 19, 21, 23 og 21. Ved hvor mange af målingerne er den tændt bagefter?"@da ;
+  f:answer 3 ;
+  f:hint "Ved 19 gør den ingenting. Er den så tændt eller slukket? Det kommer an på, hvad der skete før."@da ;
+  f:because "Den tænder ved 17 og bliver ved at være tændt ved 19 og 21. Ved 23 slukker den. Det samme tal, 21, giver altså to forskellige svar."@da .
+
+f:betingelse-robot-paa-ny-bane a f:NumberTask ; f:exercises f:betingelse ;
+  f:figure "if-task-two" ;
+  f:prompt "Det er den samme regel, men en anden bane. Robotten bruger reglen 10 gange. Hvilket felt står den på?"@da ;
+  f:answer 19 ;
+  f:hint "Skriv hver gang op. Husk, at næsen peger et nyt sted, når den har drejet."@da ;
+  f:because "19, 18, drej, 13, 8, drej, 9, drej, 14, 19. Programmet er ikke lavet om. Det er kun stenene, der ligger et nyt sted."@da .
+
+f:betingelse-hvilke-kort-vendes a f:SortTask ; f:exercises f:betingelse ;
+  f:prompt "Hvert kort har et dyr på den ene side og en form på den anden. Nogen siger: Hvis der er en kat på den ene side, så er der en cirkel på den anden. Hvilke kort skal du vende for at vide, om det passer på de fire kort?"@da ;
+  f:groups (
+    [ f:label "Skal vendes"@da ; f:cards ( f:vend-kat f:vend-firkant ) ]
+    [ f:label "Kan blive liggende"@da ; f:cards ( f:vend-hund f:vend-cirkel ) ]
+  ) ;
+  f:hint "Hvad kunne du finde på bagsiden, som ville bryde reglen? Prøv det for hvert kort."@da ;
+  f:because "Bag katten skal der være en cirkel. Bag firkanten må der ikke være en kat. Bag cirklen må der gerne være en hund, for reglen siger ikke, at kun katte har cirkler."@da .
+
+f:lampe-kat a f:Card ; f:label "en kat går forbi om natten"@da ; f:figure "if-c-night-cat" ; f:source <https://en.wikipedia.org/wiki/Conditional_(computer_programming)> .
+f:lampe-person a f:Card ; f:label "en person går forbi om natten"@da ; f:figure "if-c-night-person" ; f:source <https://en.wikipedia.org/wiki/Conditional_(computer_programming)> .
+f:lampe-stol a f:Card ; f:label "en stol står der om natten"@da ; f:figure "if-c-night-chair" ; f:source <https://en.wikipedia.org/wiki/Conditional_(computer_programming)> .
+f:lampe-dag-person a f:Card ; f:label "en person går forbi om dagen"@da ; f:figure "if-c-day-person" ; f:source <https://en.wikipedia.org/wiki/Conditional_(computer_programming)> .
+f:lampe-dag-kat a f:Card ; f:label "en kat går forbi om dagen"@da ; f:figure "if-c-day-cat" ; f:source <https://en.wikipedia.org/wiki/Conditional_(computer_programming)> .
+f:vaad-regn a f:Card ; f:label "regn"@da ; f:figure "thing-rain" ; f:source <https://en.wikipedia.org/wiki/Affirming_the_consequent> .
+f:vaad-slange a f:Card ; f:label "en vandslange"@da ; f:figure "if-c-hose" ; f:source <https://en.wikipedia.org/wiki/Affirming_the_consequent> .
+f:vaad-dug a f:Card ; f:label "dug"@da ; f:figure "thing-dew" ; f:source <https://en.wikipedia.org/wiki/Affirming_the_consequent> .
+f:vaad-lygte a f:Card ; f:label "en lommelygte"@da ; f:figure "light-torch" ; f:source <https://en.wikipedia.org/wiki/Affirming_the_consequent> .
+f:vaad-sten a f:Card ; f:label "en tør sten"@da ; f:figure "thing-stone" ; f:source <https://en.wikipedia.org/wiki/Affirming_the_consequent> .
+f:vend-kat a f:Card ; f:label "kat"@da ; f:figure "if-c-cat" ; f:source <https://en.wikipedia.org/wiki/Wason_selection_task> .
+f:vend-firkant a f:Card ; f:label "firkant"@da ; f:figure "if-c-square" ; f:source <https://en.wikipedia.org/wiki/Wason_selection_task> .
+f:vend-hund a f:Card ; f:label "hund"@da ; f:figure "if-c-dog" ; f:source <https://en.wikipedia.org/wiki/Wason_selection_task> .
+f:vend-cirkel a f:Card ; f:label "cirkel"@da ; f:figure "if-c-circle" ; f:source <https://en.wikipedia.org/wiki/Wason_selection_task> .

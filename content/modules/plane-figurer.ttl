@@ -1,38 +1,48 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: sider er talt i de punkter, figurerne er tegnet af. Kvadrat og rektangel er regnet efter med hjørnernes koordinater.
 # Trekanterne, kvadraterne og diagonalerne er talt af et særskilt script, der prøver alle muligheder.
 # Emnet kræver Tælle, for figurerne kendes på antallet af sider.
-# Kilden til et faktum står ved det trin, der bruger det. »Læst« er åbnet og læst. »Ikke åbnet« er kun set i en søgning.
 
 f:modul-plane-figurer a f:Module ;
   f:teaches f:plane-figurer ;
   f:question "Hvorfor findes der ingen figur med kun to lige sider?"@da ;
   f:steps (
-    # Kilde: en polygon er en lukket kurve af linjestykker: https://lex.dk/polygon (læst)
     [ f:figure "plane-closed" ;
-      f:text "Tegn en streg på et stykke papir. Kommer den {a:tilbage til sin start}, har du lavet en figur. Stregen må ikke krydse sig selv. Figuren er lukket, så der er noget indeni og noget udenfor. En plan figur ligger fladt som på papiret."@da ]
+      f:text "Tegn en streg på et stykke papir. Kommer den {a:tilbage til sin start}, har du lavet en figur. Stregen må ikke krydse sig selv. Figuren er lukket, så der er noget indeni og noget udenfor. En plan figur ligger fladt som på papiret."@da ;
+      f:sources (
+        [ f:claim "En mangekant er en lukket figur af lige linjestykker."@da ; f:title "polygon" ; f:url <https://lex.dk/polygon> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "plane-side-corner" ;
       f:text "En lige kant hedder {a:en side}. Dér, hvor to sider mødes, er der {b:et hjørne}. Denne figur har 4 sider og 4 hjørner. Derfor hedder den en firkant."@da ]
     [ f:figure "plane-triangles" ;
       f:text "Her er fire {a:trekanter}. De ligner ikke hinanden, men de har alle 3 sider. Det er antallet, der tæller. Det betyder ikke noget, hvor stor figuren er, eller hvordan den vender."@da ]
-    # Kilde: en polygon med n kanter har også n hjørner: https://lex.dk/polygon (læst)
     [ f:figure "plane-walk" ;
-      f:text "Har en figur med kun lige sider altid lige mange sider og hjørner? Gå rundt langs kanten og se. Når {a:en side} slutter, kommer der {b:ét hjørne}, og så begynder den næste side. De skiftes hele vejen rundt. Derfor er der lige mange."@da ]
+      f:text "Har en figur med kun lige sider altid lige mange sider og hjørner? Gå rundt langs kanten og se. Når {a:en side} slutter, kommer der {b:ét hjørne}, og så begynder den næste side. De skiftes hele vejen rundt. Derfor er der lige mange."@da ;
+      f:sources (
+        [ f:claim "En mangekant har lige så mange hjørner som kanter."@da ; f:title "polygon" ; f:url <https://lex.dk/polygon> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "plane-two-sides" ;
       f:text "Kan man nøjes med to sider? Begynd i {b:et hjørne}, og tegn {a:to lige streger}. De kommer længere og længere fra hinanden. En lige streg drejer aldrig, så de mødes ikke igen. Der skal en tredje streg til, og derfor er trekanten den mindste."@da ]
-    # Kilde: længdecirklerne er storcirkler: https://lex.dk/storcirkel (læst)
-    # Kilde: storcirkler svarer til rette linjer, og to skærer altid hinanden: https://lex.dk/sf%C3%A6risk_geometri (læst)
     [ f:figure "plane-globe" ;
-      f:text "På en kugle er det anderledes. Gå lige ud fra Nordpolen ad to veje, og drej aldrig til siden. Vejene mødes igen ved {b:Sydpolen}. Her findes der altså {a:en figur med to sider}. Den ligner skallen på et stykke appelsin."@da ]
+      f:text "På en kugle er det anderledes. Gå lige ud fra Nordpolen ad to veje, og drej aldrig til siden. Vejene mødes igen ved {b:Sydpolen}. Her findes der altså {a:en figur med to sider}. Den ligner skallen på et stykke appelsin."@da ;
+      f:sources (
+        [ f:claim "Længdecirklerne på Jorden er storcirkler."@da ; f:title "storcirkel" ; f:url <https://lex.dk/storcirkel> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "På en kugle svarer storcirkler til rette linjer, og to storcirkler skærer altid hinanden."@da ; f:title "sfærisk geometri" ; f:url <https://lex.dk/sf%C3%A6risk_geometri> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "plane-turned" ;
       f:text "Drej et {a:kvadrat}, så det står på et hjørne. Er det stadig et kvadrat? Ja. Siderne og hjørnerne er de samme som før. Det er kun dig, der ser det fra en anden side."@da ]
-    # Kilde: alle fire vinkler er rette: https://lex.dk/rektangel (læst)
     [ f:figure "plane-square-rect" ;
-      f:text "Nogle firkanter har fire hjørner som på et ark papir. De hedder {b:rektangler}. Er alle fire sider også lige lange, hedder figuren {a:et kvadrat}."@da ]
-    # Kilde: et kvadrat er et specialtilfælde af et rektangel: https://lex.dk/kvadrat (læst)
+      f:text "Nogle firkanter har fire hjørner som på et ark papir. De hedder {b:rektangler}. Er alle fire sider også lige lange, hedder figuren {a:et kvadrat}."@da ;
+      f:sources (
+        [ f:claim "Alle fire vinkler i et rektangel er rette."@da ; f:title "rektangel" ; f:url <https://lex.dk/rektangel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "plane-family" ;
-      f:text "Et kvadrat er også et rektangel. {b:Rektanglets} regel siger kun noget om hjørnerne. Den regel følger {a:kvadratet} også. Alle kvadrater er rektangler, men ikke omvendt. Alle hunde er jo også dyr, men ikke alle dyr er hunde."@da ]
+      f:text "Et kvadrat er også et rektangel. {b:Rektanglets} regel siger kun noget om hjørnerne. Den regel følger {a:kvadratet} også. Alle kvadrater er rektangler, men ikke omvendt. Alle hunde er jo også dyr, men ikke alle dyr er hunde."@da ;
+      f:sources (
+        [ f:claim "Et kvadrat er en særlig slags rektangel."@da ; f:title "kvadrat" ; f:url <https://lex.dk/kvadrat> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "plane-circle" ;
       f:text "{a:En cirkel} har ingen lige sider og ingen hjørner. Den har en anden regel. Alle steder på kanten er {b:lige langt fra midten}. Prøv med et søm, en snor og en blyant. Så kommer cirklen af sig selv."@da ]
     [ f:figure "plane-rounder" ;
@@ -47,9 +57,11 @@ f:modul-plane-figurer a f:Module ;
       f:text "Saml pinde med snor i hjørnerne. {b:Firkanten} kan trykkes skæv, og siderne er stadig lige lange. {a:Trekanten} giver sig ikke. Tre bestemte pinde kan nemlig kun blive til én trekant. Derfor er den stiv."@da ]
     [ f:figure "plane-one-tri" ;
       f:text "Hvorfor kun én? Læg den ene pind på bordet. De to andre svinger i hver sin ende, så spidserne tegner {a:to} {b:cirkler}. De mødes kun ét sted over pinden og ét sted under. Trekanten under er den samme, bare vendt om."@da ]
-    # Kilde: stængerne danner oftest en række trekanter: https://lex.dk/gitterkonstruktion (læst)
     [ f:figure "plane-crane" ;
-      f:text "Kig efter {a:trekanter} i kraner, broer og tage. Bygger man en firkant, sætter man tit en skrå pind i. Så er der to trekanter, og nu holder den sin form."@da ]
+      f:text "Kig efter {a:trekanter} i kraner, broer og tage. Bygger man en firkant, sætter man tit en skrå pind i. Så er der to trekanter, og nu holder den sin form."@da ;
+      f:sources (
+        [ f:claim "Stængerne i en gitterkonstruktion danner som regel trekanter."@da ; f:title "gitterkonstruktion" ; f:url <https://lex.dk/gitterkonstruktion> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "plane-lid" ;
       f:text "Hvorfor er dæksler i vejen tit runde? Dækslet er lidt større end hullet, så det hviler på kanten. Et firkantet kan alligevel falde i. Hullet er nemlig bredere {b:fra hjørne til hjørne} end {a:langs siden}. En cirkel er lige bred på alle leder, altså altid for bred til hullet."@da ]
   ) ;
