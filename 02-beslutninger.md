@@ -80,6 +80,8 @@
 | 37 | GitHub bygger siden, når alle tests er grønne, og serveren henter den færdige | Serveren skal ikke have .NET, det samme virker på arm64 og x64, og en fejl på `main` når ikke børnene |
 | 58 | Tidspunktet for mestring regnes ud af svarene og er ikke en event. Forældresiden viser datoen | Efter en import kan de 5 svar komme fra to enheder, og så har ingen af dem set det ske. Det virker også for det, der allerede er mestret |
 | 59 | Dyr, tal/figur og talstørrelse er events. Navn og alder er stadig indstillinger på enheden | Det nyeste valg gælder, også efter en import. Det, der er skrevet i loggen, bliver i dens historik, og derfor holdes navn og alder ude |
+| 72 | Et svar med belæg gives ved at pege på de linjer i en tekst, der viser det. Viser flere linjer det, skal barnet finde dem alle. Linjerne kan læses højt, undtagen når opgaven er at læse selv | Hvad en tekst betyder, kan en maskine ikke afgøre, men den kan se, om linjen er den rigtige. Med mindst 6 linjer kan svaret ikke let gættes |
+| 73 | Det samme forsøg må gøres igen og tæller hver gang mod de 5 (præciserer 29). App'en gemmer kun, at forsøget er færdigt, ikke det, barnet lavede. Et emne uden facit har kun opgaver af formen `TryTask` | Historie nummer to er lige så meget arbejde som den første. Barnet laver det på papir, med stemmen eller med kroppen, og så skal loggen ikke gemme private tekster. Blandede et emne begge slags, kunne barnet ikke se, hvad der tæller |
 
 ### Kontrol af opgaver
 
