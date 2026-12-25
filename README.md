@@ -81,6 +81,7 @@ Der går ingen pil fra enheden til værten. App'en har ingen kode, der sender sv
 
 ### Det skal du selv passe på
 
+- **Et link til en kilde går ud på nettet.** Modulerne viser, hvor deres fakta kommer fra. Åbner du en kilde, ser den side et almindeligt besøg, men ikke, hvor du kom fra. App'en henter aldrig selv noget derfra.
 - **Værten kan se, at nogen henter app'en.** Sådan er det med alle hjemmesider: den ser IP-adressen, men ikke navn, alder eller svar. Ligger app'en på dit eget netværk, er værten din egen.
 - **Data er ikke krypteret eller låst.** Den, der kan bruge browseren på enheden, kan også se profilerne.
 - **Sletter du browserens data for siden, er fremskridtet væk.** Sådan sletter du alt med vilje. Vil du beholde det, så gem en backup under *Forældre*.
