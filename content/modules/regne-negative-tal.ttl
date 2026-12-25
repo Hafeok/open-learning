@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: hvert stykke er regnet efter med et særskilt script. I opgaver med et ukendt tal er alle hele tal fra minus 1000 til 1000 prøvet, og præcis ét passer.
 # Et stykke med to minusser efter hinanden bliver altid sagt med ord, så det kan læses højt.
@@ -30,7 +31,11 @@ f:modul-regne-negative-tal a f:Module ;
     [ f:figure "negc-proof" ;
       f:text "Kunne man bare vedtage noget andet? Nej, ikke hvis reglerne fra før skal holde. En af dem er, at du må dele et gangestykke op. 4 gange 13 er 4 gange 10 plus 4 gange 3."@da ]
     [ f:figure "negc-proof" ;
-      f:text "3 plus minus 3 er 0, så minus 4 gange det hele er 0. Del det op. Minus 4 gange 3 er {a:minus 12}. Minus 4 gange minus 3 er {b:den anden del}. Tilsammen skal de give 0, så den må være 12."@da ]
+      f:text "3 plus minus 3 er 0, så minus 4 gange det hele er 0. Del det op. Minus 4 gange 3 er {a:minus 12}. Minus 4 gange minus 3 er {b:den anden del}. Tilsammen skal de give 0, så den må være 12."@da ;
+      f:sources (
+        [ f:claim "Minus gange minus må give plus, hvis de regneregler, man har i forvejen, skal holde."@da ;
+          f:title "negativt tal (Lex)" ; f:url <https://lex.dk/negativt_tal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "negc-film" ;
       f:text "Et badekar taber 4 liter i minuttet, altså minus 4. {b:Om 3 minutter} er der 12 liter mindre. {a:For 3 minutter siden} er minus 3 minutter. Da var der 12 liter mere. Minus 3 gange minus 4 er 12."@da ]
     [ f:figure "negc-turn" ;
