@@ -8,7 +8,8 @@
         <SplitWordAnswer Task="split" Initial="@Initial" Disabled="IsAnswered" AnswerChanged="AnswerChanged" />
         break;
     case NumberTask:
-        <NumberAnswer HasMinus="HasMinus" Initial="@Initial" Disabled="IsAnswered" AnswerChanged="AnswerChanged" Submitted="Submitted" />
+        <NumberAnswer HasMinus="@(Module?.HasNegativeAnswers == true)" HasComma="@(Module?.HasDecimalAnswers == true)" HasBar="@(Module?.HasFractionAnswers == true)"
+                      Initial="@Initial" Disabled="IsAnswered" AnswerChanged="AnswerChanged" Submitted="Submitted" />
         break;
     case GridTask:
         <GridAnswer Initial="@Initial" Disabled="IsAnswered" AnswerChanged="AnswerChanged" />
@@ -45,8 +46,8 @@
 @code {
     [Parameter, EditorRequired] public LearningTask Task { get; set; } = null!;
 
-    /// <summary>The module has an answer below zero, so the pad has a minus.</summary>
-    [Parameter] public bool HasMinus { get; set; }
+    /// <summary>The module of the task. Its answers decide which keys the pad has, so a key never gives one answer away.</summary>
+    [Parameter] public Module? Module { get; set; }
 
     /// <summary>An answer the child gave before, to be put right.</summary>
     [Parameter] public string? Initial { get; set; }

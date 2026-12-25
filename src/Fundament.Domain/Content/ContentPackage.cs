@@ -71,6 +71,7 @@ public sealed class ContentPackage
         graph.List(module, "steps")
             .Select(s => new ExplanationStep(graph.Text(s, "figure"), graph.RequiredText(s, "text"))
             {
+                Sources = ReadSources(graph, s),
                 Mirror = graph.List(s, "cells").Count > 0 ? ReadMirror(graph, s) : null,
                 KaleidoscopeAngle = graph.Text(s, "degrees") is { } degrees ? Number(degrees) : null,
                 WordSheet = graph.Text(s, "word") is { } word ? new WordSheet(word, graph.Text(s, "sheet") == "clear") : null,
@@ -80,6 +81,7 @@ public sealed class ContentPackage
     {
         Templates = graph.List(module, "templates").Select(t => ReadTemplate(graph, t)).ToList(),
         Sizes = graph.List(module, "sizes").Select(s => Number(s.Value())).ToList(),
+        Sources = ReadSources(graph, module),
     };
 
     private static Dream ReadDream(RdfGraph graph, RdfTerm dream) => new(
@@ -96,7 +98,18 @@ public sealed class ContentPackage
                     .Select(u => new DreamUse(
                         graph.Objects(u, "concept").First().LocalName()!, graph.RequiredText(u, "text")))
                     .ToList()))
-            .ToList());
+            .ToList())
+    {
+        Sources = ReadSources(graph, dream),
+    };
+
+    private static List<Source> ReadSources(RdfGraph graph, RdfTerm subject) => graph.List(subject, "sources")
+        .Select(s => new Source(
+            graph.RequiredText(s, "claim"),
+            graph.RequiredText(s, "title"),
+            graph.RequiredText(s, "url"),
+            graph.Text(s, "read") is { } read ? DateOnly.Parse(read, CultureInfo.InvariantCulture) : null))
+        .ToList();
 
     private static CalculationTemplate ReadTemplate(RdfGraph graph, RdfTerm template) => new(
         template.LocalName()!,
@@ -115,6 +128,9 @@ public sealed class ContentPackage
 
     private static int Number(string text) => int.Parse(text, CultureInfo.InvariantCulture);
 
+    private static Numeral ReadNumeral(string text) =>
+        Numeral.Parse(text) ?? throw new FormatException($"\"{text}\" is not a number");
+
     private static LearningTask ReadTask(RdfGraph graph, RdfTerm task)
     {
         string id = task.LocalName()!;
@@ -132,12 +148,14 @@ public sealed class ContentPackage
             "SplitWordTask" => new SplitWordTask(
                 id, concept, prompt, hint, because, graph.RequiredText(task, "word"), Texts("parts")),
             "NumberTask" => new NumberTask(
-                id, concept, prompt, hint, because, Number(graph.RequiredText(task, "answer")), graph.Text(task, "build")),
+                id, concept, prompt, hint, because, Written("answer"), graph.Text(task, "build"))
+            {
+                IsExact = graph.Text(task, "exact") == "true",
+            },
             "GridTask" => new GridTask(id, concept, prompt, hint, because, Number(graph.RequiredText(task, "cells"))),
             "LineTask" => new LineTask(
-                id, concept, prompt, hint, because, Number(graph.RequiredText(task, "answer")),
-                Number(graph.RequiredText(task, "from")), Number(graph.RequiredText(task, "to")),
-                Number(graph.RequiredText(task, "step")), Texts("marks").Select(Number).ToList()),
+                id, concept, prompt, hint, because, Written("answer"), Written("from"), Written("to"), Written("step"),
+                Texts("marks").Select(ReadNumeral).ToList()),
             "OrderTask" => new OrderTask(id, concept, prompt, hint, because, Texts("order")),
             "GearTask" => new GearTask(id, concept, prompt, hint, because, Texts("teeth").Select(Number).ToList()),
             "MirrorTask" => new MirrorTask(id, concept, prompt, hint, because, ReadMirror(graph, task)),
@@ -163,7 +181,9 @@ public sealed class ContentPackage
                 id, concept, prompt, hint, because, graph.RequiredText(task, "text"), graph.RequiredText(task, "mark")),
             _ => throw new FormatException($"Unknown task type {type}"),
         };
-        return read with { Figure = graph.Text(task, "figure") };
+        return read with { Figure = graph.Text(task, "figure"), Sources = ReadSources(graph, task) };
+
+        Numeral Written(string localName) => ReadNumeral(graph.RequiredText(task, localName));
 
         List<string> Texts(string localName) => graph.List(task, localName).Select(t => t.Value()).ToList();
 
@@ -174,7 +194,10 @@ public sealed class ContentPackage
             graph.RequiredText(group, "label"),
             graph.List(group, "cards")
                 .Select(c => new PictureCard(
-                    c.LocalName()!, graph.RequiredText(c, "label"), graph.RequiredText(c, "figure")))
+                    c.LocalName()!, graph.RequiredText(c, "label"), graph.RequiredText(c, "figure"))
+                {
+                    Source = graph.Text(c, "source"),
+                })
                 .ToList());
     }
 }
