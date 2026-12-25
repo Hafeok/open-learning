@@ -8,12 +8,12 @@ using Fundament.Domain.Tree;
 namespace Fundament.Domain.Content;
 
 /// <param name="Figures">The published figures, as name and file. They may not be on the device yet.</param>
-/// <param name="Speech">The recordings that are published, as path and hash. They may not be on the device yet.</param>
+/// <param name="Speech">The published recordings, as path and file. They may not be on the device yet.</param>
 public sealed record LoadedContent(
     string Version,
     ContentPackage Package,
     IReadOnlyDictionary<string, ManifestFile> Figures,
-    IReadOnlyDictionary<string, string> Speech)
+    IReadOnlyDictionary<string, ManifestFile> Speech)
 {
     /// <summary>The animals, or null when the content has no tree.</summary>
     public AnimalTree? Tree { get; init; }
@@ -26,11 +26,26 @@ public sealed record LoadedContent(
 
     /// <summary>The files with the many species, as path and hash. Like the recordings, they come after the rest.</summary>
     public IReadOnlyDictionary<string, string> Species { get; init; } = new Dictionary<string, string>();
+
+    /// <summary>
+    /// The recordings that only the modules of these subjects use. The questions are not among them: they are on the
+    /// cards, so a child who cannot read yet can still hear what there is to choose from.
+    /// </summary>
+    public IReadOnlyList<ManifestFile> SpeechOnlyIn(IReadOnlySet<string> subjects)
+    {
+        HashSet<string> names = [.. Package.RecordingsIn(s => subjects.Contains(s.Id))];
+        names.ExceptWith(Package.RecordingsIn(s => !subjects.Contains(s.Id)));
+        names.ExceptWith(Package.QuestionRecordings);
+        return [.. names.Select(Content.Speech.PathOfName).Where(Speech.ContainsKey).Select(path => Speech[path])];
+    }
 }
 
 /// <summary>One published file and the hash of what is in it.</summary>
 public sealed record ManifestFile(string Path, string Sha256)
 {
+    /// <summary>How many bytes it takes up. 0 when the manifest does not tell.</summary>
+    public long Size { get; init; }
+
     [JsonIgnore]
     public bool IsSpeech => Path.StartsWith(Speech.Folder, StringComparison.Ordinal);
 
@@ -66,6 +81,8 @@ public interface IContentCache
 
     Task WriteSpeechAsync(string sha256, byte[] recording);
 
+    Task RemoveAsync(IReadOnlyCollection<string> sha256);
+
     Task KeepOnlyAsync(IReadOnlyCollection<string> sha256);
 }
 
@@ -84,7 +101,16 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
     // The browser fetches about this many from one host at a time anyway.
     private const int AtOnce = 6;
 
+    // What is being fetched now, so a subject that is chosen meanwhile does not make two fetch the same.
+    private readonly HashSet<string> underway = [];
+
     private string? current;
+
+    /// <summary>
+    /// Hashes of the recordings an adult chose not to have here. They are not fetched. The choice never follows what a
+    /// child opens, because the host would see it in what is fetched.
+    /// </summary>
+    public IReadOnlySet<string> Unwanted { get; set; } = new HashSet<string>();
 
     /// <summary>The version on this device, or null when there is none that can be used.</summary>
     public async Task<LoadedContent?> OpenCachedAsync()
@@ -184,26 +210,39 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
         ManifestFile[] rest =
         [
             .. content.Figures.Values,
-            .. content.Speech.Select(f => new ManifestFile(f.Key, f.Value)),
+            .. content.Speech.Values,
             .. content.Species.Select(f => new ManifestFile(f.Key, f.Value)),
         ];
         HashSet<string> missing = [.. await cache.FindMissingAsync([.. rest.Select(f => f.Sha256)])];
-        foreach (ManifestFile[] some in rest.Where(f => missing.Contains(f.Sha256)).DistinctBy(f => f.Sha256).Chunk(AtOnce))
+        foreach (ManifestFile[] some in rest.Where(f => missing.Contains(f.Sha256)).DistinctBy(f => f.Sha256).Where(f => !Unwanted.Contains(f.Sha256)).Chunk(AtOnce))
         {
             await Task.WhenAll(some.Select(KeepAsync));
         }
 
         async Task KeepAsync(ManifestFile file)
         {
-            byte[] bytes = await source.ReadFileAsync(file.Path);
-            if (HashOf(bytes) != file.Sha256)
+            if (!underway.Add(file.Sha256))
             {
                 return;
             }
 
-            await (file.IsSpeech ? cache.WriteSpeechAsync(file.Sha256, bytes) : cache.WriteFileAsync(file.Sha256, Encoding.UTF8.GetString(bytes)));
+            try
+            {
+                byte[] bytes = await source.ReadFileAsync(file.Path);
+                if (HashOf(bytes) == file.Sha256 && !Unwanted.Contains(file.Sha256))
+                {
+                    await (file.IsSpeech ? cache.WriteSpeechAsync(file.Sha256, bytes) : cache.WriteFileAsync(file.Sha256, Encoding.UTF8.GetString(bytes)));
+                }
+            }
+            finally
+            {
+                underway.Remove(file.Sha256);
+            }
         }
     }
+
+    /// <summary>Removes the recordings that are unwanted now.</summary>
+    public Task RemoveUnwantedAsync() => cache.RemoveAsync(Unwanted);
 
     /// <summary>Reads a figure from the device, or from the source when it is not there yet. Null when the content has no such figure.</summary>
     public async Task<string?> ReadFigureAsync(LoadedContent content, string figure) =>
@@ -266,7 +305,7 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
                     files.Where(f => f.File.Path.EndsWith(".ttl", StringComparison.Ordinal) && !later.Contains(f.File.Sha256)).Select(f => f.Text),
                     index.Modules.Select(m => (m, m.Files.Select(f => byHash[f])))),
                 manifest.Files.Where(f => f.IsFigure).ToDictionary(f => Path.GetFileNameWithoutExtension(f.Path)),
-                manifest.Files.Where(f => f.IsSpeech).ToDictionary(f => f.Path, f => f.Sha256))
+                manifest.Files.Where(f => f.IsSpeech).ToDictionary(f => f.Path))
             {
                 Tree = AnimalTree.Read(byPath),
                 Elements = SubstanceTable.Read(byPath),

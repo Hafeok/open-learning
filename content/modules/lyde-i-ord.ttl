@@ -1,11 +1,12 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: lydene er talt i udtalen af hvert ord og sammenholdt med den danske lydskrift i
 # espeak-ng (Ubuntu-pakken espeak-ng, espeak-ng -v da --ipa). Begge giver samme antal i alle 12 ord.
 # Stød og længde er ikke egne lyde. Ng er én lyd, og h i hjul er stumt.
 # Ordet står ikke i opgaven, for så kunne man tælle bogstaver. Vinket siger, hvad tegningen viser.
 #
-# Telt, fisk og lampe: 4, 4 og 5 lyde i espeak-ng. Hun og hund adskilles af stød: https://lex.dk/st%C3%B8d_-_sprogvidenskabeligt_begreb
+# Telt, fisk og lampe: 4, 4 og 5 lyde i espeak-ng. Hun og hund adskilles af stød.
 
 f:modul-lyde-i-ord a f:Module ;
   f:teaches f:lyde-i-ord ;
@@ -26,7 +27,11 @@ f:modul-lyde-i-ord a f:Module ;
     [ f:figure "sound-beats" ;
       f:text "Lyde er ikke det samme som klap. Sig {a:banan}, og klap til. Der er to klap, for ordet har to vokallyde. Men der er fem lyde i det. Sko har kun ét klap, men tre lyde."@da ]
     [ f:figure "sound-stop" ;
-      f:text "Dansk har noget, som kun få andre sprog har. Sig hun, og sig så hund. De har de samme tre lyde. Men i hund laver du et lille {a:stop} i halsen. Det hedder stød. Udlændinge synes, det er meget svært."@da ]
+      f:text "Dansk har noget særligt. Sig hun, og sig så hund. De har de samme tre lyde. Men i hund laver du et lille {a:stop} i halsen. Det hedder stød. Det er svært for voksne, der skal lære dansk."@da ;
+      f:sources (
+        [ f:claim "Stødet er særligt for dansk, og det er svært for voksne, der skal lære sproget."@da ; f:title "Stød" ; f:url <https://lex.dk/stød_-_sprogvidenskabeligt_begreb> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Stødet skiller hund fra hun."@da ; f:title "Prosodi" ; f:url <https://lex.dk/prosodi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "block-for-each-sound" ;
       f:text "Hvorfor skal man øve det? Når du taler, flyder alt sammen. Der er ingen huller mellem lydene. Dit øre har aldrig haft brug for at skille dem ad. Det får man først brug for, når man vil læse og skrive."@da ]
   ) ;
