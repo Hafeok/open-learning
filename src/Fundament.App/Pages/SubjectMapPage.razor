@@ -98,7 +98,7 @@ else if (HasProfile)
 
         // Opens where there is something to do.
         HashSet<string> toDo = [.. State.ToDo()];
-        ready = [.. concepts.Select(c => c.Id).Where(c => State.ModuleFor(c) is not null && State.Progress.State(c) == ConceptState.Open)];
+        ready = [.. concepts.Select(c => c.Id).Where(c => State.HasModule(c) && State.Progress.State(c) == ConceptState.Open)];
         List<Concept> choices = concepts.FindAll(c => OpensOn is null || c.Strand?.Id == OpensOn);
         Concept start = choices.Find(c => toDo.Contains(c.Id)) ?? choices.FirstOrDefault() ?? concepts[0];
         here = (start.Stage, start.Strand);
@@ -108,7 +108,7 @@ else if (HasProfile)
     {
         ConceptState.Mastered or ConceptState.Tried => "is-mastered",
         ConceptState.Known => "is-known",
-        _ when State.ModuleFor(concept) is null => "is-unbuilt",
+        _ when !State.HasModule(concept) => "is-unbuilt",
         ConceptState.Open => "is-open",
         _ => "is-later",
     };
