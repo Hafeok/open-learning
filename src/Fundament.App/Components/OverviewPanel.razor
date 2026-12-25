@@ -86,7 +86,7 @@
     {
         <p class="f-measure2">Smelte- og kogepunkterne i det periodiske system er fra CRC Handbook of Chemistry and Physics.</p>
     }
-    <p>Indhold: @State.ContentVersion, med @State.Package.Modules.Count af @State.Package.Graph.Concepts.Count koncepter klar til at øve. @(State.ContentCheck switch
+    <p>Indhold: @State.ContentVersion, med @State.Package.Summaries.Count() af @State.Package.Graph.Concepts.Count koncepter klar til at øve. @(State.ContentCheck switch
     {
         ContentCheck.UpToDate => "Det er det nyeste.",
         ContentCheck.Ready => "Nyt indhold er hentet og bruges fra næste skærm.",
@@ -113,7 +113,11 @@
 
     [Parameter] public EventCallback Renamed { get; set; }
 
-    protected override void OnInitialized() => State.ContentChecked += StateHasChanged;
+    protected override void OnInitialized()
+    {
+        State.ContentChecked += StateHasChanged;
+        Device.VoiceFound += StateHasChanged;
+    }
 
     protected override void OnParametersSet()
     {
@@ -163,5 +167,9 @@
         OnParametersSet();
     }
 
-    public void Dispose() => State.ContentChecked -= StateHasChanged;
+    public void Dispose()
+    {
+        State.ContentChecked -= StateHasChanged;
+        Device.VoiceFound -= StateHasChanged;
+    }
 }
