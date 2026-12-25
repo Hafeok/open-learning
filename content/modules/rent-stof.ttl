@@ -1,0 +1,136 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Konceptet kræver Skille blandinger ad og Alt består af små partikler. Atomer kommer senere. Her er de bare mindre dele af en partikel.
+#
+# Kontrol af facit: partiklerne er talt i svg-filerne af et særskilt script, og tallene er regnet efter. Sorteringer er fakta med kilde på kortet.
+# - Karat er 24-dele guld: https://en.wikipedia.org/wiki/Fineness
+# - Silicium til chips: 1 fremmed ud af 1 milliard: https://arxiv.org/pdf/2509.18768 og https://en.wikipedia.org/wiki/Monocrystalline_silicon
+# - 1 ud af 3200 vandpartikler har et tungere brintatom: https://en.wikipedia.org/wiki/Semiheavy_water
+# - Rene stoffer smelter ved én temperatur, blandinger som regel over et stykke: https://en.wikipedia.org/wiki/Melting_point. Undtagelsen med særlige blandinger, der
+#   smelter på én gang: https://en.wikipedia.org/wiki/Eutectic_system
+
+f:modul-rent-stof a f:Module ;
+  f:teaches f:rent-stof ;
+  f:question "Er vandet fra en kilde i bjergene rent?"@da ;
+  f:steps (
+    [ f:figure "pure-bottle" ;
+      f:text "På flasken står der, at vandet er rent. Det betyder, at man trygt kan drikke det. Men i kildevand er der opløst kalk, salte og lidt luft. Så for en kemiker er det en blanding. I kemi betyder rent noget andet."@da ]
+    [ f:figure "pure-same" ;
+      f:text "Et {b:rent stof} har kun én slags partikler. I rent vand er hver eneste partikel vand. I en blanding er der mindst to slags."@da ]
+    [ f:figure "pure-ice-water" ;
+      f:text "Er isvand en blanding? Du kan se to ting. Men {b:is} og {b:vand} er de samme partikler. De sidder bare fast ét sted og glider rundt et andet. Så is i rent vand er ét rent stof i to former."@da ]
+    [ f:figure "pure-compound" ;
+      f:text "En partikel kan selv være bygget af mindre dele. {b:Vandets partikel} har tre. Er vand så en blanding? Nej. Alle partiklerne er bygget ens, og delene sidder fast på hinanden. I en blanding kan du ændre, hvor meget der er af hvert. Det kan du ikke her."@da ]
+    [ f:figure "pure-melt" ;
+      f:text "Du kan ikke se partiklerne. Så hvordan ved man, om noget er rent? Smelt det, og hold øje med temperaturen. Et {b:rent stof} smelter ved én bestemt temperatur. {a:En blanding} bliver tit blød lidt efter lidt, ligesom chokolade."@da ]
+    [ f:figure "pure-why-melt" ;
+      f:text "Hvorfor er det sådan? I {b:et rent stof} holder alle partikler lige hårdt fast i hinanden. Så de slipper ved samme temperatur. I {a:en blanding} holder nogle hårdt og andre løst. De løse slipper først. Der findes enkelte blandinger, der snyder og smelter på én gang."@da ]
+    [ f:figure "salt-road" ;
+      f:text "{a:Fremmede partikler} er også i vejen, når vand skal fryse. Rent vand fryser ved 0 grader. Saltvand skal være koldere. Så hvis dit vand først fryser under nul, ved du, at der er noget i det."@da ]
+    [ f:figure "pure-again" ;
+      f:text "Hvordan laver man noget rent? Man skiller det ad igen og igen. For hver gang er der færre fremmede partikler. Men der er så mange partikler i selv en dråbe, at man aldrig får dem alle sammen ud. Helt rent findes næsten kun som en idé."@da ]
+    [ f:figure "pure-gold" ;
+      f:text "Derfor siger man, hvor rent noget er. Guld måler man i karat. 24 karat er rent guld. I 18 karat er {a:18 dele} ud af 24 guld. Resten er andre metaller. Rent guld er så blødt, at en ring let bliver bøjet. Derfor er de fleste ringe blandinger."@da ]
+    [ f:figure "pure-chip" ;
+      f:text "Det reneste, mennesker laver, er stoffet i computerchips. Det hedder silicium. Højst cirka 1 ud af 1 milliard partikler må være {a:fremmed}. En enkelt fremmed kan ændre, hvordan strømmen løber. Så putter man lige præcis de fremmede i, man vil have."@da ]
+    [ f:figure "pure-healthy" ;
+      f:text "Rent er ikke det samme som sundt. En {b:ren gift} er også et rent stof. Og en blanding er ikke beskidt. Luften, du ånder, er en blanding, og det er {a:saft} også. Helt rent vand smager næsten af ingenting. Det, du kan smage i vand, er det opløste."@da ]
+    [ f:figure "pure-heavy" ;
+      f:text "Er partiklerne i rent vand så helt ens? Næsten. Cirka 1 ud af 3000 er en lille smule tungere, fordi en af dens dele er det. Den opfører sig næsten som de andre. Derfor tæller kemikere den stadig som vand."@da ]
+  ) ;
+  f:tasks (
+    f:rent-stof-hvilke-er-rene
+    f:rent-stof-i-virkeligheden
+    f:rent-stof-hvor-mange-slags
+    f:rent-stof-fjern-de-fremmede
+    f:rent-stof-is-vand-damp
+    f:rent-stof-karat
+    f:rent-stof-hvordan-smelter-det
+    f:rent-stof-renest
+    f:rent-stof-destilleret
+    f:rent-stof-hvornaar-fryser-det
+  ) .
+
+f:rent-stof-hvilke-er-rene a f:SortTask ; f:exercises f:rent-stof ;
+  f:prompt "Her er 5 bokse med partikler. En partikel kan være bygget af flere dele, der sidder sammen. Hvilke bokse er et rent stof?"@da ;
+  f:groups (
+    [ f:label "Rent stof"@da ; f:cards ( f:ren-a f:ren-b f:ren-c ) ]
+    [ f:label "Blanding"@da ; f:cards ( f:ren-d f:ren-e ) ]
+  ) ;
+  f:hint "Se på én hel partikel. Er alle de andre i boksen magen til?"@da ;
+  f:because "I boks a, b og c er alle partikler ens. Det gør ikke noget, at de er bygget af to eller tre dele. I d og e er der to slags."@da .
+
+f:rent-stof-i-virkeligheden a f:SortTask ; f:exercises f:rent-stof ;
+  f:prompt "Her er is i rent vand, kildevand, luft, en ring på 18 karat, en ring på 24 karat og rent sukker. Hvad er et rent stof for en kemiker?"@da ;
+  f:groups (
+    [ f:label "Rent stof"@da ; f:cards ( f:ren-isvand f:ren-ring24 f:stof-sukker ) ]
+    [ f:label "Blanding"@da ; f:cards ( f:ren-kilde f:stof-luft f:ren-ring18 ) ]
+  ) ;
+  f:hint "Hvor mange slags partikler er der? Is og vand kan godt snyde."@da ;
+  f:because "Is og vand er samme partikler. 24 karat er kun guld. I kildevand er der salte, i luft er der flere gasser, og i 18 karat er der andre metaller."@da .
+
+f:rent-stof-hvor-mange-slags a f:NumberTask ; f:exercises f:rent-stof ;
+  f:figure "pure-count-kinds" ;
+  f:prompt "Hvor mange slags partikler er der i boksen? To dele, der sidder sammen, er én partikel."@da ;
+  f:answer 3 ;
+  f:hint "Lav en gruppe for hver slags, og tæl grupperne."@da ;
+  f:because "Der er lyse, mørke og dem, der er bygget af to dele. Det er 3 slags, så det er en blanding."@da .
+
+f:rent-stof-fjern-de-fremmede a f:NumberTask ; f:exercises f:rent-stof ;
+  f:figure "pure-remove" ;
+  f:prompt "Du vil have et rent stof af de lyse partikler. Hvor mange partikler skal du fjerne? To dele, der sidder sammen, er én partikel."@da ;
+  f:answer 5 ;
+  f:hint "Tæl alt det, der ikke er en lys partikel."@da ;
+  f:because "Der er 3 mørke og 2 dobbelte. Det er 5. Så er kun de lyse tilbage."@da .
+
+f:rent-stof-is-vand-damp a f:NumberTask ; f:exercises f:rent-stof ;
+  f:prompt "I en lukket flaske er der is, vand og damp af helt rent vand. Der er ingen luft. Hvor mange slags partikler er der i flasken?"@da ;
+  f:answer 1 ;
+  f:hint "Bliver partiklerne til nogle andre, når isen smelter?"@da ;
+  f:because "Kun vandpartikler. Fast, flydende og gas er tre måder at være sammen på, ikke tre stoffer."@da .
+
+f:rent-stof-karat a f:NumberTask ; f:exercises f:rent-stof ;
+  f:prompt "24 karat er rent guld. En ring på 18 karat har 18 dele guld ud af 24. Hvor mange dele er andre metaller?"@da ;
+  f:answer 6 ;
+  f:hint "Hvor langt er der fra 18 op til 24?"@da ;
+  f:because "18 plus 6 er 24. De 6 dele gør ringen hårdere."@da .
+
+f:rent-stof-hvordan-smelter-det a f:SortTask ; f:exercises f:rent-stof ;
+  f:prompt "Du varmer chokolade, is, rent tin og smør langsomt op. Hvad smelter ved én bestemt temperatur, og hvad bliver blødt lidt efter lidt?"@da ;
+  f:groups (
+    [ f:label "Én temperatur"@da ; f:cards ( f:vand-is f:ren-tin ) ]
+    [ f:label "Lidt efter lidt"@da ; f:cards ( f:ren-chokolade f:ren-smoer ) ]
+  ) ;
+  f:hint "Hvem af dem har kun én slags partikler?"@da ;
+  f:because "Is er kun vand, og rent tin er kun tin. Smør og chokolade har mange slags fedt, der smelter hver for sig."@da .
+
+f:rent-stof-renest a f:OrderTask ; f:exercises f:rent-stof ;
+  f:prompt "Fem stykker metal har fremmede partikler i sig. Læg det reneste først."@da ;
+  f:order ( "1 fremmed ud af 1 milliard"@da "1 fremmed ud af 1 million"@da "1 fremmed ud af 1000"@da "1 fremmed ud af 100"@da "1 fremmed ud af 10"@da ) ;
+  f:hint "Hvor skal du lede længst for at finde en fremmed?"@da ;
+  f:because "Jo flere rigtige der er for hver fremmed, jo renere er det. 1 ud af 1 milliard er det, man bruger til chips."@da .
+
+f:rent-stof-destilleret a f:NumberTask ; f:exercises f:rent-stof ;
+  f:prompt "Du har 100 gram saltvand. De 4 gram er salt. Du varmer det op og fanger al dampen i et koldt glas. Hvor mange gram rent vand er der i glasset?"@da ;
+  f:answer 96 ;
+  f:hint "Hvem går op med dampen? Hvad vejer det hele uden saltet?"@da ;
+  f:because "Fra 4 op til 100 er der 96. Saltet er stadig i kolben, og i glasset er der kun vandpartikler."@da .
+
+f:rent-stof-hvornaar-fryser-det a f:NumberTask ; f:exercises f:rent-stof ;
+  f:prompt "Fire glas ser ens ud og smager måske af noget. Du smager ikke, men stiller dem i en fryser. De begynder at fryse ved 0 grader, 0 grader, 2 grader under nul og 5 grader under nul. Hvor mange af dem er helt sikkert blandinger?"@da ;
+  f:answer 2 ;
+  f:hint "Hvornår fryser rent vand?"@da ;
+  f:because "Rent vand fryser ved 0. De to, der først fryser under nul, må have noget opløst. De andre er meget tæt på at være rene."@da .
+
+f:ren-a a f:Card ; f:label "boks a"@da ; f:figure "pure-box-a" ; f:source <https://en.wikipedia.org/wiki/Chemical_substance> .
+f:ren-b a f:Card ; f:label "boks b"@da ; f:figure "pure-box-b" ; f:source <https://en.wikipedia.org/wiki/Chemical_substance> .
+f:ren-c a f:Card ; f:label "boks c"@da ; f:figure "pure-box-c" ; f:source <https://en.wikipedia.org/wiki/Chemical_substance> .
+f:ren-d a f:Card ; f:label "boks d"@da ; f:figure "pure-box-d" ; f:source <https://en.wikipedia.org/wiki/Mixture> .
+f:ren-e a f:Card ; f:label "boks e"@da ; f:figure "pure-box-e" ; f:source <https://en.wikipedia.org/wiki/Mixture> .
+f:ren-isvand a f:Card ; f:label "is i rent vand"@da ; f:figure "card-ice-in-water" ; f:source <https://lex.dk/vand> .
+f:ren-kilde a f:Card ; f:label "kildevand"@da ; f:figure "card-spring-water" ; f:source <https://lex.dk/kildevand> .
+f:ren-ring24 a f:Card ; f:label "ring på 24 karat"@da ; f:figure "card-ring-24" ; f:source <https://lex.dk/karat> .
+f:ren-ring18 a f:Card ; f:label "ring på 18 karat"@da ; f:figure "card-ring-18" ; f:source <https://lex.dk/karat> .
+f:ren-tin a f:Card ; f:label "rent tin"@da ; f:figure "card-tin" ; f:source <https://lex.dk/tin> .
+f:ren-chokolade a f:Card ; f:label "chokolade"@da ; f:figure "event-chocolate" ; f:source <https://en.wikipedia.org/wiki/Cocoa_butter> .
+f:ren-smoer a f:Card ; f:label "smør"@da ; f:figure "event-butter" ; f:source <https://lex.dk/sm%C3%B8r> .
