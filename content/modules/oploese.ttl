@@ -1,11 +1,12 @@
 @prefix f: <https://example.org/fundament#> .
 
-# Konceptet kræver Hvad er det lavet af?, Vægt og Plus. Vægten er beviset for, at sukkeret er der endnu.
+# Konceptet kræver Hvad er det lavet af?, Vægt og Minus. Vægten er beviset for, at sukkeret er der endnu.
 #
 # Kontrol af facit: tallene er regnet efter af et særskilt script. Sorteringerne er fakta med kilde på kortet.
 # - Salt i 100 gram vand: 36 gram ved 20 grader og 39 ved 100 (https://pmc.ncbi.nlm.nih.gov/articles/PMC11079913/table/tbl1).
 # - Sukker i 100 gram vand: kilderne siger 204 til 231 gram ved 20 grader, og 487 ved 100. Teksten siger cirka 200 og næsten 490.
 # - Rumfanget af sukker og vand er mindre end de to hver for sig: https://van.physics.illinois.edu/ask/listing/43344
+# - Regn er lidt sur og nedbryder klipper: https://www.usgs.gov/faqs/why-ocean-salty. Balancen i havet er kun set i søgeresultater, derfor siger teksten sandsynligvis.
 # - Havvand har cirka 35 gram salt i en liter, Det Døde Hav 340: https://brilliantmaps.com/ocean-salinity-map/
 # - Gas opløses bedst i koldt vand: https://en.wikipedia.org/wiki/Solubility
 # - Olie og vand: vandets dele holder stærkere fast i hinanden end i olien (https://en.wikipedia.org/wiki/Hydrophobic_effect).
@@ -16,19 +17,25 @@ f:modul-oploese a f:Module ;
   f:question "Hvor bliver sukkeret af, når det forsvinder i teen?"@da ;
   f:steps (
     [ f:figure "dis-tea" ;
-      f:text "Kom {a:sukker} i en kop te, og rør. Lidt efter kan du ikke se sukkeret. Er det væk? Smag på teen. Den er sød. Så sukkeret må være der endnu."@da ]
+      f:text "Kom {a:sukker} i en kop te, og rør. Lidt efter kan du ikke se sukkeret. Er det væk? Smag på teen: den er sød. Så sukkeret må være der endnu."@da ]
     [ f:figure "dis-pull" ;
       f:text "Et sukkerkorn er bygget af rigtig mange bittesmå {a:sukkerdele}. {b:Vandets dele} trækker i dem. De river dem løs, én efter én, yderst først. Til sidst er kornet skilt helt ad. Det hedder, at sukkeret er opløst."@da ]
     [ f:figure "dis-spread" ;
       f:text "Nu ligger {a:sukkerdelene} hver for sig mellem {b:vandets dele}. Hver af dem er så lille, at lyset går næsten uforstyrret forbi. Derfor er vandet klart, og derfor kan du ikke se dem. Et helt korn kan du se, fordi det kaster lyset tilbage."@da ]
     [ f:figure "dis-weigh" ;
-      f:text "En vægt kan vise, at sukkeret er der. Her er glasset, vandet og sukkeret på vægten. Den viser 210 gram. Bagefter er sukkeret opløst. Den viser stadig 210 gram. Der er ikke forsvundet noget."@da ]
+      f:text "En vægt kan vise, at sukkeret er der. Her står glasset med vand og tørt sukker på vægten. Den viser 210 gram. Når sukkeret er opløst, viser den stadig 210 gram. Der er ikke forsvundet noget."@da ]
     [ f:figure "dis-level" ;
-      f:text "Vejer det mere? Ja. Fylder det mere? Ja, men mindre, end du skulle tro. I en bunke korn er der {a:luft} imellem. I vandet er luften væk. Derfor stiger vandet kun lidt."@da ]
+      f:text "Vejer det mere med sukker i? Ja, præcis så meget, som sukkeret vejer. Fylder det også mere? Ja, men mindre, end du skulle tro."@da ]
+    [ f:figure "dis-level" ;
+      f:text "I en bunke korn er der {a:luft} imellem. I vandet er luften væk. Derfor stiger vandet kun cirka halvt så meget, som bunken fyldte."@da ]
     [ f:figure "dis-dry" ;
-      f:text "Du kan også få det igen. Rør salt i vand, og hæld lidt på en tallerken. Stil den i solen. Efter nogle dage er {b:vandet} tørret væk. Så ligger {a:saltet} der. Sukker gør det samme, men det bliver tit klistret først."@da ]
+      f:text "Du kan også få det igen. Rør salt i vand, hæld lidt på en tallerken, og stil den i solen. Efter nogle dage er {b:vandet} tørret væk. Så ligger {a:saltet} der. Sukker gør det samme, men det bliver tit klistret først."@da ]
     [ f:figure "dis-stay" ;
       f:text "Hvorfor flyver saltet ikke med op i luften? {a:Saltets dele} holder meget hårdt fast i hinanden. {b:Vandets dele} holder løsere fast. De slipper én efter én og flyver væk. Saltet bliver."@da ]
+    [ f:figure "dis-pull" ;
+      f:text "Hvis saltet holder så hårdt sammen, hvordan kan vandet så rive det løs? Én vanddel kan ikke. Men mange trækker på én gang, og de lægger sig hele vejen rundt om hver lille saltdel."@da ]
+    [ f:figure "dis-pull" ;
+      f:text "I luften er der ingen til at trække. Derfor bliver saltet, når vandet flyver væk. Hvorfor vand er så god til at trække, hører til Vand er mærkeligt."@da ]
     [ f:figure "dis-not-melt" ;
       f:text "At blive opløst er ikke det samme som at smelte. Is {a:smelter} helt alene, når den bliver varm. Sukker bliver {b:opløst}, fordi noget andet trækker i det. Der skal altid være to: det, der bliver opløst, og det, der opløser."@da ]
     [ f:figure "dis-faster" ;
@@ -36,19 +43,31 @@ f:modul-oploese a f:Module ;
     [ f:figure "dis-surface" ;
       f:text "Små korn bliver opløst hurtigere end en stor klump. Vandet kan nemlig kun tage fat i ydersiden. Del klumpen i mange små stykker. Så er der meget {a:mere yderside} at tage fat i. Derfor går flormelis hurtigere end en sukkerknald."@da ]
     [ f:figure "dis-saturated" ;
-      f:text "Kan man blive ved med at komme mere i? Nej. I 100 gram vand ved 20 grader kan der højst være cirka 36 gram salt. Så er vandet {a:mættet}. Kommer du 50 gram i, bliver resten liggende på bunden."@da ]
+      f:text "Kan man blive ved med at komme mere i? Nej. En stue er cirka 20 grader varm, og vand koger ved 100."@da ]
+    [ f:figure "dis-saturated" ;
+      f:text "I 100 gram vand ved 20 grader kan der højst være cirka 36 gram salt. Så er vandet {a:mættet}. Kommer du 50 gram i, bliver resten liggende på bunden."@da ]
     [ f:figure "dis-balance" ;
-      f:text "Hvorfor er der en grænse? Saltdele river sig hele tiden løs. Det er vejen {a:ud}. Andre støder ind i saltet og sætter sig fast igen. Det er vejen {b:hjem}. Når der går lige mange hver vej, kommer der ikke mere salt i vandet."@da ]
+      f:text "Hvorfor er der en grænse? Saltdele river sig hele tiden løs. Det er vejen {a:ud}. Andre støder ind i saltet og sætter sig fast igen. Det er vejen {b:hjem}."@da ]
+    [ f:figure "dis-balance" ;
+      f:text "Jo mere salt der er i vandet, jo flere støder ind i bunken. Til sidst er der lige så mange på vej {b:hjem} som {a:ud}. Når der går lige mange hver vej, kommer der ikke mere salt i vandet."@da ]
     [ f:figure "dis-warm" ;
       f:text "Varmt vand kan opløse meget mere {a:sukker}. Cirka 200 gram i 100 gram vand ved 20 grader, og næsten 490 ved 100 grader. Med {b:salt} hjælper varmen næsten ikke. Hvorfor stofferne er så forskellige, handler om, hvor hårdt delene trækker. Det kræver svær matematik at regne ud."@da ]
     [ f:figure "dis-warm" ;
       f:text "Hvad sker der, når varmt sukkervand bliver koldt? Så er der for meget sukker i. Det ekstra {a:sukker} må ud igen. Det sætter sig langsomt sammen til krystaller. Sådan laver man kandis på en snor."@da ]
     [ f:figure "dis-not" ;
-      f:text "Ikke alt kan opløses i vand. {a:Olie} kan ikke. Vandets dele holder hårdt fast i hinanden og kun svagt i olien. Så olien bliver holdt udenfor. Men fedt kan opløses i benzin. Det kommer altså an på både stoffet og væsken."@da ]
+      f:text "Ikke alt kan opløses i vand. {a:Olie} kan ikke. Vandets dele holder hårdt fast i hinanden og kun svagt i olien. Så olien bliver holdt udenfor."@da ]
+    [ f:figure "dis-not" ;
+      f:text "Sand kan heller ikke. Dets dele holder for hårdt sammen. Men {a:fedt} kan opløses i benzin. Det kommer altså an på både stoffet og væsken."@da ]
     [ f:figure "dis-gas" ;
-      f:text "Luft kan også opløses i vand. En fisk trækker vejret i den {a:ilt}, der er opløst. Med gas er det omvendt: koldt vand kan holde på mest. Gassens dele er lige ved at flyve, og varme hjælper dem ud. Derfor bobler en varm sodavand mest over."@da ]
+      f:text "Gas er stof, der breder sig ud, ligesom luft. Gas kan også opløses i vand. En fisk bruger den {a:ilt}, der er opløst. Ilt er en del af luften."@da ]
+    [ f:figure "dis-gas" ;
+      f:text "Med gas er det omvendt: koldt vand kan holde på mest. Gassens dele er lige ved at flyve, og varme hjælper dem ud. Derfor bobler en varm sodavand mest over."@da ]
+    [ f:figure "dis-gas" ;
+      f:text "Hvorfor bobler den først, når du åbner den? På fabrikken bliver gas presset ned i sodavanden. Låget holder på trykket. Når du åbner, slipper trykket. Så kan vandet ikke holde på al gassen, og den bobler ud."@da ]
     [ f:figure "dis-sea" ;
-      f:text "Hvorfor er havet salt? Regn opløser lidt {a:salt} fra klipperne. Åerne tager det med ud i havet. Dér stiger {b:vandet} op som damp, men saltet bliver. Det er sket i millioner af år. Nu er der cirka 35 gram salt i 1 liter havvand."@da ]
+      f:text "Hvorfor er havet salt? Regn er en lille smule sur. Den nedbryder klipper meget langsomt. Noget af det bliver til {a:salt}, som åerne tager med ud i havet."@da ]
+    [ f:figure "dis-sea" ;
+      f:text "Fra havet stiger {b:vandet} op som damp, men saltet bliver. Det er sket i mange millioner år. Nu er der cirka 35 gram salt i 1 liter havvand. Bliver havet så saltere og saltere? Sandsynligvis ikke, for noget salt lægger sig på bunden, cirka lige så meget som der kommer til."@da ]
   ) ;
   f:tasks (
     f:oploese-vej-sukkervand
@@ -62,7 +81,7 @@ f:modul-oploese a f:Module ;
     f:oploese-kandis
     f:oploese-halvdelen
     f:oploese-saltets-vej
-    f:oploese-hvilken-er-saltest
+    f:oploese-saltest
   ) .
 
 f:oploese-vej-sukkervand a f:NumberTask ; f:exercises f:oploese ;
@@ -113,9 +132,9 @@ f:oploese-dobbelt-vand a f:NumberTask ; f:exercises f:oploese ;
   f:hint "200 gram vand er 100 gram og 100 gram mere."@da ;
   f:because "36 plus 36 er 72. Dobbelt så meget vand kan tage dobbelt så meget salt."@da .
 
-f:oploese-sodavand a f:NumberTask ; f:exercises f:oploese ;
-  f:prompt "Tre ens sodavand har stået ved 5 grader, 20 grader og 35 grader. Du åbner dem. Hvilken bobler mest over? Skriv, hvor mange grader den er."@da ;
-  f:answer 35 ;
+f:oploese-sodavand a f:OrderTask ; f:exercises f:oploese ;
+  f:prompt "Fire ens sodavand har stået hver sit sted. Du åbner dem. Læg den først, der bobler mest over."@da ;
+  f:order ( "den på 35 grader"@da "den på 25 grader"@da "den på 15 grader"@da "den på 5 grader"@da ) ;
   f:hint "Hvornår har gassens dele lettest ved at slippe ud?"@da ;
   f:because "Varmt vand kan ikke holde på så meget gas. Den varmeste bobler mest."@da .
 
@@ -133,15 +152,15 @@ f:oploese-halvdelen a f:NumberTask ; f:exercises f:oploese ;
 
 f:oploese-saltets-vej a f:OrderTask ; f:exercises f:oploese ;
   f:prompt "Følg saltet fra klippen til havet."@da ;
-  f:order ( "regnen falder på en klippe"@da "regnen opløser lidt salt"@da "åen løber ud i havet"@da "vandet i havet bliver til damp"@da "saltet bliver tilbage i havet"@da ) ;
+  f:order ( "regnen falder på en klippe"@da "regnen tager lidt salt med"@da "åen løber ud i havet"@da "vandet i havet bliver til damp"@da "saltet bliver tilbage i havet"@da ) ;
   f:hint "Hvordan kommer saltet fra klippen og ned i åen?"@da ;
-  f:because "Vandet tager saltet med, men det tager det ikke med op i luften. Derfor er der kommet mere og mere salt i havet."@da .
+  f:because "Vandet tager saltet med, men det tager det ikke med op i luften. Sådan er havet blevet salt."@da .
 
-f:oploese-hvilken-er-saltest a f:NumberTask ; f:exercises f:oploese ;
-  f:prompt "I glas 1 er der 100 gram vand og 5 gram salt. I glas 2 er der 200 gram vand og 5 gram salt. I glas 3 er der 100 gram vand og 9 gram salt. Hvilket glas smager mest af salt? Skriv nummeret."@da ;
-  f:answer 3 ;
-  f:hint "Se først på de to glas med 100 gram vand. Og hvad gør mere vand ved saltet i glas 2?"@da ;
-  f:because "Glas 3 har mest salt, og det er ikke spredt ud i mere vand end i glas 1. I glas 2 er de 5 gram spredt ud i dobbelt så meget vand, så det smager svagest."@da .
+f:oploese-saltest a f:OrderTask ; f:exercises f:oploese ;
+  f:prompt "Fire glas har forskelligt med vand og salt. Læg det først, der smager mest af salt."@da ;
+  f:order ( "100 gram vand, 9 gram salt"@da "100 gram vand, 5 gram salt"@da "200 gram vand, 5 gram salt"@da "200 gram vand, 2 gram salt"@da ) ;
+  f:hint "Sammenlign to ad gangen. Hvad sker der med smagen, når den samme mængde salt får dobbelt så meget vand?"@da ;
+  f:because "I lige meget vand smager 9 gram mere end 5, og 5 mere end 2. Når 5 gram salt er spredt ud i dobbelt så meget vand, smager det svagere."@da .
 
 f:dis-suppe a f:Card ; f:label "salt i suppe"@da ; f:figure "card-salt-soup" ; f:source <https://lex.dk/opl%C3%B8sning> .
 f:dis-te a f:Card ; f:label "sukker i te"@da ; f:figure "card-sugar-tea" ; f:source <https://lex.dk/opl%C3%B8sning> .

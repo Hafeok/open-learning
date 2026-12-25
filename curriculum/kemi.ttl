@@ -21,22 +21,24 @@ f:materialer a f:Concept ; f:label "Hvad er det lavet af?"@da ; f:subject f:Kemi
 
 f:materialers-egenskaber a f:Concept ; f:label "Materialers egenskaber"@da ; f:subject f:Kemi ;
   f:strand f:kemi-strand-stoffer ; f:stage f:kemi-stage-0 ; f:gradeBand 3 ;
-  f:requires f:materialer, f:sortere-data ;
+  f:requires f:materialer, f:sortere-data, f:vaegt ;
   f:goal "Jeg kan vælge det bedste materiale til en opgave"@da .
 
 f:oploese a f:Concept ; f:label "Opløse"@da ; f:subject f:Kemi ;
   f:strand f:kemi-strand-stoffer ; f:stage f:kemi-stage-1 ; f:gradeBand 3 ;
-  f:requires f:materialer, f:vaegt, f:plus ;
+  f:requires f:materialer, f:vaegt, f:minus ;
   f:goal "Jeg kan vise, at sukkeret stadig er i vandet, selv om det er væk"@da .
 
 f:blandinger a f:Concept ; f:label "Blandinger"@da ; f:subject f:Kemi ;
   f:strand f:kemi-strand-stoffer ; f:stage f:kemi-stage-1 ; f:gradeBand 6 ;
   f:requires f:oploese ;
+  f:related f:farver-i-lys ;
   f:goal "Jeg kan kende forskel på en blanding og ét stof"@da .
 
 f:skille-blandinger a f:Concept ; f:label "Skille blandinger ad"@da ; f:subject f:Kemi ;
   f:strand f:kemi-strand-stoffer ; f:stage f:kemi-stage-1 ; f:gradeBand 6 ;
   f:requires f:blandinger, f:tilstandsformer ;
+  f:related f:magneter, f:flyde-synke ;
   f:goal "Jeg kan få salt og sand hver for sig igen"@da .
 
 f:ild a f:Concept ; f:label "Ild"@da ; f:subject f:Kemi ;
@@ -66,13 +68,12 @@ f:farvestoffer a f:Concept ; f:label "Farvernes hemmelighed"@da ; f:subject f:Ke
 
 f:rent-stof a f:Concept ; f:label "Rene stoffer"@da ; f:subject f:Kemi ;
   f:strand f:kemi-strand-stoffer ; f:stage f:kemi-stage-2 ; f:gradeBand 6 ;
-  f:requires f:skille-blandinger, f:partikelmodel ;
-  f:related f:faseovergange ;
+  f:requires f:skille-blandinger, f:faseovergange, f:store-tal ;
   f:goal "Jeg kan forklare rent stof som ens partikler"@da .
 
 f:stoffers-kendetegn a f:Concept ; f:label "Stoffers fingeraftryk"@da ; f:subject f:Kemi ;
   f:strand f:kemi-strand-stoffer ; f:stage f:kemi-stage-2 ; f:gradeBand 9 ;
-  f:requires f:rent-stof, f:faseovergange, f:massefylde ;
+  f:requires f:rent-stof, f:massefylde ;
   f:goal "Jeg kan genkende et stof på smeltepunkt, kogepunkt og massefylde"@da .
 
 f:nyt-stof a f:Concept ; f:label "Nyt stof eller samme stof?"@da ; f:subject f:Kemi ;
@@ -164,7 +165,7 @@ f:grundstoffernes-historie a f:Concept ; f:label "Jagten på grundstofferne"@da 
 
 f:massebevarelse a f:Concept ; f:label "Intet forsvinder"@da ; f:subject f:Kemi ;
   f:strand f:kemi-strand-reaktioner ; f:stage f:kemi-stage-4 ; f:gradeBand 9 ;
-  f:requires f:nyt-stof, f:atomer, f:minus ;
+  f:requires f:nyt-stof, f:atomer ;
   f:goal "Jeg kan vise, at stofferne vejer det samme før og efter"@da .
 
 f:reaktionsskema a f:Concept ; f:label "Reaktionsskemaer"@da ; f:subject f:Kemi ;
@@ -179,7 +180,7 @@ f:forbraending a f:Concept ; f:label "Forbrænding"@da ; f:subject f:Kemi ;
 
 f:varme-i-reaktioner a f:Concept ; f:label "Reaktioner med varme"@da ; f:subject f:Kemi ;
   f:strand f:kemi-strand-reaktioner ; f:stage f:kemi-stage-4 ; f:gradeBand 9 ;
-  f:requires f:nyt-stof, f:energiformer, f:temperatur ;
+  f:requires f:nyt-stof, f:energiformer ;
   f:goal "Jeg kan undersøge, om en reaktion giver eller tager varme"@da .
 
 f:reaktionshastighed a f:Concept ; f:label "Hurtige og langsomme reaktioner"@da ; f:subject f:Kemi ;
