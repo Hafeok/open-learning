@@ -86,6 +86,7 @@
 | 74 | Kilder er indhold: hver har en påstand, en titel, en adresse og den dag, nogen læste siden. App'en viser dem på hvert modul, også dem, ingen har læst endnu | Et barn, der tænker hurtigt, spørger *hvor ved du det fra?* I en kommentar kunne kun den, der skrev, se svaret, og ingen kunne se, om siden var læst eller kun fundet |
 | 75 | Et råd om sikkerhed eller sundhed er kun med, hvor det giver mening og øger forståelsen af emnet | Modulet lærer et emne fra sig og er ikke en liste med advarsler. *Vand gør en oliebrand værre, fordi vandet synker ned og koger* forklarer noget. Et råd uden sit hvorfor gør ikke |
 | 77 | Engelsk, tysk og fransk har hver sin stemme: Emma, Thorsten og Siwis. Nic læser alt det danske. Ordene mærkes `{en:…}`, `{de:…}` og `{fr:…}`, og uden lydfil læses teksten ikke op | Barnet lærer den udtale, det hører. En stemme, der er lavet til sproget, siger også enkelte ord rigtigt |
+| 78 | En enhed henter kun lyd til de moduler, mål og opslag, der er åbnet på den, samt til knapper og spørgsmålene på kortene. Det, der er hentet, bliver og virker uden netværk | Al lyden bliver flere hundrede MB, og hver enhed hentede det hele. Prisen er, at værten kan se, hvilke moduler der hentes lyd til, men aldrig svar eller profil. På hjemmenetværket er værten ens egen og skriver ingen adgangslog |
 
 ### Kontrol af opgaver
 

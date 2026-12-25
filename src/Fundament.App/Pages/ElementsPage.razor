@@ -95,6 +95,15 @@ else if (HasProfile)
     /// <summary>The substance to open on.</summary>
     [Parameter] public string? Symbol { get; set; }
 
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        if (HasProfile && State.Elements is not null)
+        {
+            _ = State.FetchSpeechAsync(SpeechPlace.Elements); // Not awaited: the page shows without them.
+        }
+    }
+
     protected override void OnParametersSet()
     {
         chosen = HasProfile ? State.Elements?.Find(Symbol ?? First) ?? State.Elements?.Substances[0] : null;

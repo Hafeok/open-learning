@@ -25,11 +25,21 @@ export const writeSpeech = async (key, bytes) => {
     await (await open())?.put(url(key), new Response(bytes, { headers: { 'content-type': 'audio/mpeg' } }));
 };
 
+// The places opened here lie beside their recordings, so the browser never evicts one without the other. One entry
+// each: two that are opened at once cannot overwrite each other.
+const places = url('places/');
+
+export const addPlace = async place => { await write(`places/${encodeURIComponent(place)}`, ''); };
+
+export const readPlaces = async () => (await (await open())?.keys() ?? [])
+    .filter(request => request.url.startsWith(places))
+    .map(request => decodeURIComponent(request.url.slice(places.length)));
+
 export async function keepOnly(keys) {
     const cache = await open();
     const kept = new Set(keys.map(url));
     for (const request of await cache?.keys() ?? []) {
-        if (!kept.has(request.url)) {
+        if (!kept.has(request.url) && !request.url.startsWith(places)) {
             await cache.delete(request);
         }
     }

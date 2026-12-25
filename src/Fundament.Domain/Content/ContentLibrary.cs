@@ -26,6 +26,17 @@ public sealed record LoadedContent(
 
     /// <summary>The files with the many species, as path and hash. Like the recordings, they come after the rest.</summary>
     public IReadOnlyDictionary<string, string> Species { get; init; } = new Dictionary<string, string>();
+
+    /// <summary>The published recordings every device has.</summary>
+    internal IEnumerable<ManifestFile> SpeechEverywhere => Published(SpeechPlace.NamesEverywhere(Package));
+
+    /// <summary>The published recordings of a <see cref="SpeechPlace"/>.</summary>
+    internal IEnumerable<ManifestFile> SpeechIn(string place) => Published(SpeechPlace.NamesIn(place, this));
+
+    private IEnumerable<ManifestFile> Published(IEnumerable<string> recordings) => recordings
+        .Select(Content.Speech.PathOfName)
+        .Where(Speech.ContainsKey)
+        .Select(path => new ManifestFile(path, Speech[path]));
 }
 
 /// <summary>One published file and the hash of what is in it.</summary>
@@ -66,6 +77,12 @@ public interface IContentCache
 
     Task WriteSpeechAsync(string sha256, byte[] recording);
 
+    /// <summary>Each <see cref="SpeechPlace"/> that was opened on this device.</summary>
+    Task<IReadOnlyCollection<string>> ReadPlacesAsync();
+
+    Task AddPlaceAsync(string place);
+
+    /// <summary>Removes the other files. The places stay.</summary>
     Task KeepOnlyAsync(IReadOnlyCollection<string> sha256);
 }
 
@@ -76,6 +93,7 @@ public sealed class ContentRejectedException(string message, Exception? inner = 
 /// Keeps one version of the content on the device. The cached manifest is the switch: it is written last, so an
 /// update that stops halfway leaves the old version in place. The first visit only waits for what the app needs to
 /// open. Figures, recordings and species come after it, and a figure that is shown before then is fetched on its own.
+/// Most recordings belong to a place, such as a module, and are only fetched once it has been opened.
 /// </summary>
 public sealed partial class ContentLibrary(IContentSource source, IContentCache cache)
 {
@@ -83,6 +101,9 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
 
     // The browser fetches about this many from one host at a time anyway.
     private const int AtOnce = 6;
+
+    // The recordings being fetched now, so a place that is opened again meanwhile does not fetch them twice.
+    private readonly HashSet<string> underway = [];
 
     private string? current;
 
@@ -176,32 +197,59 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
     }
 
     /// <summary>
-    /// Fetches the figures, recordings and species this device lacks. Called after the content is in use, so nothing
-    /// waits for them. A damaged one is skipped, and what is missing is tried again the next time.
+    /// Fetches the figures, species and recordings this device lacks. Of the recordings, only those used everywhere and
+    /// those of the places opened here. Called after the content is in use, so nothing waits for them. A damaged one is
+    /// skipped, and what is missing is tried again the next time.
     /// </summary>
     public async Task FetchTheRestAsync(LoadedContent content)
     {
-        ManifestFile[] rest =
+        IReadOnlyCollection<string> opened = await cache.ReadPlacesAsync();
+        await FetchMissingAsync(
         [
             .. content.Figures.Values,
-            .. content.Speech.Select(f => new ManifestFile(f.Key, f.Value)),
+            .. content.SpeechEverywhere,
+            .. opened.SelectMany(content.SpeechIn),
             .. content.Species.Select(f => new ManifestFile(f.Key, f.Value)),
-        ];
-        HashSet<string> missing = [.. await cache.FindMissingAsync([.. rest.Select(f => f.Sha256)])];
-        foreach (ManifestFile[] some in rest.Where(f => missing.Contains(f.Sha256)).DistinctBy(f => f.Sha256).Chunk(AtOnce))
+        ]);
+    }
+
+    /// <summary>
+    /// Fetches the recordings of places that are opened, and remembers the places. Without a network they are fetched the
+    /// next time the app opens with one.
+    /// </summary>
+    public async Task FetchSpeechAsync(LoadedContent content, IReadOnlyCollection<string> places)
+    {
+        await Task.WhenAll(places.Select(cache.AddPlaceAsync));
+        await FetchMissingAsync([.. places.SelectMany(content.SpeechIn)]);
+    }
+
+    private async Task FetchMissingAsync(IReadOnlyCollection<ManifestFile> files)
+    {
+        HashSet<string> missing = [.. await cache.FindMissingAsync([.. files.Select(f => f.Sha256)])];
+        foreach (ManifestFile[] some in files.Where(f => missing.Contains(f.Sha256)).DistinctBy(f => f.Sha256).Chunk(AtOnce))
         {
             await Task.WhenAll(some.Select(KeepAsync));
         }
 
         async Task KeepAsync(ManifestFile file)
         {
-            byte[] bytes = await source.ReadFileAsync(file.Path);
-            if (HashOf(bytes) != file.Sha256)
+            if (!underway.Add(file.Sha256))
             {
                 return;
             }
 
-            await (file.IsSpeech ? cache.WriteSpeechAsync(file.Sha256, bytes) : cache.WriteFileAsync(file.Sha256, Encoding.UTF8.GetString(bytes)));
+            try
+            {
+                byte[] bytes = await source.ReadFileAsync(file.Path);
+                if (HashOf(bytes) == file.Sha256)
+                {
+                    await (file.IsSpeech ? cache.WriteSpeechAsync(file.Sha256, bytes) : cache.WriteFileAsync(file.Sha256, Encoding.UTF8.GetString(bytes)));
+                }
+            }
+            finally
+            {
+                underway.Remove(file.Sha256);
+            }
         }
     }
 
