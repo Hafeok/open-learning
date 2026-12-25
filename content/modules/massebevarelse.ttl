@@ -1,14 +1,14 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver Nyt stof eller samme stof?, Atomer og Minus.
 #
 # Kontrol af facit: alle tal er regnet efter af et særskilt script, og atomerne er talt i svg-filerne.
 # - Brint, ilt og vand: 4 + 32 = 36. Kulstof, ilt og kuldioxid: 12 + 32 = 44. Metan: 16 + 64 = 44 + 36. Atommasser 1, 12 og 16.
-# - Tørt træ er cirka CH1,44O0,66. Det bruger cirka 1,4 kilo ilt pr. kilo og har cirka 1 procent aske: https://en.wikipedia.org/wiki/Wood_ash
-# - Lavoisier og tin i et lukket glas, 1774: https://web.lemoyne.edu/GIUNTA/classicalcs/lavoisier.html
-# - Ståluld bliver tungere, højst 43 procent: https://edu.rsc.org/experiments/the-combustion-of-iron-wool/717.article. Fra 10 til 14 gram er 40 procent.
+# - Tørt træ er cirka CH1,44O0,66. Regnet ud fra det bruger 1 kilo cirka 1,4 kilo ilt.
+# - Ståluld kan højst blive 43 procent tungere, når alt jern bliver til Fe2O3. Fra 10 til 14 gram er 40 procent.
 # - 10 gram natron giver cirka 5 gram kuldioxid, når der er eddike nok: 44 ud af 84 dele. Det kræver cirka 143 gram eddike på 5 procent, så 200 gram er nok.
-# - Pilen: 5 pund blev til 169, og jorden tabte 57 gram: https://en.wikipedia.org/wiki/Jan_Baptist_van_Helmont. Det er fra 2 til 77 kilo.
+# - Pilen: 5 pund blev til 169. Det er fra 2 til 77 kilo, altså 75. En kilde siger 77 kilo mere. Derfor siger teksten over 70.
 # - Brint til overs: 4 + 32 = 36 gram vand, 7 - 4 = 3 gram brint, 36 + 3 = 39.
 # - 1 kilo kul giver cirka 33 millioner joule. Delt med lysets fart gange lysets fart er det 0,4 milliontedel gram.
 
@@ -17,23 +17,48 @@ f:modul-massebevarelse a f:Module ;
   f:question "Hvor bliver et bål af, når der kun er aske tilbage?"@da ;
   f:steps (
     [ f:figure "mass-fire" ;
-      f:text "Et bål brænder 10 kilo tørt brænde. Næste morgen ligger der cirka {a:100 gram aske}. Det ligner, at næsten det hele er forsvundet. Men kan noget bare blive til ingenting?"@da ]
+      f:text "Et bål brænder 10 kilo tørt brænde. Næste morgen ligger der cirka {a:100 gram aske}. Det ligner, at næsten det hele er forsvundet. Men kan noget bare blive til ingenting?"@da ;
+      f:sources (
+        [ f:claim "Der bliver cirka 1 procent aske tilbage, når tørt træ brænder."@da ; f:title "Wood ash" ; f:url <https://en.wikipedia.org/wiki/Wood_ash> ]
+      ) ]
     [ f:figure "mass-gas" ;
-      f:text "Nej, det er fløjet væk. Træet er blevet til {b:kuldioxid} og {b:vanddamp}. De er gasser, så du kan ikke se dem. Men gas vejer også noget. Kunne du fange alt det, der stiger op, kunne du veje det."@da ]
+      f:text "Nej, det er fløjet væk. Træet er blevet til {b:kuldioxid} og {b:vanddamp}. De er gasser, så du kan ikke se dem. Men gas vejer også noget. Kunne du fange alt det, der stiger op, kunne du veje det."@da ;
+      f:sources (
+        [ f:claim "Når træ brænder, bliver det til kuldioxid og vanddamp."@da ; f:title "Forbrænding" ; f:url <https://lex.dk/forbr%C3%A6nding_-_kemisk_proces> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mass-closed" ;
-      f:text "Franskmanden Lavoisier lukkede det hele inde. I 1774 varmede han {b:tin} op i et lukket glas, til noget af det blev til gråt pulver. Et nyt stof! Men glasset vejede det samme som før, så nøje han kunne måle."@da ]
+      f:text "Franskmanden Lavoisier lukkede det hele inde. I 1774 varmede han {b:tin} op i et lukket glas, til noget af det blev til gråt pulver. Et nyt stof! Men glasset vejede det samme som før, så nøje han kunne måle."@da ;
+      f:sources (
+        [ f:claim "Lavoisier brugte loven om, at det, der bliver dannet, vejer det samme som det, man begyndte med."@da ; f:title "Antoine Laurent de Lavoisier" ; f:url <https://lex.dk/Antoine_Laurent_de_Lavoisier> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Lavoisier varmede tin op i et lukket glas i 1774, og vægten ændrede sig ikke."@da ; f:title "Lavoisier om tin og bly i lukkede glas" ; f:url <https://web.lemoyne.edu/GIUNTA/classicalcs/lavoisier.html> ]
+      ) ]
     [ f:figure "mass-atoms" ;
-      f:text "Hvorfor er det sådan? En reaktion flytter kun rundt på atomerne. Der kommer ingen nye, og ingen bliver væk."@da ]
+      f:text "Hvorfor er det sådan? En reaktion flytter kun rundt på atomerne. Der kommer ingen nye, og ingen bliver væk."@da ;
+      f:sources (
+        [ f:claim "I en kemisk reaktion er atomerne de samme før og efter."@da ; f:title "Kemisk reaktion" ; f:url <https://lex.dk/kemisk_reaktion> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mass-atoms" ;
       f:text "Tæl selv. Før er der {a:4 brint} og {b:2 ilt}. Efter er der {a:4 brint} og {b:2 ilt}. De samme atomer vejer det samme."@da ]
     [ f:figure "mass-atoms" ;
-      f:text "Hvorfor kan atomerne ikke gå i stykker? En ild kan kun flytte rundt på elektronerne yderst. Kernen sidder alt for godt fast. Og det er kernen, der bestemmer, hvilket atom det er. Derfor er kulstof stadig kulstof efter et bål."@da ]
+      f:text "Hvorfor kan atomerne ikke gå i stykker? En ild kan kun flytte rundt på elektronerne yderst. Kernen sidder alt for godt fast. Og det er kernen, der bestemmer, hvilket atom det er. Derfor er kulstof stadig kulstof efter et bål."@da ;
+      f:sources (
+        [ f:claim "Antallet af protoner i kernen bestemmer, hvilket grundstof et atom er."@da ; f:title "Grundstof" ; f:url <https://lex.dk/grundstof> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Det er de yderste elektroner, der gør, at atomer kan binde sig sammen."@da ; f:title "Atomkerne" ; f:url <https://lex.dk/atomkerne> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mass-numbers" ;
       f:text "Så kan man regne på det. {a:4 gram brint} og {b:32 gram ilt} bliver til 36 gram vand. Aldrig 35 og aldrig 37. Kender du to af tallene, kan du regne det tredje ud."@da ]
     [ f:figure "mass-numbers" ;
-      f:text "Hvorfor lige 4 og 32? Et iltatom vejer cirka lige så meget som 16 brintatomer. På tegningen før var der 4 brint og 2 ilt. 16 plus 16 er 32."@da ]
+      f:text "Hvorfor lige 4 og 32? Et iltatom vejer cirka lige så meget som 16 brintatomer. På tegningen før var der 4 brint og 2 ilt. 16 plus 16 er 32."@da ;
+      f:sources (
+        [ f:claim "Ilts atommasse er cirka 16."@da ; f:title "Oxygen" ; f:url <https://lex.dk/oxygen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Enheden for atommasse svarer næsten præcist til vægten af en proton, og brints kerne er én proton."@da ; f:title "Atommasse" ; f:url <https://lex.dk/atommasse> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mass-iron" ;
-      f:text "Nogle ting bliver tungere af at brænde! Ståluld er meget tynde tråde af jern. De kan brænde. Bagefter {a:vejer} de mere. Jernet har nemlig taget ilt fra luften og holder fast i den."@da ]
+      f:text "Nogle ting bliver tungere af at brænde! Ståluld er meget tynde tråde af jern. De kan brænde. Bagefter {a:vejer} de mere. Jernet har nemlig taget ilt fra luften og holder fast i den."@da ;
+      f:sources (
+        [ f:claim "Ståluld er tynde tråde af stål, og de kan brænde."@da ; f:title "Ståluld" ; f:url <https://da.wikipedia.org/wiki/St%C3%A5luld> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Ståluld bliver tungere, når det brænder."@da ; f:title "The combustion of iron wool" ; f:url <https://edu.rsc.org/experiments/the-combustion-of-iron-wool/717.article> ]
+      ) ]
     [ f:figure "mass-iron" ;
       f:text "Hvorfor bliver kul til gas, men jern til noget fast? Kuldioxidens partikler holder næsten ikke fast i hinanden, så de flyver. Jern og ilt holder fast i hinanden gennem hele klumpen. Så der er ingen gas, som kan flyve væk."@da ]
     [ f:figure "mass-wood" ;
@@ -41,21 +66,45 @@ f:modul-massebevarelse a f:Module ;
     [ f:figure "mass-open" ;
       f:text "Derfor kan et åbent glas snyde. Kom en brusetablet i vand. Gassen {a:slipper ud}, og vægten falder."@da ]
     [ f:figure "mass-open" ;
-      f:text "Med et tæt låg på en stærk flaske {b:falder vægten ikke}. Gør det ikke selv, for gassen kan sprænge flasken. Derfor spørger en forsker altid, om noget kan slippe ind eller ud."@da ]
+      f:text "Med et tæt låg på en stærk flaske {b:falder vægten ikke}. Men der kommer hele tiden flere gaspartikler, og de støder mod siderne. En svag flaske springer i stykker. Derfor spørger en forsker altid, om noget kan slippe ind eller ud."@da ]
     [ f:figure "mass-willow" ;
-      f:text "Hvor kom træet fra? For næsten 400 år siden plantede van Helmont et lille piletræ i en krukke med tør jord. Efter 5 år var {a:træet} 75 kilo tungere. Men jorden havde kun tabt cirka 60 gram! Han troede, at træet var lavet af vand."@da ]
+      f:text "Hvor kom træet fra? For næsten 400 år siden plantede van Helmont et lille piletræ i en krukke med tør jord. Efter 5 år var {a:træet} over 70 kilo tungere. Men jorden havde kun tabt cirka 60 gram! Han troede, at træet var lavet af vand."@da ;
+      f:sources (
+        [ f:claim "Van Helmont mente, at alt undtagen luft kom af vand."@da ; f:title "Jan Baptista van Helmont" ; f:url <https://lex.dk/Jan_Baptista_van_Helmont> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Pilen gik fra 5 til 169 pund på 5 år, og jorden tabte cirka 57 gram."@da ; f:title "Jan Baptist van Helmont" ; f:url <https://en.wikipedia.org/wiki/Jan_Baptist_van_Helmont> ]
+      ) ]
     [ f:figure "mass-round" ;
-      f:text "Han havde kun delvis ret. Et træ bygger sig selv af vand og af kuldioxid fra {b:luften}. Når træet {a:brænder}, bliver det til vand og kuldioxid igen. Bålet giver luften det tilbage, som træet tog. De samme atomer går rundt og rundt."@da ]
+      f:text "Han havde kun delvis ret. Et træ bygger sig selv af vand og af kuldioxid fra {b:luften}. Når træet {a:brænder}, bliver det til vand og kuldioxid igen. Bålet giver luften det tilbage, som træet tog. De samme atomer går rundt og rundt."@da ;
+      f:sources (
+        [ f:claim "Planter bygger sig selv af kuldioxid og vand."@da ; f:title "Fotosyntese" ; f:url <https://lex.dk/fotosyntese> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mass-round" ;
-      f:text "Og bålets ilt? Mens træet voksede, slap det ilt ud i {b:luften}. Bålet bruger cirka lige så meget igen. Så regnestykket går op begge veje."@da ]
+      f:text "Og bålets ilt? Mens træet voksede, slap det ilt ud i {b:luften}. Bålet bruger cirka lige så meget igen. Så regnestykket går op begge veje."@da ;
+      f:sources (
+        [ f:claim "Planter slipper ilt ud, når de bygger sig selv."@da ; f:title "Fotosyntese" ; f:url <https://lex.dk/fotosyntese> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mass-round" ;
-      f:text "Atomerne i din hånd har også været brugt før. De har været i regn, i jord, i planter og i dyr."@da ]
+      f:text "Kulstoffet i din hånd har også været brugt før. Det har været i luften, i jord, i planter og i dyr."@da ;
+      f:sources (
+        [ f:claim "Kulstof går rundt mellem luft, hav, jord og levende ting."@da ; f:title "Kulstofkredsløb" ; f:url <https://lex.dk/kulstofkredsl%C3%B8b> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mass-round" ;
-      f:text "De fleste atomer i din hånd er ældre end Jorden. Og smider du noget væk, er det heller ikke væk. Det er bare et andet sted."@da ]
+      f:text "De fleste atomer i din hånd er ældre end Jorden. Og smider du noget væk, er det heller ikke væk. Det er bare et andet sted."@da ;
+      f:sources (
+        [ f:claim "Brint blev til i universets begyndelse, og de fleste andre grundstoffer på Jorden er lavet i stjerner før Solsystemet."@da ; f:title "Grundstofdannelse" ; f:url <https://lex.dk/grundstofdannelse> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mass-tiny" ;
-      f:text "Vejer alt helt præcist det samme før og efter? Næsten. {a:Varme} vejer også en lille smule, og det fandt Einstein ud af i 1905. Når 1 kilo kul brænder, vejer den varme, der slipper ud, under en milliontedel gram."@da ]
+      f:text "Vejer alt helt præcist det samme før og efter? Næsten. {a:Varme} vejer også en lille smule, og det fandt Einstein ud af i 1905. Når 1 kilo kul brænder, vejer den varme, der slipper ud, under en milliontedel gram."@da ;
+      f:sources (
+        [ f:claim "Einstein viste i 1905, at energi og masse hører sammen."@da ; f:title "Relativitetsteori" ; f:url <https://lex.dk/relativitetsteori> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "1 kilo kul giver op til cirka 33 millioner joule."@da ; f:title "Kul" ; f:url <https://lex.dk/kul> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mass-tiny" ;
-      f:text "I Solen er det noget andet. Dér bliver selve atomernes kerner lavet om. Så forsvinder der så meget vægt med varmen og lyset, at man kan måle det."@da ]
+      f:text "I Solen er det noget andet. Dér bliver selve atomernes kerner lavet om. Så forsvinder der så meget vægt med varmen og lyset, at man kan måle det."@da ;
+      f:sources (
+        [ f:claim "I Solen smelter atomkerner sammen, og det giver energien."@da ; f:title "Solen" ; f:url <https://lex.dk/Solen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Når kerner bliver sat sammen, vejer de lidt mindre end delene hver for sig."@da ; f:title "Massedefekt" ; f:url <https://lex.dk/massedefekt> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:massebevarelse-lukket-krukke
@@ -123,7 +172,10 @@ f:massebevarelse-gassen-fra-baalet a f:NumberTask ; f:exercises f:massebevarelse
   f:prompt "1000 gram tørt træ bruger 1400 gram ilt. Bagefter er der 10 gram aske. Resten er gas. Hvor mange gram gas er der?"@da ;
   f:answer 2390 ;
   f:hint "Læg træet og ilten sammen først. Hvad af det er ikke gas?"@da ;
-  f:because "1000 plus 1400 er 2400. 2400 minus 10 er 2390. Gassen vejer mere end dobbelt så meget som træet."@da .
+  f:because "1000 plus 1400 er 2400. 2400 minus 10 er 2390. Gassen vejer mere end dobbelt så meget som træet."@da ;
+  f:sources (
+    [ f:claim "Der bliver cirka 1 procent aske tilbage, når tørt træ brænder."@da ; f:title "Wood ash" ; f:url <https://en.wikipedia.org/wiki/Wood_ash> ]
+  ) .
 
 f:massebevarelse-eddike-og-natron a f:NumberTask ; f:exercises f:massebevarelse ;
   f:prompt "Du har 200 gram eddike i et åbent glas og hælder 10 gram natron i. Det skummer. Da det er holdt op, vejer det, der er i glasset, 205 gram. Hvor mange gram gas er sluppet ud?"@da ;
@@ -149,8 +201,8 @@ f:massebevarelse-hvad-er-der-galt a f:NumberTask ; f:exercises f:massebevarelse 
   f:hint "Hvad skal det hele veje bagefter?"@da ;
   f:because "20 plus 30 er 50, og 50 minus 48 er 2. Når tallene ikke passer, er der noget, man ikke har fået med. Sådan har kemikere opdaget nye stoffer."@da .
 
-f:mas-baal a f:Card ; f:label "bål i det fri"@da ; f:figure "camp-fire" ; f:source <https://lex.dk/forbr%C3%A6nding> .
-f:mas-soem a f:Card ; f:label "søm ruster udenfor"@da ; f:figure "card-nail-out" ; f:source <https://en.wikipedia.org/wiki/Rust> .
-f:mas-staaluld a f:Card ; f:label "ståluld brænder"@da ; f:figure "card-steelwool" ; f:source <https://edu.rsc.org/experiments/the-combustion-of-iron-wool/717.article> .
-f:mas-krukke a f:Card ; f:label "lys i lukket krukke"@da ; f:figure "card-jar-candle" ; f:source <https://en.wikipedia.org/wiki/Conservation_of_mass> .
-f:mas-is a f:Card ; f:label "is i lukket glas"@da ; f:figure "card-jar-ice" ; f:source <https://en.wikipedia.org/wiki/Conservation_of_mass> .
+f:mas-baal a f:Card ; f:label "bål i det fri"@da ; f:figure "camp-fire" ; f:source <https://lex.dk/forbr%C3%A6nding_-_kemisk_proces> .
+f:mas-soem a f:Card ; f:label "søm ruster udenfor"@da ; f:figure "card-nail-out" ; f:source <https://lex.dk/rust> .
+f:mas-staaluld a f:Card ; f:label "ståluld brænder"@da ; f:figure "card-steelwool" ; f:source <https://da.wikipedia.org/wiki/St%C3%A5luld> .
+f:mas-krukke a f:Card ; f:label "lys i lukket krukke"@da ; f:figure "card-jar-candle" ; f:source <https://lex.dk/Antoine_Laurent_de_Lavoisier> .
+f:mas-is a f:Card ; f:label "is i lukket glas"@da ; f:figure "card-jar-ice" ; f:source <https://lex.dk/Antoine_Laurent_de_Lavoisier> .
