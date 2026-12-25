@@ -1,0 +1,189 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: alle figurer ligger på tern, og et script har regnet deres areal ud af hjørnerne. Huset og skibet er prøvet punkt for punkt: de bruger alle syv stykker, og ingen dækker hinanden.
+# Det manglende felt: de fire stykker fylder 32 tern i begge figurer. En rigtig trekant på 13 gange 5 ville fylde 32 en halv.
+
+f:modul-tangram a f:Module ;
+  f:teaches f:tangram ;
+  f:question "Kan syv stykker blive til hvad som helst?"@da ;
+  f:steps (
+    [ f:figure "tan-square" ;
+      f:text "Et kvadrat er klippet i syv stykker. Det hedder et tangram. Der er 5 trekanter i tre størrelser, et kvadrat og et parallelogram. Et parallelogram ligner et rektangel, der er skubbet skævt. Siderne over for hinanden er lige lange."@da ;
+      f:sources (
+        [ f:claim "Et tangram er et kvadrat, der er klippet i syv stykker."@da ; f:title "tangram" ; f:url <https://lex.dk/tangram> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "tan-moved" ;
+      f:text "De samme syv stykker kan blive til et hus eller et skib. Reglerne er enkle. Alle syv skal bruges. De skal ligge fladt, og ingen må ligge oven på en anden."@da ]
+    [ f:figure "tan-moved" ;
+      f:text "Hvilken figur dækker mest af bordet? De dækker lige meget! Der er ikke klippet noget af, og der er ikke kommet noget til. Hvor meget en figur dækker, hedder dens areal. Arealet ændrer sig ikke, når man flytter rundt på stykkerne."@da ]
+    [ f:figure "tan-half" ;
+      f:text "Er de to {a:halvdele} af et kvadrat helt ens? Klip fra hjørne til hjørne, og læg dem oven på hinanden. De passer. Så dækker hver trekant præcis det halve. Sådan kan man sammenligne arealer helt uden tal."@da ]
+    [ f:figure "tan-same" ;
+      f:text "Læg {a:to små} {b:trekanter} sammen. De kan blive til et kvadrat, en større trekant eller et parallelogram. De tre figurer ligner slet ikke hinanden. Men de har samme areal, for de er lavet af det samme."@da ]
+    [ f:figure "tan-area" ;
+      f:text "Så kan den lille trekant bruges som mål. {a:Parallelogrammet} er 2 små. Det er kvadratet og den mellemstore trekant også. {b:En stor trekant} er 4 små. Den ser meget større ud, men nu ved du præcis, hvor meget."@da ]
+    [ f:figure "tan-sixteen" ;
+      f:text "Hele tangrammet er 16 små trekanter. Så er huset og skibet også 16. Du behøver ikke tælle igen. Det gælder alle figurer af de syv stykker. Det gælder også dem, ingen har fundet på endnu."@da ]
+    [ f:figure "tan-edge" ;
+      f:text "Arealet er det samme, men kanten er det ikke. {a:Fire tern på række} har 10 ternsider udenom. {b:De samme fire i et kvadrat} har kun 8. Når to tern ligger side om side, gemmer de en side for hinanden. I kvadratet er flere sider gemt."@da ]
+    [ f:figure "tan-flip" ;
+      f:text "Stykkerne må drejes og vendes om. For de seks andre er det nok at dreje. {a:Parallelogrammet} er anderledes. {b:Vendt om} skråner det den anden vej, og det kan du ikke dreje dig til. Det kan nemlig ikke foldes, så halvdelene passer."@da ]
+    [ f:figure "tan-gap" ;
+      f:text "Se godt efter. Den øverste trekant er lagt af fire stykker. De samme fire stykker er flyttet rundt nedenunder, og nu mangler der et felt! Er det løgn, at arealet altid er det samme? Tænk, før du går videre."@da ]
+    [ f:figure "tan-gap-why" ;
+      f:text "Kanten er ikke lige! Læg {a:en lineal} langs den. På {b:den ene figur} går kanten ind, og på den anden buler den ud. Forskellen er præcis ét felt."@da ]
+    [ f:figure "tan-gap-why" ;
+      f:text "Hvorfor er der et knæk? Den ene trekant går 3 op, når den går 8 hen. Den anden går 2 op på 5. Gå 40 hen. Så er den ene 15 oppe og den anden 16."@da ]
+    [ f:figure "tan-gap-why" ;
+      f:text "Dit øje så en trekant, fordi den næsten var der. Derfor er det ikke nok, at noget ser rigtigt ud. I matematik skal man kunne sige hvorfor. Så opdager man, når øjet bliver snydt."@da ]
+    [ f:figure "tan-any" ;
+      f:text "Kan enhver mangekant klippes om til en anden? Ja, hvis de har samme areal, og du selv må vælge, hvor du klipper. Her bliver en trekant til et rektangel. Man har bevist, at det altid kan lade sig gøre."@da ;
+      f:sources (
+        [ f:claim "To mangekanter med samme areal kan altid klippes i de samme stykker."@da ; f:title "Wallace–Bolyai–Gerwien theorem" ; f:url <https://en.wikipedia.org/wiki/Wallace%E2%80%93Bolyai%E2%80%93Gerwien_theorem> ]
+      ) ]
+    [ f:figure "tan-any" ;
+      f:text "Hvorfor altid? Enhver mangekant kan deles i trekanter, og hver trekant kan blive til et rektangel. Rektanglerne kan klippes om, så de er lige brede, og stables til ét. Gør det samme med den anden mangekant, og gå så baglæns. Nogle gange kræver det mange klip."@da ]
+    [ f:figure "tan-round" ;
+      f:text "Kan {a:en cirkel} klippes om til {b:et kvadrat}? Nej, ikke med en saks. Klip en rund kant, og du får to nye: én buler ud, og én buler ind. De går lige op. Men cirklens egen kant buler kun ud, så der er altid noget rundt tilbage."@da ;
+      f:sources (
+        [ f:claim "En cirkel kan ikke klippes med en saks og samles til et kvadrat."@da ; f:title "Tarski's circle-squaring problem" ; f:url <https://en.wikipedia.org/wiki/Tarski%27s_circle-squaring_problem> ]
+      ) ]
+    [ f:figure "tan-round" ;
+      f:text "Beviset for det kom i 1963. Men tænk dig stykker så indviklede, at ingen saks kan klippe dem. Med dem kan {a:cirklen} faktisk blive til {b:kvadratet}. Det blev vist i 1990 og kræver matematik på et højt niveau."@da ;
+      f:sources (
+        [ f:claim "Saksebeviset er fra 1963, og i 1990 viste Laczkovich, at det kan lade sig gøre med stykker, ingen saks kan klippe."@da ; f:title "Tarski's circle-squaring problem" ; f:url <https://en.wikipedia.org/wiki/Tarski%27s_circle-squaring_problem> ]
+      ) ]
+    [ f:figure "tan-history" ;
+      f:text "Tangram er kinesisk legetøj. Navnet kommer måske af {a:tang}, som betyder kinesisk. Resten, gram, er græsk og betyder tegn. Det er kun måske, for ingen ved det sikkert. Også i historie skal man kunne sige, hvor man ved det fra."@da ;
+      f:sources (
+        [ f:claim "Ordet tangram kommer måske af kinesisk tang og græsk gramma."@da ; f:title "tangram" ; f:url <https://lex.dk/tangram> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "tan-make" ;
+      f:text "Så syv stykker kan blive til rigtig meget, men ikke til alt. Kanterne er altid lige, og arealet er altid det samme. Lav dit eget af pap. Tegn et kvadrat med 4 tern på hver led, og klip langs {a:stregerne}. Så dækker hver lille trekant lige så meget som ét tern."@da ]
+  ) ;
+  f:tasks (
+    f:tangram-kvadrat-i-smaa
+    f:tangram-daekker
+    f:tangram-rektangel-af-halve
+    f:tangram-to-ens
+    f:tangram-vende-om
+    f:tangram-stoerrelse
+    f:tangram-uden-kvadrat
+    f:tangram-store-i-hele
+    f:tangram-voksende-trekant
+    f:tangram-voksende-fire
+    f:tangram-stjernen
+    f:tangram-korteste-kant
+    f:tangram-manglende-felt
+  ) .
+
+f:tangram-kvadrat-i-smaa a f:NumberTask ; f:exercises f:tangram ;
+  f:prompt "To små trekanter dækker det lille kvadrat. Du klipper et andet, ens kvadrat langs begge linjer fra hjørne til hjørne. Hvor mange stykker får du?"@da ;
+  f:answer 4 ;
+  f:hint "Tegn kvadratet med et kryds i. Tæl felterne."@da ;
+  f:because "Krydset laver 4 ens trekanter. Hver af dem dækker det halve af en lille trekant."@da .
+
+f:tangram-daekker a f:SortTask ; f:exercises f:tangram ;
+  f:prompt "Hvor meget dækker hver figur? To halve tern er lige så meget som ét helt."@da ;
+  f:groups (
+    [ f:label "Lige så meget som 4 tern"@da ; f:cards ( f:daekker-tri f:daekker-l f:daekker-par ) ]
+    [ f:label "Mere"@da ; f:cards ( f:daekker-tri2 f:daekker-t f:daekker-hus ) ]
+    [ f:label "Mindre"@da ; f:cards ( f:daekker-dia ) ]
+  ) ;
+  f:hint "Tæl de hele tern først. Læg så de halve sammen to og to."@da ;
+  f:because "Figur 2, 4 og 5 ser helt forskellige ud, men de dækker alle 4 tern."@da .
+
+f:tangram-rektangel-af-halve a f:NumberTask ; f:exercises f:tangram ;
+  f:figure "tan-task-rect" ;
+  f:prompt "Hvor mange halve tern skal der til at dække rektanglet?"@da ;
+  f:answer 12 ;
+  f:hint "Hvor mange halve går der til ét helt tern? Gå så alle ternene igennem."@da ;
+  f:because "Der er 6 tern, og hvert er 2 halve. 2, 4, 6, 8, 10, 12."@da .
+
+f:tangram-to-ens a f:SortTask ; f:exercises f:tangram ;
+  f:figure "tan-task-two" ;
+  f:prompt "Du har to ens trekanter. De skal ligge side mod side og må gerne vendes om. Hvad kan de blive til?"@da ;
+  f:groups (
+    [ f:label "Kan lægges"@da ; f:cards ( f:toens-rekt f:toens-lig f:toens-par f:toens-hoej ) ]
+    [ f:label "Kan ikke"@da ; f:cards ( f:toens-kva f:toens-stor ) ]
+  ) ;
+  f:hint "Klip to ens trekanter ud, og prøv. To sider, der ligger mod hinanden, skal være lige lange."@da ;
+  f:because "Hver gang ligger to lige lange sider mod hinanden. Et kvadrat kræver, at trekantens to korte sider er lige lange. Bliver to af dem til en ny trekant, har den to lige lange sider. Det har figur 5 ikke."@da .
+
+f:tangram-vende-om a f:SortTask ; f:exercises f:tangram ;
+  f:prompt "Du klipper figurerne ud og lægger dem med bagsiden op. Hvilke kan du dreje, så de ser ud som før?"@da ;
+  f:groups (
+    [ f:label "Det er nok at dreje"@da ; f:cards ( f:daekker-tri f:daekker-dia f:daekker-t f:daekker-hus ) ]
+    [ f:label "Kan ikke drejes på plads"@da ; f:cards ( f:daekker-l f:daekker-par ) ]
+  ) ;
+  f:hint "Kan figuren foldes, så de to halvdele passer?"@da ;
+  f:because "Figur 2, 3, 6 og 7 kan foldes, så halvdelene passer. Det kan figur 4 og 5 ikke."@da .
+
+f:tangram-stoerrelse a f:OrderTask ; f:exercises f:tangram ;
+  f:figure "tan-square" ;
+  f:prompt "Læg dem efter areal. Den, der dækker mindst, skal ligge først."@da ;
+  f:order ( "en lille trekant"@da "det lille kvadrat"@da "en stor trekant"@da "hele tangrammet"@da ) ;
+  f:hint "Hvor mange små trekanter skal der til at dække hver af dem?"@da ;
+  f:because "1, 2, 4 og 16 små trekanter."@da .
+
+f:tangram-uden-kvadrat a f:NumberTask ; f:exercises f:tangram ;
+  f:figure "tan-task-house" ;
+  f:prompt "Huset er lagt af alle syv stykker. Du tager det lille kvadrat ud. Hvor mange små trekanter dækker resten?"@da ;
+  f:answer 14 ;
+  f:hint "Hele tangrammet er 16 små. Hvor mange små er kvadratet?"@da ;
+  f:because "Kvadratet er 2 små. Fra 16 tæller du to ned: 15, 14."@da .
+
+f:tangram-store-i-hele a f:NumberTask ; f:exercises f:tangram ;
+  f:figure "tan-square" ;
+  f:prompt "Hvor mange store trekanter skal der til at dække hele det store kvadrat?"@da ;
+  f:answer 4 ;
+  f:hint "Se på tegningen. Hvor meget af kvadratet dækker de to store tilsammen?"@da ;
+  f:because "De to store dækker den ene halvdel. Så skal der to mere til den anden."@da .
+
+f:tangram-voksende-trekant a f:NumberTask ; f:exercises f:tangram ;
+  f:figure "tan-task-grow" ;
+  f:prompt "Hvor mange små trekanter er der i den største?"@da ;
+  f:answer 9 ;
+  f:hint "Tegn stregerne ind i den tomme trekant. Tæl så én række ad gangen."@da ;
+  f:because "Rækkerne har 1, 3 og 5. Tilsammen er det 9."@da .
+
+f:tangram-voksende-fire a f:NumberTask ; f:exercises f:tangram ;
+  f:figure "tan-task-grow" ;
+  f:prompt "Trekanterne vokser videre: 1, 4, 9. Hvor mange små trekanter er der, når siden er 4 lang?"@da ;
+  f:answer 16 ;
+  f:hint "Der kommer en ny række forneden. Hvor mange er der i den? Rækkerne før havde 1, 3 og 5."@da ;
+  f:because "Den nye række har 7. Fra 9 tæller du 7 frem til 16. Så stort er tangrammet også."@da .
+
+f:tangram-stjernen a f:NumberTask ; f:exercises f:tangram ;
+  f:figure "tan-task-hexstar" ;
+  f:prompt "Alle takkerne er ens. Hvor mange af de farvede trekanter skal der til at dække hele stjernen?"@da ;
+  f:answer 12 ;
+  f:hint "Tegn streger fra midten ud til hjørnerne i sekskanten. Hvad ser du?"@da ;
+  f:because "Sekskanten deler sig i 6 trekanter, der er lige så store som takkerne. 6 takker og 6 i midten er 12."@da .
+
+f:tangram-korteste-kant a f:NumberTask ; f:exercises f:tangram ;
+  f:prompt "6 tern skal ligge side mod side. Hvor mange ternsider er der udenom, når du gør kanten så kort som muligt?"@da ;
+  f:answer 10 ;
+  f:hint "Læg dem på en række, og tæl. Prøv så at samle dem mere. Hvor mange sider kan du gemme?"@da ;
+  f:because "To rækker med 3 har 10 sider udenom. På én lang række er der 14."@da .
+
+f:tangram-manglende-felt a f:NumberTask ; f:exercises f:tangram ;
+  f:prompt "Et ark er klippet i fire stykker og dækker 32 tern. Du lægger stykkerne om, så der er ét tomt felt inde i midten. Hvor mange tern er der nu inden for den yderste kant?"@da ;
+  f:answer 33 ;
+  f:hint "Stykkerne dækker det samme som før. Hvad er der ellers inden for kanten?"@da ;
+  f:because "Stykkerne dækker stadig 32, og det tomme felt gør det til 33. Kanten må altså være flyttet en lille smule."@da .
+
+f:daekker-tri a f:Card ; f:label "figur 2"@da ; f:figure "tan-card-tri" ; f:source <https://lex.dk/areal> .
+f:daekker-l a f:Card ; f:label "figur 4"@da ; f:figure "tan-card-l" ; f:source <https://lex.dk/areal> .
+f:daekker-par a f:Card ; f:label "figur 5"@da ; f:figure "tan-card-par" ; f:source <https://lex.dk/areal> .
+f:daekker-tri2 a f:Card ; f:label "figur 1"@da ; f:figure "tan-card-tri2" ; f:source <https://lex.dk/areal> .
+f:daekker-t a f:Card ; f:label "figur 6"@da ; f:figure "tan-card-t" ; f:source <https://lex.dk/areal> .
+f:daekker-hus a f:Card ; f:label "figur 7"@da ; f:figure "tan-card-hus" ; f:source <https://lex.dk/areal> .
+f:daekker-dia a f:Card ; f:label "figur 3"@da ; f:figure "tan-card-dia" ; f:source <https://lex.dk/areal> .
+f:toens-rekt a f:Card ; f:label "figur 1"@da ; f:figure "tan-card-two-rekt" ; f:source <https://lex.dk/trekant> .
+f:toens-lig a f:Card ; f:label "figur 3"@da ; f:figure "tan-card-two-lig" ; f:source <https://lex.dk/trekant> .
+f:toens-par a f:Card ; f:label "figur 4"@da ; f:figure "tan-card-two-par" ; f:source <https://lex.dk/trekant> .
+f:toens-hoej a f:Card ; f:label "figur 6"@da ; f:figure "tan-card-two-hoej" ; f:source <https://lex.dk/trekant> .
+f:toens-kva a f:Card ; f:label "figur 2"@da ; f:figure "tan-card-two-kva" ; f:source <https://lex.dk/trekant> .
+f:toens-stor a f:Card ; f:label "figur 5"@da ; f:figure "tan-card-two-stor" ; f:source <https://lex.dk/trekant> .

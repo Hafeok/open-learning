@@ -399,7 +399,7 @@ Et modul med ren regning har skabeloner i stedet for opgaver. Barnet vælger sel
 
 | # | Regel | Kontrol |
 |---|---|---|
-| T1 | Dansk, mærket `@da` | Test, undtagen `build` |
+| T1 | Dansk, mærket `@da`, også når der står fremmede ord i teksten. Se T12 | Test, undtagen `build` |
 | T2 | Teksten fungerer læst højt. Skriv *gange*, ikke `·`, i det, der læses op, og ingen parenteser. Skabeloner må bruge tegnene | Læs |
 | T3 | Korte sætninger: normalt under 10 ord og sjældent over 14. Det gælder sætningen, aldrig hvor meget der bliver forklaret | Læs |
 | T4 | Enkelt sprog, svær tanke. Ingen ros, ingen *Husk nu*, ingen *forkert*, når barnet svarer | Læs |
@@ -410,6 +410,15 @@ Et modul med ren regning har skabeloner i stedet for opgaver. Barnet vælger sel
 | T9 | Børnenes navne, alder og svar står aldrig i indholdet, heller ikke i en kommentar | Læs |
 | T10 | Teksten siger *du*. Den regner ikke med en bestemt alder, et bestemt køn eller en bestemt familie, og den siger aldrig, at noget er for børn | Læs |
 | T11 | Et råd om sikkerhed eller sundhed er kun med, hvor det øger forståelsen af emnet. Det siger hvorfor og har en myndighed som kilde (Q5) | Læs |
+| T12 | Engelsk, tysk og fransk står i `{en:…}`, `{de:…}` og `{fr:…}`, så den rigtige stemme siger ordene. Danske låneord, fx *computer*, mærkes ikke | Læs |
+
+Sådan ser T12 ud: `"På engelsk siger man {en:Thank you}. Det er høfligt."@da`.
+
+- Mærket går om hele det fremmede stykke, også når det er flere sætninger. Tegnet efter det hører til den danske sætning.
+- Et mærke kan ikke stå inde i et andet. `{a:…}` og `{en:…}` kan altså ikke farve og tale på samme ord.
+- I `f:text` på `FillSentencesTask`, `MarkWordsTask` og `PunctuateTask` går mærket om hele teksten eller slet ikke: `"{en:He _ to school.}"`. Ordet i `f:word` mærkes ikke.
+- Etiketter, kort, brikker og svar mærkes ikke. De bliver ikke læst op med de fremmede stemmer.
+- En tekst med fremmede ord har ingen højttaler, før lydfilen er lavet. Den danske stemme på enheden ville lære barnet en forkert udtale.
 
 ## Figur
 

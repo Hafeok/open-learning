@@ -3,7 +3,7 @@
 # requires-python = "==3.11.*"
 # dependencies = ["chatterbox-tts==0.1.7", "setuptools<80", "num2words", "soundfile"]
 # ///
-"""Records the texts that have no recording, in one voice: Nic from Røst v3.
+"""Records the texts that have no recording. The Danish voice is Nic from Røst v3.
 
   uv run tools/speech.py             the texts in the modules
   uv run tools/speech.py --animals   other options are passed on to tools/speech.cs
@@ -13,6 +13,7 @@ and a speech recogniser picks the reading closest to the text. Sentences that ne
 are listed at the end, so a person can listen to them.
 Once the models are downloaded, HF_HUB_OFFLINE=1 saves asking Hugging Face about them. Finished sentences are
 kept in ~/.cache/fundament-speech, so a run that was stopped carries on where it left off.
+Words marked as English, German or French are recorded by tools/speech_foreign.py, which needs uv.
 Needs dotnet, ffmpeg and about 8 GB of memory. The jobs share the models, one job per processor core.
 """
 import argparse
@@ -23,6 +24,7 @@ import os
 import re
 import subprocess
 from pathlib import Path
+from typing import NamedTuple
 
 VOICE_MODEL = "CoRal-project/roest-v3-chatterbox-500m"
 VOICE_SAMPLE = "audio_samples/00_nic_00_t0.8_p0.95_e0.5_c0.5_m0.05_r2.0.wav"
@@ -31,6 +33,8 @@ TAKES = 5
 CLOSE_ENOUGH = 0.9
 NEARLY = 0.8  # enough from the third reading on, but still listed
 PAUSE = 0.3
+BREATH = 0.12  # where the voice changes inside a sentence
+FOREIGN = {"en": "bf_emma", "de": "thorsten-high", "fr": "ff_siwis"}  # a new voice makes new files
 LARGE = [(18, "trillion"), (15, "billiard"), (12, "billion"), (9, "milliard"), (6, "million"), (3, "tusind"), (2, "hundrede")]
 os.environ.setdefault("TQDM_DISABLE", "1")
 # Latin names, with the spelling that makes the voice say them as they are said in Danish.
@@ -99,12 +103,40 @@ def spoken(text: str) -> str:
     return re.sub(r"\d+", lambda m: number(int(m.group())), text)
 
 
-def sentences(text: str) -> list[str]:
-    return [s for s in re.split(r"(?<=[.?!])\s+", spoken(text).strip()) if s]
+class Piece(NamedTuple):
+    """What one voice says in one go."""
+    language: str
+    text: str
 
 
-def cached(sentence: str) -> Path:
-    key = hashlib.sha256(f"{VOICE_SAMPLE}\n{sentence}".encode()).hexdigest()[:16]
+def split(text: str) -> list[str]:
+    return [s for s in re.split(r"(?<=[.?!])\s+", text.strip()) if s]
+
+
+def pieces(text: str) -> list[tuple[Piece, float]]:
+    """What is said, and the pause after it. A sentence such as "Sig {en:Hello}." is cut where the voice changes."""
+    runs = re.split(r"\{((?:en|de|fr):[^{}]*)\}", text)
+    if len(runs) == 1:
+        return [(Piece("da", s), PAUSE) for s in split(spoken(text))]
+    found = []
+    for n, run in enumerate(runs):
+        if n % 2:
+            language, said = run.split(":", 1)
+            found += [(Piece(language, s if s[-1] in ".?!" else f"{s}."), PAUSE if s[-1] in ".?!" else BREATH)
+                      for s in split(said)]
+            continue
+        # What stands right after a mark, such as a full stop, belongs to the sentence before.
+        after = re.match(r"[\W_]*", run)[0]
+        if found and re.search(r"[.?!]", after):
+            found[-1] = (found[-1][0], PAUSE)
+        found += [(Piece("da", f"{s[0].upper()}{s[1:]}" + ("" if s[-1] in ".?!,:" else ",")), PAUSE if s[-1] in ".?!" else BREATH)
+                  for s in split(spoken(run[len(after):]))]
+    return found
+
+
+def cached(piece: Piece) -> Path:
+    voice = VOICE_SAMPLE if piece.language == "da" else FOREIGN[piece.language]
+    key = hashlib.sha256(f"{voice}\n{piece.text}".encode()).hexdigest()[:16]
     return CACHE / f"{key}.wav"
 
 
@@ -142,10 +174,10 @@ def hear(audio) -> str:
         return listener_tokens.decode(listener(values).logits.argmax(-1)[0])
 
 
-def record(sentence: str) -> tuple[str, float, str]:
+def record(piece: Piece) -> tuple[str, float, str]:
     import soundfile
 
-    best = (-1.0, "", None)
+    sentence, best = piece.text, (-1.0, "", None)
     for take in range(TAKES):
         torch.manual_seed(take)
         try:
@@ -162,7 +194,7 @@ def record(sentence: str) -> tuple[str, float, str]:
     score, heard, audio = best
     if audio is None:
         return sentence, 0.0, ""
-    target = cached(sentence)
+    target = cached(piece)
     partial = target.with_suffix(".part")
     soundfile.write(partial, audio.numpy(), voice.sr, format="WAV")
     partial.with_suffix(".txt").write_text(f"{score:.2f}\t{sentence}\t{heard}\n")
@@ -170,22 +202,37 @@ def record(sentence: str) -> tuple[str, float, str]:
     return sentence, score, heard
 
 
-def join(parts: list[Path], target: Path) -> None:
-    """Trims each sentence, sets a pause between them, and evens out the loudness."""
+def record_foreign(todo: list[Piece]) -> None:
+    lines = "".join(f"{p.language}\t{cached(p)}\t{p.text}\n" for p in todo)
+    # HF_HUB_OFFLINE is set by someone who has the Danish models, and says nothing about these.
+    env = {name: value for name, value in os.environ.items() if name != "HF_HUB_OFFLINE"}
+    subprocess.run(["uv", "run", "--script", str(Path(__file__).with_name("speech_foreign.py"))],
+                   input=lines, text=True, encoding="utf-8", env=env, check=True)
+
+
+def join(parts: list[tuple[Path, float]], target: Path, voices_differ: bool) -> None:
+    """Trims each piece, sets the pause after it, and evens out the loudness."""
     import numpy
     import soundfile
 
-    pieces = []
-    for part in parts:
-        audio, rate = soundfile.read(part, dtype="float32")
+    joined, rate = [], 24000
+    for part, pause in parts:
+        audio, own_rate = soundfile.read(part, dtype="float32")
+        if own_rate != rate:  # the German voice
+            import torch
+            import torchaudio
+
+            audio = torchaudio.functional.resample(torch.from_numpy(audio), own_rate, rate).numpy()
+        if voices_differ:  # and they are not equally loud
+            audio = audio * (0.08 / max(1e-4, float(numpy.sqrt(numpy.mean(audio[numpy.abs(audio) > 0.006] ** 2)))))
         loud = numpy.flatnonzero(numpy.abs(audio) > 0.006)
         margin = int(0.05 * rate)
-        pieces += [audio[max(0, loud[0] - margin):loud[-1] + margin], numpy.zeros(int(PAUSE * rate), "float32")]
+        joined += [audio[max(0, loud[0] - margin):loud[-1] + margin], numpy.zeros(int(pause * rate), "float32")]
     target.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         ["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "-",
          "-af", "loudnorm=I=-18:TP=-2", "-ar", "24000", "-b:a", "48k", "-map_metadata", "-1", str(target)],
-        input=numpy.concatenate(pieces).tobytes(), check=True)
+        input=numpy.concatenate(joined).tobytes(), check=True)
 
 
 def main() -> None:
@@ -212,9 +259,13 @@ def main() -> None:
     missing.sort(key=lambda m: 0 if last[m[1]] in first or last[m[1]] not in everything else 1)
 
     CACHE.mkdir(parents=True, exist_ok=True)
-    todo = [s for s in dict.fromkeys(s for _, text in missing for s in sentences(text)) if not cached(s).exists()]
+    todo = [p for p in dict.fromkeys(p for _, text in missing for p, _ in pieces(text)) if not cached(p).exists()]
     print(f"{len(missing)} texts, {len(todo)} sentences to record", flush=True)
 
+    foreign = [p for p in todo if p.language != "da"]
+    todo = [p for p in todo if p.language == "da"]
+    if foreign and not options.finished:
+        record_foreign(foreign)
     if todo and not options.finished:
         load()
         # The model keeps some memory for every sentence, so each job starts afresh now and then.
@@ -224,11 +275,12 @@ def main() -> None:
 
     unsure, waiting = {}, 0
     for file, text in missing:
-        parts = [cached(s) for s in sentences(text)]
+        said = pieces(text)
+        parts = [cached(p) for p, _ in said]
         if not all(p.exists() for p in parts):
             waiting += 1
             continue
-        join(parts, Path(file))
+        join([(cached(p), pause) for p, pause in said], Path(file), any(p.language != "da" for p, _ in said))
         for part in parts:
             score, sentence, heard = part.with_suffix(".txt").read_text().rstrip("\n").split("\t")
             if float(score) < CLOSE_ENOUGH:

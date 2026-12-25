@@ -1,58 +1,100 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver Rene stoffer og Ild. Atomer kommer i sit eget emne, så her hedder de partiklens dele.
 #
 # Kontrol af facit: sorteringer er fakta med kilde på kortet. Boksene er talt i svg-filerne: samme par før og efter er samme stof. Tal er regnet efter af et script.
-# - Brændende stearin giver vanddamp og kuldioxid, og vandet kan ses som dug på et koldt glas: Faraday, https://www.gutenberg.org/cache/epub/14474/pg14474.html
-# - Æg: proteinerne folder sig ud og filtrer sammen. I 2015 fik kemikere nogle af dem foldet rigtigt igen: https://phys.org/news/2015-01-chemists-unboil-eggs.pdf
-# - Eddike og natron bliver koldere: https://www.acs.org/middleschoolchemistry/lessonplans/chapter6/lesson7.html
-# - Rust: https://en.wikipedia.org/wiki/Rust. Eddike og natron: https://en.wikipedia.org/wiki/Sodium_bicarbonate
-# - Karamel: https://en.wikipedia.org/wiki/Caramelization. Sukker begynder at gå i stykker, mens det smelter, så grænsen er ikke skarp.
+# - Karamel: sukker begynder at gå i stykker, mens det smelter, så grænsen er ikke skarp. Det står i forklaringen.
 
 f:modul-nyt-stof a f:Module ;
   f:teaches f:nyt-stof ;
   f:question "Kan man gøre et stegt æg råt igen?"@da ;
   f:steps (
     [ f:figure "new-melt-burn" ;
-      f:text "{a:Stearin} kan smelte. Når det bliver koldt, er det stearin igen. Men det stearin, der brænder, kommer ikke tilbage. Det er blevet til to {b:nye stoffer}, der flyver væk: vanddamp og kuldioxid."@da ]
+      f:text "{a:Stearin} kan smelte. Når det bliver koldt, er det stearin igen. Men det stearin, der brænder, kommer ikke tilbage. Det er blevet til to {b:nye stoffer}, der flyver væk: vanddamp og kuldioxid."@da ;
+      f:sources (
+        [ f:claim "Når et stof med kulstof og brint brænder helt, bliver det til kuldioxid og vanddamp."@da ; f:title "Forbrænding" ; f:url <https://lex.dk/forbr%C3%A6nding_-_kemisk_proces> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-dew" ;
-      f:text "Kan man se det? En voksen holder et koldt, tørt glas over flammen. Lidt efter sidder der {b:dug} på glasset. Det er vand!"@da ]
+      f:text "Kan man se det? En voksen holder et koldt, tørt glas over flammen. Lidt efter sidder der {b:dug} på glasset. Det er vand!"@da ;
+      f:sources (
+        [ f:claim "Holder man et koldt glas over et lys, kommer der vand på glasset."@da ; f:title "Michael Faraday: The Chemical History of a Candle" ; f:url <https://www.gutenberg.org/cache/epub/14474/pg14474.html> ]
+      ) ]
     [ f:figure "new-dew" ;
       f:text "Måske kom vandet bare fra luften? Hold et lige så koldt glas ved siden af. Kommer der ingen dug dér, kom vandet fra flammen. Der var ikke noget vand i stearinen. Det blev til i flammen."@da ]
     [ f:figure "new-particles" ;
-      f:text "Når noget {b:smelter}, flytter partiklerne sig bare. De er de samme. Når noget {a:brænder}, går partiklerne selv i stykker, og deres dele sætter sig sammen på en ny måde. Nye partikler er et nyt stof. Det hedder en kemisk reaktion."@da ]
+      f:text "Når noget {b:smelter}, flytter partiklerne sig bare. De er de samme. Når noget {a:brænder}, går partiklerne selv i stykker, og deres dele sætter sig sammen på en ny måde. Nye partikler er et nyt stof. Det hedder en kemisk reaktion."@da ;
+      f:sources (
+        [ f:claim "I en kemisk reaktion bliver de samme atomer sat sammen på en ny måde."@da ; f:title "Kemisk reaktion" ; f:url <https://lex.dk/kemisk_reaktion> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-dew" ;
-      f:text "Så kan du svare på, hvor {b:vandet} kom fra. Vand er bygget af brint og ilt. Brint er alene en let gas, der kan brænde. I stearin sidder der brint som en del af partiklerne. I flammen slipper brinten og går sammen med luftens ilt."@da ]
+      f:text "Så kan du svare på, hvor {b:vandet} kom fra. Vand er bygget af brint og ilt. Brint er alene en let gas, der kan brænde. I stearin sidder der brint som en del af partiklerne. I flammen slipper brinten og går sammen med luftens ilt."@da ;
+      f:sources (
+        [ f:claim "Brint er en meget let gas, som brænder og bliver til vand."@da ; f:title "Hydrogen" ; f:url <https://lex.dk/hydrogen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-particles" ;
       f:text "Hvorfor brænder vand ikke, når brint kan brænde? Et nyt stof kan noget andet end det, det blev lavet af. Vandets brint sidder allerede sammen med ilt. Det er måden, delene sidder på, der bestemmer, hvad stoffet kan."@da ]
     [ f:figure "new-hold" ;
-      f:text "Hvorfor sætter delene sig sammen på en ny måde? I {b:vanddamp og kuldioxid} holder delene hårdere fast i hinanden end i stearin og ilt. Det er som at rulle ned i en dal. Når de falder på plads, bliver der {a:varme} til overs. Det er den varme, du mærker fra et lys."@da ]
+      f:text "Hvorfor sætter delene sig sammen på en ny måde? I {b:vanddamp og kuldioxid} holder delene hårdere fast i hinanden end i stearin og ilt. Det er som at rulle ned i en dal. Når de falder på plads, bliver der {a:varme} til overs. Det er den varme, du mærker fra et lys."@da ;
+      f:sources (
+        [ f:claim "Der bliver varme til overs, når delene sidder hårdere fast efter reaktionen end før."@da ; f:title "Eksoterm" ; f:url <https://lex.dk/eksoterm> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-hold" ;
-      f:text "Hvorfor brænder {a:stearinen} så ikke i skuffen? De gamle partikler skal først rives op. Det er bakken på tegningen. En tændstik giver nok varme til at komme over den. Bagefter giver ilden selv varme til de næste partikler."@da ]
+      f:text "Hvorfor brænder {a:stearinen} så ikke i skuffen? De gamle partikler skal først rives op. Det er bakken på tegningen. En tændstik giver nok varme til at komme over den. Bagefter giver ilden selv varme til de næste partikler."@da ;
+      f:sources (
+        [ f:claim "Der skal noget energi til, før en reaktion kan gå i gang."@da ; f:title "Aktiveringsenergi" ; f:url <https://lex.dk/aktiveringsenergi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-signs" ;
       f:text "Hvordan opdager man et nyt stof? Kig efter tegn. Der kommer en ny farve eller en ny lugt, eller der bobler gas op. Det bliver varmt eller koldt helt af sig selv. Eller der kommer klumper i noget, der var klart."@da ]
     [ f:figure "new-false" ;
       f:text "Men tegn kan snyde. Kogende vand bobler, og det er stadig vand. Rød saft farver vand, men det er kun en blanding. Et {a:glødende} søm lyser, og det er stadig jern. Spørg altid: er partiklerne nye?"@da ]
     [ f:figure "new-rust" ;
-      f:text "Et søm i regnvejr ruster. Jernet går sammen med {b:ilt} og {b:vand} og bliver til {a:rust}. Rust er et nyt stof. Det er brunt og smuldrer. Der kommer også varme, men så langsomt, at du ikke mærker det."@da ]
+      f:text "Et søm i regnvejr ruster. Jernet går sammen med {b:ilt} og {b:vand} og bliver til {a:rust}. Rust er et nyt stof. Det er brunt og smuldrer. Der kommer også varme, men så langsomt, at du ikke mærker det."@da ;
+      f:sources (
+        [ f:claim "Rust bliver dannet, når jern går sammen med ilt og vand."@da ; f:title "Rust" ; f:url <https://lex.dk/rust> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-fizz" ;
-      f:text "Hæld {b:eddike} på {a:natron}. Det skummer med det samme. Gassen er kuldioxid, og den var der ikke før. Bagepulver gør det samme inde i en dej. Gassen laver hullerne i kagen."@da ]
+      f:text "Hæld {b:eddike} på {a:natron}. Det skummer med det samme. Gassen er kuldioxid, og den var der ikke før. Bagepulver gør det samme inde i en dej. Gassen laver hullerne i kagen."@da ;
+      f:sources (
+        [ f:claim "Natron og syre bliver til kuldioxid og vand."@da ; f:title "Natriumhydrogencarbonat" ; f:url <https://da.wikipedia.org/wiki/Natriumhydrogencarbonat> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Bagepulver laver kuldioxid i dejen, så kagen hæver."@da ; f:title "Bagepulver" ; f:url <https://lex.dk/bagepulver> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-fizz" ;
-      f:text "Mærk på glasset med {b:eddike} og {a:natron}. Det er blevet koldere! Her koster det mere at rive delene løs, end de giver igen. Resten tager de fra vandets varme. Hvorfor det alligevel sker, kræver svær matematik."@da ]
+      f:text "Mærk på glasset med {b:eddike} og {a:natron}. Det er blevet koldere! Her koster det mere at rive delene løs, end de giver igen. Resten tager de fra vandets varme. Hvorfor det alligevel sker, kræver svær matematik."@da ;
+      f:sources (
+        [ f:claim "Nogle reaktioner tager varme fra omgivelserne."@da ; f:title "Endoterm" ; f:url <https://lex.dk/endoterm> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Når natron og en sur væske bruser, bliver blandingen koldere."@da ; f:title "Temperature changes in dissolving and reactions" ; f:url <https://www.acs.org/middleschoolchemistry/lessonplans/chapter6/lesson7.html> ]
+      ) ]
     [ f:figure "new-hold" ;
       f:text "Et lys skal tændes, men eddiken skummer af sig selv. Bakken er nemlig ikke lige høj for alle stoffer. For eddike og natron er den lav, og partiklernes egne stød er nok. For jern i regn er den højere. Dér kommer kun få over ad gangen, så rust tager lang tid."@da ]
     [ f:figure "new-back" ;
       f:text "Er det et nyt stof, når noget ikke kan komme tilbage? Nej. Et knust glas bliver aldrig helt, men skårene er stadig glas."@da ]
     [ f:figure "new-back" ;
-      f:text "Og nogle nye stoffer kan komme tilbage. Strøm kan dele vand i {a:brint} og ilt. Brænder man brinten, får man vand igen."@da ]
+      f:text "Og nogle nye stoffer kan komme tilbage. Strøm kan dele vand i {a:brint} og ilt. Brænder man brinten, får man vand igen."@da ;
+      f:sources (
+        [ f:claim "Strøm kan dele vand i brint og ilt."@da ; f:title "Elektrolyse" ; f:url <https://lex.dk/elektrolyse> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-egg" ;
-      f:text "Hvad så med ægget? I æggehvide er der lange tråde, der er foldet sammen. Varme folder dem ud. Så {a:filtrer} de sig ind i hinanden og bliver til noget hvidt og fast. De bliver ved med at være filtret, når det er koldt."@da ]
+      f:text "Hvad så med ægget? I æggehvide er der lange tråde, der er foldet sammen. Varme folder dem ud. Så {a:filtrer} de sig ind i hinanden og bliver til noget hvidt og fast. De bliver ved med at være filtret, når det er koldt."@da ;
+      f:sources (
+        [ f:claim "Varme ødelægger den måde, proteinerne i æg er foldet på."@da ; f:title "Denaturering" ; f:url <https://lex.dk/denaturering_-_biokemisk_proces> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-egg" ;
-      f:text "Er stegt æg så et nyt stof? Det er faktisk svært at sige. {a:Trådene} er næsten de samme, men de sidder på en ny måde. I 2015 fik forskere nogle af trådene fra et kogt æg foldet rigtigt igen. Men et helt råt æg fik de ikke."@da ]
+      f:text "Er stegt æg så et nyt stof? Det er faktisk svært at sige. {a:Trådene} er næsten de samme, men de sidder på en ny måde. I 2015 fik forskere nogle af trådene fra et kogt æg foldet rigtigt igen. Men et helt råt æg fik de ikke."@da ;
+      f:sources (
+        [ f:claim "I 2015 fik forskere nogle af proteinerne fra et kogt æg foldet rigtigt igen."@da ; f:title "Chemists find a way to unboil eggs" ; f:url <https://phys.org/news/2015-01-chemists-unboil-eggs.pdf> ]
+      ) ]
     [ f:figure "new-egg" ;
-      f:text "Den brune kant på et stegt æg er lettere. Den er nye stoffer med ny farve, ny lugt og ny smag. Det er kun det hvide, der er svært at sige noget om."@da ]
+      f:text "Den brune kant på et stegt æg er lettere. Den er nye stoffer med ny farve, ny lugt og ny smag. Det er kun det hvide, der er svært at sige noget om."@da ;
+      f:sources (
+        [ f:claim "Når mad bliver brun, ændrer den farve, duft og smag."@da ; f:title "Bruning" ; f:url <https://lex.dk/bruning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-body" ;
-      f:text "Det, der sker i et lys, sker også i dig. Din krop lader maden gå sammen med {b:ilt}, bare langsomt og uden flammer. Ud kommer {b:vanddamp} og {b:kuldioxid}, ligesom fra et lys. {a:Varmen} er grunden til, at du er cirka 37 grader."@da ]
+      f:text "Det, der sker i et lys, sker også i dig. Din krop lader maden gå sammen med {b:ilt}, bare langsomt og uden flammer. Ud kommer {b:vanddamp} og {b:kuldioxid}, ligesom fra et lys. {a:Varmen} er grunden til, at du er cirka 37 grader."@da ;
+      f:sources (
+        [ f:claim "Kroppen lader maden gå sammen med ilt, og ud kommer kuldioxid og vand."@da ; f:title "Respiration" ; f:url <https://lex.dk/respiration> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kroppen er cirka 37 grader indeni."@da ; f:title "Kropstemperatur" ; f:url <https://da.wikipedia.org/wiki/Kropstemperatur> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-body" ;
       f:text "Pust på en kold rude. Dampen bliver til dug. Det meste er vand, du har drukket. Men lidt af det er helt nyt."@da ]
   ) ;
@@ -103,7 +145,10 @@ f:nyt-stof-hvor-kommer-boblerne-fra a f:SortTask ; f:exercises f:nyt-stof ;
     [ f:label "Var der i forvejen"@da ; f:cards ( f:ny-kog f:stof-bobler ) ]
   ) ;
   f:hint "Hvad er der i boblerne, når vand koger? Og hvad var opløst i sodavanden?"@da ;
-  f:because "Når vand koger, er boblerne vand. Sodavandens gas var opløst i den. I tabletten og i natronen bliver gassen først til nu."@da .
+  f:because "Når vand koger, er boblerne vand. Sodavandens gas var opløst i den. I tabletten og i natronen bliver gassen først til nu."@da ;
+  f:sources (
+    [ f:claim "En brusetablet laver kuldioxid, når den kommer i vand."@da ; f:title "Brusetabletter" ; f:url <https://lex.dk/brusetabletter> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
 
 f:nyt-stof-turen a f:NumberTask ; f:exercises f:nyt-stof ;
   f:prompt "Du brækker en gren i stykker. Du tænder bål med den. Du smelter sne i en gryde over bålet. Du koger vandet. Så steger du en skumfidus, til den er helt sort. Hvor mange af de 5 ting laver nye stoffer?"@da ;
@@ -118,7 +163,11 @@ f:nyt-stof-tegn-der-snyder a f:SortTask ; f:exercises f:nyt-stof ;
     [ f:label "Nyt stof"@da ; f:cards ( f:ny-aeble f:ny-soelv ) ]
   ) ;
   f:hint "Hvilken farve går væk igen, når det bliver koldt? Og hvilken bliver bare tynd, når der kommer mere vand i?"@da ;
-  f:because "Æblet går sammen med ilt, og sølvet går sammen med svovl fra luften. Sømmet er bare varmt, og saften er bare blandet i vandet."@da .
+  f:because "Æblet går sammen med ilt, og sølvet går sammen med svovl fra luften. Sømmet er bare varmt, og saften er bare blandet i vandet."@da ;
+  f:sources (
+    [ f:claim "Et skåret æble bliver brunt, fordi stoffer i det går sammen med ilt."@da ; f:title "Bruning" ; f:url <https://lex.dk/bruning> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Sølv bliver sort, når det går sammen med svovl."@da ; f:title "Sølv" ; f:url <https://lex.dk/s%C3%B8lv> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
 
 f:nyt-stof-frem-og-tilbage a f:NumberTask ; f:exercises f:nyt-stof ;
   f:prompt "Strøm deler vand i brint og ilt. Man blander gasserne og tænder dem, og så er der vand igen. Vandet fryser til is. Hvor mange kemiske reaktioner var der?"@da ;
@@ -136,7 +185,10 @@ f:nyt-stof-sukker-paa-panden a f:OrderTask ; f:exercises f:nyt-stof ;
   f:prompt "Du varmer sukker på en pande, længere og længere. Læg det, du ser, i rækkefølge."@da ;
   f:order ( "hvide krystaller"@da "klart og flydende"@da "brun karamel"@da "sort kul"@da ) ;
   f:hint "Hvad sker der med de fleste faste ting, først når de bliver varme?"@da ;
-  f:because "Sukkeret smelter først. Så går partiklerne i stykker og bliver til brune stoffer, der smager af karamel. De to ting sker næsten på samme tid. Til sidst er der mest kul."@da .
+  f:because "Sukkeret smelter først. Så går partiklerne i stykker og bliver til brune stoffer, der smager af karamel. De to ting sker næsten på samme tid. Til sidst er der mest kul."@da ;
+  f:sources (
+    [ f:claim "Når sukker bliver varmet meget, bliver det til brune stoffer."@da ; f:title "Karamellisering" ; f:url <https://lex.dk/karamellisering> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
 
 f:nyt-stof-ind-og-ud-af-flammen a f:SortTask ; f:exercises f:nyt-stof ;
   f:prompt "Ilt, kuldioxid, sod, stearin og vanddamp. Hvad går ind i flammen på et lys, og hvad kommer ud?"@da ;
@@ -145,27 +197,30 @@ f:nyt-stof-ind-og-ud-af-flammen a f:SortTask ; f:exercises f:nyt-stof ;
     [ f:label "Ud"@da ; f:cards ( f:ny-kuldioxid f:ny-sod f:vand-damp ) ]
   ) ;
   f:hint "Hvad skal ild bruge? Og hvad sad der på det kolde glas?"@da ;
-  f:because "Stearin og ilt går ind. Ud kommer vanddamp og kuldioxid, og lidt sod, når der er for lidt ilt."@da .
+  f:because "Stearin og ilt går ind. Ud kommer vanddamp og kuldioxid, og lidt sod, når der er for lidt ilt."@da ;
+  f:sources (
+    [ f:claim "Sod kommer, når der er for lidt ilt."@da ; f:title "Sod" ; f:url <https://lex.dk/sod_-_luftforurening> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
 
 f:ny-klippe a f:Card ; f:label "papir bliver klippet"@da ; f:figure "card-paper-cut" ; f:source <https://lex.dk/papir> .
-f:ny-rust a f:Card ; f:label "søm ruster"@da ; f:figure "card-rust" ; f:source <https://en.wikipedia.org/wiki/Rust> .
-f:ny-papirbrand a f:Card ; f:label "papir brænder"@da ; f:figure "card-paper-burns" ; f:source <https://lex.dk/forbr%C3%A6nding> .
+f:ny-rust a f:Card ; f:label "søm ruster"@da ; f:figure "card-rust" ; f:source <https://lex.dk/rust> .
+f:ny-papirbrand a f:Card ; f:label "papir brænder"@da ; f:figure "card-paper-burns" ; f:source <https://lex.dk/forbr%C3%A6nding_-_kemisk_proces> .
 f:ny-stearin-smelter a f:Card ; f:label "stearin smelter"@da ; f:figure "card-candle-pool" ; f:source <https://lex.dk/stearin> .
-f:ny-gas-braender a f:Card ; f:label "gassen brænder"@da ; f:figure "card-gas-burns" ; f:source <https://lex.dk/forbr%C3%A6nding> .
-f:ny-sod-paa-ske a f:Card ; f:label "sod på en ske"@da ; f:figure "card-soot-spoon" ; f:source <https://lex.dk/sod> .
-f:ny-a a f:Card ; f:label "kort a"@da ; f:figure "new-card-a" ; f:source <https://en.wikipedia.org/wiki/Chemical_reaction> .
-f:ny-b a f:Card ; f:label "kort b"@da ; f:figure "new-card-b" ; f:source <https://en.wikipedia.org/wiki/Chemical_reaction> .
-f:ny-c a f:Card ; f:label "kort c"@da ; f:figure "new-card-c" ; f:source <https://en.wikipedia.org/wiki/Chemical_reaction> .
-f:ny-d a f:Card ; f:label "kort d"@da ; f:figure "new-card-d" ; f:source <https://en.wikipedia.org/wiki/Chemical_reaction> .
-f:ny-e a f:Card ; f:label "kort e"@da ; f:figure "new-card-e" ; f:source <https://en.wikipedia.org/wiki/Chemical_reaction> .
-f:ny-tablet a f:Card ; f:label "brusetablet i vand"@da ; f:figure "card-tablet" ; f:source <https://en.wikipedia.org/wiki/Effervescence> .
-f:ny-eddike a f:Card ; f:label "eddike på natron"@da ; f:figure "card-vinegar" ; f:source <https://en.wikipedia.org/wiki/Sodium_bicarbonate> .
+f:ny-gas-braender a f:Card ; f:label "gassen brænder"@da ; f:figure "card-gas-burns" ; f:source <https://lex.dk/forbr%C3%A6nding_-_kemisk_proces> .
+f:ny-sod-paa-ske a f:Card ; f:label "sod på en ske"@da ; f:figure "card-soot-spoon" ; f:source <https://lex.dk/sod_-_luftforurening> .
+f:ny-a a f:Card ; f:label "kort a"@da ; f:figure "new-card-a" ; f:source <https://lex.dk/kemisk_reaktion> .
+f:ny-b a f:Card ; f:label "kort b"@da ; f:figure "new-card-b" ; f:source <https://lex.dk/kemisk_reaktion> .
+f:ny-c a f:Card ; f:label "kort c"@da ; f:figure "new-card-c" ; f:source <https://lex.dk/kemisk_reaktion> .
+f:ny-d a f:Card ; f:label "kort d"@da ; f:figure "new-card-d" ; f:source <https://lex.dk/kemisk_reaktion> .
+f:ny-e a f:Card ; f:label "kort e"@da ; f:figure "new-card-e" ; f:source <https://lex.dk/kemisk_reaktion> .
+f:ny-tablet a f:Card ; f:label "brusetablet i vand"@da ; f:figure "card-tablet" ; f:source <https://lex.dk/brusetabletter> .
+f:ny-eddike a f:Card ; f:label "eddike på natron"@da ; f:figure "card-vinegar" ; f:source <https://da.wikipedia.org/wiki/Natriumhydrogencarbonat> .
 f:ny-kog a f:Card ; f:label "kogende vand"@da ; f:figure "card-boil" ; f:source <https://lex.dk/kogepunkt> .
-f:ny-aeble a f:Card ; f:label "æble bliver brunt"@da ; f:figure "card-apple" ; f:source <https://en.wikipedia.org/wiki/Food_browning> .
-f:ny-soelv a f:Card ; f:label "sølv bliver sort"@da ; f:figure "card-silver" ; f:source <https://en.wikipedia.org/wiki/Tarnish> .
-f:ny-gloed a f:Card ; f:label "søm gløder"@da ; f:figure "card-iron-glow" ; f:source <https://en.wikipedia.org/wiki/Incandescence> .
-f:ny-saft a f:Card ; f:label "saft i vand"@da ; f:figure "card-juice" ; f:source <https://lex.dk/opl%C3%B8sning> .
+f:ny-aeble a f:Card ; f:label "æble bliver brunt"@da ; f:figure "card-apple" ; f:source <https://lex.dk/bruning> .
+f:ny-soelv a f:Card ; f:label "sølv bliver sort"@da ; f:figure "card-silver" ; f:source <https://lex.dk/s%C3%B8lv> .
+f:ny-gloed a f:Card ; f:label "søm gløder"@da ; f:figure "card-iron-glow" ; f:source <https://lex.dk/jern> .
+f:ny-saft a f:Card ; f:label "saft i vand"@da ; f:figure "card-juice" ; f:source <https://lex.dk/opl%C3%B8sning_-_kemisk_begreb> .
 f:ny-stearin a f:Card ; f:label "stearin"@da ; f:figure "card-stearin" ; f:source <https://lex.dk/stearin> .
 f:ny-ilt a f:Card ; f:label "ilt"@da ; f:figure "card-oxygen" ; f:source <https://lex.dk/ilt> .
-f:ny-kuldioxid a f:Card ; f:label "kuldioxid"@da ; f:figure "card-co2" ; f:source <https://lex.dk/carbondioxid> .
-f:ny-sod a f:Card ; f:label "sod"@da ; f:figure "card-soot" ; f:source <https://lex.dk/sod> .
+f:ny-kuldioxid a f:Card ; f:label "kuldioxid"@da ; f:figure "card-co2" ; f:source <https://lex.dk/kuldioxid> .
+f:ny-sod a f:Card ; f:label "sod"@da ; f:figure "card-soot" ; f:source <https://lex.dk/sod_-_luftforurening> .
