@@ -7,9 +7,9 @@
             int number = Task.Ticks[tick];
             bool isMarked = Task.Marks.Contains(number);
             <button class="app-tick @(isMarked ? "is-marked" : "")" disabled="@Disabled" aria-pressed="@(tick == chosen ? "true" : "false")"
-                    aria-label="@(isMarked ? $"Stregen ved {number}" : $"Streg {tick + 1}")" @onclick="() => ChooseAsync(tick)">
-                <span class="app-flag">@(tick == chosen ? Task.Answer : null)</span>
-                <span class="app-under">@(isMarked ? number : null)</span>
+                    aria-label="@(isMarked ? $"Stregen ved {NumberTask.Show(LineTask.Format(number))}" : $"Streg {tick + 1}")" @onclick="() => ChooseAsync(tick)">
+                <span class="app-flag">@(tick == chosen ? NumberTask.Show(LineTask.Format(Task.Answer)) : null)</span>
+                <span class="app-under">@(isMarked ? NumberTask.Show(LineTask.Format(number)) : null)</span>
             </button>
         }
     </div>
