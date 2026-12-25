@@ -1,17 +1,8 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
-# - 60 minutter om dagen, og noget af det hårdt mindst tre gange om ugen, 5-17 år: https://www.sst.dk (kun set som søgeresultat)
 # - Tal: regnet efter af et særskilt script. Søjlerne i figurerne er tegnet ud fra tallene.
-# - 5 liter blod i minuttet i hvile, cirka 20 ved hårdt arbejde og op mod 40 hos de bedste i verden: https://pmc.ncbi.nlm.nih.gov/articles/PMC4551211/
-# - Et trænet hjerte sender mere ud pr. slag, og den højeste puls ændrer sig næsten ikke:
-#   https://www.open.ac.uk/blogs/OU-Sport/?p=2095
-# - 60 minutters bevægelse om dagen fra 5 til 17 år (Sundhedsstyrelsen): https://www.sst.dk/-/media/Fysisk-aktivitet/OP-FA-5-til-17.ashx
-# - Folk får forskelligt ud af den samme træning, men alle fik fremgang, da de trænede mere (78 raske voksne):
-#   https://pmc.ncbi.nlm.nih.gov/articles/PMC5451738
-# - Signaler fra hjerne og muskler til hjertet: https://pmc.ncbi.nlm.nih.gov/articles/PMC4000959/. Hjertet vokser: https://heart.bmj.com/content/100/16/1225
-# - Hårrør gror: https://pubmed.ncbi.nlm.nih.gov/24450403/. Form, der falder: https://pubmed.ncbi.nlm.nih.gov/6511559/
-# - Lagre, der fyldes op igen: https://pubmed.ncbi.nlm.nih.gov/14599232/. Røde kinder i frost: https://doi.org/10.1007/s00421-005-0115-3
 # - Slagvolumen på 70, 100 og 130 milliliter er runde eksempler
 
 f:modul-motion a f:Module ;
@@ -19,63 +10,118 @@ f:modul-motion a f:Module ;
   f:question "Hvorfor bliver hjertet ved med at banke hurtigt, når du er holdt op med at løbe?"@da ;
   f:steps (
     [ f:figure "motion-chain" ;
-      f:text "Når {a:en muskel} arbejder, skal den have energi. Det meste får den ved at bruge sukker eller fedt sammen med ilt. Ilten kommer kun frem med blodet. Derfor skal lunger og hjerte skrue op, hver gang musklerne gør."@da ]
+      f:text "Når {a:en muskel} arbejder, skal den have energi. Det meste får den ved at bruge sukker eller fedt sammen med ilt. Ilten kommer kun frem med blodet. Derfor skal lunger og hjerte skrue op, hver gang musklerne gør."@da ;
+      f:sources (
+        [ f:claim "Når musklerne arbejder, skal både lungerne og hjertet levere mere."@da ; f:title "Arbejdsfysiologi, Lex" ; f:url <https://lex.dk/arbejdsfysiologi> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "motion-signal" ;
-      f:text "Hvordan ved hjertet, at benene løber? {b:Hjernen} giver besked til begge på samme tid. I musklerne sidder der også små følere. De mærker, at musklen trækker, og at der samler sig affald. Så sender de besked tilbage, og hjernen skruer op for {a:hjertet}."@da ]
+      f:text "Hvordan ved hjertet, at benene løber? Pulsen stiger så hurtigt, at beskeden må gå gennem nerverne. Måske giver {b:hjernen} besked til {a:hjertet} og benene på samme tid. Måske sender små følere i musklerne også besked til hjernen. Det er forskerne ikke helt færdige med at finde ud af."@da ;
+      f:sources (
+        [ f:claim "Pulsen stiger så hurtigt, når arbejdet begynder, at det må være nerverne, der gør det."@da ; f:title "Arbejde – fysiologi, Lex" ; f:url <https://lex.dk/arbejde_-_fysiologi> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Både hjernen og følere i musklerne er med til at styre hjertet under arbejde."@da ; f:title "PMC4000959" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC4000959/> ] ) ]
     [ f:figure "motion-signal" ;
-      f:text "Pulsen stiger ofte, før du løber. Står du og venter på startskuddet, gør {b:hjernen} kroppen klar. Den sender besked til {a:hjertet} gennem nerver og med et stof, der hedder adrenalin. Så er der ilt nok på vej, når musklerne begynder."@da ]
+      f:text "Pulsen stiger ofte, før du løber. Står du og venter på startskuddet, gør {b:hjernen} kroppen klar. Den sender besked til {a:hjertet} gennem nerver og med et stof, der hedder adrenalin. Så er der ilt nok på vej, når musklerne begynder."@da ;
+      f:sources (
+        [ f:claim "Adrenalin får hjertet til at arbejde kraftigere og gør kroppen klar til en hurtig indsats."@da ; f:title "Adrenalin, Lex" ; f:url <https://lex.dk/adrenalin> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "motion-after" ;
       f:text "Prøv selv. Tæl din puls i ro. Løb så hurtigt, du kan, i ét minut. Tæl igen med det samme og efter hvert minut. Tæl kun i 15 sekunder, for {a:pulsen} falder, mens du tæller."@da ]
     [ f:figure "motion-after" ;
-      f:text "{a:Pulsen} falder ikke lige ned, når du stopper. Den falder hurtigt først og så langsommere. Hvorfor bliver den ved? Du er stoppet, men der er noget at rydde op. Lagrene skal fyldes, og kuldioxid og varme skal ud."@da ]
+      f:text "{a:Pulsen} falder ikke lige ned, når du stopper. Den falder hurtigt først og så langsommere. Hvorfor bliver den ved? Du er stoppet, men der er noget at rydde op. Lagrene skal fyldes, og kuldioxid og varme skal ud."@da ;
+      f:sources (
+        [ f:claim "Når musklen har brugt af sine lagre uden ilt, er man forpustet et stykke tid bagefter."@da ; f:title "Muskel, Lex" ; f:url <https://lex.dk/muskel> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "motion-after" ;
-      f:text "Hvorfor var lagrene tomme? Da du satte i løb, var hjertet ikke fulgt med endnu. Musklerne brugte den ilt og den hurtige energi, de havde liggende. Det skal fyldes op igen, og det kræver ilt. Der er også adrenalin i blodet lidt endnu, og det holder {a:hjertet} i gang."@da ]
+      f:text "Hvorfor var lagrene tomme? Da du satte i løb, var hjertet ikke fulgt med endnu. Musklerne brugte den ilt og den hurtige energi, de havde liggende. Det skal fyldes op igen, og det kræver ilt. Der er også adrenalin i blodet lidt endnu, og det holder {a:hjertet} i gang."@da ;
+      f:sources (
+        [ f:claim "Musklen har et lille, hurtigt lager af energi, der bliver fyldt op igen i hvile."@da ; f:title "Kreatinfosfat, Lex" ; f:url <https://lex.dk/kreatinfosfat> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "motion-after" ;
-      f:text "Hvorfor falder {a:pulsen} hurtigst først? Hjernen har en bremse til hjertet. Det er en nerve. Når du stopper, træder den på bremsen næsten med det samme. Oprydningen tager længere tid, så resten af faldet er langsomt."@da ]
+      f:text "Hvorfor falder {a:pulsen} hurtigst først? Hjernen har en bremse til hjertet. Det er en nerve. Når du stopper, træder den på bremsen næsten med det samme. Oprydningen tager længere tid, så resten af faldet er langsomt."@da ;
+      f:sources (
+        [ f:claim "Vagusnerven går fra hjernen til hjertet og sænker pulsen i hvile."@da ; f:title "Nervus vagus, Lex" ; f:url <https://lex.dk/nervus_vagus> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "motion-flow" ;
-      f:text "I hvile pumper hjertet cirka 5 liter blod i minuttet. Når en voksen løber hårdt, er det cirka 20. Og blodet bliver fordelt på en ny måde. {a:Musklerne} får det meste. Mave og tarme får mindre, så de må vente med maden."@da ]
+      f:text "I hvile pumper hjertet cirka 5 liter blod i minuttet. Når en voksen løber hårdt, er det 20 eller mere. Og blodet bliver fordelt på en ny måde. {a:Musklerne} får det meste. Mave og tarme får mindre, så de må vente med maden."@da ;
+      f:sources (
+        [ f:claim "I hvile pumper hjertet cirka 5 liter i minuttet, og ved idræt kan det blive til cirka 25."@da ; f:title "Forstørret hjerte, Lex" ; f:url <https://lex.dk/forst%C3%B8rret_hjerte> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "motion-flow" ;
-      f:text "Hvordan ved blodet, hvor det skal hen? Det ved det ikke. {a:En muskel}, der arbejder, slipper stoffer ud, fx kuldioxid. De får årerne tæt ved til at blive brede. Så løber der mere blod netop dér."@da ]
+      f:text "Hvordan ved blodet, hvor det skal hen? Det ved det ikke. {a:En muskel}, der arbejder, slipper stoffer ud, fx kuldioxid. De får årerne tæt ved til at blive brede. Så løber der mere blod netop dér."@da ;
+      f:sources (
+        [ f:claim "Kuldioxid og andre stoffer fra vævet får de små årer til at blive brede."@da ; f:title "Arterioler, Lex" ; f:url <https://lex.dk/arterioler> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "motion-flow" ;
       f:text "Samtidig sender hjernen besked om at stramme til. Det gør små {a:muskler} i årernes vægge. Mave og tarme får derfor mindre blod. Hjernen selv får næsten det samme som før. Hjertet får mere, for det er også en muskel i arbejde."@da ]
     [ f:figure "motion-sweat" ;
-      f:text "Huden får også mere blod, når du er varm. Blodet bærer {a:musklernes varme} ud til huden, og dér slipper den væk. Derfor bliver du rød i hovedet."@da ]
+      f:text "Huden får også mere blod, når du er varm. Blodet bærer {a:musklernes varme} ud til huden, og dér slipper den væk. Derfor bliver du rød i hovedet."@da ;
+      f:sources (
+        [ f:claim "Blodet bærer varmen ud til huden, hvor kroppen kommer af med den."@da ; f:title "Temperaturregulering, Lex" ; f:url <https://lex.dk/temperaturregulering> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "motion-cold" ;
-      f:text "I kulde strammer årerne i huden til. Så bliver {a:varmen} inde i kroppen, og {b:fingrene} bliver blege. Men kinder og næse kan blive røde i frost. Dér åbner årerne sig igen ind imellem. Det beskytter nok huden, men forskerne ved ikke helt, hvordan det sker."@da ]
+      f:text "I kulde strammer årerne i huden til. Så bliver {a:varmen} inde i kroppen, og {b:fingrene} bliver blege. Men kinder og næse kan blive røde i frost. Dér åbner årerne sig igen ind imellem. Det beskytter nok huden, men forskerne ved ikke helt, hvordan det sker."@da ;
+      f:sources (
+        [ f:claim "I stærk kulde kan årerne i ansigtet åbne sig igen ind imellem."@da ; f:title "European Journal of Applied Physiology, 2006" ; f:url <https://doi.org/10.1007/s00421-005-0115-3> ] ) ]
     [ f:figure "motion-after" ;
-      f:text "Kan pulsen blive ved med at stige? Nej. Mellem to slag skal hjertet nå at fylde sig med blod. {a:Hjertets} celler skal også nå at blive klar igen. For de fleste børn og unge er grænsen cirka 200."@da ]
+      f:text "Kan pulsen blive ved med at stige? Nej. Mellem to slag skal hjertet nå at fylde sig med blod. {a:Hjertets} celler skal også nå at blive klar igen. For børn og unge er grænsen cirka 200. For voksne bruger man tit et skøn: 220 minus alderen."@da ;
+      f:sources (
+        [ f:claim "Den højeste puls er som tommelfingerregel 220 minus alderen, men der er stor forskel på folk."@da ; f:title "Puls, Lex" ; f:url <https://lex.dk/puls> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "motion-after" ;
-      f:text "Hos voksne falder grænsen langsomt med alderen. De celler, der giver takten, bliver langsommere. Det sker også for dem, der træner. Grænsen er forskellig fra person til person. En lav grænse for {a:pulsen} betyder ikke dårlig form."@da ]
+      f:text "Hos voksne falder grænsen langsomt med alderen. De celler, der giver takten, bliver langsommere. Det sker også for dem, der træner. Grænsen er meget forskellig fra person til person, så skønnet kan ramme ved siden af. En lav grænse for {a:pulsen} betyder ikke dårlig form."@da ;
+      f:sources (
+        [ f:claim "Den højeste puls afhænger mest af alderen."@da ; f:title "Puls, Lex" ; f:url <https://lex.dk/puls> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "motion-heart-big" ;
-      f:text "Når du løber længe, kommer der meget blod tilbage til {a:hjertet}. Det bliver fyldt og strakt igen og igen. Kroppen laver også mere blod. Efter mange uger er rummene blevet større og væggene stærkere."@da ]
+      f:text "Når du løber længe, kommer der meget blod tilbage til {a:hjertet}. Det bliver fyldt og strakt igen og igen. Kroppen laver også mere blod. Efter mange uger er rummene blevet større og væggene stærkere."@da ;
+      f:sources (
+        [ f:claim "Hos idrætsfolk kan venstre hjertekammer blive større og væggen tykkere og stærkere."@da ; f:title "Forstørret hjerte, Lex" ; f:url <https://lex.dk/forst%C3%B8rret_hjerte> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "motion-heart-big" ;
-      f:text "{b:Hvert slag} sender så mere blod ud. Så behøver hjertet ikke slå så tit. Et hjerte med 50 slag på 100 milliliter pumper 5000 milliliter i minuttet. Det er 5 liter, helt som før."@da ]
+      f:text "{b:Hvert slag} sender så mere blod ud. Så behøver hjertet ikke slå så tit. Et hjerte med 50 slag på 100 milliliter pumper 5000 milliliter i minuttet. Det er 5 liter, helt som før."@da ;
+      f:sources (
+        [ f:claim "Når hvert slag sender mere blod ud, falder pulsen i hvile."@da ; f:title "Udholdenhedstræning, Lex" ; f:url <https://lex.dk/udholdenhedstr%C3%A6ning> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "motion-heart-big" ;
-      f:text "Hvad er så fordelen? Under løb bliver {b:hvert slag} større end i hvile. Et utrænet hjerte når måske 100 milliliter og et trænet 130. Begge kan slå cirka 200 gange i minuttet. Det giver 20 liter til den ene og 26 til den anden."@da ]
+      f:text "Hvad er så fordelen? Under løb bliver {b:hvert slag} større end i hvile. Et utrænet hjerte når måske 100 milliliter og et trænet 130. Begge kan slå cirka 200 gange i minuttet. Det giver 20 liter til den ene og 26 til den anden."@da ;
+      f:sources (
+        [ f:claim "Træning af konditionen gør mængden af blod i hvert slag større."@da ; f:title "Arbejdsfysiologi, Lex" ; f:url <https://lex.dk/arbejdsfysiologi> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "motion-inside-muscle" ;
-      f:text "Musklerne ændrer sig også. Der vokser {b:flere hårrør} frem, så ilten har kortere vej. Inde i cellerne kommer der flere små kraftværker. Det er dér, sukker og ilt bliver til energi. De hedder mitokondrier."@da ]
+      f:text "Musklerne ændrer sig også. Der vokser {b:flere hårrør} frem, så ilten har kortere vej. Inde i cellerne kommer der flere små kraftværker. Det er dér, sukker og ilt bliver til energi. De hedder mitokondrier."@da ;
+      f:sources (
+        [ f:claim "Udholdenhedstræning kan give flere hårrør og flere mitokondrier i musklerne."@da ; f:title "Udholdenhedstræning, Lex" ; f:url <https://lex.dk/udholdenhedstr%C3%A6ning> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Mitokondrier bliver kaldt cellens kraftværker."@da ; f:title "Mitokondrie, Lex" ; f:url <https://lex.dk/mitokondrie> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "motion-inside-muscle" ;
-      f:text "Hvem beder om {b:flere hårrør}? Det gør musklen selv. Når den arbejder, mangler den ilt, og blodet strømmer hurtigt forbi. Så slipper den et stof ud, der får hårrørene til at gro. Bruger du ikke musklen, kommer beskeden ikke."@da ]
+      f:text "Hvem beder om {b:flere hårrør}? Det gør musklen selv. Når den arbejder, mangler den ilt, og blodet strømmer hurtigt forbi. Så slipper den et stof ud, der får hårrørene til at gro. Bruger du ikke musklen, kommer beskeden ikke."@da ;
+      f:sources (
+        [ f:claim "Musklen sender selv de signaler, der får hårrør til at gro."@da ; f:title "PubMed 24450403" ; f:url <https://pubmed.ncbi.nlm.nih.gov/24450403/> ] ) ]
     [ f:figure "motion-kinds" ;
-      f:text "Kroppen bliver god til lige det, du øver. Løb, svømning og cykling i lang tid giver kondition. {a:Tunge løft} få gange giver styrke. Den stærkeste i verden vinder ikke et maraton, og løberen kan ikke løfte det samme."@da ]
+      f:text "Kroppen bliver god til lige det, du øver. Løb, svømning og cykling i lang tid giver kondition. {a:Tunge løft} få gange giver styrke. Den stærkeste i verden vinder ikke et maraton, og løberen kan ikke løfte det samme."@da ;
+      f:sources (
+        [ f:claim "Løb, svømning og cykling er klassiske eksempler på udholdenhedstræning."@da ; f:title "Udholdenhedstræning, Lex" ; f:url <https://lex.dk/udholdenhedstr%C3%A6ning> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "motion-kinds" ;
-      f:text "Hvorfor bliver løberen ikke stærk som {a:vægtløfteren}? Kroppen retter på det, der manglede. Ved et langt løb mangler der ilt, så den bygger hårrør. Ved et tungt løft mangler der kraft, så den bygger tykkere muskler. Tykke muskler er også tunge at bære på et langt løb."@da ]
+      f:text "Hvorfor bliver løberen ikke stærk som {a:vægtløfteren}? Kroppen retter på det, der manglede. Ved et langt løb mangler der ilt, så den bygger hårrør. Ved et tungt løft mangler der kraft, så den bygger tykkere muskler. Tykke muskler er også tunge at bære på et langt løb."@da ;
+      f:sources (
+        [ f:claim "Styrketræning får musklen til at lave tykkere og stærkere fibre."@da ; f:title "Styrketræning, Lex" ; f:url <https://lex.dk/styrketr%C3%A6ning> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "motion-rest" ;
-      f:text "Du bliver ikke stærkere, mens du træner. Dér bliver du træt. Det er bagefter, i hvile og søvn, at kroppen bygger op. Den bygger {a:lidt højere} end før. Træner du hårdt hver dag uden hvile, når den det ikke."@da ]
+      f:text "Du bliver ikke stærkere, mens du træner. Dér bliver du træt. Det er bagefter, i hvile og søvn, at kroppen bygger op. Den bygger {a:lidt højere} end før. Træner du hårdt hver dag uden hvile, når den det ikke."@da ;
+      f:sources (
+        [ f:claim "Musklerne bliver bygget op i timerne efter træningen."@da ; f:title "Styrketræning, Lex" ; f:url <https://lex.dk/styrketr%C3%A6ning> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "motion-rest" ;
       f:text "Hvorfor bygger kroppen {a:lidt højere} og ikke bare det samme? Hård træning virker som en besked: Det her var næsten for meget. Så gør kroppen sig klar til, at det sker igen. Kurven er en forenkling. I virkeligheden følger hårrør, muskler og hjerte hver sin fart."@da ]
     [ f:figure "motion-fade" ;
-      f:text "Holder du op, går det den anden vej. Efter få uger er noget af {a:formen} væk. Først bliver der mindre blod i kroppen, så hvert slag sender mindre ud. Senere bliver musklerne dårligere til at bruge ilten. Kroppen bruger ikke kræfter på noget, der ikke bliver brugt."@da ]
+      f:text "Holder du op, går det den anden vej. Efter få uger er noget af {a:formen} væk. Først bliver der mindre blod i kroppen, så hvert slag sender mindre ud. Senere bliver musklerne dårligere til at bruge ilten. Kroppen bruger ikke kræfter på noget, der ikke bliver brugt."@da ;
+      f:sources (
+        [ f:claim "Få uger uden træning gør konditionen dårligere."@da ; f:title "PubMed 6511559" ; f:url <https://pubmed.ncbi.nlm.nih.gov/6511559/> ] ) ]
     [ f:figure "motion-sweat" ;
-      f:text "Kun cirka en fjerdedel af energien bliver til bevægelse. {a:Resten bliver til varme}. Sådan går det næsten altid, når energi skifter form. En bilmotor bliver også varm."@da ]
+      f:text "Højst cirka en fjerdedel af energien bliver til bevægelse. {a:Resten bliver til varme}. Sådan går det næsten altid, når energi skifter form. En bilmotor bliver også varm."@da ;
+      f:sources (
+        [ f:claim "Kun 15 til 25 procent af energien bliver til arbejde, og resten forlader musklen som varme."@da ; f:title "Muskel, Lex" ; f:url <https://lex.dk/muskel> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "motion-sweat" ;
-      f:text "Hvorfor køler {b:sved}? Vand skal bruge varme for at blive til damp, og den tager det fra huden. I fugtig luft er der allerede meget damp, så sveden bliver siddende. Sveden er vand fra kroppen. Derfor skal du drikke, når du sveder meget."@da ]
+      f:text "Hvorfor køler {b:sved}? Vand skal bruge varme for at blive til damp, og den tager det fra huden. I fugtig luft er der allerede meget damp, så sveden bliver siddende. Sveden er næsten rent vand, og det kommer fra blodet. Derfor bliver du tørstig."@da ;
+      f:sources (
+        [ f:claim "Når sved fordamper, tager den varme fra huden."@da ; f:title "Temperaturregulering, Lex" ; f:url <https://lex.dk/temperaturregulering> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Sved er 99,5 procent vand."@da ; f:title "Sved, Lex" ; f:url <https://lex.dk/sved> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "motion-day" ;
-      f:text "Hvor meget er godt? Sundhedsstyrelsen siger mindst {a:60 minutter om dagen} fra 5 til 17 år. Du skal blive lidt forpustet, og leg tæller med. Mindst tre gange om ugen bør noget af det være så hårdt, at det er svært at tale."@da ]
+      f:text "Hvor meget er godt? For børn og unge siger Sundhedsstyrelsen mindst {a:60 minutter om dagen}. Du skal blive lidt forpustet. Så arbejder hjertet hårdere, end det plejer, og det er dét, der træner det. Leg tæller med."@da ;
+      f:sources (
+        [ f:claim "Børn og unge anbefales mindst 60 minutters bevægelse om dagen."@da ; f:title "Fysisk aktivitet, Lex" ; f:url <https://lex.dk/fysisk_aktivitet> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Børn og unge fra 5 til 17 år skal bevæge sig mindst 60 minutter om dagen."@da ; f:title "Fysisk aktivitet for børn og unge, Sundhedsstyrelsen" ; f:url <https://www.sst.dk/-/media/Fysisk-aktivitet/OP-FA-5-til-17.ashx> ] ) ]
     [ f:figure "motion-day" ;
       f:text "Hvorfor lige 60? {a:Tallet} er en aftale, som bygger på mange undersøgelser. Der sker ikke noget særligt i minut 60. Lidt er bedre end ingenting. Det er godt for hjerte og knogler, og mange sover bedre."@da ]
     [ f:figure "motion-differ" ;
-      f:text "Lad hundrede mennesker træne helt ens. {a:Nogle} får meget bedre kondition, {b:andre} næsten ikke. Noget af forskellen er arvet. Men i et forsøg trænede de sidste mere, og så fik alle fremgang. Hvorfor forskellen er så stor, arbejder forskerne stadig på."@da ]
+      f:text "Lad hundrede mennesker træne helt ens. {a:Nogle} får meget bedre kondition, {b:andre} næsten ikke. Noget af forskellen er arvet. Men i et forsøg trænede de sidste mere, og så fik alle fremgang. Hvorfor forskellen er så stor, arbejder forskerne stadig på."@da ;
+      f:sources (
+        [ f:claim "Kondition afhænger både af træning og af gener."@da ; f:title "Kondition, Lex" ; f:url <https://lex.dk/kondition> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Alle fik fremgang, da de trænede mere."@da ; f:title "PMC5451738" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC5451738> ] ) ]
     [ f:figure "motion-after" ;
       f:text "Så hvorfor banker {a:hjertet} videre, når du er stoppet? Løbet er slut, men arbejdet er ikke. Lagrene skal fyldes, og varme og affald skal ud. Mål igen om nogle uger. Falder pulsen hurtigere end før, er din form nok blevet bedre."@da ]
   ) ;
@@ -170,18 +216,18 @@ f:motion-efter-et-aar a f:SortTask ; f:exercises f:motion ;
   f:hint "Pumper hvert slag mere, hvor mange slag skal der så til i hvile?"@da ;
   f:because "Hvert slag bringer mere blod. Så er der brug for færre slag i hvile, og kroppen rydder hurtigere op. Den højeste puls kan man næsten ikke træne."@da .
 
-f:motion-trappe a f:Card ; f:label "gå op ad trapper i en halv time"@da ; f:figure "motion-card-stairs" ; f:source <https://en.wikipedia.org/wiki/Aerobic_exercise> .
-f:motion-svoem a f:Card ; f:label "svømme langt"@da ; f:figure "motion-card-swim" ; f:source <https://en.wikipedia.org/wiki/Aerobic_exercise> .
-f:motion-cykel a f:Card ; f:label "cykle en time"@da ; f:figure "motion-card-bike" ; f:source <https://en.wikipedia.org/wiki/Aerobic_exercise> .
-f:motion-vaegt a f:Card ; f:label "løfte noget meget tungt"@da ; f:figure "motion-card-lift" ; f:source <https://en.wikipedia.org/wiki/Strength_training> .
-f:motion-skub a f:Card ; f:label "skubbe en bil i gang"@da ; f:figure "motion-card-car" ; f:source <https://en.wikipedia.org/wiki/Strength_training> .
-f:motion-ben a f:Card ; f:label "ben-musklerne"@da ; f:figure "motion-card-legs" ; f:source <https://en.wikipedia.org/wiki/Cardiac_output> .
+f:motion-trappe a f:Card ; f:label "gå op ad trapper i en halv time"@da ; f:figure "motion-card-stairs" ; f:source <https://lex.dk/udholdenhedstr%C3%A6ning> .
+f:motion-svoem a f:Card ; f:label "svømme langt"@da ; f:figure "motion-card-swim" ; f:source <https://lex.dk/udholdenhedstr%C3%A6ning> .
+f:motion-cykel a f:Card ; f:label "cykle en time"@da ; f:figure "motion-card-bike" ; f:source <https://lex.dk/udholdenhedstr%C3%A6ning> .
+f:motion-vaegt a f:Card ; f:label "løfte noget meget tungt"@da ; f:figure "motion-card-lift" ; f:source <https://lex.dk/styrketr%C3%A6ning> .
+f:motion-skub a f:Card ; f:label "skubbe en bil i gang"@da ; f:figure "motion-card-car" ; f:source <https://lex.dk/styrketr%C3%A6ning> .
+f:motion-ben a f:Card ; f:label "ben-musklerne"@da ; f:figure "motion-card-legs" ; f:source <https://lex.dk/minutvolumen> .
 f:motion-hjerte a f:Card ; f:label "hjertet"@da ; f:figure "organ-heart" ; f:source <https://en.wikipedia.org/wiki/Coronary_circulation> .
-f:motion-hud a f:Card ; f:label "huden"@da ; f:figure "motion-card-skin" ; f:source <https://en.wikipedia.org/wiki/Thermoregulation> .
-f:motion-mave a f:Card ; f:label "mave-sækken"@da ; f:figure "organ-stomach" ; f:source <https://en.wikipedia.org/wiki/Cardiac_output> .
-f:motion-tarm a f:Card ; f:label "tarmene"@da ; f:figure "organ-gut" ; f:source <https://en.wikipedia.org/wiki/Cardiac_output> .
-f:motion-haarroer a f:Card ; f:label "antal hårrør i musklerne"@da ; f:figure "motion-card-caps" ; f:source <https://en.wikipedia.org/wiki/Aerobic_exercise> .
-f:motion-slag a f:Card ; f:label "blod i hvert slag"@da ; f:figure "motion-card-stroke" ; f:source <https://en.wikipedia.org/wiki/Stroke_volume> .
-f:motion-hvilepuls a f:Card ; f:label "puls i hvile"@da ; f:figure "motion-card-pulse" ; f:source <https://en.wikipedia.org/wiki/Athletic_heart_syndrome> .
-f:motion-tid a f:Card ; f:label "tiden til pulsen er nede igen"@da ; f:figure "motion-card-calm" ; f:source <https://en.wikipedia.org/wiki/Heart_rate> .
-f:motion-maks a f:Card ; f:label "den højeste puls"@da ; f:figure "motion-card-max" ; f:source <https://en.wikipedia.org/wiki/Heart_rate> .
+f:motion-hud a f:Card ; f:label "huden"@da ; f:figure "motion-card-skin" ; f:source <https://lex.dk/temperaturregulering> .
+f:motion-mave a f:Card ; f:label "mave-sækken"@da ; f:figure "organ-stomach" ; f:source <https://lex.dk/minutvolumen> .
+f:motion-tarm a f:Card ; f:label "tarmene"@da ; f:figure "organ-gut" ; f:source <https://lex.dk/minutvolumen> .
+f:motion-haarroer a f:Card ; f:label "antal hårrør i musklerne"@da ; f:figure "motion-card-caps" ; f:source <https://lex.dk/udholdenhedstr%C3%A6ning> .
+f:motion-slag a f:Card ; f:label "blod i hvert slag"@da ; f:figure "motion-card-stroke" ; f:source <https://lex.dk/arbejdsfysiologi> .
+f:motion-hvilepuls a f:Card ; f:label "puls i hvile"@da ; f:figure "motion-card-pulse" ; f:source <https://lex.dk/bradykardi> .
+f:motion-tid a f:Card ; f:label "tiden til pulsen er nede igen"@da ; f:figure "motion-card-calm" ; f:source <https://lex.dk/puls> .
+f:motion-maks a f:Card ; f:label "den højeste puls"@da ; f:figure "motion-card-max" ; f:source <https://lex.dk/puls> .
