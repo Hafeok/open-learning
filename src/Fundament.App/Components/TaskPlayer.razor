@@ -77,7 +77,7 @@ else
                     <SplitWordAnswer Task="split" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
                     break;
                 case NumberTask:
-                    <NumberAnswer Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" Submitted="AnswerAsync" />
+                    <NumberAnswer HasMinus="@(State.ModuleFor(ConceptId)?.HasNegativeAnswers == true)" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" Submitted="AnswerAsync" />
                     break;
                 case GearTask gears:
                     <GearAnswer Task="gears" Initial="@previous" Disabled="@(correct is not null)" IsTurning="@(correct == true)" AnswerChanged="a => answer = a" />
@@ -87,6 +87,9 @@ else
                     break;
                 case FillSentencesTask fill:
                     <FillSentencesAnswer Task="fill" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
+                    break;
+                case SentenceTask sentence:
+                    <SentenceAnswer Task="sentence" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
                     break;
                 case LineTask line:
                     <LineAnswer Task="line" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />

@@ -82,7 +82,7 @@ f:ModuleShape a sh:NodeShape ;
       }""" ] .
 
 f:TaskShape a sh:NodeShape ;
-  sh:targetClass f:TryTask, f:BuildWordTask, f:SplitWordTask, f:SortTask, f:NumberTask, f:GridTask, f:GearTask, f:MatchWordsTask, f:FillSentencesTask, f:MirrorTask, f:LineTask, f:OrderTask, f:EvidenceTask, f:CalculationTemplate ;
+  sh:targetClass f:TryTask, f:BuildWordTask, f:SplitWordTask, f:SortTask, f:NumberTask, f:GridTask, f:GearTask, f:MatchWordsTask, f:FillSentencesTask, f:MarkWordsTask, f:PunctuateTask, f:MirrorTask, f:LineTask, f:OrderTask, f:EvidenceTask, f:CalculationTemplate ;
   sh:property [ sh:path f:exercises ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:Concept ] ;
   sh:property [ sh:path f:prompt ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ] ;
   sh:property [ sh:path f:hint ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ] ;
@@ -103,7 +103,7 @@ f:BuildWordTaskShape a sh:NodeShape ;
 
 f:NumberTaskShape a sh:NodeShape ;
   sh:targetClass f:NumberTask ;
-  sh:property [ sh:path f:answer ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 999999999 ] ;
+  sh:property [ sh:path f:answer ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive -999999999 ; sh:maxInclusive 999999999 ] ;
   sh:property [ sh:path f:build ; sh:maxCount 1 ] .
 
 # Et stykke i krøllet parentes er ét tal for barnet. Facit regnes ud af calculation.
@@ -200,6 +200,16 @@ f:EvidenceTaskShape a sh:NodeShape ;
     sh:minCount 1 ;
     sh:maxCount 3 ;
     sh:message "Belægget er 1 til 3 linjer" ] .
+
+# Facit står i teksten selv. Testene kontrollerer, at der er mindst 5 ord, og at teksten kan lægges ud på skærmen.
+f:MarkWordsTaskShape a sh:NodeShape ;
+  sh:targetClass f:MarkWordsTask ;
+  sh:property [ sh:path f:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ; sh:pattern "\\[[^ \\]]+\\]" ; sh:message "De ord, der skal trykkes på, står hver for sig i klammer" ] .
+
+f:PunctuateTaskShape a sh:NodeShape ;
+  sh:targetClass f:PunctuateTask ;
+  sh:property [ sh:path f:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ] ;
+  sh:property [ sh:path f:mark ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "." "," ) ] .
 
 # Hvad et kort er for noget, kan ikke beregnes. Derfor skal det have en kilde.
 f:CardShape a sh:NodeShape ;
@@ -331,6 +341,16 @@ f:PassageFields a sh:NodeShape ;
   sh:targetClass f:Passage ;
   sh:closed true ;
   sh:ignoredProperties ( rdf:type f:lines f:readAlone ) .
+
+f:MarkWordsTaskFields a sh:NodeShape ;
+  sh:targetClass f:MarkWordsTask ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:text ) .
+
+f:PunctuateTaskFields a sh:NodeShape ;
+  sh:targetClass f:PunctuateTask ;
+  sh:closed true ;
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:text f:mark ) .
 
 f:CalculationTemplateFields a sh:NodeShape ;
   sh:targetClass f:CalculationTemplate ;

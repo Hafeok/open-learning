@@ -289,6 +289,9 @@ flowchart TD
   Q -->|At barnet kan læse| R{Kan ordet tegnes?}
   R -->|Ja| MW[MatchWordsTask]
   R -->|Nej| FS[FillSentencesTask]
+  Q -->|Hvad ord laver i en sætning| SE{Ordene eller tegnene?}
+  SE -->|Ordene| MA[MarkWordsTask]
+  SE -->|Tegnene| PU[PunctuateTask]
   Q -->|At barnet kan stave eller dele ord| BW[BuildWordTask, SplitWordTask]
   Q -->|Hvor i en tekst det står| EV[EvidenceTask]
   Q -->|En form eller bevægelse| SP[GridTask, MirrorTask, GearTask]
@@ -299,12 +302,14 @@ flowchart TD
 
 | Form | Barnet | Egne felter | Grænser (Test) | Svar i loggen |
 |---|---|---|---|---|
-| `NumberTask` | Skriver et tal | `answer`, evt. `build`: byg det i klodser først | 0 til 999.999.999 | `12` |
+| `NumberTask` | Skriver et tal | `answer`, evt. `build`: byg det i klodser først | Hele tal med højst 9 cifre, også under nul. Er ét svar i modulet under nul, får alle modulets talopgaver en minustast | `12` |
 | `LineTask` | Sætter et tal på en tallinje | `answer`, `from`, `to`, `step` mellem stregerne, `marks`: tallene under linjen | 9 til 21 streger. Svaret har en streg, men står der ikke | `70` |
 | `OrderTask` | Lægger brikker i rækkefølge | `order`: den rigtige rækkefølge. App'en blander | 4 til 6 forskellige brikker | `8, 19, 80, 91` |
 | `SortTask` | Lægger billedkort i grupper | `groups` med `label` og `cards` | 2 eller 3 grupper, mindst 4 kort i alt | `Fugle: and, ugle; …` |
 | `MatchWordsTask` | Læser og lægger teksten ved en tegning | `pictures` med `word` og `figure`, `distractors` | Mindst 4 par og 1 for meget | `sol: sol, mus: hus, …` |
 | `FillSentencesTask` | Lægger et ord i hullet i hver sætning | `sentences` med `text` (hullet er `_`), `word` og `figure`, `distractors` | Mindst 3 sætninger og 2 for meget | `Det er en ko. …` |
+| `MarkWordsTask` | Trykker på ord i en sætning | `text` med de rigtige ord i klammer: `[Katten] sover på en [stol].` Hvert ord har sin egen klamme | Mindst 5 ord, og ikke dem alle | `[Katten] sover på en [stol].` |
+| `PunctuateTask` | Sætter punktum eller komma i en tekst, hvor de mangler | `text`: teksten, som den skal være. `mark`: `.` eller `,`. Et komma, man selv bestemmer over, skrives `(,)` | Mindst 5 ord | `Det regner. Bilen er våd.` |
 | `BuildWordTask` | Bygger et ord af brikker | `word`, `parts`, `distractors` | Delene giver ordet, mindst 1 for meget | `hus+båd` |
 | `SplitWordTask` | Deler et ord | `word`, `parts` | Præcis 2 dele | `brand+bil` |
 | `EvidenceTask` | Peger på de linjer i en tekst, der viser svaret | `passage`: teksten. `evidence`: linjerne, ordret som i teksten | Teksten har 6 til 12 forskellige linjer. Belægget er 1 til 3 af dem | `Bo rystede paraplyen.` |
@@ -315,6 +320,8 @@ flowchart TD
 | `CalculationTemplate` | Skriver et tal, nyt hver gang | `calculation`, evt. `numbers` | Se nedenfor | `12` |
 
 Alle former undtagen `CalculationTemplate` kan også have en `figure` ved siden af. Et modul kan blande former, og alle tæller med i de 5 rigtige. Har det både tal- og figuropgaver, vælger barnet selv.
+
+I `PunctuateTask` får ordet efter et punktum selv stort begyndelsesbogstav, når barnet sætter det. Lad derfor aldrig et navn eller ordet *I* stå først efter et punktum i teksten, for så viser app'en det med lille. Teksten må kun kunne deles på én måde.
 
 En `TryTask` bliver ikke rettet, så to af felterne bruges anderledes. `hint` kan ses fra begyndelsen og hjælper den, der ikke kan komme i gang. `because` kommer efter *Færdig* og siger, hvad barnet kan se efter i sit eget. App'en skriver hverken *Ja.* eller *Ikke endnu.* foran.
 
