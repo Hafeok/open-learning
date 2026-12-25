@@ -4,10 +4,11 @@
 # - Et script læser, hvor Solen og prikken sidder på hver tegning, og regner ud, om prikken er i lyset, og hvad klokken er dér.
 #   Set oppe fra Nordpolen drejer Jorden mod uret. Den, der er på vej ind i lyset, har morgen.
 # - Danmark ligger cirka 56 grader nord. En omgang dér er 40.075 km gange cosinus til 56 grader, altså 22.410 km på 24 timer: 934 km/t.
-# - Tiden: cirka 9 minutter fra solens rand rører horisonten er ikke brugt. Skumringen er kun beskrevet i ord.
+# - Dagens længde midt i december: Sydpolen 24 timer, New Zealand cirka 15, ækvator 12, Danmark 7 og Nordpolen 0.
 #
 # Kilder: dagens længde i København, 17 timer 32 minutter og 7 timer 1 minut: https://www.skagenonline.dk/faq/hvor-lang-er-danmarks-korteste-dag
 # Døgnet var cirka 23 timer for 200 millioner år siden, og det bliver 1,8 millisekund længere på 100 år: https://www.earthdate.org/the-days-getting-longer
+# Helt mørkt ved Nordpolen fra midt i november til sidst i januar: https://www.sciencing.com/what-is-polar-night-13724297
 # Foucaults pendul i Paris 1851: https://lex.dk/Foucaults_pendul
 # Siderne er fundet med søgning eller kendt i forvejen. De kunne ikke åbnes, da modulet blev skrevet.
 
@@ -16,11 +17,13 @@ f:modul-dag-og-nat a f:Module ;
   f:question "Hvor er Solen om natten?"@da ;
   f:steps (
     [ f:figure "day-sun-down" ;
-      f:text "Om aftenen forsvinder Solen. Den slukker ikke, og den gemmer sig ikke. Lige nu skinner den på nogle andre mennesker et andet sted på Jorden."@da ]
+      f:text "Om aftenen forsvinder Solen. Den slukker ikke, og den gemmer sig ikke. Når du har nat, skinner den på den anden side af Jorden. Dér har nogle andre mennesker dag."@da ]
     [ f:figure "day-half" ;
       f:text "Jorden er en kugle. Solens lys går lige ud, så det kan kun ramme den ene halvdel. Dér er det {a:dag}. Den anden halvdel ligger i Jordens egen skygge. Dér er det {b:nat}."@da ]
+    [ f:figure "day-round" ;
+      f:text "Hvordan ved vi, at Jorden er en kugle? Når {a:et skib} sejler langt væk, forsvinder bunden først og masten sidst. Nogle gange falder Jordens skygge på Månen. {b:Kanten af skyggen} er rund hver eneste gang. Og i dag har mennesker set hele Jorden fra rummet."@da ]
     [ f:figure "day-turn" ;
-      f:text "Jorden drejer om sig selv. På et døgn når den én omgang. Danmark følger med rundt. Vi bliver drejet ind i {a:lyset}, gennem dagen og ud i {b:skyggen} igen."@da ]
+      f:text "Jorden drejer om sig selv. Linjen, den drejer om, hedder aksen, og den går fra Nordpolen til Sydpolen. Målt efter Solen når Jorden én omgang på et døgn. Så bliver Danmark drejet ind i {a:lyset} og ud i {b:skyggen} igen."@da ]
     [ f:figure "day-try" ;
       f:text "Prøv selv i et mørkt rum. {a:Lampen} er Solen, og en bold er Jorden. Sæt en prik på bolden. Lad lampen stå stille, og drej bolden langsomt. Hvornår er prikken i lyset?"@da ]
     [ f:figure "day-times" ;
@@ -28,29 +31,39 @@ f:modul-dag-og-nat a f:Module ;
     [ f:figure "day-chair" ;
       f:text "Men det ligner jo, at Solen flytter sig hen over himlen? Sæt dig på {a:en stol, der kan dreje}. Når du drejer til den ene side, suser {b:rummet} forbi til den anden. Sådan er det også med Solen. Det er dig, der drejer."@da ]
     [ f:figure "day-spin-east" ;
-      f:text "Jorden drejer {a:mod øst}. Derfor kommer Solen til syne i øst om morgenen og forsvinder i vest om aftenen. Set oppe fra Nordpolen drejer Jorden mod uret."@da ]
+      f:text "Den vej, Jorden drejer, hedder {a:øst}. Den modsatte vej hedder vest. Du bliver drejet mod øst, så dér kommer Solen til syne om morgenen. Om aftenen forsvinder den i vest. Ser du lige ned på Nordpolen, drejer Jorden mod uret."@da ]
     [ f:figure "day-sky-path" ;
-      f:text "I Danmark ser Solens vej sådan ud. Den står op omkring øst og går ned omkring vest. Midt på dagen er den højest, og så står den i syd. I New Zealand står den i nord. Dér ser man den fra den anden side af Jorden."@da ]
+      f:text "Her er Solens vej i Danmark. Den står op omkring øst og går ned omkring vest. Midt på dagen er den højest, for dér er du drejet mest hen mod den. Så står den i syd."@da ]
+    [ f:figure "day-sky-path" ;
+      f:text "Hvorfor i syd? Midt mellem de to poler går en linje rundt om Jorden. Den hedder ækvator, og Solen står altid højt over et sted i nærheden. Danmark ligger nord for det sted, så vi kigger mod syd. New Zealand ligger syd for det, så dér står Solen i nord."@da ]
     [ f:figure "time-zones" ;
-      f:text "Når Danmark vender mod Solen, vender New Zealand næsten lige væk. Derfor kan klokken ikke være det samme overalt. Jorden er delt i tidszoner. Når klokken er 12 i Danmark, er den 6 om morgenen i New York."@da ]
+      f:text "Når Danmark vender mod Solen, vender New Zealand næsten lige væk. Derfor kan klokken ikke være det samme overalt. Jorden er delt i tidszoner. Klokken 12 i Danmark er den for det meste 6 om morgenen i New York."@da ]
     [ f:figure "day-bus" ;
       f:text "Danmark suser rundt med over 900 kilometer i timen. Hvorfor mærker du det ikke? Fordi farten er helt jævn, og luften følger med. I {b:en bus} mærker du heller ikke farten. Du mærker kun, når den bremser eller sætter i gang."@da ]
+    [ f:figure "day-carousel" ;
+      f:text "På {a:en karrusel} mærker du godt, at du drejer. Den er rundt på få sekunder, så din vej bøjer hele tiden kraftigt. {b:Jorden} er et helt døgn om en omgang. Din vej bøjer så lidt, at du ikke mærker det. Jorden kan let holde på dig."@da ]
     [ f:figure "day-twilight" ;
       f:text "Det bliver ikke mørkt på et øjeblik. Når Solen lige er gået ned, rammer {a:dens stråler} stadig {b:luften} højt oppe. Luften sender noget af lyset ned til dig. Det hedder skumring om aftenen og dæmring om morgenen."@da ]
     [ f:figure "day-stars" ;
       f:text "Hvor er stjernerne om dagen? De er der hele tiden. Men luften spreder Solens lys, så hele himlen lyser. {a:Den lyse himmel} er meget stærkere end de små prikker. På {b:nattens} side kan man se dem."@da ]
     [ f:figure "day-tilt" ;
-      f:text "Hvorfor er dagen lang om sommeren? Den linje, Jorden drejer om, hedder aksen, og den står skævt. Ringen viser Danmarks tur på et døgn. Om sommeren ligger det meste af ringen i {a:lyset}. Om vinteren ligger det meste i {b:mørket}."@da ]
+      f:text "Hvorfor er dagen lang om sommeren? Jordens akse står skævt. Ringen viser Danmarks tur på et døgn. Om sommeren ligger det meste af ringen i {a:lyset}. Om vinteren ligger det meste i {b:mørket}."@da ]
     [ f:figure "day-tilt" ;
-      f:text "Midt på sommeren er dagen i Danmark over 17 timer. Lige før jul er den kun 7. Hvorfor står Jorden skævt? Forskerne mener, at noget kæmpestort ramte Jorden, da den var helt ny."@da ]
+      f:text "Hvorfor vender det om til vinter? Jorden kører også rundt om {a:Solen}, og det tager et år. Aksen peger den samme vej på hele turen. Om sommeren hælder Nordpolen ind mod Solen. Et halvt år senere er vi på den anden side, og så hælder den væk."@da ]
+    [ f:figure "day-tilt" ;
+      f:text "Midt om sommeren er dagen i Danmark over 17 timer. Lige før jul er den kun 7. Hvorfor står Jorden skævt? Forskerne mener, at noget kæmpestort ramte Jorden, da den var helt ny."@da ]
     [ f:figure "day-pole" ;
-      f:text "Ved Nordpolen er det helt vildt. Om sommeren vender Nordpolen mod Solen, uanset hvor meget Jorden drejer. Så går Solen ikke ned i omkring et halvt år. Om vinteren er det mørkt næsten lige så længe."@da ]
+      f:text "Ved Nordpolen er det helt vildt. Om sommeren vender den mod Solen, uanset hvor meget Jorden drejer. Så går Solen ikke ned i omkring et halvt år."@da ]
+    [ f:figure "day-pole" ;
+      f:text "Om vinteren er Solen væk ved Nordpolen næsten lige så længe. Men i lang tid er der skumring. Helt mørkt er det kun i cirka 11 uger."@da ]
     [ f:figure "day-skater" ;
-      f:text "Hvem har sat Jorden i gang? {a:En sky af støv og gas}, der drejede langsomt. Da skyen trak sig sammen til Solen og planeterne, drejede den hurtigere. En skøjteløber gør det samme ved at trække armene ind. Siden har næsten intet bremset Jorden."@da ]
+      f:text "Hvem har sat Jorden i gang? Den blev til af {a:en kæmpestor sky af støv og gas}. Alt i skyen bevægede sig lidt hid og did, og det gik ikke helt lige op. Derfor drejede skyen ganske langsomt. Siden faldt den sammen, og så drejede den hurtigere."@da ]
+    [ f:figure "day-skater" ;
+      f:text "Hvorfor hurtigere, når den bliver mindre? Sæt dig på en stol, der kan dreje, med armene ud. Træk dem ind, mens du drejer. Hænderne har allerede fart, og nu er deres ring kortere. Så når de rundt på kortere tid, og du drejer med, ligesom en skøjteløber."@da ]
     [ f:figure "day-moon-brake" ;
-      f:text "Næsten intet, for {a:Månen} trækker i {b:havet}, og det bremser Jorden ganske lidt. Da de tidlige dinosaurer levede, varede et døgn kun cirka 23 timer."@da ]
+      f:text "Siden er Jorden kun blevet bremset ganske lidt. {a:Månen} trækker i {b:havet}, så det får to buler. Jorden drejer hurtigere end bulerne og gnider mod vandet. Det bremser. Da de tidlige dinosaurer levede, varede et døgn cirka 23 timer."@da ]
     [ f:figure "day-foucault" ;
-      f:text "Hvordan ved vi, at det er Jorden, der drejer? I 1851 hængte Léon Foucault {a:en tung kugle} op i en meget lang wire i Paris. Den svingede frem og tilbage i timevis. Imens drejede {b:gulvet} langsomt under den. Det kunne kun ske, hvis Jorden drejede."@da ]
+      f:text "Hvordan ved vi, at det er Jorden, der drejer? I 1851 hængte Léon Foucault {a:en tung kugle} op i en meget lang wire i Paris. Intet skubbede den til siden, så den blev ved at svinge den samme vej. Alligevel flyttede svinget sig langsomt hen over {b:gulvet}. Det var gulvet, der drejede sammen med Jorden."@da ]
   ) ;
   f:tasks (
     f:dag-og-nat-dag-eller-nat
@@ -64,6 +77,7 @@ f:modul-dag-og-nat a f:Module ;
     f:dag-og-nat-dobbelt-fart
     f:dag-og-nat-den-anden-vej
     f:dag-og-nat-hvad-ser-du
+    f:dag-og-nat-vinter-hos-os
   ) .
 
 f:dag-og-nat-dag-eller-nat a f:SortTask ; f:exercises f:dag-og-nat ;
@@ -105,7 +119,7 @@ f:dag-og-nat-otte-prikker a f:NumberTask ; f:exercises f:dag-og-nat ;
 f:dag-og-nat-foerst-lys a f:OrderTask ; f:exercises f:dag-og-nat ;
   f:figure "day-task-towns" ;
   f:prompt "Fire byer ligger på række. Hvilken by får først morgen? Læg den først."@da ;
-  f:order ( "Dalby"@da "Cedby"@da "Boby"@da "Aby"@da ) ;
+  f:order ( "Elby"@da "Kærby"@da "Alby"@da "Tolby"@da ) ;
   f:hint "Jorden drejer mod øst. Hvem bliver drejet først ind i lyset?"@da ;
   f:because "Byen længst mod øst kommer først ind i lyset. Derfor har Sverige morgen lidt før Danmark."@da .
 
@@ -123,8 +137,8 @@ f:dag-og-nat-mandag-soendag a f:NumberTask ; f:exercises f:dag-og-nat ;
 
 f:dag-og-nat-laengste-dag a f:OrderTask ; f:exercises f:dag-og-nat ;
   f:prompt "Det er midt på sommeren hos os. Læg det sted først, hvor dagen er længst."@da ;
-  f:order ( "Nordpolen"@da "Danmark"@da "Italien"@da "midt på Jorden, ved ækvator"@da ) ;
-  f:hint "Hvor vender Jorden mest mod Solen om sommeren? Hvad sker der helt mod nord?"@da ;
+  f:order ( "Nordpolen"@da "Danmark"@da "Italien"@da "et sted på ækvator"@da ) ;
+  f:hint "Se på Danmarks ring. Det meste ligger i lyset. Hvordan ser ringen ud, når man kommer tættere på Nordpolen?"@da ;
   f:because "Ved Nordpolen går Solen slet ikke ned. Jo længere man kommer ned mod ækvator, jo kortere bliver dagen. Ved ækvator er dag og nat næsten lige lange."@da .
 
 f:dag-og-nat-dobbelt-fart a f:NumberTask ; f:exercises f:dag-og-nat ;
@@ -147,6 +161,12 @@ f:dag-og-nat-hvad-ser-du a f:SortTask ; f:exercises f:dag-og-nat ;
   ) ;
   f:hint "Hvad følger med Jorden rundt?"@da ;
   f:because "Landet, skyerne og havet drejer med Jorden. Solen og skyggens kant bliver, hvor de er. Vi bliver drejet gennem dem."@da .
+
+f:dag-og-nat-vinter-hos-os a f:OrderTask ; f:exercises f:dag-og-nat ;
+  f:prompt "Det er midt på vinteren hos os. Læg det sted først, hvor dagen er længst."@da ;
+  f:order ( "Sydpolen"@da "New Zealand"@da "et sted på ækvator"@da "Danmark"@da "Nordpolen"@da ) ;
+  f:hint "Aksen hælder nu Nordpolen væk fra Solen. Hvad gør Sydpolen så?"@da ;
+  f:because "Når Nordpolen hælder væk, hælder Sydpolen ind mod Solen. Derfor er det sommer i New Zealand, når vi har vinter."@da .
 
 f:doegn-sted-1 a f:Card ; f:label "sted 1"@da ; f:figure "day-place-a" ; f:source <https://lex.dk/d%C3%B8gn> .
 f:doegn-sted-4 a f:Card ; f:label "sted 4"@da ; f:figure "day-place-d" ; f:source <https://lex.dk/d%C3%B8gn> .
