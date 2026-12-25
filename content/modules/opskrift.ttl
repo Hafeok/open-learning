@@ -1,0 +1,205 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Emnet kræver kun opskrift-i-trin. Tid bliver derfor talt i felter og ikke regnet ud.
+#
+# Kontrol af facit: et script bygger grafen af trin og prøver alle rækkefølger. Den længste kæde er fundet på samme måde.
+# Rækkefølgen for pandekagerne er den eneste, hvor intet trin bruger noget, der ikke er lavet endnu.
+# At tørgær skal have vand for at vågne, har en kilde. At smørret bliver sort, og at en tyk pande er længe om at blive varm, kan man selv se.
+
+f:modul-opskrift a f:Module ;
+  f:teaches f:opskrift ;
+  f:question "Hvorfor skal du læse hele opskriften, før du begynder?"@da ;
+  f:steps (
+    [ f:figure "cook-late" ;
+      f:text "Klokken er 6, og gæsterne er sultne. Du har lavet dejen. Så læser du næste trin: hvil dejen i 1 time. Åh nej! Det stod der hele tiden. Du havde bare ikke læst så langt."@da ]
+    [ f:figure "cook-page" ;
+      f:text "En opskrift har to dele. Først kommer {a:ingredienserne}. Det er alt, hvad der skal i. Så kommer {b:trinnene}, og de siger, hvad du gør med det. Mangler du en ingrediens, er det bedst at vide det, før du har tændt for noget."@da ;
+      f:sources (
+        [ f:claim "En opskrift fortæller, hvilke ingredienser der skal bruges, og hvordan man gør."@da ; f:title "Recipe på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Recipe> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "cook-tablet" ;
+      f:text "Opskrifter er meget gamle. De ældste, man har fundet, er trykket ind i lertavler. De er fra Mesopotamien, hvor Irak ligger i dag. Det er mere end 3700 år siden. Også dengang havde folk brug for at huske, hvordan maden blev god."@da ;
+      f:sources (
+        [ f:claim "De ældste kendte skrevne opskrifter er fra cirka 1730 før vor tidsregning og står på lertavler fra Mesopotamien."@da ; f:title "Recipe på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Recipe> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "cook-old" ;
+      f:text "I lang tid var en opskrift én lang tekst. Så måtte man lede efter tingene inde i sætningerne. I 1845 udgav Eliza Acton en kogebog i England. Hun skrev ingredienserne op for sig og skrev, hvor længe maden skulle have. Sådan gør man stadig."@da ;
+      f:sources (
+        [ f:claim "Eliza Actons kogebog fra 1845 begyndte at angive ingredienser og tid i en liste ved hver opskrift."@da ; f:title "Recipe på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Recipe> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "cook-list-order" ;
+      f:text "{a:Ingredienserne} står ikke tilfældigt. I en god opskrift står de i den rækkefølge, du får brug for dem. Så kan du gå ned ad listen, mens du går frem i trinnene. Stopper du ved æg i trin 3, er alt over æg brugt."@da ;
+      f:sources (
+        [ f:claim "Ingredienser bliver som regel skrevet i den rækkefølge, de skal bruges."@da ; f:title "Recipe på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Recipe> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "cook-mise" ;
+      f:text "Kokke finder alt frem og måler det af, før de begynder. Det hedder mise en place. Det er fransk og betyder sat på plads. Hvorfor gøre det? Fordi maden ikke venter på dig. Leder du efter mælken, mens smørret er på panden, bliver smørret sort."@da ;
+      f:sources (
+        [ f:claim "Mise en place betyder at sætte på plads: ingredienser og redskaber gøres klar før madlavningen."@da ; f:title "Mise en place på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Mise_en_place> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "cook-graph" ;
+      f:text "Trinnene står på en række på papiret. Men i virkeligheden ligner de mere et kort med pile. En pil betyder: det her skal være færdigt først. {a:Dejen} og {b:panden} har ingen pil imellem sig. Men begge peger på at hælde dej på."@da ]
+    [ f:figure "cook-swap" ;
+      f:text "Hvornår må du bytte to trin? {a:Gulerod og løg} må gerne byttes, for ingen af dem bruger den anden. {b:Knække og piske} må ikke. Du kan ikke piske et æg, der sidder i skallen. Reglen er: bruger det ene trin det, som det andet har lavet, skal de blive stående."@da ]
+    [ f:figure "knife-meat" ;
+      f:text "Gælder reglen altid? Næsten. Du skal skære salat og rå kylling på det samme bræt. Ingen af dem bruger den anden. Alligevel skal salaten først, for {a:kødets} bakterier følger med kniven over i {b:salaten}. Trin kan altså også røre ved hinanden gennem det, de låner."@da ;
+      f:sources (
+        [ f:claim "Kniv og skærebræt skal skiftes eller vaskes lige efter råt kød, for ellers kan salaten blive forurenet."@da ; f:title "Hold det adskilt, Fødevarestyrelsen" ; f:url <https://foedevarestyrelsen.dk/kost-og-foedevarer/alt-om-mad/god-koekkenhygiejne/fem-raad-til-god-koekkenhygiejne/hold-det-adskilt> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "cook-back" ;
+      f:text "Nogle trin kan ikke gøres om. Når {a:æg og mel} er blevet til {b:dej}, kan du ikke få ægget ud igen. Den slags trin skal du tænke ekstra over. Mål en gang til, før du hælder. At skrælle en gulerod mere kan du altid nå."@da ]
+    [ f:figure "cook-salt" ;
+      f:text "Derfor kommer {a:salt} i lidt ad gangen. Mangler der salt, kan du komme mere i. Er der for meget, kan du ikke tage det op, for det er i hver dråbe. Du kan komme vand i, men så er der også mere suppe. Begynd på den side, hvor fejlen kan rettes."@da ]
+    [ f:figure "cook-parallel" ;
+      f:text "Se på {b:vandet}. Når gryden står på blusset, arbejder den selv. Så er dine hænder fri til {a:sovsen}. Når to ting sker på samme tid, bliver maden tidligere færdig. Du har ikke skyndt dig. Du har bare ikke ventet uden grund."@da ]
+    [ f:figure "cook-parallel" ;
+      f:text "Hvad skal man så begynde med? Det, der passer sig selv i lang tid. Sæt vandet over først, og skær løg bagefter. Gør du det omvendt, står du til sidst og kigger på en gryde. Skal dejen ikke hvile, så tænd ovnen, før du rører den."@da ]
+    [ f:figure "cook-longest" ;
+      f:text "Hvor hurtigt kan maden blive færdig? Find den længste kæde af trin, der må vente på hinanden. Her er det {b:kartoflerne}. Hurtigere kan det ikke gå, heller ikke med ti hjælpere. De kan lave salaten, men de kan ikke gøre en kartoffel hurtigere mør."@da ;
+      f:sources (
+        [ f:claim "Den længste række af opgaver, der afhænger af hinanden, bestemmer den korteste tid, et projekt kan tage."@da ; f:title "Critical path method på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Critical_path_method> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "cook-longest" ;
+      f:text "Folk, der bygger broer og skibe, tegner det samme kort med pile. De leder efter den længste kæde, for er den forsinket, er alt forsinket. {b:Den kæde} holder de øje med. De andre har luft og må godt blive lidt sene."@da ;
+      f:sources (
+        [ f:claim "Metoden med den kritiske vej bruges til at planlægge store projekter, og en forsinkelse på den vej forsinker det hele."@da ; f:title "Critical path method på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Critical_path_method> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "cook-backwards" ;
+      f:text "Skal alt være varmt på samme tid, så regn baglæns fra bordet. Kartoflerne tager længst, så de begynder først. {a:Salat og sovs} skal først i gang, når der er kort tid tilbage. Alle slutter sammen, men de begynder hver for sig."@da ]
+    [ f:figure "cook-signs" ;
+      f:text "Der står: steg i 2 minutter. Men se også efter tegnet: til den er gylden. Hvilket skal du tro mest på? Tegnet. Minutterne er et gæt om dit køkken, og den, der skrev, har aldrig set det. Farven viser, hvad der faktisk er sket."@da ]
+    [ f:figure "food-card-steak" ;
+      f:text "Men ikke alt kan ses. Kød kan være brunt udenpå og råt indeni, og så kan man blive syg. Dér er tegnet et tal på et termometer inde i midten. Find et tegn, der viser det, du vil vide."@da ;
+      f:sources (
+        [ f:claim "Fjerkræ skal nå cirka 74 grader indeni, før det er sikkert at spise."@da ; f:title "Meat thermometer på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Meat_thermometer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "cook-pans" ;
+      f:text "Hvorfor passer minutterne ikke altid? En tyk pande skal først selv blive varm. En tynd er det med det samme. Mad fra køleskabet er koldere end mad fra bordet. Dit blus er måske svagere. Minutterne fortæller, hvornår du skal begynde at kigge."@da ]
+    [ f:figure "cook-yeast" ;
+      f:text "Hvorfor skal en gærdej vente? Gær er bittesmå svampe, der sover, til de får vand. Når melet bliver vådt, bliver lidt af det til sukker. Gæren spiser sukkeret og laver en gas, der bliver fanget som bobler i {a:dejen}. Lunt vand gør det hurtigere, men lidt må du vente."@da ;
+      f:sources (
+        [ f:claim "Gær er encellede svampe. Tørgær skal have vand for at blive aktiv. Enzymer i melet laver lidt af stivelsen om til maltsukker, og gæren laver det til kuldioxid. Gær vokser bedst ved cirka 30 grader."@da ; f:title "Gær i Lex" ; f:url <https://lex.dk/gær> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "cook-swap" ;
+      f:text "Må man lave om på en opskrift? Ja, når du ved, hvad hver ting gør. Mel gør dejen tyk, og ægget holder sammen på den. Så kan du gætte, hvad der sker, når du ændrer det. Lav én ting om, og skriv op, hvad du gjorde."@da ]
+    [ f:figure "cook-rule" ;
+      f:text "Så derfor læser du det hele først. Du finder ud af, om du har det hele. Du ser, hvad der skal vente længe. Du ved, hvad der ikke kan gøres om. Så er der ingen overraskelser, når panden er varm."@da ]
+    [ f:figure "cook-graph" ;
+      f:text "Prøv selv! Tag en opskrift, du kan lide. Skriv hvert trin på sin egen seddel. Læg pile imellem, hvor ét trin bruger noget fra et andet. Lav så maden sammen med en voksen. Fandt I to trin, der kunne ske på samme tid?"@da ]
+  ) ;
+  f:tasks (
+    f:opskrift-pandekager
+    f:opskrift-byttes
+    f:opskrift-hvor-hurtigt
+    f:opskrift-begynd-foerst
+    f:opskrift-hvorfor-koekkenet
+    f:opskrift-hvad-venter-6-paa
+    f:opskrift-laengste-kaede
+    f:opskrift-ikke-i-aften
+    f:opskrift-foerste-linje-forkert
+    f:opskrift-to-kokke
+  ) .
+
+f:opskrift-pandekager a f:OrderTask ; f:exercises f:opskrift ;
+  f:prompt "Læg trinnene til pandekager i rækkefølge."@da ;
+  f:order ( "knæk ægget i skålen"@da "pisk æg, mel og mælk"@da "hæld dej på panden"@da "vend pandekagen"@da "spis den"@da ) ;
+  f:hint "Hvad skal være lavet, før du kan gøre det næste?"@da ;
+  f:because "Hvert trin bruger det, som trinnet før har lavet. Derfor er der kun én rækkefølge, der virker."@da .
+
+f:opskrift-byttes a f:SortTask ; f:exercises f:opskrift ;
+  f:prompt "Må de to trin bytte plads?"@da ;
+  f:groups (
+    [ f:label "Må byttes"@da ; f:cards ( f:op-gulerod-loeg f:op-daek-bord f:op-to-skaale ) ]
+    [ f:label "Må ikke byttes"@da ; f:cards ( f:op-aeg f:op-skraell f:op-toast ) ]
+  ) ;
+  f:hint "Bruger det ene trin noget, som det andet har lavet?"@da ;
+  f:because "Mel og sukker venter ikke på hinanden. Men du kan ikke riste et brød, du ikke har købt endnu."@da .
+
+f:opskrift-hvor-hurtigt a f:NumberTask ; f:exercises f:opskrift ;
+  f:figure "cook-t-strips" ;
+  f:prompt "Hvert felt er lige lang tid. Alt kan laves på samme tid, for der er mange hjælpere. Efter hvor mange felter er hele maden tidligst færdig?"@da ;
+  f:answer 7 ;
+  f:sources (
+    [ f:claim "Den længste række af opgaver bestemmer den korteste tid for det hele."@da ; f:title "Critical path method på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Critical_path_method> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
+  f:hint "Hvilken ret er den sidste, alle venter på?"@da ;
+  f:because "Stegen tager 7 felter. De andre bliver færdige imens. Flere hjælpere gør ikke stegen hurtigere."@da .
+
+f:opskrift-begynd-foerst a f:OrderTask ; f:exercises f:opskrift ;
+  f:figure "cook-t-strips" ;
+  f:prompt "Alle fire retter skal være færdige på samme tid. Hvad skal du begynde med? Læg det første først."@da ;
+  f:order ( "steg"@da "brød"@da "salat"@da "dressing"@da ) ;
+  f:hint "Tæl felterne. Hvad skal bruge mest tid?"@da ;
+  f:because "Den, der tager længst, må begynde først. Dressingen tager ét felt og kan vente til allersidst."@da .
+
+f:opskrift-hvorfor-koekkenet a f:FillSentencesTask ; f:exercises f:opskrift ;
+  f:prompt "Læg det ord i hvert hul, der passer."@da ;
+  f:sentences (
+    [ f:text "Kom lidt _ i ad gangen, for du kan ikke tage det op igen."@da ; f:word "salt" ; f:figure "food-card-saltbox" ]
+    [ f:text "Pandekagen er færdig, når den er _."@da ; f:word "gylden" ; f:figure "card-pour-pan" ]
+    [ f:text "Mål alt af, før _ bliver varm."@da ; f:word "gryden" ; f:figure "card-pot" ]
+    [ f:text "Gærdej skal _, for gæren skal bruge tid til at lave bobler."@da ; f:word "vente" ; f:figure "cook-c-rest" ]
+  ) ;
+  f:distractors ( "fryse" "sort" ) ;
+  f:hint "Læs sætningen med ordet. Passer grunden også?"@da ;
+  f:because "Hver regel i et køkken har en grund. Kender du den, ved du også, hvornår reglen ikke gælder."@da .
+
+f:opskrift-hvad-venter-6-paa a f:NumberTask ; f:exercises f:opskrift ;
+  f:figure "cook-t-graph" ;
+  f:prompt "Hver cirkel er et trin. En pil betyder, at trinnet skal være færdigt først. Hvor mange trin skal være færdige, før trin 6 kan begynde?"@da ;
+  f:answer 5 ;
+  f:hint "Følg de pile, der peger ind i 6. Kommer der flere pile før dem?"@da ;
+  f:because "Pilene ind i 6 kommer fra 4 og 5. Men 4 venter på 1 og 2, og 5 venter på 3. Derfor skal alle fem være færdige."@da .
+
+f:opskrift-laengste-kaede a f:NumberTask ; f:exercises f:opskrift ;
+  f:prompt "Du laver en ret med fem trin. 1: Tænd ovnen. 2: Rør dejen. 3: Lad dejen hvile. 4: Sæt dejen i den varme ovn. 5: Spis. Ét af trinnene må ligge helt fremme, men det må også ligge lige før trin 4. Hvilket nummer er det?"@da ;
+  f:answer 1 ;
+  f:hint "Hvilket trin kan du flytte, uden at dejen mærker det?"@da ;
+  f:because "Ovnen venter ikke på dejen. Den skal bare være varm før trin 4. Trin 2 og 3 hænger sammen i en kæde og kan ikke flyttes."@da .
+
+f:opskrift-ikke-i-aften a f:EvidenceTask ; f:exercises f:opskrift ;
+  f:prompt "Der er 1 time, til bollerne skal spises. Hvilken linje viser, at det ikke kan nås?"@da ;
+  f:passage f:tekst-boller ; f:evidence ( "Dæk dejen til, og lad den stå i 2 timer."@da ) ;
+  f:hint "Led efter en linje, hvor man ikke selv gør noget."@da ;
+  f:because "To timer er længere end én. Man opdager det kun, hvis man læser forbi de første linjer."@da .
+
+f:opskrift-foerste-linje-forkert a f:EvidenceTask ; f:exercises f:opskrift ;
+  f:prompt "En ovn bruger strøm, så længe den er tændt. Hvilken linje skulle have stået senere?"@da ;
+  f:passage f:tekst-boller-2 ; f:evidence ( "Tænd ovnen."@da ) ;
+  f:hint "Hvornår skal ovnen være varm? Og hvor længe står den og venter?"@da ;
+  f:because "Dejen skal stå i 2 timer. Er ovnen tændt imens, varmer den kun luft. Den skal først tændes, kort før bollerne skal ind."@da .
+
+f:opskrift-to-kokke a f:NumberTask ; f:exercises f:opskrift ;
+  f:figure "cook-t-two" ;
+  f:prompt "To kokke deles om arbejdet. En pil betyder, at det ene må vente på det andet. Hvert trin laves af én kok, også når noget koger. Efter hvor mange felter er alt tidligst færdigt?"@da ;
+  f:answer 8 ;
+  f:hint "Giv den længste kæde til den ene kok. Hvor længe er den anden kok i gang?"@da ;
+  f:because "Skræl og kog tager 7 felter for den ene kok. Den anden laver dressing og dækker bord, og det tager 8. Den længste kæde bestemmer kun tiden, når der er hænder nok."@da .
+
+f:op-gulerod-loeg a f:Card ; f:label "skær gulerod og skær løg"@da ; f:figure "cook-c-onion-carrot" ; f:source <https://en.wikipedia.org/wiki/Critical_path_method> .
+f:op-daek-bord a f:Card ; f:label "dæk bord og skær brød"@da ; f:figure "cook-c-plates" ; f:source <https://en.wikipedia.org/wiki/Critical_path_method> .
+f:op-to-skaale a f:Card ; f:label "mål mel og mål sukker"@da ; f:figure "cook-c-two-bowls" ; f:source <https://en.wikipedia.org/wiki/Critical_path_method> .
+f:op-aeg a f:Card ; f:label "knæk æg og pisk æg"@da ; f:figure "cook-c-egg" ; f:source <https://en.wikipedia.org/wiki/Critical_path_method> .
+f:op-skraell a f:Card ; f:label "skræl gulerod og spis den"@da ; f:figure "cook-c-peel" ; f:source <https://en.wikipedia.org/wiki/Critical_path_method> .
+f:op-toast a f:Card ; f:label "køb brød og rist brødet"@da ; f:figure "cook-c-toast" ; f:source <https://en.wikipedia.org/wiki/Critical_path_method> .
+
+f:tekst-boller a f:Passage ; f:lines (
+    "Tænd ovnen."@da
+    "Rør mel, vand og gær sammen til en dej."@da
+    "Dæk dejen til, og lad den stå i 2 timer."@da
+    "Form dejen til 8 boller."@da
+    "Pensl bollerne med et æg."@da
+    "Bag dem, til de er gyldne."@da
+    "Lad dem køle lidt."@da
+  ) .
+
+f:tekst-boller-2 a f:Passage ; f:lines (
+    "Tænd ovnen."@da
+    "Rør mel, vand og gær sammen til en dej."@da
+    "Dæk dejen til, og lad den stå i 2 timer."@da
+    "Form dejen til 8 boller."@da
+    "Pensl bollerne med et æg."@da
+    "Bag dem, til de er gyldne."@da
+    "Lad dem køle lidt."@da
+  ) .
