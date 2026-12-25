@@ -1,13 +1,11 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver ingenting. Derfor er tallene små, og opgaverne kan tælles.
 #
 # Kontrol af facit: et særskilt script farver gitteret, tæller klodserne og finder det mindste antal hæld med tre glas ved at prøve alle veje.
 # Opskriften, der bygger et tårn, er kørt fra 0 til 8 klodser.
 # Rækkefølgerne er prøvet ved at bytte to nabotrin om: så kan opskriften ikke følges.
-#
-# Ordet algoritme kommer af al-Khwarizmi, en matematiker fra 800-tallet: https://en.wikipedia.org/wiki/Algorism
-# At vi kan kende et ansigt uden at kunne forklare hvordan, kaldte Michael Polanyi tavs viden: https://en.wikipedia.org/wiki/Tacit_knowledge
 
 f:modul-opskrift-i-trin a f:Module ;
   f:teaches f:opskrift-i-trin ;
@@ -18,9 +16,14 @@ f:modul-opskrift-i-trin a f:Module ;
     [ f:figure "recipe-guess" ;
       f:text "Hvorfor gør et menneske det ikke? Et menneske gætter, hvad du mener. Det har set folk smøre brød før. En simpel robot gætter ikke. Den har kun ordene."@da ]
     [ f:figure "recipe-list" ;
-      f:text "Så må du dele opgaven i trin. Et trin er én ting, robotten skal gøre. Trin i rækkefølge, der løser en opgave, kalder man en algoritme. En opskrift på boller er også en algoritme."@da ]
+      f:text "Så må du dele opgaven i trin. Et trin er én ting, robotten skal gøre. Trin i rækkefølge, der løser en opgave, kalder man en algoritme. En opskrift på boller er også en algoritme."@da ;
+      f:sources (
+        [ f:claim "En algoritme er en følge af trin, der løser en opgave."@da ; f:title "Algoritme" ; f:url <https://lex.dk/algoritme> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "recipe-list" ;
-      f:text "Ordet algoritme er et navn, der er blevet slidt. Al-Khwarizmi levede for 1200 år siden og skrev om at regne. Han viste trin for trin, hvordan man regner med cifrene 0 til 9. På latin blev navnet til Algoritmi, og det kom til at betyde selve måden."@da ]
+      f:text "Ordet algoritme er et navn, der er blevet slidt. Al-Khwarizmi levede for 1200 år siden og skrev om at regne. Han viste trin for trin, hvordan man regner med cifrene 0 til 9. På latin blev navnet til Algoritmi, og det kom til at betyde selve måden."@da ;
+      f:sources (
+        [ f:claim "Al-Khwarizmi skrev om at regne med de cifre, vi bruger i dag, og ordet algoritme kommer af hans navn."@da ; f:title "Al-Khwarizmi" ; f:url <https://lex.dk/al-Khwarizmi> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Ordet algoritme er kommet til os gennem latin."@da ; f:title "Algoritme" ; f:url <https://lex.dk/algoritme> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "recipe-spoon" ;
       f:text "Et godt trin svarer på fire spørgsmål. {a:Hvad} skal du gøre? {b:Hvor meget}? {a:Hvor}? Og {b:hvornår er du færdig}? Tag 1 skefuld smør, og bred det ud på oversiden af brødet, til hele siden er dækket."@da ]
     [ f:figure "recipe-little" ;
@@ -40,9 +43,13 @@ f:modul-opskrift-i-trin a f:Module ;
     [ f:figure "recipe-two" ;
       f:text "To opskrifter kan begge være rigtige. {a:Den ene} er kort, og {b:den anden} er lang. De ender samme sted. Så kan man vælge den hurtigste, den nemmeste eller den sikreste."@da ]
     [ f:figure "recipe-face" ;
-      f:text "Noget kan vi ikke skrive ned. Du kender dine venners ansigter med det samme. Men prøv at skrive trinnene! Mennesker kan mere, end de kan forklare."@da ]
+      f:text "Noget kan vi ikke skrive ned. Du kender dine venners ansigter med det samme. Men prøv at skrive trinnene! Mennesker kan mere, end de kan forklare."@da ;
+      f:sources (
+        [ f:claim "Man kan kende et ansigt uden at kunne beskrive det. Det kaldes tavs viden."@da ; f:title "Viden" ; f:url <https://lex.dk/viden> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "recipe-face" ;
-      f:text "Derfor har ingen skrevet trinnene til at kende et ansigt. Nogle maskiner har i stedet trin for, hvordan de øver sig på millioner af eksempler. Hvordan det går til, kommer i Maskiner, der lærer."@da ]
+      f:text "Derfor har ingen skrevet trinnene til at kende et ansigt. Nogle maskiner har i stedet trin for, hvordan de øver sig på millioner af eksempler. Hvordan det går til, kommer i Maskiner, der lærer."@da ;
+      f:sources (
+        [ f:claim "Et neuralt netværk øver sig på mange eksempler og bliver ændret lidt, hver gang det tager fejl."@da ; f:title "Neurale netværk (maskinlæring)" ; f:url <https://lex.dk/neurale_netværk_-_maskinlæring> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "recipe-test" ;
       f:text "De maskiner kan gætte, hvad du mener. Men så kan de også gætte forkert. Skal noget være rigtigt hver gang, er en præcis opskrift stadig bedst."@da ]
     [ f:figure "recipe-test" ;
@@ -157,14 +164,14 @@ f:opskrift-i-trin-taelle-robotten a f:NumberTask ; f:exercises f:opskrift-i-trin
   f:hint "Når den har skrevet 9, er 9 så mindre end 10? Hvad gør den så?"@da ;
   f:because "Efter 9 går den tilbage og skriver 10. Nu er tallet ikke mindre end 10, så den stopper. Fire trin gav ti tal."@da .
 
-f:opskrift-prik-inde a f:Card ; f:label "prik indeni"@da ; f:figure "recipe-dot-inside" ; f:source <https://en.wikipedia.org/wiki/Algorithm> .
-f:opskrift-prik-ved a f:Card ; f:label "prik ved siden af"@da ; f:figure "recipe-dot-beside" ; f:source <https://en.wikipedia.org/wiki/Algorithm> .
-f:opskrift-prik-over a f:Card ; f:label "prik over"@da ; f:figure "recipe-dot-above" ; f:source <https://en.wikipedia.org/wiki/Algorithm> .
-f:opskrift-to-prikker a f:Card ; f:label "to prikker"@da ; f:figure "recipe-dot-two" ; f:source <https://en.wikipedia.org/wiki/Algorithm> .
-f:opskrift-firkant a f:Card ; f:label "firkant"@da ; f:figure "recipe-dot-square" ; f:source <https://en.wikipedia.org/wiki/Algorithm> .
-f:opskrift-tre-skridt a f:Card ; f:label "gå 3 skridt frem"@da ; f:figure "recipe-c-three" ; f:source <https://en.wikipedia.org/wiki/Algorithm> .
-f:opskrift-roer-20 a f:Card ; f:label "rør 20 gange"@da ; f:figure "recipe-c-count" ; f:source <https://en.wikipedia.org/wiki/Algorithm> .
-f:opskrift-til-ringer a f:Card ; f:label "vent til uret ringer"@da ; f:figure "recipe-c-ring" ; f:source <https://en.wikipedia.org/wiki/Algorithm> .
-f:opskrift-lidt-frem a f:Card ; f:label "gå lidt frem"@da ; f:figure "recipe-c-some" ; f:source <https://en.wikipedia.org/wiki/Algorithm> .
-f:opskrift-roer-laenge a f:Card ; f:label "rør længe"@da ; f:figure "recipe-c-long" ; f:source <https://en.wikipedia.org/wiki/Algorithm> .
-f:opskrift-senere a f:Card ; f:label "vent til senere"@da ; f:figure "recipe-c-later" ; f:source <https://en.wikipedia.org/wiki/Algorithm> .
+f:opskrift-prik-inde a f:Card ; f:label "prik indeni"@da ; f:figure "recipe-dot-inside" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-prik-ved a f:Card ; f:label "prik ved siden af"@da ; f:figure "recipe-dot-beside" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-prik-over a f:Card ; f:label "prik over"@da ; f:figure "recipe-dot-above" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-to-prikker a f:Card ; f:label "to prikker"@da ; f:figure "recipe-dot-two" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-firkant a f:Card ; f:label "firkant"@da ; f:figure "recipe-dot-square" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-tre-skridt a f:Card ; f:label "gå 3 skridt frem"@da ; f:figure "recipe-c-three" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-roer-20 a f:Card ; f:label "rør 20 gange"@da ; f:figure "recipe-c-count" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-til-ringer a f:Card ; f:label "vent til uret ringer"@da ; f:figure "recipe-c-ring" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-lidt-frem a f:Card ; f:label "gå lidt frem"@da ; f:figure "recipe-c-some" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-roer-laenge a f:Card ; f:label "rør længe"@da ; f:figure "recipe-c-long" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-senere a f:Card ; f:label "vent til senere"@da ; f:figure "recipe-c-later" ; f:source <https://lex.dk/algoritme> .
