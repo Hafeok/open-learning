@@ -1,0 +1,201 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et script tæller de vokallyde, hvert ord har, når det bliver sagt tydeligt, og sammenligner med facit.
+# Ord med to vokaler ved siden af hinanden (reol) er slået efter for sig. Tydelig udtale er forudsat overalt.
+# Tallet er sikkert, men grænsen mellem to stavelser er det ikke, så ingen opgave spørger om den.
+# Emnet har intet fundament, så M9 gælder ikke.
+#
+# Hver kilde er åbnet og læst, før den blev skrevet ind. Ordnet.dk kunne ikke åbnes, så udtale og betydninger herfra er ikke brugt.
+
+f:modul-stavelser a f:Module ;
+  f:teaches f:stavelser ;
+  f:question "Hvorfor får det lille ord uro to klap, når det lange ord blomst kun får ét?"@da ;
+  f:steps (
+    [ f:figure "syl-banana" ;
+      f:text "Sig banan, og klap til. Der kommer to klap: {a:ba} og {b:nan}. Sådan et stykke hedder en stavelse. Et ord kan have én stavelse eller mange."@da ]
+    [ f:figure "syl-long-short" ;
+      f:text "Blomst har seks bogstaver og får kun ét klap. Uro har tre bogstaver og får to. Så klappene tæller ikke bogstaver. Hvad tæller de så?"@da ]
+    [ f:figure "syl-chin" ;
+      f:text "Læg en hånd under hagen, og sig banan langsomt. Hagen går ned to gange. Sig så blomst, og nu går den kun ned én gang. Ved i og u går hagen kun lidt ned. Så må du lytte i stedet."@da ]
+    [ f:figure "syl-hills" ;
+      f:text "Det er vokalerne, der åbner munden: a, e, i, o, u, y, æ, ø og å. Luften løber frit, og lyden bliver kraftig som {a:toppen} af en bakke. Ved de andre lyde er der noget i vejen for luften. Så er du nede i dalen. Én top, én stavelse."@da ;
+      f:sources (
+        [ f:claim "En stavelse har en top, og den er oftest en vokal."@da ; f:title "Stavelse" ; f:url <https://lex.dk/stavelse> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Ved en konsonant bliver luften bremset eller standset."@da ; f:title "Konsonant" ; f:url <https://da.wikipedia.org/wiki/Konsonant> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "syl-count-vowels" ;
+      f:text "Kan man så bare tælle de {a:vokaler}, man ser? Næsten. Men chauffør har tre vokaler og kun to klap. Ordet kommer fra fransk, og a og u bliver til én lyd. Tæl de vokaler, du hører, og ikke dem, du ser."@da ;
+      f:sources (
+        [ f:claim "Chauffør er lånt fra fransk."@da ; f:title "chauffør" ; f:url <https://da.wiktionary.org/wiki/chauffør> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "syl-glide" ;
+      f:text "Hvorfor får haj ét klap og reol to? I {a:haj} glider a over i en ny lyd. De to lyde deles om én top, så det er ét klap. I reol har {b:e og o} hver sin top. Sådan en lyd, der glider, hedder en diftong."@da ;
+      f:sources (
+        [ f:claim "En diftong er to vokallyde i samme stavelse."@da ; f:title "Diftong" ; f:url <https://lex.dk/diftong> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "syl-swallow" ;
+      f:text "Når vi taler hurtigt, sluger vi små lyde. I cykel kan {a:e}-et næsten forsvinde. Så bliver det svært at høre, hvor mange klap der er. Derfor tæller vi, når ordet bliver sagt langsomt og tydeligt."@da ;
+      f:sources (
+        [ f:claim "I hurtig tale kan en konsonant danne stavelse i danske ord."@da ; f:title "Vokaler" ; f:url <https://lex.dk/vokaler> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "syl-stress" ;
+      f:text "En af stavelserne er kraftigere end de andre. Drengen August er kraftigst {a:forrest}. Måneden august er kraftigst {b:bagest}. Bogstaverne er de samme, men trykket gør dem til to ord."@da ;
+      f:sources (
+        [ f:claim "Trykket kan være det eneste, der skiller to danske ord."@da ; f:title "Dansk fonologi" ; f:url <https://da.wikipedia.org/wiki/Dansk_fonologi> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Måneden august har trykket på anden stavelse."@da ; f:title "august" ; f:url <https://da.wiktionary.org/wiki/august> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "syl-czech" ;
+      f:text "Skal der altid være en vokal? Siger du nøgen hurtigt, forsvinder e-et, og n kan blive toppen. I Tjekkiet ligger en by, der hedder B{a:r}no. Den har to klap, men kun én vokal. I det første klap er {a:r} toppen."@da ;
+      f:sources (
+        [ f:claim "På tjekkisk kan r og l danne stavelse, og det kan konsonanter også på dansk i hurtig tale."@da ; f:title "Vokaler" ; f:url <https://lex.dk/vokaler> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I daglig tale kan nøgen have en stavelse uden vokal."@da ; f:title "Stavelse" ; f:url <https://lex.dk/stavelse> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Første stavelse i Brno har ingen vokal."@da ; f:title "Tjekkisk" ; f:url <https://da.wikipedia.org/wiki/Tjekkisk_(sprog)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "syl-border" ;
+      f:text "Hvor går grænsen mellem to stavelser? Er det {a:bog} og {b:en}, eller er det {a:bo} og {b:gen}? Sig det på begge måder. Skal ordet deles for enden af en linje, må man vælge. Men antallet er let, for der er to."@da ;
+      f:sources (
+        [ f:claim "Et ord må tit deles flere steder ved linjeskift, og måderne er lige rigtige."@da ; f:title "Retskrivningsreglerne, paragraf 15" ; f:url <https://ro.dsn.dk/?paragraf=15> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "syl-music" ;
+      f:text "Syng en sang, du kender. For det meste får hver stavelse sin egen tone. Er der en stavelse for meget, snubler sangen. Skriver du selv en sang, kan du tælle stavelserne på fingrene."@da ]
+    [ f:figure "syl-haiku" ;
+      f:text "Et haiku er et digt på tre linjer. På dansk tæller man stavelser: {a:fem}, {b:syv} og {a:fem}. Digtene kommer fra Japan, og dér tæller man lidt anderledes. Man tæller små stykker lyd, som kan være kortere end en stavelse. Mange digtere tager det ikke så nøje."@da ;
+      f:sources (
+        [ f:claim "Et haiku har fem, syv og fem, og europæiske digtere tager det ret frit."@da ; f:title "Haiku" ; f:url <https://lex.dk/haiku> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "På japansk tæller man mora, som tit er kortere end en stavelse."@da ; f:title "Haiku" ; f:url <https://da.wikipedia.org/wiki/Haiku> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "syl-long" ;
+      f:text "Hvor mange stavelser kan et ord have? Der er ingen grænse, for på dansk kan man sætte ord sammen. En {a:flodheste}{b:flødebolle} har syv. Kan du finde på en ting med ti?"@da ;
+      f:sources (
+        [ f:claim "Der kan altid dannes nye sammensatte ord på dansk."@da ; f:title "Dansk" ; f:url <https://lex.dk/dansk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:stavelser-jordbaer
+    f:stavelser-sommerfugl
+    f:stavelser-krokodille
+    f:stavelser-et-to-tre
+    f:stavelser-reol
+    f:stavelser-kort-eller-lang
+    f:stavelser-chokolade
+    f:stavelser-restaurant
+    f:stavelser-salamander
+    f:stavelser-krokodille-byg
+    f:stavelser-hel-saetning
+    f:stavelser-fem-i-hver-linje
+    f:stavelser-chokolade-byg
+    f:stavelser-foedselsdagskagemand
+  ) .
+
+f:billede-blomst a f:Card ; f:label "blomst"@da ; f:figure "small-flower" ; f:source <https://da.wikipedia.org/wiki/Blomst> .
+f:billede-maane a f:Card ; f:label "måne"@da ; f:figure "small-moon" ; f:source <https://da.wikipedia.org/wiki/Månen> .
+f:billede-saks a f:Card ; f:label "saks"@da ; f:figure "small-scissors" ; f:source <https://da.wikipedia.org/wiki/Saks> .
+f:billede-slange a f:Card ; f:label "slange"@da ; f:figure "animal-snake" ; f:source <https://lex.dk/slanger> .
+f:billede-telt a f:Card ; f:label "telt"@da ; f:figure "small-tent" ; f:source <https://da.wikipedia.org/wiki/Telt> .
+f:billede-aeble a f:Card ; f:label "æble"@da ; f:figure "small-apple" ; f:source <https://da.wikipedia.org/wiki/Æble> .
+
+f:stavelser-jordbaer a f:NumberTask ; f:exercises f:stavelser ;
+  f:figure "word-strawberry" ;
+  f:prompt "Sig, hvad du ser, og klap til. Hvor mange stavelser er der?"@da ;
+  f:answer 2 ;
+  f:hint "Det er et jordbær. Læg hånden under hagen. Hvor mange gange går den ned?"@da ;
+  f:because "Jordbær har to stavelser: jord og bær."@da .
+
+f:stavelser-sommerfugl a f:NumberTask ; f:exercises f:stavelser ;
+  f:figure "syl-pic-butterfly" ;
+  f:prompt "Sig, hvad du ser, og klap til. Hvor mange stavelser er der?"@da ;
+  f:answer 3 ;
+  f:hint "Det er en sommerfugl. Sig ordet langsomt. Der er et lille klap i midten."@da ;
+  f:because "Sommerfugl har tre stavelser. Den lille i midten er let at sluge."@da .
+
+f:stavelser-krokodille a f:NumberTask ; f:exercises f:stavelser ;
+  f:figure "syl-pic-crocodile" ;
+  f:prompt "Sig, hvad du ser, og klap til. Hvor mange stavelser er der?"@da ;
+  f:answer 4 ;
+  f:hint "Det er en krokodille. Tæl også det bløde klap til sidst."@da ;
+  f:because "Krokodille har fire stavelser. Man hører o, o, i og et lille e."@da .
+
+f:stavelser-et-to-tre a f:SortTask ; f:exercises f:stavelser ;
+  f:prompt "Her er en edderkop, en haj, en ko, en pingvin, en sommerfugl og en ugle. Læg dem efter, hvor mange klap de får."@da ;
+  f:groups (
+    [ f:label "Ét klap"@da ; f:cards ( f:dyr-haj f:dyr-ko ) ]
+    [ f:label "To klap"@da ; f:cards ( f:dyr-pingvin f:dyr-ugle ) ]
+    [ f:label "Tre klap"@da ; f:cards ( f:dyr-edderkop f:dyr-sommerfugl ) ]
+  ) ;
+  f:hint "Klap ordet, og ikke dyret. Et stort dyr kan have et kort navn."@da ;
+  f:because "Haj og ko har én stavelse, pingvin og ugle har to, og edderkop og sommerfugl har tre."@da .
+
+f:stavelser-reol a f:NumberTask ; f:exercises f:stavelser ;
+  f:prompt "En reol er et møbel til bøger. Hvor mange stavelser er der i reol?"@da ;
+  f:answer 2 ;
+  f:hint "Der er to vokaler lige ved siden af hinanden. Bliver de til én lyd, eller kan du høre dem begge?"@da ;
+  f:because "Reol har to stavelser. E og o står tæt, og der er næsten ingen dal imellem. Men lyden skifter, så du kan høre to toppe."@da .
+
+f:stavelser-kort-eller-lang a f:SortTask ; f:exercises f:stavelser ;
+  f:prompt "Her er en blomst, en måne, en saks, en slange, et telt og et æble. Læg dem efter, hvor mange klap de får."@da ;
+  f:groups (
+    [ f:label "Ét klap"@da ; f:cards ( f:billede-blomst f:billede-saks f:billede-telt ) ]
+    [ f:label "To klap"@da ; f:cards ( f:billede-maane f:billede-slange f:billede-aeble ) ]
+  ) ;
+  f:hint "Se ikke på, hvor langt ordet er. Hvor mange gange åbner munden sig?"@da ;
+  f:because "Blomst har flere bogstaver end måne og æble, men kun én vokal."@da .
+
+f:stavelser-chokolade a f:NumberTask ; f:exercises f:stavelser ;
+  f:prompt "Hvor mange stavelser er der i chokolade?"@da ;
+  f:answer 4 ;
+  f:hint "Sig det meget langsomt, og lad hver bid smelte."@da ;
+  f:because "Chokolade har fire stavelser. Hurtigt sagt kan den sidste næsten forsvinde."@da .
+
+f:stavelser-restaurant a f:NumberTask ; f:exercises f:stavelser ;
+  f:prompt "Hvor mange stavelser er der i restaurant?"@da ;
+  f:answer 3 ;
+  f:hint "Tæl det, du hører, og ikke det, du ser. To af vokalerne slår sig sammen."@da ;
+  f:because "Restaurant har fire vokaler, men a og u bliver til én lyd. Så der er tre stavelser."@da .
+
+f:stavelser-salamander a f:NumberTask ; f:exercises f:stavelser ;
+  f:figure "syl-pic-salamander" ;
+  f:prompt "Sig, hvad du ser, og klap til. Hvor mange stavelser er der?"@da ;
+  f:answer 4 ;
+  f:hint "Det er en salamander. Læg en finger ned, hver gang du hører en vokal."@da ;
+  f:because "Man hører a, a, a og et lille e. Det er fire toppe og fire stavelser."@da .
+
+f:stavelser-krokodille-byg a f:BuildWordTask ; f:exercises f:stavelser ;
+  f:prompt "Her er stavelser fra to dyr. Byg navnet på det store krybdyr med de mange tænder."@da ;
+  f:word "krokodille" ; f:parts ( "kro" "ko" "dil" "le" ) ; f:distractors ( "ping" "vin" ) ;
+  f:hint "Sig navnet langsomt, og læg en brik for hvert klap."@da ;
+  f:because "Der er fire brikker og fire klap. De to brikker, der er tilovers, bliver til pingvin."@da .
+
+f:stavelser-hel-saetning a f:NumberTask ; f:exercises f:stavelser ;
+  f:prompt "Klap hele sætningen: Månen skinner ned på huset. Hvor mange stavelser er der?"@da ;
+  f:answer 8 ;
+  f:hint "Tag ét ord ad gangen, og læg en klods for hvert klap."@da ;
+  f:because "Månen, skinner og huset har to hver. Ned og på har én hver. Det er otte i alt."@da .
+
+f:tekst-efteraar a f:Passage ; f:lines (
+    "Regnen falder tungt."@da
+    "Vinden river løs."@da
+    "En krage ser på."@da
+    "Træet står så stille."@da
+    "Nu er alting vådt."@da
+    "Mørket lister ind."@da
+  ) .
+
+f:stavelser-fem-i-hver-linje a f:EvidenceTask ; f:exercises f:stavelser ;
+  f:prompt "Fem af linjerne har fem stavelser. Én linje har seks. Peg på den."@da ;
+  f:passage f:tekst-efteraar ;
+  f:evidence ( "Træet står så stille."@da ) ;
+  f:hint "Læg en finger ned for hvert klap. Hvornår slår én hånd ikke til?"@da ;
+  f:because "Træet har to, står og så har én hver, og stille har to. Det er seks."@da .
+
+f:stavelser-chokolade-byg a f:BuildWordTask ; f:exercises f:stavelser ;
+  f:prompt "Byg ordet for noget brunt og sødt, der smelter i munden."@da ;
+  f:word "chokolade" ; f:parts ( "cho" "ko" "la" "de" ) ; f:distractors ( "ba" "fe" ) ;
+  f:hint "Den første brik lyder ikke, som den skrives. Den lyder, som når man tysser på nogen."@da ;
+  f:because "Fire stavelser, fire brikker. Bogstaverne c og h er til sammen én lyd her."@da .
+
+f:stavelser-foedselsdagskagemand a f:NumberTask ; f:exercises f:stavelser ;
+  f:prompt "Hvor mange stavelser er der i fødselsdagskagemand?"@da ;
+  f:answer 6 ;
+  f:hint "Del ordet op: fødselsdag, kage og mand. Klap hver del for sig."@da ;
+  f:because "Fødselsdag har tre, kage har to, og mand har én. Et langt ord er bare mange korte efter hinanden."@da .
