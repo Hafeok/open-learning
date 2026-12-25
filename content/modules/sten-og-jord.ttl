@@ -1,28 +1,10 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
 # - Stenene på tællefiguren er talt af et script i de tal, figuren er tegnet med: tre er både store og stribede.
 # - Kornstørrelserne er grænserne nedenfor. Stenenes hårdhed er sammenlignet ved, hvem der ridser hvem: kan én ting ridse en anden, og den anden ridse en tredje, så kan den første også ridse den tredje.
 # - Hvad der bruser, følger af, hvad tingen er lavet af: kridt og muslingeskaller er kalk, og flint, granit og glas er ikke.
-#
-# Kilder, åbnet og læst 25. december 2026:
-# - Trin om granit: feldspat, kvarts og glimmer, størknet dybt nede: https://lex.dk/granit . Mineral: https://lex.dk/mineral
-# - Trin om langsom og hurtig afkøling: basalt er finkornet og størknet ved overfladen, og den samme smelte dybt nede bliver grovkornet: https://lex.dk/basalt og https://lex.dk/bjergarter
-# - Trin om gnejs: https://lex.dk/gnejs og https://lex.dk/bjergarter
-# - Trin om sandsten: https://lex.dk/sandsten
-# - Trin om kridt: skaller af mikroskopiske alger: https://lex.dk/kridt og https://lex.dk/skrivekridt
-# - Trin om flint: dannet i kridt og kalk, skarpt brud: https://lex.dk/flint
-# - Trin om fossiler: søpindsvin i skrivekridt, 67 millioner år gammelt: https://lex.dk/søpindsvin
-# - Trin om at ridse: negl cirka 2,5, kobbermønt 3,5, kalk 3 og kvarts 7: https://da.wikipedia.org/wiki/Mohs'_hårdhedsskala
-# - Trin om eddike: kalkspat bruser med fortyndet saltsyre: https://lex.dk/kalkspat . Eddike er en svagere syre, cirka 5 procent: https://lex.dk/eddikesyre
-# - Trin om isen og den norske sten: rombeporfyr kommer kun fra Oslofeltet og blev spredt af isstrømme: https://lex.dk/rombeporfyr . Ledeblokke: https://lex.dk/ledeblokke . Moræne: https://lex.dk/moræne
-# - Trin om runde sten og sand: https://lex.dk/sand . Frost sprænger sten: https://lex.dk/forvitring . Strandsand er ofte over 95 procent kvarts: https://lex.dk/kvarts
-# - Trin om kornstørrelser: ler under 0,002 mm: https://lex.dk/ler . Silt: https://lex.dk/silt . Sand op til 2 mm: https://lex.dk/sand . Grus op til 64 mm: https://lex.dk/grus . Sten: https://lex.dk/sten
-# - Trin om at mærke på jorden: vådt ler kan formes: https://lex.dk/ler . Grus og sand kan ikke: https://lex.dk/grus
-# - Trin om muld: https://lex.dk/muld , https://lex.dk/humus og https://lex.dk/regnorme
-# - Trin om vandet: ler binder vand: https://lex.dk/ler
-# - Trin om falske sten: https://lex.dk/tegl , https://lex.dk/beton og https://lex.dk/rav
-# Uden åbnet kilde: at det store falder hurtigst til bunds i glasset. Det kan man selv prøve. At lerkorn er flade og klistrer. At et almindeligt søm er blødere end flint, passer med flints hårdhed på 6: https://lex.dk/flint
 
 f:modul-sten-og-jord a f:Module ;
   f:teaches f:sten-og-jord ;
@@ -33,43 +15,102 @@ f:modul-sten-og-jord a f:Module ;
     [ f:figure "stone-wet" ;
       f:text "Hvad skal man sortere sten efter? Farven snyder. Den samme sten er lys, når den er {a:tør}, og mørk, når den er {b:våd}. Størrelsen snyder også, for en stor sten kan gå i stykker. Kig hellere efter korn, striber, lag og kanter."@da ]
     [ f:figure "stone-granite" ;
-      f:text "Her er granit helt tæt på. Den er lavet af korn i flere farver, der sidder fast i hinanden. De fleste er {a:feldspat}. De grå og klare er {b:kvarts}, og de mørke er glimmer. Sådan nogle stoffer hedder mineraler."@da ]
+      f:text "Her er granit helt tæt på. Den er lavet af korn i flere farver, der sidder fast i hinanden. De fleste er {a:feldspat}. De grå og klare er {b:kvarts}, og de mørke er glimmer. Sådan nogle stoffer hedder mineraler."@da ;
+      f:sources (
+        [ f:claim "Granit er kornet og består af feldspat, kvarts og glimmer."@da ; f:title "Granit (Lex)" ; f:url <https://lex.dk/granit> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "stone-cooling" ;
-      f:text "Granit var engang så varm, at den var flydende. {a:Dybt nede} blev den langsomt kold, og kornene fik tid til at vokse. Løber den smeltede sten ud {b:oppe på jorden}, bliver den hurtigt hård. Så når kornene næsten ikke at vokse. En sort sten af den slags hedder basalt."@da ]
+      f:text "Granit var engang så varm, at den var flydende. {a:Dybt nede} blev den langsomt kold, og kornene fik tid til at vokse. Løber den smeltede sten ud {b:oppe på jorden}, bliver den hurtigt hård. Så når kornene næsten ikke at vokse. En sort sten af den slags hedder basalt."@da ;
+      f:sources (
+        [ f:claim "Basalt er finkornet og størknet ved overfladen. Den samme smelte bliver grovkornet, når den størkner dybt nede."@da ; f:title "Basalt (Lex)" ; f:url <https://lex.dk/basalt> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "stone-gneiss" ;
-      f:text "Granit kan komme dybt ned igen. Der bliver den {a:trykket og varmet}, uden at den smelter. Så lægger kornene sig i lag. Set fra siden bliver det til striber, og stenen hedder nu gnejs."@da ]
+      f:text "Granit kan komme dybt ned igen. Der bliver den {a:trykket og varmet}, uden at den smelter. Så lægger kornene sig i lag. Set fra siden bliver det til striber, og stenen hedder nu gnejs."@da ;
+      f:sources (
+        [ f:claim "I gnejs ligger kornene i lag eller striber."@da ; f:title "Gnejs (Lex)" ; f:url <https://lex.dk/gnejs> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "stone-sandstone" ;
-      f:text "Sand kan også blive til en sten. Nyt sand lægger sig oven på og trykker. Vand mellem kornene efterlader stoffer, der limer dem sammen. Så er det {a:sandsten}. På en brudt kant kan du se og mærke sandkornene."@da ]
+      f:text "Sand kan også blive til en sten. Nyt sand lægger sig oven på og trykker. Vand mellem kornene efterlader stoffer, der limer dem sammen. Så er det {a:sandsten}. På en brudt kant kan du se og mærke sandkornene."@da ;
+      f:sources (
+        [ f:claim "Sandsten er sandkorn, der er limet sammen af for eksempel kvarts eller kalk."@da ; f:title "Sandsten (Lex)" ; f:url <https://lex.dk/sandsten> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "stone-chalk" ;
-      f:text "Kridt er lavet af noget, der har levet. Små alger i havet havde {b:skaller af kalk}. Når de døde, sank skallerne til bunds. Det blev til tykke, hvide lag. Man skal bruge et meget stærkt mikroskop for at se skallerne."@da ]
+      f:text "Kridt er lavet af noget, der har levet. Små alger i havet havde {b:skaller af kalk}. Når de døde, sank skallerne til bunds. Det blev til tykke, hvide lag. Man skal bruge et meget stærkt mikroskop for at se skallerne."@da ;
+      f:sources (
+        [ f:claim "Skrivekridt består mest af mikroskopiske kalkskjolde fra alger."@da ; f:title "Skrivekridt (Lex)" ; f:url <https://lex.dk/skrivekridt> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "stone-flint" ;
-      f:text "Inde i kridtet ligger der {a:mørke klumper}. Det er flint. Den er lavet af et andet stof end kridt, det samme stof som i kvarts. Når flint går i stykker, bliver kanterne meget skarpe. Derfor lavede folk i stenalderen økser og knive af den."@da ]
+      f:text "Inde i kridtet ligger der {a:mørke klumper}. Det er flint. Den er lavet af et andet stof end kridt, det samme stof som i kvarts. Når flint går i stykker, bliver kanterne meget skarpe. Derfor lavede folk i stenalderen økser og knive af den."@da ;
+      f:sources (
+        [ f:claim "Flint er dannet i kridt og kalk og bliver skarp, når den går i stykker. I stenalderen lavede man økser og knive af den."@da ; f:title "Flint (Lex)" ; f:url <https://lex.dk/flint> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "stone-fossil" ;
-      f:text "Nogle sten ligner et dyr. {b:Et søpindsvin} døde på bunden af havet og blev dækket af slam. Skallen blev fyldt med stof, der blev til sten. Piggene faldt tit af. Et {a:forstenet} dyr hedder et fossil, og det her kan være 67 millioner år gammelt."@da ]
+      f:text "Nogle sten ligner et dyr. {b:Et søpindsvin} døde på bunden af havet og blev dækket af slam. Skallen blev fyldt med stof, der blev til sten. Piggene faldt tit af. Et {a:forstenet} dyr hedder et fossil, og det her kan være 67 millioner år gammelt."@da ;
+      f:sources (
+        [ f:claim "Et søpindsvin fra Stevns Klint er cirka 67 millioner år gammelt, og piggene lå løst ved siden af."@da ; f:title "Søpindsvin (Lex)" ; f:url <https://lex.dk/søpindsvin> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "stone-scratch" ;
-      f:text "Prøv at ridse i en sten for at se, hvor hård den er. Det hårde ridser altid det bløde. {a:Kridt} får en ridse af din negl. {b:Flint} får ikke engang en af et søm. Flint kan til gengæld ridse i glas."@da ]
+      f:text "Prøv at ridse i en sten for at se, hvor hård den er. Det hårde ridser altid det bløde. En kobbermønt ridser i {a:gips}, men ikke i {b:flint}. Flint er cirka lige så hård som glas."@da ;
+      f:sources (
+        [ f:claim "En negl kan ridse gips, og en kobbermønt har hårdheden 3,5."@da ; f:title "Mohs' skala (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Mohs'_skala> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Flint er cirka lige så hård som glas."@da ; f:title "Flint (Lex)" ; f:url <https://lex.dk/flint> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "stone-vinegar" ;
-      f:text "To hvide sten kan ligne hinanden. Dryp {b:eddike} på dem. Kalk bobler lidt, for syren og kalken bliver til en gas. Kvarts bobler ikke. Se godt efter, for boblerne er små."@da ]
+      f:text "To hvide sten kan ligne hinanden. Dryp {b:eddike} på dem. Kalk bobler lidt, for syren og kalken bliver til en gas. Kvarts bobler ikke. Se godt efter, for boblerne er små."@da ;
+      f:sources (
+        [ f:claim "Kalkspat bruser med fortyndet syre."@da ; f:title "Kalkspat (Lex)" ; f:url <https://lex.dk/kalkspat> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Eddike er cirka 5 procent eddikesyre, som er en svag syre."@da ; f:title "Eddikesyre (Lex)" ; f:url <https://lex.dk/eddikesyre> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "stone-ice" ;
-      f:text "Så til stenen fra Norge. Hvordan er den kommet over havet? I {b:istiden} lå der tyk is over Norge, og den gled langsomt mod syd. Isen brækkede sten af bjergene og tog dem med. Da isen smeltede, blev stenene liggende i Danmark."@da ]
+      f:text "Så til stenen fra Norge. Hvordan er den kommet over havet? I {b:istiden} lå der tyk is over Norge, og den gled langsomt mod syd. Isen brækkede sten af bjergene og tog dem med. Da isen smeltede, blev stenene liggende i Danmark."@da ;
+      f:sources (
+        [ f:claim "Isen i istiden flyttede sten fra Skandinavien til Danmark."@da ; f:title "Ledeblokke (Lex)" ; f:url <https://lex.dk/ledeblokke> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "stone-rhomb" ;
-      f:text "Hvordan kan man vide, at det er rigtigt? Der er en sten med {a:lyse, skæve firkanter} i. Den hedder rombeporfyr. I hele Norden er der kun fjeld af den slags ved Oslo i Norge. Finder du den på en strand i Danmark, må noget have flyttet den."@da ]
+      f:text "Hvordan kan man vide, at det er rigtigt? Der er en sten med {a:lyse, skæve firkanter} i. Den hedder rombeporfyr. I hele Norden er der kun fjeld af den slags ved Oslo i Norge. Finder du den på en strand i Danmark, må noget have flyttet den."@da ;
+      f:sources (
+        [ f:claim "Rombeporfyr stammer fra Oslofeltet og er almindelig i Danmark, undtagen på Bornholm."@da ; f:title "Rombeporfyr (Lex)" ; f:url <https://lex.dk/rombeporfyr> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "stone-round" ;
       f:text "Hvorfor er stenene på stranden så runde? {b:Bølgerne} ruller dem mod hinanden. Først ryger hjørnerne, for de stikker ud og bliver ramt mest. En sten med skarpe kanter er altså gået i stykker for nylig."@da ]
     [ f:figure "stone-to-sand" ;
-      f:text "Alt det, der bliver slået af, forsvinder ikke. Det bliver til {a:mindre og mindre} stykker. Vand, der fryser i en revne, kan også sprænge en sten. Til sidst er der sand. Det meste sand er kvarts, for kvarts er så hårdt, at det holder længst."@da ]
+      f:text "Alt det, der bliver slået af, forsvinder ikke. Det bliver til {a:mindre og mindre} stykker. Vand, der fryser i en revne, kan også sprænge en sten. Til sidst er der sand. Det meste sand er kvarts, for kvarts er så hårdt, at det holder længst."@da ;
+      f:sources (
+        [ f:claim "Vand, der fryser i revner, sprænger sten."@da ; f:title "Forvitring (Lex)" ; f:url <https://lex.dk/forvitring> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Strandsand er ofte mere end 95 procent kvarts."@da ; f:title "Kvarts (Lex)" ; f:url <https://lex.dk/kvarts> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "stone-sizes" ;
-      f:text "Jord har navn efter, hvor store kornene er. Sten er størst, og så kommer grus. {a:Sand} er højst 2 millimeter. Silt er så fint, at du næsten ikke kan se et korn. Ler er endnu finere: Mindst 500 korn kan ligge side om side på én millimeter."@da ]
+      f:text "Jord har navn efter, hvor store kornene er. Sten er størst, og så kommer grus. {a:Sand} er højst 2 millimeter. Silt er så fint, at du næsten ikke kan se et korn. Ler er endnu finere: Mindst 500 korn kan ligge side om side på én millimeter."@da ;
+      f:sources (
+        [ f:claim "Lerkorn er under 0,002 millimeter."@da ; f:title "Ler (Lex)" ; f:url <https://lex.dk/ler> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Sandkorn er fra 0,063 til 2 millimeter."@da ; f:title "Sand (Lex)" ; f:url <https://lex.dk/sand> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Grus er fra 2 til 64 millimeter."@da ; f:title "Grus (Lex)" ; f:url <https://lex.dk/grus> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "stone-feel" ;
-      f:text "Du kan mærke forskellen. Tag lidt våd jord, og rul den mellem hænderne. {a:Ler} er glat og bliver til en pølse, der kan bøjes. Sand kradser og falder fra hinanden. Lerkorn er flade og klistrer til hinanden, når de er våde."@da ]
+      f:text "Du kan mærke forskellen. Tag lidt våd jord, og rul den mellem hænderne. {a:Ler} er glat og bliver til en pølse, der kan bøjes. Sand kradser og falder fra hinanden. Lerkorn er flade og klistrer til hinanden, når de er våde."@da ;
+      f:sources (
+        [ f:claim "Grus kan ikke formes, når det er vådt, men det kan ler."@da ; f:title "Grus (Lex)" ; f:url <https://lex.dk/grus> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "stone-soil" ;
-      f:text "Den mørke jord i en have hedder muld. Den er sand og ler blandet med {b:planter} og dyr, der er rådnet. Det er dem, der gør den mørk. {a:Regnorme} æder blade og laver gange, så der kommer luft ned. Uden liv ville der ikke være muld."@da ]
+      f:text "Den mørke jord i en have hedder muld. Den er sand og ler blandet med {b:planter} og dyr, der er rådnet. Det er dem, der gør den mørk. {a:Regnorme} æder blade og laver gange, så der kommer luft ned. Uden liv ville der ikke være muld."@da ;
+      f:sources (
+        [ f:claim "Humus er rester af planter og dyr og gør jorden mørk."@da ; f:title "Humus (Lex)" ; f:url <https://lex.dk/humus> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Store regnorme graver gange i jorden."@da ; f:title "Regnorme (Lex)" ; f:url <https://lex.dk/regnorme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "stone-water" ;
-      f:text "Hæld vand på {b:sand}, og det løber hurtigt igennem. Der er store huller mellem kornene. I {a:ler} er hullerne så små, at vandet næsten ikke kan komme ned. Derfor står der vandpytter på leret jord. Sandjord tørrer hurtigt ud."@da ]
+      f:text "Hæld vand på {b:sand}, og det løber hurtigt igennem. Der er store huller mellem kornene. I {a:ler} er hullerne så små, at vandet næsten ikke kan komme ned. Derfor står der vandpytter på leret jord. Sandjord tørrer hurtigt ud."@da ;
+      f:sources (
+        [ f:claim "Ler holder godt på vand."@da ; f:title "Ler (Lex)" ; f:url <https://lex.dk/ler> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "stone-jar" ;
       f:text "Hvad er der i din jord? Ryst jord og vand i et glas, og lad det stå. Sandet falder først til bunds. {a:Leret} er så fint, at det svæver længe og lægger sig øverst. Mørke stykker af planter flyder tit oven på."@da ]
     [ f:figure "stone-false" ;
-      f:text "Pas på: Ikke alt på stranden er sten. En mursten er brændt ler, og beton er sand og småsten limet sammen med cement. {b:Glas} kan være slebet rundt af havet. Rav er heller ikke en sten. Det er stivnet saft fra et meget gammelt træ."@da ]
+      f:text "Pas på: Ikke alt på stranden er sten. En mursten er brændt ler, og beton er sand og småsten limet sammen med cement. {b:Glas} kan være slebet rundt af havet. Rav er heller ikke en sten. Det er stivnet saft fra et meget gammelt træ."@da ;
+      f:sources (
+        [ f:claim "Mursten er brændt ler."@da ; f:title "Tegl (Lex)" ; f:url <https://lex.dk/tegl> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Beton er sand og småsten limet sammen med cement og vand."@da ; f:title "Beton (Lex)" ; f:url <https://lex.dk/beton> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Rav er harpiks fra gamle træer."@da ; f:title "Rav (Lex)" ; f:url <https://lex.dk/rav> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "stone-try" ;
       f:text "Prøv selv. Find ti sten, og læg dem i bunker. Sortér først efter korn eller striber, og bagefter efter noget andet. Er der en sten, der ikke passer nogen steder? Den er den mest spændende."@da ]
   ) ;
@@ -114,10 +155,10 @@ f:sten-og-jord-bruser a f:SortTask ; f:exercises f:sten-og-jord ;
   f:because "Kridt er skaller fra små alger, og en musling bygger også sin skal af kalk. De tre andre er ikke kalk."@da .
 
 f:sten-og-jord-haardhed a f:OrderTask ; f:exercises f:sten-og-jord ;
-  f:prompt "En negl kan ridse kridt. Et søm kan ridse en negl. Flint kan ridse et søm. Læg det blødeste først."@da ;
-  f:order ( "kridt"@da "negl"@da "søm"@da "flint"@da ) ;
+  f:prompt "En negl kan ridse gips. En kobbermønt kan ridse en negl. En hård lommekniv kan ridse mønten. Kvarts kan ridse kniven. Læg det blødeste først."@da ;
+  f:order ( "gips"@da "negl"@da "kobbermønt"@da "lommekniv"@da "kvarts"@da ) ;
   f:hint "Den, der får ridsen, er altid den bløde af de to."@da ;
-  f:because "Hver ting ridser den, der kommer før. Så må flint også kunne ridse kridt, selv om du ikke har prøvet det."@da .
+  f:because "Hver ting ridser den, der kommer før. Så må kvarts også kunne ridse gips, selv om du ikke har prøvet det."@da .
 
 f:sten-og-jord-stoerrelse a f:OrderTask ; f:exercises f:sten-og-jord ;
   f:prompt "Hvilke korn er mindst? Læg de mindste først."@da ;

@@ -1,25 +1,10 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
 # - Rækkefølgerne følger af, at hvert led er lavet af det forrige.
 # - Råvaren er det, tingen er lavet af først. Tingene på kortene er valgt, så de kun passer ét sted: T-shirten er af bomuld og posen er af plast, og det står på kortet.
 # - Tre uger på havet er sat i forhold til, hvor længe varen holder sig.
-#
-# Kilder, åbnet og læst 25. december 2026:
-# - Trin om tre slags råvarer: plast laves mest af råolie og naturgas: https://lex.dk/plast . Olie dannes af rester af levende ting over mange millioner år: https://lex.dk/olie
-# - Trin om T-shirten: fibre snos til tråd, og tråden bliver til stof: https://lex.dk/spinding . Bomuld er hår på frøkapslen: https://lex.dk/bomuld
-# - Trin om uld og polyester: https://lex.dk/uld og https://lex.dk/kunstfibre
-# - Trin om kulden: bananer kræver tropisk klima: https://lex.dk/banan . Kakao tåler ikke under 16 grader: https://da.wikipedia.org/wiki/Kakao . Bomuld kræver lang og varm sommer: https://lex.dk/bomuld
-# - Trin om bananens rejse: grønne bananer holder 15 til 20 dage ved 12 til 14 grader, og gule kun 3 til 6: https://da.wikipedia.org/wiki/Bananer . Gassen ethen hjælper frugt med at modne: https://da.wikipedia.org/wiki/Ethylen
-# - Trin om skibet: større skibe har gjort søtransport billigere, så varer langt væk fra kan sælges billigt: https://lex.dk/søtransport . 400 meter langt: https://lex.dk/containerskib . Kølecontainere: https://lex.dk/container
-# - Trin om drivhuset: opvarmes mest med fjernvarme, olie eller gas: https://lex.dk/væksthus . Tomaten er varmekrævende: https://lex.dk/tomat
-# - Trin om chokolade: gæring, ristning og formaling: https://lex.dk/chokolade . Elfenbenskysten 35 og Ghana 24 procent i 2010/11: https://lex.dk/kakao
-# - Trin om sukker: https://lex.dk/sukker . Roer og rør har det samme sukker: https://lex.dk/sukkerroe
-# - Trin om salt: dannet af havvand, der tørrede ud, og pumpet op med vand ved Hvornum: https://lex.dk/stensalt
-# - Trin om årstider: byttet om på den sydlige halvkugle: https://lex.dk/årstider
-# - Trin om blyanten: grafit, ler, træ: https://lex.dk/blyant
-# - Trin om stregkoden: 57 er landet, varen er registreret i: https://da.wikipedia.org/wiki/Stregkode
-# Uden åbnet kilde: at et fly bruger meget mere brændstof end et skib pr. kasse, at bønner fra mange gårde bliver blandet, og hvad mærkerne på varer betyder.
 
 f:modul-hvor-ting-kommer-fra a f:Module ;
   f:teaches f:hvor-ting-kommer-fra ;
@@ -30,37 +15,83 @@ f:modul-hvor-ting-kommer-fra a f:Module ;
     [ f:figure "from-bread" ;
       f:text "Gå baglæns for at finde ud af det. Hvad er {a:brødet} lavet af? Det er mel, og mel er malet {b:hvede}. Bliv ved, til du når noget, som ingen har lavet."@da ]
     [ f:figure "from-three" ;
-      f:text "Det, du ender med, hedder en råvare. Den kommer fra planter, fra dyr eller fra undergrunden. Hvad så med plast? Det laves mest af olie dybt nede. Olien er rester af små levende ting, der døde for mange millioner år siden."@da ]
+      f:text "Det, du ender med, hedder en råvare. Den kommer fra planter, fra dyr eller fra undergrunden. Hvad så med plast? Det laves mest af olie dybt nede. Olien er rester af små levende ting, der døde for mange millioner år siden."@da ;
+      f:sources (
+        [ f:claim "Plast laves oftest af råolie eller naturgas."@da ; f:title "Plast (Lex)" ; f:url <https://lex.dk/plast> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Olie dannes af rester af levende ting, som bliver varmet op dybt nede over millioner af år."@da ; f:title "Olie (Lex)" ; f:url <https://lex.dk/olie> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "from-tshirt" ;
-      f:text "En T-shirt kan være en plante. {b:Bomuld} er lange, bløde hår, der sidder på plantens frø. Man snor hårene til tråd og væver eller strikker tråden til stof. Så klipper og syr man {a:trøjen}. Tit sker det i flere lande."@da ]
+      f:text "En T-shirt kan være en plante. {b:Bomuld} er lange, bløde hår, der sidder på plantens frø. Man snor hårene til tråd og væver eller strikker tråden til stof. Så klipper og syr man {a:trøjen}. Tit sker det i flere lande."@da ;
+      f:sources (
+        [ f:claim "Bomuld er hår på plantens frøkapsel."@da ; f:title "Bomuld (Lex)" ; f:url <https://lex.dk/bomuld> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "At spinde er at sno fibre om hinanden til tråd."@da ; f:title "Spinding (Lex)" ; f:url <https://lex.dk/spinding> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "from-fibres" ;
       f:text "Tre trøjer kan se ens ud og komme fra hver sin slags råvare. Bomuld er en plante, og uld er hår fra får. Polyester er plast, så den kommer fra olie. Se på mærket i nakken. Dér skal det stå."@da ]
     [ f:figure "from-frost" ;
-      f:text "Hvorfor dyrker vi ikke bananer på marken i Danmark? En bananplante skal have {a:varme og regn hele året}. Hos os er der {b:frost om vinteren}, og så dør den. Kakao kan heller ikke tåle kulde. Derfor må de rejse."@da ]
+      f:text "Hvorfor dyrker vi ikke bananer på marken i Danmark? En bananplante skal have {a:varme og regn hele året}. Hos os er der {b:frost om vinteren}, og så dør den. Kakao kan heller ikke tåle kulde. Derfor må de rejse."@da ;
+      f:sources (
+        [ f:claim "Bananplanter kræver tropisk klima og meget regn."@da ; f:title "Banan (Lex)" ; f:url <https://lex.dk/banan> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Et kakaotræ kan ikke tåle under 16 grader."@da ; f:title "Kakao (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Kakao> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "from-banana" ;
-      f:text "En gul banan holder kun få dage. Derfor plukker man den {b:grøn} og holder den kølig på skibet. Så kan den holde i 2 til 3 uger. Til sidst får den varme og en gas, som frugt også selv laver, når den modner. Så bliver den {a:gul}."@da ]
+      f:text "En gul banan holder kun få dage. Derfor plukker man den {b:grøn} og holder den kølig på skibet. Så kan den holde i 2 til 3 uger. Til sidst får den varme og en gas, som frugt også selv laver, når den modner. Så bliver den {a:gul}."@da ;
+      f:sources (
+        [ f:claim "Grønne bananer kan holde i 15 til 20 dage ved 12 til 14 grader. Gule kan holde i 3 til 6 dage."@da ; f:title "Banan (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Bananer> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Planter laver gassen ethen, som får frugt til at modne."@da ; f:title "Ethen (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Ethylen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "from-ship" ;
-      f:text "Hvordan kan den så være billig? Fordi den ikke rejser alene. Et af de største skibe er 400 meter langt og har tusindvis af kasser med. Turen er dyr, men den bliver delt mellem millioner af bananer. Så koster den næsten ingenting for hver."@da ]
+      f:text "Hvordan kan den så være billig? Fordi den ikke rejser alene. Et af de største skibe er 400 meter langt og har tusindvis af kasser med. Turen er dyr, men den bliver delt mellem millioner af bananer. Så koster den næsten ingenting for hver."@da ;
+      f:sources (
+        [ f:claim "Skibene er blevet større, og det er blevet billigere at sejle med varer."@da ; f:title "Søtransport (Lex)" ; f:url <https://lex.dk/søtransport> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Et af de største containerskibe er 400 meter langt."@da ; f:title "Containerskib (Lex)" ; f:url <https://lex.dk/containerskib> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "from-price" ;
       f:text "Skibet er kun en del af prisen. Butikken, gården, dem, der modner bananen, og {b:dem, der plukker}, skal også have noget. Hvem får mest? Det kan du ikke se på bananen. Derfor findes der mærker, som lover, at gården får en bedre pris."@da ]
     [ f:figure "from-air-sea" ;
-      f:text "Nogle varer kan ikke vente i tre uger, så de flyver. {a:Et fly} skal bruge kræfter på at holde kassen oppe hele vejen. Skibet bliver båret af vandet. Derfor bruger flyet meget mere brændstof til den samme kasse, og det sender mere drivhusgas ud."@da ]
+      f:text "Nogle varer kan ikke vente i tre uger, så de flyver. {a:Et fly} skal bruge kræfter på at holde kassen oppe hele vejen. Skibet bliver båret af vandet. Derfor bruger flyet meget mere brændstof til den samme kasse, og det sender mere drivhusgas ud."@da ;
+      f:sources (
+        [ f:claim "At flyve mad udleder cirka 50 gange så meget drivhusgas som at sejle den."@da ; f:title "Our World in Data" ; f:url <https://ourworldindata.org/food-transport-by-mode> ]
+      ) ]
     [ f:figure "from-greenhouse" ;
-      f:text "Er mad fra Danmark så altid bedst for klimaet? Nej. Tomater skal have varme, så om vinteren skal {b:et drivhus} varmes op. Det kan bruge mere energi end en tur på skib fra {a:en varm mark} langt væk. Vejen er kun én del af svaret."@da ]
+      f:text "Er mad fra Danmark så altid bedst for klimaet? Nej. Tomater skal have varme, så om vinteren skal {b:et drivhus} varmes op. Det kan bruge mere energi end en tur på skib fra {a:en varm mark} langt væk. Vejen er kun én del af svaret."@da ;
+      f:sources (
+        [ f:claim "Drivhuse, der bruges til salg, varmes op med fjernvarme, olie eller gas."@da ; f:title "Væksthus (Lex)" ; f:url <https://lex.dk/væksthus> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Tomatplanten kræver varme."@da ; f:title "Tomat (Lex)" ; f:url <https://lex.dk/tomat> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "from-cocoa" ;
-      f:text "{a:Chokolade} begynder som en frugt på et træ. Inde i {b:frugten} ligger bønnerne. De gærer, bliver tørret og ristet og malet til en tyk masse. Mere end halvdelen af verdens kakao kommer fra to lande i Afrika: Elfenbenskysten og Ghana."@da ]
+      f:text "{a:Chokolade} begynder som en frugt på et træ. Inde i {b:frugten} ligger bønnerne. De gærer, bliver tørret og ristet og malet til en tyk masse. Mere end halvdelen af verdens kakao kommer fra to lande i Afrika: Elfenbenskysten og Ghana."@da ;
+      f:sources (
+        [ f:claim "Kakaobønner gærer og bliver ristet og malet."@da ; f:title "Chokolade (Lex)" ; f:url <https://lex.dk/chokolade> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Elfenbenskysten og Ghana dyrkede tilsammen 59 procent af verdens kakao i 2010 og 2011."@da ; f:title "Kakao (Lex)" ; f:url <https://lex.dk/kakao> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "from-sugar" ;
-      f:text "Kan den samme ting komme fra to forskellige planter? Ja. {b:Sukkerroer} gror i Danmark, og {a:sukkerrør} gror i varme lande. Når sukkeret er renset, er det helt det samme stof. Ingen kan smage forskel på det rene, hvide sukker."@da ]
+      f:text "Kan den samme ting komme fra to forskellige planter? Ja. {b:Sukkerroer} gror i Danmark, og {a:sukkerrør} gror i varme lande. Når sukkeret er renset, er det helt det samme stof. Ingen kan smage forskel på det rene, hvide sukker."@da ;
+      f:sources (
+        [ f:claim "Sukkerroer og sukkerrør indeholder det samme sukker."@da ; f:title "Sukkerroe (Lex)" ; f:url <https://lex.dk/sukkerroe> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "from-salt" ;
-      f:text "Salt på bordet kan være et hav, der er væk. For meget længe siden tørrede havvand ud, og saltet blev til tykke lag i jorden. I Jylland sender man {b:vand} ned til saltet. Vandet opløser det og bliver pumpet op. Så damper man vandet væk."@da ]
+      f:text "Salt på bordet kan være et hav, der er væk. For meget længe siden tørrede havvand ud, og saltet blev til tykke lag i jorden. I Jylland sender man {b:vand} ned til saltet. Vandet opløser det og bliver pumpet op. Så damper man vandet væk."@da ;
+      f:sources (
+        [ f:claim "Salt i undergrunden er dannet af havvand, der tørrede ud. Ved Hvornum bliver det opløst i vand og pumpet op."@da ; f:title "Stensalt (Lex)" ; f:url <https://lex.dk/stensalt> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "from-seasons" ;
-      f:text "Hvorfor er der æbler i butikken i maj? Nogle har ligget på køl siden efteråret. Andre kommer fra den anden halvdel af Jorden. Når det er {b:vinter} hos os, er det {a:sommer} dér. Så høster de, når vi ikke kan."@da ]
+      f:text "Hvorfor er der æbler i butikken i maj? Nogle har ligget på køl siden efteråret. Andre kommer fra den anden halvdel af Jorden. Når det er {b:vinter} hos os, er det {a:sommer} dér. Så høster de, når vi ikke kan."@da ;
+      f:sources (
+        [ f:claim "Sommer og vinter er byttet om på den sydlige halvkugle."@da ; f:title "Årstider (Lex)" ; f:url <https://lex.dk/årstider> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "from-label" ;
       f:text "Læs mærket nøje. Oprindelse siger, hvor maden er dyrket. Pakket i Danmark siger kun, hvor den kom i posen. Made in betyder lavet i, men stoffet kan være fra et andet land. Spørg altid: Hvad er det helt præcist, der skete dér?"@da ]
     [ f:figure "from-barcode" ;
-      f:text "Mange tror, at {a:57} i stregkoden betyder, at varen er dansk. Det gør det ikke. Tallet siger, at nummeret er registreret i Danmark. Selve varen kan være lavet et helt andet sted."@da ]
+      f:text "Mange tror, at {a:57} i stregkoden betyder, at varen er dansk. Det gør det ikke. Tallet siger, at nummeret er registreret i Danmark. Selve varen kan være lavet et helt andet sted."@da ;
+      f:sources (
+        [ f:claim "De to første tal i stregkoden viser, hvor varen er registreret, og ikke, hvor den er lavet. 57 er Danmark."@da ; f:title "Stregkode (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Stregkode> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "from-pencil" ;
-      f:text "Kan ét menneske lave en blyant helt alene? Så skal man fælde træet, grave ler og grafit op, smelte metal og lave viskelæderet. Bagefter skal det hele passe sammen. Selv en simpel ting er lavet af mange mennesker, der aldrig har mødt hinanden."@da ]
+      f:text "Kan ét menneske lave en blyant helt alene? Så skal man fælde træet, grave ler og grafit op, smelte metal og lave viskelæderet. Bagefter skal det hele passe sammen. Selv en simpel ting er lavet af mange mennesker, der aldrig har mødt hinanden."@da ;
+      f:sources (
+        [ f:claim "En blyant er lavet af grafit, ler og træ."@da ; f:title "Blyant (Lex)" ; f:url <https://lex.dk/blyant> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "from-mixed" ;
       f:text "Nogle gange kan man ikke finde svaret. {b:Mange gårde} sælger deres kakaobønner, og de bliver blandet i den samme bunke. Så ved fabrikken ikke, hvilken bønne der er i {a:din chokolade}. Vil man vide det, skal bønnerne holdes adskilt hele vejen."@da ]
     [ f:figure "from-globe" ;
@@ -182,11 +213,11 @@ f:fra-roe a f:Card ; f:label "sukkerroe"@da ; f:figure "from-c-beet" ; f:source 
 f:fra-aeble a f:Card ; f:label "æble"@da ; f:figure "from-c-apple" ; f:source <https://lex.dk/æble> .
 f:fra-banan a f:Card ; f:label "banan"@da ; f:figure "from-c-banana" ; f:source <https://lex.dk/banan> .
 f:fra-kakao a f:Card ; f:label "kakao"@da ; f:figure "from-c-pod" ; f:source <https://da.wikipedia.org/wiki/Kakao> .
-f:fra-cykel a f:Card ; f:label "cykel"@da ; f:figure "from-c-bike" ; f:source <https://lex.dk/søtransport> .
+f:fra-cykel a f:Card ; f:label "cykel"@da ; f:figure "from-c-bike" ; f:source <https://lex.dk/cykel> .
 f:fra-boenner a f:Card ; f:label "kakaobønner"@da ; f:figure "from-c-beans" ; f:source <https://lex.dk/kakao> .
 f:fra-groen-banan a f:Card ; f:label "grønne bananer"@da ; f:figure "from-c-green" ; f:source <https://da.wikipedia.org/wiki/Bananer> .
-f:fra-blomster a f:Card ; f:label "friske blomster"@da ; f:figure "from-c-flower" ; f:source <https://lex.dk/søtransport> .
-f:fra-baer a f:Card ; f:label "friske bær"@da ; f:figure "from-c-berries" ; f:source <https://lex.dk/søtransport> .
+f:fra-blomster a f:Card ; f:label "friske blomster"@da ; f:figure "from-c-flower" ; f:source <https://lex.dk/blomst> .
+f:fra-baer a f:Card ; f:label "friske bær"@da ; f:figure "from-c-berries" ; f:source <https://lex.dk/bær> .
 f:fra-m-oprindelse a f:Card ; f:label "Oprindelse: Spanien"@da ; f:figure "from-c-l1" ; f:source <https://lex.dk/søtransport> .
 f:fra-m-dyrket a f:Card ; f:label "Dyrket i Kenya"@da ; f:figure "from-c-l4" ; f:source <https://lex.dk/søtransport> .
 f:fra-m-pakket a f:Card ; f:label "Pakket i Danmark"@da ; f:figure "from-c-l2" ; f:source <https://lex.dk/søtransport> .
