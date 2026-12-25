@@ -1,0 +1,244 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: en ting i kredsen leder kun, hvis der er en vej af ledende stof mellem de to ledninger. Et script prøver vejen for kortene med to ting (alle på række, mindst én side om side).
+# ledere-ukendte-ting: alle 32 muligheder for leder og isolator er prøvet, og kun én passer med de fire forsøg.
+# Kun små batterier må bruges til forsøg.
+# Kilderne til engelsk Wikipedia er læst i Wikimedias egen udgave af artiklerne fra 1. november 2023.
+
+f:modul-ledere a f:Module ;
+  f:teaches f:ledere ;
+  f:question "Kan der løbe strøm gennem en blyant?"@da ;
+  f:steps (
+    [ f:figure "conduct-tester" ;
+      f:text "Byg en ring med et lille batteri og en pære, og lad der være {a:et hul}. Sæt nu en ting i hullet. Lyser pæren, kan strømmen løbe gennem tingen. Så har du en prøve-maskine."@da ]
+    [ f:figure "conduct-two-words" ;
+      f:text "Noget, strømmen let løber igennem, hedder {a:en leder}. Noget, der næsten stopper den, hedder {b:en isolator}. En nøgle er en leder. Et viskelæder er en isolator."@da ;
+      f:sources (
+        [ f:claim "En isolator har ingen frie elektroner. Plast uden om en ledning er et eksempel."@da ; f:title "Elektrisk isolator, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Elektrisk_isolator> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "conduct-loose" ;
+      f:text "Hvorfor? Alle ting har bittesmå ladninger i sig. I metal er {a:nogle af dem} løse og kan løbe fra sted til sted. I plast sidder {b:de} fast. Batteriet skubber lige hårdt, men i plast kommer ingen af sted."@da ]
+    [ f:figure "conduct-why-metal" ;
+      f:text "Hvorfor er nogle løse i metal? Alt er bygget af bittesmå atomer. Et metal-atom har få ladninger yderst, og {a:de} sidder langt fra midten, som trækker i dem. Derfor holder det dårligt på dem. Ligger mange atomer tæt, bliver de løse ladninger fælles for hele metalstykket."@da ;
+      f:sources (
+        [ f:claim "Atomer i metal har en eller flere løst bundne elektroner, som kan bevæge sig gennem hele stykket."@da ; f:title "Metaller, Lex" ; f:url <https://lex.dk/metaller> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "conduct-loose" ;
+      f:text "Hvorfor falder {a:de løse ladninger} så ikke ud af metallet? Resten af metallet trækker i dem. I plast er det anderledes. Dér sidder {b:de yderste ladninger} fast mellem bestemte atomer. Derfor kan de ikke løbe videre til de næste."@da ]
+    [ f:figure "conduct-metals" ;
+      f:text "Sølv leder bedst af alle metaller. Så kommer {a:kobber}, guld og aluminium. Hvorfor sølv lige slår kobber, kræver matematik på et højt niveau."@da ;
+      f:sources (
+        [ f:claim "Sølv, kobber og aluminium leder bedst, i den rækkefølge."@da ; f:title "Elektrisk leder, Lex" ; f:url <https://lex.dk/elektrisk_leder> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Guld leder lidt dårligere end kobber og lidt bedre end aluminium."@da ; f:title "Elektrisk resistivitet, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Elektrisk_resistivitet> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "conduct-metals" ;
+      f:text "Ledninger i huset er af {a:kobber}, fordi sølv er meget dyrere. De store ledninger i luften er af aluminium. Det leder dårligere, så ledningen må være tykkere. Men den er alligevel meget lettere, og så skal masterne ikke bære så meget."@da ;
+      f:sources (
+        [ f:claim "Sølv er for dyrt til ledninger."@da ; f:title "Elektrisk leder, Lex" ; f:url <https://lex.dk/elektrisk_leder> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En ledning af aluminium fylder mere end en af kobber, der kan det samme, men den er lettere."@da ; f:title "Kobber, Lex" ; f:url <https://lex.dk/kobber> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Luftledninger er af stål og aluminium."@da ; f:title "Elektrisk energioverføring, Lex" ; f:url <https://lex.dk/elektrisk_energioverf%C3%B8ring> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "conduct-pencil" ;
+      f:text "Nu til blyanten. {b:Træet} er en isolator. Men stregen indeni er {a:grafit} blandet med ler. Grafit er kulstof og ikke bly. Spids blyanten i begge ender, og sæt den i hullet."@da ;
+      f:sources (
+        [ f:claim "Stregen i en blyant er grafit og ler, der er brændt sammen. Den er ikke bly."@da ; f:title "Grafit, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Grafit> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "conduct-pencil" ;
+      f:text "Hvorfor leder {a:grafit}? Kulstoffet ligger i tynde lag, og hvert atom har én ladning, der kan flytte sig langs laget. Fra lag til lag går det dårligt. Derfor løber strømmen let langs lagene og svært på tværs af dem."@da ;
+      f:sources (
+        [ f:claim "I grafit løber strøm let langs lagene og meget dårligere fra lag til lag."@da ; f:title "Electrical resistivity and conductivity, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En af de ydre elektroner fra hvert atom i grafit kan flytte sig, men kun langs laget."@da ; f:title "Carbon, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Carbon> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "conduct-scale" ;
+      f:text "Måske lyser pæren kun svagt, eller slet ikke. Leret er i vejen, og grafit leder mange hundrede gange dårligere end kobber. Der er altså ikke kun ja og nej. Der er en lang skala. En måler kan se strøm, der er for svag til pæren."@da ;
+      f:sources (
+        [ f:claim "Urent kulstof leder cirka 2000 gange dårligere end kobber."@da ; f:title "Elektrisk resistivitet, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Elektrisk_resistivitet> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "conduct-paint" ;
+      f:text "Pas på snyd. En malet nøgle kan ligne en isolator, men det er kun {b:malingen}, der stopper strømmen. Skrab lidt af i begge ender, og prøv igen. Rust stopper også strøm, og kobber får en hinde med tiden. Det gør guld ikke, og derfor er der guld på fine stik."@da ;
+      f:sources (
+        [ f:claim "Kobber får med tiden et lag, der hedder ir."@da ; f:title "Kobber, Lex" ; f:url <https://lex.dk/kobber> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Guld bruges yderst på elektriske kontakter, fordi det ikke bliver ødelagt af luften."@da ; f:title "Guld, Lex" ; f:url <https://lex.dk/guld> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "conduct-water" ;
+      f:text "Helt rent vand leder næsten ikke. Kommer der salt i, går saltet i stykker til {a:små ladninger}, der kan svømme rundt. Så leder vandet. Sukkervand leder ikke. Vand fra hanen har altid lidt salte i sig."@da ;
+      f:sources (
+        [ f:claim "Rent vand leder strøm dårligt. Med opløst salt leder det godt."@da ; f:title "Vand, Lex" ; f:url <https://lex.dk/vand> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "conduct-water" ;
+      f:text "Hvorfor går salt i stykker, når sukker ikke gør? Salt er bygget af {a:plus og minus}, der holder fast i hinanden. Vandets små dele er lidt plus i den ene ende og lidt minus i den anden. Derfor kan de trække saltet fra hinanden."@da ;
+      f:sources (
+        [ f:claim "Salt i vand bliver til ioner, og de leder strømmen."@da ; f:title "Elektrolyt, Lex" ; f:url <https://lex.dk/elektrolyt> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Vandets små dele er lidt plus i den ene ende og lidt minus i den anden og trækker i andre ladede dele."@da ; f:title "Drikkevand, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Drikkevand> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "conduct-water" ;
+      f:text "Sukker er bygget af små stykker uden ladning. I vandet slipper stykkerne hinanden, men hvert stykke er helt. Derfor kommer der ingen {a:ladninger} ud af det. Tørt salt leder heller ikke, for dér sidder ladningerne fast."@da ;
+      f:sources (
+        [ f:claim "Sukker bliver ikke til ladede dele i vand. Det gør salt."@da ; f:title "Drikkevand, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Drikkevand> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "conduct-body" ;
+      f:text "Din krop er mest vand med salt i, så den leder også strøm. Tør hud bremser meget. Et lille batteri skubber for svagt til, at du mærker det. Våd hud bremser meget mindre."@da ;
+      f:sources (
+        [ f:claim "Tør hud kan bremse 100 gange mere end våd hud."@da ; f:title "Electrical injury, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Electrical_injury> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "conduct-body" ;
+      f:text "Hvorfor er strøm farlig? Dit hjerte og dine muskler bliver styret af bittesmå strømme. Kommer der en stærkere strøm udefra, kan hjertet komme ud af takt. Våd hud lader mere strøm komme ind end tør. Derfor er metallet i en stikkontakt gemt bag plast."@da ;
+      f:sources (
+        [ f:claim "Hjertet har sit eget elektriske ledningssystem, som får det til at slå."@da ; f:title "Hjerte, Lex" ; f:url <https://lex.dk/hjerte> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Strøm gennem kroppen kan lamme åndedræt og hjerte."@da ; f:title "Elektrisk stød, Lex" ; f:url <https://lex.dk/elektrisk_st%C3%B8d> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Stød kan give hjerteflimmer. Så arbejder hjertets muskelfibre hver for sig."@da ; f:title "Electrical injury, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Electrical_injury> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "static-spark" ;
+      f:text "Luft er en isolator. Ellers ville strømmen løbe ud af stikkontakten hele tiden. Men er skubbet stort nok, bliver ladninger revet løs i luften. Så er luften en leder et øjeblik, og du ser en gnist. Et lyn er det samme, bare kæmpestort."@da ;
+      f:sources (
+        [ f:claim "Et lyn er en stor gnist, der river elektroner løs i luften."@da ; f:title "Lyn, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Lyn> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "conduct-chip" ;
+      f:text "Nogle stoffer er midt imellem. De hedder halvledere, og silicium er et af dem. De har kun få løse ladninger, og man kan styre, hvor mange. Så kan {b:et lille skub} ét sted tænde og slukke for {a:en strøm} et andet sted. En computer-chip gør det milliarder af steder."@da ;
+      f:sources (
+        [ f:claim "Man styrer, hvor godt silicium leder, ved at blande ganske lidt af et andet stof i."@da ; f:title "Halvledere, Lex" ; f:url <https://lex.dk/halvledere> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En transistor er en kontakt, der tændes og slukkes med strøm."@da ; f:title "Transistor, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Transistor> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "De største chips har mange milliarder transistorer."@da ; f:title "Integreret kredsløb, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Integreret_kredsl%C3%B8b> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "conduct-super" ;
+      f:text "Selv kobber bremser lidt, for ladningerne støder ind i atomer, der ryster. Gør man nogle stoffer {b:meget kolde}, sker der noget andet. Ladningerne følges ad to og to, og al modstand forsvinder. Så kan {a:strømmen} løbe i ring uden at blive svagere."@da ;
+      f:sources (
+        [ f:claim "Elektroner i en ledning støder ind i fremmede atomer og ind i gitterets rystelser."@da ; f:title "Superledning, Lex" ; f:url <https://lex.dk/superledning> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I en superleder danner elektronerne par, og der er ingen modstand."@da ; f:title "Superledning, Lex" ; f:url <https://lex.dk/superledning> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "conduct-super" ;
+      f:text "Hvorfor støder de ikke ind i noget, når de følges ad? Alle parrene bevæger sig som én stor flok, og et enkelt stød kan ikke bremse den. At regne på det kræver matematik på et højt niveau. For nogle af stofferne ved ingen endnu, hvorfor {a:ladningerne} slår sig sammen."@da ;
+      f:sources (
+        [ f:claim "Alle parrene glider gennem ledningen som en helhed."@da ; f:title "Superledning, Lex" ; f:url <https://lex.dk/superledning> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I nogle superledere ved man ikke, hvad der får elektronerne til at danne par."@da ; f:title "High-temperature superconductivity, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/High-temperature_superconductivity> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "conduct-pencil" ;
+      f:text "Så ja: der kan løbe strøm gennem en blyant, men kun gennem {a:grafitten}. Det handler ikke om, hvor hård eller tung en ting er. Det handler om, hvorvidt der er ladninger, som kan flytte sig."@da ]
+  ) ;
+  f:tasks (
+    f:ledere-lyser-paeren
+    f:ledere-dele-af-ting
+    f:ledere-bedst
+    f:ledere-malet-noegle
+    f:ledere-to-ting
+    f:ledere-vand
+    f:ledere-blyant
+    f:ledere-undersoeg
+    f:ledere-lyn
+    f:ledere-ukendte-ting
+    f:ledere-byg-en-kontakt
+  ) .
+
+f:ledere-lyser-paeren a f:SortTask ; f:exercises f:ledere ;
+  f:prompt "Du sætter et søm, en nøgle, aluminiums-folie, en træklods, et viskelæder og et tomt glas i hullet, én ting ad gangen. Hvilke får pæren til at lyse?"@da ;
+  f:groups (
+    [ f:label "Pæren lyser"@da ; f:cards ( f:ledere-lyser-paeren-soem f:ledere-lyser-paeren-noegle f:ledere-lyser-paeren-folie ) ]
+    [ f:label "Pæren lyser ikke"@da ; f:cards ( f:ledere-lyser-paeren-trae f:ledere-lyser-paeren-viskelaeder f:ledere-lyser-paeren-glas ) ]
+  ) ;
+  f:hint "Hvilke ting er lavet af metal?"@da ;
+  f:because "Søm, nøgle og folie er metal, og metal har løse ladninger. I træ, gummi og glas sidder de fast."@da .
+
+f:ledere-dele-af-ting a f:SortTask ; f:exercises f:ledere ;
+  f:prompt "Pilen peger på en del af en skruetrækker, en ledning eller et stik. Er delen en leder eller en isolator?"@da ;
+  f:groups (
+    [ f:label "Leder"@da ; f:cards ( f:ledere-dele-af-ting-kerne f:ledere-dele-af-ting-ben f:ledere-dele-af-ting-klinge ) ]
+    [ f:label "Isolator"@da ; f:cards ( f:ledere-dele-af-ting-skaft f:ledere-dele-af-ting-yderside f:ledere-dele-af-ting-hus ) ]
+  ) ;
+  f:hint "Hvilken del er af metal, og hvilken del holder du på?"@da ;
+  f:because "Det, du rører ved, er en isolator. Spidsen er af stål, fordi den skal være stærk. Stål leder, og derfor er skaftet vigtigt."@da .
+
+f:ledere-bedst a f:OrderTask ; f:exercises f:ledere ;
+  f:prompt "Læg det, der leder strøm bedst, først."@da ;
+  f:order ( "kobber"@da "grafit fra en blyant"@da "havvand"@da "helt rent vand"@da "gummi"@da ) ;
+  f:hint "Hvor er der flest ladninger, der kan flytte sig let?"@da ;
+  f:because "I kobber løber mange ladninger let. I grafit kommer kun få i gang. I havvand skal de svømme. I rent vand er der næsten ingen, og i gummi sidder de fast."@da .
+
+f:ledere-malet-noegle a f:SortTask ; f:exercises f:ledere ;
+  f:prompt "To ledninger rører hver sin ende af en nøgle af metal. Nøgle 1 er ren. Nøgle 2 er malet. Nøgle 3 er malet, men skrabet ren ved begge ledninger. Nøgle 4 er kun skrabet ved den ene. Lyser pæren?"@da ;
+  f:groups (
+    [ f:label "Lyser"@da ; f:cards ( f:ledere-malet-noegle-ren f:ledere-malet-noegle-begge ) ]
+    [ f:label "Lyser ikke"@da ; f:cards ( f:ledere-malet-noegle-malet f:ledere-malet-noegle-en ) ]
+  ) ;
+  f:hint "Strømmen skal både ind i metallet og ud igen. Kan den det?"@da ;
+  f:because "Maling er en isolator. Er der maling i vejen bare ét sted, er ringen brudt."@da .
+
+f:ledere-to-ting a f:SortTask ; f:exercises f:ledere ;
+  f:prompt "Her er søm af jern og pinde af træ. På kort 1, 2 og 3 sidder to ting efter hinanden. På kort 4 og 5 sidder de side om side. Lyser pæren?"@da ;
+  f:groups (
+    [ f:label "Lyser"@da ; f:cards ( f:ledere-to-ting-1 f:ledere-to-ting-4 ) ]
+    [ f:label "Lyser ikke"@da ; f:cards ( f:ledere-to-ting-2 f:ledere-to-ting-3 f:ledere-to-ting-5 ) ]
+  ) ;
+  f:hint "Er der én vej rundt, hvor der kun er søm?"@da ;
+  f:because "Efter hinanden skal begge lede. Side om side er det nok, at den ene gør."@da .
+
+f:ledere-vand a f:SortTask ; f:exercises f:ledere ;
+  f:prompt "Her er havvand, helt rent vand med salt i, helt rent vand og helt rent vand med sukker i. Hvilke leder strøm?"@da ;
+  f:groups (
+    [ f:label "Leder strøm"@da ; f:cards ( f:ledere-vand-hav f:ledere-vand-salt ) ]
+    [ f:label "Leder næsten ikke"@da ; f:cards ( f:ledere-vand-rent f:ledere-vand-sukker ) ]
+  ) ;
+  f:hint "Hvilket stof går i stykker til ladninger, når det bliver opløst?"@da ;
+  f:because "Salt bliver til ladninger, der kan svømme. Sukker bliver til hele stykker uden ladning. De kan ikke bære strøm. Men selv havvand leder meget dårligere end kobber."@da .
+
+f:ledere-blyant a f:SortTask ; f:exercises f:ledere ;
+  f:prompt "Her er en blyant, der er spidset i begge ender. Ledningerne rører forskellige steder. På kort 4 er der kun en stang af grafit. Hvor kan strømmen løbe igennem?"@da ;
+  f:groups (
+    [ f:label "Kan løbe"@da ; f:cards ( f:ledere-blyant-1 f:ledere-blyant-4 ) ]
+    [ f:label "Kan ikke"@da ; f:cards ( f:ledere-blyant-2 f:ledere-blyant-3 ) ]
+  ) ;
+  f:hint "Hvad rører ledningen: grafit eller træ?"@da ;
+  f:because "Strømmen skal ind i grafitten og ud af grafitten. Rører bare den ene ledning træ, er vejen lukket."@da .
+
+f:ledere-undersoeg a f:OrderTask ; f:exercises f:ledere ;
+  f:prompt "Du vil finde ud af, om en mønt leder strøm. Du vil også være sikker på, at det ikke er pæren, der er i stykker. Læg det i rækkefølge."@da ;
+  f:order ( "byg en ring med et hul"@da "sæt ledningerne direkte sammen, og se pæren lyse"@da "skil ledningerne ad, og sæt mønten imellem"@da "se på pæren"@da "skriv, om mønten er leder eller isolator"@da ) ;
+  f:hint "Hvornår opdager du, at pæren er i stykker?"@da ;
+  f:because "Du prøver maskinen først. Ellers ved du ikke, om det er mønten eller pæren, der er skyld i mørket."@da .
+
+f:ledere-lyn a f:OrderTask ; f:exercises f:ledere ;
+  f:prompt "Læg det, der sker, når et lyn slår ned, i rækkefølge."@da ;
+  f:order ( "skyen har kun lidt for meget ladning"@da "skubbet bliver større og større"@da "ladninger bliver revet løs i luften"@da "luften leder, og lynet slår ned"@da ) ;
+  f:hint "Hvad skal ske med luften, før den kan lede?"@da ;
+  f:because "Luft er en isolator, lige til skubbet er så stort, at ladningerne bliver revet løs. Hvordan skyen bliver ladet, kan du se i Statisk elektricitet."@da .
+
+f:ledere-ukendte-ting a f:SortTask ; f:exercises f:ledere ;
+  f:prompt "Du har fem ukendte ting. A og B efter hinanden: pæren lyser. A og C efter hinanden: mørkt. C og D side om side: pæren lyser. D og E efter hinanden: mørkt. Hvad er hver ting?"@da ;
+  f:groups (
+    [ f:label "Leder"@da ; f:cards ( f:ledere-ukendte-ting-a f:ledere-ukendte-ting-b f:ledere-ukendte-ting-d ) ]
+    [ f:label "Isolator"@da ; f:cards ( f:ledere-ukendte-ting-c f:ledere-ukendte-ting-e ) ]
+  ) ;
+  f:hint "Begynd med A og B. Hvad ved du sikkert om dem?"@da ;
+  f:because "A og B lyser sammen, så begge leder. Så må C være skyld i mørket. C stopper strømmen, så D må være den, der leder. Så er E en isolator."@da .
+
+f:ledere-byg-en-kontakt a f:SortTask ; f:exercises f:ledere ;
+  f:prompt "Du bygger selv en kontakt af en clips af metal, noget folie, en træpind, et plastlåg og et viskelæder. Hvad kan lukke hullet i ringen, og hvad er godt at holde på?"@da ;
+  f:groups (
+    [ f:label "Lukker hullet"@da ; f:cards ( f:ledere-byg-en-kontakt-clips f:ledere-byg-en-kontakt-folie ) ]
+    [ f:label "Holder man på"@da ; f:cards ( f:ledere-byg-en-kontakt-pind f:ledere-byg-en-kontakt-laag f:ledere-byg-en-kontakt-viskelaeder ) ]
+  ) ;
+  f:hint "Hvilken del skal strømmen løbe igennem?"@da ;
+  f:because "En kontakt er begge dele på én gang: en leder, der lukker hullet, og en isolator, du trykker på."@da .
+
+f:ledere-lyser-paeren-soem a f:Card ; f:label "søm"@da ; f:figure "thing-nail" ; f:source <https://lex.dk/elektrisk_leder> .
+f:ledere-lyser-paeren-noegle a f:Card ; f:label "nøgle"@da ; f:figure "key" ; f:source <https://lex.dk/elektrisk_leder> .
+f:ledere-lyser-paeren-folie a f:Card ; f:label "folie"@da ; f:figure "conduct-c-foil" ; f:source <https://lex.dk/elektrisk_leder> .
+f:ledere-lyser-paeren-trae a f:Card ; f:label "træklods"@da ; f:figure "conduct-c-wood" ; f:source <https://en.wikipedia.org/wiki/Electrical_resistivity_and_conductivity> .
+f:ledere-lyser-paeren-viskelaeder a f:Card ; f:label "viskelæder"@da ; f:figure "conduct-c-rubber" ; f:source <https://da.wikipedia.org/wiki/Elektrisk_resistivitet> .
+f:ledere-lyser-paeren-glas a f:Card ; f:label "glas"@da ; f:figure "conduct-c-glass" ; f:source <https://da.wikipedia.org/wiki/Elektrisk_resistivitet> .
+f:ledere-dele-af-ting-kerne a f:Card ; f:label "inderst i ledning"@da ; f:figure "conduct-c-wire-core" ; f:source <https://da.wikipedia.org/wiki/Elektrisk_isolator> .
+f:ledere-dele-af-ting-ben a f:Card ; f:label "stikkets ben"@da ; f:figure "conduct-c-plug-pins" ; f:source <https://da.wikipedia.org/wiki/Elektrisk_isolator> .
+f:ledere-dele-af-ting-klinge a f:Card ; f:label "skruetrækkerens spids"@da ; f:figure "conduct-c-screw-blade" ; f:source <https://da.wikipedia.org/wiki/Elektrisk_isolator> .
+f:ledere-dele-af-ting-skaft a f:Card ; f:label "skruetrækkerens skaft"@da ; f:figure "conduct-c-screw-handle" ; f:source <https://da.wikipedia.org/wiki/Elektrisk_isolator> .
+f:ledere-dele-af-ting-yderside a f:Card ; f:label "uden på ledning"@da ; f:figure "conduct-c-wire-skin" ; f:source <https://da.wikipedia.org/wiki/Elektrisk_isolator> .
+f:ledere-dele-af-ting-hus a f:Card ; f:label "stikkets krop"@da ; f:figure "conduct-c-plug-body" ; f:source <https://da.wikipedia.org/wiki/Elektrisk_isolator> .
+f:ledere-malet-noegle-ren a f:Card ; f:label "1: ren"@da ; f:figure "conduct-c-key-clean" ; f:source <https://da.wikipedia.org/wiki/Elektrisk_isolator> .
+f:ledere-malet-noegle-begge a f:Card ; f:label "3: skrabet begge steder"@da ; f:figure "conduct-c-key-both" ; f:source <https://da.wikipedia.org/wiki/Elektrisk_isolator> .
+f:ledere-malet-noegle-malet a f:Card ; f:label "2: malet"@da ; f:figure "conduct-c-key-painted" ; f:source <https://da.wikipedia.org/wiki/Elektrisk_isolator> .
+f:ledere-malet-noegle-en a f:Card ; f:label "4: skrabet ét sted"@da ; f:figure "conduct-c-key-one" ; f:source <https://da.wikipedia.org/wiki/Elektrisk_isolator> .
+f:ledere-to-ting-1 a f:Card ; f:label "1"@da ; f:figure "conduct-c-s1" ; f:source <https://lex.dk/elektrisk_leder> .
+f:ledere-to-ting-4 a f:Card ; f:label "4"@da ; f:figure "conduct-c-p1" ; f:source <https://lex.dk/elektrisk_leder> .
+f:ledere-to-ting-2 a f:Card ; f:label "2"@da ; f:figure "conduct-c-s2" ; f:source <https://lex.dk/elektrisk_leder> .
+f:ledere-to-ting-3 a f:Card ; f:label "3"@da ; f:figure "conduct-c-s3" ; f:source <https://lex.dk/elektrisk_leder> .
+f:ledere-to-ting-5 a f:Card ; f:label "5"@da ; f:figure "conduct-c-p2" ; f:source <https://lex.dk/elektrisk_leder> .
+f:ledere-vand-hav a f:Card ; f:label "havvand"@da ; f:figure "conduct-c-sea" ; f:source <https://lex.dk/vand> .
+f:ledere-vand-salt a f:Card ; f:label "rent vand med salt"@da ; f:figure "conduct-c-salt" ; f:source <https://lex.dk/elektrolyt> .
+f:ledere-vand-rent a f:Card ; f:label "helt rent vand"@da ; f:figure "conduct-c-pure" ; f:source <https://lex.dk/vand> .
+f:ledere-vand-sukker a f:Card ; f:label "rent vand med sukker"@da ; f:figure "conduct-c-sugar" ; f:source <https://lex.dk/elektrolyt> .
+f:ledere-blyant-1 a f:Card ; f:label "1: spids og spids"@da ; f:figure "conduct-c-pen-1" ; f:source <https://da.wikipedia.org/wiki/Grafit> .
+f:ledere-blyant-4 a f:Card ; f:label "4: kun grafit"@da ; f:figure "conduct-c-pen-4" ; f:source <https://da.wikipedia.org/wiki/Grafit> .
+f:ledere-blyant-2 a f:Card ; f:label "2: spids og træ"@da ; f:figure "conduct-c-pen-2" ; f:source <https://da.wikipedia.org/wiki/Grafit> .
+f:ledere-blyant-3 a f:Card ; f:label "3: træ og træ"@da ; f:figure "conduct-c-pen-3" ; f:source <https://da.wikipedia.org/wiki/Grafit> .
+f:ledere-ukendte-ting-a a f:Card ; f:label "A"@da ; f:figure "conduct-c-letter-a" ; f:source <https://lex.dk/elektrisk_leder> .
+f:ledere-ukendte-ting-b a f:Card ; f:label "B"@da ; f:figure "conduct-c-letter-b" ; f:source <https://lex.dk/elektrisk_leder> .
+f:ledere-ukendte-ting-d a f:Card ; f:label "D"@da ; f:figure "conduct-c-letter-d" ; f:source <https://lex.dk/elektrisk_leder> .
+f:ledere-ukendte-ting-c a f:Card ; f:label "C"@da ; f:figure "conduct-c-letter-c" ; f:source <https://lex.dk/elektrisk_leder> .
+f:ledere-ukendte-ting-e a f:Card ; f:label "E"@da ; f:figure "conduct-c-letter-e" ; f:source <https://lex.dk/elektrisk_leder> .
+f:ledere-byg-en-kontakt-clips a f:Card ; f:label "clips"@da ; f:figure "conduct-c-clip" ; f:source <https://lex.dk/elektrisk_leder> .
+f:ledere-byg-en-kontakt-folie a f:Card ; f:label "folie"@da ; f:figure "conduct-c-foil" ; f:source <https://lex.dk/elektrisk_leder> .
+f:ledere-byg-en-kontakt-pind a f:Card ; f:label "træpind"@da ; f:figure "conduct-c-stick" ; f:source <https://lex.dk/elektrisk_leder> .
+f:ledere-byg-en-kontakt-laag a f:Card ; f:label "plastlåg"@da ; f:figure "conduct-c-lid" ; f:source <https://lex.dk/elektrisk_leder> .
+f:ledere-byg-en-kontakt-viskelaeder a f:Card ; f:label "viskelæder"@da ; f:figure "conduct-c-rubber" ; f:source <https://da.wikipedia.org/wiki/Elektrisk_resistivitet> .
