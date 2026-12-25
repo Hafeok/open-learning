@@ -302,7 +302,7 @@ flowchart TD
 
 | Form | Barnet | Egne felter | Grænser (Test) | Svar i loggen |
 |---|---|---|---|---|
-| `NumberTask` | Skriver et tal | `answer`, evt. `build`: byg det i klodser først | 0 til 999.999.999 | `12` |
+| `NumberTask` | Skriver et tal | `answer`, evt. `build`: byg det i klodser først | Hele tal med højst 9 cifre, også under nul. Er ét svar i modulet under nul, får alle modulets talopgaver en minustast | `12` |
 | `LineTask` | Sætter et tal på en tallinje | `answer`, `from`, `to`, `step` mellem stregerne, `marks`: tallene under linjen | 9 til 21 streger. Svaret har en streg, men står der ikke | `70` |
 | `OrderTask` | Lægger brikker i rækkefølge | `order`: den rigtige rækkefølge. App'en blander | 4 til 6 forskellige brikker | `8, 19, 80, 91` |
 | `SortTask` | Lægger billedkort i grupper | `groups` med `label` og `cards` | 2 eller 3 grupper, mindst 4 kort i alt | `Fugle: and, ugle; …` |
