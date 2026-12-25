@@ -7,15 +7,15 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 | | Emner |
 |---|---|
 | På kortet | 1215 |
-| Har et modul | 324 |
-| Mangler til 1.0 | 36 |
+| Har et modul | 335 |
+| Mangler til 1.0 | 25 |
 | Venter til efter 1.0 | 855 |
 
 ```mermaid
 flowchart LR
   A["Bølge 1: alle krav er bygget<br/>0 emner"]
   B["Bølge 2: står på bølge 1<br/>0 emner"]
-  C["Bølge 3: står på bølge 2<br/>36 emner"]
+  C["Bølge 3: står på bølge 2<br/>25 emner"]
   P["Platform: P3"]
   V(("1.0"))
   A --> B --> C --> V
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 26 |
-| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 14 |
-| Mindst én af dem | | 36 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 16 |
+| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 10 |
+| Mindst én af dem | | 25 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -42,13 +42,13 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 | Astronaut | 98 | 0 |
 | Jægersoldat | 78 | 0 |
 | Opfinder | 117 | 0 |
+| Pilot | 80 | 0 |
 | Racerkører | 70 | 0 |
 | Skiskytte | 52 | 0 |
 | Spiludvikler | 112 | 0 |
 | Brandmand | 91 | 1 |
 | Dyrlæge | 89 | 4 |
-| Pilot | 80 | 10 |
-| Forfatter | 71 | 12 |
+| Forfatter | 72 | 12 |
 
 ## Platformen først
 
@@ -101,7 +101,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 |---|---|---|
 | **C1 Arv og evolution** (3) | Krydsningsskemaer, Evolution med gener, Resistente bakterier | A9, B2, B5 |
 | **C2 Skrive og undersøge kilder** (15) | Fortælle °, Samtale, Bestemme sammen °, Søge information, Skrive en sætning, Afsender og modtager, Afsnit, Beskrive en ting, Finde oplysninger i en tekst, Kan man stole på det?, Ord, der binder teksten sammen, Skrive en historie, Skrive til en bestemt læser, Skrive en fagtekst, Rette sin egen tekst | A11, A12, B8 |
-| **C3 Engelsk** (11) | Engelsk omkring mig, Hello!, Sange og rim °, Tal, farver og dyr, Please and thank you, This is me, Hvem gør hvad, Where is it?, He runs, Do you like it?, Holde samtalen i gang | P3, A12, B8 |
+| **C3 Engelsk** (0) | ~~Engelsk omkring mig~~, ~~Hello!~~, ~~Sange og rim~~, ~~Tal, farver og dyr~~, ~~Please and thank you~~, ~~This is me~~, ~~Hvem gør hvad~~, ~~Where is it?~~, ~~He runs~~, ~~Do you like it?~~, ~~Holde samtalen i gang~~ | P3, A11, A12, B8 |
 | **C4 Fransk, tysk og sang** (7) | Fransk, du allerede kan °, Ord, der ligner °, Bonjour! °, Hallo! °, Synge sammen °, Lyde i næsen °, Tyske lyde ° | P3, B8 |
 
 ## Alt, der mangler, fag for fag
@@ -113,7 +113,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Billedkunst | 32 | 6 | 0 | 26 |
 | Biologi | 92 | 31 | 3 | 58 |
 | Dansk | 120 | 42 | 14 | 64 |
-| Engelsk | 47 | 0 | 11 | 36 |
+| Engelsk | 47 | 11 | 0 | 36 |
 | Filosofi | 36 | 5 | 0 | 31 |
 | Fransk | 30 | 0 | 3 | 27 |
 | Fysik | 130 | 49 | 0 | 81 |
@@ -157,10 +157,9 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Engelsk
 
-- *Lytte og lege:* **Engelsk omkring mig**, **Hello!**, **Sange og rim**, **Tal, farver og dyr**
-- *Faste sætninger:* Ord, der ligner, Simon says, Lyde, vi ikke har, Læse engelske ord, **Please and thank you**, **This is me**, **Where is it?**
-- *Bygge sætninger:* **Hvem gør hvad**, Hvorfor staves det sådan?, **He runs**, Læse en lille bog, One cat, two cats, Big, bigger, biggest, **Do you like it?**, I, you, he, she, She is running, Slå op og gætte
-- *Fortælle:* Fange det vigtigste, Film uden danske tekster, Hvor taler man engelsk?, Yesterday I went, Børn i andre lande, **Holde samtalen i gang**, Læse om det, jeg elsker, Skrive en historie, Will og going to
+- *Faste sætninger:* Ord, der ligner, Simon says, Lyde, vi ikke har, Læse engelske ord
+- *Bygge sætninger:* Hvorfor staves det sådan?, Læse en lille bog, One cat, two cats, Big, bigger, biggest, I, you, he, she, She is running, Slå op og gætte
+- *Fortælle:* Fange det vigtigste, Film uden danske tekster, Hvor taler man engelsk?, Yesterday I went, Børn i andre lande, Læse om det, jeg elsker, Skrive en historie, Will og going to
 - *Nuancer:* Can, must, should, Have you ever?, Mange slags engelsk, Because, although, if, I disagree, It was made, Læse en hel roman, Præsentere på engelsk, Raining cats and dogs, USA og Storbritannien
 - *Sprog i brug:* Hvorfor blev det engelsk?, Berømte taler, Digte og sangtekster, Shakespeare, Skrive et essay, Formelt og uformelt, Ordenes rejse
 
