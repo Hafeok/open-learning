@@ -1,8 +1,8 @@
 # Kortet over alle fag
 
-1207 koncepter i 20 fag, 2079 krav og 256 løse forbindelser. Kilderne er `matematik.ttl` og filerne i `curriculum/`. Dansk er forklaret i `07-sprog.md` og de første 114 koncepter i matematik i `04-matematik.md`.
+1213 koncepter i 20 fag, 2122 krav og 281 løse forbindelser. Kilderne er `matematik.ttl` og filerne i `curriculum/`. Dansk er forklaret i `07-sprog.md` og de første 114 koncepter i matematik i `04-matematik.md`.
 
-**Målet er fri læring.** Skolens mål er med, men de er ikke grænsen: 217 koncepter ligger uden for dem. Et koncept på kortet er et sted, man kan gå hen, ikke et færdigt modul. Første version har indhold til de 13 koncepter i `03-foerste-version.md` og til læsesporet i dansk.
+**Målet er fri læring.** Skolens mål er med, men de er ikke grænsen: 219 koncepter ligger uden for dem. Et koncept på kortet er et sted, man kan gå hen, ikke et færdigt modul. Første version har indhold til de 13 koncepter i `03-foerste-version.md` og til læsesporet i dansk.
 
 ## Helheden
 
@@ -12,26 +12,26 @@
 | Sprog | Engelsk | 47 | 2 | Dansk, Matematik, Geografi |
 | Sprog | Tysk | 33 | 3 | Dansk, Matematik, Geografi |
 | Sprog | Fransk | 30 | 2 | Dansk, Matematik, Geografi |
-| Matematik | Matematik | 183 | 61 | Fysik |
-| Naturen | Fysik | 129 | 22 | Matematik, Kemi, Dansk |
+| Matematik | Matematik | 185 | 63 | Fysik |
+| Naturen | Fysik | 130 | 22 | Matematik, Kemi, Dansk |
 | Naturen | Kemi | 58 | 8 | Fysik, Matematik, Biologi |
 | Naturen | Biologi | 92 | 13 | Matematik, Fysik, Kemi |
-| Naturen | Geografi | 72 | 7 | Fysik, Matematik, Biologi |
-| Naturen | Teknologi | 60 | 12 | Matematik, Fysik, Dansk |
-| Mennesker | Historie | 73 | 11 | Geografi, Filosofi, Samfund |
+| Naturen | Geografi | 74 | 7 | Fysik, Matematik, Biologi |
+| Naturen | Teknologi | 61 | 13 | Matematik, Fysik, Dansk |
+| Mennesker | Historie | 74 | 12 | Geografi, Filosofi, Samfund |
 | Mennesker | Samfund | 52 | 5 | Matematik, Geografi, Filosofi |
 | Mennesker | Filosofi | 36 | 17 | Dansk, Matematik, Biologi |
 | Mennesker | Hjernen og sindet | 27 | 23 | Biologi, Matematik, Fysik |
 | Mennesker | Religion | 33 | 5 | Filosofi, Historie, Samfund |
 | Hænder og krop | Musik | 35 | 9 | Matematik, Fysik, Dansk |
-| Hænder og krop | Billedkunst | 31 | 3 | Matematik, Dansk, Fysik |
+| Hænder og krop | Billedkunst | 32 | 3 | Matematik, Dansk, Fysik |
 | Hænder og krop | Håndværk og design | 30 | 5 | Matematik, Fysik, Teknologi |
 | Hænder og krop | Madkundskab | 29 | 6 | Biologi, Matematik, Kemi |
 | Hænder og krop | Idræt | 35 | 1 | Fysik, Biologi, Hjernen og sindet |
 
 ## Sådan står fagene på hinanden
 
-427 krav går på tværs af fag. De 16 stærkeste forbindelser er vist. Tallet er antal krav.
+460 krav går på tværs af fag. De 16 stærkeste forbindelser er vist. Tallet er antal krav.
 
 ```mermaid
 flowchart BT
@@ -91,7 +91,7 @@ f:kold-krig a f:Concept ; f:label "Den kolde krig"@da ; f:subject f:Historie ;
 
 ## Aldersgrænse på tunge emner
 
-`f:minAge` skjuler et koncept helt for yngre børn. Den gælder kun tunge emner, aldrig svært stof, og har intet med klassetrin at gøre. Alt, der kræver et skjult koncept, bliver også skjult. 16 af 1173 koncepter er berørt.
+`f:minAge` skjuler et koncept helt for yngre børn. Den gælder kun tunge emner, aldrig svært stof, og har intet med klassetrin at gøre. Alt, der kræver et skjult koncept, bliver også skjult. 17 af 1213 koncepter er berørt.
 
 | Koncept | Fag | Fra alder | Hvorfor | Skjuler også |
 |---|---|---|---|---|
@@ -103,6 +103,7 @@ f:kold-krig a f:Concept ; f:label "Den kolde krig"@da ; f:subject f:Historie ;
 | Første Verdenskrig | Historie | 10 | Skøn: Krig og død i stor skala | Hvordan demokratier dør, Danmark besat, FN's menneskerettigheder, Den kolde krig, Murens fald |
 | Anden Verdenskrig | Historie | 10 | Skøn: Krig og død i stor skala | – |
 | 11. september 2001 | Historie | 10 | Skøn: Terror, og der findes voldsomme billeder | – |
+| Hekseprocesserne | Historie | 10 | Skøn: Uskyldige mennesker bliver dømt og brændt | – |
 | Slavehandlen og dens ophør | Historie | 10 | Skøn: Vold og umenneskelig behandling | Kampen for lige rettigheder |
 | Hvorfor adlyder mennesker? | Hjernen og sindet | 10 | Skøn: Forsøget handler om at gøre andre ondt på ordre | – |
 
