@@ -1,8 +1,8 @@
 # Kortet over alle fag
 
-1202 koncepter i 20 fag, 2057 krav og 256 løse forbindelser. Kilderne er `matematik.ttl` og filerne i `curriculum/`. Dansk er forklaret i `07-sprog.md` og de første 114 koncepter i matematik i `04-matematik.md`.
+1205 koncepter i 20 fag, 2070 krav og 257 løse forbindelser. Kilderne er `matematik.ttl` og filerne i `curriculum/`. Dansk er forklaret i `07-sprog.md` og de første 114 koncepter i matematik i `04-matematik.md`.
 
-**Målet er fri læring.** Skolens mål er med, men de er ikke grænsen: 212 koncepter ligger uden for dem. Et koncept på kortet er et sted, man kan gå hen, ikke et færdigt modul. Første version har indhold til de 13 koncepter i `03-foerste-version.md` og til læsesporet i dansk.
+**Målet er fri læring.** Skolens mål er med, men de er ikke grænsen: 215 koncepter ligger uden for dem. Et koncept på kortet er et sted, man kan gå hen, ikke et færdigt modul. Første version har indhold til de 13 koncepter i `03-foerste-version.md` og til læsesporet i dansk.
 
 ## Helheden
 
@@ -12,7 +12,7 @@
 | Sprog | Engelsk | 47 | 2 | Dansk, Matematik, Geografi |
 | Sprog | Tysk | 33 | 3 | Dansk, Matematik, Geografi |
 | Sprog | Fransk | 30 | 2 | Dansk, Matematik, Geografi |
-| Matematik | Matematik | 180 | 58 | Fysik |
+| Matematik | Matematik | 183 | 61 | Fysik |
 | Naturen | Fysik | 129 | 22 | Matematik, Kemi, Dansk |
 | Naturen | Kemi | 58 | 8 | Fysik, Matematik, Biologi |
 | Naturen | Biologi | 92 | 13 | Matematik, Fysik, Kemi |
