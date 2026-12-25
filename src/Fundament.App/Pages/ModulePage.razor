@@ -54,7 +54,7 @@
         }
         else
         {
-            string? figure = State.FigureMarkup(module.Steps[step].Figure);
+            string? figure = State.HasFigure(module.Steps[step].Figure) ? module.Steps[step].Figure : null;
             MirrorBoard? mirror = module.Steps[step].Mirror;
             int? angle = module.Steps[step].KaleidoscopeAngle;
             WordSheet? sheet = module.Steps[step].WordSheet;
@@ -74,7 +74,7 @@
                 }
                 @if (figure is not null && mirror is null && angle is null && sheet is null)
                 {
-                    <div class="app-figure">@((MarkupString)figure)</div>
+                    <div class="app-figure"><Figure Name="@figure" /></div>
                 }
                 <div class="f-stack">
                     <ReadAloud @key="step" Text="@module.Steps[step].Text" />
@@ -118,6 +118,10 @@ else if (HasProfile)
         step = -1;
         size = State.SizeFor(Id);
         SetPractice();
+        if (module is not null)
+        {
+            _ = State.PrepareFiguresAsync(module); // Not awaited: the page shows without them.
+        }
     }
 
     // Kept between renders, so a calculation does not change while the child solves it.
