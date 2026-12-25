@@ -19,6 +19,7 @@ const elements = await readFile(new URL('./elements.table', import.meta.url), 'u
 const sizes = await readFile(new URL('./sizes.ttl', import.meta.url), 'utf8');
 const match = await readFile(new URL('./match.ttl', import.meta.url), 'utf8');
 const line = await readFile(new URL('./line.ttl', import.meta.url), 'utf8');
+const sentence = await readFile(new URL('./sentence.ttl', import.meta.url), 'utf8');
 const fill = await readFile(new URL('./fill.ttl', import.meta.url), 'utf8');
 const evidence = await readFile(new URL('./evidence.ttl', import.meta.url), 'utf8');
 const mirror = await readFile(new URL('./mirror.ttl', import.meta.url), 'utf8');
@@ -644,6 +645,45 @@ test('the child points at the lines that show the answer @touch', async ({ page,
     await expect(line(/^Klokken/)).toHaveAttribute('aria-pressed', 'false');
     await answer(page);
     await expect(page.getByRole('status')).toContainText('Ja. Fordi e2.');
+});
+
+test('words are marked and full stops are put in a text by tapping @touch', async ({ page, context, isMobile }) => {
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('modules/sentence.ttl', sentence));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'sentence', files } }));
+    await context.route('**/content/modules/sentence.ttl', route => route.fulfill({ body: sentence }));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: sentence')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page);
+    await openConcept(page, 'Sprog', /^Testtegn/);
+    await page.getByRole('link', { name: 'Gå i gang' }).click();
+    await page.getByRole('button', { name: 'Til opgaven' }).click();
+    const word = name => page.getByRole('button', { name, exact: true });
+    await expect(word('hund')).toBeVisible();
+    if (isMobile) {
+        await expectAllOnScreen(page);
+    }
+
+    await expect(page.getByRole('button', { name: 'Svar' })).toHaveAttribute('aria-disabled', 'true');
+    await word('hund').click();
+    await word('løber').click();
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ikke endnu. Vink w1.');
+    await page.getByRole('button', { name: 'Prøv igen' }).click();
+    await expect(word('hund')).toHaveAttribute('aria-pressed', 'true');
+    await word('løber').click();
+    await word('kat,').click();
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi w1.');
+    await page.getByRole('button', { name: 'Næste opgave' }).click();
+
+    await expect(word('Punktum efter bilen')).toHaveText('bilen');
+    await word('Punktum efter regner').click();
+    await expect(word('Punktum efter bilen')).toHaveText('Bilen');
+    await word('Punktum efter våd').click();
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi w2.');
 });
 
 test('cards are sorted into boxes by tapping and dragging @touch', async ({ page, isMobile }) => {
