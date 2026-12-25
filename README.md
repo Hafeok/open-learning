@@ -113,7 +113,7 @@ Blazor WebAssembly i .NET, med [Varve](https://www.nuget.org/packages/Varve.Stor
 flowchart LR
   T[matematik.ttl, curriculum og content] --> P[ContentPackage]
   P --> G[ConceptGraph: dybde, fundament]
-  E[(Varve i IndexedDB: svar, mål, startniveau)] --> R[Progress: kendt, mestret, åben]
+  E[(Varve i IndexedDB: svar, forsøg, mål, startniveau)] --> R[Progress: kendt, mestret, prøvet, åben]
   G --> R --> S[Skærme i Blazor]
 ```
 

@@ -58,6 +58,10 @@ public static class LearningEventRdf
                 yield return (subject, Vocabulary.Term("answer"), Vocabulary.Text(answer.Answer));
                 yield return (subject, Vocabulary.Term("correct"), Vocabulary.Typed(answer.Correct ? "true" : "false", "boolean"));
                 break;
+            case AttemptCompleted attempt:
+                yield return (subject, Vocabulary.Term("concept"), Vocabulary.Term(attempt.Concept));
+                yield return (subject, Vocabulary.Term("task"), Vocabulary.Term(attempt.Task));
+                break;
             default:
                 throw new ArgumentException($"Unknown event {learningEvent.GetType().Name}", nameof(learningEvent));
         }
@@ -69,6 +73,7 @@ public static class LearningEventRdf
             {
                 nameof(StartLevelSet), nameof(SubjectLevelSet), nameof(GoalChosen), nameof(TaskAnswered),
                 nameof(DreamChosen), nameof(MarkChosen), nameof(AnswerFormChosen), nameof(NumberSizeChosen),
+                nameof(AttemptCompleted),
             }
             .SelectMany(type => graph.SubjectsOfType(type).Select(s => ReadEvent(graph, s, type)))
             .OfType<LearningEvent>()
@@ -168,8 +173,17 @@ public static class LearningEventRdf
                 : null;
         }
 
-        return graph.Objects(subject, "task").FirstOrDefault()?.LocalName() is { } task
-            && graph.Text(subject, "answer") is { } answer
+        if (graph.Objects(subject, "task").FirstOrDefault()?.LocalName() is not { } task)
+        {
+            return null;
+        }
+
+        if (type == nameof(AttemptCompleted))
+        {
+            return new AttemptCompleted(id, profile, at, device, task, concepts[0]);
+        }
+
+        return graph.Text(subject, "answer") is { } answer
             && graph.Text(subject, "correct") is "true" or "false"
                 ? new TaskAnswered(
                     id, profile, at, device, task, concepts[0], answer, graph.Text(subject, "correct") == "true")

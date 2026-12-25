@@ -187,7 +187,7 @@ I tabellerne betyder **Test**, at `dotnet test` afviser en fejl. **Læs** betyde
 | `combines` | 0, eller 2 og flere | Emnet er en kobling, og det her sætter den sammen |
 | `gradeBand` | 0 eller 1 | 3, 6 eller 9: cirka klassetrin. Kun til forældre. Mangler, når skolen ikke har emnet |
 | `minAge` | 0 eller 1 | Mindstealder på et tungt emne. Aldrig på et svært |
-| `answerKind` | 0 eller 1 | Hvor et svar i dansk kommer fra: `f:answer-rule`, `f:answer-convention`, `f:answer-evidence` eller `f:answer-creation` |
+| `answerKind` | 0 eller 1 | Hvor et svar kommer fra: `f:answer-rule`, `f:answer-convention`, `f:answer-evidence` eller `f:answer-creation`. I dansk står det på alle emner. I de andre fag bruges kun `f:answer-creation`, når emnet ikke har noget facit (E10) |
 
 ```turtle
 f:tandhjul a f:Concept ; f:label "Tandhjul"@da ; f:subject f:Fysik ;
@@ -207,6 +207,14 @@ f:tandhjul a f:Concept ; f:label "Tandhjul"@da ; f:subject f:Fysik ;
 | E7 | Et modul laves først, når alt under emnet har modul, hele vejen ned (beslutning 51) | Test |
 | E8 | Et tungt emne får `minAge`. Et let emne må ikke kræve et tungt, for så bliver det også skjult | Læs |
 | E9 | Et id er små bogstaver, tal og bindestreg, med ae, oe og aa. Det slettes og omdøbes aldrig, for børnenes svar peger på det (beslutning 19) | Formen: Test. Resten: Læs |
+| E10 | Et emne uden facit er noget, barnet selv laver, siger eller gør, og hvor ingen kan sige rigtigt eller forkert. Det mærkes med `f:answerKind f:answer-creation` i alle fag og bliver *prøvet* efter 5 færdige forsøg (beslutning 29). Kan bare en del af det regnes, måles eller slås op, er den del et emne for sig med facit | At opgaverne passer til mærket: Test. Resten: Læs |
+
+Et emne uden facit ser sådan ud, her i billedkunst:
+
+```turtle
+f:streger a f:Concept ; f:label "Streger"@da ; f:subject f:Billedkunst ;
+  f:answerKind f:answer-creation .  # og de andre felter
+```
 
 Et nyt fag er en ny fil i `curriculum/` med trin (`Stage`: `label`, `order`) og spor (`Strand`: `label`, evt. `order` og `isGround`). Selve faget står i `curriculum/fag.ttl` (`Subject`: `label`, `order`, `family`).
 
@@ -282,6 +290,7 @@ flowchart TD
   R -->|Nej| FS[FillSentencesTask]
   Q -->|At barnet kan stave eller dele ord| BW[BuildWordTask, SplitWordTask]
   Q -->|En form eller bevægelse| SP[GridTask, MirrorTask, GearTask]
+  Q -->|Noget, barnet selv laver, uden facit| TT[TryTask]
 ```
 
 ### Former
@@ -299,9 +308,21 @@ flowchart TD
 | `GridTask` | Fylder lige lange rækker | `cells` | 2 til 24, højst 4 rækker med 6 | `3 · 4` |
 | `MirrorTask` | Fylder den anden side af et spejl | `cells`: række for række, `#` er fyldt. `side`: `right`, `left`, `down`, `up` | Højst 4 ud fra spejlet og 6 langs det. Figuren er ikke sit eget spejlbillede | `..#/###/#.#` |
 | `GearTask` | Forudsiger, hvilken vej hjulene drejer | `teeth`: antal tænder på hvert hjul | Mindst 5 hjul med 6 til 24 tænder | `mod uret, …` |
+| `TryTask` | Laver, siger eller gør noget væk fra skærmen og trykker *Færdig* | Ingen | Kun i emner uden facit, og de har kun den form | Intet. Kun at forsøget er færdigt |
 | `CalculationTemplate` | Skriver et tal, nyt hver gang | `calculation`, evt. `numbers` | Se nedenfor | `12` |
 
 Alle former undtagen `CalculationTemplate` kan også have en `figure` ved siden af. Et modul kan blande former, og alle tæller med i de 5 rigtige. Har det både tal- og figuropgaver, vælger barnet selv.
+
+En `TryTask` bliver ikke rettet, så to af felterne bruges anderledes. `hint` kan ses fra begyndelsen og hjælper den, der ikke kan komme i gang. `because` kommer efter *Færdig* og siger, hvad barnet kan se efter i sit eget. App'en skriver hverken *Ja.* eller *Ikke endnu.* foran.
+
+```turtle
+f:streger-glad-og-sur a f:TryTask ; f:exercises f:streger ;
+  f:prompt "Tegn en glad streg og en sur streg. Der må ikke være noget ansigt."@da ;
+  f:hint "Hvordan bevæger din hånd sig, når du er sur? Lad blyanten gøre det samme."@da ;
+  f:because "Se på de to streger. Er den ene mere spids eller mere tyk? Vis dem til en anden, og spørg, hvilken der er sur."@da .
+```
+
+Opgaven kan gøres igen, og det tæller som et nyt forsøg. Derfor skal hver opgave være værd at gøre to gange.
 
 Et kort i `SortTask` er en `Card` med `label`, `figure` og `source`. Kilden er en adresse, for hvad noget *er*, kan ikke regnes ud.
 
@@ -366,6 +387,7 @@ Et forkert facit er værre end ingen opgave. Hvordan det kontrolleres, afhænger
 | Regnet | Regnes efter af et særskilt script, ikke af den, der skrev opgaven | *Hvad er 36 gange 10?* |
 | Talt på en figur | Et script tæller i svg-filen | *Hvor mange hjul drejer med uret?* |
 | Et faktum | En kilde, man kan åbne. Læs den, og skriv adressen i `source` eller i kommentaren | *En flagermus er et pattedyr* |
+| Der er intet facit | Skriv det i kommentaren, og hvorfor emnet ikke har noget. Kontrollér de fakta, der står i forklaringen, som alle andre | *Skriv en historie om en drage* |
 | En sprogregel eller aftale | Slås op i en ordbog. Hvert ord prøves i hvert hul | *Lad os _ ud* |
 
 Er kilderne uenige, så vælg et andet eksempel, eller sig i teksten, at forskerne er uenige.
@@ -402,9 +424,9 @@ Skriv i PR'en, hvad modulet lærer fra sig, hvad det står på, hvordan facit er
 
 | Hul | Følge |
 |---|---|
-| App'en kan ikke tælle *prøvet* (beslutning 29) | De 13 emner med `f:answer-creation` kan ikke få et modul endnu |
+| En `TryTask` gemmer ikke det, barnet laver | Barnet kan ikke se sine gamle tekster og tegninger i app'en. De ligger på papiret |
 | Ingen form til at pege på belæg i en tekst | De 42 emner med `f:answer-evidence` mangler en svarform, før de kan få et godt modul |
-| `answerKind` findes kun i dansk | Andre fag har også emner uden facit, fx i billedkunst og filosofi. De er ikke mærket |
+| Emner uden facit er kun mærket i dansk | Et emne i et andet fag mærkes i samme pull request som dets modul (E10) |
 | Slettede id'er opdages ikke af testene | Kør linjen med `git diff` ovenfor |
 
 De moduler, der fandtes 2026-12-23, er skrevet før reglerne om dybde og kobling. 63 af dem er gennemgået og uddybet efter reglerne 2026-12-24. De fem om atomer og bindinger bliver skrevet om for sig.

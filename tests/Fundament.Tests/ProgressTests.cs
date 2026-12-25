@@ -167,6 +167,59 @@ public class ProgressTests
         Assert.False(Project(Answer("t1", false)).IsUntouched);
     }
 
+    [Fact]
+    public void Five_finished_attempts_make_a_concept_without_right_answers_tried_and_open_the_way()
+    {
+        ConceptGraph graph = Stories();
+        LearningEvent[] four = [.. Enumerable.Range(1, 4).Select(i => Attempt($"t{i}", "story"))];
+        Progress before = new(graph, Profile, four);
+        Progress after = new(graph, Profile, [.. four, Attempt("t4", "story")]);
+
+        Assert.Equal(ConceptState.Open, before.State("story"));
+        Assert.Equal(ConceptState.Later, before.State("book"));
+        Assert.Equal(["story", "book"], before.PathTo("book"));
+        Assert.Null(before.TriedAt("story"));
+        Assert.True(before.HasSolved("story", "t4"));
+        Assert.Equal("story", before.Latest);
+
+        // The same task once more is an attempt too.
+        Assert.Equal(ConceptState.Tried, after.State("story"));
+        Assert.Equal(5, after.Laid("story"));
+        Assert.Equal(ConceptState.Open, after.State("book"));
+        Assert.Equal(["book"], after.PathTo("book"));
+        Assert.NotNull(after.TriedAt("story"));
+    }
+
+    [Fact]
+    public void Attempts_do_not_carry_a_concept_with_right_answers()
+    {
+        Progress progress = new(Stories(), Profile, Enumerable.Range(1, 5).Select(i => Attempt($"t{i}", "book")));
+
+        Assert.Equal(ConceptState.Later, progress.State("book"));
+        Assert.Equal(0, progress.Laid("book"));
+    }
+
+    [Fact]
+    public void What_is_mastered_stays_so_when_the_concept_is_marked_as_without_right_answers()
+    {
+        Progress progress = new(Stories(), Profile, Enumerable.Range(1, 5).Select(i => Answer($"t{i}", true) with { Concept = "story" }));
+
+        Assert.Equal(ConceptState.Mastered, progress.State("story"));
+        Assert.Equal(5, progress.Laid("story"));
+    }
+
+    [Fact]
+    public void The_mark_is_read_from_the_content() =>
+        Assert.Contains(ContentFiles.Package.Graph.Concepts, c => c is { Id: "skrive-en-historie", IsCreation: true });
+
+    private static ConceptGraph Stories()
+    {
+        Subject subject = new("Test", "Test", 0);
+        return new([new("story", "", subject, []) { IsCreation = true }, new("book", "", subject, ["story"])]);
+    }
+
+    private AttemptCompleted Attempt(string task, string concept) => new(Guid.NewGuid(), Profile, Next(), "test", task, concept);
+
     private SubjectLevelSet Level(string subject, string label) =>
         new(Guid.NewGuid(), Profile, Next(), "test", subject, StageId(subject, label));
 
