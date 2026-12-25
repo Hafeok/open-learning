@@ -82,6 +82,7 @@
 | 59 | Dyr, tal/figur og talstørrelse er events. Navn og alder er stadig indstillinger på enheden | Det nyeste valg gælder, også efter en import. Det, der er skrevet i loggen, bliver i dens historik, og derfor holdes navn og alder ude |
 | 72 | Et svar med belæg gives ved at pege på de linjer i en tekst, der viser det. Viser flere linjer det, skal barnet finde dem alle. Linjerne kan læses højt, undtagen når opgaven er at læse selv | Hvad en tekst betyder, kan en maskine ikke afgøre, men den kan se, om linjen er den rigtige. Med mindst 6 linjer kan svaret ikke let gættes |
 | 73 | Det samme forsøg må gøres igen og tæller hver gang mod de 5 (præciserer 29). App'en gemmer kun, at forsøget er færdigt, ikke det, barnet lavede. Et emne uden facit har kun opgaver af formen `TryTask` | Historie nummer to er lige så meget arbejde som den første. Barnet laver det på papir, med stemmen eller med kroppen, og så skal loggen ikke gemme private tekster. Blandede et emne begge slags, kunne barnet ikke se, hvad der tæller |
+| 76 | Engelsk, tysk og fransk har hver sin stemme: Emma, Thorsten og Siwis. Nic læser alt det danske. Ordene mærkes `{en:…}`, `{de:…}` og `{fr:…}`, og uden lydfil læses teksten ikke op | Barnet lærer den udtale, det hører. En stemme, der er lavet til sproget, siger også enkelte ord rigtigt |
 
 ### Kontrol af opgaver
 

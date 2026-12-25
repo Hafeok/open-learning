@@ -17,8 +17,8 @@
         @<text>
             <SpeechButton Text="@Task.Sentences[index].Whole" Label="@($"Læs sætning {index + 1} op")" />
             @((MarkupString)(State.FigureMarkup(Task.Sentences[index].Figure) ?? ""))
-            <span>@Task.Sentences[index].Before</span>
+            <span lang="@Task.Sentences[index].Language">@Task.Sentences[index].Before</span>
         </text>;
 
-    private RenderFragment<int> End => index => @<span>@Task.Sentences[index].After</span>;
+    private RenderFragment<int> End => index => @<span lang="@Task.Sentences[index].Language">@Task.Sentences[index].After</span>;
 }

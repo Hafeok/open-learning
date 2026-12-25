@@ -54,7 +54,7 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 
 | # | Hvad | Uden det |
 |---|---|---|
-| P3 | **Stemmer til fremmedsprog.** Oplæsning på engelsk, tysk og fransk. Den danske stemme kan kun dansk | Venter C3, C4 |
+| P3 | **Stemmer til fremmedsprog.** Færdig: engelsk, tysk og fransk har hver sin stemme (beslutning 76, regel T11) | - |
 
 ## Pakkerne
 

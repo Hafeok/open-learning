@@ -11,13 +11,19 @@ public static class Speech
 {
     public const string Folder = "speech/";
 
-    /// <summary>Where the recording of a text lies in the content. Marks for the figure's parts do not count.</summary>
+    /// <summary>Where the recording of a text lies in the content. Marks for the figure's parts do not count, but the language does.</summary>
     public static string PathOf(string text)
     {
-        byte[] hash = SHA256.HashData(Encoding.UTF8.GetBytes(MarkedText.Plain(text)));
+        byte[] hash = SHA256.HashData(Encoding.UTF8.GetBytes(MarkedText.Spoken(text)));
         return $"{Folder}{Convert.ToHexStringLower(hash)[..16]}.mp3";
     }
 
     /// <summary>Whether the text is a single sound, such as "/s/", and not the name of the letter.</summary>
     public static bool IsSound(string text) => text is ['/', _, .., '/'];
+
+    /// <summary>
+    /// Whether only a recording can say the text. The Danish voice on a device would say the name of a letter, which is not its
+    /// sound, and it would teach a wrong pronunciation of words in another language.
+    /// </summary>
+    public static bool NeedsRecording(string text) => IsSound(text) || MarkedText.HasForeign(text);
 }

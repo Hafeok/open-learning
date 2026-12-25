@@ -12,7 +12,7 @@
     private DotNetObjectReference<SpeechButton>? self;
     private bool hasSpoken;
 
-    /// <summary>May mark parts with {a:...} and {b:...}.</summary>
+    /// <summary>May have marks. See <see cref="MarkedText"/>.</summary>
     [Parameter, EditorRequired] public string Text { get; set; } = "";
     [Parameter] public string Label { get; set; } = "Læs op";
 
@@ -21,8 +21,7 @@
 
     private Recording? Recording => State.RecordingOf(Text);
 
-    // A voice on the device would say the name of the letter, and that is not its sound.
-    private bool HasVoice => Device.Voice is not null && !Speech.IsSound(Text);
+    private bool HasVoice => Device.Voice is not null && !Speech.NeedsRecording(Text);
 
     private bool CanSpeak => Recording is not null || HasVoice;
 

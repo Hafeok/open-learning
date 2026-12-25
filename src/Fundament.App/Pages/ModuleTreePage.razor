@@ -34,7 +34,7 @@
                     <ModulePicture Module="module" />
                     <div class="app-chosen-text">
                         <h2 class="label">@State.Graph[chosen].Label</h2>
-                        <p class="read-medium">@module.Question</p>
+                        <p class="read-medium">@MarkedText.Plain(module.Question)</p>
                     </div>
                     @if (StatusOf(chosen) == ConceptState.Known)
                     {
@@ -56,7 +56,7 @@
                     }
                     <div class="app-chosen-buttons">
                         <ActionButton Icon="play" Name="Gå i gang" IsMain="missing.Count == 0" Href="@($"modul/{chosen}")" />
-                        <SpeechButton Text="@module.Question" Label="@($"Læs op: {module.Question}")" />
+                        <SpeechButton Text="@module.Question" Label="@($"Læs op: {MarkedText.Plain(module.Question)}")" />
                         @if (State.Progress.Goal != chosen && StatusOf(chosen) is ConceptState.Open or ConceptState.Later)
                         {
                             <ActionButton Icon="goal" Name="Vælg som mål" OnClick="() => State.ChooseGoalAsync(chosen)" />
