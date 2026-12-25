@@ -1,0 +1,151 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Nyt krav i grafen: Minus. Kræfter, der peger hver sin vej, trækkes fra hinanden.
+#
+# Kontrol af facit:
+# - Et script lægger kræfterne på hvert kort sammen med fortegn. Tallene er læst i svg-filerne. Er summen nul, ændrer farten sig ikke.
+# - Talopgaverne er regnet efter i et særskilt script.
+# - Den skrå snor: lampens pil er 90 lang. Hver skrå snor er 72, og den lodrette del af hver er 45. De lodrette snore er 45.
+#
+# Kilder: Newtons love https://lex.dk/Newtons_love og https://lex.dk/inertiens_lov
+# Siderne kunne ikke åbnes, da modulet blev skrevet.
+
+f:modul-kraefter-i-balance a f:Module ;
+  f:teaches f:kraefter-i-balance ;
+  f:question "Hvorfor kører en cykel ikke hurtigere og hurtigere, når du bliver ved med at træde?"@da ;
+  f:steps (
+    [ f:figure "level-cup" ;
+      f:text "En kop står på et bord. {a:Jorden trækker} ned med 3 newton. {b:Bordet skubber} op med 3 newton. Kræfterne er lige store og peger lige imod hinanden. Man siger, at de er i ligevægt."@da ]
+    [ f:figure "level-bend" ;
+      f:text "Hvordan ved bordet, hvor hårdt det skal skubbe? {b:Bordpladen} giver sig en lille smule, ligesom en fjeder. Jo tungere {a:tingen} er, jo mere giver pladen sig, og jo hårdere skubber den tilbage. Den stopper, når kræfterne er lige store. Du kan ikke se det, men det kan måles."@da ]
+    [ f:figure "level-add" ;
+      f:text "Peger to kræfter samme vej, lægger man dem sammen. 3 plus 2 er 5. Peger de hver sin vej, trækker man fra. {a:5} minus {b:2} er 3. Det, der er tilbage, hedder den samlede kraft."@da ]
+    [ f:figure "level-rule" ;
+      f:text "Nu kommer den vigtigste regel. Er den samlede kraft nul, ændrer farten sig ikke. Er den ikke nul, ændrer farten sig. Så kommer tingen i gang, kører hurtigere, bremser eller drejer."@da ]
+    [ f:figure "force-voyager" ;
+      f:text "Læg mærke til ordet ændrer. Kræfter i ligevægt betyder ikke, at tingen står stille. Står den stille, bliver den stående. Er den i fart, fortsætter den lige ud med samme fart. {b:Rumsonden} Voyager 1 har fløjet i årtier uden motor."@da ]
+    [ f:figure "level-bike" ;
+      f:text "Du cykler jævnt på en lige vej. {a:Vejen skubber dig frem}, og {b:luft og gnidning skubber dig tilbage}. De to er lige store. De fleste tror, at kraften fremad må være størst. Men så ville du køre hurtigere og hurtigere."@da ]
+    [ f:figure "level-bike-start" ;
+      f:text "Her er svaret på spørgsmålet. I starten er {a:kraften fremad} størst, så farten vokser. Men jo hurtigere du kører, jo hårdere {b:skubber luften} imod. Til sidst er de lige store. Så vokser farten ikke mere, selv om du træder lige så hårdt."@da ]
+    [ f:figure "fall-diver" ;
+      f:text "En faldskærmsudspringer gør det samme på vej ned. {a:Jordens træk} er lige stort hele tiden. {b:Luftens skub} vokser med farten. Når de er i ligevægt, falder man stadig, men med jævn fart."@da ]
+    [ f:figure "level-draw" ;
+      f:text "Sådan tegner du kræfter. Tegn {a:tingen} for sig selv. Jorden trækker altid ned. Se så på alt, der rører tingen: her kun brættet. Det skubber {b:væk fra sig}, og det {b:gnider} imod."@da ]
+    [ f:figure "level-two-things" ;
+      f:text "Pas på en fælde. Skubber du til væggen, skubber den lige så hårdt igen. Går de to kræfter så lige op? Nej, for {a:den ene} virker på væggen, og {b:den anden} virker på dig. Kun kræfter på den samme ting kan være i ligevægt."@da ]
+    [ f:figure "level-lift" ;
+      f:text "I en elevator, der starter opad, {b:skubber gulvet} hårdere, end {a:Jorden trækker}. Derfor føler du dig tung. Når den kører jævnt, er kræfterne lige store igen, og alt føles normalt. Du kan ikke mærke farten, kun når den ændrer sig."@da ]
+    [ f:figure "level-cross" ;
+      f:text "Op og ned er ét regnskab, og frem og tilbage er et andet. {b:Vandet} holder båden oppe, og {a:Jorden} trækker den ned. {a:Motoren} skubber den frem, og {b:vandet} bremser den. Båden sejler jævnt, når begge regnskaber giver nul."@da ]
+    [ f:figure "level-ropes" ;
+      f:text "To snore bærer {a:en lampe}. Hænger de lige ned, bærer {b:hver snor} det halve. Hænger de skråt, må hver snor trække mere end det halve. De trækker nemlig også imod hinanden. Hvor meget mere kan man regne ud med vinkler, og det kommer i et senere emne."@da ]
+    [ f:figure "level-turn" ;
+      f:text "En bil kører rundt i et sving, og speedometeret står helt stille. Er kræfterne så i ligevægt? Nej, for retningen ændrer sig. {b:Vejen skubber} {a:bilen} ind mod midten af svinget. Uden den kraft ville bilen køre lige ud."@da ]
+  ) ;
+  f:tasks (
+    f:kraefter-i-balance-bog-og-kop
+    f:kraefter-i-balance-kasser
+    f:kraefter-i-balance-reb
+    f:kraefter-i-balance-cykler
+    f:kraefter-i-balance-staar-stille
+    f:kraefter-i-balance-cykel-luft
+    f:kraefter-i-balance-loeft-kassen
+    f:kraefter-i-balance-elevator
+    f:kraefter-i-balance-faldskaerm
+    f:kraefter-i-balance-saet-i-gang
+    f:kraefter-i-balance-to-snore
+    f:kraefter-i-balance-byg-ligevaegt
+  ) .
+
+f:kraefter-i-balance-bog-og-kop a f:NumberTask ; f:exercises f:kraefter-i-balance ;
+  f:figure "level-task-stack" ;
+  f:prompt "En bog ligger på et bord, og en kop står på bogen. Jorden trækker med 8 newton i bogen og 3 i koppen. Hvor mange newton skubber bordet op med?"@da ;
+  f:answer 11 ;
+  f:hint "Hvad skal bordet holde oppe?"@da ;
+  f:because "Bordet holder dem begge. 8 plus 3 er 11."@da .
+
+f:kraefter-i-balance-kasser a f:SortTask ; f:exercises f:kraefter-i-balance ;
+  f:prompt "Kasserne er på glat is. Orange pile er skub i newton. Sort pil viser, hvilken vej kassen allerede glider. Hvad sker der med farten?"@da ;
+  f:groups (
+    [ f:label "Den ændrer sig"@da ; f:cards ( f:ligevaegt-kasse-2 f:ligevaegt-kasse-5 ) ]
+    [ f:label "Den er den samme"@da ; f:cards ( f:ligevaegt-kasse-1 f:ligevaegt-kasse-3 f:ligevaegt-kasse-4 ) ]
+  ) ;
+  f:hint "Træk skubbene fra hinanden. Er der noget tilbage? Den sorte pil er ikke en kraft."@da ;
+  f:because "Ved kasse 1, 3 og 4 er den samlede kraft nul. Kasse 1 og 4 glider videre med samme fart, og kasse 3 bliver stående."@da .
+
+f:kraefter-i-balance-reb a f:NumberTask ; f:exercises f:kraefter-i-balance ;
+  f:figure "level-task-tug" ;
+  f:prompt "To hold trækker i et reb. Til venstre trækker de med 40 og 30 newton, og til højre med 55. Hvor stor er den samlede kraft?"@da ;
+  f:answer 15 ;
+  f:hint "Læg først de to til venstre sammen."@da ;
+  f:because "40 plus 30 er 70, og 70 minus 55 er 15. Den samlede kraft er 15 newton mod venstre."@da .
+
+f:kraefter-i-balance-cykler a f:SortTask ; f:exercises f:kraefter-i-balance ;
+  f:prompt "Orange er kraften fremad. Den anden er kraften bagud. Alle cyklerne kører fremad. Hvad sker der med farten?"@da ;
+  f:groups (
+    [ f:label "Hurtigere"@da ; f:cards ( f:ligevaegt-cykel-2 ) ]
+    [ f:label "Langsommere"@da ; f:cards ( f:ligevaegt-cykel-3 f:ligevaegt-cykel-5 ) ]
+    [ f:label "Samme fart"@da ; f:cards ( f:ligevaegt-cykel-1 f:ligevaegt-cykel-4 ) ]
+  ) ;
+  f:hint "Er tallene store eller små, betyder ikke noget. Hvilket er størst?"@da ;
+  f:because "Er de to kræfter lige store, er farten den samme. Cykel 5 triller stadig fremad, men intet skubber den frem."@da .
+
+f:kraefter-i-balance-staar-stille a f:NumberTask ; f:exercises f:kraefter-i-balance ;
+  f:prompt "Du skubber til en tung kasse med 12 newton. Gnidningen kan højst holde til 30 newton. Kassen står stille. Hvor mange newton gnider gulvet imod med lige nu?"@da ;
+  f:answer 12 ;
+  f:hint "Kassen står stille. Hvad er den samlede kraft så?"@da ;
+  f:because "Gnidningen er lige så stor som dit skub, altså 12. Var den 30, ville kassen begynde at glide imod dig."@da .
+
+f:kraefter-i-balance-cykel-luft a f:NumberTask ; f:exercises f:kraefter-i-balance ;
+  f:prompt "Du cykler med jævn fart. Vejen skubber dig frem med 18 newton. Gnidning i hjulene bremser med 5. Hvor mange newton bremser luften med?"@da ;
+  f:answer 13 ;
+  f:hint "Hvor meget skal alt det, der bremser, være i alt?"@da ;
+  f:because "Farten er jævn, så der er 18 bagud i alt. 18 minus 5 er 13."@da .
+
+f:kraefter-i-balance-loeft-kassen a f:NumberTask ; f:exercises f:kraefter-i-balance ;
+  f:prompt "En kasse står på gulvet. Jorden trækker i den med 50 newton. Du trækker opad med 20, men den letter ikke. Hvor mange newton skubber gulvet op med?"@da ;
+  f:answer 30 ;
+  f:hint "Der skal være 50 opad i alt. Hvem hjælper gulvet?"@da ;
+  f:because "Du tager 20 af de 50. Gulvet skubber med resten, og det er 30."@da .
+
+f:kraefter-i-balance-elevator a f:NumberTask ; f:exercises f:kraefter-i-balance ;
+  f:prompt "Jorden trækker i dig med 400 newton. Du står i en elevator, der kører jævnt opad. Hvor mange newton skubber gulvet dig op med?"@da ;
+  f:answer 400 ;
+  f:hint "Hvad ville der ske med farten, hvis gulvet skubbede mere?"@da ;
+  f:because "Farten er jævn, så kræfterne er lige store. Kun mens elevatoren sætter i gang, skubber gulvet med mere."@da .
+
+f:kraefter-i-balance-faldskaerm a f:NumberTask ; f:exercises f:kraefter-i-balance ;
+  f:prompt "En udspringer folder sin faldskærm ud. Lige der trækker Jorden ned med 800 newton, og luften skubber op med 1400. Hvor stor er den samlede kraft?"@da ;
+  f:answer 600 ;
+  f:hint "De peger hver sin vej."@da ;
+  f:because "1400 minus 800 er 600, og den peger op. Udspringeren falder stadig ned, men farten bliver mindre og mindre."@da .
+
+f:kraefter-i-balance-saet-i-gang a f:OrderTask ; f:exercises f:kraefter-i-balance ;
+  f:prompt "Du sætter i gang på cyklen og træder lige hårdt hele tiden. Læg det, der sker, i rækkefølge."@da ;
+  f:order ( "kraften fremad er meget større end luftens skub"@da "farten vokser"@da "luftens skub bliver større og større"@da "kræfterne bliver lige store"@da "farten er jævn"@da ) ;
+  f:hint "Hvad får luften til at skubbe hårdere?"@da ;
+  f:because "Farten får luften til at skubbe hårdere. Når kræfterne er lige store, er der ikke mere til at øge farten."@da .
+
+f:kraefter-i-balance-to-snore a f:NumberTask ; f:exercises f:kraefter-i-balance ;
+  f:prompt "En lampe hænger i to lodrette snore, der bærer lige meget. Hver snor trækker op med 6 newton. Hvor mange newton trækker Jorden i lampen med?"@da ;
+  f:answer 12 ;
+  f:hint "Hvad trækker de to snore op med tilsammen?"@da ;
+  f:because "6 plus 6 er 12. Lampen hænger stille, så Jorden trækker ned med 12."@da .
+
+f:kraefter-i-balance-byg-ligevaegt a f:NumberTask ; f:exercises f:kraefter-i-balance ;
+  f:prompt "En kasse på glat is får et skub på 25 newton mod højre og et på 9 mod venstre. Du må give den ét skub mere mod venstre. Hvor mange newton skal det være på, for at farten ikke ændrer sig?"@da ;
+  f:answer 16 ;
+  f:hint "Hvor meget mangler der mod venstre?"@da ;
+  f:because "25 minus 9 er 16. Så er der 25 newton til hver side."@da .
+
+f:ligevaegt-kasse-2 a f:Card ; f:label "kasse 2"@da ; f:figure "level-crate-b" ; f:source <https://lex.dk/inertiens_lov> .
+f:ligevaegt-kasse-5 a f:Card ; f:label "kasse 5"@da ; f:figure "level-crate-e" ; f:source <https://lex.dk/inertiens_lov> .
+f:ligevaegt-kasse-1 a f:Card ; f:label "kasse 1"@da ; f:figure "level-crate-a" ; f:source <https://lex.dk/inertiens_lov> .
+f:ligevaegt-kasse-3 a f:Card ; f:label "kasse 3"@da ; f:figure "level-crate-c" ; f:source <https://lex.dk/inertiens_lov> .
+f:ligevaegt-kasse-4 a f:Card ; f:label "kasse 4"@da ; f:figure "level-crate-d" ; f:source <https://lex.dk/inertiens_lov> .
+f:ligevaegt-cykel-2 a f:Card ; f:label "cykel 2"@da ; f:figure "level-ride-b" ; f:source <https://lex.dk/inertiens_lov> .
+f:ligevaegt-cykel-3 a f:Card ; f:label "cykel 3"@da ; f:figure "level-ride-c" ; f:source <https://lex.dk/inertiens_lov> .
+f:ligevaegt-cykel-5 a f:Card ; f:label "cykel 5"@da ; f:figure "level-ride-e" ; f:source <https://lex.dk/inertiens_lov> .
+f:ligevaegt-cykel-1 a f:Card ; f:label "cykel 1"@da ; f:figure "level-ride-a" ; f:source <https://lex.dk/inertiens_lov> .
+f:ligevaegt-cykel-4 a f:Card ; f:label "cykel 4"@da ; f:figure "level-ride-d" ; f:source <https://lex.dk/inertiens_lov> .
