@@ -7,14 +7,14 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 | | Emner |
 |---|---|
 | På kortet | 1207 |
-| Har et modul | 195 |
-| Mangler til 1.0 | 158 |
+| Har et modul | 207 |
+| Mangler til 1.0 | 146 |
 | Venter til efter 1.0 | 854 |
 
 ```mermaid
 flowchart LR
   A["Bølge 1: alle krav er bygget<br/>32 emner"]
-  B["Bølge 2: står på bølge 1<br/>90 emner"]
+  B["Bølge 2: står på bølge 1<br/>78 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
   V(("1.0"))
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 111 |
-| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 73 |
-| Mindst én af dem | | 158 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 101 |
+| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 66 |
+| Mindst én af dem | | 146 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -40,15 +40,15 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 | Mål | Emner på vejen | Mangler |
 |---|---|---|
 | Opfinder | 81 | 0 |
-| Racerkører | 68 | 7 |
+| Racerkører | 68 | 4 |
 | Brandmand | 88 | 8 |
-| Astronaut | 84 | 9 |
+| Astronaut | 86 | 9 |
 | Spiludvikler | 89 | 11 |
-| Dyrlæge | 71 | 18 |
+| Dyrlæge | 71 | 15 |
+| Skiskytte | 48 | 15 |
 | Pilot | 78 | 18 |
-| Skiskytte | 48 | 20 |
 | Jægersoldat | 69 | 21 |
-| Forfatter | 56 | 30 |
+| Forfatter | 57 | 30 |
 
 ## Platformen først
 
@@ -88,7 +88,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **B3 Tryk, vejr og differentiale** (8) | Vejret i dag, Måle vejret, Tryk, Hvorfor det blæser, Snekke, kegle og tandstang, Differentialet, Hydraulik, Lufttryk og fronter | A1, A3, A5, A6 |
 | **B4 Kemiens sprog og batterier** (10) | Grundstoffer, Det periodiske system, Ioner, Kemiens alfabet, Salte, Reaktionsskemaer, Forbrænding, Rust og redox, Batteri, Elektrolyse | A4, A6, A7 |
 | **B5 Celler og gener** (8) | Se det meget små, Cellen, Celledeling, DNA, Immunforsvaret, Gener, Kønsceller, Mutationer | A8, A9 |
-| **B6 Sanser, følelser og hukommelse** (12) | Følelsernes navne, Hvad ved de andre? °, Følelser i kroppen, Hvor meget kan jeg huske?, Sanserne, De fem smage °, Hvordan øver man bedst?, Når følelsen er for stor, Synsbedrag, Opmærksomhed, Sanser, vi ikke har, Hvorfor gør dyr sådan? | A8, A9 |
+| **B6 Sanser, følelser og hukommelse** (0) | ~~Følelsernes navne~~, ~~Hvad ved de andre?~~, ~~Følelser i kroppen~~, ~~Hvor meget kan jeg huske?~~, ~~Sanserne~~, ~~De fem smage~~, ~~Hvordan øver man bedst?~~, ~~Når følelsen er for stor~~, ~~Synsbedrag~~, ~~Opmærksomhed~~, ~~Sanser, vi ikke har~~, ~~Hvorfor gør dyr sådan?~~ | A8, A9 |
 | **B7 Løkker, koder, køkken og værksted** (9) | Sikkert værksted °, Skære sikkert °, Stærkt papir °, Følge en opskrift °, Mærke materialer °, Flette og knytte °, Gentagelser, Hemmelige koder, Variable i kode | A4, A7, A10 |
 | **B8 Forstå en historie** (14) | Lytte efter, Sige hvorfor, Genfortælle, Påstand og belæg, Hvad føler personen?, Regne ud, hvad der ikke bliver sagt, Virkelig eller opdigtet °, Hvad vil personen?, Historiens problem, Læse med forståelse, Historiens form, Hvem fortæller?, Læse mellem linjerne, Synsvinkel | A11, A12 |
 | **B9 Bolde, balance og vand** (12) | Balancere, Flyde eller synke, Kaste og gribe, Løbe, hoppe og lande, Rulle, klatre og hænge °, Tryg i vand, Drible, Sparke og ramme, Svømme, Aflevere i fart, Finde det frie rum, Taktik | A3 |
@@ -111,7 +111,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Fag | På kortet | Har modul | Mangler til 1.0 | Venter |
 |---|---|---|---|---|
 | Billedkunst | 32 | 6 | 0 | 26 |
-| Biologi | 92 | 20 | 14 | 58 |
+| Biologi | 92 | 23 | 11 | 58 |
 | Dansk | 120 | 19 | 37 | 64 |
 | Engelsk | 47 | 0 | 11 | 36 |
 | Filosofi | 36 | 0 | 5 | 31 |
@@ -119,11 +119,11 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Fysik | 129 | 43 | 5 | 81 |
 | Geografi | 72 | 0 | 11 | 61 |
 | Historie | 73 | 0 | 4 | 69 |
-| Hjernen og sindet | 27 | 0 | 8 | 19 |
+| Hjernen og sindet | 27 | 8 | 0 | 19 |
 | Håndværk og design | 30 | 0 | 4 | 26 |
 | Idræt | 35 | 1 | 12 | 22 |
 | Kemi | 58 | 15 | 10 | 33 |
-| Madkundskab | 29 | 1 | 3 | 25 |
+| Madkundskab | 29 | 2 | 2 | 25 |
 | Matematik | 184 | 77 | 13 | 94 |
 | Musik | 35 | 4 | 1 | 30 |
 | Religion | 33 | 0 | 5 | 28 |
@@ -140,9 +140,8 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Biologi
 
-- *Se og sortere:* **Sanserne**
-- *Organismer:* Madens vej gennem kroppen, Søvn og hvile, Hvad planter har brug for, Hvilken art er det?, **Sanser, vi ikke har**, Svampe, orme og andre oprydere, Læse spor
-- *Samspil:* **Se det meget små**, Have det godt, Fossiler, Grænser og samtykke, Livsbetingelser, Nerver og hjerne, Fødenet, Hvad kroppen bruger mad til, Arter, der hjælper hinanden, Dinosaurer, **Hvorfor gør dyr sådan?**, Livet i dybhavet, Livets familie, Pubertet, Undersøge et stykke natur, Økosystemer, Superorganismer
+- *Organismer:* Madens vej gennem kroppen, Søvn og hvile, Hvad planter har brug for, Hvilken art er det?, Svampe, orme og andre oprydere, Læse spor
+- *Samspil:* **Se det meget små**, Have det godt, Fossiler, Grænser og samtykke, Livsbetingelser, Nerver og hjerne, Fødenet, Hvad kroppen bruger mad til, Arter, der hjælper hinanden, Dinosaurer, Livet i dybhavet, Livets familie, Pubertet, Undersøge et stykke natur, Økosystemer, Superorganismer
 - *Celler og stofskifte:* **Cellen**, Øret, Hjernens dele, Nikotin, alkohol og hjernen, Plante-, dyre- og bakterieceller, Fra celle til krop, Fra ulv til hund, Fra æg til barn, Hormoner, **Immunforsvaret**, Tekniske idéer fra naturen, Biodiversitet, Fotosyntese, Hvorfor har påfuglen en hale?, Prævention og sygdomme, Respiration, Øjet, Gæring
 - *Arv og udvikling:* **Celledeling**, Livets historie, **DNA**, Bestande, der vokser og falder, De store udryddelser, **Gener**, Kroppen i balance, Nye arter, Vacciner, Energi gennem naturen, **Kønsceller**, Landbrug og natur, **Mutationer**, Stoffer går i ring, **Krydsningsskemaer**, Livsstil og levevilkår, Når sygdom breder sig
 - *Liv i forandring:* Hvordan begyndte livet?, Læse et helt genom, Menneskets udvikling, Fra gen til protein, Når arter forsvinder, Hvem bestemmer over naturen?, Kræft, Ændre gener, **Evolution med gener**, Levende fabrikker, Må vi?, **Resistente bakterier**
@@ -211,8 +210,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Hjernen og sindet
 
-- *Mærke efter:* **Følelsernes navne**, **Hvad ved de andre?**, **Følelser i kroppen**, **Hvor meget kan jeg huske?**, **Synsbedrag**
-- *Tricks og vaner:* Huskepaladset, **Hvordan øver man bedst?**, Løse en uenighed, **Når følelsen er for stor**, **Opmærksomhed**, Vaner
+- *Tricks og vaner:* Huskepaladset, Løse en uenighed, Vaner
 - *Sådan virker sindet:* Hvorfor drømmer vi?, Frygt og mod, Kort og lang hukommelse, Når alle andre gør det, Når det skal være perfekt, Test dig selv, Hjernens genveje, Hvad vil det sige at være klog?
 - *Undersøge sindet:* Hvorfor adlyder mennesker?, Hvorfor gider jeg?, Et forsøg med mennesker, Født sådan eller blevet sådan?, Hjernen ændrer sig, Hvad er bevidsthed?, Vi ser det, vi tror på, Reklamens tricks
 
@@ -242,7 +240,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Madkundskab
 
-- *I køkkenet:* **Skære sikkert**, **Følge en opskrift**, **De fem smage**
+- *I køkkenet:* **Skære sikkert**, **Følge en opskrift**
 - *Grundteknikker:* Fra jord til bord, Måle og veje i køkkenet, Smage til, Bage, Koge
 - *Teknik og forståelse:* Mad til fest, Næsen smager med, Hvad får dejen til at hæve?, Hvorfor bliver mad dårlig?, Kostrådene, Opskrift til mange, Jævne, Stege og brune
 - *Undersøge:* Verdens køkkener, Brug resterne, Mad og klima, Få olie og vand til at blive venner, Læse en vare, Hvorfor smager skorpen bedst?, Mad, der lever, Når ægget stivner
