@@ -1,0 +1,200 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit:
+# - Et script tegner figurerne ud fra tallene og tæller, hvilke tyngdepunkter der ligger over støtten.
+# - Rækkefølgen i balancere-svaerhed følger af, at hver linje lægger én ting til den før.
+# - Hvilken vej man læner sig med noget tungt, følger af Balance: det fælles tyngdepunkt skal være over fødderne.
+# - Et trin uden kilde siger noget, man selv kan se, prøve eller tænke sig til.
+
+f:modul-balancere a f:Module ;
+  f:teaches f:balancere ;
+  f:question "Hvorfor er det så svært at stå på ét ben med lukkede øjne?"@da ;
+  f:steps (
+    [ f:figure "standing-one-foot" ;
+      f:text "Stil dig på ét ben. {a:Dit tyngdepunkt} skal være over det, du står på. Med to ben er der {b:god plads}, for alt mellem fødderne tæller med. Med ét ben er der kun den ene fod."@da ]
+    [ f:figure "standing-sway" ;
+      f:text "Prøv at stå helt stille. Det kan ingen. Hjertet slår, brystet løfter sig, og {a:kroppen svajer} lidt om anklen. At holde balancen er altså ikke at stå stille. Det er at rette små fejl, før de bliver store."@da ;
+      f:sources (
+        [ f:claim "Kroppen svajer lidt om anklen, også når man står roligt."@da ; f:title "Standing, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Standing> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Små skub udefra og inde fra kroppen, som vejrtrækning, får den til at svaje."@da ; f:title "Balance (ability), Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Balance_(ability)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "standing-foot-press" ;
+      f:text "Hvordan retter en fod en hel krop op? Er du ved at vippe mod venstre, trykker du hårdt med venstre kant af foden. {b:Gulvet skubber} igen lige dér. Så vipper du tilbage."@da ]
+    [ f:figure "standing-foot-press" ;
+      f:text "Derfor vrikker foden hele tiden, når du står på ét ben. Det virker kun, så længe {a:tyngdepunktet} er over foden. Er det kommet udenfor, er der ikke mere kant at trykke med. Så skal der noget andet til."@da ]
+    [ f:figure "standing-arms-swing" ;
+      f:text "Så kommer armene. Er du ved at vælte mod højre, svinger du {a:armene} rundt samme vej. Højre arm går ned, og venstre arm går op. Når du skubber armene den ene vej rundt, skubber de {b:kroppen} den anden vej. Det sker, før du når at tænke over det."@da ]
+    [ f:figure "standing-three-senses" ;
+      f:text "Men hvordan opdager {a:hjernen}, at du er ved at vippe? Den spørger tre steder. Øjnene ser det. Øret mærker det. Fødder, led og muskler føler det."@da ;
+      f:sources (
+        [ f:claim "Balancen bygger på synet, på balanceorganet i øret og på sansen for led og muskler."@da ; f:title "Ligevægtssans, Lex" ; f:url <https://lex.dk/ligev%C3%A6gtssans> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "ear-canals" ;
+      f:text "Øret? Ja, dybt inde bag det, du hører med, ligger tre små buede rør med {b:væske}. Drejer du hovedet, bliver væsken lidt bagefter. Den bøjer {a:nogle fine hår}, og hårene sender besked. Du kan se det samme med en skål vand, du drejer hurtigt."@da ;
+      f:sources (
+        [ f:claim "I ørets buegange bliver små hår bøjet, når væsken strømmer, fordi hovedet drejer."@da ; f:title "Øre, sanseorgan, Lex" ; f:url <https://lex.dk/%C3%B8re_-_sanseorgan> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "ear-canals" ;
+      f:text "Hvorfor er der tre rør? De ligger på tre leder. Ét mærker, når du ryster på hovedet. To andre mærker, når du nikker eller lægger det på skulderen. Sammen dækker de alle veje, hovedet kan dreje."@da ;
+      f:sources (
+        [ f:claim "Der er tre buegange i hvert øre, og de står omtrent vinkelret på hinanden."@da ; f:title "Vestibular system, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Vestibular_system> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "ear-canals" ;
+      f:text "Drej rundt mange gange, og stop. {b:Væsken} er nu kommet i gang og fortsætter lidt endnu. Hårene siger, at du drejer den anden vej. Øjnene siger, at du står stille. Derfor vakler du, til væsken er faldet til ro."@da ;
+      f:sources (
+        [ f:claim "Hurtig rotation kan gøre alle svimle."@da ; f:title "Svimmelhed, Lex" ; f:url <https://lex.dk/svimmelhed> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "ear-canals" ;
+      f:text "Men hvorfor ser det ud, som om rummet drejer? Når hovedet drejer, sender øret besked til øjnene. De ruller den modsatte vej, så billedet står stille. Nu drejer hovedet ikke mere, men øret siger det stadig. Øjnene ruller altså videre, og rummet glider forbi."@da ;
+      f:sources (
+        [ f:claim "Når hovedet drejer, bliver øjnene drejet den modsatte vej, så billedet står stille."@da ; f:title "Vestibulo-ocular reflex, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Vestibulo-ocular_reflex> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Stopper man brat efter en rotation, strømmer væsken i øret videre, og øjnene laver rytmiske bevægelser."@da ; f:title "Nystagmus, Lex" ; f:url <https://lex.dk/nystagmus> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "ear-crystals" ;
+      f:text "Ved siden af rørene ligger {a:små krystaller} på {b:fine hår}. De er tunge. Lægger du hovedet på skrå, trækker Jorden krystallerne til siden, og hårene bøjer. Så ved hjernen, hvad der er ned."@da ;
+      f:sources (
+        [ f:claim "I øret tynges små hår af kalkkrystaller, så de viser, hvordan hovedet står i forhold til lodlinjen."@da ; f:title "Øre, sanseorgan, Lex" ; f:url <https://lex.dk/%C3%B8re_-_sanseorgan> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "standing-three-senses" ;
+      f:text "Den tredje sans sidder i hele kroppen. Luk øjnene, og sæt en finger på næsen. Du rammer, selv om du ikke kan se hånden. I muskler og led sidder der følere, som mærker, når noget bliver strakt."@da ;
+      f:sources (
+        [ f:claim "Følere i led, sener og muskler fortæller hjernen, hvordan arme og ben står, uden at man ser det."@da ; f:title "Stillingssans, Lex" ; f:url <https://lex.dk/stillingssans> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "standing-look-point" ;
+      f:text "Her er tricket. Find {a:et punkt} på væggen, og bliv ved med at se på det. Det gør det lettere at stå på ét ben. Forskere har målt det. Folk svajede mindre, når de så på noget, der stod stille."@da ;
+      f:sources (
+        [ f:claim "Stående personer svajede mindre, når de så på et fast punkt mod en fast baggrund."@da ; f:title "Eye Movements Affect Postural Control in Young and Older Females" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC5025428/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "standing-look-shift" ;
+      f:text "Hvorfor hjælper {a:punktet}? Svajer du til højre, ser punktet ud til at rykke til venstre. Det ser hjernen med det samme, også når du kun rykker dig en lille smule. Så kan den rette fejlen, mens den er lille."@da ]
+    [ f:figure "standing-look-shift" ;
+      f:text "Følger du en fugl med øjnene, er det omvendt. Nu bevæger {a:det, du ser på}, sig også. Hjernen kan ikke let vide, om det er dig eller fuglen. I forsøget svajede folk mere, når de fulgte noget med blikket."@da ;
+      f:sources (
+        [ f:claim "Personerne svajede mere, når øjnene fulgte noget i bevægelse."@da ; f:title "Eye Movements Affect Postural Control in Young and Older Females" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC5025428/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "standing-two-trains" ;
+      f:text "Sansene kan også være uenige. Du sidder i {a:et tog}, der holder stille. {b:Toget ved siden af} begynder at køre. Så føles det, som om du selv kører baglæns. Hjernen gætter på, at verden står stille, for det gør den næsten altid."@da ;
+      f:sources (
+        [ f:claim "Når toget ved siden af kører, kan man føle, at det er ens eget tog, der kører den anden vej."@da ; f:title "Illusions of self-motion, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Illusions_of_self-motion> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "bicycle-steer-under" ;
+      f:text "På en cykel holder du balancen på en anden måde. {b:Du} vipper mod venstre, og så drejer du styret lidt mod venstre. {a:Hjulene kører ind under dig}, og du er rettet op. Står cyklen stille, kan hjulene ikke køre ind under dig. Derfor er det sværest at cykle langsomt."@da ;
+      f:sources (
+        [ f:claim "En cykel bliver oprejst, når den styres, så hjulene er under tyngdepunktet. Ved lav fart skal der drejes mere på styret."@da ; f:title "Bicycle and motorcycle dynamics, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Bicycle_and_motorcycle_dynamics> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "flamingo-one-leg" ;
+      f:text "{a:Flamingoen} kan stå længe på ét ben. Forskere har fundet ud af, at benet kan bære den næsten uden muskler. Selv en død flamingo kan stilles på ét ben. Hvorfor den gør det, er man ikke enige om. Måske holder den på varmen, og måske sparer den kræfter."@da ;
+      f:sources (
+        [ f:claim "Døde flamingoer kunne stå på ét ben uden muskelkraft. Hvorfor flamingoer gør det, er ikke helt forstået."@da ; f:title "Flamingo, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Flamingo> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "standing-three-senses" ;
+      f:text "Så er svaret klart. Lukker du øjnene, mister {a:hjernen} den ene af sine tre kilder. De to andre klarer det alene, men fejlene når at blive større. Med ét ben er der kun lidt plads til fejl. Prøv, og tæl, hvor længe du kan stå."@da ;
+      f:sources (
+        [ f:claim "Synet, balanceorganet og ledsansen arbejder sammen om balancen. Mangler en af dem, bliver den dårligere."@da ; f:title "Vestibulospinale reflekser, Lex" ; f:url <https://lex.dk/vestibulospinale_reflekser> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "standing-three-senses" ;
+      f:text "Er de tre kilder lige gode? Nej, ikke når du står stille. Forskere har målt, hvor lille et svaj hver af dem kan mærke. Øjnene og anklerne mærker selv et meget lille svaj. Øret mærker først et svaj, der er cirka ti gange så stort."@da ;
+      f:sources (
+        [ f:claim "Synet og følesansen i anklerne mærker det svaj, man har, når man står roligt. Øret kræver bevægelser, der er cirka ti gange større."@da ; f:title "Proprioceptive, visual and vestibular thresholds for the perception of sway during standing in humans" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC1155655/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "standing-foot-press" ;
+      f:text "Bliver du bedre af at øve dig? Ja. Hver gang du er ved at vælte, prøver hjernen en rettelse. Den gemmer dem, der virker. Efter mange forsøg kommer rettelsen af sig selv, og så er fejlen stadig lille."@da ;
+      f:sources (
+        [ f:claim "Lillehjernen er med, når man lærer bevægelser. Til sidst kan de foregå næsten uden den tænkende del af hjernen."@da ; f:title "Hjernen, Lex" ; f:url <https://lex.dk/hjernen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Når man gentager en bevægelse mange gange, bliver den mere automatisk."@da ; f:title "Motor learning, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Motor_learning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:balancere-hjaelp
+    f:balancere-linealen
+    f:balancere-hvilken-kant
+    f:balancere-to-foedder
+    f:balancere-svaerhed
+    f:balancere-snurre
+    f:balancere-otte-figurer
+    f:balancere-tunge-ting
+    f:balancere-cyklen
+  ) .
+
+f:balancere-hjaelp a f:SortTask ; f:exercises f:balancere ;
+  f:prompt "Du står på ét ben. Hvad gør det lettere, og hvad gør det sværere?"@da ;
+  f:groups (
+    [ f:label "Lettere"@da ; f:cards ( f:balancere-punkt f:balancere-arme f:balancere-vaeg ) ]
+    [ f:label "Sværere"@da ; f:cards ( f:balancere-flue f:balancere-lukke f:balancere-pude ) ]
+  ) ;
+  f:hint "Får hjernen mere at vide, eller får den mindre? Er der noget fast at trykke imod?"@da ;
+  f:because "Et fast punkt og en væg fortæller hjernen, når du svajer. Armene er klar til at svinge. En flue, lukkede øjne og en blød pude gør beskederne dårligere."@da .
+
+f:balancere-linealen a f:NumberTask ; f:exercises f:balancere ;
+  f:figure "standing-task-ruler" ;
+  f:prompt "Foden dækker linealen fra 3 til 8. Tyngdepunktet er over 11. Hvor mange streger skal det mindst flyttes for at nå foden?"@da ;
+  f:answer 3 ;
+  f:hint "Find fodens nærmeste kant. Tæl stregerne derfra og hen til den stiplede linje."@da ;
+  f:because "Kanten er ved 8. Der er 3 streger fra 11 til 8."@da .
+
+f:balancere-hvilken-kant a f:SortTask ; f:exercises f:balancere ;
+  f:prompt "Her er fire personer på ét ben, set bagfra. Med hvilken kant af foden skal de trykke hårdest for at rette sig op?"@da ;
+  f:groups (
+    [ f:label "Venstre kant"@da ; f:cards ( f:balancere-v1 f:balancere-v2 ) ]
+    [ f:label "Højre kant"@da ; f:cards ( f:balancere-h1 f:balancere-h2 ) ]
+  ) ;
+  f:hint "Gulvet skubber op, hvor du trykker. På hvilken side skal du have et skub?"@da ;
+  f:because "Man trykker på den side, man er ved at vælte til. Dér skubber gulvet igen, og så vipper kroppen tilbage."@da .
+
+f:balancere-to-foedder a f:NumberTask ; f:exercises f:balancere ;
+  f:figure "standing-task-two-feet" ;
+  f:prompt "De 11 prikker viser steder, hvor en krops tyngdepunkt kan være. Over hvor mange af stederne bliver kroppen stående?"@da ;
+  f:answer 7 ;
+  f:hint "Hvor langt ude er den yderste kant på hver fod? Husk, hvad der gælder mellem fødderne."@da ;
+  f:because "Alt fra den ene yderkant til den anden tæller med, også luften imellem. Det er 7 prikker."@da .
+
+f:balancere-svaerhed a f:OrderTask ; f:exercises f:balancere ;
+  f:prompt "Læg de fire måder at stå på i rækkefølge. Den letteste kommer først."@da ;
+  f:order ( "to ben på gulvet, åbne øjne"@da "ét ben på gulvet, åbne øjne"@da "ét ben på gulvet, lukkede øjne"@da "ét ben på en pude, lukkede øjne"@da ) ;
+  f:hint "Begynd med den, hvor der er mest plads til tyngdepunktet. Hver ny måde tager én ting mere fra dig."@da ;
+  f:because "Først bliver pladsen mindre. Så forsvinder synet. Til sidst gør puden det sværere for foden at mærke gulvet."@da .
+
+f:balancere-snurre a f:OrderTask ; f:exercises f:balancere ;
+  f:prompt "Hvad sker der inde i øret, når du snurrer? Læg det i rækkefølge."@da ;
+  f:order ( "du begynder at snurre"@da "væsken i rørene kommer med rundt"@da "du stopper"@da "væsken løber videre lidt endnu"@da "rummet holder op med at dreje"@da ) ;
+  f:hint "Kan væsken komme i gang eller stoppe på samme tid som dig?"@da ;
+  f:because "Væsken er altid lidt bagefter. Først når den er i ro, passer øret og øjnene sammen igen."@da .
+
+f:balancere-otte-figurer a f:NumberTask ; f:exercises f:balancere ;
+  f:figure "standing-task-shapes" ;
+  f:prompt "De otte figurer bliver holdt fast. Prikken er tyngdepunktet. Hvor mange bliver stående, når man slipper dem?"@da ;
+  f:answer 4 ;
+  f:hint "Følg den stiplede linje ned. Rammer den inden for figurens fod?"@da ;
+  f:because "Hos 4 af dem rammer linjen inden for det, figuren står på. De andre vælter."@da .
+
+f:balancere-tunge-ting a f:SortTask ; f:exercises f:balancere ;
+  f:prompt "Du bærer noget tungt og vil blive stående. Hvilken vej læner din krop sig? Personerne med spand og kuffert er set bagfra."@da ;
+  f:groups (
+    [ f:label "Til venstre"@da ; f:cards ( f:balancere-spand ) ]
+    [ f:label "Til højre"@da ; f:cards ( f:balancere-kuffert ) ]
+    [ f:label "Bagud"@da ; f:cards ( f:balancere-kasse f:balancere-mave ) ]
+  ) ;
+  f:hint "Du og det tunge har ét tyngdepunkt sammen. Hvilken vej flytter det sig, når du tager det tunge på?"@da ;
+  f:because "Det tunge trækker det fælles tyngdepunkt over mod sig. Kroppen læner sig den modsatte vej, så tyngdepunktet stadig er over fødderne."@da .
+
+f:balancere-cyklen a f:OrderTask ; f:exercises f:balancere ;
+  f:prompt "Du cykler og er ved at vippe mod venstre. Læg det, der sker, i rækkefølge."@da ;
+  f:order ( "cyklen vipper mod venstre"@da "øret og øjnene opdager det"@da "du drejer styret lidt mod venstre"@da "hjulene kører ind under dig"@da "cyklen står lige igen"@da ) ;
+  f:hint "Hjernen kan ikke rette noget, før den ved det. Hvad skal hjulene hen under?"@da ;
+  f:because "At holde balancen er en ring: mærke en fejl, rette den, og så mærke igen. På ét ben retter foden. På cyklen retter styret."@da .
+
+f:balancere-punkt a f:Card ; f:label "kigge på et punkt"@da ; f:figure "standing-card-point" ; f:source <https://en.wikipedia.org/wiki/Balance_(ability)> .
+f:balancere-arme a f:Card ; f:label "strække armene ud"@da ; f:figure "standing-card-arms" ; f:source <https://en.wikipedia.org/wiki/Balance_(ability)> .
+f:balancere-vaeg a f:Card ; f:label "røre en væg med en finger"@da ; f:figure "standing-card-wall" ; f:source <https://en.wikipedia.org/wiki/Balance_(ability)> .
+f:balancere-flue a f:Card ; f:label "følge en flue med øjnene"@da ; f:figure "standing-card-fly" ; f:source <https://en.wikipedia.org/wiki/Balance_(ability)> .
+f:balancere-lukke a f:Card ; f:label "lukke øjnene"@da ; f:figure "standing-card-shut" ; f:source <https://en.wikipedia.org/wiki/Balance_(ability)> .
+f:balancere-pude a f:Card ; f:label "stå på en blød pude"@da ; f:figure "standing-card-pillow" ; f:source <https://en.wikipedia.org/wiki/Balance_(ability)> .
+f:balancere-v1 a f:Card ; f:label "person A"@da ; f:figure "standing-card-lean-left" ; f:source <https://en.wikipedia.org/wiki/Balance_(ability)> .
+f:balancere-v2 a f:Card ; f:label "person C"@da ; f:figure "standing-card-lean-left-2" ; f:source <https://en.wikipedia.org/wiki/Balance_(ability)> .
+f:balancere-h1 a f:Card ; f:label "person B"@da ; f:figure "standing-card-lean-right" ; f:source <https://en.wikipedia.org/wiki/Balance_(ability)> .
+f:balancere-h2 a f:Card ; f:label "person D"@da ; f:figure "standing-card-lean-right-2" ; f:source <https://en.wikipedia.org/wiki/Balance_(ability)> .
+f:balancere-spand a f:Card ; f:label "spand i højre hånd"@da ; f:figure "standing-card-bucket-right" ; f:source <https://en.wikipedia.org/wiki/Balance_(ability)> .
+f:balancere-kuffert a f:Card ; f:label "kuffert i venstre hånd"@da ; f:figure "standing-card-suitcase-left" ; f:source <https://en.wikipedia.org/wiki/Balance_(ability)> .
+f:balancere-kasse a f:Card ; f:label "tung kasse i favnen"@da ; f:figure "standing-card-box-front" ; f:source <https://en.wikipedia.org/wiki/Balance_(ability)> .
+f:balancere-mave a f:Card ; f:label "stor gravid mave"@da ; f:figure "standing-card-belly" ; f:source <https://en.wikipedia.org/wiki/Balance_(ability)> .
