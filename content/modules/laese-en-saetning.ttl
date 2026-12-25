@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: tegningerne er lavet ud fra sætningerne og set igennem én for én af Claude. I hver
 # opgave passer hver tegning kun til én af de fem sætninger, og den femte passer ikke til nogen af dem.
@@ -6,8 +7,6 @@
 # Sætningerne i brikkerne må ikke læses højt, for så er opgaven løst.
 #
 # Hver sætning er holdt op mod de fire tegninger i opgaven og passer til netop én. Sætningen, der er for meget, passer til ingen.
-
-# Ingen kilder: sætningerne er vores egne, og svarene følger af det, der står i dem.
 
 f:modul-laese-en-saetning a f:Module ;
   f:teaches f:laese-en-saetning ;
@@ -18,7 +17,10 @@ f:modul-laese-en-saetning a f:Module ;
     [ f:figure "same-words-two-pictures" ;
       f:text "En {a:gris} er på en {b:bil}. En {b:bil} er på en {a:gris}. Det er de samme ord, men to helt forskellige historier."@da ]
     [ f:figure "sentence-parts" ;
-      f:text "De fleste danske sætninger er bygget ens. Først kommer {a:den, der gør noget}. Så kommer det, der bliver gjort. Til sidst kommer {b:den, det går ud over}. Byt katten og musen om, så er det musen, der jager."@da ]
+      f:text "Mange danske sætninger er bygget ens. Først kommer {a:den, der gør noget}. Så kommer det, der bliver gjort. Til sidst kommer {b:den, det går ud over}. Byt katten og musen om, så er det musen, der jager."@da ;
+      f:sources (
+        [ f:claim "Ordene i en dansk sætning har en ret fast rækkefølge."@da ; f:title "Sætningsskema" ; f:url <https://lex.dk/sætningsskema> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "sentence-question" ;
       f:text "Flyt et enkelt ord, så bliver det til et {b:spørgsmål}. Musen er på koen. Er musen på koen? Tegnet til sidst hjælper dig. Så ved du, hvordan stemmen skal lyde."@da ]
     [ f:figure "picture-in-the-head" ;
