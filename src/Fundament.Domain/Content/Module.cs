@@ -5,6 +5,9 @@ public sealed record ExplanationStep(string? Figure, string Text)
 {
     /// <summary>A mirror to try out, in place of a figure. What the child does on one side happens on the other.</summary>
     public MirrorBoard? Mirror { get; init; }
+
+    /// <summary>A kaleidoscope to try out, in place of a figure: the degrees between its two mirrors.</summary>
+    public int? KaleidoscopeAngle { get; init; }
 }
 
 /// <summary>What teaches a concept. Its tasks are either written one by one or made from templates.</summary>

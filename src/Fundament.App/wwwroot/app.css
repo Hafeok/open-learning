@@ -260,18 +260,66 @@ input.f-answer{width:320px;text-align:center;color:var(--ink)}
 .f-screen main.is-single:has(.f-pad)>.f-stack>.f-read p{max-width:none}
 @media(max-height:820px){.f-screen main.is-single:has(.f-pad)>.f-stack{gap:10px}}
 
-/* Mirror: two halves of cells. The mirror stands between them, or lies under the upper one. */
-.app-mirror{--cell:64px;display:flex;align-items:stretch;justify-self:center;gap:6px;user-select:none}
+/* Mirror: two halves of glass tiles on a dark board. The mirror stands between them, or lies under the upper one. */
+.app-mirror{--cell:64px;--gap:4px;--night:#170d26;display:flex;align-items:stretch;justify-self:center;gap:6px;padding:18px;border-radius:var(--radius-soft);background:radial-gradient(circle at 50% 45%,#46305f,var(--night) 78%);box-shadow:0 14px 34px #241a2e59;user-select:none}
 .app-mirror.is-lying{flex-direction:column}
-.app-half{display:grid;grid-template-columns:repeat(var(--cols),var(--cell));gap:4px}
-.app-glass{border-radius:var(--radius-block);background:var(--ink)}
-.is-upright>.app-glass{width:12px;margin-block:-12px}
-.is-lying>.app-glass{height:12px;margin-inline:-12px}
-.app-pixel{display:block;width:var(--cell);height:var(--cell);padding:0;border:3px solid var(--ground);border-radius:var(--radius-block);background:var(--surface)}
-button.app-pixel{border-color:var(--ink-soft);cursor:pointer;touch-action:manipulation}
-.is-figure>.app-pixel.is-on{background:var(--part-a);border-color:var(--part-a)}
-.is-image>.app-pixel.is-on{background:var(--part-b);border-color:var(--part-b)}
-@media(max-height:820px){.is-lying{--cell:58px}}
+.app-half{display:grid;grid-template-columns:repeat(var(--cols),var(--cell));gap:var(--gap)}
+.is-figure{--lit:#ffc38a;--full:#ff7a1f;--deep:#b84700}
+.is-image{--lit:#a5fff4;--full:#1ccfc9;--deep:#00777d}
+.app-glass{position:relative;overflow:hidden;border-radius:var(--radius-round);background:linear-gradient(100deg,#8fa3bb,#f7fbff 38%,#c3d2e4 55%,#fff 70%,#8597b0);box-shadow:0 0 18px #bfe0ffb3}
+.is-upright>.app-glass{width:12px;margin-block:-8px}
+.is-lying>.app-glass{height:12px;margin-inline:-8px}
+.app-pixel{display:block;width:var(--cell);height:var(--cell);padding:0;border:2px solid #ffffff1f;border-radius:10px;background:#ffffff0d}
+button.app-pixel{border-color:#a99bc0;cursor:pointer;touch-action:manipulation}
+button.app-pixel:not(:disabled):hover{background:#ffffff26}
+.app-pixel>i{display:none;position:relative;width:calc(100% + 4px);height:calc(100% + 4px);margin:-2px;border-radius:10px;pointer-events:none;
+  background:linear-gradient(135deg,#ffffffb8,#fff0 34%),radial-gradient(circle at 35% 30%,var(--lit),var(--full) 48%,var(--deep));
+  box-shadow:inset 0 0 0 2px #ffffff59,inset -4px -5px 9px #0000004d,0 0 16px color-mix(in srgb,var(--full) 60%,transparent)}
+.app-pixel.is-on>i{display:block}
+@media(max-height:820px){.is-lying{--cell:56px;padding:12px 18px}}
+
+/* A tile is folded over the mirror like paper: it turns round the middle of the glass, and lands on its partner's place. */
+.app-pixel{--reach:calc(var(--away)*(var(--cell) + var(--gap)) + 14px)}
+.is-upright>.is-after i{transform-origin:calc(-1*var(--reach)) 50%;--from:rotateY(-180deg)}
+.is-upright>.is-before i{transform-origin:calc(100% + var(--reach)) 50%;--from:rotateY(180deg)}
+.is-lying>.is-after i{transform-origin:50% calc(-1*var(--reach));--from:rotateX(180deg)}
+.is-lying>.is-before i{transform-origin:50% calc(100% + var(--reach));--from:rotateX(-180deg)}
+@media(prefers-reduced-motion:no-preference){
+  .app-pixel.is-following>i{z-index:1;animation:app-fold .55s cubic-bezier(.35,0,.25,1) both}
+  .is-solved>.is-image .is-on>i{z-index:1;animation:app-fold 1s calc(.15s + var(--away)*.12s) cubic-bezier(.35,0,.25,1) both}
+  .app-glass::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#fff0 30%,#fff 50%,#fff0 70%);animation:app-gleam 5s ease-in-out infinite}
+  .is-lying>.app-glass::after{animation-name:app-gleam-lying}
+}
+@keyframes app-fold{from{transform:perspective(1100px) var(--from)}to{transform:perspective(1100px) rotateY(0) rotateX(0)}}
+@keyframes app-gleam{0%,55%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+@keyframes app-gleam-lying{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* The kaleidoscope. The room is dark, so the glass shines. */
+.app-kaleidoscope{--target:60px;display:flex;flex-direction:column;width:100%;height:clamp(420px,calc(var(--screen) - 290px),760px);border-radius:var(--radius-soft);overflow:hidden;background:#0d0716;color:#fff}
+@container(max-width:900px){.app-kaleidoscope{height:clamp(420px,calc(var(--screen) - 640px),760px)}}
+.app-kaleidoscope>canvas{flex:1;min-height:0;width:100%;display:block;cursor:crosshair;touch-action:none}
+.app-kaleidoscope>p{margin:auto;padding:var(--space-3)}
+.app-kaleidoscope-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-1) var(--space-3);padding:12px;background:#1a1029}
+.app-kaleidoscope-bar .f-row{flex-wrap:nowrap;gap:var(--space-1)}
+.app-kaleidoscope-bar .f-btn{border-color:#a99bc0;background:#2c1d42;color:#fff}
+.app-kaleidoscope-bar .f-btn svg{width:36px;height:36px}
+.app-kaleidoscope-bar .f-btn[aria-pressed=true]{border-color:var(--spoken);background:var(--spoken);color:var(--ink)}
+.app-kaleidoscope-bar .f-btn:disabled{opacity:.4;cursor:default}
+.app-angle{display:flex;align-items:center;gap:var(--space-1);min-width:190px}
+.app-angle svg{width:80px;height:44px;flex:none}
+.app-angle .is-real{fill:#ffb347}
+.app-angle .is-mirror{fill:none;stroke:#e9f1ff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.app-angle>span{display:grid;line-height:1.25}
+.app-angle b{font-size:26px}
+.app-mirrors{height:var(--screen);background:#0d0716;color:#fff}
+.app-mirrors>main{flex:1;min-height:0;display:flex}
+.app-mirrors .app-kaleidoscope{height:auto;border-radius:0;--target:72px}
+@media(max-height:820px){.app-mirrors .app-kaleidoscope{--target:60px}.app-mirrors>.f-top{padding-block:var(--space-1)}}
+@media(min-width:901px){.app-worlds{grid-template-columns:auto auto auto}}
+@media(min-width:901px) and (max-width:1340px){.app-worlds .f-pic.app-parade>*{width:54px;height:54px;font-size:24px}.app-worlds .f-door{padding-inline:var(--space-2)}}
+.app-worlds .f-pic{align-items:center;align-content:center}
+.app-kaleidoscope-door i{display:block;width:72px;height:72px;border-radius:50%;border:3px solid var(--ink);
+  background:radial-gradient(circle,#fff 0 7%,#fff0 8%),repeating-conic-gradient(#ffffff59 0 15deg,#fff0 0 30deg),repeating-radial-gradient(circle,#ff7a1f 0 7px,#c2305c 0 13px,#7a2bd6 0 20px,#1b5fe0 0 27px,#0fb5a8 0 34px)}
 
 /* The elements. A phase is a shape before it is a colour: a full block, liquid at the bottom, loose dots. */
 .app-element{display:grid;place-items:center;width:100%;height:100%;border:2px solid var(--ink);border-radius:var(--radius-block);background:var(--surface);color:var(--ink);font-weight:700}
