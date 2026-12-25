@@ -30,7 +30,8 @@ public sealed class ContentPackage
             .Prepend(m.Question)
             .Concat(m.Tasks.SelectMany(t => new[] { t.Prompt, t.WhenCorrect, t.WhenWrong }))
             .Concat(m.Tasks.OfType<FillSentencesTask>().SelectMany(t => t.Sentences.Select(s => s.Whole)))
-            .Concat(m.Tasks.OfType<EvidenceTask>().Where(t => !t.Passage.ReadAlone).SelectMany(t => t.Passage.Lines)))
+            .Concat(m.Tasks.OfType<EvidenceTask>().Where(t => !t.Passage.ReadAlone).SelectMany(t => t.Passage.Lines))
+            .Concat(m.Tasks.OfType<SentenceTask>().Select(t => t.Whole)))
         .Select(MarkedText.Plain)
         .Distinct();
 
@@ -156,6 +157,9 @@ public sealed class ContentPackage
                 Texts("distractors")),
             "EvidenceTask" => new EvidenceTask(
                 id, concept, prompt, hint, because, ReadPassage(graph.Objects(task, "passage").First()), Texts("evidence")),
+            "MarkWordsTask" => new MarkWordsTask(id, concept, prompt, hint, because, graph.RequiredText(task, "text")),
+            "PunctuateTask" => new PunctuateTask(
+                id, concept, prompt, hint, because, graph.RequiredText(task, "text"), graph.RequiredText(task, "mark")),
             _ => throw new FormatException($"Unknown task type {type}"),
         };
         return read with { Figure = graph.Text(task, "figure") };
