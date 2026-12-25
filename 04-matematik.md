@@ -376,6 +376,7 @@ flowchart BT
   n_ligninger(["Ligninger"]):::ext
   n_negative_tal(["Negative tal"]):::ext
   n_regne_store_tal(["Plus og minus med store tal"]):::ext
+  n_dele_i_bidder(["Dele i bidder"]):::ext
   n_taelle(["Tælle"]):::ext
   n_plane_figurer --> n_rumlige_figurer
   n_taelle --> n_placering
@@ -384,6 +385,7 @@ flowchart BT
   n_omdrejning --> n_vinkler
   n_vinkler --> n_maale_vinkler
   n_regne_store_tal --> n_maale_vinkler
+  n_dele_i_bidder --> n_maale_vinkler
   n_vinkler --> n_linjer
   n_linjer --> n_polygoner
   n_maale_vinkler --> n_polygoner
@@ -429,7 +431,7 @@ flowchart BT
 | 0 | Spejling og symmetri | lave et spejlbillede og finde symmetriakser | - | 3 |
 | 0 | Placering i gitter | finde et felt som B3 | Tælle | 3 |
 | 1 | Vinkler | kende spids, ret og stump vinkel | Plane figurer, Omdrejning (fysik) | 6 |
-| 1 | Måle vinkler | måle og tegne vinkler i grader | Vinkler, Plus og minus med store tal | 6 |
+| 1 | Måle vinkler | måle og tegne vinkler i grader | Vinkler, Plus og minus med store tal, Dele i bidder | 6 |
 | 1 | Parallelle og vinkelrette linjer | genkende og tegne dem | Vinkler | 6 |
 | 1 | Polygoner | sortere trekanter og firkanter efter egenskaber | Parallelle og vinkelrette linjer, Måle vinkler | 6 |
 | 1 | Flytninger | spejle, parallelforskyde og dreje en figur | Spejling og symmetri, Måle vinkler | 6 |
@@ -602,6 +604,7 @@ flowchart BT
     n_chancemodeller["Sandsynlighedsmodeller"]
   end
   n_broeker(["Brøker"]):::ext
+  n_ligevaerdige_broeker(["Forlænge og forkorte"]):::ext
   n_cirkel(["Cirklen"]):::ext
   n_dele(["Dele"]):::ext
   n_dele(["Dele"]):::ext
@@ -649,7 +652,7 @@ flowchart BT
   n_boksplot --> n_kritisk_statistik
   n_cirkeldiagram --> n_kritisk_statistik
   n_chance_forsoeg --> n_udfaldsrum
-  n_broeker --> n_udfaldsrum
+  n_ligevaerdige_broeker --> n_udfaldsrum
   n_gange --> n_kombinatorik
   n_minus --> n_kombinatorik
   n_udfaldsrum --> n_teori_og_forsoeg
@@ -678,7 +681,7 @@ flowchart BT
 | 2 | Grupperede data | inddele data i intervaller og tegne histogram | Hyppighed og frekvens | 9 |
 | 2 | Sumkurver | aflæse kvartiler på en sumkurve | Grupperede data, Koordinatsystemet | 9 |
 | 2 | Stikprøver | vurdere, om en stikprøve er repræsentativ | Egen undersøgelse, Simulere chance | 9 |
-| 2 | Udfald og sandsynlighed | beregne gunstige ud af mulige | Chanceforsøg, Brøker | 9 |
+| 2 | Udfald og sandsynlighed | beregne gunstige ud af mulige | Chanceforsøg, Forlænge og forkorte | 9 |
 | 2 | Tælle kombinationer | bruge tælletræ og gangeprincip | Gange, Minus | 9 |
 | 2 | Teori mod forsøg | sammenligne beregnet og målt sandsynlighed | Udfald og sandsynlighed, Simulere chance | 9 |
 | 4 | Sammenhæng mellem datasæt | tegne punkter og vurdere en tendens | Lineære funktioner, Gennemsnit | 9 |
@@ -762,6 +765,20 @@ flowchart BT
   po[Potenser] --> ds
 ```
 
+Og to, der sætter vinkler, målestok og sandsynlighed sammen:
+
+```mermaid
+flowchart BT
+  mv[Måle vinkler] --> ma([Mål det, du ikke kan nå])
+  ms[Målestoksforhold] --> ma
+  en[Omregne enheder] --> ma
+  fh[Forhold] --> ma
+  sc[Sammensat sandsynlighed] --> ff([Samme fødselsdag])
+  us[Udfald og sandsynlighed] --> ff
+  ko[Tælle kombinationer] --> ff
+  bd[Brøk, decimaltal og procent] --> ff
+```
+
 | Kobling | Nemmere bliver | Eksempel |
 |---|---|---|
 | Smarte veje i gange | svære gangestykker i hovedet | 7 · 99 = 700 − 7 |
@@ -782,6 +799,8 @@ flowchart BT
 | Kryds mulighederne af | at løse gåder uden at få en god idé først | 2 folk giver 4 rækker, og 1 er tilbage |
 | Skæve figurer på tern | areal af figurer uden en eneste lige kant | Ramme 25 − hjørner 12 = 13 tern |
 | Dobbelt så stor | at forudsige, hvad der sker, når noget forstørres | 10 gange så lang, 100 gange så stor flade, 1000 gange så tung |
+| Mål det, du ikke kan nå | at måle det, man ikke kan komme hen til | 40 meter væk og 35 grader op: 5,6 centimeter på en tegning i 1:500 = 28 meter |
+| Samme fødselsdag | at finde en chance uden at skrive alle udfald op | 23 personer: 1 − 0,493 = 50,7 procent |
 
 Alle koncepter i matematik, som har et modul, indgår nu i mindst én kobling. Testen `Maths_with_a_module_is_put_together_with_the_rest` fejler, når et nyt modul ikke gør.
 
@@ -819,6 +838,7 @@ Nyt spor: *Logik og strategi*. Nyt trin øverst: *Beviser og uendelighed*. Mange
 | 2 · Talområder og forhold | Den korteste vej | Broerne i Königsberg, Plus |
 | 2 · Talområder og forhold | Der må være to ens | Dele med rest |
 | 2 · Talområder og forhold | Vælg den nemmeste form | Brøk, decimaltal og procent, Gange og dele med brøker |
+| 2 · Talområder og forhold | Mål det, du ikke kan nå | Måle vinkler, Målestoksforhold |
 | 2 · Talområder og forhold | Pascals trekant | Tælle kombinationer, Talfølger |
 | 3 · Algebra og formler | Hvorfor virker tricket? | Udtryk med variable, Regne med negative tal |
 | 3 · Algebra og formler | Læg 1 til 100 sammen | Formler, Trekanttal og kvadrattal |
@@ -826,6 +846,7 @@ Nyt spor: *Logik og strategi*. Nyt trin øverst: *Beviser og uendelighed*. Mange
 | 4 · Sammenhænge | Fraktaler | Polygoner, Potenser |
 | 5 · Modeller | Andengradsligninger | Parabler, Sætte uden for parentes |
 | 5 · Modeller | Kan spillet betale sig? | Sammensat sandsynlighed, Gennemsnit |
+| 5 · Modeller | Samme fødselsdag | Sammensat sandsynlighed, Brøk, decimaltal og procent |
 | 5 · Modeller | Den fjerde dimension | Koordinatsystemet, Rumlige figurer |
 | 5 · Modeller | Hvor stejl er kurven lige her? | Parabler, Grafer over bevægelse |
 | 6 · Beviser og uendelighed | Et bevis | Og, eller, ikke, Plus |

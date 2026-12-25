@@ -1,0 +1,165 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et særskilt script regner alle mål om til centimeter og ganger eller deler med målestoksforholdet.
+
+f:modul-maalestok a f:Module ;
+  f:teaches f:maalestok ;
+  f:question "Er 1 til 1000 større eller mindre end 1 til 100?"@da ;
+  f:steps (
+    [ f:figure "mapscale-plan" ;
+      f:text "{b:Et hus} er 10 meter langt. På {a:tegningen} er det 10 centimeter. Hver centimeter på papiret er altså 1 meter i virkeligheden, og det er 100 centimeter. Forholdet mellem tegning og virkelighed er 1 til 100. Det hedder et målestoksforhold."@da ]
+    [ f:figure "mapscale-hundred" ;
+      f:text "Man skriver 1:100 og siger 1 til 100. {a:Det første tal} er tegningen, og {b:det andet} er virkeligheden. Alt er blevet 100 gange mindre: vægge, døre og vinduer. Derfor ligner tegningen huset."@da ]
+    [ f:figure "mapscale-nounit" ;
+      f:text "Hvorfor står der ikke centimeter i 1:100? Fordi det gælder for alle enheder. {a:1 centimeter} på papiret er 100 centimeter i virkeligheden, og {b:1 tomme} er 100 tommer. En tomme er cirka 2,6 centimeter. Det kræver kun, at de to tal er i den samme enhed."@da ;
+      f:sources (
+        [ f:claim "En gammel dansk tomme er 2,61545 cm, og en engelsk er 2,54 cm."@da ; f:title "tomme (Lex)" ; f:url <https://lex.dk/tomme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mapscale-up" ;
+      f:text "Fra tegning til virkelighed ganger du. En væg er {a:7 centimeter} på tegningen. 7 gange 100 er {b:700 centimeter}. Skift enhed til sidst: 7 meter."@da ]
+    [ f:figure "mapscale-down" ;
+      f:text "Fra virkelighed til tegning deler du. En væg er {b:4 meter}. Lav den først om til centimeter: 400. Del med 100, så er den {a:4 centimeter} på papiret."@da ]
+    [ f:figure "mapscale-find" ;
+      f:text "Hvad er målestoksforholdet, når {a:3 centimeter} er {b:15 meter}? Ikke 3 til 15, for enhederne er ikke ens. 15 meter er 1500 centimeter. 3 til 1500 er det samme som 1 til 500."@da ]
+    [ f:figure "mapscale-three" ;
+      f:text "Er 1:1000 så større end 1:100? Tallet er større, men tegningen er mindre. Alt er blevet 1000 gange mindre i stedet for 100. En tusindedel er jo også mindre end en hundrededel. Når nogen siger en stor målestok, mener de en stor tegning, altså et lille tal."@da ]
+    [ f:figure "mapscale-fit" ;
+      f:text "Hvordan vælger man? {b:Et skib} er 60 meter, og papiret er 30 centimeter. 6000 delt med 30 er 200, så med 1:200 fylder skibet hele papiret. Vælg for eksempel 1:250. Så er skibet 24 centimeter, og der er plads til en kant."@da ]
+    [ f:figure "mapscale-big" ;
+      f:text "En tegning kan også være større end tingen. En myre er 3 millimeter. {a:Tegningen} er 30 millimeter. Så er forholdet 10 til 1. Er de to lige store, er det 1 til 1."@da ]
+    [ f:figure "mapscale-big" ;
+      f:text "Så vender regnestykket også om. Fra myren til {a:tegningen} ganger du med 10, og fra tegningen til myren deler du. Spørg altid først: Hvilken af de to er størst? Så kan du ikke tage fejl af vejen."@da ]
+    [ f:figure "mapscale-corners" ;
+      f:text "Alle længder bliver mindre, men {b:hjørnerne} gør ikke. Et hjørne er, hvor meget man drejer, og ikke hvor lange væggene er. Var det blevet mindre, ville væggen hælde. Længder skrumper, og former bliver bevaret."@da ]
+    [ f:figure "mapscale-stretch" ;
+      f:text "Det passer kun, når alt skrumper lige meget på begge leder. {a:Det her hus} er halvt så højt og halvt så bredt. {b:Det her} er kun gjort smallere. Så er der ikke ét målestoksforhold, og du kan ikke måle på tegningen."@da ]
+    [ f:figure "mapscale-area" ;
+      f:text "Hvad med arealer? I 1:100 er {b:1 kvadratmeter} blevet til {a:1 kvadratcentimeter}. Det er 10.000 gange mindre, for der skrumper to leder. Så 20 kvadratcentimeter på tegningen er 20 kvadratmeter gulv."@da ]
+    [ f:figure "mapscale-car" ;
+      f:text "Med ting i rummet skrumper tre leder. {b:En bil} vejer 1200 kilo. {a:En model} i 1:10 af præcis de samme materialer fylder 10 gange 10 gange 10 mindre. Den vejer kun 1,2 kilo. Længderne er delt med 10, men vægten er delt med 1000."@da ]
+    [ f:figure "mapscale-bar" ;
+      f:text "Der er en fælde. En tegning i 1:100 bliver kopieret, så alt på den er halvt så langt. Der står stadig 1:100, men det er løgn nu. Derfor har mange tegninger også {a:en streg med mål på}. Den skrumper sammen med tegningen, så den passer stadig."@da ]
+    [ f:figure "mapscale-copy" ;
+      f:text "Hvad skulle der have stået? {a:Tegningen} var 1:50. Nu er alt på papiret halvt så langt, så 1 centimeter dækker dobbelt så meget. Det er {b:1:100}. To gange mindre oven i 50 gange mindre er 100 gange mindre."@da ]
+    [ f:figure "mapscale-train" ;
+      f:text "Modeltog i størrelsen H0 er 1:87. {b:En vogn} på 26 meter bliver til {a:cirka 30 centimeter}. Navnet H0 betyder halv nul. Så målestokke er ikke altid pæne tal."@da ;
+      f:sources (
+        [ f:claim "Sporvidden H0, halv nul, er 1:87 og kom i 1935."@da ; f:title "modeljernbane (Lex)" ; f:url <https://lex.dk/modeljernbane> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mapscale-space" ;
+      f:text "En milliard er 1000 millioner. Lav solsystemet i 1 til 1 milliard. Så er {a:Solen} en kugle på 1,4 meter. {b:Jorden} er en kugle på 1,3 centimeter. Den ligger 150 meter væk, og det er der slet ikke plads til på tegningen her."@da ;
+      f:sources (
+        [ f:claim "Solens radius er 695.510 km, og den er i gennemsnit 149,6 millioner km fra Jorden."@da ; f:title "Solen (Lex)" ; f:url <https://lex.dk/Solen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Jordens radius ved ækvator er 6378 km."@da ; f:title "Jorden (Lex)" ; f:url <https://lex.dk/Jorden> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mapscale-star" ;
+      f:text "Hvor er den næste stjerne i den model? Den er cirka 4,2 lysår væk i virkeligheden. Et lysår er så langt, lyset når på et år. I modellen er det 40.000 kilometer. Så langt er der {b:hele vejen rundt} om Jorden."@da ;
+      f:sources (
+        [ f:claim "Afstanden til Solens nærmeste stjerne, Proxima Centauri, er cirka 4,22 lysår. Et lysår er cirka 9,46 billioner km."@da ; f:title "lysår (Lex)" ; f:url <https://lex.dk/lys%C3%A5r> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mapscale-poster" ;
+      f:text "På plakater ligger {b:planeterne} tæt på {a:Solen}. Så følger afstandene ikke det samme forhold som størrelserne. Ellers kunne man ikke se dem. Det er ikke forkert, men man skal vide det."@da ]
+    [ f:figure "mapscale-pen" ;
+      f:text "Hvor præcist kan man måle på en tegning? {a:En streg} er cirka en halv millimeter bred. I 1:100 er det {b:5 centimeter} i virkeligheden. Så nøje kan du ikke vide, hvor væggen står. Derfor skriver man også målene som tal på en byggetegning."@da ]
+    [ f:figure "mapscale-detail" ;
+      f:text "Nogle ting forsvinder helt. En skrue på 5 millimeter er 0,05 millimeter i 1:100, og det er meget tyndere end stregen. Derfor laver man flere tegninger af det samme hus. {a:Vinduet} bliver tegnet for sig selv i 1:5, så håndværkeren kan se, hvordan det er samlet."@da ]
+  ) ;
+  f:tasks (
+    f:maalestok-halvtreds
+    f:maalestok-bussen
+    f:maalestok-find-forholdet
+    f:maalestok-gulvet
+    f:maalestok-stoerste-tegning
+    f:maalestok-loppen
+    f:maalestok-skibet
+    f:maalestok-dobbelt-op
+    f:maalestok-samme-taarn
+    f:maalestok-haven
+    f:maalestok-statuen
+    f:maalestok-maanen
+    f:maalestok-passer-paa-arket
+  ) .
+
+f:maalestok-halvtreds a f:NumberTask ; f:exercises f:maalestok ;
+  f:prompt "En tegning er i 1:50. En væg er 6 centimeter på tegningen. Hvor mange meter er den i virkeligheden?"@da ;
+  f:answer 3 ;
+  f:hint "Hvor mange centimeter er den i virkeligheden?"@da ;
+  f:because "6 gange 50 er 300 centimeter, og det er 3 meter."@da .
+
+f:maalestok-bussen a f:NumberTask ; f:exercises f:maalestok ;
+  f:prompt "En bus er 12 meter lang. Du tegner den i 1:200. Hvor mange centimeter bliver den på papiret?"@da ;
+  f:answer 6 ;
+  f:hint "Lav 12 meter om til centimeter først."@da ;
+  f:because "1200 delt med 200 er 6."@da .
+
+f:maalestok-find-forholdet a f:NumberTask ; f:exercises f:maalestok ;
+  f:prompt "På en tegning er en bro 5 centimeter. I virkeligheden er den 40 meter. Tegningen er i 1 til et andet tal. Hvilket tal?"@da ;
+  f:answer 800 ;
+  f:hint "De to mål skal være i den samme enhed."@da ;
+  f:because "40 meter er 4000 centimeter. 4000 delt med 5 er 800."@da .
+
+f:maalestok-gulvet a f:NumberTask ; f:exercises f:maalestok ;
+  f:figure "mapscale-task-room" ;
+  f:prompt "Tegningen er i 1:100. Hver tern på papiret er 1 centimeter på hver led. Hvor mange kvadratmeter er gulvet i virkeligheden?"@da ;
+  f:answer 20 ;
+  f:hint "Hvor langt og hvor bredt er rummet i virkeligheden?"@da ;
+  f:because "Rummet er 5 meter langt og 4 meter bredt. 5 gange 4 er 20."@da .
+
+f:maalestok-stoerste-tegning a f:OrderTask ; f:exercises f:maalestok ;
+  f:prompt "Den samme stol er tegnet i fem målestoksforhold. Læg den største tegning først."@da ;
+  f:order ( "10 til 1" "1 til 1" "1 til 20" "1 til 50" "1 til 250" ) ;
+  f:hint "Hvilken tegning er større end stolen selv? Hvad sker der, når det sidste tal vokser?"@da ;
+  f:because "10 til 1 er større end stolen selv. Jo større det sidste tal er, jo mindre er tegningen."@da .
+
+f:maalestok-loppen a f:NumberTask ; f:exercises f:maalestok ;
+  f:prompt "En loppe er 2 millimeter lang. Den bliver tegnet i 20 til 1. Hvor mange centimeter lang er tegningen?"@da ;
+  f:answer 4 ;
+  f:hint "Bliver tegningen større eller mindre end loppen?"@da ;
+  f:because "2 gange 20 er 40 millimeter, og det er 4 centimeter."@da .
+
+f:maalestok-skibet a f:NumberTask ; f:exercises f:maalestok ;
+  f:figure "mapscale-task-bar" ;
+  f:prompt "Hvor mange meter langt er skibet?"@da ;
+  f:answer 40 ;
+  f:hint "Hvor mange gange kan stregen ligge langs skibet?"@da ;
+  f:because "Stregen er 10 meter, og den kan ligge der 4 gange."@da .
+
+f:maalestok-dobbelt-op a f:NumberTask ; f:exercises f:maalestok ;
+  f:prompt "En tegning i 1:100 bliver kopieret, så alt på den bliver dobbelt så langt. Nu er den i 1 til et andet tal. Hvilket?"@da ;
+  f:answer 50 ;
+  f:hint "Hvor mange centimeter i virkeligheden dækker 1 centimeter på den nye tegning?"@da ;
+  f:because "Alt på tegningen er dobbelt så langt, så 1 centimeter dækker kun halvt så meget."@da .
+
+f:maalestok-samme-taarn a f:NumberTask ; f:exercises f:maalestok ;
+  f:prompt "Et tårn er 12 centimeter højt på en tegning i 1:300. Hvor mange centimeter er det på en tegning i 1:200?"@da ;
+  f:answer 18 ;
+  f:hint "Hvor højt er tårnet i virkeligheden?"@da ;
+  f:because "Tårnet er 3600 centimeter. 3600 delt med 200 er 18."@da .
+
+f:maalestok-haven a f:NumberTask ; f:exercises f:maalestok ;
+  f:prompt "En have er 15 kvadratcentimeter på en tegning i 1:200. Hvor mange kvadratmeter er den i virkeligheden?"@da ;
+  f:answer 60 ;
+  f:hint "Hvor mange kvadratmeter er 1 kvadratcentimeter på tegningen? Den er 2 meter på hver led."@da ;
+  f:because "Hver kvadratcentimeter er 2 gange 2, altså 4 kvadratmeter. 15 gange 4 er 60."@da .
+
+f:maalestok-statuen a f:NumberTask ; f:exercises f:maalestok ;
+  f:prompt "En lille statue i 1:5 vejer 3 kilo. Den store er af det samme stof og helt fuld indeni, ligesom den lille. Hvor mange kilo vejer den store?"@da ;
+  f:answer 375 ;
+  f:hint "Hvor mange leder vokser den på?"@da ;
+  f:because "Den er 5 gange så stor på tre leder. 5 gange 5 gange 5 er 125, og 125 gange 3 er 375."@da .
+
+f:maalestok-maanen a f:NumberTask ; f:exercises f:maalestok ;
+  f:prompt "I en model er Jorden en kugle på 13 centimeter. Målestoksforholdet er 1 til 100 millioner. Månen er cirka 384.000 kilometer væk i virkeligheden. Hvor mange meter er der til den i modellen?"@da ;
+  f:answer 3.84 ;
+  f:hint "Lav kilometer om til meter. Del så med 100 millioner."@da ;
+  f:because "384.000 kilometer er 384 millioner meter. Delt med 100 millioner er det 3,84."@da ;
+  f:sources (
+    [ f:claim "Der er 384.400 kilometer til Månen i gennemsnit."@da ; f:title "Månen (Lex)" ; f:url <https://lex.dk/M%C3%A5nen> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:maalestok-passer-paa-arket a f:NumberTask ; f:exercises f:maalestok ;
+  f:prompt "En mark er 240 meter lang og 150 meter bred. Et ark er 30 centimeter langt og 20 centimeter bredt. Tegningen skal være så stor som muligt, men hele marken skal være der. Tegningen er i 1 til et tal. Hvilket?"@da ;
+  f:answer 800 ;
+  f:hint "Regn ud, hvad længden kræver, og hvad bredden kræver. Begge dele skal kunne være der."@da ;
+  f:because "Længden kræver 24.000 delt med 30, altså 800. Bredden kræver kun 750. Med 750 ville marken være for lang til arket."@da .
