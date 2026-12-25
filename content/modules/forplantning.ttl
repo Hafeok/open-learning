@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Emnet handler også om mennesker. Det er fortalt som fakta uden billeder af mennesker. Pubertet er et emne for sig med mindstealder.
 #
@@ -6,96 +7,139 @@
 # - Fordoblinger er regnet efter med et script: 1, 2, 4, 8, 16, 32.
 # - Resten er fakta fra kilderne. Belæg: hver linje i teksterne er prøvet som svar.
 #
-# Kilder: hver kilde står lige over det trin eller den opgave, den støtter. »Læst« betyder, at siden er åbnet, og at den siger det samme.
-# »Ikke åbnet« betyder, at netværket spærrede for siden. Så er påstanden kun set i et søgeresultat.
-# Kilden til hvert kort står på kortet. Den viser, hvad dyret eller planten er.
+# Kilderne står ved det trin eller den opgave, de er belæg for. Uden f:read er siden ikke åbnet.
+# Kilden på et kort viser, hvad dyret eller planten er.
 
 f:modul-forplantning a f:Module ;
   f:teaches f:forplantning ;
   f:question "Hvorfor skal der to til at få en unge?"@da ;
   f:steps (
-    # Kilde, læst: fluer opstår ikke af dødt stof. https://lex.dk/Francesco_Redi
-    # Kilde, ikke åbnet: året 1668 og stoffet over krukken. https://en.wikipedia.org/wiki/Francesco_Redi
     [ f:figure "new-redi" ;
-      f:text "Hvor kommer nyt liv fra? Engang troede man, at maddiker blev til af gammelt kød. I 1668 lagde Francesco Redi {b:stof} over den ene af to krukker. Der kom kun maddiker i den åbne, hvor fluer kunne lægge æg. Liv kommer fra liv."@da ]
-    # Kilde, læst: store ægceller og små sædceller. https://lex.dk/k%C3%B8nsbestemmelse
+      f:text "Hvor kommer nyt liv fra? Engang troede man, at maddiker blev til af gammelt kød. I 1668 lagde Francesco Redi {b:stof} over den ene af to krukker. Der kom kun maddiker i den åbne, hvor fluer kunne lægge æg. Liv kommer fra liv."@da ;
+      f:sources (
+        [ f:claim "Redi viste, at maddiker kommer fra flueæg og ikke af råddent kød."@da ; f:title "Francesco Redi, Lex" ; f:url <https://lex.dk/Francesco_Redi> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Forsøget var i 1668, og nogle af krukkerne var dækket med stof."@da ; f:title "Francesco Redi, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Francesco_Redi> ]
+      ) ]
     [ f:figure "new-meet" ;
-      f:text "Hos de fleste dyr og planter begynder et nyt liv med to celler. {a:Ægcellen} er stor og har mad med. {b:Sædcellen} er lille. Hos dyr kan den svømme, og hos blomster bliver den båret. Når de smelter sammen til én celle, hedder det befrugtning."@da ]
+      f:text "Hos de fleste dyr og planter begynder et nyt liv med to celler. {a:Ægcellen} er stor og har mad med. {b:Sædcellen} er lille. Hos dyr kan den svømme, og hos blomster bliver den båret. Når de smelter sammen til én celle, hedder det befrugtning."@da ;
+      f:sources (
+        [ f:claim "Hunner laver store ægceller, og hanner laver små sædceller."@da ; f:title "Kønsbestemmelse, Lex" ; f:url <https://lex.dk/k%C3%B8nsbestemmelse> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-meet" ;
       f:text "Hvorfor er de ikke lige store? To store kunne ikke komme langt. To små havde næsten ingen mad med. Forskere tror, at det er derfor: den ene har maden, og den anden finder vej."@da ]
-    # Kilde, læst: halvdelen fra hver. https://lex.dk/befrugtning_hos_mennesket
     [ f:figure "new-halves" ;
-      f:text "Hvorfor skal der to til? En krop bliver bygget efter en opskrift, der hedder dna. I ægcellen ligger der {a:en halv opskrift}, og i sædcellen ligger der {b:en halv}. Først sammen er der en hel."@da ]
+      f:text "Hvorfor skal der to til? En krop bliver bygget efter en opskrift, der hedder dna. I ægcellen ligger der {a:en halv opskrift}, og i sædcellen ligger der {b:en halv}. Først sammen er der en hel."@da ;
+      f:sources (
+        [ f:claim "Halvdelen af arven kommer fra ægcellen og halvdelen fra sædcellen."@da ; f:title "Befrugtning hos mennesket, Lex" ; f:url <https://lex.dk/befrugtning_hos_mennesket> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-halves" ;
       f:text "Mangler der så en arm i en halv opskrift? Nej. Den har alle dele, men kun én udgave af hver. En hel opskrift har to udgaver af hver del. Den ene er fra {a:ægcellen}, og den anden er fra {b:sædcellen}."@da ]
-    # Kilde, læst: droner kommer af ubefrugtede æg. https://lex.dk/honningbier
     [ f:figure "new-halves" ;
-      f:text "Kan en halv opskrift aldrig blive til et dyr? Jo, nogle gange. Hos honningbier bliver et æg uden befrugtning til en han. Den lever med kun én udgave af hver del."@da ]
+      f:text "Kan en halv opskrift aldrig blive til et dyr? Jo, nogle gange. Hos honningbier bliver et æg uden befrugtning til en han. Den lever med kun én udgave af hver del."@da ;
+      f:sources (
+        [ f:claim "Honningbiens hanner bliver til af æg, der ikke er befrugtet."@da ; f:title "Honningbier, Lex" ; f:url <https://lex.dk/honningbier> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-doubling" ;
       f:text "Hvorfor har de kun en halv hver? Tænk dig, at de havde en hel. Så fik ungen to, dens unger fik fire, og så otte. Til sidst var cellen fyldt med opskrifter. Når hver kun giver det halve, er der lige meget i alle."@da ]
-    # Kilde, læst: blandingen giver forskelle og bedre muligheder, når miljøet ændrer sig. https://lex.dk/formering_-_forplantning
     [ f:figure "new-halves" ;
-      f:text "Hvad er det gode ved to? Hver unge får en ny blanding, så ungerne bliver forskellige. Kommer der en ny sygdom, er der større chance for, at nogle af dem klarer sig. Det koster også noget: man skal finde en at få unger med."@da ]
-    # Kilde, læst: udløbere med nye planter. https://lex.dk/jordb%C3%A6r
-    # Kilde, læst: bladlus føder uden hanner. https://lex.dk/bladlus
-    # Kilde, læst: hydraen skyder knopper. https://da.wikipedia.org/wiki/Hydra_(sl%C3%A6gt)
+      f:text "Hvad er det gode ved to? Hver unge får en ny blanding, så ungerne bliver forskellige. Kommer der en ny sygdom, er der større chance for, at nogle af dem klarer sig. Det koster også noget: man skal finde en at få unger med."@da ;
+      f:sources (
+        [ f:claim "Med to forældre bliver ungerne forskellige, og så klarer nogle af dem sig bedre, når noget ændrer sig."@da ; f:title "Formering (forplantning), Lex" ; f:url <https://lex.dk/formering_-_forplantning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-copies" ;
-      f:text "Det kan også gøres alene. Jordbærplanten sender en stængel ud, og for enden vokser en ny plante. En bladlus føder unger uden en han hele sommeren. En hydra er et lille dyr i søer, og den får en knop, der bliver til en ny. Den slags unger er kopier."@da ]
-    # Kilde, læst: hanner om efteråret og æg efter parring. https://lex.dk/bladlus
+      f:text "Det kan også gøres alene. Jordbærplanten sender en stængel ud, og for enden vokser en ny plante. En bladlus føder unger uden en han hele sommeren. En hydra er et lille dyr i søer, og den får en knop, der bliver til en ny. Den slags unger er kopier."@da ;
+      f:sources (
+        [ f:claim "Jordbærplanten laver nye planter på lange udløbere."@da ; f:title "Jordbær, Lex" ; f:url <https://lex.dk/jordb%C3%A6r> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Bladlus kan føde unger uden en han."@da ; f:title "Bladlus, Lex" ; f:url <https://lex.dk/bladlus> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En hydra kan få en knop, der bliver til et nyt dyr."@da ; f:title "Hydra (slægt), dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Hydra_(sl%C3%A6gt)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-copies" ;
-      f:text "Hvorfor gør alle så ikke det? Kopier er hurtige at lave, men det, der slår én ihjel, kan slå dem alle ihjel. Bladlus gør begge dele. Om sommeren laver de kopier. Om efteråret kommer der hanner, og så bliver der lagt æg, som er blandet."@da ]
-    # Kilde, læst: pollenrøret vokser ned til ægcellen. https://lex.dk/pollen
+      f:text "Hvorfor gør alle så ikke det? Kopier er hurtige at lave, men det, der slår én ihjel, kan slå dem alle ihjel. Bladlus gør begge dele. Om sommeren laver de kopier. Om efteråret kommer der hanner, og så bliver der lagt æg, som er blandet."@da ;
+      f:sources (
+        [ f:claim "Om efteråret kommer der bladlushanner, og så lægger hunnerne befrugtede æg."@da ; f:title "Bladlus, Lex" ; f:url <https://lex.dk/bladlus> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-pollen" ;
-      f:text "Blomster blander også opskrifter. {b:Pollenkornet} har de halve opskrifter fra den ene blomst. Det lander på en anden blomst og laver {b:et rør} helt ned til {a:ægcellen}. Den befrugtede ægcelle bliver til en lille plante inde i et frø. Den kan ligge og vente i årevis."@da ]
-    # Kilde, læst: æg og sæd mødes i vandet. https://lex.dk/gydning
+      f:text "Blomster blander også opskrifter. {b:Pollenkornet} har de halve opskrifter fra den ene blomst. Det lander på en anden blomst og laver {b:et rør} helt ned til {a:ægcellen}. Den befrugtede ægcelle bliver til en lille plante inde i et frø. Den kan ligge og vente i årevis."@da ;
+      f:sources (
+        [ f:claim "Pollenkornet laver et rør ned til ægcellen."@da ; f:title "Pollen, Lex" ; f:url <https://lex.dk/pollen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-fish" ;
-      f:text "Torsken lægger sine æg i vandet, og hannen lægger sædceller ved siden af. De mødes i havet. Det kan kun lade sig gøre i vand, for sædceller skal svømme og må ikke tørre ud."@da ]
-    # Kilde, læst: æg uden hane skal ikke blive til kyllinger. https://da.wikipedia.org/wiki/H%C3%B8ns
+      f:text "Torsken lægger sine æg i vandet, og hannen lægger sædceller ved siden af. De mødes i havet. Det kan kun lade sig gøre i vand, for sædceller skal svømme og må ikke tørre ud."@da ;
+      f:sources (
+        [ f:claim "Torskens æg og sæd mødes ude i vandet."@da ; f:title "Gydning, Lex" ; f:url <https://lex.dk/gydning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-hen-egg" ;
-      f:text "På land må de mødes inde i hunnen. Hos høns kommer sædcellerne ind, før skallen bliver lavet. En høne lægger også æg, når der ingen hane er. De æg er ikke befrugtet, så der kommer næsten aldrig en kylling. Fuglens unge skal have to udgaver."@da ]
-    # Kilde, læst: æggestokke og ægløsning. https://lex.dk/%C3%A6gcelle
+      f:text "På land må de mødes inde i hunnen. Hos høns kommer sædcellerne ind, før skallen bliver lavet. En høne lægger også æg, når der ingen hane er. De æg er ikke befrugtet, så der kommer næsten aldrig en kylling. Fuglens unge skal have to udgaver."@da ;
+      f:sources (
+        [ f:claim "En høne lægger æg uden en hane, men de bliver ikke til kyllinger."@da ; f:title "Høns, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/H%C3%B8ns> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-human" ;
-      f:text "Hos mennesker laver kvinden ægceller i {a:æggestokkene}. Cirka en gang om måneden bliver en af dem klar. Manden laver sædceller i testiklerne. Når to voksne har samleje, kommer penis ind i skeden, og sædcellerne kommer ud i en væske."@da ]
-    # Kilde, læst: 300 til 400 millioner, få når frem. https://lex.dk/befrugtning_hos_mennesket
+      f:text "Hos mennesker laver kvinden ægceller i {a:æggestokkene}. Cirka en gang om måneden bliver en af dem klar. Manden laver sædceller i testiklerne. Når to voksne har samleje, kommer penis ind i skeden, og sædcellerne kommer ud i en væske."@da ;
+      f:sources (
+        [ f:claim "Ægcellen kommer fra en æggestok."@da ; f:title "Ægcelle, Lex" ; f:url <https://lex.dk/%C3%A6gcelle> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-human" ;
-      f:text "Sædcellerne svømmer op gennem livmoderen og ind i æggelederen. Dér kan de møde ægcellen. Der er flere hundrede millioner, men kun få når helt frem."@da ]
-    # Kilde, læst: ægget lukker for de andre. https://lex.dk/befrugtning_hos_mennesket
-    # Kilde, læst: tre sæt fører næsten altid til, at fosteret dør. https://lex.dk/polyploidi
+      f:text "Sædcellerne svømmer op gennem livmoderen og ind i æggelederen. Dér kan de møde ægcellen. Der er flere hundrede millioner, men kun få når helt frem."@da ;
+      f:sources (
+        [ f:claim "Der er 300 til 400 millioner sædceller, og kun få når frem til ægget."@da ; f:title "Befrugtning hos mennesket, Lex" ; f:url <https://lex.dk/befrugtning_hos_mennesket> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-meet" ;
-      f:text "Når den første sædcelle er kommet ind, lukker {a:ægcellen} af for de andre. Hvorfor? Kom der to ind, blev der tre udgaver af alt. Så kan det næsten aldrig blive til et barn."@da ]
-    # Kilde, læst: cirka 24 timer. https://lex.dk/befrugtning_hos_mennesket
-    # Kilde, læst: hjælp på et hospital. https://lex.dk/assisteret_befrugtning
+      f:text "Når den første sædcelle er kommet ind, lukker {a:ægcellen} af for de andre. Hvorfor? Kom der to ind, blev der tre udgaver af alt. Så kan det næsten aldrig blive til et barn."@da ;
+      f:sources (
+        [ f:claim "Ægget lukker for andre sædceller, når den første er kommet ind."@da ; f:title "Befrugtning hos mennesket, Lex" ; f:url <https://lex.dk/befrugtning_hos_mennesket> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Med tre sæt arv dør fosteret næsten altid."@da ; f:title "Polyploidi, Lex" ; f:url <https://lex.dk/polyploidi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-human" ;
-      f:text "Ægcellen kan kun befrugtes i cirka et døgn, så tit bliver der ikke noget barn. En læge kan også hjælpe ægcelle og sædcelle med at mødes på et hospital. Nogle børn begynder i en lille glasskål. Og de voksne, et barn vokser op hos, er ikke altid dem, cellerne kom fra. En familie er mere end en opskrift."@da ]
-    # Kilde, læst: når livmoderen efter cirka en uge. https://lex.dk/befrugtning_hos_mennesket
+      f:text "Ægcellen kan kun befrugtes i cirka et døgn, så tit bliver der ikke noget barn. En læge kan også hjælpe ægcelle og sædcelle med at mødes på et hospital. Nogle børn begynder i en lille glasskål. Og de voksne, et barn vokser op hos, er ikke altid dem, cellerne kom fra. En familie er mere end en opskrift."@da ;
+      f:sources (
+        [ f:claim "Ægcellen kan befrugtes i cirka 24 timer."@da ; f:title "Befrugtning hos mennesket, Lex" ; f:url <https://lex.dk/befrugtning_hos_mennesket> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Læger kan hjælpe ægcelle og sædcelle med at mødes uden for kroppen."@da ; f:title "Assisteret befrugtning, Lex" ; f:url <https://lex.dk/assisteret_befrugtning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-grow" ;
-      f:text "Den første celle deler sig til to, fire og otte. Efter cirka en uge sætter klumpen sig fast i livmoderen. Først får den mad fra livmoderens væg. Nu hedder det snart et foster."@da ]
-    # Kilde, læst: moderkagen udveksler næring og er en barriere. https://lex.dk/moderkage
+      f:text "Den første celle deler sig til to, fire og otte. Efter cirka en uge sætter klumpen sig fast i livmoderen. Først får den mad fra livmoderens væg. Nu hedder det snart et foster."@da ;
+      f:sources (
+        [ f:claim "Klumpen af celler når ned i livmoderen og sætter sig fast efter cirka en uge."@da ; f:title "Befrugtning hos mennesket, Lex" ; f:url <https://lex.dk/befrugtning_hos_mennesket> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-grow" ;
-      f:text "{b:Navlestrengen} går fra fosteret til moderkagen, som sidder fast på livmoderens væg. Dér løber morens blod tæt på fosterets, men de blandes normalt ikke. Mad og ilt går over."@da ]
-    # Kilde, læst: 280 døgn fra sidste menstruation. https://lex.dk/graviditet
+      f:text "{b:Navlestrengen} går fra fosteret til moderkagen, som sidder fast på livmoderens væg. Dér løber morens blod tæt på fosterets, men de blandes normalt ikke. Mad og ilt går over."@da ;
+      f:sources (
+        [ f:claim "Gennem moderkagen får barnet ilt og næring, uden at de to slags blod blandes."@da ; f:title "Moderkage, Lex" ; f:url <https://lex.dk/moderkage> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-grow" ;
-      f:text "Efter cirka ni måneder er barnet klar. Så trækker livmoderen sig sammen, og barnet bliver født gennem skeden. Nogle gange tager en læge det ud ved en operation."@da ]
-    # Kilde, læst: en halv til 12 millioner æg. https://lex.dk/gydning
-    # Kilde, læst: elefanten er drægtig i 22 måneder. https://lex.dk/elefanter
+      f:text "Efter cirka ni måneder er barnet klar. Så trækker livmoderen sig sammen, og barnet bliver født gennem skeden. Nogle gange tager en læge det ud ved en operation."@da ;
+      f:sources (
+        [ f:claim "En graviditet varer cirka 40 uger, talt fra den sidste menstruation."@da ; f:title "Graviditet, Lex" ; f:url <https://lex.dk/graviditet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-many-few" ;
-      f:text "En torsk kan lægge millioner af æg, og en elefant får én unge ad gangen. Hvorfor er havet så ikke fuldt af torsk? Næsten alle æg og yngel bliver spist. Elefanten er drægtig i 22 måneder og passer på sin unge i årevis. To måder, og de virker begge."@da ]
-    # Kilde, læst: søhestens rugepose. https://lex.dk/s%C3%B8heste
-    # Kilde, læst: kejserpingvinens æg på fødderne. https://da.wikipedia.org/wiki/Kejserpingvin
-    # Kilde, læst: gøgen lægger æg hos andre. https://da.wikipedia.org/wiki/G%C3%B8g
+      f:text "En torsk kan lægge millioner af æg, og en elefant får én unge ad gangen. Hvorfor er havet så ikke fuldt af torsk? Næsten alle æg og yngel bliver spist. Elefanten er drægtig i 22 måneder og passer på sin unge i årevis. To måder, og de virker begge."@da ;
+      f:sources (
+        [ f:claim "En torsk lægger mellem en halv og 12 millioner æg."@da ; f:title "Gydning, Lex" ; f:url <https://lex.dk/gydning> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En elefant er drægtig i cirka 22 måneder."@da ; f:title "Elefanter, Lex" ; f:url <https://lex.dk/elefanter> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-fathers" ;
-      f:text "Hvem passer på ungerne? Det er forskelligt. Søhestens far bærer æggene i en pose på maven. Kejserpingvinens far har ægget på fødderne gennem vinteren. Gøgen lægger sit æg i en anden fugls rede og flyver sin vej."@da ]
-    # Kilde, læst: X og Y. https://lex.dk/k%C3%B8nsbestemmelse
+      f:text "Hvem passer på ungerne? Det er forskelligt. Søhestens far bærer æggene i en pose på maven. Kejserpingvinens far har ægget på fødderne gennem vinteren. Gøgen lægger sit æg i en anden fugls rede og flyver sin vej."@da ;
+      f:sources (
+        [ f:claim "Søhestens han bærer æggene i en pose."@da ; f:title "Søheste, Lex" ; f:url <https://lex.dk/s%C3%B8heste> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kejserpingvinens han ruger ægget på sine fødder."@da ; f:title "Kejserpingvin, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Kejserpingvin> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Gøgen lægger sine æg i andre fugles reder."@da ; f:title "Gøg, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/G%C3%B8g> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-xy" ;
-      f:text "Hvad bestemmer, om det bliver en han eller en hun? Hos mennesker er det som regel sædcellen, der har enten X eller Y med. To X giver som regel en pige. X og Y giver som regel en dreng."@da ]
-    # Kilde, læst: hannen har ét X, hunnen har to. https://pmc.ncbi.nlm.nih.gov/articles/PMC5798017
+      f:text "Hvad bestemmer, om det bliver en han eller en hun? Hos mennesker er det som regel sædcellen, der har enten X eller Y med. To X giver som regel en pige. X og Y giver som regel en dreng."@da ;
+      f:sources (
+        [ f:claim "Hos mennesker afgør sædcellens X eller Y, om det bliver en pige eller en dreng."@da ; f:title "Kønsbestemmelse, Lex" ; f:url <https://lex.dk/k%C3%B8nsbestemmelse> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-copies" ;
-      f:text "Hvor kommer bladlusens hanner fra, når alle er kopier af en hun? En bladlushun har to X. Når hun laver en søn, giver hun ham kun det ene. Resten af opskriften er en kopi."@da ]
-    # Kilde, læst: under 30 og over 34 grader kun hunner hos saltvandskrokodillen. https://pmc.ncbi.nlm.nih.gov/articles/PMC11240705
-    # Kilde, læst: nogle koralrevsfisk skifter køn. https://lex.dk/formering_(k%C3%B8nnet_formering_hos_dyr_og_menneske)
-    # Kilde, ikke åbnet: at klovnfisken er en af dem. https://pmc.ncbi.nlm.nih.gov/articles/PMC8491468
+      f:text "Hvor kommer bladlusens hanner fra, når alle er kopier af en hun? En bladlushun har to X. Når hun laver en søn, giver hun ham kun det ene. Resten af opskriften er en kopi."@da ;
+      f:sources (
+        [ f:claim "Bladlusens han har ét X, og hunnen har to."@da ; f:title "Disentangling the Causes for Faster-X Evolution in Aphids, Genome Biology and Evolution" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC5798017> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "new-xy" ;
-      f:text "Hos krokodiller er det varmen i reden, der tænder for forskellige dele af opskriften. Hos saltvandskrokodillen kommer der kun hunner under 30 grader og kun hunner over 34. Hannerne kommer midt imellem. Nogle fisk, som klovnfisken, kan skifte køn, når de er voksne."@da ]
+      f:text "Hos krokodiller er det varmen i reden, der tænder for forskellige dele af opskriften. Hos saltvandskrokodillen kommer der kun hunner under 30 grader og kun hunner over 34. Hannerne kommer midt imellem. Nogle fisk, som klovnfisken, kan skifte køn, når de er voksne."@da ;
+      f:sources (
+        [ f:claim "Hos saltvandskrokodillen kommer der kun hunner under 30 grader og over 34 grader."@da ; f:title "Temperature-Dependent Sex Determination in Crocodilians and Climate Challenges, Animals" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC11240705> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Nogle fisk ved koralrev skifter køn, når de er voksne."@da ; f:title "Formering (kønnet formering hos dyr og menneske), Lex" ; f:url <https://lex.dk/formering_(k%C3%B8nnet_formering_hos_dyr_og_menneske)> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Klovnfisken er en af de fisk, der kan skifte køn."@da ; f:title "Forskningsartikel om klovnfisk, PubMed Central" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC8491468> ]
+      ) ]
   ) ;
   f:tasks (
     f:forplantning-en-eller-to
@@ -161,13 +205,15 @@ f:forplantning-halve-opskrifter a f:NumberTask ; f:exercises f:forplantning ;
   f:hint "Tegn ungen nederst, forældrene over den og deres forældre øverst."@da ;
   f:because "Hver af de to forældre har to forældre. Det giver 4 bedsteforældre, og der er lidt fra hver af dem."@da .
 
-# Kilde, læst: torskens og elefantens tal. https://lex.dk/gydning
-# Mangler kilde: frøens og hønens tal.
 f:forplantning-flest-foerst a f:OrderTask ; f:exercises f:forplantning ;
   f:prompt "Hvem får flest æg eller unger i ét kuld? Læg den, der får flest, først."@da ;
   f:order ( "torsk"@da "frø"@da "høne"@da "elefant"@da ) ;
   f:hint "Hvem passer på sine unger, og hvem overlader dem til havet?"@da ;
-  f:because "Torsken lægger millioner, frøen lægger tusinder, og hønen ruger på cirka ti. Elefanten får én. Jo færre der er, jo mere bliver der passet på hver."@da .
+  f:because "Torsken lægger millioner, frøen lægger tusinder, og hønen ruger på cirka ti. Elefanten får én. Jo færre der er, jo mere bliver der passet på hver."@da ;
+  f:sources (
+    [ f:claim "En torsk lægger mellem en halv og 12 millioner æg."@da ; f:title "Gydning, Lex" ; f:url <https://lex.dk/gydning> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "En frø lægger tusinder af æg i én klump."@da ; f:title "Rana temporaria, Animal Diversity Web, University of Michigan" ; f:url <https://animaldiversity.org/accounts/Rana_temporaria/> ]
+  ) .
 
 f:forplantning-redis-krukker a f:EvidenceTask ; f:exercises f:forplantning ;
   f:prompt "Redi sagde, at maddiker kommer fra fluer og ikke fra kød. Peg på den linje, der bedst viser, at han har ret."@da ;

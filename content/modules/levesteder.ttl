@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Emnet kræver kun Levende eller ikke. Ordet gæller bliver derfor forklaret her.
 #
@@ -7,9 +8,8 @@
 # - Hvor et dyr finder sin mad, er fakta. Kilden står på hvert kort.
 # - Belæg: hver linje i teksterne er prøvet som svar.
 #
-# Kilder: hver kilde står lige over det trin eller den opgave, den støtter. »Læst« betyder, at siden er åbnet, og at den siger det samme.
-# »Ikke åbnet« betyder, at netværket spærrede for siden. Så er påstanden kun set i et søgeresultat.
-# Kilden til hvert kort står på kortet. Den viser, hvad dyret eller planten er.
+# Kilderne står ved det trin eller den opgave, de er belæg for. Uden f:read er siden ikke åbnet.
+# Kilden på et kort viser, hvad dyret eller planten er.
 
 f:modul-levesteder a f:Module ;
   f:teaches f:levesteder ;
@@ -19,49 +19,74 @@ f:modul-levesteder a f:Module ;
       f:text "En isbjørn bor på havisen mod nord. En kamel bor i ørkenen. Byt dem om, og begge får det svært. Hvorfor passer de hvert sit sted?"@da ]
     [ f:figure "habitat-needs" ;
       f:text "Et dyr har brug for {a:mad, vand og luft}. Det skal også have den rette varme, et sikkert sted og plads til unger. Det sted, hvor {b:dyret} finder det hele, hedder et levested."@da ]
-    # Kilde, læst: jager sæler på havisen, ved åndehullet. https://lex.dk/isbj%C3%B8rn
     [ f:figure "habitat-seal-hole" ;
-      f:text "Isbjørnens mad er mest {a:sæler}. En sæl skal op at ånde, og så venter bjørnen ved hullet. På åbent vand svømmer sælen fra den. Uden is er det altså svært at få mad."@da ]
-    # Kilde, læst: spæklag på 5 til 13 cm og tæt underuld. https://lex.dk/isbj%C3%B8rn
+      f:text "Isbjørnens mad er mest {a:sæler}. En sæl skal op at ånde, og så venter bjørnen ved hullet. På åbent vand svømmer sælen fra den. Uden is er det altså svært at få mad."@da ;
+      f:sources (
+        [ f:claim "Isbjørnen jager sæler på havisen, blandt andet ved deres åndehuller."@da ; f:title "Isbjørn, Lex" ; f:url <https://lex.dk/isbj%C3%B8rn> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "habitat-swap" ;
-      f:text "Isbjørnen har tyk pels og et tykt lag fedt. Det holder på varmen fra kroppen. I ørkenen ville varmen ikke kunne slippe ud. Der er heller ingen sæler. Derfor bor isbjørnen ikke i ørkenen."@da ]
-    # Kilde, læst: puklen er fedt og bliver slap, når det er brugt. https://lex.dk/kameler
+      f:text "Isbjørnen har tyk pels og et tykt lag fedt. Det holder på varmen fra kroppen. I ørkenen ville varmen ikke kunne slippe ud. Der er heller ingen sæler. Derfor bor isbjørnen ikke i ørkenen."@da ;
+      f:sources (
+        [ f:claim "Isbjørnen har et tykt lag spæk og en tæt pels, der holder den varm."@da ; f:title "Isbjørn, Lex" ; f:url <https://lex.dk/isbj%C3%B8rn> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "habitat-hump" ;
-      f:text "Kamelen kan klare sig, hvor der er langt mellem maden. I puklen er der {a:fedt}, ikke vand. Fedtet er en madpakke. Når kamelen har brugt af det, bliver puklen slap."@da ]
+      f:text "Kamelen kan klare sig, hvor der er langt mellem maden. I puklen er der {a:fedt}, ikke vand. Fedtet er en madpakke. Når kamelen har brugt af det, bliver puklen slap."@da ;
+      f:sources (
+        [ f:claim "Kamelens pukkel er fedt og bliver slap, når fedtet er brugt."@da ; f:title "Kameler, Lex" ; f:url <https://lex.dk/kameler> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "habitat-hump" ;
       f:text "Hvorfor kan kamelen så ikke bo på havisen? Den æder planter, og på isen vokser der ingen. Hvorfor sidder fedtet i en pukkel? Lå det rundt om hele kroppen, ville det holde på varmen som hos isbjørnen."@da ]
-    # Kilde, læst: vand fra planterne, sveder først ved 41 til 42 grader, 135 liter på 13 minutter. https://lex.dk/kameler
     [ f:figure "habitat-hump" ;
-      f:text "Hvor har kamelen sit vand? Den får det meste fra planterne og sparer på det. Dens krop kan blive over 40 grader varm, før den sveder. Finder den vand, kan den drikke meget. En kamel har drukket 135 liter på 13 minutter."@da ]
-    # Kilde, læst: krebsdyr, der ånder med bagbenene og tørrer ud. https://lex.dk/b%C3%A6nkebidere
+      f:text "Hvor har kamelen sit vand? Den får det meste fra planterne og sparer på det. Dens krop kan blive over 40 grader varm, før den sveder. Finder den vand, kan den drikke meget. En kamel har drukket 135 liter på 13 minutter."@da ;
+      f:sources (
+        [ f:claim "Kamelen får vand fra planter og sveder først, når kroppen er over 40 grader. En kamel har drukket 135 liter på 13 minutter."@da ; f:title "Kameler, Lex" ; f:url <https://lex.dk/kameler> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "habitat-stone" ;
-      f:text "Et levested kan være lille. En bænkebider bor under en sten. Den ånder med noget, der ligner gæller, og de skal være {b:fugtige}. I tør luft og sol tørrer den ud og dør."@da ]
-    # Kilde, læst: hvad gæller er. https://lex.dk/g%C3%A6ller
+      f:text "Et levested kan være lille. En bænkebider bor under en sten. Den ånder med noget, der ligner gæller, og de skal være {b:fugtige}. I tør luft og sol tørrer den ud og dør."@da ;
+      f:sources (
+        [ f:claim "Bænkebideren er et krebsdyr, der ånder med bagbenene og let tørrer ud."@da ; f:title "Bænkebidere, Lex" ; f:url <https://lex.dk/b%C3%A6nkebidere> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "habitat-gills" ;
-      f:text "Hvad er {a:gæller}? Det er tynde, røde blade på siden af en fisk. {b:Vandet} løber hen over dem, og gællerne tager ilt ud af det. Ilt er den del af luften, vi ånder for at få."@da ]
+      f:text "Hvad er {a:gæller}? Det er tynde, røde blade på siden af en fisk. {b:Vandet} løber hen over dem, og gællerne tager ilt ud af det. Ilt er den del af luften, vi ånder for at få."@da ;
+      f:sources (
+        [ f:claim "Med gæller tager et dyr ilt fra vandet."@da ; f:title "Gæller, Lex" ; f:url <https://lex.dk/g%C3%A6ller> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "habitat-gills" ;
       f:text "Hvorfor kan du så ikke ånde under vand? Der er meget mindre ilt i vand end i luft. Dine lunger kan ikke hente nok ud af det. En fisk har det omvendt. På land klistrer dens gæller sammen, og så får den ingen luft."@da ]
-    # Kilde, læst: hvaler har lunger. https://lex.dk/hvaler
     [ f:figure "habitat-whale" ;
-      f:text "En hval ligner en fisk, men den har lunger ligesom dig. Den ånder ind ved {b:overfladen} og holder vejret, når den dykker. Sælen gør det samme."@da ]
-    # Kilde, læst: egern bygger rede i træer. https://lex.dk/egerngruppen
-    # Kilde, læst: ugler yngler i huller i træer. https://lex.dk/ugler
+      f:text "En hval ligner en fisk, men den har lunger ligesom dig. Den ånder ind ved {b:overfladen} og holder vejret, når den dykker. Sælen gør det samme."@da ;
+      f:sources (
+        [ f:claim "Hvaler er pattedyr og ånder med lunger."@da ; f:title "Hvaler, Lex" ; f:url <https://lex.dk/hvaler> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "habitat-oak" ;
-      f:text "Ét træ kan være mange levesteder. Egernet bor i kronen, og uglen bor i et hul i stammen. Mariehønen finder mad på bladene. Regnormen bor i jorden ved rødderne. De bor sammen, men de bruger ikke det samme."@da ]
-    # Kilde, læst: dæmningen holder indgangen under vand. https://da.wikipedia.org/wiki/B%C3%A6ver
+      f:text "Ét træ kan være mange levesteder. Egernet bor i kronen, og uglen bor i et hul i stammen. Mariehønen finder mad på bladene. Regnormen bor i jorden ved rødderne. De bor sammen, men de bruger ikke det samme."@da ;
+      f:sources (
+        [ f:claim "Egern bygger rede i træer."@da ; f:title "Egerngruppen, Lex" ; f:url <https://lex.dk/egerngruppen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Nogle ugler yngler i huller i træer."@da ; f:title "Ugler, Lex" ; f:url <https://lex.dk/ugler> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "habitat-beaver" ;
-      f:text "Nogle dyr bygger deres levested om. Bæveren laver en dæmning af grene, så {b:vandet} stiger. Så er {a:døren} til dens bo under vand hele året. En ulv kan ikke finde ind, men det kan en bæver."@da ]
-    # Kilde, læst: danske frøer lægger æg i vand, larven lever dér. https://lex.dk/springpadder
+      f:text "Nogle dyr bygger deres levested om. Bæveren laver en dæmning af grene, så {b:vandet} stiger. Så er {a:døren} til dens bo under vand hele året. En ulv kan ikke finde ind, men det kan en bæver."@da ;
+      f:sources (
+        [ f:claim "Bæverens dæmning holder indgangen til boet under vand."@da ; f:title "Bæver, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/B%C3%A6ver> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "habitat-frog-two" ;
-      f:text "Nogle dyr har brug for to steder. Frøen lægger sine æg i {b:vand}, for de har ingen skal og tørrer ud på land. Den voksne frø jager på land. Mangler ét af stederne, er der snart ingen frøer."@da ]
+      f:text "Nogle dyr har brug for to steder. Frøen lægger sine æg i {b:vand}, for de har ingen skal og tørrer ud på land. Den voksne frø jager på land. Mangler ét af stederne, er der snart ingen frøer."@da ;
+      f:sources (
+        [ f:claim "Danske frøer lægger deres æg i vand, og haletudserne lever dér."@da ; f:title "Springpadder, Lex" ; f:url <https://lex.dk/springpadder> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "habitat-crowded" ;
       f:text "Hvorfor bor alle dyr ikke bare det bedste sted? Fordi der så bliver mange om maden. På klippen er der lidt at spise. Men den, der kan klare sig dér, har det næsten for sig selv."@da ]
-    # Kilde, læst: tamduen stammer fra klippeduen, der yngler på klipper. https://lex.dk/klippedue
     [ f:figure "habitat-tower" ;
-      f:text "Et levested behøver ikke at være natur. Byens duer kommer fra klippeduer, som bygger rede på klipper ved havet. For en due ligner et højt hus en klippe. Dyret ser ikke efter et navn, men efter det, det har brug for."@da ]
-    # Kilde, ikke åbnet: hvorfor der ingen isbjørne er ved Sydpolen. https://www.infobae.com/en/2022/04/02/why-are-there-no-polar-bears-in-antarctica/
+      f:text "Et levested behøver ikke at være natur. Byens duer kommer fra klippeduer, som bygger rede på klipper ved havet. For en due ligner et højt hus en klippe. Dyret ser ikke efter et navn, men efter det, det har brug for."@da ;
+      f:sources (
+        [ f:claim "Byens duer stammer fra klippeduen, som yngler på klipper."@da ; f:title "Klippedue, Lex" ; f:url <https://lex.dk/klippedue> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "habitat-poles" ;
-      f:text "Ved Sydpolen er der også is og sæler. Hvorfor er der ingen isbjørne? De blev til mod nord, og de er aldrig kommet derned. Der er alt for langt at svømme. Et sted skal altså både passe og kunne nås."@da ]
+      f:text "Ved Sydpolen er der også is og sæler. Hvorfor er der ingen isbjørne? De blev til mod nord, og de er aldrig kommet derned. Der er alt for langt at svømme. Et sted skal altså både passe og kunne nås."@da ;
+      f:sources (
+        [ f:claim "Isbjørnen lever i Arktis og nedstammer fra brunbjørnen."@da ; f:title "Isbjørn, Lex" ; f:url <https://lex.dk/isbj%C3%B8rn> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Isbjørne er aldrig kommet til Sydpolen, fordi der er for langt."@da ; f:title "Why are there no polar bears in Antarctica?, Infobae" ; f:url <https://www.infobae.com/en/2022/04/02/why-are-there-no-polar-bears-in-antarctica/> ]
+      ) ]
     [ f:figure "habitat-choice" ;
       f:text "Hvordan ved man, hvad et dyr har brug for? Giv det et valg. Læg {b:vådt papir} i den ene ende af en bakke og tørt i den anden. Sæt ti bænkebidere i midten, og tæl dem efter en time. Sæt dem så tilbage, hvor du fandt dem."@da ]
     [ f:figure "habitat-drained" ;
@@ -90,7 +115,6 @@ f:levesteder-hvor-er-maden a f:SortTask ; f:exercises f:levesteder ;
   f:hint "Tænk på, hvad hvert dyr spiser. Hvor vokser det, eller hvor svømmer det?"@da ;
   f:because "Sæler og sild finder maden i havet. Egernet spiser nødder, koen æder græs, og muldvarpen finder orme i jorden."@da .
 
-# Kilde, læst: sæler og hvaler er pattedyr, og fisk har gæller. https://lex.dk/g%C3%A6ller
 f:levesteder-hvem-skal-op a f:SortTask ; f:exercises f:levesteder ;
   f:prompt "Her er en haj, en hval, en sild, en sæl og en torsk. De bor alle i havet. Hvem skal op til overfladen for at ånde?"@da ;
   f:groups (
@@ -98,7 +122,11 @@ f:levesteder-hvem-skal-op a f:SortTask ; f:exercises f:levesteder ;
     [ f:label "Bliver nede"@da ; f:cards ( f:sted-haj f:sted-sild f:sted-torsk ) ]
   ) ;
   f:hint "Hvem har gæller, og hvem har lunger ligesom dig?"@da ;
-  f:because "Hvalen og sælen har lunger. Hajen, silden og torsken tager ilt ud af vandet med gæller."@da .
+  f:because "Hvalen og sælen har lunger. Hajen, silden og torsken tager ilt ud af vandet med gæller."@da ;
+  f:sources (
+    [ f:claim "Fisk ånder med gæller under vandet."@da ; f:title "Gæller, Lex" ; f:url <https://lex.dk/g%C3%A6ller> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Hvaler skal op til overfladen for at trække vejret."@da ; f:title "Hvaler, Lex" ; f:url <https://lex.dk/hvaler> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
 
 f:levesteder-otte-steder a f:NumberTask ; f:exercises f:levesteder ;
   f:figure "habitat-eight" ;
@@ -107,7 +135,6 @@ f:levesteder-otte-steder a f:NumberTask ; f:exercises f:levesteder ;
   f:hint "Find først alle dem med dråber. Tag så dem væk, der har en sol."@da ;
   f:because "Sted 1, 4 og 6 er både fugtige og mørke. Sted 3 og 7 er fugtige, men dér skinner Solen."@da .
 
-# Kilde, læst: havskildpadder lægger æg på stranden. https://lex.dk/havskildpadder
 f:levesteder-to-steder a f:SortTask ; f:exercises f:levesteder ;
   f:prompt "Her er en frø, en havskildpadde, en sild og en torsk. Alle fire bruger vand. Hvem har også brug for land?"@da ;
   f:groups (
@@ -115,7 +142,10 @@ f:levesteder-to-steder a f:SortTask ; f:exercises f:levesteder ;
     [ f:label "Kun vand"@da ; f:cards ( f:sted-sild f:sted-torsk ) ]
   ) ;
   f:hint "Hvor lægger de deres æg, og hvor bor de resten af livet?"@da ;
-  f:because "Frøen lægger æg i vand og jager på land. Havskildpadden gør det omvendt: den lever i havet og lægger æg i sandet. Ungen i ægget skal have luft gennem skallen, og under vand ville den drukne. Silden og torsken klarer sig i vandet hele livet."@da .
+  f:because "Frøen lægger æg i vand og jager på land. Havskildpadden gør det omvendt: den lever i havet og lægger æg i sandet. Ungen i ægget skal have luft gennem skallen, og under vand ville den drukne. Silden og torsken klarer sig i vandet hele livet."@da ;
+  f:sources (
+    [ f:claim "Havskildpadder lever i havet og lægger deres æg på stranden."@da ; f:title "Havskildpadder, Lex" ; f:url <https://lex.dk/havskildpadder> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
 
 f:levesteder-vandhullet a f:EvidenceTask ; f:exercises f:levesteder ;
   f:prompt "Frøerne er væk fra vandhullet. Peg på den linje, der viser, hvad æggene manglede."@da ;
@@ -149,12 +179,14 @@ f:levesteder-traeets-etager a f:OrderTask ; f:exercises f:levesteder ;
   f:hint "Begynd under jorden, og gå opad."@da ;
   f:because "De bor i det samme træ, men på hver sin etage. Derfor er de ikke i vejen for hinanden."@da .
 
-# Kilde, læst: isbjørnen jager fra havisen og tærer på fedtet, mens den har unger. https://lex.dk/isbj%C3%B8rn
 f:levesteder-isen-smelter a f:OrderTask ; f:exercises f:levesteder ;
   f:prompt "Havisen smelter tidligere på foråret. Hvad følger af hvad? Læg det første først."@da ;
   f:order ( "Isen bliver væk"@da "Bjørnen kan ikke stå og vente ved et hul"@da "Den fanger færre sæler"@da "Dens fedt bliver tyndere"@da "Den får svært ved at give sine unger mælk"@da ) ;
   f:hint "Hvad bruger bjørnen isen til?"@da ;
-  f:because "Bjørnen dør ikke af varme. Den mangler det sted, den jager fra, og så mangler den mad. Fedtet er både varme og madpakke, og det skal også blive til mælk."@da .
+  f:because "Bjørnen dør ikke af varme. Den mangler det sted, den jager fra, og så mangler den mad. Fedtet er både varme og madpakke, og det skal også blive til mælk."@da ;
+  f:sources (
+    [ f:claim "Isbjørnen jager fra havisen, og den har svært ved at klare sig, når isen forsvinder."@da ; f:title "Isbjørn, Lex" ; f:url <https://lex.dk/isbj%C3%B8rn> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
 
 f:levesteder-opdigtet-dyr a f:EvidenceTask ; f:exercises f:levesteder ;
   f:prompt "Forskere har fundet et ukendt dyr. Peg på de to linjer, der viser, at det må bo et sted med vand."@da ;
