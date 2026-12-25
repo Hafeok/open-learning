@@ -1,9 +1,7 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: felterne på figurerne er tegnet ud fra deres navne, og et særskilt script regner ruter og afstande ud på gitteret.
-# Rækkerne tælles nedefra på et skakbræt, og a1 er mørkt: https://en.wikipedia.org/wiki/Algebraic_notation_(chess)
-# I et regneark tælles rækkerne ovenfra, og efter Z kommer AA: https://support.microsoft.com/excel
-# Kilderne er ikke åbnet.
 
 f:modul-placering a f:Module ;
   f:teaches f:placering ;
@@ -26,7 +24,10 @@ f:modul-placering a f:Module ;
     [ f:figure "cell-b3" ;
       f:text "Med et bogstav og et tal går det ikke galt. Skriver du 3B, kan alle stadig se, hvad du mener: kolonne {a:B} og række {b:3}."@da ]
     [ f:figure "cell-top" ;
-      f:text "Hvor begynder tallene? Det er en aftale. På et {a:skakbræt} tæller man nedefra. I et {b:regneark} på computeren tæller man ovenfra. Så ligger B2 to forskellige steder, og du skal altid se på kanten først."@da ]
+      f:text "Hvor begynder tallene? Det er en aftale. På et {a:skakbræt} tæller man nedefra. I et {b:regneark} på computeren tæller man ovenfra. Så ligger B2 to forskellige steder, og du skal altid se på kanten først."@da ;
+      f:sources (
+        [ f:claim "På et skakbræt tælles rækkerne fra den hvide spillers side."@da ; f:title "Algebraisk notation (skak)" ; f:url <https://da.wikipedia.org/wiki/Algebraisk_notation_(skak)> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Cellerne i et regneark har navne som B1 og B6: et bogstav for kolonnen og et tal for rækken."@da ; f:title "regneark" ; f:url <https://lex.dk/regneark> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "cell-around" ;
       f:text "Går du om på den anden side af bordet, ligger A til højre for dig. Men feltet hedder stadig {a:B3}. Navnet sidder på brættet og ikke på dig. Højre og venstre følger med dig. Det gør B3 ikke."@da ]
     [ f:figure "cell-sideways" ;
@@ -36,17 +37,28 @@ f:modul-placering a f:Module ;
     [ f:figure "cell-routes" ;
       f:text "Fra {a:B2} til {b:E4} må du kun gå hen og op. Der er 3 skridt hen og 2 skridt op. Det er 5 i alt. Du kan gå mange veje, men de er alle 5 lange. De samme skridt kommer bare i en anden rækkefølge."@da ]
     [ f:figure "cell-chess" ;
-      f:text "Et skakbræt har 8 kolonner og 8 rækker. {a:a1} er mørkt. Hvert skridt hen eller op skifter farve. Derfor er b1 lyst, og b2 er mørkt igen. Navnet fortæller dig altså også farven."@da ]
+      f:text "Et skakbræt har 8 kolonner og 8 rækker. {a:a1} er mørkt. Hvert skridt hen eller op skifter farve. Derfor er b1 lyst, og b2 er mørkt igen. Navnet fortæller dig altså også farven."@da ;
+      f:sources (
+        [ f:claim "Et skakbræt har 64 felter."@da ; f:title "skak" ; f:url <https://lex.dk/skak> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Brættet lægges, så hver spiller har et hvidt felt i det højre hjørne. Så er feltet i det venstre hjørne mørkt."@da ; f:title "Skak" ; f:url <https://da.wikipedia.org/wiki/Skak> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "cell-chess" ;
-      f:text "Hvorfor er {a:a1} mørkt og ikke lyst? Det er en aftale. Alle lægger brættet på samme måde. Det er også en aftale, at man skriver små bogstaver i skak. a1 og A1 er det samme sted."@da ]
+      f:text "Hvorfor er {a:a1} mørkt og ikke lyst? Det er en aftale. Alle lægger brættet på samme måde. Det er også en aftale, at man skriver små bogstaver i skak. a1 og A1 er det samme sted."@da ;
+      f:sources (
+        [ f:claim "I skak skriver man kolonnerne med små bogstaver fra a til h."@da ; f:title "Algebraisk notation (skak)" ; f:url <https://da.wikipedia.org/wiki/Algebraisk_notation_(skak)> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "cell-letters" ;
-      f:text "Hvad gør man, når der ikke er flere bogstaver? I et regneark hedder kolonnen efter Z {a:AA}. Så kommer AB og AC. Man begynder forfra med to bogstaver."@da ]
+      f:text "Hvad gør man, når der ikke er flere bogstaver? I et regneark hedder kolonnen efter Z {a:AA}. Så kommer AB og AC. Man begynder forfra med to bogstaver."@da ;
+      f:sources (
+        [ f:claim "I et regneark hedder kolonnen efter Z AA."@da ; f:title "Excel column numbering" ; f:url <https://www.johndcook.com/blog/?p=247423> ] ) ]
     [ f:figure "cell-letters" ;
       f:text "Det ligner 10, der kommer efter 9. Men bogstaver har ikke noget nul. Derfor hedder det {a:AA}, hvor tallene har 10."@da ]
     [ f:figure "cell-finer" ;
-      f:text "Et felt er ikke et punkt. Skatten kan ligge i hjørnet af B3. Skal det være mere præcist, gør du felterne {a:mindre}. Sådan er en skærm lavet. Den har millioner af små felter, og hvert felt har sin egen farve."@da ]
+      f:text "Et felt er ikke et punkt. Skatten kan ligge i hjørnet af B3. Skal det være mere præcist, gør du felterne {a:mindre}. Sådan er en skærm lavet. Den har millioner af små felter, og hvert felt har sin egen farve."@da ;
+      f:sources (
+        [ f:claim "Et digitalt billede er delt op i små felter, som hver har en farve."@da ; f:title "pixel" ; f:url <https://lex.dk/pixel> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "cell-floors" ;
-      f:text "Hvad nu, hvis skatten ligger i et højhus? Så er to ting ikke nok. B3 findes på hver etage. Du skal også sige {a:etagen}. Skal navnet vise vej, bruger du to ting på en flade og tre i et rum."@da ]
+      f:text "Hvad nu, hvis skatten ligger i et højhus? Så er to ting ikke nok. B3 findes på hver etage. Du skal også sige {a:etagen}. Skal navnet vise vej, bruger du to ting på en flade og tre i et rum."@da ;
+      f:sources (
+        [ f:claim "I et rum skal der tre koordinater til."@da ; f:title "koordinatsystem" ; f:url <https://lex.dk/koordinatsystem> ; f:read "2026-12-25"^^xsd:date ] ) ]
   ) ;
   f:tasks (
     f:placering-stjernen

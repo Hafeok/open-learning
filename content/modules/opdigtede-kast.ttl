@@ -1,10 +1,9 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kobling: chanceforsøg, tabeller og at tælle kombinationer.
 # Kontrol af facit: et særskilt script skriver alle rækker med 3, 4, 5 og 6 kast op og tæller dem. Tallene for 40 og 100 kast er regnet ud: 74 ud af 100 rækker med 40 kast har en serie på mindst 5, 3 ud af 10.000 har ingen serie på 3 eller mere, og 97 ud af 100 rækker med 100 kast har en serie på mindst 5.
 # Den ærlige række er lavet af en computer med tilfældige tal. Den er valgt blandt få, så dens længste serie er helt almindelig. Den opdigtede er skrevet i hånden.
-# Musik i tilfældig rækkefølge, der ikke føltes tilfældig: https://engineering.atspotify.com/2014/02/how-to-shuffle-songs
-# Kilden er ikke åbnet.
 
 f:modul-opdigtede-kast a f:Module ;
   f:teaches f:opdigtede-kast ;
@@ -33,7 +32,9 @@ f:modul-opdigtede-kast a f:Module ;
     [ f:figure "fake-runs" ;
       f:text "Var 6 i træk så mistænkeligt? Nej. En computer har regnet på 40 kast. 74 ud af 100 rækker har en serie på mindst 5, og 46 ud af 100 har en på mindst 6. Så {a:række 1} er helt almindelig."@da ]
     [ f:figure "fake-switch" ;
-      f:text "Hvorfor finder folk på for korte serier? De tror, at mønten skal skifte. Efter to kroner føles en plat rigtig. Men mønten husker ikke. Efter en krone er det halvdelen af gangene en krone igen."@da ]
+      f:text "Hvorfor finder folk på for korte serier? De tror, at mønten skal skifte. Efter to kroner føles en plat rigtig. Men mønten husker ikke. Efter en krone er det halvdelen af gangene en krone igen."@da ;
+      f:sources (
+        [ f:claim "Folk, der selv finder på en række kast, skifter for tit mellem krone og plat."@da ; f:title "The perception of randomness" ; f:url <https://cris.huji.ac.il/en/publications/the-perception-of-randomness/> ] ) ]
     [ f:figure "fake-switch" ;
       f:text "Hvorfor føles det sådan? Man ved, at der skal komme cirka lige mange af hver. Så prøver man at få det til at passe med det samme. Men det passer først efter mange kast, og ingen retter op på det undervejs."@da ]
     [ f:figure "fake-switch" ;
@@ -47,7 +48,9 @@ f:modul-opdigtede-kast a f:Module ;
     [ f:figure "fake-forty" ;
       f:text "Tænk, at 10.000 ærlige hold kaster 40 gange. Så venter du, at cirka {b:3} af dem aldrig får 3 i træk. De har ikke snydt. Derfor siger man, at det er mistænkeligt, og beder dem kaste igen."@da ]
     [ f:figure "fake-music" ;
-      f:text "Det samme sker med musik. Du har mange sange med {a:den samme sanger}. Blander en maskine helt tilfældigt, kommer sangeren tit flere gange i træk. Så klagede folk over, at det ikke var tilfældigt. Derfor blander nogle programmer med vilje mindre tilfældigt."@da ]
+      f:text "Det samme sker med musik. Du har mange sange med {a:den samme sanger}. Blander en maskine helt tilfældigt, kommer sangeren tit flere gange i træk. Så klagede folk over, at det ikke var tilfældigt. Derfor blander nogle programmer med vilje mindre tilfældigt."@da ;
+      f:sources (
+        [ f:claim "Lyttere syntes ikke, at sange i helt tilfældig rækkefølge var tilfældige. Derfor blev blandingen lavet om."@da ; f:title "How to shuffle songs?" ; f:url <https://engineering.atspotify.com/2014/02/how-to-shuffle-songs> ] ) ]
   ) ;
   f:tasks (
     f:opdigtede-kast-laengste

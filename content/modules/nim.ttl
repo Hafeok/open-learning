@@ -1,9 +1,7 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: et særskilt script spiller alle spil til ende og finder de farlige tal.
-# Nim og bevis for metoden: https://en.wikipedia.org/wiki/Nim
-# Maskinen Nimrod fra 1951: https://en.wikipedia.org/wiki/Nimrod_(computer)
-# Kilderne er ikke åbnet.
 
 f:modul-nim a f:Module ;
   f:teaches f:nim ;
@@ -40,15 +38,22 @@ f:modul-nim a f:Module ;
     [ f:figure "nim-last-loses" ;
       f:text "Lav reglen om: den, der tager den sidste, taber. Så er {b:1} farligt, for den skal du tage. Fra 2 og 3 kan du give 1 videre, så de er gode. Fra {b:4} kan du kun komme til 3 og 2, så 4 er farligt. Bliv ved, og du får 1, 4, 7 og 10."@da ]
     [ f:figure "nim-two-piles" ;
-      f:text "Her er to lige store bunker. Man må tage så mange, man vil, men kun fra én bunke. Den sidste vinder. Lige meget hvad {b:den anden} gør, kan {a:du} gøre det samme i den anden bunke. Så har du altid et svar."@da ]
+      f:text "Her er to lige store bunker. Man må tage så mange, man vil, men kun fra én bunke. Den sidste vinder. Lige meget hvad {b:den anden} gør, kan {a:du} gøre det samme i den anden bunke. Så har du altid et svar."@da ;
+      f:sources (
+        [ f:claim "Nim spilles med bunker. Man tager så mange, man vil, fra én bunke."@da ; f:title "nim" ; f:url <https://lex.dk/nim> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "nim-two-uneven" ;
-      f:text "Er bunkerne ikke lige store, så {a:gør dem lige store}. Så er det den anden, der står med to ens. Med tre bunker findes der også en regel, men den er sværere. Den bruger tal skrevet med kun 0 og 1. Den kommer senere."@da ]
+      f:text "Er bunkerne ikke lige store, så {a:gør dem lige store}. Så er det den anden, der står med to ens. Med tre bunker findes der også en regel, men den er sværere. Den bruger tal skrevet med kun 0 og 1. Den kommer senere."@da ;
+      f:sources (
+        [ f:claim "Med flere bunker findes den vindende plan ved at skrive tallene med kun 0 og 1."@da ; f:title "nim" ; f:url <https://lex.dk/nim> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "nim-waiting" ;
       f:text "Står du på et farligt tal, har du så tabt? Ikke endnu. Den anden skal svare rigtigt hver gang. Tag 1, så spillet varer længe, og vent på en fejl. Så snart den anden tager forkert, er du foran."@da ]
     [ f:figure "nim-backwards" ;
       f:text "Hvorfor virkede det at begynde bagfra? Fordi slutningen er så lille, at man kan se det hele. Når du kender 3, kan du finde 6. Når du kender 6, kan du finde 9. Hvert svar bygger på det forrige."@da ]
     [ f:figure "nim-machine" ;
-      f:text "I 1951 kunne man spille mod en maskine, der kunne spillet med bunker. Den hed Nimrod. Mange spil kan man ikke regne hele vejen, for de kan gå på alt for mange måder. I skak ved ingen endnu, om den, der begynder, altid kan vinde."@da ]
+      f:text "I 1951 kunne man spille mod en maskine, der kunne spillet med bunker. Den hed Nimrod. Mange spil kan man ikke regne hele vejen, for de kan gå på alt for mange måder. I skak ved ingen endnu, om den, der begynder, altid kan vinde."@da ;
+      f:sources (
+        [ f:claim "Maskinen Nimrod spillede nim mod mennesker i 1951."@da ; f:title "Nimrod (computer)" ; f:url <https://en.wikipedia.org/wiki/Nimrod_(computer)> ]
+        [ f:claim "I skak er antallet af træk så stort, at selv de hurtigste computere ikke kan regne det hele igennem."@da ; f:title "computerskak" ; f:url <https://lex.dk/computerskak> ; f:read "2026-12-25"^^xsd:date ] ) ]
   ) ;
   f:tasks (
     f:nim-otte

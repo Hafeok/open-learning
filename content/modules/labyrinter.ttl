@@ -1,10 +1,7 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: labyrinterne er lavet af et script, og et andet script går dem igennem. Det tæller skridt, blindgyder og veje og følger væggen med højre hånd. Figurerne er tegnet ud fra de samme data.
-# Højre hånd på væggen, og hvornår det ikke virker, og metoden med streger (Trémaux): https://en.wikipedia.org/wiki/Maze-solving_algorithm
-# Ariadnes tråd: https://lex.dk/Ariadne
-# Gamle labyrinter med kun én gang: https://lex.dk/labyrint
-# Kilderne er ikke åbnet.
 
 f:modul-labyrinter a f:Module ;
   f:teaches f:labyrinter ;
@@ -25,7 +22,9 @@ f:modul-labyrinter a f:Module ;
     [ f:figure "maze-loop" ;
       f:text "En ring kan også hænge på siden af vejen med kun én gang ind. Den fører ingen steder hen, men reglen farver den ikke. Så det, der er tilbage, er ikke altid kun vejen. Men {a:vejen} er altid med."@da ]
     [ f:figure "maze-hand" ;
-      f:text "Nu står du inde i labyrinten og kan ikke se den ovenfra. Læg {a:højre hånd} på væggen, og gå. Slip aldrig væggen. Du kan komme ind i en blindgyde, men så følger du væggen ud af den igen."@da ]
+      f:text "Nu står du inde i labyrinten og kan ikke se den ovenfra. Læg {a:højre hånd} på væggen, og gå. Slip aldrig væggen. Du kan komme ind i en blindgyde, men så følger du væggen ud af den igen."@da ;
+      f:sources (
+        [ f:claim "I mange labyrinter kommer man ud ved at holde den ene hånd på væggen."@da ; f:title "Labyrint" ; f:url <https://da.wikipedia.org/wiki/Labyrint> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "maze-string" ;
       f:text "Hvorfor virker det? Indgangen og udgangen deler væggene i to. Tænk på dem til højre som én lang {a:snor}, der er lagt i bugter. Den begynder ved indgangen og slutter ved udgangen. Følger du den, kommer du ud."@da ]
     [ f:figure "maze-hand" ;
@@ -35,13 +34,17 @@ f:modul-labyrinter a f:Module ;
     [ f:figure "maze-chalk" ;
       f:text "Der findes en metode, der virker i alle labyrinter. Tag et stykke kridt med. Sæt en {a:streg} på gulvet, hver gang du går ind i en gang, og hver gang du går ud af en."@da ]
     [ f:figure "maze-chalk" ;
-      f:text "I en blindgyde vender du om. Kommer du til et nyt kryds, så vælg en gang uden streger. Kommer du ad en ny gang til et kryds, du kender, så {a:vend om}. Kan du ikke det, så tag en gang med færrest streger. Gå aldrig ind, hvor der er {b:to}."@da ]
+      f:text "I en blindgyde vender du om. Kommer du til et nyt kryds, så vælg en gang uden streger. Kommer du ad en ny gang til et kryds, du kender, så {a:vend om}. Kan du ikke det, så tag en gang med færrest streger. Gå aldrig ind, hvor der er {b:to}."@da ;
+      f:sources (
+        [ f:claim "Metoden med to streger i hver gang virker i alle labyrinter og er kendt som Trémaux' metode."@da ; f:title "Maze-solving algorithm" ; f:url <https://en.wikipedia.org/wiki/Maze-solving_algorithm> ] ) ]
     [ f:figure "maze-chalk" ;
       f:text "Hvorfor vende om ved et kryds, du kender? Ellers kan du gå rundt i en ring igen og igen. Du går ikke glip af noget. De andre gange fra krydset prøver du senere."@da ]
     [ f:figure "maze-chalk" ;
       f:text "Hvorfor stopper det altid? Du går højst to ture gennem den samme gang, én hver vej. Der er kun så mange gange, så på et tidspunkt er der ikke flere at gå i. Er der ikke noget mål, ender du ved starten med {b:to streger} alle steder."@da ]
     [ f:figure "maze-thread" ;
-      f:text "Metoden er gammel som idé. I et græsk sagn går Theseus ind i en labyrint. Ariadne giver ham en {a:tråd}. Den ruller han ud, så han kan finde tilbage. Tråden husker for ham, og det gør kridtet også."@da ]
+      f:text "Metoden er gammel som idé. I et græsk sagn går Theseus ind i en labyrint. Ariadne giver ham en {a:tråd}. Den ruller han ud, så han kan finde tilbage. Tråden husker for ham, og det gør kridtet også."@da ;
+      f:sources (
+        [ f:claim "Ariadne gav Theseus et garnnøgle, så han kunne finde ud af labyrinten igen."@da ; f:title "Ariadne" ; f:url <https://lex.dk/Ariadne> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "maze-wave" ;
       f:text "Hvad er den korteste vej? Skriv {a:0} ved start. Skriv 1 i de felter, du kan nå med ét skridt. Skriv 2 i dem, du kan nå derfra, og bliv ved. Et felt, der har et tal, får ikke et nyt."@da ]
     [ f:figure "maze-wave-back" ;
@@ -51,11 +54,17 @@ f:modul-labyrinter a f:Module ;
     [ f:figure "maze-split" ;
       f:text "Hvad nu, hvis tallene holder op med at sprede sig, og målet ikke har fået et? Så findes der {b:ingen vej}. Det er også et svar. Den, der kun prøver sig frem, kan aldrig være sikker på det."@da ]
     [ f:figure "maze-old" ;
-      f:text "På gulvet i mange gamle kirker ligger der labyrinter, som man ikke kan fare vild i. De har kun én lang gang, der snor sig ind til midten. Der er ikke et eneste kryds."@da ]
+      f:text "På gulvet i mange gamle kirker ligger der labyrinter, som man ikke kan fare vild i. De har kun én lang gang, der snor sig ind til midten. Der er ikke et eneste kryds."@da ;
+      f:sources (
+        [ f:claim "I gulvet i mange gamle kirker findes labyrinter uden blindgyder."@da ; f:title "labyrint" ; f:url <https://lex.dk/labyrint> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "maze-old" ;
-      f:text "Hvorfor skulle Theseus så have en tråd? I sagnet er labyrinten så fuld af gange, at man farer vild. Men de gamle tegninger af den har tit kun én gang. Sagnet og tegningerne passer altså ikke sammen. I dag bruger vi ordet om begge slags."@da ]
+      f:text "Hvorfor skulle Theseus så have en tråd? I sagnet er labyrinten så fuld af gange, at man farer vild. Men på et gammelt romersk billede af den er der ingen blindgyder. Sagnet og billedet passer altså ikke sammen. I dag bruger vi ordet om begge slags."@da ;
+      f:sources (
+        [ f:claim "Et romersk gulvbillede viser Theseus i en labyrint uden blindgyder."@da ; f:title "labyrint" ; f:url <https://lex.dk/labyrint> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "maze-map" ;
-      f:text "Et kort er også en labyrint. Vejene er gange, og vejkrydsene er kryds. En computer kan finde vej for dig med en metode, der ligner den med tallene. Den tæller bare minutter i stedet for skridt."@da ]
+      f:text "Et kort er også en labyrint. Vejene er gange, og vejkrydsene er kryds. En computer kan finde vej for dig med en metode, der ligner den med tallene. Den tæller bare minutter i stedet for skridt."@da ;
+      f:sources (
+        [ f:claim "Dijkstras algoritme finder den korteste vej mellem punkter, der er forbundet med veje af forskellig længde."@da ; f:title "Dijkstras algoritme" ; f:url <https://da.wikipedia.org/wiki/Dijkstras_algoritme> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "maze-map" ;
       f:text "Med minutter må et tal gerne blive rettet. Her tager vejen foroven 16 minutter. Vejen forneden har flere kryds, men den tager kun 14. Hvordan computeren gør det, kommer i emnet Den korteste vej."@da ]
   ) ;
