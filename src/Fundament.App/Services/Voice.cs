@@ -27,6 +27,5 @@ public sealed class Voice(AppState state, Device device) : IVoice
 
     public Task StopAsync() => device.StopSpeakingAsync().AsTask();
 
-    // A voice on the device would say the name of the letter, and that is not its sound.
-    private bool HasVoiceFor(string text) => device.Voice is not null && !Speech.IsSound(text);
+    private bool HasVoiceFor(string text) => device.Voice is not null && !Speech.NeedsRecording(text);
 }

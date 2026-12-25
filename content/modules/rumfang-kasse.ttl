@@ -1,0 +1,172 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et script bygger hver kasse af terninger og tæller dem. Antal forskellige kasser, malede terninger og flader er også talt, ikke regnet.
+
+f:modul-rumfang-kasse a f:Module ;
+  f:teaches f:rumfang-kasse ;
+  f:question "Hvor mange små terninger på 1 centimeter kan der være i en liter mælk?"@da ;
+  f:steps (
+    [ f:figure "vol-litre-cubes" ;
+      f:text "{a:En liter mælk} og {b:en lille terning} på 1 centimeter. Hvor mange terninger kan der være i kartonen? Er det 10, 100 eller flere? Gæt, før du går videre."@da ]
+    [ f:figure "vol-fill" ;
+      f:text "Hvor meget noget fylder i rummet, hedder dets rumfang. På en flade tæller man tern. I rummet tæller man {a:terninger}. De kan stå tæt uden huller, så alt bliver talt præcis én gang."@da ]
+    [ f:figure "vol-layer" ;
+      f:text "Begynd med bunden. Der er 3 rækker med 4 terninger. Det er 12, ligesom med tern på papir. Tallet er altså bundens areal. {a:Et lag}, der er 1 højt, har lige så mange terninger, som bunden har tern."@da ]
+    [ f:figure "vol-layers" ;
+      f:text "Læg {a:et lag til} oven på {b:det første}. Hvert lag er ens. 2 lag med 12 er 24. Rumfanget er altså bundens areal ganget med højden."@da ]
+    [ f:figure "vol-three" ;
+      f:text "Så kan du regne en kasse ud af tre mål: hvor lang den er, hvor dyb den er, og hvor høj den er. 5 gange 3 er 15, og 15 gange 2 er 30. Et areal har to retninger, og et rumfang har tre."@da ]
+    [ f:figure "vol-turned" ;
+      f:text "Det er lige meget, hvilket mål du begynder med. Vend {a:kassen}, så den står {b:på højkant}. Nu er bunden en anden, og der er flere lag. Men der er ikke kommet flere terninger. Alle tre har 24."@da ]
+    [ f:figure "vol-hidden" ;
+      f:text "Tæller du kun dem, du kan se, mangler der nogle. Her kan du se 19, men der er 27. 8 er gemt. Lagene finder dem alle: 3 lag med 9."@da ]
+    [ f:figure "vol-cm" ;
+      f:text "En terning på 1 centimeter på hver led hedder {a:en kubikcentimeter}. Man skriver cm³. Det lille 3-tal siger, at der er tre retninger: hen, ind og op. Tre mål bliver til ét tal."@da ]
+    [ f:figure "vol-litre" ;
+      f:text "Man har aftalt, at en liter er en terning med 10 centimeter på hver led. {b:Ét lag} har 10 gange 10, altså 100. {a:Der er 10 lag}. 10 gange 100 er 1000. Der går 1000 små terninger på en liter!"@da ;
+      f:sources (
+        [ f:claim "En liter er en kubikdecimeter."@da ; f:title "liter" ; f:url <https://lex.dk/liter> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "vol-litre" ;
+      f:text "Så er en kubikcentimeter en tusindedel af en liter. Det hedder også en milliliter. Kubikcentimeter og milliliter er altså to navne for det samme. Formen betyder ikke noget. En liter er en liter, også i en rund flaske."@da ]
+    [ f:figure "vol-cubic-metre" ;
+      f:text "En {a:kubikmeter} er 1 meter på hver led. Der kan stå 10 literterninger langs hver kant. 10 gange 10 gange 10 er 1000 liter. 1 liter vand vejer cirka 1 kilo, så det hele vejer cirka 1000."@da ;
+      f:sources (
+        [ f:claim "En kubikmeter er 1000 liter."@da ; f:title "kubikmeter" ; f:url <https://lex.dk/kubikmeter> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En kubikcentimeter vand vejer 1 gram."@da ; f:title "vand" ; f:url <https://lex.dk/vand> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "vol-steps" ;
+      f:text "Er figuren ikke én kasse, så del den i flere. {b:Den lange} er 5 gange 2 gange 1, altså 10. {a:Den høje} er 2 gange 2 gange 2, altså 8. Tilsammen er det 18."@da ]
+    [ f:figure "vol-half" ;
+      f:text "Målene behøver ikke være hele tal. {b:Det øverste lag} er kun halvt så højt. Det er 8 halve terninger, og de er lige så meget som 4 hele. Med {a:de 8 hele} er rumfanget 12."@da ]
+    [ f:figure "vol-stone" ;
+      f:text "Hvad er rumfanget af en sten? Den har ingen lige sider. Læg den i {b:et glas med lige sider}, så den er helt under vand. Sten og vand kan ikke være samme sted, så vandet stiger."@da ]
+    [ f:figure "vol-stone" ;
+      f:text "Bunden er 50 cm², og vandet stiger {a:2 cm}. Det er et lag på 100 cm³. Så meget fylder stenen. Flyder tingen, må du holde den helt under vand."@da ]
+    [ f:figure "vol-surface" ;
+      f:text "8 terninger kan stå på mange måder. {a:Samlet} har de 24 flader udenpå. {b:På en række} har de 34. Når to terninger rører hinanden, gemmer de to flader. Samlet er der flest gemte."@da ]
+    [ f:figure "vol-surface" ;
+      f:text "Rumfanget er det samme, men der går mere pap til {b:den lange}. Derfor er en sparsom æske næsten {a:en terning}. En mælkekarton er alligevel høj, for man skal også kunne holde på den."@da ]
+    [ f:figure "vol-thick" ;
+      f:text "En kasse har to rumfang. Det ene er, hvor meget kassen fylder på hylden. Det andet er, hvor meget der er {a:plads til indeni}. Væggene tager forskellen. En køletaske er stor udenpå og lille indeni."@da ]
+    [ f:figure "vol-round" ;
+      f:text "Lagene virker også til runde ting. {a:En cylinder} er en stak ens cirkler. Men så skal man kende cirklens areal, og det kommer senere. I en pyramide er lagene ikke ens, så den kommer også senere."@da ]
+  ) ;
+  f:tasks (
+    f:rumfang-kasse-kasse
+    f:rumfang-kasse-gemte
+    f:rumfang-kasse-en-liter
+    f:rumfang-kasse-hoejden
+    f:rumfang-kasse-akvarium
+    f:rumfang-kasse-trappe
+    f:rumfang-kasse-orden
+    f:rumfang-kasse-sten
+    f:rumfang-kasse-byggeri
+    f:rumfang-kasse-forskellige-kasser
+    f:rumfang-kasse-tolv-pakkes-ind
+    f:rumfang-kasse-ikke-malet
+    f:rumfang-kasse-store-i-kasse
+    f:rumfang-kasse-badekar
+  ) .
+
+f:rumfang-kasse-kasse a f:NumberTask ; f:exercises f:rumfang-kasse ;
+  f:figure "vol-task-box" ;
+  f:prompt "Hvor mange terninger er der i kassen?"@da ;
+  f:answer 30 ;
+  f:hint "Tæl det øverste lag. Hvor mange lag er der?"@da ;
+  f:because "Et lag er 3 gange 5, altså 15. 2 lag er 30."@da .
+
+f:rumfang-kasse-gemte a f:NumberTask ; f:exercises f:rumfang-kasse ;
+  f:figure "vol-task-hidden" ;
+  f:prompt "Hvor mange terninger er kassen bygget af? Der er ingen huller."@da ;
+  f:answer 36 ;
+  f:hint "Du kan ikke se dem alle. Hvor mange er der i ét lag?"@da ;
+  f:because "Et lag er 3 gange 4, altså 12. 3 lag er 36."@da .
+
+f:rumfang-kasse-en-liter a f:SortTask ; f:exercises f:rumfang-kasse ;
+  f:prompt "Tallene er centimeter. Hvilke kasser rummer præcis 1 liter?"@da ;
+  f:groups (
+    [ f:label "1 liter"@da ; f:cards ( f:kasse-a f:kasse-b f:kasse-e ) ]
+    [ f:label "Mere"@da ; f:cards ( f:kasse-d f:kasse-g ) ]
+    [ f:label "Mindre"@da ; f:cards ( f:kasse-c f:kasse-f ) ]
+  ) ;
+  f:hint "1 liter er 1000 kubikcentimeter. Gang to af tallene først, så det bliver nemt."@da ;
+  f:because "Kasse 1, 4 og 6 er alle 1000 kubikcentimeter. De har bare hver sin form."@da .
+
+f:rumfang-kasse-hoejden a f:NumberTask ; f:exercises f:rumfang-kasse ;
+  f:prompt "En kasse er 5 cm lang og 4 cm bred. Der er præcis plads til 60 terninger på 1 cm. Hvor mange centimeter høj er den?"@da ;
+  f:answer 3 ;
+  f:hint "Hvor mange terninger er der i bunden? Hvor mange lag skal der til, før der er 60?"@da ;
+  f:because "Bunden har 20, og 3 gange 20 er 60."@da .
+
+f:rumfang-kasse-akvarium a f:NumberTask ; f:exercises f:rumfang-kasse ;
+  f:figure "vol-task-aquarium" ;
+  f:prompt "Hvor mange liter vand er der plads til i akvariet?"@da ;
+  f:answer 60 ;
+  f:hint "1 liter er en terning på 10 centimeter. Hvor mange af dem kan stå langs hver kant?"@da ;
+  f:because "5 gange 3 gange 4 er 60. Det er nemmere end at regne i centimeter."@da .
+
+f:rumfang-kasse-trappe a f:NumberTask ; f:exercises f:rumfang-kasse ;
+  f:figure "vol-task-steps" ;
+  f:prompt "Trappen er bygget af terninger hele vejen ned. Hvor mange er der?"@da ;
+  f:answer 24 ;
+  f:hint "Del trappen i tre skiver: en lav, en mellem og en høj."@da ;
+  f:because "Skiverne har 4, 8 og 12. Tilsammen er det 24."@da .
+
+f:rumfang-kasse-orden a f:OrderTask ; f:exercises f:rumfang-kasse ;
+  f:prompt "Læg kasserne i orden, så det mindste rumfang ligger først."@da ;
+  f:order ( "1 gange 2 gange 9"@da "4 gange 5 gange 1"@da "2 gange 3 gange 4"@da "3 gange 3 gange 3"@da "2 gange 2 gange 8"@da ) ;
+  f:hint "Det største tal siger ikke alt. Gang alle tre."@da ;
+  f:because "18, 20, 24, 27 og 32."@da .
+
+f:rumfang-kasse-sten a f:NumberTask ; f:exercises f:rumfang-kasse ;
+  f:prompt "Et glas med lige sider har en bund på 30 cm². Du lægger en sten i, så den er helt under vand. Vandet stiger 3 cm. Hvor mange kubikcentimeter er stenen?"@da ;
+  f:answer 90 ;
+  f:hint "Hvor meget fylder det lag vand, der er kommet til?"@da ;
+  f:because "Laget er 3 gange 30, altså 90. Stenen har skubbet lige så meget vand væk, som den selv fylder."@da .
+
+f:rumfang-kasse-byggeri a f:NumberTask ; f:exercises f:rumfang-kasse ;
+  f:figure "vol-task-l" ;
+  f:prompt "Hvor mange terninger er byggeriet lavet af? Der er ingen huller."@da ;
+  f:answer 21 ;
+  f:hint "Del det i to kasser. Du må selv vælge hvordan."@da ;
+  f:because "Bunden er 5 gange 3, altså 15. Tårnet ovenpå er 1 gange 3 gange 2, altså 6."@da .
+
+f:rumfang-kasse-forskellige-kasser a f:NumberTask ; f:exercises f:rumfang-kasse ;
+  f:prompt "Du har 12 terninger og bruger dem alle til én kasse uden huller. En kasse, der bare er vendt, tæller ikke som ny. Hvor mange forskellige kan du bygge?"@da ;
+  f:answer 4 ;
+  f:hint "Begynd med dem, der kun er 1 høje. Prøv så med 2 lag."@da ;
+  f:because "Med 1 lag kan bunden være 12 gange 1, 6 gange 2 eller 4 gange 3. Med 2 lag kan den være 3 gange 2. Med flere lag er det de samme kasser, der bare er vendt."@da .
+
+f:rumfang-kasse-tolv-pakkes-ind a f:NumberTask ; f:exercises f:rumfang-kasse ;
+  f:prompt "12 terninger på 1 cm skal pakkes tæt som én kasse. Hvor mange kvadratcentimeter er der udenpå den kasse, der har mindst?"@da ;
+  f:answer 32 ;
+  f:hint "Hvilken kasse med 12 ligner mest en terning? Tæl alle 6 flader på den."@da ;
+  f:because "Kassen er 3 gange 2 gange 2. To flader har 4 tern, og fire flader har 6. 8 plus 24 er 32."@da .
+
+f:rumfang-kasse-ikke-malet a f:NumberTask ; f:exercises f:rumfang-kasse ;
+  f:prompt "En stor terning er bygget af 4 gange 4 gange 4 små. Den bliver malet udenpå og skilt ad. Hvor mange små har slet ingen maling på?"@da ;
+  f:answer 8 ;
+  f:hint "Pil det yderste lag af i tankerne. Husk, at der er et lag på begge sider."@da ;
+  f:because "Når det yderste er væk, er der 2 tilbage på hver led. 2 gange 2 gange 2 er 8."@da .
+
+f:rumfang-kasse-store-i-kasse a f:NumberTask ; f:exercises f:rumfang-kasse ;
+  f:prompt "En kasse er 5 cm på hver led. Hvor mange terninger på 2 cm kan der højst være i den? De skal stå lige med kassens sider og må ikke saves over."@da ;
+  f:answer 8 ;
+  f:hint "Hvor mange kan der stå langs én kant? Kan du bruge den plads, der er til overs?"@da ;
+  f:because "Der er plads til 2 langs hver kant, så 2 gange 2 gange 2. Resten er spild. Man kan ikke altid regne i rumfang alene."@da .
+
+f:rumfang-kasse-badekar a f:NumberTask ; f:exercises f:rumfang-kasse ;
+  f:prompt "En kasse er 1 meter lang og en halv meter bred. Du hælder 130 liter vand i den. Hvor mange centimeter højt står vandet?"@da ;
+  f:answer 26 ;
+  f:hint "Tænk på terninger på 1 liter. Hvor mange af dem dækker bunden? Hvor højt er sådan et lag?"@da ;
+  f:because "Bunden er 10 gange 5 liter. Det er 50 liter for hver 10 cm. 100 liter er 20 cm, og de sidste 30 liter er 6 cm."@da .
+
+f:kasse-a a f:Card ; f:label "kasse 1"@da ; f:figure "vol-card-a" ; f:source <https://lex.dk/liter> .
+f:kasse-b a f:Card ; f:label "kasse 4"@da ; f:figure "vol-card-b" ; f:source <https://lex.dk/liter> .
+f:kasse-e a f:Card ; f:label "kasse 6"@da ; f:figure "vol-card-e" ; f:source <https://lex.dk/liter> .
+f:kasse-d a f:Card ; f:label "kasse 2"@da ; f:figure "vol-card-d" ; f:source <https://lex.dk/liter> .
+f:kasse-g a f:Card ; f:label "kasse 7"@da ; f:figure "vol-card-g" ; f:source <https://lex.dk/liter> .
+f:kasse-c a f:Card ; f:label "kasse 3"@da ; f:figure "vol-card-c" ; f:source <https://lex.dk/liter> .
+f:kasse-f a f:Card ; f:label "kasse 5"@da ; f:figure "vol-card-f" ; f:source <https://lex.dk/liter> .

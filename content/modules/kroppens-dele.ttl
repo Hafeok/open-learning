@@ -1,60 +1,84 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver ingenting. Derfor er der ingen tal, man skal tælle eller regne med.
 #
 # Kontrol af facit:
-# - Lungerne begynder som én knop, der deler sig: https://en.wikipedia.org/wiki/Lung_bud (kun set som søgeresultat)
-# - Hårene i fostret står skråt og skubber mod venstre: https://pmc.ncbi.nlm.nih.gov/articles/PMC2742083/ (kun set som søgeresultat)
-# - Hvor et organ sidder, er et faktum. Kilden står på hvert kort som f:source.
 # - Kortene med en prik og med en farvet hånd er tegnet af et script ud fra to punkter i kroppen: hjertet (venstre side af
 #   brystet) og leveren (højre side under ribbenene). Scriptet spejler punktet, når kroppen ses bagfra, og drejer det med.
-# - Cirka 1 ud af 10.000 har organerne spejlvendt (situs inversus): https://en.wikipedia.org/wiki/Situs_inversus
-# - Højre lunge er størst, fordi hjertet fylder mest til venstre: https://en.wikipedia.org/wiki/Lung
-# - Blindtarmens vedhæng, og hvad man er uenige om: https://en.wikipedia.org/wiki/Appendix_(anatomy)
-# - De små hår, der skubber væske mod venstre, før man bliver født: https://en.wikipedia.org/wiki/Nodal_signaling_pathway.
-#   Forsøget med vendt strøm er lavet med mus. Hårene spiller ikke samme rolle hos alle dyr med rygrad.
-# - Wilhelm Röntgen, 1895: https://en.wikipedia.org/wiki/Wilhelm_R%C3%B6ntgen
 
 f:modul-kroppens-dele a f:Module ;
   f:teaches f:kroppens-dele ;
   f:question "Hvad er der inde i dig, og hvorfor sidder det lige dér?"@da ;
   f:steps (
     [ f:figure "body-outside" ;
-      f:text "Begynd uden på. Du har et hoved, en hals, en overkrop, to arme og to ben. Det hele er pakket ind i hud. Huden holder vandet inde i dig og snavs ude."@da ]
+      f:text "Begynd uden på. Du har et hoved, en hals, en overkrop, to arme og to ben. Det hele er pakket ind i hud. Huden holder vandet inde i dig og snavs ude."@da ;
+      f:sources (
+        [ f:claim "Huden afgrænser kroppen og hjælper med at holde på væsken."@da ; f:title "Huden, Lex" ; f:url <https://lex.dk/huden> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-bends" ;
-      f:text "Knogler er hårde og bøjer næsten ikke. Kroppen bøjer dér, hvor to knogler mødes. Stederne hedder {a:led}. I armen er det skulder, albue og håndled. I benet er det hofte, knæ og ankel."@da ]
+      f:text "Knogler er hårde og bøjer næsten ikke. Kroppen bøjer dér, hvor to knogler mødes. Stederne hedder {a:led}. I armen er det skulder, albue og håndled. I benet er det hofte, knæ og ankel."@da ;
+      f:sources (
+        [ f:claim "De fleste led gør, at to knogler kan bevæge sig mod hinanden."@da ; f:title "Led – anatomi, Lex" ; f:url <https://lex.dk/led_-_anatomi> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-bends" ;
       f:text "Se på arm og ben. Begge har {a:tre store led} i samme rækkefølge. De bliver bygget efter næsten samme opskrift, før du bliver født. Hvorfor opskriften ligner så meget, er forskerne ikke enige om."@da ]
     [ f:figure "body-mirror-sides" ;
       f:text "Venstre og højre følger kroppen, ikke skærmen. Når nogen kigger på dig, er deres {a:venstre hånd} overfor din højre. Set bagfra er den på samme side som din. Lad, som om du selv står inde i tegningen."@da ]
     [ f:figure "body-brain" ;
-      f:text "Inde i hovedet ligger {a:hjernen}. Den styrer kroppen, og det er den, du tænker med. En tyk streng løber fra hjernen og ned gennem ryggen. Den hedder {b:rygmarven}, og den bringer beskeder frem og tilbage."@da ]
+      f:text "Inde i hovedet ligger {a:hjernen}. Den styrer kroppen, og det er den, du tænker med. En tyk streng løber fra hjernen og ned gennem ryggen. Den hedder {b:rygmarven}, og den bringer beskeder frem og tilbage."@da ;
+      f:sources (
+        [ f:claim "Rygmarven fører beskeder til og fra hjernen."@da ; f:title "Rygmarven, Lex" ; f:url <https://lex.dk/rygmarven> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-heart-lungs" ;
-      f:text "Inde i brystet ligger {b:to lunger}. De fyldes med luft. Imellem dem ligger {a:hjertet}, og det pumper blodet rundt. Hjertet ligger næsten i midten, men spidsen peger mod venstre. Derfor har venstre lunge mindre plads og er den mindste."@da ]
+      f:text "Inde i brystet ligger {b:to lunger}. De fyldes med luft. Imellem dem ligger {a:hjertet}, og det pumper blodet rundt. Hjertet ligger næsten i midten, men spidsen peger mod venstre. Derfor har venstre lunge mindre plads og er den mindste."@da ;
+      f:sources (
+        [ f:claim "Hjertets spids peger mod venstre."@da ; f:title "Hjertet, Lex" ; f:url <https://lex.dk/hjertet> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Den venstre lunge er mindre end den højre."@da ; f:title "Lungerne, Lex" ; f:url <https://lex.dk/lungerne> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-two-tubes" ;
-      f:text "To rør løber ned gennem halsen. {b:Luftrøret} er forrest og går til lungerne. Det har stive ringe, så det altid er åbent. {a:Spiserøret} ligger bagved og går til mavesækken. Det er blødt og klapper sammen, når det er tomt."@da ]
+      f:text "To rør løber ned gennem halsen. {b:Luftrøret} er forrest og går til lungerne. Det har stive ringe, så det altid er åbent. {a:Spiserøret} ligger bagved og går til mavesækken. Det er blødt og klapper sammen, når det er tomt."@da ;
+      f:sources (
+        [ f:claim "Luftrøret ligger foran spiserøret og har ringe af brusk."@da ; f:title "Luftrøret, Lex" ; f:url <https://lex.dk/luftr%C3%B8ret> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Spiserøret ligger bag luftrøret og går til mavesækken."@da ; f:title "Spiserøret, Lex" ; f:url <https://lex.dk/spiser%C3%B8ret> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-ribs" ;
       f:text "Ribbenene ligger som et bur rundt om hjerte og lunger. Foran sidder de fleste fast på brystbenet, en flad knogle midt på brystet."@da ]
     [ f:figure "body-ribs" ;
-      f:text "Under lungerne er der en tynd muskel som en kuppel: {a:mellemgulvet}. Den deler kroppen i to rum: brystet foroven og maven forneden. Kuplen buer op i buret. Derfor ligger noget af maven også bag ribben."@da ]
+      f:text "Under lungerne er der en tynd muskel som en kuppel: {a:mellemgulvet}. Den deler kroppen i to rum: brystet foroven og maven forneden. Kuplen buer op i buret. Derfor ligger noget af maven også bag ribben."@da ;
+      f:sources (
+        [ f:claim "Mellemgulvet er en muskel som en kuppel mellem bryst og mave."@da ; f:title "Mellemgulv, Lex" ; f:url <https://lex.dk/mellemgulv> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-stomach-gut" ;
-      f:text "Muskler skubber maden ned gennem {b:spiserøret} til {a:mavesækken}. Derfor kan du synke, selv om hovedet vender nedad. Mavesækken ligger lidt til venstre og ælter maden."@da ]
+      f:text "Muskler skubber maden ned gennem {b:spiserøret} til {a:mavesækken}. Derfor kan du synke, selv om hovedet vender nedad. Mavesækken ligger lidt til venstre og ælter maden."@da ;
+      f:sources (
+        [ f:claim "Maden bliver skubbet frem af muskler, der trækker sig sammen som en bølge."@da ; f:title "Peristaltik, Lex" ; f:url <https://lex.dk/peristaltik> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-stomach-gut" ;
-      f:text "Så kommer {a:tyndtarmen}. Den tager næringen, altså det i maden, kroppen kan bruge. Hos en voksen er den flere meter lang, så den må ligge i folder. Til sidst kommer {b:tyktarmen}."@da ]
+      f:text "Så kommer {a:tyndtarmen}. Den tager næringen, altså det i maden, kroppen kan bruge. Hos en voksen er den flere meter lang, så den må ligge i folder. Til sidst kommer {b:tyktarmen}."@da ;
+      f:sources (
+        [ f:claim "Tyndtarmen er 4 til 5 meter lang hos voksne."@da ; f:title "Tyndtarmen, Lex" ; f:url <https://lex.dk/tyndtarmen> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-stomach-gut" ;
-      f:text "Hvorfor er {a:tyndtarmen} så lang? Næringen skal ind i blodet gennem tarmens væg. Jo mere væg, jo mere næring når ind. Derfor er tarmen lang, og væggen er fuld af små folder. {b:Tyktarmen} suger bagefter vand ud af resten."@da ]
+      f:text "Hvorfor er {a:tyndtarmen} så lang? Næringen skal ind i blodet gennem tarmens væg. Jo mere væg, jo mere næring når ind. Derfor er tarmen lang, og væggen er fuld af små folder. {b:Tyktarmen} suger bagefter vand ud af resten."@da ;
+      f:sources (
+        [ f:claim "Tyndtarmens væg er bygget til at suge næring."@da ; f:title "Tyndtarmen, Lex" ; f:url <https://lex.dk/tyndtarmen> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-stomach-gut" ;
       f:text "Hvorfor rumler maven? Mavesækken og tarmene klemmer sig sammen i bølger for at skubbe maden frem. Er der mest luft og væske i dem, kan det høres."@da ]
     [ f:figure "body-stomach-gut" ;
       f:text "Hvorfor rumler det mest, når du er sulten? Når maven er tom, kommer der stærke bølger. De fejer de sidste rester videre. Mad dæmper lyden, men nu er der mest luft og væske."@da ]
     [ f:figure "body-liver" ;
-      f:text "Et organ er en del af kroppen med sit eget arbejde. {a:Leveren} er det største organ inde i kroppen. Den ligger til højre, mest bag de nederste ribben."@da ]
+      f:text "Et organ er en del af kroppen med sit eget arbejde. {a:Leveren} er det største organ inde i kroppen. Den ligger til højre, mest bag de nederste ribben."@da ;
+      f:sources (
+        [ f:claim "Leveren ligger mest til højre bag de nederste ribben."@da ; f:title "Leveren, Lex" ; f:url <https://lex.dk/leveren> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-liver" ;
-      f:text "{a:Leveren} gemmer sukker til senere og renser blodet for gift. Den laver også galde, som deler fedt i små dråber."@da ]
+      f:text "{a:Leveren} gemmer sukker til senere og renser blodet for gift. Den laver også galde, som deler fedt i små dråber."@da ;
+      f:sources (
+        [ f:claim "Leveren gemmer sukker og gør giftige stoffer ugiftige."@da ; f:title "Leveren, Lex" ; f:url <https://lex.dk/leveren> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Galde deler fedt i mikroskopiske dråber."@da ; f:title "Galde, Lex" ; f:url <https://lex.dk/galde> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-kidneys" ;
-      f:text "{a:De to nyrer} ligger bagtil, en på hver side af rygraden. De tager affald og for meget vand ud af blodet. Det bliver til tis og samler sig i {b:blæren}. Mange kan leve et helt liv med kun én nyre."@da ]
+      f:text "{a:De to nyrer} ligger bagtil, en på hver side af rygraden. De tager affald og for meget vand ud af blodet. Det bliver til tis og samler sig i {b:blæren}. Man kan give den ene væk til en syg og leve videre med den anden."@da ;
+      f:sources (
+        [ f:claim "Mennesket har to nyrer, en på hver side af rygsøjlen."@da ; f:title "Nyrerne, Lex" ; f:url <https://lex.dk/nyrerne> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Et levende menneske kan give den ene nyre væk."@da ; f:title "Nyretransplantation, Lex" ; f:url <https://lex.dk/nyretransplantation> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-kidneys" ;
-      f:text "Hvorfor har du {a:to nyrer}, men kun én lever? Der begynder en lille nyre i hver side. Lungerne begynder som én knop, der deler sig i to. Leveren begynder også som én knop, men den bliver ved med at være én. Hjertet begynder i begge sider, men smelter sammen til ét."@da ]
+      f:text "Hvorfor har du {a:to nyrer}, men kun én lever? Der begynder en lille nyre i hver side. Lungerne begynder som én knop, der deler sig i to. Leveren begynder også som én knop, men den bliver ved med at være én. Hjertet begynder i begge sider, men smelter sammen til ét."@da ;
+      f:sources (
+        [ f:claim "Hjertet begynder som to rør, et i hver side, der bliver til ét."@da ; f:title "Embryo, Lex" ; f:url <https://lex.dk/embryo> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Lungerne vokser ud fra den tidlige tarm."@da ; f:title "Fosterudvikling, Lex" ; f:url <https://lex.dk/fosterudvikling> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Lungerne begynder som én knop, der deler sig i to, en til hver side."@da ; f:title "Lung bud, Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Lung_bud> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-why-there" ;
       f:text "Hvorfor sidder det sådan? Hjerne, hjerte og lunger ligger {a:bag knogler}. Går én af dem helt i stå, kan man dø på få minutter. {b:Tarmene} skal kunne fylde mere, når du har spist. Et bur af knogler ville være i vejen."@da ]
     [ f:figure "body-brain" ;
@@ -62,27 +86,46 @@ f:modul-kroppens-dele a f:Module ;
     [ f:figure "body-upright" ;
       f:text "Men dit hoved er da øverst, ikke forrest? Hos en hund er {a:hovedet} forrest. Dine forfædre gik også på fire ben for meget længe siden. Da de rejste sig, kom {a:hovedet} øverst. Hjernen blev siddende ved øjne og ører."@da ]
     [ f:figure "body-together" ;
-      f:text "Ingen del klarer sig alene. {b:Lungerne} henter ilt, den del af luften, kroppen skal bruge. {b:Tarmene} henter næring fra maden. {a:Hjertet} sender begge dele ud til musklerne. Stopper én af dem, får de andre også problemer."@da ]
+      f:text "Ingen del klarer sig alene. {b:Lungerne} henter ilt, den del af luften, kroppen skal bruge. {b:Tarmene} henter næring fra maden. {a:Hjertet} sender begge dele ud til musklerne. Stopper én af dem, får de andre også problemer."@da ;
+      f:sources (
+        [ f:claim "Hjertet pumper blod fra lungerne ud til alle kroppens organer."@da ; f:title "Hjertet, Lex" ; f:url <https://lex.dk/hjertet> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-xray" ;
-      f:text "Hvordan ved man, hvad der er inde i en krop? Først åbnede læger døde kroppe og tegnede, hvad de så. I 1895 fandt Wilhelm Röntgen nogle nye stråler. De går let gennem kød, men kalken i knogler stopper mange af dem. Derfor kan man se knoglerne på billedet."@da ]
+      f:text "Hvordan ved man, hvad der er inde i en krop? Først åbnede læger døde kroppe og tegnede, hvad de så. I 1895 fandt Wilhelm Röntgen nogle nye stråler. De går let gennem kød, men kalken i knogler stopper mange af dem. Derfor kan man se knoglerne på billedet."@da ;
+      f:sources (
+        [ f:claim "Wilhelm Röntgen opdagede nogle hidtil ukendte stråler i 1895."@da ; f:title "Wilhelm Conrad Röntgen, Lex" ; f:url <https://lex.dk/Wilhelm_Conrad_R%C3%B6ntgen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Strålerne går forskelligt gennem kroppens dele, og det giver billedet."@da ; f:title "Røntgenundersøgelse, Lex" ; f:url <https://lex.dk/r%C3%B8ntgenunders%C3%B8gelse> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-echo" ;
-      f:text "De bløde dele kan man se med lyd. Et apparat sender {a:lyd} ind, som er for høj til at høre. Hver del kaster {b:et ekko} tilbage, og en computer tegner det."@da ]
+      f:text "De bløde dele kan man se med lyd. Et apparat sender {a:lyd} ind, som er for høj til at høre. Hver del kaster {b:et ekko} tilbage, og en computer tegner det."@da ;
+      f:sources (
+        [ f:claim "Ultralyd bliver kastet tilbage fra kroppens dele, og en computer laver et billede."@da ; f:title "Ultralydsscanning, Lex" ; f:url <https://lex.dk/ultralydsscanning> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-echo" ;
-      f:text "Stærke magneter kan også få vandet i kroppen til at sende signaler. Hvordan de bliver til et billede, kræver svær matematik."@da ]
+      f:text "Stærke magneter kan også få vandet i kroppen til at sende signaler. Hvordan de bliver til et billede, kræver svær matematik."@da ;
+      f:sources (
+        [ f:claim "En kraftig magnet kan få vand og fedt i kroppen til at sende signaler."@da ; f:title "MR-scanning, Lex" ; f:url <https://lex.dk/MR-scanning> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-flow" ;
-      f:text "Hvorfor er du ikke ens indeni i begge sider? Det var du, længe før du blev født. Så begyndte bittesmå {a:hår} at snurre og skubbe {b:væske} mod venstre. Det viste kroppen, hvilken side der var hvad. Hjertet bøjede sig, og andre dele voksede til hver sin side."@da ]
+      f:text "Hvorfor er du ikke ens indeni i begge sider? Det var du, længe før du blev født. Så begyndte bittesmå {a:hår} at snurre og skubbe {b:væske} mod venstre. Det viste kroppen, hvilken side der var hvad. Hjertet bøjede sig, og andre dele voksede til hver sin side."@da ;
+      f:sources (
+        [ f:claim "Hår, der drejer rundt, skubber væske mod venstre, og det gør de to sider forskellige."@da ; f:title "Left-Right Determination, PMC" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC2742083/> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-flow" ;
-      f:text "Hvorfor skubber {a:hårene} altid mod venstre? De står lidt skråt, og de snurrer alle samme vej rundt. Derfor får de mest fat i {b:væsken}, når de svinger mod venstre. De er bygget af dele, der selv er snoede. Derfor snurrer de ikke den anden vej."@da ]
+      f:text "Hvorfor skubber {a:hårene} altid mod venstre? De står lidt skråt, og de snurrer alle samme vej rundt. Derfor får de mest fat i {b:væsken}, når de svinger mod venstre. De er bygget af dele, der selv er snoede. Derfor snurrer de ikke den anden vej."@da ;
+      f:sources (
+        [ f:claim "Hårene hælder bagud, og derfor går strømmen mod venstre."@da ; f:title "Left-Right Determination, PMC" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC2742083/> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-flow" ;
       f:text "Hvordan ved man det? Hos mus har forskere vendt {b:strømmen} om. Så kom organerne til at sidde omvendt. Dyr med rygrad har næsten altid hjertet mod venstre. Hvorfor det ikke blev til højre, ved man ikke."@da ]
     [ f:figure "body-swapped" ;
-      f:text "Passer kortet på alle? Nej, hos cirka 1 ud af 10.000 sidder det hele spejlvendt. {a:Hjerte og lever} og {b:mavesæk} sidder i den modsatte side. Mange af dem er raske. Nogle opdager det først, når en læge kigger efter."@da ]
+      f:text "Passer kortet på alle? Nej, hos cirka 1 ud af 12.000 vender {a:hjertet} mod højre. Hos nogle af dem er resten også byttet om, så {a:lever} og {b:mavesæk} sidder modsat. Sådan er tegningen. Mange opdager det først, når en læge kigger efter."@da ;
+      f:sources (
+        [ f:claim "Hos cirka 1 ud af 12.000 nyfødte vender hjertet mod højre, og andre organer kan være spejlvendt samtidig."@da ; f:title "Dekstrokardi, Lex" ; f:url <https://lex.dk/dekstrokardi> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-flow" ;
       f:text "Hvorfor sker det? Hos nogle kan {a:de små hår} ikke snurre. Så er der ingen strøm til at vise vej. Det bliver tilfældigt, hvilken side tingene havner i. Hos andre kender man ikke grunden."@da ]
     [ f:figure "body-appendix" ;
-      f:text "Den første lomme på {b:tyktarmen} hedder blindtarmen. Fra den hænger et lille rør nede til højre: {a:vedhænget}. Man troede længe, at det var en ubrugelig rest."@da ]
+      f:text "Den første lomme på {b:tyktarmen} hedder blindtarmen. Fra den hænger et lille rør nede til højre: {a:vedhænget}. Man troede længe, at det var en ubrugelig rest."@da ;
+      f:sources (
+        [ f:claim "Vedhænget er en ormeformet udvækst fra den første del af tyktarmen."@da ; f:title "Appendix, Lex" ; f:url <https://lex.dk/appendix> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-appendix" ;
-      f:text "Nu tror nogle forskere, at {a:det} gemmer bakterier. Bakterier er bittesmå levende væsner, og mange af dem hjælper med maden. Det er ikke bevist endnu."@da ]
+      f:text "Nu tror nogle forskere, at {a:det} gemmer bakterier. Bakterier er bittesmå levende væsner, og mange af dem hjælper med maden. Det er ikke bevist endnu."@da ;
+      f:sources (
+        [ f:claim "Nogle forskere foreslår, at vedhænget er et sikkert sted for gode bakterier."@da ; f:title "Appendix, Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Appendix_(anatomy)> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "body-ribs" ;
       f:text "Find nu dit eget kort. Mærk ribbenenes nederste kant med fingrene. Dér under begynder det bløde. Læg hænderne på ribbenene, og træk vejret dybt. Kan du mærke, at buret bliver større?"@da ]
   ) ;
@@ -187,30 +230,30 @@ f:kroppens-dele-spejlvendt a f:SortTask ; f:exercises f:kroppens-dele ;
   f:hint "Hvor sidder de hos næsten alle andre? Byt så om."@da ;
   f:because "Lever og vedhæng plejer at være til højre, mavesæk og hjertespids til venstre. Her er det omvendt. Derfor skal en læge lytte efter hjertet i den anden side."@da .
 
-f:krop-hjerne a f:Card ; f:label "hjernen"@da ; f:figure "organ-brain" ; f:source <https://en.wikipedia.org/wiki/Human_brain> .
-f:krop-hjerte a f:Card ; f:label "hjertet"@da ; f:figure "organ-heart" ; f:source <https://en.wikipedia.org/wiki/Heart> .
-f:krop-lunger a f:Card ; f:label "lungerne"@da ; f:figure "organ-lungs" ; f:source <https://en.wikipedia.org/wiki/Lung> .
-f:krop-lever a f:Card ; f:label "leveren"@da ; f:figure "organ-liver" ; f:source <https://en.wikipedia.org/wiki/Liver> .
+f:krop-hjerne a f:Card ; f:label "hjernen"@da ; f:figure "organ-brain" ; f:source <https://lex.dk/hjernen> .
+f:krop-hjerte a f:Card ; f:label "hjertet"@da ; f:figure "organ-heart" ; f:source <https://lex.dk/hjertet> .
+f:krop-lunger a f:Card ; f:label "lungerne"@da ; f:figure "organ-lungs" ; f:source <https://lex.dk/lungerne> .
+f:krop-lever a f:Card ; f:label "leveren"@da ; f:figure "organ-liver" ; f:source <https://lex.dk/leveren> .
 f:krop-mave a f:Card ; f:label "mave-sækken"@da ; f:figure "organ-stomach" ; f:source <https://en.wikipedia.org/wiki/Stomach> .
-f:krop-tyndtarm a f:Card ; f:label "tynd-tarmen"@da ; f:figure "organ-gut" ; f:source <https://en.wikipedia.org/wiki/Small_intestine> .
-f:krop-lunge a f:Card ; f:label "en lunge"@da ; f:figure "organ-lung-one" ; f:source <https://en.wikipedia.org/wiki/Lung> .
-f:krop-nyre a f:Card ; f:label "nyre"@da ; f:figure "organ-kidney" ; f:source <https://en.wikipedia.org/wiki/Kidney> .
-f:krop-blaere a f:Card ; f:label "blæren"@da ; f:figure "organ-bladder" ; f:source <https://en.wikipedia.org/wiki/Bladder> .
-f:krop-vedhaeng a f:Card ; f:label "blind-tarmens vedhæng"@da ; f:figure "organ-appendix" ; f:source <https://en.wikipedia.org/wiki/Appendix_(anatomy)> .
-f:krop-luftroer a f:Card ; f:label "luftrøret"@da ; f:figure "organ-windpipe" ; f:source <https://en.wikipedia.org/wiki/Trachea> .
-f:krop-spiseroer a f:Card ; f:label "spiserøret"@da ; f:figure "organ-gullet" ; f:source <https://en.wikipedia.org/wiki/Esophagus> .
-f:krop-haand a f:Card ; f:label "hånd"@da ; f:figure "body-part-hand" ; f:source <https://en.wikipedia.org/wiki/Hand> .
+f:krop-tyndtarm a f:Card ; f:label "tynd-tarmen"@da ; f:figure "organ-gut" ; f:source <https://lex.dk/tyndtarmen> .
+f:krop-lunge a f:Card ; f:label "en lunge"@da ; f:figure "organ-lung-one" ; f:source <https://lex.dk/lungerne> .
+f:krop-nyre a f:Card ; f:label "nyre"@da ; f:figure "organ-kidney" ; f:source <https://lex.dk/nyrerne> .
+f:krop-blaere a f:Card ; f:label "blæren"@da ; f:figure "organ-bladder" ; f:source <https://lex.dk/urinbl%C3%A6ren> .
+f:krop-vedhaeng a f:Card ; f:label "blind-tarmens vedhæng"@da ; f:figure "organ-appendix" ; f:source <https://lex.dk/appendix> .
+f:krop-luftroer a f:Card ; f:label "luftrøret"@da ; f:figure "organ-windpipe" ; f:source <https://lex.dk/luftr%C3%B8ret> .
+f:krop-spiseroer a f:Card ; f:label "spiserøret"@da ; f:figure "organ-gullet" ; f:source <https://lex.dk/spiser%C3%B8ret> .
+f:krop-haand a f:Card ; f:label "hånd"@da ; f:figure "body-part-hand" ; f:source <https://lex.dk/h%C3%A5nden> .
 f:krop-oere a f:Card ; f:label "øre"@da ; f:figure "body-part-ear" ; f:source <https://en.wikipedia.org/wiki/Ear> .
-f:krop-naese a f:Card ; f:label "næse"@da ; f:figure "body-part-nose" ; f:source <https://en.wikipedia.org/wiki/Human_nose> .
+f:krop-naese a f:Card ; f:label "næse"@da ; f:figure "body-part-nose" ; f:source <https://lex.dk/n%C3%A6se> .
 f:krop-side-a a f:Card ; f:label "krop a"@da ; f:figure "body-hand-a" ; f:source <https://en.wikipedia.org/wiki/Anatomical_terms_of_location> .
 f:krop-side-b a f:Card ; f:label "krop b"@da ; f:figure "body-hand-b" ; f:source <https://en.wikipedia.org/wiki/Anatomical_terms_of_location> .
 f:krop-side-c a f:Card ; f:label "krop c"@da ; f:figure "body-hand-c" ; f:source <https://en.wikipedia.org/wiki/Anatomical_terms_of_location> .
 f:krop-side-d a f:Card ; f:label "krop d"@da ; f:figure "body-hand-d" ; f:source <https://en.wikipedia.org/wiki/Anatomical_terms_of_location> .
 f:krop-side-e a f:Card ; f:label "krop e"@da ; f:figure "body-hand-e" ; f:source <https://en.wikipedia.org/wiki/Anatomical_terms_of_location> .
-f:krop-prik-a a f:Card ; f:label "krop a"@da ; f:figure "body-spot-a" ; f:source <https://en.wikipedia.org/wiki/Heart> .
-f:krop-prik-b a f:Card ; f:label "krop b"@da ; f:figure "body-spot-b" ; f:source <https://en.wikipedia.org/wiki/Liver> .
-f:krop-prik-c a f:Card ; f:label "krop c"@da ; f:figure "body-spot-c" ; f:source <https://en.wikipedia.org/wiki/Heart> .
-f:krop-prik-d a f:Card ; f:label "krop d"@da ; f:figure "body-spot-d" ; f:source <https://en.wikipedia.org/wiki/Heart> .
-f:krop-prik-e a f:Card ; f:label "krop e"@da ; f:figure "body-spot-e" ; f:source <https://en.wikipedia.org/wiki/Liver> .
-f:krop-prik-f a f:Card ; f:label "krop f"@da ; f:figure "body-spot-f" ; f:source <https://en.wikipedia.org/wiki/Liver> .
-f:krop-spids a f:Card ; f:label "hjertets spids"@da ; f:figure "organ-heart" ; f:source <https://en.wikipedia.org/wiki/Situs_inversus> .
+f:krop-prik-a a f:Card ; f:label "krop a"@da ; f:figure "body-spot-a" ; f:source <https://lex.dk/hjertet> .
+f:krop-prik-b a f:Card ; f:label "krop b"@da ; f:figure "body-spot-b" ; f:source <https://lex.dk/leveren> .
+f:krop-prik-c a f:Card ; f:label "krop c"@da ; f:figure "body-spot-c" ; f:source <https://lex.dk/hjertet> .
+f:krop-prik-d a f:Card ; f:label "krop d"@da ; f:figure "body-spot-d" ; f:source <https://lex.dk/hjertet> .
+f:krop-prik-e a f:Card ; f:label "krop e"@da ; f:figure "body-spot-e" ; f:source <https://lex.dk/leveren> .
+f:krop-prik-f a f:Card ; f:label "krop f"@da ; f:figure "body-spot-f" ; f:source <https://lex.dk/leveren> .
+f:krop-spids a f:Card ; f:label "hjertets spids"@da ; f:figure "organ-heart" ; f:source <https://lex.dk/situs_inversus> .
