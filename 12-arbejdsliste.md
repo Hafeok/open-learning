@@ -7,13 +7,13 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 | | Emner |
 |---|---|
 | På kortet | 1199 |
-| Har et modul | 78 |
-| Mangler til 1.0 | 266 |
+| Har et modul | 87 |
+| Mangler til 1.0 | 257 |
 | Venter til efter 1.0 | 855 |
 
 ```mermaid
 flowchart LR
-  A["Bølge 1: alle krav er bygget<br/>123 emner"]
+  A["Bølge 1: alle krav er bygget<br/>114 emner"]
   B["Bølge 2: står på bølge 1<br/>107 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 202 |
-| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 109 |
-| Mindst én af dem | | 266 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 193 |
+| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 107 |
+| Mindst én af dem | | 257 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -40,15 +40,15 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 | Mål | Emner på vejen | Mangler |
 |---|---|---|
 | Opfinder | 44 | 5 |
+| Brandmand | 63 | 21 |
 | Spiludvikler | 50 | 23 |
-| Brandmand | 63 | 24 |
-| Racerkører | 59 | 28 |
-| Pilot | 72 | 30 |
-| Skiskytte | 46 | 30 |
+| Pilot | 74 | 25 |
+| Racerkører | 59 | 27 |
+| Skiskytte | 46 | 29 |
+| Astronaut | 76 | 31 |
 | Dyrlæge | 61 | 34 |
-| Astronaut | 76 | 38 |
+| Jægersoldat | 67 | 39 |
 | Forfatter | 54 | 41 |
-| Jægersoldat | 67 | 42 |
 
 ## Platformen først
 
@@ -68,7 +68,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **A2 Brøker, decimaltal og store stykker** (8) | Plus og minus med store tal, Brøker, Gange og dele store tal, Decimaltal, Forlænge og forkorte, Gange og dele med brøker, Procent, Regne med decimaltal | - |
 | **A3 Spil, chance og data** (9) | Chance, Riddere og løgnere °, Placering i gitter, Vind hver gang, Labyrinter °, Tabeller og søjlediagrammer, Tænke flere træk frem, Chanceforsøg, Tælle kombinationer | - |
 | **A4 Mønstre, negative tal og bogstaver** (8) | Mønstre, Talfølger, Bytte om og samle, Negative tal, Regne med negative tal, Variable, Udtryk med variable, Formler | - |
-| **A5 Kræfter og rummet** (9) | Gnidning, Ting falder ned, Dag og nat, Måle kræfter, Solsystemet, Kræfter i ligevægt, Masse og tyngdekraft, Hvorfor flyver et fly?, Hvorfor planeter bliver i deres bane | - |
+| **A5 Kræfter og rummet** (0) | ~~Gnidning~~, ~~Ting falder ned~~, ~~Dag og nat~~, ~~Måle kræfter~~, ~~Solsystemet~~, ~~Kræfter i ligevægt~~, ~~Masse og tyngdekraft~~, ~~Hvorfor flyver et fly?~~, ~~Hvorfor planeter bliver i deres bane~~ | - |
 | **A6 Energi, strøm og magneter** (8) | Hvad er energi?, Ledere og isolatorer, Magneter, Energiformer, Kompasset, Serie og parallel, Strøm og spænding, Varme flytter sig | - |
 | **A7 Materialer, blandinger og ild** (9) | Hvad er det lavet af?, Opløse, Blandinger, Materialers egenskaber, Ild, Skille blandinger ad, Rene stoffer, Nyt stof eller samme stof?, Intet forsvinder | - |
 | **A8 Kroppen** (10) | Kroppens dele, Hjertet og blodet, Skelettet, Vask hænder, Vejrtrækning, Bakterier, virus og svampe, Muskler og led, Rent køkken °, Kondition og motion, Udholdenhed | - |
@@ -116,7 +116,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Engelsk | 47 | 0 | 11 | 36 |
 | Filosofi | 36 | 0 | 5 | 31 |
 | Fransk | 30 | 0 | 3 | 27 |
-| Fysik | 129 | 22 | 26 | 81 |
+| Fysik | 129 | 31 | 17 | 81 |
 | Geografi | 72 | 0 | 11 | 61 |
 | Historie | 73 | 0 | 4 | 69 |
 | Hjernen og sindet | 27 | 0 | 8 | 19 |
@@ -185,11 +185,11 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Fysik
 
-- *Opdage:* **Et spørgsmål, man kan undersøge**, **Flyde eller synke**, **Lyd er noget, der ryster**, **Magneter**, **Ting falder ned**, **Dag og nat**
-- *Måle og forudsige:* **Gnidning**, Gæt med en grund, **Hvad er energi?**, Høje og dybe toner, **Ledere og isolatorer**, Hjul og aksel, **Kompasset**, Lys og spejle, Skråplan, Hvorfor falder snurretoppen ikke?, **Måle kræfter**, Månens former, **Solsystemet**, Trisse og talje, Gynger og penduler
-- *Sammenhænge:* Farver i lyset, Modeller af virkeligheden, **Energiformer**, Et fair forsøg, **Serie og parallel**, Energikæder, Knaster og krumtap, Magnetfelter, Energikilder, Formørkelser, Hvorfor vi har årstider, **Masse og tyngdekraft**, **Varme flytter sig**, Varme får ting til at fylde mere, Massefylde, **Snekke, kegle og tandstang**, Broer, der holder, Kæde, rem og cykelgear, Urværket
-- *Love:* Bølger, Konkludere ud fra data, Arbejde, Fra Jorden i midten til Solen i midten, **Kræfter i ligevægt**, **Strøm og spænding**, **Tryk**, Dampmaskinen, Elektromagnet, Energi forsvinder ikke, Hvor præcist måler vi?, **Hvorfor flyver et fly?**, Linser og brydning, Lydens fart, Resonans, Sol, vind og vand, Tidevand, **Differentialet**, Enheder bygget af enheder, **Grafer over bevægelse**, Hvorfor skibe flyder, **Hydraulik**, Maskinernes gyldne regel, Effekt
-- *Det usynlige:* Bølger, der lægger sammen, Usynligt lys, Jordens magnetfelt og nordlys, Motoren i en bil, Galakser og lysår, **Hvorfor planeter bliver i deres bane**, Isotoper, Kaos, Elmotor, Hvorfor går tiden kun én vej?, Induktion, Radioaktivitet, Beliggenheds- og bevægelsesenergi, Fra energikilde til stikkontakt, Hvor meget varme skal der til?, Vekselstrøm, Ohms lov, **Acceleration**, Bølgeligningen, Elektroniske komponenter, Nyttevirkning, Watt og kilowatt-timer, Newtons love
+- *Opdage:* **Et spørgsmål, man kan undersøge**, **Flyde eller synke**, **Lyd er noget, der ryster**, **Magneter**
+- *Måle og forudsige:* Gæt med en grund, **Hvad er energi?**, Høje og dybe toner, **Ledere og isolatorer**, Hjul og aksel, **Kompasset**, Lys og spejle, Skråplan, Hvorfor falder snurretoppen ikke?, Månens former, Trisse og talje, Gynger og penduler
+- *Sammenhænge:* Farver i lyset, Modeller af virkeligheden, **Energiformer**, Et fair forsøg, **Serie og parallel**, Energikæder, Knaster og krumtap, Magnetfelter, Energikilder, Formørkelser, Hvorfor vi har årstider, **Varme flytter sig**, Varme får ting til at fylde mere, Massefylde, **Snekke, kegle og tandstang**, Broer, der holder, Kæde, rem og cykelgear, Urværket
+- *Love:* Bølger, Konkludere ud fra data, Arbejde, Fra Jorden i midten til Solen i midten, **Strøm og spænding**, **Tryk**, Dampmaskinen, Elektromagnet, Energi forsvinder ikke, Hvor præcist måler vi?, Linser og brydning, Lydens fart, Resonans, Sol, vind og vand, Tidevand, **Differentialet**, Enheder bygget af enheder, **Grafer over bevægelse**, Hvorfor skibe flyder, **Hydraulik**, Maskinernes gyldne regel, Effekt
+- *Det usynlige:* Bølger, der lægger sammen, Usynligt lys, Jordens magnetfelt og nordlys, Motoren i en bil, Galakser og lysår, Isotoper, Kaos, Elmotor, Hvorfor går tiden kun én vej?, Induktion, Radioaktivitet, Beliggenheds- og bevægelsesenergi, Fra energikilde til stikkontakt, Hvor meget varme skal der til?, Vekselstrøm, Ohms lov, **Acceleration**, Bølgeligningen, Elektroniske komponenter, Nyttevirkning, Watt og kilowatt-timer, Newtons love
 - *Store systemer:* Bølge og partikel på én gang, Liv andre steder?, Superledere, Mindre end atomet, Raketter og sammenstød, Big Bang, Kernesammensmeltning, Satellitter og rumfart, Sorte huller, Stjerners liv, Tiden går ikke lige hurtigt, Tyngdekraft som krumt rum, Halveringstid, Kernespaltning, Stråling, der skader og helbreder, Kernekraft, Transformator, Gemme energi, Danmarks energiforsyning, Trådløs kommunikation
 
 ### Geografi
