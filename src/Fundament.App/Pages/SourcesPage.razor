@@ -1,0 +1,40 @@
+@page "/modul/{Id}/kilder"
+@inherits ProfilePage
+
+@if (HasProfile && State.ModuleFor(Id) is { } module)
+{
+    <div class="f-app">
+        <header class="f-top">
+            <Trail Subject="State.Graph[Id].Subject">
+                <ActionButton Icon="back" Name="@ButtonNames.BackTo(State.Graph[Id].Label)" Href="@($"modul/{Id}")" />
+            </Trail>
+            <h1 class="title">Hvor ved vi det fra?</h1>
+        </header>
+        <main class="app-why">
+            <SourceList Sources="module.AllSources" />
+            @if (module.Cards.Any(c => c.Source is not null))
+            {
+                <h2 class="question">Kortene i opgaverne</h2>
+                <ul class="app-sources app-sources-cards">
+                    @foreach (PictureCard card in module.Cards.Where(c => c.Source is not null))
+                    {
+                        <li @key="card.Id">
+                            <span class="read-medium">@card.Label</span>
+                            <a class="label" href="@card.Source" target="_blank" rel="noopener noreferrer">@Address(card.Source!)</a>
+                        </li>
+                    }
+                </ul>
+            }
+        </main>
+    </div>
+}
+else if (HasProfile)
+{
+    <NotFound />
+}
+
+@code {
+    [Parameter] public string Id { get; set; } = "";
+
+    private static string Address(string url) => Uri.UnescapeDataString(url.Replace("https://", "", StringComparison.Ordinal));
+}

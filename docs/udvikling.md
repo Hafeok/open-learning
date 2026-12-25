@@ -39,7 +39,7 @@ dotnet run tools/speech.cs -- --animals  # også dyr og grene i stamtræet
 dotnet run tools/speech.cs -- --elements # også stofferne i det periodiske system
 ```
 
-Stemmen er Nic fra den danske model [Røst v3](https://huggingface.co/CoRal-project/roest-v3-chatterbox-500m) (OpenRAIL). Engelsk, tysk og fransk har hver sin stemme, og ordene mærkes i teksten (regel T11 i [11-indholdsspecifikation.md](../11-indholdsspecifikation.md)):
+Stemmen er Nic fra den danske model [Røst v3](https://huggingface.co/CoRal-project/roest-v3-chatterbox-500m) (OpenRAIL). Engelsk, tysk og fransk har hver sin stemme, og ordene mærkes i teksten (regel T12 i [11-indholdsspecifikation.md](../11-indholdsspecifikation.md)):
 
 | Sprog | Stemme | Model |
 |---|---|---|
