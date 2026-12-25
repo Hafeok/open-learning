@@ -305,6 +305,10 @@ test('a mirror follows what the child does, and the child makes the image alone 
     const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('modules/mirror.ttl', mirror));
     await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'mirror', files } }));
     await context.route('**/content/modules/mirror.ttl', route => route.fulfill({ body: mirror }));
+    await context.route('**/js/kaleidoscope*.js', async route => { // As on a slow machine: the buttons are there before the picture is.
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        await route.continue();
+    });
     await page.goto('/');
     await page.getByRole('link', { name: 'Forældre' }).click();
     await expect(page.getByText('Indhold: mirror')).toBeVisible();
