@@ -136,6 +136,13 @@ public class ContentTests
             figure => Assert.Matches("^<svg [^>]*aria-label=\"[^\"]+\"", ContentFiles.Read($"figures/{figure}.svg")));
     }
 
+    /// <summary>In most figures a colour means a part. Only a figure about colour itself, named so, may use the plain colours.</summary>
+    [Fact]
+    public void Only_figures_about_colour_use_the_plain_colours() =>
+        Assert.All(
+            ContentFiles.Paths.Where(p => p.StartsWith("figures/", StringComparison.Ordinal)),
+            path => Assert.True(path.StartsWith("figures/colour-", StringComparison.Ordinal) || !ContentFiles.Read(path).Contains("var(--hue-"), path));
+
     /// <summary>The specification is what a module is written from, so it must name every kind and field the shapes know.</summary>
     [Fact]
     public void The_specification_names_every_field_the_shapes_know()
@@ -268,7 +275,7 @@ public class ContentTests
         Assert.All(ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<SentenceTask>(), t =>
         {
             Assert.True(t.IsPossible, t.Id);
-            Assert.Equal(t is PunctuateTask ? t.Whole : t.Text, t.Format(t.Chosen));
+            Assert.Equal(t is PunctuateTask p ? p.Text.Replace($"({p.Mark})", "") : t.Text, t.Format(t.Chosen));
         });
 
     [Fact]
