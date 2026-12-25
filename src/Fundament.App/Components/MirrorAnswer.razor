@@ -1,5 +1,5 @@
-@* Two halves with a mirror between them. The figure's half is only for looking at, unless the mirror is live. *@
-<div class="app-mirror @(Board.IsUpright ? "is-upright" : "is-lying")" role="group" aria-label="Plade med et spejl i midten">
+@* Two halves of glass tiles with a mirror between them. The figure's half is only for looking at, unless the mirror is live. *@
+<div class="app-mirror @(Board.IsUpright ? "is-upright" : "is-lying") @(IsSolved ? "is-solved" : "")" role="group" aria-label="Plade med et spejl i midten">
     @Half(Board.IsFigureFirst)
     <div class="app-glass" role="img" aria-label="Spejl"></div>
     @Half(!Board.IsFigureFirst)
@@ -9,6 +9,9 @@
     private bool[,] figure = new bool[0, 0];
     private bool[,] image = new bool[0, 0];
 
+    /// <summary>The tile that lit up because its partner did. It folds over the mirror from there.</summary>
+    private (bool IsFigure, int Row, int Column)? follower;
+
     [Parameter, EditorRequired] public MirrorBoard Board { get; set; } = null!;
 
     /// <summary>To try out: the child fills cells on both sides, and the other side follows.</summary>
@@ -16,6 +19,9 @@
 
     [Parameter] public string? Initial { get; set; }
     [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>Only after a correct answer: the figure folds over the mirror, and that would give the answer away.</summary>
+    [Parameter] public bool IsSolved { get; set; }
 
     /// <summary>The image when a cell is filled, otherwise null.</summary>
     [Parameter] public EventCallback<string?> AnswerChanged { get; set; }
@@ -27,26 +33,34 @@
     }
 
     private RenderFragment Half(bool isFigure) =>
-        @<div class="app-half @(isFigure ? "is-figure" : "is-image")" style="--cols:@Board.Columns">
+        @<div class="app-half @(isFigure ? "is-figure" : "is-image") @(isFigure == Board.IsFigureFirst ? "is-before" : "is-after")" style="--cols:@Board.Columns">
             @for (int r = 0; r < Board.Rows; r++)
             {
                 @for (int c = 0; c < Board.Columns; c++)
                 {
                     (int row, int column) = (r, c);
-                    bool isOn = (isFigure ? figure : image)[row, column];
+                    string css = $"app-pixel {((isFigure ? figure : image)[row, column] ? "is-on" : "")} {(follower == (isFigure, row, column) ? "is-following" : "")}";
+                    string away = $"--away:{Away(isFigure, row, column)}";
                     @if (isFigure && !IsLive)
                     {
-                        <span class="app-pixel @(isOn ? "is-on" : "")"></span>
+                        <span class="@css" style="@away"><i></i></span>
                     }
                     else
                     {
-                        <button class="app-pixel @(isOn ? "is-on" : "")" disabled="@Disabled" aria-pressed="@(isOn ? "true" : "false")"
+                        <button class="@css" style="@away" disabled="@Disabled" aria-pressed="@((isFigure ? figure : image)[row, column] ? "true" : "false")"
                                 aria-label="@($"{(isFigure ? "Figur" : "Spejlbillede")}: række {row + 1}, felt {column + 1}")"
-                                @onclick="() => TapAsync(isFigure, row, column)"></button>
+                                @onclick="() => TapAsync(isFigure, row, column)"><i></i></button>
                     }
                 }
             }
         </div>;
+
+    /// <summary>How many cells there are between this one and the mirror.</summary>
+    private int Away(bool isFigure, int row, int column)
+    {
+        (int place, int count) = Board.IsUpright ? (column, Board.Columns) : (row, Board.Rows);
+        return isFigure == Board.IsFigureFirst ? count - 1 - place : place;
+    }
 
     private Task TapAsync(bool isFigure, int row, int column)
     {
@@ -56,6 +70,7 @@
         {
             (int r, int c) = Board.Across(row, column);
             (isFigure ? image : figure)[r, c] = tapped[row, column];
+            follower = tapped[row, column] ? (!isFigure, r, c) : null;
         }
 
         return AnswerChanged.InvokeAsync(image.Cast<bool>().Any(on => on) ? MirrorBoard.Format(image) : null);

@@ -1,0 +1,22 @@
+@page "/kalejdoskop"
+@inherits ProfilePage
+
+@if (HasProfile)
+{
+    <div class="f-app app-mirrors">
+        <header class="f-top label">
+            <Trail />
+            <h1 class="title">Kalejdoskop</h1>
+            @if (State.Graph.Contains(Concept) && State.ModuleFor(Concept) is not null)
+            {
+                <ActionButton Icon="look" Name="Se hvordan" Href="@($"modul/{Concept}")" />
+            }
+        </header>
+        <main><KaleidoscopeView /></main>
+    </div>
+}
+
+@code {
+    /// <summary>The concept that explains why it works.</summary>
+    private const string Concept = "spejling";
+}
