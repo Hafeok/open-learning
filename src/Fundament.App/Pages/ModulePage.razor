@@ -53,8 +53,9 @@
             string? figure = State.FigureMarkup(module.Steps[step].Figure);
             MirrorBoard? mirror = module.Steps[step].Mirror;
             int? angle = module.Steps[step].KaleidoscopeAngle;
+            WordSheet? sheet = module.Steps[step].WordSheet;
             bool isLast = step + 1 == module.Steps.Count;
-            <main class="@(mirror is not null ? "is-grid" : figure is null && angle is null ? "is-single" : "is-step")">
+            <main class="@(mirror is not null ? "is-grid" : figure is null && angle is null && sheet is null ? "is-single" : "is-step")">
                 @if (mirror is not null)
                 {
                     <MirrorAnswer @key="step" Board="mirror" IsLive />
@@ -63,7 +64,11 @@
                 {
                     <KaleidoscopeView @key="step" Degrees="angle.Value" />
                 }
-                @if (figure is not null && mirror is null && angle is null)
+                @if (sheet is not null)
+                {
+                    <WordMirror @key="step" Begin="sheet" />
+                }
+                @if (figure is not null && mirror is null && angle is null && sheet is null)
                 {
                     <div class="app-figure">@((MarkupString)figure)</div>
                 }

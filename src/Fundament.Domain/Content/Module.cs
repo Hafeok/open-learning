@@ -8,6 +8,9 @@ public sealed record ExplanationStep(string? Figure, string Text)
 
     /// <summary>A kaleidoscope to try out, in place of a figure: the degrees between its two mirrors.</summary>
     public int? KaleidoscopeAngle { get; init; }
+
+    /// <summary>A word in front of a mirror to try out, in place of a figure.</summary>
+    public WordSheet? WordSheet { get; init; }
 }
 
 /// <summary>What teaches a concept. Its tasks are either written one by one or made from templates.</summary>

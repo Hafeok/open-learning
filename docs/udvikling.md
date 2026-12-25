@@ -14,7 +14,7 @@ Reglerne for emner, moduler, opgaver og figurer står i [11-indholdsspecifikatio
 
 En ny form er en ny record i `LearningTask.cs`, en gren i `ContentPackage`, en shape med formens regler og en med dens felter, en svarkomponent i `TaskPlayer` og en linje i specifikationen. En test fejler, hvis specifikationen mangler et felt. Barnet kan gå tilbage til et svar, så en form skal kunne læse sit eget svar fra loggen igen (`CanShow`).
 
-Et trin i en forklaring kan have `cells` og `side` i stedet for en `figure`. Så er det et spejl, barnet kan prøve: det, barnet fylder på den ene side, kommer også på den anden. Med `degrees` er det i stedet et kalejdoskop med den vinkel mellem spejlene. Det tegnes med WebGL 2 i `kaleidoscope.js`, og det samme kalejdoskop har sin egen side, `/kalejdoskop`.
+Et trin i en forklaring kan have `cells` og `side` i stedet for en `figure`. Så er det et spejl, barnet kan prøve: det, barnet fylder på den ene side, kommer også på den anden. Med `degrees` er det i stedet et kalejdoskop med den vinkel mellem spejlene. Det tegnes med WebGL 2 i `kaleidoscope.js`, og det samme kalejdoskop har sin egen side, `/kalejdoskop`. Med `word` og `sheet` er det et ark med et ord foran ét spejl. Barnet kan vende arket og skrive sit eget ord, som aldrig bliver gemt.
 
 Valget af tal eller figur huskes pr. profil og talstørrelsen pr. koncept og profil (beslutning 28 og 47).
 
