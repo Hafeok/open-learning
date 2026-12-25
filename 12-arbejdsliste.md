@@ -7,14 +7,14 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 | | Emner |
 |---|---|
 | På kortet | 1206 |
-| Har et modul | 196 |
-| Mangler til 1.0 | 156 |
+| Har et modul | 207 |
+| Mangler til 1.0 | 145 |
 | Venter til efter 1.0 | 854 |
 
 ```mermaid
 flowchart LR
   A["Bølge 1: alle krav er bygget<br/>32 emner"]
-  B["Bølge 2: står på bølge 1<br/>88 emner"]
+  B["Bølge 2: står på bølge 1<br/>77 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
   V(("1.0"))
@@ -30,8 +30,8 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 | Regel | Hvorfor | Mangler |
 |---|---|---|
 | Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 101 |
-| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 76 |
-| Mindst én af dem | | 156 |
+| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 65 |
+| Mindst én af dem | | 145 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -41,14 +41,14 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 |---|---|---|
 | Opfinder | 80 | 0 |
 | Racerkører | 68 | 4 |
-| Brandmand | 88 | 8 |
+| Brandmand | 90 | 8 |
 | Astronaut | 86 | 9 |
-| Spiludvikler | 80 | 11 |
-| Dyrlæge | 69 | 15 |
+| Spiludvikler | 84 | 11 |
+| Dyrlæge | 70 | 15 |
 | Skiskytte | 48 | 15 |
 | Pilot | 78 | 18 |
 | Jægersoldat | 69 | 21 |
-| Forfatter | 57 | 30 |
+| Forfatter | 61 | 30 |
 
 ## Platformen først
 
@@ -93,7 +93,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **B8 Forstå en historie** (14) | Lytte efter, Sige hvorfor, Genfortælle, Påstand og belæg, Hvad føler personen?, Regne ud, hvad der ikke bliver sagt, Virkelig eller opdigtet °, Hvad vil personen?, Historiens problem, Læse med forståelse, Historiens form, Hvem fortæller?, Læse mellem linjerne, Synsvinkel | A11, A12 |
 | **B9 Bolde, balance og vand** (12) | Balancere, Flyde eller synke, Kaste og gribe, Løbe, hoppe og lande, Rulle, klatre og hænge °, Tryg i vand, Drible, Sparke og ramme, Svømme, Aflevere i fart, Finde det frie rum, Taktik | A3 |
 | **B10 Billeder og lyd** (10) | Farver °, Hvad ser du? °, Klippe og sætte sammen °, Lyd er noget, der ryster °, Modellere °, Puls °, Streger °, Hvem spiller? °, Høj og dyb °, Kraftig og svag ° | - |
-| **B11 Fair, regler og store spørgsmål** (11) | Er det fair? °, Godt og ondt °, Hvem gør hvad i byen? °, Mine fællesskaber °, Spørgsmål uden facit °, Drømmer jeg? °, Liv og død °, Regler og love °, Aftale en leg °, Bytte og penge °, Børns rettigheder ° | - |
+| **B11 Fair, regler og store spørgsmål** (0) | ~~Er det fair?~~, ~~Godt og ondt~~, ~~Hvem gør hvad i byen?~~, ~~Mine fællesskaber~~, ~~Spørgsmål uden facit~~, ~~Drømmer jeg?~~, ~~Liv og død~~, ~~Regler og love~~, ~~Aftale en leg~~, ~~Bytte og penge~~, ~~Børns rettigheder~~ | - |
 
 ### Bølge 3: står på bølge 2
 
@@ -114,20 +114,20 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Biologi | 92 | 23 | 11 | 58 |
 | Dansk | 120 | 19 | 37 | 64 |
 | Engelsk | 47 | 0 | 11 | 36 |
-| Filosofi | 36 | 0 | 5 | 31 |
+| Filosofi | 36 | 5 | 0 | 31 |
 | Fransk | 30 | 0 | 3 | 27 |
 | Fysik | 129 | 42 | 6 | 81 |
 | Geografi | 72 | 0 | 11 | 61 |
 | Historie | 73 | 0 | 4 | 69 |
 | Hjernen og sindet | 27 | 8 | 0 | 19 |
 | Håndværk og design | 30 | 0 | 4 | 26 |
-| Idræt | 35 | 1 | 12 | 22 |
+| Idræt | 35 | 2 | 11 | 22 |
 | Kemi | 58 | 15 | 10 | 33 |
 | Madkundskab | 29 | 2 | 2 | 25 |
 | Matematik | 184 | 77 | 13 | 94 |
 | Musik | 35 | 0 | 5 | 30 |
 | Religion | 33 | 0 | 5 | 28 |
-| Samfund | 52 | 0 | 6 | 46 |
+| Samfund | 52 | 5 | 1 | 46 |
 | Teknologi | 60 | 9 | 3 | 48 |
 | Tysk | 33 | 0 | 3 | 30 |
 
@@ -167,7 +167,6 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Filosofi
 
-- *Undre sig:* **Er det fair?**, **Godt og ondt**, **Spørgsmål uden facit**, **Drømmer jeg?**, **Liv og død**
 - *Tænke sammen:* Ansvar, Hvad mener vi med det?, Gode og dårlige grunde, Hvad er en ven?, Theseus' skib, Lykke, Når begge valg gør ondt
 - *Tænke skarpt:* Er alt lovligt i orden?, Hvad er kunst?, Alene og sammen, Hvis det er sandt, så, Hvordan ved du det?, Hvad er tid?, Paradokser, Tankefejl
 - *Store tanker:* Hvad er et menneske?, Krop og bevidsthed, Dydsetik, Har naturen rettigheder?, Hvornår er noget videnskab?, Nytteetik, Pligtetik, Sokrates, Platon og Aristoteles, Kan alt være en illusion?
@@ -225,7 +224,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Idræt
 
-- *Grundbevægelser:* **Balancere**, **Kaste og gribe**, **Løbe, hoppe og lande**, **Rulle, klatre og hænge**, **Tryg i vand**, **Aftale en leg**
+- *Grundbevægelser:* **Balancere**, **Kaste og gribe**, **Løbe, hoppe og lande**, **Rulle, klatre og hænge**, **Tryg i vand**
 - *Sammensatte bevægelser:* **Drible**, Ruller og hovedstand, **Sparke og ramme**, **Svømme**, Trin til rytmen, Tage imod hinanden, Vinde og tabe
 - *Spille og skabe:* **Aflevere i fart**, **Finde det frie rum**, Finde vej i skoven, Håndstand og vejrmølle, Lave en dans, Varme op, Kæmpe med respekt
 - *Forstå:* Redde en anden, Tyngdepunkt, Fairplay, Spring, **Taktik**, Parkour, Sådan bliver man bedre
@@ -275,7 +274,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Samfund
 
-- *Sammen:* **Hvem gør hvad i byen?**, **Mine fællesskaber**, **Regler og love**, **Bestemme sammen**, **Bytte og penge**, **Børns rettigheder**
+- *Sammen:* **Bestemme sammen**
 - *Samfundets dele:* Kultur, Behov og ønsker, Handel, Kommunen, Når folk vil noget forskelligt, Spørge mange
 - *Systemer:* Hvordan bliver vi, som vi er?, Demokrati, Hvorfor koster det det?, Folketinget og regeringen, Forbruger, Magtens tredeling, Grundloven i dag, Løn, pris og overskud, Retssikkerhed, Skat, Valg og mandater, Menneskerettigheder, Ytringsfrihed, Min egen økonomi
 - *Sammenhænge:* Ideologier, Stereotyper, Når kulturer mødes, Arbejdsmarkedet, Lighed og ulighed, Marked og stat, Partierne, Banken, Diktatur og demokrati, Medier og magt, Velfærdsstaten, Det økonomiske kredsløb, Undersøge et samfundsproblem
