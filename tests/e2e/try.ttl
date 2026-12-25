@@ -1,0 +1,11 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Test data only: something to make that nobody judges, and a concept that stands on it. Two tasks, so they come again.
+f:test-tegne a f:Concept ; f:label "Testtegning"@da ; f:subject f:Matematik ; f:strand f:strand-numbers ; f:stage f:stage-0 ;
+  f:answerKind f:answer-creation .
+f:test-udstille a f:Concept ; f:label "Testudstilling"@da ; f:subject f:Matematik ; f:strand f:strand-numbers ; f:stage f:stage-0 ;
+  f:requires f:test-tegne .
+f:modul-test-tegne a f:Module ; f:teaches f:test-tegne ; f:question "Hvad kan en streg?"@da ;
+  f:steps ( [ f:text "Se på stregen."@da ] ) ; f:tasks ( f:p1 f:p2 ) .
+f:p1 a f:TryTask ; f:exercises f:test-tegne ; f:prompt "Tegn en glad streg."@da ; f:hint "Vink p1."@da ; f:because "Se efter p1."@da .
+f:p2 a f:TryTask ; f:exercises f:test-tegne ; f:prompt "Tegn en sur streg."@da ; f:hint "Vink p2."@da ; f:because "Se efter p2."@da .

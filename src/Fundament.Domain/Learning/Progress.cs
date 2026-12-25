@@ -4,17 +4,33 @@ namespace Fundament.Domain.Learning;
 
 public enum ConceptState
 {
-    /// <summary>Stands on something that is neither known nor mastered.</summary>
+    /// <summary>Stands on something that is neither known, tried nor mastered.</summary>
     Later,
     Open,
     Known,
+
+    /// <summary>Has no right answer, and the child has finished enough attempts at it.</summary>
+    Tried,
     Mastered,
+}
+
+public static class ConceptStates
+{
+    /// <summary>Whether the child can build on it. Tried opens the way just as mastered does.</summary>
+    public static bool IsCarrying(this ConceptState state) => state is ConceptState.Known || state.IsDone();
+
+    /// <summary>Whether the child has laid all five stones, and not just been given it as known.</summary>
+    public static bool IsDone(this ConceptState state) => state is ConceptState.Tried or ConceptState.Mastered;
 }
 
 /// <summary>The projections of one profile's events over the concept graph.</summary>
 public sealed class Progress
 {
     public const int CorrectToMaster = 5;
+
+    /// <summary>The same number, so both fill the same track on the screen.</summary>
+    public const int AttemptsToTry = CorrectToMaster;
+
     public const int WrongToBeStuck = 5;
 
     private readonly ConceptGraph graph;
@@ -22,6 +38,7 @@ public sealed class Progress
     private readonly Dictionary<string, string> levels = [];
     private readonly Dictionary<string, HashSet<string>> correctTasks = [];
     private readonly Dictionary<string, DateTimeOffset> masteredAt = [];
+    private readonly Dictionary<string, List<AttemptCompleted>> attempts = [];
     private readonly Dictionary<string, List<TaskAnswered>> answers = [];
     private readonly Dictionary<string, List<TaskAnswered>> wrongInARow = [];
 
@@ -51,7 +68,7 @@ public sealed class Progress
     /// <summary>What the child wants to be. It may be missing from the content on this device.</summary>
     public string? Dream { get; private set; }
 
-    /// <summary>The concept the child last answered a task in, right or wrong. It is where the child left off.</summary>
+    /// <summary>The concept the child last answered or finished a task in, right or wrong. It is where the child left off.</summary>
     public string? Latest { get; private set; }
 
     /// <summary>The single concepts the parents once chose as known, and that no stage has replaced since.</summary>
@@ -65,12 +82,25 @@ public sealed class Progress
 
     public ConceptState State(string concept) =>
         IsMastered(concept) ? ConceptState.Mastered
+        : IsTried(concept) ? ConceptState.Tried
         : known.Contains(concept) ? ConceptState.Known
         : graph[concept].Requires.All(IsCarrying) ? ConceptState.Open
         : ConceptState.Later;
 
     public int CorrectCount(string concept) =>
         correctTasks.TryGetValue(concept, out HashSet<string>? tasks) ? tasks.Count : 0;
+
+    /// <summary>Whether the concept is counted in attempts: it has no right answer, and was not mastered before it was marked so.</summary>
+    public bool IsCountedInAttempts(string concept) => graph[concept].IsCreation && !IsMastered(concept);
+
+    /// <summary>How many stones the child has laid towards the concept: correct tasks, or attempts when nothing in it is right or wrong.</summary>
+    public int Laid(string concept) => IsCountedInAttempts(concept) ? AttemptCount(concept) : CorrectCount(concept);
+
+    /// <summary>Every finished attempt. The same task counts each time, because a second story is as much work as the first.</summary>
+    public int AttemptCount(string concept) => attempts.GetValueOrDefault(concept)?.Count ?? 0;
+
+    /// <summary>When the child finished the attempt that made the concept tried, or null.</summary>
+    public DateTimeOffset? TriedAt(string concept) => IsTried(concept) ? attempts[concept][AttemptsToTry - 1].At : null;
 
     /// <summary>
     /// When the child gave the answer that mastered the concept, or null. It is worked out and not an event: after an import
@@ -82,8 +112,10 @@ public sealed class Progress
     /// <summary>The child's last answer to each task in the concept, the one the child gave last at the end.</summary>
     public IReadOnlyList<TaskAnswered> LastAnswers(string concept) => answers.GetValueOrDefault(concept) ?? [];
 
+    /// <summary>Whether the child has answered the task correctly, or finished it when it has no right answer.</summary>
     public bool HasSolved(string concept, string task) =>
-        correctTasks.TryGetValue(concept, out HashSet<string>? tasks) && tasks.Contains(task);
+        (correctTasks.TryGetValue(concept, out HashSet<string>? tasks) && tasks.Contains(task))
+        || (attempts.TryGetValue(concept, out List<AttemptCompleted>? made) && made.Exists(a => a.Task == task));
 
     /// <summary>The wrong answers since the last correct one, oldest first.</summary>
     public IReadOnlyList<TaskAnswered> WrongInARow(string concept) => wrongInARow.GetValueOrDefault(concept) ?? [];
@@ -104,7 +136,9 @@ public sealed class Progress
 
     private bool IsMastered(string concept) => CorrectCount(concept) >= CorrectToMaster;
 
-    private bool IsCarrying(string concept) => known.Contains(concept) || IsMastered(concept);
+    private bool IsTried(string concept) => IsCountedInAttempts(concept) && AttemptCount(concept) >= AttemptsToTry;
+
+    private bool IsCarrying(string concept) => known.Contains(concept) || IsMastered(concept) || IsTried(concept);
 
     private int? Order(string subject, string stage) =>
         graph.Stages(subject).FirstOrDefault(s => s.Id == stage)?.Order;
@@ -158,6 +192,19 @@ public sealed class Progress
                 // The old goal would keep leading somewhere else, so the newest choice is the one that counts.
                 Dream = dream.Dream;
                 Goal = null;
+                break;
+            case AttemptCompleted attempt:
+                if (!attempts.TryGetValue(attempt.Concept, out List<AttemptCompleted>? made))
+                {
+                    attempts[attempt.Concept] = made = [];
+                }
+
+                made.Add(attempt);
+                if (graph.Contains(attempt.Concept))
+                {
+                    Latest = attempt.Concept;
+                }
+
                 break;
             case TaskAnswered { Correct: true } answer:
                 if (!correctTasks.TryGetValue(answer.Concept, out HashSet<string>? tasks))

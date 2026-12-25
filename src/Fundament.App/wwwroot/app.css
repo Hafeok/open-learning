@@ -61,6 +61,18 @@ input.f-answer{width:320px;text-align:center;color:var(--ink)}
 .app-build p{margin:0}
 @container(max-width:900px){.f-screen main.is-grid{grid-template-columns:minmax(0,1fr)}.f-screen main:has(.f-pad) .app-figure svg{max-height:260px}}
 
+/* A sentence where the words are tapped, or the place just after them */
+.app-sentence{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-2);align-items:center;width:100%}
+.app-sentence:not(:has(.f-btn)){grid-template-columns:minmax(0,1fr)}
+.app-sentence p{display:flex;flex-wrap:wrap;gap:var(--space-1);margin:0}
+.app-sentence button{min-width:calc(.75*var(--target));min-height:calc(.75*var(--target));padding:0 var(--space-1);border:3px solid var(--ink-soft);border-radius:var(--radius-soft);background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.app-sentence button:disabled{cursor:default}
+.app-sentence .is-place{border-color:transparent;border-right-color:var(--ink-soft);border-radius:0}
+.app-sentence button[aria-pressed=true]{background:var(--part-b-tint);border-color:var(--part-b)}
+.app-sentence .is-place[aria-pressed=true]{border-color:transparent;border-right:6px solid var(--part-b)}
+.app-sentence .is-word[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.app-sentence span{align-self:center;padding:0 var(--space-1)}
+
 /* Sort: picture cards go into boxes. A box grows with what lies in it. */
 .app-sort{width:100%}
 .f-screen main.is-single:has(.app-sort){grid-template-columns:minmax(0,900px)}
@@ -225,6 +237,25 @@ input.f-answer{width:320px;text-align:center;color:var(--ink)}
 .app-fill .f-slot{flex:none;width:120px;min-width:0}
 .app-fill .f-tile{min-width:96px}
 .app-fill .f-tile,.app-fill .f-slot{font-size:32px;line-height:44px}
+
+/* Evidence: the text to point in stands beside the question. A line that is pointed at gets a bar and an edge, not only a colour. */
+.f-screen main.is-passage{grid-template-columns:minmax(0,1fr)}
+.f-screen main.is-passage>.f-stack{max-width:none;width:100%}
+.f-screen main.is-passage>.app-figure svg{max-height:240px}
+@container(min-width:901px){
+  .f-screen main.is-passage{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .f-screen main.is-passage>.app-figure{grid-column:2}
+  .f-screen main.is-passage>.app-figure~.app-passage{grid-area:1/1/3/2}
+  .f-screen main.is-passage>.app-figure~.f-stack{grid-area:2/2}
+}
+.app-passage{--target:48px;display:grid;gap:6px;width:100%}
+.app-passage p{margin:0}
+.app-passageline{display:flex;gap:var(--space-1);align-items:center}
+.app-passageline>.f-btn{flex:none}
+.app-passageline>.f-btn svg{width:26px;height:26px}
+.app-passageline>.read-medium{flex:1;min-width:0;min-height:var(--target);padding:4px 12px 4px 18px;border:3px solid transparent;border-radius:var(--radius-block);background:var(--ground);color:var(--ink);line-height:30px;text-align:left;cursor:pointer;touch-action:manipulation}
+.app-passageline>.read-medium[aria-pressed=true]{border-color:var(--part-a);background:var(--part-a-tint);box-shadow:inset 8px 0 var(--part-a)}
+.app-passageline>.read-medium:disabled{cursor:default}
 
 /* The ground lies under all the subjects on the world page */
 .app-ground{width:auto;margin:0 12px 12px;justify-content:center}

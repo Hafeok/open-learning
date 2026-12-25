@@ -80,6 +80,7 @@ test('opens and saves without a network after the first visit', async ({ page, c
     await offline.getByRole('button', { name: /^Sammenhænge, Kræfter og maskiner/ }).click();
     await offline.getByRole('link', { name: /^Udveksling/ }).click();
     await offline.getByRole('button', { name: 'Vælg som mål' }).click();
+    await offline.waitForURL('**/kort'); // The app goes there once the goal is saved.
     await offline.goto(`${host.url}foraeldre`);
     await expect(offline.getByRole('heading', { name: 'På vej mod Udveksling' })).toBeVisible();
     await expect(version(offline)).toContainText('Der er ikke forbindelse');

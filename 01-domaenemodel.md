@@ -46,7 +46,7 @@ flowchart LR
 | `AnswerFormChosen` | profile, form (tal eller figur) |
 | `NumberSizeChosen` | profile, concept, size |
 | `TaskAnswered` | profile, task, answer, correct |
-| `AttemptCompleted` | profile, task (kun koncepter uden facit) |
+| `AttemptCompleted` | profile, task, concept (kun koncepter uden facit). Det, barnet lavede, er ikke med |
 
 ## Skabeloner
 
@@ -65,7 +65,7 @@ En skabelon og tallene i den giver altid samme opgave. Derfor er opgavens id ska
 | Mestret den | Tidspunktet for svaret på den 5. forskellige opgave |
 | Seneste svar | Barnets sidste svar på hver opgave i et koncept. Dem kan barnet bladre i og lave om |
 | Barnets valg | Det nyeste af hver slags valg |
-| Prøvet | Mindst 5 færdige forsøg på et koncept uden facit (`f:answer-creation`) |
+| Prøvet | Mindst 5 færdige forsøg på et koncept uden facit (`f:answer-creation`). Samme opgave tæller hver gang. Var det mestret, før det blev mærket, er det stadig mestret |
 | Åbent | Alle direkte `requires` er mestret, prøvet eller kendt |
 | Vej til mål | Målet og alt i `requires+`, minus det mestrede, prøvede og kendte. For en drøm: det samme for alle de emner, den bruger |
 | Hvad det skal bruges til | Linjen i det valgte mål for emnet. Har det ingen, så linjen for det nærmeste emne, der står på det |
