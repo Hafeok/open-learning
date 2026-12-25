@@ -103,7 +103,12 @@ f:BuildWordTaskShape a sh:NodeShape ;
 
 f:NumberTaskShape a sh:NodeShape ;
   sh:targetClass f:NumberTask ;
-  sh:property [ sh:path f:answer ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive -999999999 ; sh:maxInclusive 999999999 ] ;
+  sh:property [ sh:path f:answer ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:pattern "^-?[0-9]+(\\.[0-9]+|/[1-9][0-9]*)?$" ;
+    sh:message "Svaret er et tal med højst 9 cifre: 12, 0.7 eller brøken \"3/4\"" ] ;
+  sh:property [ sh:path f:answer ; sh:pattern "^-?([0-9][./]?){1,9}$" ;
+    sh:message "Svaret er et tal med højst 9 cifre: 12, 0.7 eller brøken \"3/4\"" ] ;
+  sh:property [ sh:path f:exact ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
   sh:property [ sh:path f:build ; sh:maxCount 1 ] .
 
 # Et stykke i krøllet parentes er ét tal for barnet. Facit regnes ud af calculation.
@@ -121,12 +126,12 @@ f:GridTaskShape a sh:NodeShape ;
 # Hver streg er et sted, han kan vælge. Testene kontrollerer, at facit har en streg, og at tallet ikke står der i forvejen.
 f:LineTaskShape a sh:NodeShape ;
   sh:targetClass f:LineTask ;
-  sh:property [ sh:path f:answer ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
-  sh:property [ sh:path f:from ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
-  sh:property [ sh:path f:to ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
-  sh:property [ sh:path f:step ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
+  sh:property [ sh:path f:answer ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+|/[1-9][0-9]*)?$" ] ;
+  sh:property [ sh:path f:from ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+|/[1-9][0-9]*)?$" ] ;
+  sh:property [ sh:path f:to ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^-?[0-9]+(\\.[0-9]+|/[1-9][0-9]*)?$" ] ;
+  sh:property [ sh:path f:step ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9]+(\\.[0-9]+|/[1-9][0-9]*)?$" ] ;
   sh:property [ sh:path f:marks ; sh:minCount 1 ; sh:maxCount 1 ] ;
-  sh:property [ sh:path ( f:marks [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:minCount 2 ; sh:datatype xsd:integer ] .
+  sh:property [ sh:path ( f:marks [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:minCount 2 ; sh:pattern "^-?[0-9]+(\\.[0-9]+|/[1-9][0-9]*)?$" ] .
 
 f:OrderTaskShape a sh:NodeShape ;
   sh:targetClass f:OrderTask ;
@@ -290,7 +295,7 @@ f:SplitWordTaskFields a sh:NodeShape ;
 f:NumberTaskFields a sh:NodeShape ;
   sh:targetClass f:NumberTask ;
   sh:closed true ;
-  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:answer f:build ) .
+  sh:ignoredProperties ( rdf:type f:exercises f:prompt f:hint f:because f:figure f:answer f:build f:exact ) .
 
 f:GridTaskFields a sh:NodeShape ;
   sh:targetClass f:GridTask ;
