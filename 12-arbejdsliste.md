@@ -7,13 +7,13 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 | | Emner |
 |---|---|
 | På kortet | 1200 |
-| Har et modul | 107 |
-| Mangler til 1.0 | 239 |
+| Har et modul | 117 |
+| Mangler til 1.0 | 229 |
 | Venter til efter 1.0 | 854 |
 
 ```mermaid
 flowchart LR
-  A["Bølge 1: alle krav er bygget<br/>96 emner"]
+  A["Bølge 1: alle krav er bygget<br/>86 emner"]
   B["Bølge 2: står på bølge 1<br/>107 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 176 |
-| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 101 |
-| Mindst én af dem | | 239 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 167 |
+| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 98 |
+| Mindst én af dem | | 229 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -41,13 +41,13 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 |---|---|---|
 | Opfinder | 59 | 2 |
 | Spiludvikler | 59 | 15 |
-| Racerkører | 60 | 19 |
-| Brandmand | 63 | 21 |
+| Racerkører | 60 | 18 |
+| Brandmand | 64 | 20 |
+| Astronaut | 78 | 21 |
 | Pilot | 74 | 25 |
-| Astronaut | 76 | 27 |
-| Skiskytte | 46 | 29 |
-| Dyrlæge | 61 | 34 |
-| Jægersoldat | 67 | 37 |
+| Skiskytte | 48 | 27 |
+| Dyrlæge | 63 | 29 |
+| Jægersoldat | 67 | 30 |
 | Forfatter | 54 | 41 |
 
 ## Platformen først
@@ -71,7 +71,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **A5 Kræfter og rummet** (0) | ~~Gnidning~~, ~~Ting falder ned~~, ~~Dag og nat~~, ~~Måle kræfter~~, ~~Solsystemet~~, ~~Kræfter i ligevægt~~, ~~Masse og tyngdekraft~~, ~~Hvorfor flyver et fly?~~, ~~Hvorfor planeter bliver i deres bane~~ | - |
 | **A6 Energi, strøm og magneter** (8) | Hvad er energi?, Ledere og isolatorer, Magneter, Energiformer, Kompasset, Serie og parallel, Strøm og spænding, Varme flytter sig | - |
 | **A7 Materialer, blandinger og ild** (9) | Hvad er det lavet af?, Opløse, Blandinger, Materialers egenskaber, Ild, Skille blandinger ad, Rene stoffer, Nyt stof eller samme stof?, Intet forsvinder | - |
-| **A8 Kroppen** (10) | Kroppens dele, Hjertet og blodet, Skelettet, Vask hænder, Vejrtrækning, Bakterier, virus og svampe, Muskler og led, Rent køkken °, Kondition og motion, Udholdenhed | - |
+| **A8 Kroppen** (0) | ~~Kroppens dele~~, ~~Skelettet~~, ~~Vask hænder~~, ~~Vejrtrækning~~, ~~Muskler og led~~, ~~Bakterier, virus og svampe~~, ~~Hjertet og blodet~~, ~~Rent køkken~~, ~~Kondition og motion~~, ~~Udholdenhed~~ | - |
 | **A9 Dyr, planter og arv** (10) | Levesteder, Naturen året rundt °, Plantens dele °, Fødekæder, Ingen er helt ens, Livets gang, Hvordan nyt liv opstår, Tilpasning, Unger ligner deres forældre, Naturlig udvælgelse | - |
 | **A10 Programmer og opfindelser** (0) | ~~En opskrift i trin~~, ~~Et spørgsmål, man kan undersøge~~, ~~Hvad er teknologi?~~, ~~Et problem, der er værd at løse~~, ~~Ind og ud~~, ~~Rækkefølgen betyder noget~~, ~~Åbne, lukke, dreje~~, ~~Finde fejlen~~, ~~Hvis, så~~, ~~Prototyper~~ | - |
 | **A11 Ord og deres betydning** (9) | Først, så, til sidst, Hvad ord betyder, Rim °, Stavelser °, Alfabetisk orden, Ord med to betydninger °, Overbegreber, Synonymer og modsætninger °, Slå op i ordbogen | - |
@@ -87,7 +87,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **B2 Måle, målestok og sandsynlighed** (6) | Måle vinkler, Udfald og sandsynlighed, Omregne enheder, Sammensat sandsynlighed, Målestoksforhold, Afstande på kort | A1, A2, A3, A13 |
 | **B3 Tryk, vejr og differentiale** (8) | Vejret i dag, Måle vejret, Tryk, Hvorfor det blæser, Snekke, kegle og tandstang, Differentialet, Hydraulik, Lufttryk og fronter | A1, A3, A5, A6 |
 | **B4 Kemiens sprog og batterier** (10) | Grundstoffer, Det periodiske system, Ioner, Kemiens alfabet, Salte, Reaktionsskemaer, Forbrænding, Rust og redox, Batteri, Elektrolyse | A4, A6, A7 |
-| **B5 Celler og gener** (8) | Se det meget små, Cellen, Celledeling, Immunforsvaret, DNA, Gener, Kønsceller, Mutationer | A8, A9 |
+| **B5 Celler og gener** (8) | Se det meget små, Cellen, Celledeling, DNA, Immunforsvaret, Gener, Kønsceller, Mutationer | A8, A9 |
 | **B6 Sanser, følelser og hukommelse** (12) | Følelsernes navne, Hvad ved de andre? °, Følelser i kroppen, Hvor meget kan jeg huske?, Sanserne, De fem smage °, Hvordan øver man bedst?, Når følelsen er for stor, Synsbedrag, Opmærksomhed, Sanser, vi ikke har, Hvorfor gør dyr sådan? | A8, A9 |
 | **B7 Løkker, koder, køkken og værksted** (9) | Sikkert værksted °, Skære sikkert °, Stærkt papir °, Følge en opskrift °, Mærke materialer °, Flette og knytte °, Gentagelser, Hemmelige koder, Variable i kode | A4, A7, A10 |
 | **B8 Forstå en historie** (14) | Lytte efter, Sige hvorfor, Genfortælle, Påstand og belæg, Hvad føler personen?, Regne ud, hvad der ikke bliver sagt, Virkelig eller opdigtet °, Hvad vil personen?, Historiens problem, Læse med forståelse, Historiens form, Hvem fortæller?, Læse mellem linjerne, Synsvinkel | A11, A12 |
@@ -111,7 +111,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Fag | På kortet | Har modul | Mangler til 1.0 | Venter |
 |---|---|---|---|---|
 | Billedkunst | 31 | 0 | 5 | 26 |
-| Biologi | 92 | 2 | 32 | 58 |
+| Biologi | 92 | 10 | 24 | 58 |
 | Dansk | 120 | 8 | 48 | 64 |
 | Engelsk | 47 | 0 | 11 | 36 |
 | Filosofi | 36 | 0 | 5 | 31 |
@@ -121,9 +121,9 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Historie | 73 | 0 | 4 | 69 |
 | Hjernen og sindet | 27 | 0 | 8 | 19 |
 | Håndværk og design | 30 | 0 | 4 | 26 |
-| Idræt | 35 | 0 | 13 | 22 |
+| Idræt | 35 | 1 | 12 | 22 |
 | Kemi | 58 | 6 | 19 | 33 |
-| Madkundskab | 29 | 0 | 4 | 25 |
+| Madkundskab | 29 | 1 | 3 | 25 |
 | Matematik | 178 | 50 | 34 | 94 |
 | Musik | 35 | 0 | 5 | 30 |
 | Religion | 33 | 0 | 5 | 28 |
@@ -141,11 +141,11 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Biologi
 
-- *Se og sortere:* **Kroppens dele**, **Levesteder**, **Naturen året rundt**, **Plantens dele**, **Sanserne**
-- *Organismer:* **Hjertet og blodet**, Madens vej gennem kroppen, **Skelettet**, Søvn og hvile, **Vask hænder**, **Vejrtrækning**, **Fødekæder**, Hvad planter har brug for, **Muskler og led**, Hvilken art er det?, **Ingen er helt ens**, **Livets gang**, **Sanser, vi ikke har**, Svampe, orme og andre oprydere, Læse spor, **Unger ligner deres forældre**
-- *Samspil:* **Se det meget små**, **Bakterier, virus og svampe**, Have det godt, Fossiler, Grænser og samtykke, Hvad kroppen bruger mad til, **Kondition og motion**, Livsbetingelser, Nerver og hjerne, Fødenet, **Hvordan nyt liv opstår**, **Tilpasning**, Undersøge et stykke natur, Arter, der hjælper hinanden, Dinosaurer, **Hvorfor gør dyr sådan?**, Livet i dybhavet, Livets familie, **Naturlig udvælgelse**, Pubertet, Økosystemer, Superorganismer
-- *Celler og stofskifte:* **Cellen**, Øret, Fra celle til krop, **Immunforsvaret**, Plante-, dyre- og bakterieceller, Hjernens dele, Hormoner, Nikotin, alkohol og hjernen, Fra ulv til hund, Fra æg til barn, Tekniske idéer fra naturen, Biodiversitet, Fotosyntese, Hvorfor har påfuglen en hale?, Prævention og sygdomme, Respiration, Øjet, Gæring
-- *Arv og udvikling:* **Celledeling**, Livets historie, Vacciner, De store udryddelser, **DNA**, Kroppen i balance, Bestande, der vokser og falder, **Gener**, Nye arter, Energi gennem naturen, **Kønsceller**, Landbrug og natur, **Mutationer**, Stoffer går i ring, **Krydsningsskemaer**, Livsstil og levevilkår, Når sygdom breder sig
+- *Se og sortere:* **Levesteder**, **Naturen året rundt**, **Plantens dele**, **Sanserne**
+- *Organismer:* Madens vej gennem kroppen, Søvn og hvile, **Fødekæder**, Hvad planter har brug for, Hvilken art er det?, **Ingen er helt ens**, **Livets gang**, **Sanser, vi ikke har**, Svampe, orme og andre oprydere, Læse spor, **Unger ligner deres forældre**
+- *Samspil:* **Se det meget små**, Have det godt, Fossiler, Grænser og samtykke, Hvad kroppen bruger mad til, Livsbetingelser, Nerver og hjerne, Fødenet, **Hvordan nyt liv opstår**, **Tilpasning**, Undersøge et stykke natur, Arter, der hjælper hinanden, Dinosaurer, **Hvorfor gør dyr sådan?**, Livet i dybhavet, Livets familie, **Naturlig udvælgelse**, Pubertet, Økosystemer, Superorganismer
+- *Celler og stofskifte:* **Cellen**, Øret, Hjernens dele, Nikotin, alkohol og hjernen, Plante-, dyre- og bakterieceller, Fra celle til krop, Fra ulv til hund, Fra æg til barn, Hormoner, **Immunforsvaret**, Tekniske idéer fra naturen, Biodiversitet, Fotosyntese, Hvorfor har påfuglen en hale?, Prævention og sygdomme, Respiration, Øjet, Gæring
+- *Arv og udvikling:* **Celledeling**, Livets historie, De store udryddelser, **DNA**, Bestande, der vokser og falder, **Gener**, Kroppen i balance, Nye arter, Vacciner, Energi gennem naturen, **Kønsceller**, Landbrug og natur, **Mutationer**, Stoffer går i ring, **Krydsningsskemaer**, Livsstil og levevilkår, Når sygdom breder sig
 - *Liv i forandring:* Hvordan begyndte livet?, Læse et helt genom, Menneskets udvikling, Fra gen til protein, Når arter forsvinder, Hvem bestemmer over naturen?, Kræft, Ændre gener, **Evolution med gener**, Levende fabrikker, Må vi?, **Resistente bakterier**
 
 ### Dansk
@@ -229,7 +229,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 - *Grundbevægelser:* **Balancere**, **Kaste og gribe**, **Løbe, hoppe og lande**, **Rulle, klatre og hænge**, **Tryg i vand**, **Aftale en leg**
 - *Sammensatte bevægelser:* **Drible**, Ruller og hovedstand, **Sparke og ramme**, **Svømme**, Trin til rytmen, Tage imod hinanden, Vinde og tabe
-- *Spille og skabe:* **Aflevere i fart**, **Finde det frie rum**, Finde vej i skoven, Håndstand og vejrmølle, Lave en dans, Varme op, Kæmpe med respekt, **Udholdenhed**
+- *Spille og skabe:* **Aflevere i fart**, **Finde det frie rum**, Finde vej i skoven, Håndstand og vejrmølle, Lave en dans, Varme op, Kæmpe med respekt
 - *Forstå:* Redde en anden, Tyngdepunkt, Fairplay, Spring, **Taktik**, Parkour, Sådan bliver man bedre
 - *Undersøge og skabe:* Dans i verden, Hvorfor drejer man hurtigere?, Kroppen som maskine, Hvem får lov at være med?, Opfind et spil, Styrke og restitution, Kropsidealer
 
@@ -244,10 +244,10 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Madkundskab
 
-- *I køkkenet:* **Skære sikkert**, **Følge en opskrift**, **De fem smage**, **Rent køkken**
-- *Grundteknikker:* Fra jord til bord, Koge, Måle og veje i køkkenet, Smage til, Bage
-- *Teknik og forståelse:* Mad til fest, Hvorfor bliver mad dårlig?, Næsen smager med, Jævne, Kostrådene, Stege og brune, Hvad får dejen til at hæve?, Opskrift til mange
-- *Undersøge:* Brug resterne, Verdens køkkener, Få olie og vand til at blive venner, Mad og klima, Hvorfor smager skorpen bedst?, Læse en vare, Mad, der lever, Når ægget stivner
+- *I køkkenet:* **Skære sikkert**, **Følge en opskrift**, **De fem smage**
+- *Grundteknikker:* Fra jord til bord, Måle og veje i køkkenet, Smage til, Bage, Koge
+- *Teknik og forståelse:* Mad til fest, Næsen smager med, Kostrådene, Hvad får dejen til at hæve?, Hvorfor bliver mad dårlig?, Opskrift til mange, Jævne, Stege og brune
+- *Undersøge:* Verdens køkkener, Mad og klima, Brug resterne, Få olie og vand til at blive venner, Hvorfor smager skorpen bedst?, Læse en vare, Mad, der lever, Når ægget stivner
 - *Skabe:* Fremtidens mad, Krydderier, der ændrede verden, Opfinde en ret, Et helt måltid
 
 ### Matematik
