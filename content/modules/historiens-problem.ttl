@@ -1,0 +1,207 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hver linje er prøvet som svar, og for hver er der spurgt: Ville personen nå sit mål, hvis det her ikke var der?
+# Fortællingerne er opdigtede. Eksemplet med soldaten og trolden er fra kilden.
+
+f:modul-historiens-problem a f:Module ;
+  f:teaches f:historiens-problem ;
+  f:question "Hvorfor er en historie kedelig, når alt går godt?"@da ;
+  f:steps (
+    [ f:figure "prob-nothing" ;
+      f:text "Bo ville have et æble. Han tog et æble. Han spiste det. Alt det er sket, og alligevel er det næsten ikke en historie. Der var intet at vente på, for Bo fik det, han ville have, med det samme."@da ]
+    [ f:figure "prob-wall" ;
+      f:text "Sæt nu noget {b:i vejen}. Bo vil have {a:æblet}, men det hænger for højt, og stigen er væk. Så vil du gerne vide, om han får det, for du holder med Bo. Et problem i en historie er lavet af to ting: {a:et ønske} og {b:en forhindring}."@da ]
+    [ f:figure "prob-both" ;
+      f:text "Begge dele skal være der. {b:En høj mur} er ikke et problem for en, der ikke vil over den. Og {a:et ønske} uden noget i vejen bliver opfyldt med det samme. Spørg altid først: Hvad vil personen? Så ved du, hvad der kan stå i vejen."@da ]
+    [ f:figure "prob-kinds" ;
+      f:text "Hvad kan stå i vejen? En anden person. Naturen, fx en storm. En ting, der mangler, eller en regel, der siger nej. Eller noget inde i personen selv."@da ]
+    [ f:figure "prob-opponent" ;
+      f:text "Den, der står i vejen, hedder en {b:modstander}. Modstanderen behøver ikke være ond. To venner vil begge have den sidste billet. Så er de hinandens modstandere, og de kan være lige søde."@da ]
+    [ f:figure "prob-helper" ;
+      f:text "Der er også {a:hjælpere}. En soldat vil vinde en prinsesse. {b:En trold} holder hende fanget, så trolden er modstanderen. {a:En gammel kone} hjælper soldaten. Mange eventyr er bygget sådan. Du kan skifte trolden ud med en drage, og så er dragen modstanderen."@da ;
+      f:sources (
+        [ f:claim "I modellen har hovedpersonen et ønske, en modstander og en hjælper. Eksemplet er en soldat, en trold og en gammel kone."@da ; f:title "Aktantmodel, Lex" ; f:url <https://lex.dk/aktantmodel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "prob-inside" ;
+      f:text "Det sværeste sidder tit indeni. Ea vil sige undskyld til Ali. Døren er åben, og ingen holder på hende. Men hun tør ikke. Så er {b:modet} det, der mangler, og det kan ingen hente til hende."@da ]
+    [ f:figure "prob-grows" ;
+      f:text "I mange historier bliver problemet større, når personen prøver at løse det. Bo låner naboens stige. Den knækker. Nu mangler han stadig æblet, og naboen er vred. Hvert forsøg gør noget ved det næste."@da ]
+    [ f:figure "prob-question" ;
+      f:text "Et problem sætter et spørgsmål i gang hos dig: Får han æblet? Når spørgsmålet får et svar, er historien næsten slut. Det kan du bruge baglæns. Se på slutningen, og spørg: Hvad var det, der blev afgjort her?"@da ]
+    [ f:figure "prob-big-small" ;
+      f:text "Der kan være små problemer inde i det store. Nøglen er væk. Hunden spærrer vejen. De er {b:små}, for de bliver løst undervejs. Det {a:store} er, at Eas kat er syg, og medicinen er langt væk. Det varer fra begyndelsen til slutningen."@da ]
+    [ f:figure "prob-unsolved" ;
+      f:text "Skal problemet løses? Nej. Ræven får aldrig bærrene. Men den holder op med at hoppe, og den siger, at de er sure. Man kan også tabe, give op eller finde ud af, at man ville noget andet. Noget er blevet anderledes, og derfor føles det som en slutning."@da ]
+    [ f:figure "prob-other-way" ;
+      f:text "Er alle historier bygget sådan? Nej. I Kina, Korea og Japan findes der en gammel form med fire dele. Her er det ikke kampen, der er i midten. Den tredje del er en overraskelse, og den fjerde viser, hvordan det hele hænger sammen. Så venter du alligevel på et svar: Hvad har de ting med hinanden at gøre?"@da ;
+      f:sources (
+        [ f:claim "Formen har fire dele: indledning, udvikling, vending og afslutning. Den er ikke bygget op om en konflikt."@da ; f:title "Kishōtenketsu, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Kishōtenketsu> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:historiens-problem-hvad-staar-i-vejen
+    f:historiens-problem-oenske-og-forhindring
+    f:historiens-problem-ude-eller-inde
+    f:historiens-problem-modet-mangler
+    f:historiens-problem-det-vokser
+    f:historiens-problem-det-store-problem
+    f:historiens-problem-ikke-ond
+    f:historiens-problem-prinsens-hjaelpere
+    f:historiens-problem-tre-ord-i-vejen
+    f:historiens-problem-kun-et-problem
+    f:historiens-problem-gedden
+  ) .
+
+f:historiens-problem-hvad-staar-i-vejen a f:EvidenceTask ; f:exercises f:historiens-problem ;
+  f:prompt "Hvad står i vejen for Bo? Peg på linjen."@da ;
+  f:passage f:tekst-problem-aaen ;
+  f:evidence ( "Broen over åen var skyllet væk."@da ) ;
+  f:hint "Hvad vil Bo? Hvilken linje ville du slette, hvis du ville hjælpe ham?"@da ;
+  f:because "Med broen på plads var han gået lige over, og så var historien slut. Mørket er grunden til, at han har travlt."@da .
+
+f:tekst-problem-aaen a f:Passage ; f:lines (
+    "Bo ville hjem, før det blev mørkt."@da
+    "Han havde en kurv med svampe."@da
+    "Broen over åen var skyllet væk."@da
+    "På den anden side kunne han se sit hus."@da
+    "En ugle tudede et sted."@da
+    "Han satte kurven fra sig i græsset."@da
+  ) .
+
+f:historiens-problem-oenske-og-forhindring a f:EvidenceTask ; f:exercises f:historiens-problem ;
+  f:prompt "Et problem er lavet af to dele. Peg på den linje, der viser ønsket, og den linje, der viser forhindringen."@da ;
+  f:passage f:tekst-problem-katten ;
+  f:evidence ( "Ea ville nå frem til dyrlægen med sin kat."@da "Midt i skoven punkterede cyklen."@da ) ;
+  f:hint "Den ene linje siger, hvad Ea vil. Den anden siger, hvorfor det ikke bare sker."@da ;
+  f:because "Var Ea bare ude at køre en tur, var punkteringen lidt ærgerlig. Fordi katten skal til dyrlægen, er den et problem."@da .
+
+f:tekst-problem-katten a f:Passage ; f:lines (
+    "Ea ville nå frem til dyrlægen med sin kat."@da
+    "Katten lå i en kasse på cyklen."@da
+    "Vejen gik gennem en skov."@da
+    "Midt i skoven punkterede cyklen."@da
+    "Katten var grå med hvide poter."@da
+    "Et egern pilede op i et træ."@da
+  ) .
+
+f:historiens-problem-ude-eller-inde a f:SortTask ; f:exercises f:historiens-problem ;
+  f:prompt "Ea vil op på scenen og synge. Her er fem ting, der kan stå i vejen. Hvad er uden for hende, og hvad er inde i hende?"@da ;
+  f:groups (
+    [ f:label "Uden for hende"@da ; f:cards ( f:problem-sne f:problem-doer ) ]
+    [ f:label "Inde i hende"@da ; f:cards ( f:problem-tvivl f:problem-skam f:problem-frygt ) ]
+  ) ;
+  f:hint "Tænk dig, at Ea pludselig følte sig helt modig og sikker. Hvad ville der så stadig være i vejen?"@da ;
+  f:because "Sne og låse bliver der, også når man er modig. Modet må Ea selv finde, også når alle døre er åbne."@da .
+
+f:historiens-problem-modet-mangler a f:EvidenceTask ; f:exercises f:historiens-problem ;
+  f:prompt "Ali vil ringe på og give Ea bogen tilbage. Hvilken linje viser, at det, der står i vejen, er inde i ham selv?"@da ;
+  f:passage f:tekst-problem-doeren ;
+  f:evidence ( "Hans finger stoppede lige før knappen."@da ) ;
+  f:hint "Der er ingen låst dør og ingen vred hund. Hvor går det så i stå?"@da ;
+  f:because "Alt udenfor var klar: lyset, klokken og bogen. Kun hans egen finger ville ikke det sidste stykke."@da .
+
+f:tekst-problem-doeren a f:Passage ; f:lines (
+    "Ali stod foran Eas dør."@da
+    "Han havde hendes bog med."@da
+    "Der var lys i vinduet."@da
+    "Dørklokken virkede fint."@da
+    "Hans finger stoppede lige før knappen."@da
+    "Det var ikke koldt den aften."@da
+  ) .
+
+f:historiens-problem-det-vokser a f:OrderTask ; f:exercises f:historiens-problem ;
+  f:prompt "Bo prøver at løse et lille problem, og det bliver større og større. Læg det i rækkefølge."@da ;
+  f:order (
+    "hatten blæser op i et træ"@da
+    "Bo kaster sin sko efter hatten"@da
+    "skoen sætter sig også fast"@da
+    "Bo kravler op efter dem begge"@da
+    "grenen knækker under ham"@da
+    "nu hænger Bo selv i træet"@da
+  ) ;
+  f:hint "Hvorfor kaster man en sko op i et træ? Der må være noget deroppe i forvejen."@da ;
+  f:because "Hvert forsøg gav et nyt problem. Bo begyndte med at mangle en hat og endte med at mangle en stige."@da .
+
+f:historiens-problem-det-store-problem a f:EvidenceTask ; f:exercises f:historiens-problem ;
+  f:prompt "Hvilken linje løser historiens store problem?"@da ;
+  f:passage f:tekst-problem-landsbyen ;
+  f:evidence ( "Hun og ti andre rullede træet væk."@da ) ;
+  f:hint "Find først det store problem. Det står der allerede i begyndelsen. Et af de små bliver også løst undervejs."@da ;
+  f:because "Nøglen åbnede kun porten. Vandet manglede stadig. Først da træet var væk, kunne bækken løbe ned til landsbyen."@da .
+
+f:tekst-problem-landsbyen a f:Passage ; f:lines (
+    "Der havde ikke været vand i landsbyen i en måned."@da
+    "Ea gik op i bjerget for at finde ud af hvorfor."@da
+    "En låst port spærrede stien."@da
+    "Hun fandt nøglen under en sten."@da
+    "Oppe på toppen lå et stort træ på tværs af bækken."@da
+    "Hun og ti andre rullede træet væk."@da
+    "Om aftenen dansede alle på torvet."@da
+  ) .
+
+f:historiens-problem-ikke-ond a f:EvidenceTask ; f:exercises f:historiens-problem ;
+  f:prompt "Ali vil også have billetten, så han står i vejen for Bo. Hvilken linje viser, at Ali ikke gør det for at være ond?"@da ;
+  f:passage f:tekst-problem-billetten ;
+  f:evidence ( "Ali havde lovet den billet til sin syge søster."@da ) ;
+  f:hint "Hvad ønsker Ali? Alle, der står i vejen, vil også selv noget."@da ;
+  f:because "Ali har et løfte at holde. Fortalte vi historien om Ali, ville det være Bo, der stod i vejen."@da .
+
+f:tekst-problem-billetten a f:Passage ; f:lines (
+    "Der var én billet tilbage til cirkus."@da
+    "Bo havde glædet sig i et helt år."@da
+    "Han lagde sine penge på disken."@da
+    "Ali havde lovet den billet til sin syge søster."@da
+    "Damen i lugen ventede."@da
+    "Bag dem gøede en hund."@da
+  ) .
+
+f:historiens-problem-prinsens-hjaelpere a f:NumberTask ; f:exercises f:historiens-problem ;
+  f:prompt "En prins vil over en flod. Strømmen er stærk. En fisker låner ham sin båd. En trold slår hul i båden. En and viser ham et sted, hvor man kan gå over. På den anden side bor en konge. Hvor mange hjælpere har prinsen?"@da ;
+  f:answer 2 ;
+  f:hint "Tag dem én ad gangen, og spørg: Hvad prøver den at gøre for prinsen?"@da ;
+  f:because "Fiskeren og anden hjælper. Fiskeren er stadig en hjælper, selv om båden går i stykker. Trolden er modstanderen. Kongen gør hverken det ene eller det andet."@da .
+
+f:historiens-problem-tre-ord-i-vejen a f:MarkWordsTask ; f:exercises f:historiens-problem ;
+  f:prompt "Tryk på de tre ord, der siger, hvad der står i vejen."@da ;
+  f:text "Ea ville hente bolden på taget, men [stigen] [var] [knækket]."@da ;
+  f:hint "Et lille ord midt i sætningen vender det hele. Hvad kommer der efter det?"@da ;
+  f:because "Først kommer ønsket. Efter men kommer forhindringen. Ordet men er tit der, historien begynder."@da .
+
+f:historiens-problem-kun-et-problem a f:EvidenceTask ; f:exercises f:historiens-problem ;
+  f:prompt "Meget går skævt den dag. Men kun én af linjerne viser et problem for Bo. Hvilken?"@da ;
+  f:passage f:tekst-problem-regn ;
+  f:evidence ( "Hans briller var knækket."@da ) ;
+  f:hint "Hvad vil Bo den dag? Se så, hvad der står i vejen for netop det."@da ;
+  f:because "Uden briller kan han ikke læse. Han skal ingen steder, så regnen og bussen er lige meget. Det samme uheld kan være et problem for én og ingenting for en anden."@da .
+
+f:tekst-problem-regn a f:Passage ; f:lines (
+    "Bo ville blive hjemme og læse hele dagen."@da
+    "Udenfor regnede det i stride strømme."@da
+    "Bussen kørte ikke."@da
+    "Hans cykel var punkteret."@da
+    "Hans briller var knækket."@da
+    "Butikken var lukket."@da
+  ) .
+
+f:historiens-problem-gedden a f:EvidenceTask ; f:exercises f:historiens-problem ;
+  f:prompt "Bo får aldrig fisken. Hvilken linje viser, at historien alligevel er slut?"@da ;
+  f:passage f:tekst-problem-gedden ;
+  f:evidence ( "Han lagde stangen fra sig for altid."@da ) ;
+  f:hint "Hvornår holder Bo op med at ville det samme som i begyndelsen?"@da ;
+  f:because "Ønsket er væk, og så er der ikke mere at vente på. Et problem kan slutte, uden at det bliver løst."@da .
+
+f:tekst-problem-gedden a f:Passage ; f:lines (
+    "Bo ville fange den store gedde."@da
+    "Han sad ved søen hele sommeren."@da
+    "Snøren knækkede tre gange."@da
+    "En morgen så han gedden springe."@da
+    "Han lagde stangen fra sig for altid."@da
+    "Solen stod lavt over søen."@da
+  ) .
+
+f:problem-sne a f:Card ; f:label "snestorm på vejen"@da ; f:figure "card-snowfall" ; f:source <https://lex.dk/sne> .
+f:problem-doer a f:Card ; f:label "låst dør"@da ; f:figure "word-door" ; f:source <https://lex.dk/dør> .
+f:problem-tvivl a f:Card ; f:label "hun kan ikke vælge en sang"@da ; f:figure "card-two-notes" ; f:source <https://lex.dk/tvivl> .
+f:problem-skam a f:Card ; f:label "hun er flov"@da ; f:figure "card-blush" ; f:source <https://lex.dk/skam> .
+f:problem-frygt a f:Card ; f:label "hun tør ikke"@da ; f:figure "card-curtain" ; f:source <https://lex.dk/frygt> .
