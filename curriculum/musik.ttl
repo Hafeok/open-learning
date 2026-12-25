@@ -18,17 +18,19 @@ f:musik-strand-lytte a f:Strand ; f:label "Lytte og forstå"@da .
 
 f:puls a f:Concept ; f:label "Puls"@da ; f:subject f:Musik ;
   f:strand f:musik-strand-rytme ; f:stage f:musik-stage-0 ; f:gradeBand 3 ;
-  f:goal "Jeg kan holde den samme puls som andre"@da .
+  f:requires f:taelle ;
+  f:goal "Jeg kan forudsige, hvornår det næste slag i pulsen kommer"@da .
 
 f:hoej-dyb a f:Concept ; f:label "Høj og dyb"@da ; f:subject f:Musik ;
   f:strand f:musik-strand-toner ; f:stage f:musik-stage-0 ; f:gradeBand 3 ;
   f:requires f:lyd ;
-  f:goal "Jeg kan høre, om en tone går op eller ned"@da .
+  f:related f:toner-svingninger ;
+  f:goal "Jeg kan forudsige, om en lyd bliver høj eller dyb"@da .
 
 f:kraftig-svag a f:Concept ; f:label "Kraftig og svag"@da ; f:subject f:Musik ;
   f:strand f:musik-strand-toner ; f:stage f:musik-stage-0 ; f:gradeBand 3 ;
   f:requires f:lyd ;
-  f:goal "Jeg kan ændre styrken og fortælle, hvad det gør ved stemningen"@da .
+  f:goal "Jeg kan forudsige, om en lyd bliver kraftigere eller svagere"@da .
 
 f:synge-sammen a f:Concept ; f:label "Synge sammen"@da ; f:subject f:Musik ;
   f:strand f:musik-strand-spille ; f:stage f:musik-stage-0 ; f:gradeBand 3 ;
@@ -37,8 +39,8 @@ f:synge-sammen a f:Concept ; f:label "Synge sammen"@da ; f:subject f:Musik ;
 
 f:instrumenter a f:Concept ; f:label "Hvem spiller?"@da ; f:subject f:Musik ;
   f:strand f:musik-strand-lytte ; f:stage f:musik-stage-0 ; f:gradeBand 3 ;
-  f:requires f:lyd ;
-  f:goal "Jeg kan genkende instrumenter på lyden"@da .
+  f:requires f:hoej-dyb ;
+  f:goal "Jeg kan regne ud, hvilken slags instrument der spiller, ud fra hvordan lyden er"@da .
 
 f:rytme a f:Concept ; f:label "Rytme"@da ; f:subject f:Musik ;
   f:strand f:musik-strand-rytme ; f:stage f:musik-stage-1 ; f:gradeBand 3 ;
@@ -47,7 +49,7 @@ f:rytme a f:Concept ; f:label "Rytme"@da ; f:subject f:Musik ;
 
 f:takt a f:Concept ; f:label "Takt"@da ; f:subject f:Musik ;
   f:strand f:musik-strand-rytme ; f:stage f:musik-stage-1 ; f:gradeBand 3 ;
-  f:requires f:puls, f:taelle ;
+  f:requires f:puls ;
   f:goal "Jeg kan høre, om musikken går i tre eller fire"@da .
 
 f:melodi a f:Concept ; f:label "Melodi"@da ; f:subject f:Musik ;

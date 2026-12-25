@@ -1,0 +1,197 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et script med det danske alfabet (a til z, så æ, ø, å) sorterer alle brikker og lister og finder samme svar.
+# I listen med det forkerte ord er hvert ord prøvet fjernet, og kun ét af dem får resten til at stå rigtigt.
+# 100.000 ord med ét i sekundet er 27,8 timer. 17 halveringer rækker til 131.072 ord.
+#
+# Hver kilde er åbnet og læst, før den blev skrevet ind. Ordnet.dk kunne ikke åbnes, så udtale og betydninger herfra er ikke brugt.
+
+f:modul-alfabetisk-orden a f:Module ;
+  f:teaches f:alfabetisk-orden ;
+  f:question "Hvordan finder man ét ord mellem 100.000 på et halvt minut?"@da ;
+  f:steps (
+    [ f:figure "abc-mess" ;
+      f:text "Her ligger fem ord i en bunke. Skal du finde {a:mus}, må du se på dem ét ad gangen. Med 100.000 ord og ét i sekundet tager det mere end et helt døgn. Ordene mangler en plads, som alle kender på forhånd."@da ]
+    [ f:figure "abc-row" ;
+      f:text "Pladsen kommer fra alfabetet. Det har 29 bogstaver, og de står i en fast rækkefølge. A er først. De tre særlige, {b:æ, ø og å}, kommer efter z."@da ;
+      f:sources (
+        [ f:claim "Å er det 29. og sidste bogstav i det danske alfabet."@da ; f:title "Å" ; f:url <https://da.wikipedia.org/wiki/Bolle-å> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "abc-first" ;
+      f:text "Se på det første bogstav i hvert ord. {a:B}il kommer før {b:m}us, for b kommer før m i alfabetet. Det er lige meget, hvad ordene betyder, og hvor store tingene er."@da ]
+    [ f:figure "abc-second" ;
+      f:text "Er det første bogstav det samme, går du videre til det næste. Kat og ko begynder begge med k. Men {a:a} kommer før {b:o}, så kat er først. Det første sted, hvor ordene er forskellige, afgør det hele."@da ]
+    [ f:figure "abc-shorter" ;
+      f:text "Hvad så med bil og bille? De er ens, helt til bil er {a:slut}. Så kommer bil først, for ingenting står før noget. Det er en aftale. Ellers skulle bil stå helt efter alle de ord, der begynder med bil."@da ]
+    [ f:figure "abc-length" ;
+      f:text "Kommer korte ord så altid først? Nej. {a:A}bekat kommer før {b:ø}. Længden betyder kun noget, når det ene ord er begyndelsen af det andet."@da ]
+    [ f:figure "abc-search" ;
+      f:text "Nu kan du finde noget hurtigt. Slå op på midten. Ligger dit ord før eller efter? Så kan du glemme hele den anden halvdel og gøre det igen. Af 32 kort er der 16 tilbage, så 8, så 4, så 2 og til sidst ét."@da ]
+    [ f:figure "abc-double" ;
+      f:text "Det tog kun fem gange. Tager du {a:dobbelt så mange} kort, skal du bare gøre det {b:én gang mere}. For den første gang smider halvdelen væk. Derfor er der højst brug for 17 gange til 100.000 ord. Tager hver gang to sekunder, er det godt et halvt minut."@da ]
+    [ f:figure "abc-why" ;
+      f:text "Hvorfor står a først? Det ved ingen, for det allerførste alfabets rækkefølge er væk. En lertavle fra byen Ugarit i Syrien viser en række, og den er over 3000 år gammel. Vores alfabet kommer fra et andet gammelt et, det fønikiske. Rækken er let at lære udenad, og så har folk givet den videre."@da ;
+      f:sources (
+        [ f:claim "Man kender ikke bogstavernes rækkefølge i det allerførste alfabet. Den ældste række er fundet i Ugarit."@da ; f:title "History of the alphabet" ; f:url <https://en.wikipedia.org/wiki/History_of_the_alphabet> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En lille lertavle fra 1300-1200-tallet før vores tidsregning viser hele alfabetet."@da ; f:title "Ugarit" ; f:url <https://lex.dk/Ugarit> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Alle nuværende alfabeter går tilbage til det fønikiske, og den faste rækkefølge gør dem lettere at lære."@da ; f:title "Alfabet" ; f:url <https://lex.dk/alfabet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "abc-yz" ;
+      f:text "Rækken har ændret sig undervejs. Romerne fik {a:y og z} med fra græsk og satte dem til sidst. Så beholdt de gamle deres plads. Men g kom ind midt i rækken, og ingen ved hvorfor. J var før bare en måde at skrive i på, så det står lige bagefter."@da ;
+      f:sources (
+        [ f:claim "Y og z blev sat sidst i det latinske alfabet. G blev sat ind som nummer syv, og grunden er ukendt. J er skilt ud fra i."@da ; f:title "Alfabet" ; f:url <https://lex.dk/alfabet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "abc-new" ;
+      f:text "Sådan er det også med {a:æ, ø og å}. På dansk står de efter z. På svensk er det {b:å, ä og ö}, i den rækkefølge. Så alfabetet er en aftale, og den er ikke ens overalt. Men når aftalen er lavet, giver den kun ét svar."@da ;
+      f:sources (
+        [ f:claim "Det svenske alfabet slutter med å, ä og ö i den rækkefølge."@da ; f:title "Svensk" ; f:url <https://da.wikipedia.org/wiki/Svensk_(sprog)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "abc-place" ;
+      f:text "{b:Å} er et ungt bogstav på dansk. Det kom først med i 1948, og så skulle det have en plads. Nogle ville sætte det allerførst, før a. Men så ville Danmark være ene om et alfabet, der begynder med å. Det endte bagest, og dér står det også i Norge."@da ;
+      f:sources (
+        [ f:claim "Å kom med i 1948. Nogle foreslog at sætte det foran a, men det ville Danmark være alene om. I Norge står det sidst."@da ; f:title "Å" ; f:url <https://da.wikipedia.org/wiki/Bolle-å> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "abc-aa" ;
+      f:text "Hvor skal byen Aabenraa stå, under {a:a} eller {b:å}? Dobbelt a er den gamle måde at skrive å på, så den står bagest. Det kæmpede byen imod, for før stod den øverst på navnelister. Den tyske by Aachen står stadig under a. Dér er de to a-er nemlig ikke et å."@da ;
+      f:sources (
+        [ f:claim "Dobbelt a ordnes som å, når det udtales som én vokal."@da ; f:title "Retskrivningsreglerne, paragraf 4" ; f:url <https://ro.dsn.dk/?paragraf=4> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Byen kæmpede imod å, fordi den ville beholde sin plads øverst i navnelister."@da ; f:title "Aabenraa" ; f:url <https://da.wikipedia.org/wiki/Aabenraa> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Den tyske by Aachen står under a."@da ; f:title "Å" ; f:url <https://da.wikipedia.org/wiki/Bolle-å> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "abc-numbers" ;
+      f:text "Reglen kan give sjove svar. Skriver man tallene som ord, kommer otte før to. Sorterer en computer tal, som om de var ord, kommer 10 før 2. Den standser ved {a:det første tegn}, der er forskelligt, og et ettal kommer før et total."@da ]
+    [ f:figure "abc-where" ;
+      f:text "Du møder rækkefølgen mange steder: i ordbøger, på navnelister, på biblioteket og i telefonen. Søger du på en skærm, finder maskinen pladsen for dig. Rækken siger ikke noget om, hvad der er vigtigst. Det er hele ideen: Så skal man ikke finde på en ny rækkefølge hver gang."@da ]
+  ) ;
+  f:tasks (
+    f:alfabetisk-orden-foerste-bogstav
+    f:alfabetisk-orden-fire-billeder
+    f:alfabetisk-orden-de-sidste-tre
+    f:alfabetisk-orden-naeste-bogstav
+    f:alfabetisk-orden-kort-og-langt
+    f:alfabetisk-orden-begynder-ens
+    f:alfabetisk-orden-foer-mus
+    f:alfabetisk-orden-hund-og-hus
+    f:alfabetisk-orden-forkert-plads
+    f:alfabetisk-orden-tal-som-ord
+    f:alfabetisk-orden-tredje-bogstav
+    f:alfabetisk-orden-halvering
+    f:alfabetisk-orden-tal-som-tegn
+    f:alfabetisk-orden-paa-siden
+    f:alfabetisk-orden-fire-billeder-mere
+  ) .
+
+f:alfabetisk-orden-foerste-bogstav a f:OrderTask ; f:exercises f:alfabetisk-orden ;
+  f:prompt "Læg ordene i alfabetisk orden."@da ;
+  f:order ( "and"@da "bil"@da "hund"@da "mus"@da "ugle"@da ) ;
+  f:hint "Se kun på det første bogstav i hvert ord."@da ;
+  f:because "A, b, h, m, u. Det første bogstav er nok, når det er forskelligt i alle ordene."@da .
+
+f:alfabetisk-orden-fire-billeder a f:MatchWordsTask ; f:exercises f:alfabetisk-orden ;
+  f:prompt "Sig, hvad du ser. Læg tallene, så ordene kommer i alfabetisk orden. Begynd med et. Ét tal er for meget."@da ;
+  f:pictures (
+    [ f:word "3" ; f:figure "word-sun" ]
+    [ f:word "1" ; f:figure "word-fish" ]
+    [ f:word "4" ; f:figure "word-apple" ]
+    [ f:word "2" ; f:figure "word-lamp" ]
+  ) ;
+  f:distractors ( "5" ) ;
+  f:hint "Find først det bogstav, ordet begynder med. Frugten begynder ikke med a."@da ;
+  f:because "Fisk, lampe, sol, æble. Du gik fra lyd til bogstav og fra bogstav til plads."@da .
+
+f:alfabetisk-orden-de-sidste-tre a f:OrderTask ; f:exercises f:alfabetisk-orden ;
+  f:prompt "Læg ordene i alfabetisk orden."@da ;
+  f:order ( "and"@da "zebra"@da "æble"@da "ørn"@da "ål"@da ) ;
+  f:hint "Hvilke tre bogstaver kommer efter z, og i hvilken rækkefølge?"@da ;
+  f:because "Efter z kommer æ, ø og å. Så zebraen er ikke til sidst på dansk."@da .
+
+f:alfabetisk-orden-naeste-bogstav a f:OrderTask ; f:exercises f:alfabetisk-orden ;
+  f:prompt "Læg ordene i alfabetisk orden."@da ;
+  f:order ( "kat"@da "ked"@da "ko"@da "kugle"@da "kylling"@da ) ;
+  f:hint "Alle ord begynder med k. Så er det det næste bogstav, der afgør det."@da ;
+  f:because "A, e, o, u, y. Når det første bogstav er ens, bestemmer det andet."@da .
+
+f:alfabetisk-orden-kort-og-langt a f:OrderTask ; f:exercises f:alfabetisk-orden ;
+  f:prompt "Læg ordene i alfabetisk orden."@da ;
+  f:order ( "abekat"@da "bi"@da "elefant"@da "is"@da "ø"@da ) ;
+  f:hint "Glem, hvor lange ordene er."@da ;
+  f:because "Elefant er længst, men abekat står først. Ø er kortest og står sidst."@da .
+
+f:alfabetisk-orden-begynder-ens a f:OrderTask ; f:exercises f:alfabetisk-orden ;
+  f:prompt "Læg ordene i alfabetisk orden."@da ;
+  f:order ( "bil"@da "bille"@da "billet"@da "billig"@da "bold"@da ) ;
+  f:hint "Gå ét bogstav frem ad gangen. Hvilket ord løber først tør for bogstaver?"@da ;
+  f:because "Bil slutter først. Bille er begyndelsen af billet. Og e kommer før i, så billig kommer bagefter."@da .
+
+f:alfabetisk-orden-foer-mus a f:NumberTask ; f:exercises f:alfabetisk-orden ;
+  f:prompt "Hvor mange af de her ord kommer før mus? Hund, ko, nøgle, måne, abe."@da ;
+  f:answer 3 ;
+  f:hint "Er det første bogstav m, må du se på det næste."@da ;
+  f:because "Abe, hund og ko kommer før. Måne begynder også med m, men å kommer efter u."@da .
+
+f:alfabetisk-orden-hund-og-hus a f:OrderTask ; f:exercises f:alfabetisk-orden ;
+  f:prompt "Læg ordene i alfabetisk orden."@da ;
+  f:order ( "hund"@da "hunde"@da "hundehus"@da "hundekiks"@da "hus"@da ) ;
+  f:hint "Hus er kort. Men hvor er det første bogstav, hvor det er anderledes end hund?"@da ;
+  f:because "Hund, hunde, hundehus og hundekiks følger hinanden. Hus kommer sidst, fordi s kommer efter n."@da .
+
+f:tekst-ordliste a f:Passage ; f:lines (
+    "gris"@da
+    "hat"@da
+    "hest"@da
+    "hane"@da
+    "hus"@da
+    "is"@da
+    "ko"@da
+  ) .
+
+f:alfabetisk-orden-forkert-plads a f:EvidenceTask ; f:exercises f:alfabetisk-orden ;
+  f:prompt "Ordene skulle stå i alfabetisk orden, men ét af dem står forkert. Peg på det."@da ;
+  f:passage f:tekst-ordliste ;
+  f:evidence ( "hane"@da ) ;
+  f:hint "Se på to naboer ad gangen. Hvor går det baglæns?"@da ;
+  f:because "Hane skal stå før hat, for n kommer før t. Tager man hane ud, passer resten."@da .
+
+f:alfabetisk-orden-tal-som-ord a f:OrderTask ; f:exercises f:alfabetisk-orden ;
+  f:prompt "Her er fem tal skrevet som ord. Læg dem i alfabetisk orden og ikke efter størrelse."@da ;
+  f:order ( "fem"@da "fire"@da "seks"@da "to"@da "tre"@da ) ;
+  f:hint "Du skal glemme, hvad ordene betyder. To af dem begynder med f, og to begynder med t."@da ;
+  f:because "Fem kommer før fire, og to kommer før tre. Alfabetet ved ikke, hvad et tal er."@da .
+
+f:alfabetisk-orden-tredje-bogstav a f:OrderTask ; f:exercises f:alfabetisk-orden ;
+  f:prompt "Læg ordene i alfabetisk orden."@da ;
+  f:order ( "saks"@da "sal"@da "salt"@da "sand"@da "sol"@da ) ;
+  f:hint "Fire af ordene begynder med sa. Så skal du helt hen til det tredje bogstav."@da ;
+  f:because "K, l, n. Sal slutter før salt. Og sol er sidst, fordi o kommer efter a."@da .
+
+f:alfabetisk-orden-halvering a f:NumberTask ; f:exercises f:alfabetisk-orden ;
+  f:figure "abc-sixteen" ;
+  f:prompt "16 kort ligger i alfabetisk orden, og du leder efter ét af dem. Hver gang ser du på midten og lægger den forkerte halvdel væk. Hvor mange gange gør du det, før der kun er ét kort tilbage?"@da ;
+  f:answer 4 ;
+  f:hint "Hvor mange kort er der tilbage efter den første gang? Bliv ved derfra."@da ;
+  f:because "Der er 8 tilbage, så 4, så 2 og så 1. Havde der været 32 kort, var det kun blevet én gang mere."@da .
+
+f:alfabetisk-orden-tal-som-tegn a f:OrderTask ; f:exercises f:alfabetisk-orden ;
+  f:prompt "En computer sorterer de her tal, som om de var ord. Den ser på ét tegn ad gangen fra venstre. Læg dem, som den gør."@da ;
+  f:order ( "1"@da "10"@da "100"@da "2"@da "25"@da ) ;
+  f:hint "Et kort ord kommer før et langt, når det korte er begyndelsen af det lange."@da ;
+  f:because "Alt, der begynder med et ettal, kommer før alt, der begynder med et total. Computeren ser på tegnene og ikke på, hvor store tallene er."@da .
+
+f:alfabetisk-orden-paa-siden a f:NumberTask ; f:exercises f:alfabetisk-orden ;
+  f:prompt "Øverst på siden i en ordbog står der, at den går fra kage til kniv. Hvor mange af de her ord står på siden? Kat, ko, kiks, is, klokke, kaffe."@da ;
+  f:answer 3 ;
+  f:hint "Hvert ord skal komme efter kage og før kniv. Sammenlign med begge to."@da ;
+  f:because "Kat, kiks og klokke. Kaffe kommer før kage, og ko kommer efter kniv. Is begynder med i, så det står tidligere i bogen."@da .
+
+f:alfabetisk-orden-fire-billeder-mere a f:MatchWordsTask ; f:exercises f:alfabetisk-orden ;
+  f:prompt "Sig, hvad du ser. Læg tallene, så ordene kommer i alfabetisk orden. Begynd med et. Ét tal er for meget."@da ;
+  f:pictures (
+    [ f:word "2" ; f:figure "word-cat" ]
+    [ f:word "4" ; f:figure "word-moon" ]
+    [ f:word "1" ; f:figure "word-house" ]
+    [ f:word "3" ; f:figure "word-mouse" ]
+  ) ;
+  f:distractors ( "5" ) ;
+  f:hint "To af ordene begynder med den samme lyd. Tænk på, hvordan den næste lyd bliver skrevet."@da ;
+  f:because "Hus, kat, mus, måne. De to sidste begynder med m, og u kommer før å."@da .

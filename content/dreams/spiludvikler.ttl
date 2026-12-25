@@ -1,12 +1,13 @@
 @prefix f: <https://example.org/fundament#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Regnet: 1920 gange 1080 er 2.073.600 punkter. 2 ganget med sig selv 8 gange er 256. 5 plus 3 gange 10 er 35.
+# Regnet: 1920 gange 1080 er 2.073.600 punkter, og med 4 byte til hvert er det 8.294.400 byte. 2 ganget med sig selv 8 gange er 256. 5 plus 3 gange 10 er 35.
 
 f:droem-spiludvikler a f:Dream ; f:label "Spiludvikler"@da ; f:order 7 ; f:figure "dream-games" ;
   f:question "Hvordan ved computeren, at figuren har ramt en mur?"@da ;
   f:text "En spiludvikler bygger verdener, som andre kan gå ind i. Computeren kender hverken mure eller helte. Den kender kun tal. Så alt skal laves om til tal og regler: hvor ting er, hvor hurtigt de bevæger sig, og hvad der sker, når to ting er på samme sted. Bagefter prøver man spillet igen og igen, til det både virker og er sjovt."@da ;
   f:sources (
+    [ f:claim "Et punkt på skærmen gemmes oftest med 8 bit til hver af rød, grøn, blå og gennemsigtighed, altså 4 byte."@da ; f:title "RGBA color model" ; f:url <https://en.wikipedia.org/wiki/RGBA_color_model> ; f:read "2026-12-25"^^xsd:date ]
     [ f:claim "En skærm med 1920 gange 1080 punkter og 60 billeder i sekundet er almindelig."@da ; f:title "1080p" ; f:url <https://en.wikipedia.org/wiki/1080p> ; f:read "2026-12-25"^^xsd:date ]
     [ f:claim "Figurer på skærmen er bygget af trekanter, fordi tre punkter altid ligger i samme plan."@da ; f:title "Polygon mesh" ; f:url <https://en.wikipedia.org/wiki/Polygon_mesh> ]
     [ f:claim "Computeren finder ud af, hvilke felter en trekant dækker, før den farver dem."@da ; f:title "Rasterisation" ; f:url <https://en.wikipedia.org/wiki/Rasterisation> ]
@@ -14,6 +15,8 @@ f:droem-spiludvikler a f:Dream ; f:label "Spiludvikler"@da ; f:order 7 ; f:figur
   f:parts (
     [ f:label "Billedet"@da ; f:uses (
       [ f:concept f:gange ; f:text "En almindelig skærm har 1920 punkter på langs og 1080 på højkant. Hvor mange er det i alt? Mere end 2 millioner. Ingen tæller dem. Man ganger."@da ]
+      [ f:concept f:gange-store-tal ; f:text "Hvor mange punkter er 1920 gange 1080 helt præcist? 2.073.600. Hvert punkt fylder 4 byte i hukommelsen, og en byte er 8 pladser med 0 eller 1. Så ét billede fylder over 8 millioner byte. Det skal man vide, før man bygger spillet."@da ]
+      [ f:concept f:nemmeste-form ; f:text "Spillet hakker. Du halverer billedet på begge led. Er der så 50 procent af punkterne tilbage? Nej, en halv gange en halv er en fjerdedel. Computeren skal kun regne på 25 procent, og ingen har brugt en lommeregner."@da ]
       [ f:concept f:koordinatsystem ; f:text "Alt på skærmen har en plads: så langt hen og så langt op. Computeren ved, at figuren har ramt muren, når deres pladser rører hinanden. Hele spillet er tal, der flytter sig."@da ]
       [ f:concept f:spejling ; f:text "Man tegner kun figuren, når den går til højre. Til venstre spejler computeren den. Men står der et bogstav på trøjen, bliver det forkert, så det skal man tænke på."@da ]
       [ f:concept f:plane-figurer ; f:text "En drage på skærmen er lavet af tusindvis af trekanter. Hvorfor lige trekanter? Tre hjørner ligger altid på en flad flade. Med fire hjørner kan fladen være bøjet, og så ved computeren ikke, hvordan den skal tegnes."@da ]
@@ -21,6 +24,9 @@ f:droem-spiludvikler a f:Dream ; f:label "Spiludvikler"@da ; f:order 7 ; f:figur
       [ f:concept f:regne-negative-tal ; f:text "En bold har farten 5 mod højre. Så rammer den en mur. Computeren ganger farten med minus 1, og nu er den minus 5: samme fart, men mod venstre. Rammer den muren på den anden side, bliver den 5 igen. Ét gangestykke, og bolden hopper frem og tilbage."@da ]
       [ f:concept f:lys-og-skygge ; f:text "En figur uden skygge ser ud, som om den svæver. Computeren regner ud, hvor lyset kommer fra, og lægger skyggen på den anden side. Først da tror øjet på det."@da ]
       [ f:concept f:tid ; f:text "Et spil viser ofte 60 billeder på ét sekund. Så har computeren kun en lille brøkdel af et sekund til at regne det næste. Når den det ikke, hakker spillet."@da ]
+      [ f:concept f:collage ; f:text "Før nogen bygger en verden, klipper man den tit sammen. Fotos af klipper, gamle huse og sære planter kommer op på en tavle. Når alle peger på det samme sted, begynder man at bygge."@da ]
+      [ f:concept f:modellere ; f:text "En figur på skærmen begynder tit som en klump, digital eller i ægte ler. Man skal kunne kende den på omridset alene, set fra alle sider, for spilleren ser den mest bagfra."@da ]
+      [ f:concept f:set-oppefra ; f:text "Mange spil er set lige oppefra. Så kan spilleren se hele banen, men ikke, hvor højt noget er. Det skal du vise på en anden måde, for eksempel med en skygge."@da ]
     ) ]
     [ f:label "Reglerne"@da ; f:uses (
       [ f:concept f:betingelse ; f:text "Hvis figuren rører en mønt, så forsvinder mønten. Hvis den ikke har flere liv, så er spillet slut. Et spil er tusindvis af små »hvis, så«."@da ]
@@ -58,5 +64,12 @@ f:droem-spiludvikler a f:Dream ; f:label "Spiludvikler"@da ; f:order 7 ; f:figur
       [ f:concept f:fejlfinding ; f:text "Figuren falder gennem gulvet. Hvorfor? Man gætter ikke. Man finder det mindste stykke, der går galt, retter én ting og prøver igen. Den del tager ofte længst tid."@da ]
       [ f:concept f:fortaelling-opbygning ; f:text "Et spil skal være let i starten og svært til sidst, med et sted at trække vejret imellem. Det er bygget som en god historie."@da ]
       [ f:concept f:sortere-data ; f:text "Man lader andre prøve spillet og skriver ned, hvor de dør. Dør halvtreds spillere ved den samme bro, så er det broen, der er noget galt med, og ikke dem."@da ]
+    ) ]
+    [ f:label "Lyden og stemningen"@da ; f:uses (
+      [ f:concept f:farver-og-stemning ; f:text "Spilleren går ind i en hule. Den er kold, blå og mørk, og langt inde er der én orange plet. Ingen har sagt noget, men de fleste går hen mod lyset. Farverne har fortalt, hvor der er trygt."@da ]
+      [ f:concept f:puls ; f:text "Musikken og hoppene skal passe sammen. I et rytmespil kommer fjenderne præcis på slaget. Er de bare en lille smule for sene, føles spillet forkert, selv om det kan være svært at sige hvorfor."@da ]
+      [ f:concept f:hoej-dyb ; f:text "Når du samler en mønt, siger den pling, og den næste siger det lidt højere. Når du taber, går tonerne ned. Man behøver ikke se på skærmen for at vide, hvordan det går."@da ]
+      [ f:concept f:kraftig-svag ; f:text "En fjende bag dig skal kunne høres. Er den langt væk, er skridtene svage. Kommer den nærmere, bliver de kraftigere. Computeren regner afstanden ud og skruer op og ned hele tiden."@da ]
+      [ f:concept f:instrumenter ; f:text "Skal helten have en trompet eller en fløjte? Du kan høre forskel, også når de spiller den samme melodi. Får hver figur sit instrument, ved spilleren, hvem der er på vej ind."@da ]
     ) ]
   ) .
