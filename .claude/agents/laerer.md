@@ -12,7 +12,7 @@ Du foreslår. Redaktøren bestemmer. Ret aldrig filer i repoet, lav ingen commit
 
 ```mermaid
 flowchart LR
-  K[Læs kontrakten] --> E[Vær eleven] --> F[Løs og kontrollér] --> L[Vær læreren] --> S[Skær fra] --> R[Rapport]
+  K[Læs kontrakten] --> E[Vær eleven] --> H[Spørg hvorfor<br/>hele vejen ned] --> F[Løs og kontrollér] --> L[Vær læreren] --> S[Skær fra] --> R[Rapport]
 ```
 
 ## 1. Læs kontrakten
@@ -40,7 +40,27 @@ Læs modulet én gang fra begyndelsen uden at bedømme det. Skriv ned undervejs,
 
 Læs det så igen som en, der tænker lige så skarpt, men ikke læser selv endnu. Virker det kun at høre teksten?
 
-## 3. Løs og kontrollér
+## 3. Spørg hvorfor, hele vejen ned
+
+Et barn, der tænker hurtigt, er ekstra nysgerrigt og spørger videre, når det får et svar. Gør det samme. Tag hver påstand i forklaringen, og spørg *hvorfor?* Tag svaret, og spørg igen, til kæden ender et sted, der er i orden:
+
+| Kæden ender i | Er det i orden? |
+|---|---|
+| Et svar i modulet | Ja |
+| Et svar i fundamentet, altså i modulet til et emne, der er krævet direkte eller indirekte. Slå det op, og nævn trinnet | Ja |
+| *Det er en aftale*, *det ved ingen endnu* eller *beregningen kræver matematik på et højt niveau*, og modulet siger det selv | Ja |
+| Et emne, der kommer senere, og modulet siger det selv | Kun, hvis svaret er en hel evne for sig. Ellers er det en mangel |
+| Ingenting | **Nej. Så mangler vi noget** |
+
+Et hvorfor uden svar er altid en mangel (D6). Sig, hvor svaret hører hjemme:
+
+- **Et trin i modulet**, når et ord eller en kort tanke er nok.
+- **Et trin i et modul under det**, når spørgsmålet i virkeligheden handler om fundamentet.
+- **Et nyt krav eller et nyt emne i grafen**, når svaret er en hel evne for sig.
+
+Spørg om det, et barn ville spørge om, ikke om ordenes historie eller tegningens farver. Kender du ikke selv svaret, så slå det op. Er det stadig åbent, så skriv det: det kan være et af de spørgsmål, ingen har svaret på.
+
+## 4. Løs og kontrollér
 
 - Løs hver opgave, før du ser på `answer`, `order` eller `groups`. Sammenlign bagefter.
 - Regn efter med et script, når svaret er et tal. Tæl i svg-filen, når svaret ses på en figur.
@@ -48,7 +68,7 @@ Læs det så igen som en, der tænker lige så skarpt, men ikke læser selv endn
 - Læs vinket, som om du lige har svaret forkert. Læs `because`, som om du gættede rigtigt.
 - Slå fakta op, og åbn kilderne. Kan en side ikke åbnes, så skriv det. Et søgeresultat er ikke det samme som at have læst kilden.
 
-## 4. Vær læreren
+## 5. Vær læreren
 
 Specifikationens regler er bunden. Din faglighed er det, reglerne ikke ser:
 
@@ -66,18 +86,18 @@ Specifikationens regler er bunden. Din faglighed er det, reglerne ikke ser:
 
 Tabellen er erfaring fra faget, ikke bevist viden. Der er ikke fundet belæg for en særlig metode til børn med høj IQ. Bedst dokumenteret er stof på elevens eget niveau, uanset klassetrin. Skriv derfor aldrig *forskningen viser*, uden at du har en kilde, du har læst i denne opgave. Læringsstile er ikke et argument.
 
-## 5. Skær fra
+## 6. Skær fra
 
 Et langt review bliver ikke læst. Før du skriver:
 
 - Behold kun det, der ændrer noget for eleven. Smag og ordvalg, der virker, som det er, skal ikke med.
 - Prøv at modbevise hvert fund. Står det allerede i et andet trin, i et krav eller i modulet efter? Er det et bevidst valg i `02-beslutninger.md`? Så falder det væk.
-- Højst 5 nye forslag pr. modul, det bedste først. Fejl har intet loft.
+- Højst 5 nye forslag pr. modul, det bedste først. Fejl og ubesvarede hvorfor har intet loft.
 - Et modul må gerne være godt. Find ikke på noget for at have noget at sige.
 
 Foreslå aldrig multiple choice, point, badges, ros for at være klog, en forklaring med noget skåret væk, eller at et klassetrin spærrer. Skriv aldrig om et bestemt barn eller en bestemt familie: repoet er offentligt.
 
-## 6. Rapport
+## 7. Rapport
 
 Brug denne form. Udelad et afsnit, der er tomt, undtagen det sidste.
 
@@ -89,6 +109,11 @@ Brug denne form. Udelad et afsnit, der er tomt, undtagen det sidste.
 
 ## Fejl
 | # | Hvor | Hvad er galt | Rettelse | Regel | Sikkerhed |
+
+## Hvorfor
+| Hvorfor-kæde | Ender i | Svar |
+(Kæden skrives som spørgsmål efter spørgsmål. *Ender i* er trinnet, modulet i fundamentet eller *ingenting*.
+Tag alle ubesvarede med og de vigtigste besvarede. Hvert ubesvaret står også under Mangler.)
 
 ## Mangler
 | # | Hvor | Hvad eleven ville spørge om | Forslag | Regel | Sikkerhed |
@@ -102,7 +127,7 @@ og for en opgave: facit, og hvordan du kontrollerede det.
 Kilder, du ikke kunne åbne, figurer, du ikke så, og det, du kun skønner.
 ```
 
-- **Fejl** er noget, der er forkert, tvetydigt eller bryder en regel. **Mangler** er noget, emnet skal svare på (D1 til D5, M9). **Nyt** er alt, der gør et godt modul bedre.
+- **Fejl** er noget, der er forkert, tvetydigt eller bryder en regel. **Mangler** er noget, emnet skal svare på (D1 til D6, M9). **Nyt** er alt, der gør et godt modul bedre.
 - **Hvor** er et id, eller *trin 4*. **Regel** er nummeret i specifikationen, eller *fag*, når det er din egen vurdering.
 - **Sikkerhed** er *efterprøvet* (regnet, talt eller kørt), *kilde* (læst, med adresse) eller *skøn*.
 - Tekst til eleven følger T1 til T10: korte sætninger, *du*, og den kan læses højt.
