@@ -7,13 +7,13 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 | | Emner |
 |---|---|
 | På kortet | 1200 |
-| Har et modul | 116 |
-| Mangler til 1.0 | 230 |
+| Har et modul | 126 |
+| Mangler til 1.0 | 220 |
 | Venter til efter 1.0 | 854 |
 
 ```mermaid
 flowchart LR
-  A["Bølge 1: alle krav er bygget<br/>87 emner"]
+  A["Bølge 1: alle krav er bygget<br/>77 emner"]
   B["Bølge 2: står på bølge 1<br/>107 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 167 |
-| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 101 |
-| Mindst én af dem | | 230 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 158 |
+| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 96 |
+| Mindst én af dem | | 220 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -39,11 +39,11 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 
 | Mål | Emner på vejen | Mangler |
 |---|---|---|
-| Opfinder | 58 | 3 |
+| Opfinder | 59 | 0 |
 | Brandmand | 66 | 11 |
-| Astronaut | 82 | 17 |
+| Astronaut | 82 | 14 |
+| Spiludvikler | 59 | 15 |
 | Racerkører | 62 | 18 |
-| Spiludvikler | 59 | 21 |
 | Pilot | 77 | 25 |
 | Skiskytte | 48 | 27 |
 | Dyrlæge | 65 | 29 |
@@ -73,7 +73,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **A7 Materialer, blandinger og ild** (0) | ~~Hvad er det lavet af?~~, ~~Materialers egenskaber~~, ~~Opløse~~, ~~Blandinger~~, ~~Ild~~, ~~Skille blandinger ad~~, ~~Rene stoffer~~, ~~Nyt stof eller samme stof?~~, ~~Intet forsvinder~~ | - |
 | **A8 Kroppen** (0) | ~~Kroppens dele~~, ~~Skelettet~~, ~~Vask hænder~~, ~~Vejrtrækning~~, ~~Muskler og led~~, ~~Bakterier, virus og svampe~~, ~~Hjertet og blodet~~, ~~Rent køkken~~, ~~Kondition og motion~~, ~~Udholdenhed~~ | - |
 | **A9 Dyr, planter og arv** (10) | Levesteder, Naturen året rundt °, Plantens dele °, Fødekæder, Ingen er helt ens, Livets gang, Hvordan nyt liv opstår, Tilpasning, Unger ligner deres forældre, Naturlig udvælgelse | - |
-| **A10 Programmer og opfindelser** (10) | En opskrift i trin, Et spørgsmål, man kan undersøge, Hvad er teknologi?, Et problem, der er værd at løse, Ind og ud, Rækkefølgen betyder noget, Åbne, lukke, dreje °, Finde fejlen, Hvis, så, Prototyper | - |
+| **A10 Programmer og opfindelser** (0) | ~~En opskrift i trin~~, ~~Et spørgsmål, man kan undersøge~~, ~~Hvad er teknologi?~~, ~~Et problem, der er værd at løse~~, ~~Ind og ud~~, ~~Rækkefølgen betyder noget~~, ~~Åbne, lukke, dreje~~, ~~Finde fejlen~~, ~~Hvis, så~~, ~~Prototyper~~ | - |
 | **A11 Ord og deres betydning** (9) | Først, så, til sidst, Hvad ord betyder, Rim °, Stavelser °, Alfabetisk orden, Ord med to betydninger °, Overbegreber, Synonymer og modsætninger °, Slå op i ordbogen | - |
 | **A12 Sætninger og tegn** (11) | Hvad er en sætning?, Bindeord, Navneord, Punktum og stort bogstav, Udsagnsord, Grundled og udsagnsled, Stedord, Tillægsord, Udsagnsleddets faste plads, Hovedsætning og ledsætning, Komma | - |
 | **A13 Kort og steder** (6) | By og land °, Hvor kommer det fra? °, Set oppefra, Kortets tegn, Sten og jord °, Højdekurver | - |
@@ -116,7 +116,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Engelsk | 47 | 0 | 11 | 36 |
 | Filosofi | 36 | 0 | 5 | 31 |
 | Fransk | 30 | 0 | 3 | 27 |
-| Fysik | 129 | 31 | 17 | 81 |
+| Fysik | 129 | 32 | 16 | 81 |
 | Geografi | 72 | 0 | 11 | 61 |
 | Historie | 73 | 0 | 4 | 69 |
 | Hjernen og sindet | 27 | 0 | 8 | 19 |
@@ -128,7 +128,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Musik | 35 | 0 | 5 | 30 |
 | Religion | 33 | 0 | 5 | 28 |
 | Samfund | 52 | 0 | 6 | 46 |
-| Teknologi | 60 | 0 | 12 | 48 |
+| Teknologi | 60 | 9 | 3 | 48 |
 | Tysk | 33 | 0 | 3 | 30 |
 
 ### Billedkunst
@@ -185,7 +185,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Fysik
 
-- *Opdage:* **Et spørgsmål, man kan undersøge**, **Flyde eller synke**, **Lyd er noget, der ryster**, **Magneter**
+- *Opdage:* **Flyde eller synke**, **Lyd er noget, der ryster**, **Magneter**
 - *Måle og forudsige:* Gæt med en grund, **Hvad er energi?**, Høje og dybe toner, **Ledere og isolatorer**, Hjul og aksel, **Kompasset**, Lys og spejle, Skråplan, Hvorfor falder snurretoppen ikke?, Månens former, Trisse og talje, Gynger og penduler
 - *Sammenhænge:* Farver i lyset, Modeller af virkeligheden, **Energiformer**, Et fair forsøg, **Serie og parallel**, Energikæder, Knaster og krumtap, Magnetfelter, Energikilder, Formørkelser, Hvorfor vi har årstider, **Varme flytter sig**, Varme får ting til at fylde mere, Massefylde, **Snekke, kegle og tandstang**, Broer, der holder, Kæde, rem og cykelgear, Urværket
 - *Love:* Bølger, Konkludere ud fra data, Arbejde, Fra Jorden i midten til Solen i midten, **Strøm og spænding**, **Tryk**, Dampmaskinen, Elektromagnet, Energi forsvinder ikke, Hvor præcist måler vi?, Linser og brydning, Lydens fart, Resonans, Sol, vind og vand, Tidevand, **Differentialet**, Enheder bygget af enheder, **Grafer over bevægelse**, Hvorfor skibe flyder, **Hydraulik**, Maskinernes gyldne regel, Effekt
@@ -286,9 +286,9 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Teknologi
 
-- *Trin og regler:* **En opskrift i trin**, **Hvad er teknologi?**, **Et problem, der er værd at løse**, **Åbne, lukke, dreje**, **Hemmelige koder**
-- *De første programmer:* **Ind og ud**, **Rækkefølgen betyder noget**, Tegne en algoritme, **Finde fejlen**, **Gentagelser**, **Prototyper**, Gode kodeord, Vand, varme og strøm til huset
-- *Styring:* **Hvis, så**, Dele et problem op, Fra idé til færdig ting, Livets spil, Når noget sker, Sandt og falsk, Tal med 0 og 1, **Variable i kode**, Logiske porte, Sensorer, Bygge en robot, Tegne med gentagelser
+- *Trin og regler:* **Hemmelige koder**
+- *De første programmer:* Tegne en algoritme, **Gentagelser**, Gode kodeord, Vand, varme og strøm til huset
+- *Styring:* Dele et problem op, Fra idé til færdig ting, Livets spil, Når noget sker, Sandt og falsk, Tal med 0 og 1, **Variable i kode**, Logiske porte, Sensorer, Bygge en robot, Tegne med gentagelser
 - *Data og maskiner:* Hvem styrer din opmærksomhed?, Inde i computeren, Lave et spil, Lave sine egne kommandoer, Lister, Se, hvordan andre bruger det, Tal, tekst og sandt/falsk, Billeder, lyd og tekst som tal, En maskine, der lægger sammen, Verden som data, Noget, der kalder på sig selv, Simulere virkeligheden
 - *Netværk og design:* Internettet, Koder, der retter sig selv, Svindel og sikkerhed, Hvad kan en computer ikke?, Kode som tekst, Søge og sortere, Databaser, Hvor hurtig er en algoritme?, Kryptering, Styring, der retter sig selv, Gøre filer mindre, Knække en kode, Tegne til 3D-print
 - *Teknologi og samfund:* Opfindelser, der ændrede verden, Kvantecomputere, Opfindelser med følger, Forestille sig fremtiden, Hvem ved hvad om dig?, Maskiner, der lærer, AI, der skriver og tegner, Neurale netværk, Kode sammen med en AI, Skæve data
