@@ -125,6 +125,7 @@ public sealed class ContentPackage
 
         LearningTask read = type switch
         {
+            "TryTask" => new TryTask(id, concept, prompt, hint, because),
             "BuildWordTask" => new BuildWordTask(
                 id, concept, prompt, hint, because, graph.RequiredText(task, "word"), Texts("parts"), Texts("distractors")),
             "SplitWordTask" => new SplitWordTask(

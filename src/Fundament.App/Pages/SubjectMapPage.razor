@@ -106,7 +106,7 @@ else if (HasProfile)
 
     private string StateClass(string concept) => State.Progress.State(concept) switch
     {
-        ConceptState.Mastered => "is-mastered",
+        ConceptState.Mastered or ConceptState.Tried => "is-mastered",
         ConceptState.Known => "is-known",
         _ when State.ModuleFor(concept) is null => "is-unbuilt",
         ConceptState.Open => "is-open",
