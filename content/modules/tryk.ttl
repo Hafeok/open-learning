@@ -1,0 +1,258 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hvert tryk er regnet som kraft delt med areal i et script og regnet baglæns med gange.
+# Regnet: 600 N på 300 cm2 er 2 N/cm2, og 600 N på 3000 cm2 er 0,2 N/cm2, altså 2 N på 10 cm2. En voksen på 60 kg og cirkamål for støvler og brede ski.
+# Regnet: 1 bar er 100.000 N/m2 delt med 10.000 cm2/m2, altså 10 N/cm2. 10 meter vand på 1 cm2 er 1000 cm3 og vejer 1 kg.
+# Regnet: et ark papir på 80 g/m2 trykker med 0,8 N/m2, altså næsten 1 pascal.
+# Regnet: en elefant på 4 ton står på fire fødder på cirka 1000 cm2 hver. Det er et cirkatal til at regne med.
+
+f:modul-tryk a f:Module ;
+  f:teaches f:tryk ;
+  f:question "Hvorfor synker du i uden ski, men ikke med?"@da ;
+  f:steps (
+    [ f:figure "press-snow" ;
+      f:text "Du går i dyb sne og synker i til knæene. Så tager du ski på, og nu bliver du oppe. Men du er ikke blevet lettere. Faktisk vejer du lidt mere, for skiene vejer også noget. Hvad er der så sket?"@da ]
+    [ f:figure "press-boots-area" ;
+      f:text "Du vejer næsten det samme som før, så du skubber næsten lige så hårdt til sneen. Men skubbet er delt ud. {a:Støvlerne} rører sneen på cirka 300 kvadratcentimeter. {b:Brede ski} rører den på cirka 3000. Det er 10 gange så meget sne om at bære dig."@da ;
+      f:sources (
+        [ f:claim "Ski gør den flade større, som bærer foden."@da ; f:title "Ski, Lex" ; f:url <https://lex.dk/ski> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "press-share" ;
+      f:text "Sig, at du skubber med 600 newton begge gange. I {a:støvler} får hver kvadratcentimeter sne 2 newton. Med {b:ski} er der 10 kvadratcentimeter om at dele de 2 newton. Hvert lille stykke sne mærker altså næsten ingenting."@da ]
+    [ f:figure "press-law" ;
+      f:text "Hvor hårdt der skubbes på hvert lille stykke, hedder tryk. Du finder det ved at dele {a:kraften} med {b:arealet}. 600 newton delt med 300 kvadratcentimeter er 2 newton på hver kvadratcentimeter. Man skriver N/cm². Stregen betyder: på hver."@da ;
+      f:sources (
+        [ f:claim "Tryk er kraft delt med det areal, kraften virker på."@da ; f:title "Pressure, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Pressure> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "press-packed" ;
+      f:text "Hvorfor kan sneen bære det lille tryk, men ikke det store? Løs sne er mest luft mellem fnug. {a:Trykker} du hårdt, knækker fnuggene og pakker sig tættere. Du synker, til sneen er pakket så tæt, at den kan bære. Med ski sker det næsten med det samme."@da ;
+      f:sources (
+        [ f:claim "Sne kan have en massefylde fra 0,1 til 0,8 gram pr. kubikcentimeter, så løs sne er mest luft."@da ; f:title "Snow, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Snow> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "press-one-foot" ;
+      f:text "Stå på ét ben. Nu er arealet halvt så stort, så {a:trykket} bliver dobbelt så stort. Er kraften den samme, er det altid sådan: Halvt areal giver dobbelt tryk. Tre gange så stort areal giver en tredjedel af trykket."@da ]
+    [ f:figure "press-tack" ;
+      f:text "Nogle gange vil man have et stort tryk. Fingeren skubber på det {b:brede hoved}, og det gør ikke ondt. Stiften giver bare fingerens skub videre, så {a:spidsen} skubber lige så hårdt på brættet. Men arealet er måske tusind gange mindre. Så er trykket tusind gange større."@da ;
+      f:sources (
+        [ f:claim "En tegnestift trykker med samme kraft i begge ender, men spidsen giver et meget større tryk."@da ; f:title "Pressure, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Pressure> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "press-few" ;
+      f:text "Hvorfor hjælper det at samle kraften? Under {a:spidsen} er der kun få små dele træ. De skal klare hele skubbet alene. Det kan de ikke, så de bliver skubbet fra hinanden. Under {b:en bred flade} er der mange om at holde imod."@da ]
+    [ f:figure "press-pencil" ;
+      f:text "Prøv selv med en blyant. Hold den mellem to fingre, og klem ganske let. {a:Den spidse ende} mærkes mest. Men blyanten ligger stille, så de to fingre skubber lige hårdt. Det er kun arealet, der er forskelligt."@da ]
+    [ f:figure "press-knife" ;
+      f:text "Derfor er en {a:skarp} kniv skarp. Æggen er så tynd, at arealet næsten er nul. En {b:sløv} kniv er slidt rund og bred. Så skal du skubbe meget hårdere for at få det samme tryk."@da ;
+      f:sources (
+        [ f:claim "Knivens skarpe kant har et lille areal og giver derfor et stort tryk."@da ; f:title "Pressure, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Pressure> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "press-elephant" ;
+      f:text "Hvem trykker hårdest på gulvet: en elefant eller en stilethæl? En elefant kan veje 4 ton, men dens fødder er store. Er hver fod 1000 kvadratcentimeter, bliver det 10 newton på hver af dem. {a:Hælen} er 1 kvadratcentimeter. Står en voksen på den med hele sin vægt, er det 600."@da ;
+      f:sources (
+        [ f:claim "En stilethæl kan give et større tryk end en elefants fødder."@da ; f:title "Stiletto heel, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Stiletto_heel> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Afrikanske elefanter: hanner vejer 5,2 til 6,9 ton."@da ; f:title "African bush elephant, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/African_bush_elephant> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "press-nails" ;
+      f:text "Kan man ligge på søm? Ja, hvis der er mange nok. 600 newton på 600 søm er kun 1 newton til hvert søm. Med ét søm fik det alle 600. Det farligste er, når man lægger sig, for så rører man kun få søm ad gangen."@da ;
+      f:sources (
+        [ f:claim "På en sømmadras er vægten delt på så mange søm, at intet søm trykker hårdt nok til at gå gennem huden."@da ; f:title "Bed of nails, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Bed_of_nails> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "press-wide" ;
+      f:text "Kig efter store flader, og du finder dem overalt. En snesko er bred. Kamelen har brede, bløde fødder til sand. Gravemaskiner kører på {b:larvebånd} i mudder. Og brede stropper på en taske skærer ikke i skulderen."@da ;
+      f:sources (
+        [ f:claim "Snesko bruges til at gå på dyb løs sne."@da ; f:title "Snesko, Lex" ; f:url <https://lex.dk/snesko> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kamelens fødder er usædvanligt brede, og det hjælper i sand."@da ; f:title "Kameler, Lex" ; f:url <https://lex.dk/kameler> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "press-foot-map" ;
+      f:text "Er trykket ens under hele foden? Nej. {a:Hælen og forfoden} bærer det meste, og svangen næsten intet. Når du deler hele kraften med hele arealet, regner du, som om alt er lige fordelt."@da ]
+    [ f:figure "press-smaller" ;
+      f:text "Hvad er trykket så lige {a:her}, i ét punkt? Mål kraften på et {b:lille tern} omkring punktet, og del. Gør ternet mindre og mindre. Tallet lægger sig til ro, og det er trykket dér. Bliver ternet så lille, at der kun er få atomer i det, hopper tallet. Så holder tanken ikke mere."@da ]
+    [ f:figure "press-pascal" ;
+      f:text "Forskere måler tryk i pascal. 1 pascal er {a:1 newton} på en {b:hel kvadratmeter}. Det er utrolig lidt. Et ark papir på et bord trykker med næsten 1 pascal. Enheden har navn efter Blaise Pascal, der levede i 1600-tallet og undersøgte luftens tryk."@da ;
+      f:sources (
+        [ f:claim "Pascal er enheden for tryk, kraft pr. areal, og har navn efter Blaise Pascal."@da ; f:title "Pascal, Lex" ; f:url <https://lex.dk/pascal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "press-bar" ;
+      f:text "Til dæk bruger man en større enhed, bar. 1 bar er 10 newton på hver kvadratcentimeter, eller 100.000 pascal. Forestil dig {a:en liter mælk}, der står på et tern på {b:1 kvadratcentimeter}. Det er 1 bar."@da ]
+    [ f:figure "press-air-hand" ;
+      f:text "{b:Luften} trykker også. Der ligger mange kilometer luft oven på os, og den vejer noget. Ved jorden trykker den med cirka 1 bar. Det er en liter mælk på hvert eneste tern af din hånd!"@da ;
+      f:sources (
+        [ f:claim "Luften trykker på hver kvadratcentimeter hud, som 1 kilogram ville gøre."@da ; f:title "Tryk (fysik), Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Tryk_(fysik)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "press-air-hand" ;
+      f:text "Hvorfor bliver hånden så ikke mast? Luftens små dele farer rundt til alle sider. Derfor trykker {b:luften} alle veje, også opad under hånden. Og vandet og luften inde i kroppen trykker igen med det samme. Derfor mærker du det ikke. Du mærker kun, når der er forskel, som i ørerne i et fly."@da ;
+      f:sources (
+        [ f:claim "Man mærker ikke luftens tryk, fordi trykket er det samme inde i kroppen."@da ; f:title "Tryk (fysik), Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Tryk_(fysik)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "press-cup" ;
+      f:text "Når du trykker en sugekop flad, bliver luften under den presset ud. Kanten slutter tæt, så ny luft ikke kan komme ind. Nu er der næsten intet tryk under koppen. {b:Luften} udenfor skubber den fast. Koppen suger ikke."@da ]
+    [ f:figure "press-cup" ;
+      f:text "Kender du trykket, kan du også finde kraften. Gang trykket med arealet. Dækker koppen 20 kvadratcentimeter, er det 20 gange 10 newton, altså 200. Koppen buer, så oversiden er større. Men de skub, der går ind fra siderne, ophæver hinanden. Kun de 20 tæller."@da ;
+      f:sources (
+        [ f:claim "Kraften på en sugekop er arealet, den dækker, gange luftens tryk."@da ; f:title "Suction cup, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Suction_cup> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "press-tyres" ;
+      f:text "Et cykeldæk på 4 bar trykker 40 newton på hver kvadratcentimeter mere end luften udenfor. Bærer det 400 newton, skal det røre vejen på 10 kvadratcentimeter. I et blødt dæk er trykket mindre. Så bliver det fladt, til {a:arealet} er stort nok."@da ;
+      f:sources (
+        [ f:claim "Dæktryk måles i forhold til luftens tryk udenfor."@da ; f:title "Pressure, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Pressure> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "press-water-column" ;
+      f:text "Vand trykker, fordi det vejer. Over hver kvadratcentimeter på 10 meters dybde står en {b:søjle af vand}. 10 meter er 1000 centimeter, så der er 1000 små terninger oven på hinanden. Det er 1 liter, og den trykker med 10 newton. Derfor kommer der 1 bar mere, for hver 10 meter du dykker."@da ;
+      f:sources (
+        [ f:claim "Trykket i vand stiger med cirka 1 atmosfære for hver 10 meter."@da ; f:title "Tryk (fysik), Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Tryk_(fysik)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "press-shapes" ;
+      f:text "Et smalt rør og en stor sø er lige dybe. Er trykket størst på bunden af søen? Nej! Er det den samme væske, er det kun dybden, der tæller. Hver kvadratcentimeter {a:bund} bærer sin egen søjle. Resten af vandet hviler på resten af bunden."@da ;
+      f:sources (
+        [ f:claim "Trykket i en væske afhænger af dybden og ikke af beholderens form."@da ; f:title "Vertical pressure variation, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Vertical_pressure_variation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "press-shapes" ;
+      f:text "Hvad så med den skrå beholder? Dér er mere vand, end der er plads til lige over {a:bunden}. Det ekstra vand står over de skrå sider, og det er siderne, der bærer det. Så bunden mærker stadig kun sin egen søjle."@da ]
+    [ f:figure "press-all-ways" ;
+      f:text "Vand trykker ikke kun nedad. Lav huller i siden på en flaske, og tag låget af. {b:Vandet} springer ud til siden, og hårdest fra det nederste hul. Vandets små dele kan glide til alle sider. Bliver de klemt, skubber de alle veje."@da ]
+    [ f:figure "press-depth-sides" ;
+      f:text "Derfor bliver en bold under vand {a:trykket fra alle sider}. Nedefra er trykket lidt større, for dér er der dybere. Den forskel skubber bolden op. Det er grunden til, at ting kan flyde. En sten bliver også skubbet op, men Jorden trækker hårdere i den. Derfor synker den."@da ]
+    [ f:figure "press-old-ski" ;
+      f:text "Folk fandt på ski, længe før nogen havde et ord for tryk. De ældste, man har fundet, er mere end 5000 år gamle. Man kan godt bruge noget, før man kan forklare det. Men kan man forklare det, kan man regne sig frem til, hvor store skiene skal være."@da ;
+      f:sources (
+        [ f:claim "De ældste ski er mere end 5000 år gamle."@da ; f:title "Ski, Lex" ; f:url <https://lex.dk/ski> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:tryk-stoevler
+    f:tryk-kasse
+    f:tryk-elefant-loefter
+    f:tryk-raekke
+    f:tryk-stort-lille
+    f:tryk-ens-tryk
+    f:tryk-barn-voksen
+    f:tryk-soem
+    f:tryk-sugekop-30
+    f:tryk-daekket
+    f:tryk-dykker
+    f:tryk-ski-laengde
+    f:tryk-spor
+    f:tryk-tegnestift
+  ) .
+
+f:tryk-stoevler a f:NumberTask ; f:exercises f:tryk ;
+  f:prompt "En voksen skubber til gulvet med 700 newton. Støvlerne rører gulvet på 350 kvadratcentimeter. Hvor mange newton er der på hver kvadratcentimeter?"@da ;
+  f:answer 2 ;
+  f:hint "Del kraften med arealet."@da ;
+  f:because "700 delt med 350 er 2. Prøv efter: 2 gange 350 er 700."@da .
+
+f:tryk-kasse a f:NumberTask ; f:exercises f:tryk ;
+  f:figure "press-crate-task" ;
+  f:prompt "Kassen er den samme. Hvor mange newton er der på hver kvadratcentimeter, når den står på den smalle ende?"@da ;
+  f:answer 6 ;
+  f:hint "Hvilket af de to arealer rører gulvet nu?"@da ;
+  f:because "120 delt med 20 er 6. Liggende er det 120 delt med 60, altså kun 2. Samme kasse, men tre gange så stort tryk."@da .
+
+f:tryk-elefant-loefter a f:NumberTask ; f:exercises f:tryk ;
+  f:prompt "En elefant skubber til jorden med 60.000 newton. Hver fod er 1000 kvadratcentimeter. Den løfter en af sine fire fødder. Hvor mange newton mere kommer der på hver kvadratcentimeter?"@da ;
+  f:answer 5 ;
+  f:hint "Regn trykket ud to gange: med fire fødder og med tre."@da ;
+  f:because "Med fire fødder er det 60.000 delt med 4000, altså 15. Med tre er det 60.000 delt med 3000, altså 20. Fra 15 til 20 er der 5."@da .
+
+f:tryk-raekke a f:OrderTask ; f:exercises f:tryk ;
+  f:prompt "Den samme voksen står på hver af tingene. Læg fra mindst til størst tryk."@da ;
+  f:order ( "Brede ski"@da "To støvler"@da "Én støvle"@da "Én skøjte"@da "Spidsen af et søm"@da ) ;
+  f:hint "Kraften er den samme. Hvad har størst areal?"@da ;
+  f:because "Når kraften er den samme, er det kun arealet, der bestemmer. Mindst areal giver størst tryk."@da .
+
+f:tryk-stort-lille a f:SortTask ; f:exercises f:tryk ;
+  f:prompt "Giver tingen et lille tryk eller et stort tryk?"@da ;
+  f:groups (
+    [ f:label "Lille tryk"@da ; f:cards ( f:tryk-stort-lille-ski f:tryk-stort-lille-snesko f:tryk-stort-lille-kamel f:tryk-stort-lille-larve ) ]
+    [ f:label "Stort tryk"@da ; f:cards ( f:tryk-stort-lille-naal f:tryk-stort-lille-kniv f:tryk-stort-lille-pigge ) ]
+  ) ;
+  f:hint "Vil man blive oppe, eller vil man ind i noget?"@da ;
+  f:because "Vil man blive oppe, deler man kraften på en stor flade. Vil man ind, samler man den på en lille."@da .
+
+f:tryk-ens-tryk a f:SortTask ; f:exercises f:tryk ;
+  f:prompt "Hvor mange newton er der på hver kvadratcentimeter? Læg klodserne i bunker."@da ;
+  f:groups (
+    [ f:label "2 newton"@da ; f:cards ( f:tryk-ens-tryk-a f:tryk-ens-tryk-b ) ]
+    [ f:label "3 newton"@da ; f:cards ( f:tryk-ens-tryk-c f:tryk-ens-tryk-d ) ]
+    [ f:label "5 newton"@da ; f:cards ( f:tryk-ens-tryk-e f:tryk-ens-tryk-f ) ]
+  ) ;
+  f:hint "Del newton med kvadratcentimeter for hver klods."@da ;
+  f:because "Stor kraft på stort areal kan give det samme som lille kraft på lille areal."@da .
+
+f:tryk-barn-voksen a f:NumberTask ; f:exercises f:tryk ;
+  f:prompt "En voksen på 600 newton har støvler på 300 kvadratcentimeter. Et barn på 300 newton har støvler på 150 kvadratcentimeter. Hvor mange newton mere pr. kvadratcentimeter trykker den voksne med?"@da ;
+  f:answer 0 ;
+  f:hint "Regn trykket ud for dem hver for sig."@da ;
+  f:because "600 delt med 300 er 2, og 300 delt med 150 er også 2. Så i den samme sne synker de cirka lige dybt."@da .
+
+f:tryk-soem a f:NumberTask ; f:exercises f:tryk ;
+  f:prompt "Et søm må højst skubbe til huden med 2 newton. Et menneske på 600 newton vil ligge på sømmene. Hvor mange søm skal der mindst være?"@da ;
+  f:answer 300 ;
+  f:hint "Hvor mange gange går 2 op i 600?"@da ;
+  f:because "600 delt med 2 er 300. Med færre søm får hvert søm mere, end det må."@da .
+
+f:tryk-sugekop-30 a f:NumberTask ; f:exercises f:tryk ;
+  f:figure "press-cup-task" ;
+  f:prompt "Der er ingen luft under sugekoppen. Luften trykker med 10 newton på hver kvadratcentimeter. Med hvor mange newton bliver den holdt fast?"@da ;
+  f:answer 300 ;
+  f:hint "Hver af de 30 kvadratcentimeter bliver skubbet med 10 newton."@da ;
+  f:because "30 gange 10 er 300. Det er lige så hårdt, som Jorden trækker i 30 liter mælk."@da ;
+  f:sources (
+    [ f:claim "Luften trykker med cirka 100.000 pascal ved jorden, og det er 10 newton pr. kvadratcentimeter."@da ; f:title "Tryk (fysik), Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Tryk_(fysik)> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:tryk-daekket a f:NumberTask ; f:exercises f:tryk ;
+  f:figure "press-bike-task" ;
+  f:prompt "Cyklen og rytteren skubber til vejen med 720 newton, lige meget på hvert dæk. Dækkene trykker 60 newton mere på hver kvadratcentimeter end luften udenfor. Hvor mange kvadratcentimeter rører ét dæk vejen med?"@da ;
+  f:answer 6 ;
+  f:hint "Hvor mange newton bærer ét dæk? Hvor mange gange går 60 op i det?"@da ;
+  f:because "Hvert dæk bærer 360 newton. 360 delt med 60 er 6. Det er ikke større end et frimærke."@da .
+
+f:tryk-dykker a f:NumberTask ; f:exercises f:tryk ;
+  f:prompt "En dykker er 20 meter nede. Hver 10 meter vand trykker med 10 newton på hver kvadratcentimeter. Luften over vandet trykker også med 10. Hvor meget er det i alt på hver kvadratcentimeter?"@da ;
+  f:answer 30 ;
+  f:hint "Hvor mange gange 10 meter er der ned til dykkeren? Glem ikke luften."@da ;
+  f:because "Vandet giver 10 plus 10, og luften giver 10 mere. Det er 30 newton, altså 3 bar."@da .
+
+f:tryk-ski-laengde a f:NumberTask ; f:exercises f:tryk ;
+  f:prompt "Sneen kan bære 1 newton på hver kvadratcentimeter. Du og dine ski skubber med 640 newton. Skiene er 8 centimeter brede. Hvor mange centimeter lang skal hver ski mindst være?"@da ;
+  f:answer 40 ;
+  f:hint "Hvor stort et areal skal de to ski have tilsammen? Og hvor meget er det til hver?"@da ;
+  f:because "640 newton kræver 640 kvadratcentimeter. Det er 320 til hver ski, og 320 delt med 8 er 40. I meget løs sne må skiene være længere."@da .
+
+f:tryk-spor a f:EvidenceTask ; f:exercises f:tryk ;
+  f:prompt "To dyr har gået i den samme sne. Harens spor er næsten ikke til at se, og rævens er dybe. Peg på de to linjer, der forklarer det."@da ;
+  f:passage f:tekst-tryk-spor ;
+  f:evidence ( "Ræven vejede mest."@da "Harens bagfødder var større end rævens."@da ) ;
+  f:hint "Hvad skal du bruge for at regne et tryk ud?"@da ;
+  f:because "Tryk er kraft delt med areal. Ræven har den største kraft og de mindste fødder, så begge dele gør dens tryk større."@da .
+
+f:tryk-tegnestift a f:OrderTask ; f:exercises f:tryk ;
+  f:prompt "Du skubber en tegnestift ind. Hvad fører til hvad? Begynd med fingeren."@da ;
+  f:order ( "Fingeren skubber på hovedet"@da "Kraften går ned i stiften"@da "Kraften samles i spidsen"@da "Trykket bliver meget stort"@da "Træet giver efter"@da ) ;
+  f:hint "Følg kraften fra fingeren og ned."@da ;
+  f:because "Kraften er lige stor hele vejen. Det er arealet, der bliver mindre, og derfor trykket, der bliver større."@da .
+
+f:tryk-stort-lille-ski a f:Card ; f:label "ski"@da ; f:figure "press-c-ski" ; f:source <https://lex.dk/ski> .
+f:tryk-stort-lille-snesko a f:Card ; f:label "snesko"@da ; f:figure "press-c-snowshoe" ; f:source <https://lex.dk/snesko> .
+f:tryk-stort-lille-kamel a f:Card ; f:label "kamelens fod"@da ; f:figure "press-c-camel" ; f:source <https://lex.dk/kameler> .
+f:tryk-stort-lille-larve a f:Card ; f:label "larvebånd"@da ; f:figure "press-c-tracks" ; f:source <https://en.wikipedia.org/wiki/Continuous_track> .
+f:tryk-stort-lille-naal a f:Card ; f:label "synål"@da ; f:figure "press-c-needle" ; f:source <https://en.wikipedia.org/wiki/Pressure> .
+f:tryk-stort-lille-kniv a f:Card ; f:label "kniv"@da ; f:figure "press-c-blade" ; f:source <https://en.wikipedia.org/wiki/Pressure> .
+f:tryk-stort-lille-pigge a f:Card ; f:label "pigge under skoen"@da ; f:figure "press-c-spike" ; f:source <https://en.wikipedia.org/wiki/Pressure> .
+f:tryk-ens-tryk-a a f:Card ; f:label "klods A"@da ; f:figure "press-c-block-1" ; f:source <https://en.wikipedia.org/wiki/Pressure> .
+f:tryk-ens-tryk-b a f:Card ; f:label "klods B"@da ; f:figure "press-c-block-2" ; f:source <https://en.wikipedia.org/wiki/Pressure> .
+f:tryk-ens-tryk-c a f:Card ; f:label "klods C"@da ; f:figure "press-c-block-3" ; f:source <https://en.wikipedia.org/wiki/Pressure> .
+f:tryk-ens-tryk-d a f:Card ; f:label "klods D"@da ; f:figure "press-c-block-4" ; f:source <https://en.wikipedia.org/wiki/Pressure> .
+f:tryk-ens-tryk-e a f:Card ; f:label "klods E"@da ; f:figure "press-c-block-5" ; f:source <https://en.wikipedia.org/wiki/Pressure> .
+f:tryk-ens-tryk-f a f:Card ; f:label "klods F"@da ; f:figure "press-c-block-6" ; f:source <https://en.wikipedia.org/wiki/Pressure> .
+
+f:tekst-tryk-spor a f:Passage ; f:lines (
+    "Haren og ræven gik over marken samme nat."@da
+    "Ræven vejede mest."@da
+    "Sneen var lige løs overalt."@da
+    "Harens bagfødder var større end rævens."@da
+    "Harens spor gik ind mod skoven."@da
+    "Månen skinnede hele natten."@da
+    "Ræven ledte efter mus."@da
+  ) .

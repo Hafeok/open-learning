@@ -1,0 +1,177 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit:
+# - Et script regner armtag, felter og modstand ud igen. Modstanden vokser som farten gange farten.
+# - At vand skubber igen, når man skubber til det, står på Skubbe og trække. Hvad der flyder, står på Flyde eller synke.
+# - Et trin uden kilde siger noget, man selv kan se, prøve eller tænke sig til.
+
+f:modul-svoemme a f:Module ;
+  f:teaches f:svoemme ;
+  f:question "Hvorfor kommer du hurtigere frem, når du ligger helt strakt?"@da ;
+  f:steps (
+    [ f:figure "swim-two-shapes" ;
+      f:text "Sæt af fra kanten, og glid med hovedet oppe. Gør det igen helt {a:strakt}, med armene forbi ørerne. Du satte lige hårdt af. Alligevel kom du meget længere anden gang. Hvad stoppede dig den første?"@da ]
+    [ f:figure "swim-water-aside" ;
+      f:text "Vand er tungt. En spand vand vejer flere hundrede gange mere end en spand luft. Når du svømmer, må {b:vandet} foran dig flytte sig til siden. Bagefter skal det lukke sig igen. Det koster et skub hver gang, og skubbet kommer fra dig."@da ;
+      f:sources (
+        [ f:claim "Ferskvand vejer cirka 1000 kilo pr. kubikmeter."@da ; f:title "Salinitet, Lex" ; f:url <https://lex.dk/salinitet> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Luft vejer cirka 1,2 kilo pr. kubikmeter."@da ; f:title "Density of air, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Density_of_air> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "swim-hole" ;
+      f:text "Tænk på det hul, du skal lave i vandet. Ligger du strakt, er {a:hullet} ikke større end dine skuldre. Hænger benene, bliver {a:hullet} flere gange så højt. Et stort hul betyder, at meget mere vand skal flyttes for hver meter."@da ]
+    [ f:figure "swim-wake" ;
+      f:text "Bag en klods kan vandet ikke nå at lukke pænt. Der kommer {b:hvirvler}, og dér trykker vandet mindre end foran. Så bliver klodsen skubbet bagud. En dråbe med spids hale giver næsten ingen. Så hold benene samlet og tæerne strakt."@da ;
+      f:sources (
+        [ f:claim "Formmodstand kommer af, at trykket er større foran genstanden end bag den."@da ; f:title "Drag (physics), Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Drag_(physics)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "swim-dolphin" ;
+      f:text "Delfinen er rund foran, glat og spids bagtil. Det er {a:den form}, du laver, når du ligger strakt med hænderne samlet. Prøv at lægge mærke til vandet om ørerne, når du glider. Hvornår bruser det mest?"@da ;
+      f:sources (
+        [ f:claim "Delfiner har en strømlinet krop, der ligner en fisks."@da ; f:title "Dolphin, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Dolphin> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "swim-square" ;
+      f:text "Vandet er værre mod den, der har travlt. Med dobbelt fart skal du flytte dobbelt så meget vand hvert sekund. Og du skal flytte det dobbelt så hurtigt. Det er dobbelt to gange, så modstanden bliver {a:4} gange så stor."@da ;
+      f:sources (
+        [ f:claim "Ved høj fart vokser modstanden med farten gange farten. Dobbelt fart giver fire gange så stor modstand."@da ; f:title "Drag (physics), Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Drag_(physics)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "swim-glide" ;
+      f:text "{a:Efter afsættet} har du mere fart, end du kan svømme dig til. Så glid, og gør ingenting. Begynder du at sparke for tidligt, ødelægger du formen og bremser. Venter du for længe, er farten væk. Begynd, når du er nede på din egen {b:svømmefart}."@da ]
+    [ f:figure "swim-surface-wave" ;
+      f:text "Ved overfladen laver du også {b:bølger}. Du løfter vand op, og det koster. Nede under vandet slipper du for dem. Derfor glider svømmere langt under vandet efter start."@da ;
+      f:sources (
+        [ f:claim "I crawl må man svømme de første 15 meter under vandet, hvor modstanden er mindre end i overfladen."@da ; f:title "Crawl, Lex" ; f:url <https://lex.dk/crawl> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "swim-surface-wave" ;
+      f:text "Hvorfor svømmer de så ikke hele vejen dernede? Det var der nogle, der gjorde. De var under vandet mere end halvdelen af løbet. Så lavede man en regel, for løbet skulle handle om at svømme ved overfladen. I konkurrencer i crawl må man kun være nede de første 15 meter."@da ;
+      f:sources (
+        [ f:claim "En svømmer var under vandet mere end halvdelen af løbet. Bagefter kom reglen om højst 15 meter."@da ; f:title "Swimming (sport), Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Swimming_(sport)> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I crawl er det tilladt at svømme de første 15 meter under vandet."@da ; f:title "Crawl, Lex" ; f:url <https://lex.dk/crawl> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "swim-push-back" ;
+      f:text "Men hvad skubber dig frem? Der er ikke noget at holde fast i. Du må skubbe {b:vand bagud}. Så skubber vandet {a:dig frem}, lige så hårdt. Det er som at stå på et skateboard og kaste en tung bold bagud."@da ]
+    [ f:figure "swim-hand-paddle" ;
+      f:text "Hånden er en åre. Er den flad og skubber {b:bagud}, kommer du frem. Holder du den på kant, smutter den gennem vandet. Trykker du nedad, løfter du dig bare lidt op. Så lad håndfladen pege mod dine fødder."@da ]
+    [ f:figure "swim-hand-fingers" ;
+      f:text "Mange tror, at fingrene skal være helt tæt. Men {a:lidt spredte} fingre giver lidt mere skub. Mellem dem er der kun små revner, og vandet når næsten ikke igennem. Så virker hånden, som om den var bredere. Er de vidt spredt, smutter vandet igennem."@da ;
+      f:sources (
+        [ f:claim "En lille afstand mellem fingrene kan give en lidt større kraft end helt samlede fingre."@da ; f:title "Computational Fluid Dynamics Study of Swimmer’s Hand Velocity, Orientation, and Shape" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC3638706/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "swim-legs-arms" ;
+      f:text "I crawl kommer det meste af farten fra {a:armene}. {b:Benene} giver kun en lille del, cirka 1 ud af 10. Hvorfor så sparke? Fordi sparkene holder benene oppe. Uden dem synker de, og så bliver hullet i vandet stort igen."@da ;
+      f:sources (
+        [ f:claim "Benene giver cirka 10 til 15 procent af farten i crawl, og armene giver resten."@da ; f:title "Arm-pull thrust in human swimming" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC7242395/> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Benene er vigtige for at holde kroppen stabil i crawl."@da ; f:title "Front crawl, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Front_crawl> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "swim-fins" ;
+      f:text "Hvordan skal foden være i crawl? {a:Strakt} og slap, så den slår som en finne og skubber vandet bagud. Er foden bøjet som en krog, tager den fat i vandet den forkerte vej. I brystsvømning er det omvendt. Dér er krogen god, for den kan skubbe vandet lige bagud."@da ;
+      f:sources (
+        [ f:claim "I crawlspark retter anklen sig ud, så foden ligger på linje med benet."@da ; f:title "Flutter kick, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Flutter_kick> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "swim-crawl-breast" ;
+      f:text "Hvorfor er {a:crawl} hurtigere end {b:brystsvømning}? I crawl er den ene arm altid i gang, så farten er jævn. I brystsvømning skal begge arme frem gennem vandet, og det bremser hver gang. Høj fart koster ekstra meget. Derfor er det billigst at holde farten jævn."@da ;
+      f:sources (
+        [ f:claim "Crawl er hurtigst på grund af den jævne fart og den vandrette krop."@da ; f:title "Crawl, Lex" ; f:url <https://lex.dk/crawl> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Brystsvømning er den langsomste, blandt andet fordi armene bremser, når de føres frem i vandet."@da ; f:title "Brystsvømning, Lex" ; f:url <https://lex.dk/brystsv%C3%B8mning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "swim-breath" ;
+      f:text "Du skal have luft uden at ødelægge formen. {a:Drej} hovedet til siden, sammen med skuldrene. Halvdelen af ansigtet bliver i vandet. Når du svømmer, laver hovedet en bølge foran sig. Bag den er der en lille dal, og dér er der luft til munden."@da ;
+      f:sources (
+        [ f:claim "Hovedets bølge giver en dal ved siden af munden, hvor svømmeren kan ånde."@da ; f:title "Front crawl, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Front_crawl> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "swim-lift-seesaw" ;
+      f:text "Hvad sker der, hvis du {a:løfter hovedet} lige op i stedet? Vandet bærer ikke det, der er i luften. Kroppen virker som en vippe, og {b:benene synker}. Nu er hullet stort, og du må sparke hårdt bare for at komme op igen."@da ]
+    [ f:figure "swim-back" ;
+      f:text "På ryggen har du {a:luft} hele tiden. Til gengæld kan du ikke se, hvor du skal hen. Fejlen er tit, at man sidder i vandet. Skub {b:hoften op}, og læg nakken tilbage. Så er du strakt igen, bare med maven opad."@da ]
+    [ f:figure "swim-crawl-breast" ;
+      f:text "{a:Crawl} er ikke opfundet ét sted. Folk i Amerika og på øer i Stillehavet svømmede sådan længe før europæerne. I 1844 viste to ojibwe-mænd fra Amerika det i London. Men englænderne holdt fast i {b:brystsvømning} i cirka 50 år endnu. Nogle gange er det svært at se, at andre har en bedre måde."@da ;
+      f:sources (
+        [ f:claim "Ojibwe-svømmerne Flying Gull og Tobacco svømmede en slags crawl i London i 1844. Briterne foretrak bryst- og sidesvømning i de næste 50 år."@da ; f:title "Front crawl, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Front_crawl> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "swim-fins" ;
+      f:text "Omkring 1873 lærte englænderen Trudgen armene i crawl. Nogle fortæller, at det var af et folk i Sydamerika, og andre siger Sydafrika. Men han brugte et andet spark. Først senere kom sparket med {a:strakte ben}. En ung svømmer fra Salomonøerne var med til at vise det."@da ;
+      f:sources (
+        [ f:claim "Trudgen lærte svømmemåden omkring 1873 af et oprindeligt folk i Sydafrika eller Sydamerika, men brugte et andet spark. Den blev senere forbedret, blandt andet af en svømmer fra Salomonøerne."@da ; f:title "Front crawl, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Front_crawl> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "swim-two-shapes" ;
+      f:text "Så hvorfor kommer du længere, når du ligger {a:strakt}? Fordi du laver et lille hul i vandet, og fordi det lukker sig pænt bag dig. At blive hurtig er ikke kun at skubbe mere. Det er lige så meget at bremse mindre."@da ]
+  ) ;
+  f:tasks (
+    f:svoemme-fart-tre
+    f:svoemme-armtag
+    f:svoemme-felter
+    f:svoemme-haenderne
+    f:svoemme-formen
+    f:svoemme-start
+    f:svoemme-bassinet
+    f:svoemme-mest-modstand
+  ) .
+
+f:svoemme-fart-tre a f:NumberTask ; f:exercises f:svoemme ;
+  f:figure "swim-task-square" ;
+  f:prompt "Med farten 1 er modstanden 1 felt. Med farten 2 er den 4 felter. Hvor mange felter er den med farten 3?"@da ;
+  f:answer 9 ;
+  f:hint "Læg felterne som en firkant. Hvor mange er der på hver led?"@da ;
+  f:because "Tre gange så meget vand, og tre gange så hurtigt. 3 gange 3 er 9."@da .
+
+f:svoemme-armtag a f:NumberTask ; f:exercises f:svoemme ;
+  f:figure "swim-task-stroke" ;
+  f:prompt "Du glider 5 meter efter afsættet. Så tager du 10 armtag, og hvert armtag giver 2 meter. Hvor mange meter er du nået?"@da ;
+  f:answer 25 ;
+  f:hint "Regn armtagene ud først. Husk så glidet."@da ;
+  f:because "10 armtag på 2 meter er 20 meter. Med glidet på 5 meter er det 25 meter, og det er et helt lille bassin."@da .
+
+f:svoemme-felter a f:NumberTask ; f:exercises f:svoemme ;
+  f:figure "swim-task-lanes" ;
+  f:prompt "Crawlsvømmeren rykker 2 felter hvert sekund. Brystsvømmeren rykker 3 felter, så 0, så 3 og så 0. Hvor mange felter er brystsvømmeren rykket efter 6 sekunder?"@da ;
+  f:answer 9 ;
+  f:hint "Hvor mange af de 6 sekunder giver 3 felter?"@da ;
+  f:because "Sekund 1, 3 og 5 giver 3 felter hver, og det er 9. Crawlsvømmeren er rykket 12 felter imens."@da .
+
+f:svoemme-haenderne a f:SortTask ; f:exercises f:svoemme ;
+  f:prompt "Pilen viser, hvilken vej vandet bliver skubbet. Svømmeren vil mod venstre. Hvor hjælper skubbet?"@da ;
+  f:groups (
+    [ f:label "Frem"@da ; f:cards ( f:svoemme-haand-bag f:svoemme-ben-bag ) ]
+    [ f:label "Op eller ned"@da ; f:cards ( f:svoemme-haand-ned f:svoemme-haand-op ) ]
+    [ f:label "Bremser"@da ; f:cards ( f:svoemme-haand-frem ) ]
+  ) ;
+  f:hint "Du bliver skubbet den modsatte vej af vandet."@da ;
+  f:because "Skub vandet bagud, og du kommer frem. Skub det fremad, og du bremser. Op og ned flytter dig ikke over mod kanten."@da .
+
+f:svoemme-formen a f:SortTask ; f:exercises f:svoemme ;
+  f:prompt "Fem svømmere glider efter det samme afsæt. Hvem glider langt, og hvem stopper hurtigt?"@da ;
+  f:groups (
+    [ f:label "Glider langt"@da ; f:cards ( f:svoemme-strakt f:svoemme-pil ) ]
+    [ f:label "Stopper hurtigt"@da ; f:cards ( f:svoemme-hoved f:svoemme-stjerne f:svoemme-staar ) ]
+  ) ;
+  f:hint "Hvor stort et hul skal kroppen lave i vandet?"@da ;
+  f:because "Et lille hul og en spids hale giver mindst modstand. Alt, der stikker ud eller hænger ned, skal skubbe vand væk."@da .
+
+f:svoemme-start a f:OrderTask ; f:exercises f:svoemme ;
+  f:prompt "Du ligger i vandet ved kanten og vil svømme en bane crawl så hurtigt som muligt. Hvad er rækkefølgen?"@da ;
+  f:order ( "sæt hårdt af fra kanten"@da "glid helt strakt uden at røre dig"@da "begynd at sparke"@da "kom op og tag det første armtag"@da ) ;
+  f:hint "Hvornår har du mest fart? Skal du røre dig dér?"@da ;
+  f:because "Farten er størst lige efter afsættet. Dér skal formen være perfekt. Armene skal først i gang, når farten er faldet."@da .
+
+f:svoemme-bassinet a f:NumberTask ; f:exercises f:svoemme ;
+  f:prompt "Nu ligger du mere strakt og sparer 2 armtag på hver bane. Du svømmer 4 baner. Hvor mange armtag sparer du i alt?"@da ;
+  f:answer 8 ;
+  f:hint "Læg de sparede armtag sammen for én bane ad gangen."@da ;
+  f:because "Du sparer 2 armtag på hver bane. 4 gange 2 er 8."@da .
+
+f:svoemme-mest-modstand a f:OrderTask ; f:exercises f:svoemme ;
+  f:prompt "Du bevæger dig lige hurtigt på fire måder. Hvor er modstanden mindst? Læg det først."@da ;
+  f:order ( "strakt under vandet"@da "strakt i overfladen"@da "i overfladen med hovedet løftet"@da "gående i vand til halsen"@da ) ;
+  f:hint "Tænk både på hullet og på bølgerne."@da ;
+  f:because "Under vandet er der ingen bølger. Med hovedet løftet synker benene. Gående er hullet lige så højt som dig."@da .
+
+f:svoemme-haand-bag a f:Card ; f:label "hånden bagud"@da ; f:figure "swim-card-hand-back" ; f:source <https://en.wikipedia.org/wiki/Front_crawl> .
+f:svoemme-ben-bag a f:Card ; f:label "fødderne bagud"@da ; f:figure "swim-card-legs-back" ; f:source <https://en.wikipedia.org/wiki/Front_crawl> .
+f:svoemme-haand-ned a f:Card ; f:label "hånden nedad"@da ; f:figure "swim-card-hand-down" ; f:source <https://en.wikipedia.org/wiki/Front_crawl> .
+f:svoemme-haand-op a f:Card ; f:label "hånden opad"@da ; f:figure "swim-card-hand-up" ; f:source <https://en.wikipedia.org/wiki/Front_crawl> .
+f:svoemme-haand-frem a f:Card ; f:label "hånden fremad"@da ; f:figure "swim-card-hand-front" ; f:source <https://en.wikipedia.org/wiki/Front_crawl> .
+f:svoemme-strakt a f:Card ; f:label "strakt i overfladen"@da ; f:figure "swim-card-line" ; f:source <https://en.wikipedia.org/wiki/Front_crawl> .
+f:svoemme-pil a f:Card ; f:label "strakt under vandet"@da ; f:figure "swim-card-arrow" ; f:source <https://en.wikipedia.org/wiki/Front_crawl> .
+f:svoemme-hoved a f:Card ; f:label "hovedet løftet op"@da ; f:figure "swim-card-head" ; f:source <https://en.wikipedia.org/wiki/Front_crawl> .
+f:svoemme-stjerne a f:Card ; f:label "arme og ben ud"@da ; f:figure "swim-card-star" ; f:source <https://en.wikipedia.org/wiki/Front_crawl> .
+f:svoemme-staar a f:Card ; f:label "stående i vandet"@da ; f:figure "swim-card-stand" ; f:source <https://en.wikipedia.org/wiki/Front_crawl> .
