@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: hver opgave er skrevet om til en regel og regnet efter i et særskilt script. Tændstikkerne på figurerne er tegnet ud fra reglen og talt.
 # Teksten siger rækkefølgen med ord, når plus og gange er blandet, for den lærer man først i Regnearternes rækkefølge.
@@ -11,9 +12,12 @@ f:modul-variable a f:Module ;
       f:text "En ven er 3 år ældre end {a:dig}. Hvor gammel er {b:vennen}? Det kommer an på, hvor gammel du er. Er du 5, er vennen 8, og er du 40, er vennen 43. Tallene skifter hele tiden, men reglen er den samme."@da ]
     [ f:figure "var-letter" ;
       f:text "Skriv {a:a} i stedet for din alder. Så er vennen {b:a plus 3}. Nu står hele tabellen på én linje. Den passer i dag, om 10 år og for alle andre med sådan en ven."@da ]
-    # Kilde: https://da.wikipedia.org/wiki/Variabel_(matematik)
     [ f:figure "var-box" ;
-      f:text "Et bogstav, der står for et tal, som kan ændre sig, hedder en variabel. Tænk på en kasse med et navn på. Navnet er det samme, men {a:tallet i kassen} kan skiftes ud."@da ]
+      f:text "Et bogstav, der står for et tal, som kan ændre sig, hedder en variabel. Tænk på en kasse med et navn på. Navnet er det samme, men {a:tallet i kassen} kan skiftes ud."@da ;
+      f:sources (
+        [ f:claim "En variabel er et symbol for en størrelse, der kan variere."@da ;
+          f:title "Variabel (matematik) (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Variabel_(matematik)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "var-same" ;
       f:text "Det samme bogstav er det samme tal hele vejen gennem et stykke. Er {a:a} lig med 5, så er a plus a lig med 10. Du må ikke sætte 5 ind det ene sted og {b:9} det andet. Ellers kunne ingen vide, hvad a plus a er. Skal det være to tal, bruger man to bogstaver."@da ]
     [ f:figure "var-any" ;
@@ -22,22 +26,30 @@ f:modul-variable a f:Module ;
       f:text "Er {a:a} en forkortelse for alder? Nej. Bogstavet er altid et tal. Skriver man æ for æbler, er det antallet af æbler og ikke selve æblerne. Man må vælge det bogstav, man vil."@da ]
     [ f:figure "var-three-n" ;
       f:text "Nu kan du gøre noget nyt med en talfølge. 3, 6, 9, 12. Tal nummer 4 er 3 gange 4, og tal nummer {a:n} er {b:3 gange n}. Så er tal nummer 100 lig med 300. Du skal ikke skrive de første 99."@da ]
-    # Kilde: https://lex.dk/multiplikation
     [ f:figure "var-write" ;
-      f:text "3 gange n skriver man kort: {a:3n}. Gangetegnet er udeladt. Mellem to tal må man ikke udelade det, for 3 gange 5 ville ligne {b:35}. Ved et bogstav kan man ikke tage fejl. Er n lig med 5, er 3n lig med 15."@da ]
+      f:text "3 gange n skriver man kort: {a:3n}. Gangetegnet er udeladt. Mellem to tal må man ikke udelade det, for 3 gange 5 ville ligne {b:35}. Ved et bogstav kan man ikke tage fejl. Er n lig med 5, er 3n lig med 15."@da ;
+      f:sources (
+        [ f:claim "Man må udelade gangetegnet, når det ikke kan misforstås."@da ;
+          f:title "multiplikation (Lex)" ; f:url <https://lex.dk/multiplikation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "var-matches" ;
       f:text "Læg firkanter af tændstikker. {b:Én tændstik} står først, og hver firkant bruger 3 mere. Med n firkanter er det 3 gange n, og så 1 til. For 100 firkanter er det 301. Du fandt reglen ved at se, hvordan figuren er bygget."@da ]
     [ f:figure "var-box" ;
       f:text "Må der stå hvad som helst i kassen? Det bestemmer historien. Er {a:a} et antal børn, kan det ikke være en halv. Er det en temperatur, kan det være under nul. Er det bare et tal, må det være alle tal."@da ]
     [ f:figure "var-counter" ;
       f:text "Er n plus n altid større end n? Det passer for 1, 2 og 3. Men med {a:0} er det 0 plus 0, og det er ikke større. Ét tal, der ikke passer, er nok. Så er reglen ikke sand for alle tal."@da ]
-    # Kilde: https://lex.dk/François_Viète
-    # Kilde: https://da.wikipedia.org/wiki/François_Viète
     [ f:figure "var-letter" ;
-      f:text "Hvem fandt på det? For over 400 år siden fik franskmanden Viète en god idé. Før ham brugte matematikere kun bogstaver for tal, de ledte efter. Han brugte dem også for tal, man kender. Så kunne {b:én linje} vise, hvordan man løser mange opgaver på én gang."@da ]
-    # Kilde: https://da.wikipedia.org/wiki/Ubekendt
+      f:text "Hvem fandt på det? For over 400 år siden fik franskmanden Viète en god idé. Før ham brugte matematikere kun bogstaver for tal, de ledte efter. Han brugte dem også for tal, man kender. Så kunne {b:én linje} vise, hvordan man løser mange opgaver på én gang."@da ;
+      f:sources (
+        [ f:claim "Viète var den første, der brugte bogstaver også for kendte størrelser og ikke kun for ubekendte."@da ;
+          f:title "François Viète (Lex)" ; f:url <https://lex.dk/Fran%C3%A7ois_Vi%C3%A8te> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "var-any" ;
-      f:text "Er et bogstav altid et tal, der ændrer sig? Nej, nogle gange gemmer det ét bestemt tal, som du skal finde. Så kalder man det en ubekendt. Her står {a:a} og {b:b} for alle tal på én gang. Se efter, hvad bogstavet bliver brugt til."@da ]
+      f:text "Er et bogstav altid et tal, der ændrer sig? Nej, nogle gange gemmer det ét bestemt tal, som du skal finde. Så kalder man det en ubekendt. Her står {a:a} og {b:b} for alle tal på én gang. Se efter, hvad bogstavet bliver brugt til."@da ;
+      f:sources (
+        [ f:claim "En ubekendt er et tal, man ikke kender fra begyndelsen, tit skrevet som et bogstav i en ligning."@da ;
+          f:title "Ubekendt (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Ubekendt> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:variable-ven

@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: hver følge er bygget ud fra sin regel i et særskilt script, som regner alle led ud.
 
@@ -6,10 +7,14 @@ f:modul-talfoelger a f:Module ;
   f:teaches f:talfoelger ;
   f:question "Hvorfor bliver 1, 2, 4, 8 så hurtigt kæmpestort?"@da ;
   f:steps (
-    # Kilde: https://lex.dk/talfølge
-    # Kilde: https://da.wikipedia.org/wiki/Talfølge
     [ f:figure "seq-rule" ;
-      f:text "En talfølge er tal i en bestemt rækkefølge. Tit er der en regel. Her er 3, 6, 9, 12. Reglen er: {a:læg 3 til}. Så er det næste tal 15."@da ]
+      f:text "En talfølge er tal i en bestemt rækkefølge. Tit er der en regel. Her er 3, 6, 9, 12. Reglen er: {a:læg 3 til}. Så er det næste tal 15."@da ;
+      f:sources (
+        [ f:claim "En talfølge er tal i en bestemt rækkefølge."@da ;
+          f:title "Talfølge (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Talf%C3%B8lge> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Tallene i en talfølge er oftest opstillet efter et system eller en formel."@da ;
+          f:title "talfølge (Lex)" ; f:url <https://lex.dk/talf%C3%B8lge> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "seq-line" ;
       f:text "Hvordan finder man reglen? Se på {a:springene} mellem tallene. Fra 3 til 6 er der 3. Fra 6 til 9 er der også 3. Er alle spring lige store, har du reglen."@da ]
     [ f:figure "seq-start" ;
@@ -26,17 +31,24 @@ f:modul-talfoelger a f:Module ;
       f:text "Så er der 1, 2, 4, 8. Hvert tal er det forrige plus sig selv. Man siger, at det bliver fordoblet. Se på {a:springene}: 1, 2, 4, 8. Det er den samme følge igen!"@da ]
     [ f:figure "seq-race" ;
       f:text "Læg 10 til hver gang, eller fordobl hver gang. Fordobling er langt bagud i starten. Ved nummer 8 er den foran. Springet på 10 bliver aldrig større. Men når man fordobler, vokser springet sammen med tallet."@da ]
-    # Kilde: https://lex.dk/epidemi
-    # Kilde: https://lex.dk/eksponentiel_vækst
     [ f:figure "seq-double" ;
-      f:text "Begynder du med 1, bliver fordobling altid størst til sidst, uanset hvor meget den anden lægger til. Du skal kun fordoble 20 gange, så er du over 1 million. En sygdom kan vokse på den måde i starten, når hver syg smitter to nye."@da ]
+      f:text "Begynder du med 1, bliver fordobling altid størst til sidst, uanset hvor meget den anden lægger til. Du skal kun fordoble 20 gange, så er du over 1 million. En sygdom kan vokse på den måde i starten, når hver syg smitter to nye."@da ;
+      f:sources (
+        [ f:claim "I starten af en epidemi vokser antallet af smittede typisk eksponentielt."@da ;
+          f:title "epidemi (Lex)" ; f:url <https://lex.dk/epidemi> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Ved eksponentiel vækst bliver størrelsen fordoblet, hver gang der er gået et bestemt tidsrum."@da ;
+          f:title "eksponentiel vækst (Lex)" ; f:url <https://lex.dk/eksponentiel_v%C3%A6kst> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "seq-double" ;
       f:text "Læg 1, 2, 4 og 8 sammen. Det er 15, altså 1 mindre end 16. Er det et tilfælde? Lån 1 mere, og se."@da ]
     [ f:figure "seq-double" ;
       f:text "Den lånte 1 og den første 1 bliver til 2. 2 og 2 bliver til 4, 4 og 4 til 8, og 8 og 8 til 16. Giv den lånte tilbage, så er der 15. Begynder du med 1, er alle tallene før tilsammen altid 1 mindre end det næste."@da ]
-    # Kilde: https://da.wikipedia.org/wiki/Fibonacci-tal
     [ f:figure "seq-sum-two" ;
-      f:text "En regel kan bruge mere end ét tal. Her er det næste tal {b:de to sidste} lagt sammen: 1, 1, 2, 3, 5, 8, 13. Så skal du kende to tal for at komme i gang."@da ]
+      f:text "En regel kan bruge mere end ét tal. Her er det næste tal {b:de to sidste} lagt sammen: 1, 1, 2, 3, 5, 8, 13. Så skal du kende to tal for at komme i gang."@da ;
+      f:sources (
+        [ f:claim "I følgen 1, 1, 2, 3, 5, 8 er hvert tal summen af de to foregående."@da ;
+          f:title "Fibonacci-tal (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Fibonacci-tal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "seq-two-rules" ;
       f:text "Er der kun én regel til hver følge? Nej. 1, 2, 3 kan fortsætte med {a:4}. Den kan også fortsætte med {b:5}, hvis man lægger de to sidste sammen."@da ]
     [ f:figure "seq-two-rules" ;

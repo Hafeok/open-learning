@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: hvert udtryk er regnet ud for alle hele tal fra 1 til 50, både før og efter at det blev samlet, i et særskilt script. De to er ens hver gang.
 
@@ -10,9 +11,12 @@ f:modul-udtryk a f:Module ;
       f:text "Her er {a:2 poser} og {a:3 poser}. Der er lige meget i alle poser, men du ved ikke hvor meget. Det tal kalder vi a. Alligevel ved du, at der er {a:5 poser} i alt. 2a plus 3a er 5a."@da ]
     [ f:figure "expr-long" ;
       f:text "Hvorfor passer det? 2a er kort for {a:a plus a}. 3a er kort for {a:a plus a plus a}. Tæl dem: der er fem i alt. Det gælder, uanset hvilket tal a er."@da ]
-    # Kilde: https://lex.dk/polynomium
     [ f:figure "expr-terms" ;
-      f:text "Et regnestykke med bogstaver hedder et udtryk. Det er delt i bidder af plus og minus. Hver bid hedder et led, og tegnet foran hører med. Her er der 3 led: {a:5a}, {b:plus 2b} og minus 7."@da ]
+      f:text "Et regnestykke med bogstaver hedder et udtryk. Det er delt i bidder af plus og minus. Hver bid hedder et led, og tegnet foran hører med. Her er der 3 led: {a:5a}, {b:plus 2b} og minus 7."@da ;
+      f:sources (
+        [ f:claim "Et udtryk kan være en sum af flere led."@da ;
+          f:title "polynomium (Lex)" ; f:url <https://lex.dk/polynomium> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "expr-mixed" ;
       f:text "Hvad er {a:2a} plus {b:3b}? Der er to slags poser, og der kan være forskelligt antal i dem. Du kan ikke sige, at det er fem af noget. Så lader du det stå. Kun led af samme slags kan samles."@da ]
     [ f:figure "expr-mixed" ;
