@@ -3,6 +3,7 @@
 # Emnet kræver også Måle temperatur, for det bruger grader.
 #
 # Kontrol af facit:
+# - Gravide skal have kød stegt igennem på grund af toxoplasma: https://www.sundhed.dk (kun set som søgeresultat)
 # - Hakket kød skal nå 75 grader i midten. Lavere går også, hvis det holdes længe nok, fx 65 grader i 11 minutter:
 #   https://www.teknologisk.dk/_/media/82225_15405_produktark-sikker-tilberedning_web.pdf
 # - Højst 5 grader i køleskabet, og råt og færdigt holdes adskilt: https://bornemenuen.kk.dk/sites/default/files/2023-10/K%C3%B8kkenhygiejne%2C%20opdateret%20sept%202023.pdf
@@ -33,7 +34,7 @@ f:modul-koekkenhygiejne a f:Module ;
     [ f:figure "kitchen-protein" ;
       f:text "Du kan se det på et æg. Når hviden bliver varm, filtrer {b:kæderne} sig sammen, og den bliver hvid. Køler du den ned, sidder de stadig fast. Derfor bliver den ikke klar igen i et køkken."@da ]
     [ f:figure "kitchen-protein" ;
-      f:text "75 er ikke et magisk tal. Kæderne falder ikke ud af form på samme tid. Jo {a:varmere} det er, jo hurtigere går det. Ved 75 grader sker det næsten straks. I hakket kød på 65 grader tager det cirka 11 minutter."@da ]
+      f:text "75 er ikke et magisk tal. Jo {a:varmere} det er, jo hurtigere falder kæderne ud af form. Ved 75 grader sker det næsten straks. Ved 65 skal selve midten holde varmen i cirka 11 minutter. Det er svært at styre på en pande, så gå efter 75."@da ]
     [ f:figure "kitchen-zone" ;
       f:text "Mange bakterier, der gør folk syge, vokser bedst ved cirka 37 grader. De er vant til at leve i varme kroppe. {b:Mellem cirka 5 og 60 grader} kan de vokse, men langsomt nær enderne. Længere oppe begynder de at dø. {a:Over 75} går det hurtigt."@da ]
     [ f:figure "kitchen-zone" ;
@@ -67,11 +68,15 @@ f:modul-koekkenhygiejne a f:Module ;
     [ f:figure "kitchen-dry" ;
       f:text "Før køleskabet brugte man andre tricks. Bakterier skal have vand. Vand kan sive gennem {b:bakteriens} yderside, men det kan saltet næsten ikke. Vandet siver derhen, hvor der er mest salt eller sukker. Så løber det ud, og bakterien går i stå."@da ]
     [ f:figure "kitchen-dry" ;
-      f:text "Tørring fjerner næsten alt {b:vandet}. Derfor kan knækbrød, tørre ris og honning stå i skabet længe. Men sporer kan overleve i honning. I en babys tarm kan de vågne og lave gift. Derfor må børn under 1 år ikke få honning."@da ]
+      f:text "Tørring fjerner næsten alt {b:vandet}. Derfor kan knækbrød og tørre ris stå i skabet længe. Honning er våd, men fuld af sukker. Sukkeret holder så godt fast på vandet, at bakterier ikke kan bruge det."@da ]
+    [ f:figure "kitchen-dry" ;
+      f:text "Men sporer kan overleve i honning. I en babys tarm kan de vågne og lave gift. Derfor må børn under 1 år ikke få honning."@da ]
     [ f:figure "kitchen-dose" ;
       f:text "Ikke alle bliver syge af det samme. Kroppen har et forsvar mod {b:bakterier}. Hos små børn er det ikke færdigt, og hos gamle er det svagere. Hos gravide kan listeria smitte barnet i maven. Man kan ikke se, hvor mange der er, så følg reglerne hver gang."@da ]
+    [ f:figure "kitchen-dose" ;
+      f:text "Er den røde bøf så i orden for alle? Nej, gravide skal have kødet stegt helt igennem. Inde i kød kan der en sjælden gang sidde en parasit. Det er noget levende, der bor i et dyr og lever af det. Den kan skade barnet i maven."@da ]
     [ f:figure "kitchen-swab" ;
-      f:text "Hvordan ved man, hvor bakterierne er? Man gnider en vatpind på et bræt og stryger den ud i en skål med føde. Skålen står lunt et døgn eller to. Hver levende bakterie bliver til {b:en lille plet}, man kan se. Så tæller man pletterne."@da ]
+      f:text "Hvordan ved man, hvor bakterierne er? Man gnider en vatpind på et bræt og stryger den ud i en skål med føde. Skålen står lunt et døgn eller to. Hver bakterie, der kan gro dér, bliver til {b:en lille plet}, man kan se. Så tæller man pletterne."@da ]
   ) ;
   f:tasks (
     f:koekkenhygiejne-maa-den-vaere-roed
@@ -89,16 +94,16 @@ f:modul-koekkenhygiejne a f:Module ;
   ) .
 
 f:koekkenhygiejne-maa-den-vaere-roed a f:SortTask ; f:exercises f:koekkenhygiejne ;
-  f:prompt "Her er frikadeller, en hakkebøf, en hel oksebøf, en hel oksesteg og kylling. Hvad må gerne være rødt indeni?"@da ;
+  f:prompt "Her er frikadeller, en hakkebøf, en hel oksebøf, en hel oksesteg og kylling. Hvad må gerne være rødt indeni, når man ikke er gravid?"@da ;
   f:groups (
     [ f:label "Må være rød"@da ; f:cards ( f:koekken-boef f:koekken-steg ) ]
     [ f:label "Skal steges igennem"@da ; f:cards ( f:koekken-frikadelle f:koekken-hakke f:koekken-kylling ) ]
   ) ;
   f:hint "Hvor sidder bakterierne, før kødet kommer på panden?"@da ;
-  f:because "På hele stykker oksekød sidder bakterierne udenpå. I hakket kød er de blandet ind. Kylling skal altid steges igennem."@da .
+  f:because "På hele stykker oksekød sidder bakterierne udenpå. I hakket kød er de blandet ind. Kylling skal altid steges igennem. Reglen om rødt kød gælder okse."@da .
 
 f:koekkenhygiejne-hakkeboeffen a f:LineTask ; f:exercises f:koekkenhygiejne ;
-  f:prompt "Hvor varm skal hakkebøffen være i midten, så bakterierne dør næsten med det samme? Sæt det på tallinjen."@da ;
+  f:prompt "Hvor varm skal hakkebøffen mindst være i midten, så bakterierne dør næsten med det samme? Sæt det på tallinjen."@da ;
   f:answer 75 ; f:from 0 ; f:to 100 ; f:step 5 ; f:marks ( 0 50 100 ) ;
   f:hint "Det er mere end halvvejs op til kogende vand. Kig på trinnet med panden."@da ;
   f:because "Ved 75 grader dør bakterierne næsten med det samme, også inde i midten."@da .
@@ -122,8 +127,8 @@ f:koekkenhygiejne-termometrene a f:SortTask ; f:exercises f:koekkenhygiejne ;
 f:koekkenhygiejne-kun-et-braet a f:OrderTask ; f:exercises f:koekkenhygiejne ;
   f:prompt "Du skal lave salat og rå kylling. Du har kun ét bræt og én kniv. Læg arbejdet i den sikreste rækkefølge."@da ;
   f:order ( "skær salaten"@da "sæt salaten væk"@da "skær kyllingen"@da "vask bræt, kniv og hænder"@da ) ;
-  f:hint "Hvad bliver ikke varmet op, før det bliver spist?"@da ;
-  f:because "Salaten bliver ikke stegt, så den skal være væk, før kyllingen kommer frem. Vask, før hænderne rører noget nyt."@da .
+  f:hint "Du kunne vaske imellem. Men hvad nu, hvis vasken ikke fik det hele med?"@da ;
+  f:because "Salaten bliver ikke stegt, så den skal være væk, før kyllingen kommer frem. En vask kan glemme et sted. Er salaten skåret først, gør det ingen skade."@da .
 
 f:koekkenhygiejne-hvad-er-smittet a f:SortTask ; f:exercises f:koekkenhygiejne ;
   f:prompt "Du skærer rå kylling. Så tager du saltbøssen og drysser. Bagefter åbner du for vandet for at vaske hænder. Her er en gaffel i skuffen, kniven, salat i køleskabet, saltbøssen og vandhanen. Hvor kan der nu være bakterier fra kyllingen?"@da ;
@@ -162,7 +167,7 @@ f:koekkenhygiejne-store-gryde a f:OrderTask ; f:exercises f:koekkenhygiejne ;
   f:because "Giften bliver der, selv om risene bliver varmet igen om aftenen. Derfor skal ris hurtigt i køleskabet."@da .
 
 f:koekkenhygiejne-sikker-mad a f:SortTask ; f:exercises f:koekkenhygiejne ;
-  f:prompt "Her er brunet oksesteg, hakkebøf med rød midte, ris kogt igen, suppe på 40 grader og suppe på 80 grader. Risene stod på bordet hele dagen. Suppen er fra i går og kom hurtigt på køl. Hvad er sikkert at spise?"@da ;
+  f:prompt "Her er hakkebøf med rød midte, hel brunet oksesteg, ris kogt igen, suppe på 40 grader og suppe på 80 grader. Risene stod på bordet hele dagen. Suppen er fra i går og kom hurtigt på køl. Hvad er sikkert at spise?"@da ;
   f:groups (
     [ f:label "Sikkert"@da ; f:cards ( f:koekken-steg-brun f:koekken-suppe-varm ) ]
     [ f:label "Ikke sikkert"@da ; f:cards ( f:koekken-burger f:koekken-suppe-lun f:koekken-ris-igen ) ]
@@ -192,7 +197,7 @@ f:koekken-salt a f:Card ; f:label "saltbøssen"@da ; f:figure "food-card-saltbox
 f:koekken-gaffel a f:Card ; f:label "en gaffel i skuffen"@da ; f:figure "food-card-fork" ; f:source <https://en.wikipedia.org/wiki/Cross-contamination> .
 f:koekken-salat a f:Card ; f:label "salat i køleskabet"@da ; f:figure "food-card-salad" ; f:source <https://en.wikipedia.org/wiki/Cross-contamination> .
 f:koekken-burger a f:Card ; f:label "hakkebøf med rød midte"@da ; f:figure "food-card-mince" ; f:source <https://en.wikipedia.org/wiki/Ground_beef> .
-f:koekken-steg-brun a f:Card ; f:label "brunet oksesteg"@da ; f:figure "food-card-roast" ; f:source <https://en.wikipedia.org/wiki/Roast_beef> .
+f:koekken-steg-brun a f:Card ; f:label "hel brunet oksesteg"@da ; f:figure "food-card-roast" ; f:source <https://en.wikipedia.org/wiki/Roast_beef> .
 f:koekken-suppe-varm a f:Card ; f:label "suppe på 80 grader"@da ; f:figure "food-card-soup" ; f:source <https://en.wikipedia.org/wiki/Leftovers> .
 f:koekken-suppe-lun a f:Card ; f:label "suppe på 40 grader"@da ; f:figure "food-card-soup" ; f:source <https://en.wikipedia.org/wiki/Leftovers> .
 f:koekken-ris-igen a f:Card ; f:label "ris kogt igen"@da ; f:figure "food-card-rice" ; f:source <https://en.wikipedia.org/wiki/Bacillus_cereus> .
