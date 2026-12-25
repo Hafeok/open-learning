@@ -1,0 +1,183 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: vinklerne på kortene er tegnet ud fra deres gradtal, og et script har delt dem i spids, ret og stump.
+# Vinklen mellem urets visere er regnet ud af klokkeslættet. Den lille viser flytter sig 30 grader i timen. Trekanternes største vinkel er regnet ud af hjørnerne.
+# At en omgang er 360 grader, og hvorfor, står i Omdrejning, som emnet kræver.
+
+f:modul-vinkler a f:Module ;
+  f:teaches f:vinkler ;
+  f:question "Bliver en vinkel større, når dens ben bliver længere?"@da ;
+  f:steps (
+    [ f:figure "angle-parts" ;
+      f:text "Tegn to lige streger fra det samme punkt. {a:Åbningen} mellem dem er en vinkel. Stregerne hedder vinkelben, og punktet hedder {b:toppunktet}. I hvert hjørne af en mangekant er der en vinkel."@da ;
+      f:sources (
+        [ f:claim "En vinkel har to vinkelben, der mødes i et toppunkt."@da ; f:title "vinkel" ; f:url <https://lex.dk/vinkel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "angle-turn" ;
+      f:text "Tænk på det ene ben som en viser. Hvor meget skal den dreje for at ramme det andet ben? {a:Det}, den skal dreje, er vinklen. En vinkel er altså ikke en længde. Den er et stykke af en omgang."@da ]
+    [ f:figure "angle-long-legs" ;
+      f:text "Bliver vinklen så større, når benene bliver længere? Nej. {a:De to vinkler} her er lige store. Den ene har bare længere ben. Man skal dreje lige meget, uanset om viseren er kort eller lang."@da ]
+    [ f:figure "angle-right" ;
+      f:text "En kvart omgang har sit eget navn: {a:en ret vinkel}. Du finder den i hjørnet på et ark papir, en dør og et vindue. På tegninger viser man den med en lille firkant."@da ]
+    [ f:figure "angle-fold" ;
+      f:text "Har du ikke noget hjørne at måle med? Fold et iturevet stykke papir. {b:Folden} er lige, altså en halv omgang. Fold så folden midt over, så kanten ligger oven på sig selv. Halvdelen af en halv omgang er {a:en kvart omgang}."@da ]
+    [ f:figure "angle-kinds" ;
+      f:text "Alle andre vinkler sammenligner man med den rette. Er vinklen mindre, hedder den {a:spids}. Er den større, hedder den {b:stump}. Tænk på en blyant: er den spids, er vinklen lille."@da ;
+      f:sources (
+        [ f:claim "En spids vinkel er mindre end en ret vinkel, og en stump vinkel er større."@da ; f:title "vinkel" ; f:url <https://lex.dk/vinkel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "angle-straight" ;
+      f:text "Hvor stor kan en stump vinkel blive? Den må ikke nå {a:en halv omgang}. For så ligger de to ben på én lige linje, og hjørnet er væk. Den vinkel hedder en lige vinkel."@da ]
+    [ f:figure "angle-degrees" ;
+      f:text "En hel omgang er 360 grader. Så er en ret vinkel 90 grader, og en halv omgang er 180. {a:En spids vinkel} er under 90. {b:En stump vinkel} ligger mellem 90 og 180."@da ;
+      f:sources (
+        [ f:claim "En hel omgang er 360 grader, og en ret vinkel er 90 grader."@da ; f:title "vinkel" ; f:url <https://lex.dk/vinkel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "angle-hak" ;
+      f:text "Kan en vinkel være mere end en halv omgang? Ja. Hvor en figur har et hak ind, er vinklen indeni {b:større end 180 grader}."@da ]
+    [ f:figure "angle-hak" ;
+      f:text "Der er altid to vinkler mellem to ben, én på hver side. Tilsammen er de en hel omgang. Siger man ikke hvilken, mener man den mindste."@da ]
+    [ f:figure "angle-clock" ;
+      f:text "Urets visere laver vinkler hele dagen. Når klokken er hel, peger den store viser på 12 og den lille på timen. Klokken 1 er vinklen spids. Klokken 3 er den ret, og klokken 5 er den stump. Klokken 6 peger viserne hver sin vej."@da ]
+    [ f:figure "angle-half-three" ;
+      f:text "Er vinklen ret, når klokken er halv fire? {b:Den store viser} står på 6. Fra 3 til 6 er der en kvart omgang. Men {a:den lille viser} er gået halvvejs mod 4, så vinklen er lidt mindre. Den er spids."@da ]
+    [ f:figure "angle-two-right" ;
+      f:text "Kan en trekant have to rette vinkler? Lav en ret vinkel i hver ende af en streg. {a:De to sider} går lige op ved siden af hinanden og mødes aldrig. Er den ene stump, går de endda væk fra hinanden. Derfor er mindst to vinkler i en trekant spidse."@da ]
+    [ f:figure "par-two-perp" ;
+      f:text "Hvordan ved du, at {a:siderne} aldrig mødes? Gør dem lange begge veje, og vend tegningen på hovedet. Den ser ens ud. Mødtes de foroven, så mødtes de altså også forneden. Men to lige linjer kan kun krydse ét sted, så de mødes slet ikke."@da ]
+    [ f:figure "angle-around" ;
+      f:text "Gå rundt om et kvadrat. I hvert hjørne {a:drejer} du en kvart omgang. Når du er tilbage, vender du samme vej som før. Så har du drejet præcis én hel omgang. Derfor passer det med fire rette hjørner."@da ]
+    [ f:figure "angle-pizza" ;
+      f:text "Del en pizza mellem flere, og hvert stykke får en mindre vinkel. {a:4 stykker} giver rette vinkler. {b:8 stykker} giver halvt så store. En større pizza har de samme vinkler, men der er meget mere at spise."@da ]
+    # Regnet: så er toppen knap 4 m ude.
+    [ f:figure "angle-pisa" ;
+      f:text "Små vinkler kan betyde meget. Det skæve tårn i Pisa hælder kun {a:cirka 4 grader}. Det er næsten ingenting på en tegning. Men tårnet er højt, så toppen er flere meter ude til siden. Vinklen er lille, men benene er lange."@da ;
+      f:sources (
+        [ f:claim "Det skæve tårn i Pisa hælder 3,97 grader."@da ; f:title "Det skæve tårn i Pisa" ; f:url <https://da.wikipedia.org/wiki/Det_sk%C3%A6ve_t%C3%A5rn_i_Pisa> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Tårnet i Pisa er 55 meter højt."@da ; f:title "Pisa" ; f:url <https://lex.dk/Pisa> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:vinkler-sorter
+    f:vinkler-bogstaver
+    f:vinkler-klokken
+    f:vinkler-retning
+    f:vinkler-trekanter
+    f:vinkler-grader
+    f:vinkler-l-figur
+    f:vinkler-pizza
+    f:vinkler-ure
+    f:vinkler-fire-streger
+    f:vinkler-robotten
+    f:vinkler-robot-sekskant
+  ) .
+
+f:vinkler-sorter a f:SortTask ; f:exercises f:vinkler ;
+  f:prompt "Er vinklerne spidse, rette eller stumpe?"@da ;
+  f:groups (
+    [ f:label "Spids"@da ; f:cards ( f:vinkel-a f:vinkel-d f:vinkel-g ) ]
+    [ f:label "Ret"@da ; f:cards ( f:vinkel-b f:vinkel-e ) ]
+    [ f:label "Stump"@da ; f:cards ( f:vinkel-c f:vinkel-f ) ]
+  ) ;
+  f:hint "Hold hjørnet af et ark papir op til vinklen. Kan du stadig se noget af åbningen?"@da ;
+  f:because "Det betyder ikke noget, hvordan vinklen vender, eller hvor lange benene er. Kun åbningen tæller."@da .
+
+f:vinkler-bogstaver a f:NumberTask ; f:exercises f:vinkler ;
+  f:figure "angle-task-letters" ;
+  f:prompt "Hvor mange rette vinkler er der i de tre bogstaver tilsammen?"@da ;
+  f:answer 7 ;
+  f:hint "Kig alle de steder, hvor to streger mødes. Er der en ret vinkel på begge sider?"@da ;
+  f:because "T har 2, H har 4, og L har 1. Det er 7."@da .
+
+f:vinkler-klokken a f:OrderTask ; f:exercises f:vinkler ;
+  f:prompt "Se på den mindste vinkel mellem urets visere. Læg klokkeslættene i orden med den mindste vinkel først."@da ;
+  f:order ( "klokken 11"@da "klokken 2"@da "klokken 9"@da "klokken 8"@da "klokken 6"@da ) ;
+  f:hint "Hvor mange timer er der fra den ene viser til den anden? Tæl den korteste vej."@da ;
+  f:because "Der er 1, 2, 3, 4 og 6 timer mellem viserne. Hver time er lige langt på skiven."@da .
+
+f:vinkler-retning a f:NumberTask ; f:exercises f:vinkler ;
+  f:prompt "Du kigger mod døren. Så drejer du 4 rette vinkler, alle til højre. Hvor mange hele omgange har du drejet?"@da ;
+  f:answer 1 ;
+  f:hint "Hvor stor en del af en omgang er en ret vinkel?"@da ;
+  f:because "4 kvarte omgange er 1 hel. Du kigger mod døren igen."@da .
+
+f:vinkler-trekanter a f:SortTask ; f:exercises f:vinkler ;
+  f:prompt "Se på den største vinkel i hver trekant. Er den spids, ret eller stump?"@da ;
+  f:groups (
+    [ f:label "Spids"@da ; f:cards ( f:trekantvinkel-spids f:trekantvinkel-spids2 ) ]
+    [ f:label "Ret"@da ; f:cards ( f:trekantvinkel-ret f:trekantvinkel-ret2 ) ]
+    [ f:label "Stump"@da ; f:cards ( f:trekantvinkel-stump f:trekantvinkel-stump2 ) ]
+  ) ;
+  f:hint "Find det hjørne, der er mest åbent. Prøv med hjørnet af et ark papir dér."@da ;
+  f:because "Hver trekant har mindst to spidse vinkler. Derfor er det kun den største, der kan være ret eller stump."@da .
+
+f:vinkler-grader a f:NumberTask ; f:exercises f:vinkler ;
+  f:prompt "Fra 12 til 1 på uret er der 30 grader. Hvor mange grader er der fra 12 til 4?"@da ;
+  f:answer 120 ;
+  f:hint "Tæl 30 frem for hver time."@da ;
+  f:because "30, 60, 90, 120. Vinklen er stump, for den er over 90."@da .
+
+f:vinkler-l-figur a f:NumberTask ; f:exercises f:vinkler ;
+  f:figure "angle-task-l" ;
+  f:prompt "Hvor mange af hjørnerne har en ret vinkel på indersiden?"@da ;
+  f:answer 5 ;
+  f:hint "Der er 6 hjørner. Er ét af dem anderledes, når du står inde i figuren?"@da ;
+  f:because "5 er rette. I hakket er vinklen indeni tre kvarte omgange."@da .
+
+f:vinkler-pizza a f:NumberTask ; f:exercises f:vinkler ;
+  f:prompt "En pizza er delt i 8 lige store stykker. Hvor mange stykker skal ligge sammen for at lave en ret vinkel?"@da ;
+  f:answer 2 ;
+  f:hint "Hvor mange stykker er der på en halv pizza? Hvor mange er der på en kvart?"@da ;
+  f:because "En ret vinkel er en kvart pizza. En kvart af 8 stykker er 2."@da .
+
+f:vinkler-ure a f:SortTask ; f:exercises f:vinkler ;
+  f:prompt "Se på den mindste vinkel mellem viserne. Er den spids, ret eller stump? Den lille viser flytter sig også mellem tallene."@da ;
+  f:groups (
+    [ f:label "Spids"@da ; f:cards ( f:urvinkel-0330 f:urvinkel-1215 f:urvinkel-0200 ) ]
+    [ f:label "Ret"@da ; f:cards ( f:urvinkel-0900 f:urvinkel-0300 ) ]
+    [ f:label "Stump"@da ; f:cards ( f:urvinkel-0930 f:urvinkel-0615 ) ]
+  ) ;
+  f:hint "Hvor stod den lille viser, da timen begyndte? Gik den tættere på den store viser eller længere væk?"@da ;
+  f:because "Halv ti er den lille viser gået væk fra den store. Så er vinklen over 90 grader. Halv fire er den gået tættere på."@da .
+
+f:vinkler-fire-streger a f:NumberTask ; f:exercises f:vinkler ;
+  f:figure "angle-task-rays" ;
+  f:prompt "Fire streger går ud fra samme punkt. Hvor mange spidse vinkler kan du finde i alt? En vinkel må gerne have en streg indeni."@da ;
+  f:answer 6 ;
+  f:hint "Vælg to streger ad gangen. Hver gang har du en vinkel."@da ;
+  f:because "3 små, 2 med én streg indeni og 1 med to. Alle er under 90 grader."@da .
+
+f:vinkler-robotten a f:NumberTask ; f:exercises f:vinkler ;
+  f:figure "angle-task-robot" ;
+  f:prompt "Robotten kører lige langt hver gang og drejer så 120 grader til venstre. Hvor mange gange skal den dreje, før den vender som i starten?"@da ;
+  f:answer 3 ;
+  f:hint "En hel omgang er 360 grader. Tæl 120 frem, til du er der."@da ;
+  f:because "120, 240, 360. Den er drejet én omgang. Den har kørt en trekant. Drejet er uden for hjørnet, og hjørnet indeni er resten af en halv omgang: 60 grader."@da .
+
+f:vinkler-robot-sekskant a f:NumberTask ; f:exercises f:vinkler ;
+  f:prompt "En robot kører lige langt hver gang og drejer så 60 grader. Den kører, til den er tilbage. Hvor mange sider har figuren, den har kørt?"@da ;
+  f:answer 6 ;
+  f:hint "Den skal stadig dreje 360 grader i alt. Tæl 60 frem."@da ;
+  f:because "60, 120, 180, 240, 300, 360. Der er 6 drej og 6 sider. Små drej giver mange sider."@da .
+
+f:vinkel-a a f:Card ; f:label "vinkel 1"@da ; f:figure "angle-card-a" ; f:source <https://lex.dk/vinkel> .
+f:vinkel-d a f:Card ; f:label "vinkel 4"@da ; f:figure "angle-card-d" ; f:source <https://lex.dk/vinkel> .
+f:vinkel-g a f:Card ; f:label "vinkel 7"@da ; f:figure "angle-card-g" ; f:source <https://lex.dk/vinkel> .
+f:vinkel-b a f:Card ; f:label "vinkel 2"@da ; f:figure "angle-card-b" ; f:source <https://lex.dk/vinkel> .
+f:vinkel-e a f:Card ; f:label "vinkel 5"@da ; f:figure "angle-card-e" ; f:source <https://lex.dk/vinkel> .
+f:vinkel-c a f:Card ; f:label "vinkel 3"@da ; f:figure "angle-card-c" ; f:source <https://lex.dk/vinkel> .
+f:vinkel-f a f:Card ; f:label "vinkel 6"@da ; f:figure "angle-card-f" ; f:source <https://lex.dk/vinkel> .
+f:trekantvinkel-spids a f:Card ; f:label "trekant 3"@da ; f:figure "angle-card-tri-spids" ; f:source <https://lex.dk/trekant> .
+f:trekantvinkel-spids2 a f:Card ; f:label "trekant 6"@da ; f:figure "angle-card-tri-spids2" ; f:source <https://lex.dk/trekant> .
+f:trekantvinkel-ret a f:Card ; f:label "trekant 1"@da ; f:figure "angle-card-tri-ret" ; f:source <https://lex.dk/trekant> .
+f:trekantvinkel-ret2 a f:Card ; f:label "trekant 4"@da ; f:figure "angle-card-tri-ret2" ; f:source <https://lex.dk/trekant> .
+f:trekantvinkel-stump a f:Card ; f:label "trekant 2"@da ; f:figure "angle-card-tri-stump" ; f:source <https://lex.dk/trekant> .
+f:trekantvinkel-stump2 a f:Card ; f:label "trekant 5"@da ; f:figure "angle-card-tri-stump2" ; f:source <https://lex.dk/trekant> .
+f:urvinkel-0330 a f:Card ; f:label "halv fire"@da ; f:figure "angle-clock-0330" ; f:source <https://lex.dk/vinkel> .
+f:urvinkel-1215 a f:Card ; f:label "kvart over 12"@da ; f:figure "angle-clock-1215" ; f:source <https://lex.dk/vinkel> .
+f:urvinkel-0200 a f:Card ; f:label "klokken 2"@da ; f:figure "angle-clock-0200" ; f:source <https://lex.dk/vinkel> .
+f:urvinkel-0900 a f:Card ; f:label "klokken 9"@da ; f:figure "angle-clock-0900" ; f:source <https://lex.dk/vinkel> .
+f:urvinkel-0300 a f:Card ; f:label "klokken 3"@da ; f:figure "angle-clock-0300" ; f:source <https://lex.dk/vinkel> .
+f:urvinkel-0930 a f:Card ; f:label "halv ti"@da ; f:figure "angle-clock-0930" ; f:source <https://lex.dk/vinkel> .
+f:urvinkel-0615 a f:Card ; f:label "kvart over 6"@da ; f:figure "angle-clock-0615" ; f:source <https://lex.dk/vinkel> .

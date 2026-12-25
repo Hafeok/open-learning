@@ -1,8 +1,8 @@
 # Matematik til og med 9. klasse
 
-179 koncepter og 339 afhængigheder. Kilden er `matematik.ttl`. Denne fil er et kort over den.
+181 koncepter og 348 afhængigheder. Kilden er `matematik.ttl`. Denne fil er et kort over den.
 
-Tal og figurer herunder dækker de 122 koncepter fra skolens mål. De 57 koncepter uden for dem står i [Ud over skolens mål](#ud-over-skolens-mål).
+Tal og figurer herunder dækker de 122 koncepter fra skolens mål. De 59 koncepter uden for dem står i [Ud over skolens mål](#ud-over-skolens-mål).
 
 ## Helheden
 
@@ -372,13 +372,16 @@ flowchart BT
   n_forhold(["Forhold"]):::ext
   n_kvadratrod(["Kvadratrod"]):::ext
   n_laengde(["Måle længde"]):::ext
+  n_omdrejning(["Omdrejning"]):::ext
   n_ligninger(["Ligninger"]):::ext
   n_negative_tal(["Negative tal"]):::ext
   n_regne_store_tal(["Plus og minus med store tal"]):::ext
   n_taelle(["Tælle"]):::ext
   n_plane_figurer --> n_rumlige_figurer
   n_taelle --> n_placering
+  n_taelle --> n_plane_figurer
   n_plane_figurer --> n_vinkler
+  n_omdrejning --> n_vinkler
   n_vinkler --> n_maale_vinkler
   n_regne_store_tal --> n_maale_vinkler
   n_vinkler --> n_linjer
@@ -421,11 +424,11 @@ flowchart BT
 
 | Trin | Koncept | Jeg kan … | Kræver | Kl. |
 |---|---|---|---|---|
-| 0 | Plane figurer | genkende figurer på sider og hjørner | - | 3 |
+| 0 | Plane figurer | genkende figurer på sider og hjørner | Tælle | 3 |
 | 0 | Rumlige figurer | genkende kasse, kugle og cylinder | Plane figurer | 3 |
 | 0 | Spejling og symmetri | lave et spejlbillede og finde symmetriakser | - | 3 |
 | 0 | Placering i gitter | finde et felt som B3 | Tælle | 3 |
-| 1 | Vinkler | kende spids, ret og stump vinkel | Plane figurer | 6 |
+| 1 | Vinkler | kende spids, ret og stump vinkel | Plane figurer, Omdrejning (fysik) | 6 |
 | 1 | Måle vinkler | måle og tegne vinkler i grader | Vinkler, Plus og minus med store tal | 6 |
 | 1 | Parallelle og vinkelrette linjer | genkende og tegne dem | Vinkler | 6 |
 | 1 | Polygoner | sortere trekanter og firkanter efter egenskaber | Parallelle og vinkelrette linjer, Måle vinkler | 6 |
@@ -728,6 +731,20 @@ flowchart BT
   mt[Måle temperatur] --> te
 ```
 
+To, der sætter former, areal og rumfang sammen:
+
+```mermaid
+flowchart BT
+  ta[Samle former] --> sf([Skæve figurer på tern])
+  ar[Areal med tern] --> sf
+  ln[Parallelle og vinkelrette linjer] --> sf
+  mu[Minus] --> sf
+  dl[Dele] --> sf
+  rk[Rumfang af kasser] --> ds([Dobbelt så stor])
+  ar --> ds
+  po[Potenser] --> ds
+```
+
 | Kobling | Nemmere bliver | Eksempel |
 |---|---|---|
 | Smarte veje i gange | svære gangestykker i hovedet | 7 · 99 = 700 − 7 |
@@ -742,6 +759,8 @@ flowchart BT
 | Hvorfor virker tricket? | at vide, at noget passer for alle tal, uden at prøve dem | Tænk på et tal … nu har du 1 |
 | To termometre | at regne om med det samme i stedet for trin for trin | −40 celsius = −40 fahrenheit |
 | To terninger | at se, hvad der sker oftest, før man kaster | 7 på 6 af 36 måder |
+| Skæve figurer på tern | areal af figurer uden en eneste lige kant | Ramme 25 − hjørner 12 = 13 tern |
+| Dobbelt så stor | at forudsige, hvad der sker, når noget forstørres | 10 gange så lang, 100 gange så stor flade, 1000 gange så tung |
 
 Alle koncepter i matematik, som har et modul, indgår nu i mindst én kobling. Testen `Maths_with_a_module_is_put_together_with_the_rest` fejler, når et nyt modul ikke gør.
 
@@ -762,12 +781,14 @@ Nyt spor: *Logik og strategi*. Nyt trin øverst: *Beviser og uendelighed*. Mange
 | 1 · Regnearter | Fire farver er nok | Broerne i Königsberg |
 | 1 · Regnearter | Mønstre, der dækker gulvet | Polygoner, Flytninger |
 | 1 · Regnearter | Foldning | Spejling og symmetri, Vinkler |
+| 1 · Regnearter | Skæve figurer på tern | Samle former, Areal med tern, Parallelle og vinkelrette linjer, Minus, Dele |
 | 1 · Regnearter | Gemte klodser | Rumlige figurer, Gange |
 | 1 · Regnearter | Tænke flere træk frem | Placering i gitter, Vind hver gang |
 | 1 · Regnearter | Og, eller, ikke | Riddere og løgnere, Tabeller og søjlediagrammer |
 | 1 · Regnearter | Tal på andre måder | Positionssystem, Gange |
 | 2 · Talområder og forhold | Million, milliard, billion | Potenser af ti |
 | 2 · Talområder og forhold | En googol | Potenser af ti |
+| 2 · Talområder og forhold | Dobbelt så stor | Rumfang af kasser, Potenser |
 | 2 · Talområder og forhold | Urets matematik | Dele med rest, Klokken og tid |
 | 2 · Talområder og forhold | Tricks med delelighed | Primtal og faktorer, Positionssystem |
 | 2 · Talområder og forhold | Papiret med kun én side | Foldning |
