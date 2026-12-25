@@ -1,0 +1,316 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: himle, dage og ringe er talt i det script, der tegner figurerne. Rækkefølgerne følger af trinnene.
+# Sortering: et kort hører til den gruppe, som dets kilde eller trin siger. Regnjakken holder også vinden ude, og derfor spørger opgaven om regn, kulde og sol.
+# Himlens blå farve og regnbuen får kun ét trin hver. Hvorfor lys kan deles i farver, hører til et senere emne om lys.
+
+f:modul-vejret-i-dag a f:Module ;
+  f:teaches f:vejret-i-dag ;
+  f:question "Hvorfor kan du fryse på en solskinsdag?"@da ;
+  f:steps (
+    [ f:figure "weather-four" ;
+      f:text "Vejret er det, luften gør udenfor lige nu. Man beskriver det med fire ting. Hvordan ser himlen ud? Falder der noget ned? Hvor meget blæser det? Og hvor varmt er det?"@da ;
+      f:sources (
+        [ f:claim "Vejr er luftens tilstand lige nu, blandt andet vind, nedbør og temperatur."@da ; f:title "Vær, Store norske leksikon" ; f:url <https://snl.no/v%C3%A6r> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-two-places" ;
+      f:text "Vejret hører til et sted og et tidspunkt. Det kan regne hos dig, mens solen skinner i den næste by. Derfor er vejret i dag altid vejret her og nu."@da ]
+    [ f:figure "weather-skies" ;
+      f:text "Se på himlen først. Uden skyer er den klar. Med nogle skyer er den skyet. Når skyerne dækker det hele, er den overskyet."@da ]
+    [ f:figure "weather-above" ;
+      f:text "Solen skinner også, når det er overskyet. Skyerne ligger bare i vejen. Folk i et fly kan have sol, mens du står i gråvejr nedenunder."@da ]
+    [ f:figure "weather-sun-cold" ;
+      f:text "Hvordan kan solen skinne, når det er iskoldt? Solskin og varm luft er ikke det samme. Solen varmer mest det, {a:lyset} rammer: jorden, muren og din jakke. {b:Luften} får så varmen fra jorden, og det tager tid. Om vinteren er solen lav og kun oppe i kort tid. Så når luften ikke at blive varm."@da ;
+      f:sources (
+        [ f:claim "Solen varmer jorden, og jorden varmer det nederste lag luft."@da ; f:title "Diurnal temperature variation, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Diurnal_temperature_variation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-cloud-close" ;
+      f:text "Hvad er en sky lavet af? {b:Bittesmå dråber} vand eller stykker is. Der skal ligge omkring 50 dråber på række, før det fylder en millimeter. De falder, men så langsomt, at lidt luft på vej op kan holde dem oppe. Det er ligesom støv i en solstråle."@da ;
+      f:sources (
+        [ f:claim "Skyer er små vanddråber og iskrystaller på cirka 2/100 millimeter. De falder ikke til jorden, fordi luften bremser dem."@da ; f:title "Skyer, Lex" ; f:url <https://lex.dk/skyer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-breath" ;
+      f:text "Hvor kommer dråberne fra? Der er altid vand i luften, som du ikke kan se. Når luften bliver kold, samler noget af det sig til dråber. Du kan selv gøre det: {b:Ånd ud} på en kold dag."@da ;
+      f:sources (
+        [ f:claim "Skyer dannes, når luft bliver kølet af, så vanddampen bliver til dråber."@da ; f:title "Skyer, Lex" ; f:url <https://lex.dk/skyer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-rise" ;
+      f:text "Hvor kommer vandet i luften fra? Havet, jorden og våde ting tørrer hele tiden, og så er {b:vandet} i luften. Varm {a:luft} stiger op. Højt oppe trykker der mindre luft på den, så den breder sig ud og bliver kold. Kold luft kan ikke have så meget usynligt vand i sig. Resten bliver til dråber."@da ;
+      f:sources (
+        [ f:claim "Fugtig luft stiger, udvider sig, fordi trykket er lavere, og bliver kølet af, så der kommer skyer."@da ; f:title "Sky, Store norske leksikon" ; f:url <https://snl.no/sky> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Vand fordamper fra hav og jord."@da ; f:title "Fordampning, Lex" ; f:url <https://lex.dk/fordampning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-rise" ;
+      f:text "Er det ikke varmere højt oppe, tættere på solen? Nej. Solen er så langt væk, at et par kilometer er ingenting. Luften bliver varmet nedefra af jorden. Derfor er der frost i toppen af de høje skyer, selv om sommeren. Hvorfor {a:luft} bliver kold af at brede sig ud, fortæller Lufttryk og fronter."@da ]
+    [ f:figure "weather-fog" ;
+      f:text "Tåge er en sky, der ligger på jorden. Går du ind i den, kan du mærke, at dit hår bliver fugtigt. Dråberne spærrer for lyset, så du ikke kan se langt."@da ;
+      f:sources (
+        [ f:claim "Tåge er en sky, der ligger på jorden."@da ; f:title "Sky (meteorologi), Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Sky_(meteorologi)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-dark" ;
+      f:text "Skyer er hvide, fordi dråberne kaster {a:sollyset} tilbage til alle sider. Hvorfor er nogle så mørke? De er tykke. Kun lidt lys når helt ned til bunden, og det er bunden, du ser."@da ;
+      f:sources (
+        [ f:claim "Skydråber spreder alle farver lige meget, og derfor er skyer hvide. Undersiden får mindre lys og er ofte mørkere."@da ; f:title "Sky, Store norske leksikon" ; f:url <https://snl.no/sky> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-drop-grows" ;
+      f:text "Hvordan bliver en sky til regn? {b:Dråberne} støder sammen og vokser. Eller iskrystaller vokser og smelter på vejen ned. Til sidst er dråben så tung, at luften ikke længere kan bremse den nok."@da ;
+      f:sources (
+        [ f:claim "Dråber og krystaller kan vokse sig 10 eller 100 gange større inde i skyen og bliver så til nedbør."@da ; f:title "Skyer, Lex" ; f:url <https://lex.dk/skyer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-forms" ;
+      f:text "Alt vand, der falder ned fra skyerne, hedder nedbør. Regn er dråber. Sne er iskrystaller, der hænger sammen. Slud er sne, som er halvt smeltet. Hagl er kugler af is."@da ;
+      f:sources (
+        [ f:claim "Nedbør falder blandt andet som regn, sne og hagl."@da ; f:title "Nedbør, Lex" ; f:url <https://lex.dk/nedb%C3%B8r> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Slud er en slags nedbør, der ligger mellem sne og regn."@da ; f:title "Byge, Lex" ; f:url <https://lex.dk/byge> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-melt" ;
+      f:text "Hvorfor sner det ikke om sommeren? I toppen af de høje skyer er der sne hele året. Men på vejen ned falder fnuggene gennem {a:varm luft} og smelter. Mange regndråber har altså været sne."@da ;
+      f:sources (
+        [ f:claim "Sne dannes i toppen af skyerne, hvor der er frost."@da ; f:title "Sne, Lex" ; f:url <https://lex.dk/sne> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Luftens temperatur afgør, om nedbøren falder som sne eller regn."@da ; f:title "Vær, Store norske leksikon" ; f:url <https://snl.no/v%C3%A6r> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-hail-path" ;
+      f:text "Men hagl kan falde om sommeren. I en høj sky blæser {a:luften} hårdt opad og holder {b:iskuglen} oppe. Iskolde dråber rammer den og fryser fast. Når den er for tung, falder den så hurtigt, at den ikke når at smelte helt."@da ;
+      f:sources (
+        [ f:claim "Hagl vokser i skyens kraftige opvind og falder, når de er for tunge."@da ; f:title "Hail, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Hail> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-hail-rings" ;
+      f:text "Skærer du et stort hagl over, kan du se lagene. De ligger som ringe i et løg. Nogle er klare. Andre er hvide, for dér frøs vandet så hurtigt, at luften blev fanget som bobler."@da ;
+      f:sources (
+        [ f:claim "Hagl kan have skiftende lag af klar og mælket is."@da ; f:title "Hail, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Hail> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Når vandet fryser hurtigt, bliver små luftbobler fanget, og isen bliver uklar."@da ; f:title "Hail, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Hail> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-hail-rings" ;
+      f:text "Hvorfor er der flere lag? I mange bøger står, at hver ring er en tur op og ned i skyen. Nu mener mange forskere, at én tur er nok. Kuglen går gennem steder med meget vand og steder med lidt. En forklaring kan blive skiftet ud, når nogen ser bedre efter."@da ;
+      f:sources (
+        [ f:claim "Lex beskriver hagl, der går op og ned som en yoyo."@da ; f:title "Nedbør, Lex" ; f:url <https://lex.dk/nedb%C3%B8r> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Én tur gennem skyen er nok til at forklare lagene."@da ; f:title "Hail, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Hail> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-shower" ;
+      f:text "Regnen kan komme på to måder. En byge kommer fra én høj sky. Den er tit forbi på mindre end en halv time. Dækker et stort skylag hele himlen, kan det regne i mange timer."@da ;
+      f:sources (
+        [ f:claim "Byger varer som regel fra få minutter til en halv time."@da ; f:title "Byge, Lex" ; f:url <https://lex.dk/byge> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-wind-signs" ;
+      f:text "Vind er luft, der flytter sig. Du kan ikke se den, men du kan se, hvad den gør. Når det er stille, hænger flaget. Så begynder bladene at røre sig, så grenene, og til sidst svajer hele træet. Hvad der sætter luften i gang, handler Hvorfor det blæser om."@da ]
+    [ f:figure "weather-warm-layer" ;
+      f:text "Hvorfor føles vind kold? Din krop varmer {a:et tyndt lag luft} lige uden på huden. {b:Vinden} bærer det varme lag væk, og kroppen må varme ny luft op. Er luften varmere end din hud, er det omvendt. Så varmer vinden dig, ligesom en hårtørrer."@da ;
+      f:sources (
+        [ f:claim "Kroppen har et lag af varm luft omkring sig, og vinden bærer det væk."@da ; f:title "Wind chill, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Wind_chill> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-wool-air" ;
+      f:text "Tøj laver ikke varme. Det gør du selv. Tøjet holder på {a:luft}, og stillestående luft lader kun lidt varme slippe væk. Uld er god, fordi trådene er krøllede og har mange små lommer med luft."@da ;
+      f:sources (
+        [ f:claim "Uld er kruset og holder derfor på meget luft."@da ; f:title "Uld, Lex" ; f:url <https://lex.dk/uld> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Et lag af stillestående luft mellem fibrene holder på varmen."@da ; f:title "Clothing insulation, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Clothing_insulation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-layers" ;
+      f:text "Derfor er flere lag gode i kulden. Inderst er et tyndt lag, der flytter sveden væk fra huden. {a:I midten} er det tykke lag med luft. {b:Yderst} er et tæt lag, der holder vind og regn ude."@da ;
+      f:sources (
+        [ f:claim "Tøj i lag har et inderlag, et varmt mellemlag og en skal."@da ; f:title "Layered clothing, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Layered_clothing> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-wet-clothes" ;
+      f:text "Hvorfor fryser du i vådt tøj? {b:Vand} har taget luftens plads mellem trådene, og vand fører varme bedre end luft. Vandet bruger også varme, når det tørrer. Prøv selv: Gør den ene hånd våd, og pust på begge. Hvilken bliver koldest?"@da ;
+      f:sources (
+        [ f:claim "I fugtigt tøj tager vand luftens plads, og varmen slipper lettere væk."@da ; f:title "Clothing insulation, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Clothing_insulation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-uv" ;
+      f:text "Solen sender også lys, som du hverken kan se eller mærke. Det hedder UV-lys, og det kan skade huden. Det er stærkest midt på dagen, for så står solen højt. Lyset går dér gennem mindre luft. Noget af det går også gennem skyer. En hat, tøj og {b:skygge} stopper lyset, før det når huden."@da ;
+      f:sources (
+        [ f:claim "En stor del af UV-strålingen kan gå gennem skyer."@da ; f:title "Sunburn, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Sunburn> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Solskoldning er en skade i huden fra solens ultraviolette stråler."@da ; f:title "Solskoldning, Lex" ; f:url <https://lex.dk/solskoldning> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Tøj, hat og skygge beskytter. UV-strålingen er stærkest mellem klokken 11 og 15."@da ; f:title "Solbeskyttelse, Lex" ; f:url <https://lex.dk/solbeskyttelse> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-questions" ;
+      f:text "Nu kan du vælge tøj med fire spørgsmål. Hvor varmt er det? Er det vådt, eller bliver det vådt? Hvor meget blæser det? Og er solen stærk? Et termometer alene er ikke nok. Det laver ikke selv varme, så vinden har ikke noget varmt lag at blæse væk."@da ;
+      f:sources (
+        [ f:claim "Vinden gør ikke luften koldere, men den køler det, der er varmere end luften."@da ; f:title "Wind chill, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Wind_chill> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-two-people" ;
+      f:text "To mennesker kan have helt forskelligt tøj på i det samme vejr. Den, der løber, laver meget varme. Den, der står stille, laver kun lidt. Begge kan have valgt rigtigt."@da ]
+    [ f:figure "weather-day" ;
+      f:text "Vejret skifter. Skyer driver af sted med vinden, og nye bliver til. Så det tøj, der passer om morgenen, kan være forkert til middag. Med flere tynde lag kan du tage et af."@da ]
+    [ f:figure "weather-west" ;
+      f:text "I Danmark kommer vejret oftest fra vest, over havet. Så ser du mørke skyer mod vest, er de tit på vej mod dig. Men ikke altid, for vinden kan komme fra alle sider. Hvorfor det mest er vest, fortæller Lufttryk og fronter."@da ;
+      f:sources (
+        [ f:claim "Danmark ligger i et bælte, hvor vinden og vejret mest kommer fra vest."@da ; f:title "Vind, Lex" ; f:url <https://lex.dk/vind> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-forecast" ;
+      f:text "Hvordan kan nogen vide, hvordan vejret bliver? Satellitter, radarer og målere sender tal til store computere. De regner ud, hvordan luften vil flytte sig. Et par dage frem passer det godt. Men ingen kan måle luften alle steder, og en lille fejl vokser for hver dag."@da ;
+      f:sources (
+        [ f:claim "Meteorologer bruger vejrrapporter, satellitter, radar og computere."@da ; f:title "Vejrudsigt, Lex" ; f:url <https://lex.dk/vejrudsigt> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Udsigter for 1 til 3 døgn er rimeligt sikre, derefter mindre."@da ; f:title "Vær, Store norske leksikon" ; f:url <https://snl.no/v%C3%A6r> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-blue" ;
+      f:text "Hvorfor er den klare himmel blå? {a:Sollys} er en blanding af mange farver. Luften spreder {b:det blå lys} mest, så det kommer til dig fra hele himlen. Skyens dråber er meget større end luftens små dele og spreder alle farver ens. Derfor er skyen hvid. Hvorfor luften netop vælger det blå, kræver svær matematik."@da ;
+      f:sources (
+        [ f:claim "Luften spreder det blå lys mest. Derfor er himlen blå, og derfor er den lave sol rød."@da ; f:title "Rayleigh-spredning, Lex" ; f:url <https://lex.dk/Rayleigh-spredning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weather-red" ;
+      f:text "Hvorfor er solen rød om aftenen? Når {a:den} står lavt, går lyset gennem meget mere {b:luft}, før det når dig. Undervejs er det blå blevet spredt væk til siderne. Tilbage er mest det røde og det gule."@da ;
+      f:sources (
+        [ f:claim "Den lave sol er rød, fordi det blå lys er spredt væk."@da ; f:title "Rayleigh-spredning, Lex" ; f:url <https://lex.dk/Rayleigh-spredning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "colour-rainbow-drop" ;
+      f:text "Regn og sol på én gang giver en regnbue. Sollyset går ind i dråberne, bliver kastet tilbage og delt i farver. Vend ryggen til solen, og find din egen skygge. Regnbuen ligger som en ring rundt om den retning. Hvorfor farverne skilles ad, handler Farver i lyset om."@da ;
+      f:sources (
+        [ f:claim "En regnbue opstår, når sollys bliver brudt og kastet tilbage i vanddråber og delt i farver."@da ; f:title "Regnbue, Lex" ; f:url <https://lex.dk/regnbue> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:vejret-i-dag-nedboer
+    f:vejret-i-dag-himle
+    f:vejret-i-dag-vind
+    f:vejret-i-dag-regn
+    f:vejret-i-dag-toej
+    f:vejret-i-dag-lag
+    f:vejret-i-dag-hagl
+    f:vejret-i-dag-regn-og-blaest
+    f:vejret-i-dag-uldtroeje
+    f:vejret-i-dag-spor
+    f:vejret-i-dag-fryser
+    f:vejret-i-dag-vejret-i-gaar
+    f:vejret-i-dag-valg
+  ) .
+
+f:vejret-i-dag-nedboer a f:SortTask ; f:exercises f:vejret-i-dag ;
+  f:prompt "Hvad er nedbør, og hvad er ikke?"@da ;
+  f:groups (
+    [ f:label "Nedbør"@da ; f:cards ( f:vejret-i-dag-nedboer-hagl f:vejret-i-dag-nedboer-slud f:vejret-i-dag-nedboer-sne f:vejret-i-dag-nedboer-regn ) ]
+    [ f:label "Ikke nedbør"@da ; f:cards ( f:vejret-i-dag-nedboer-taage f:vejret-i-dag-nedboer-vind f:vejret-i-dag-nedboer-sol ) ]
+  ) ;
+  f:hint "Hvad er lavet af vand, der falder ned fra en sky?"@da ;
+  f:because "Regn, slud, sne og hagl er vand, der falder. Tåge er også vand, men den svæver. Derfor er tåge en sky og ikke nedbør."@da .
+
+f:vejret-i-dag-himle a f:NumberTask ; f:exercises f:vejret-i-dag ;
+  f:figure "weather-sky-task" ;
+  f:prompt "Hvor mange af de otte himle er overskyede?"@da ;
+  f:answer 4 ;
+  f:hint "Kig efter dem, hvor der ikke er plads til solen."@da ;
+  f:because "På fire af billederne dækker skyerne det hele. På to skinner solen alene, og på to er der både sol og sky."@da .
+
+f:vejret-i-dag-vind a f:OrderTask ; f:exercises f:vejret-i-dag ;
+  f:prompt "Læg fra mindst vind til mest vind."@da ;
+  f:order ( "Røgen stiger lige op"@da "Bladene rører sig"@da "Små grene rører sig"@da "Store træer svajer"@da "Træer vælter"@da ) ;
+  f:hint "Hvad er lettest at flytte for luften?"@da ;
+  f:because "Lette ting bevæger sig først. Der skal meget mere vind til at flytte en stamme end et blad."@da ;
+  f:sources (
+    [ f:claim "Beauforts skala går fra røg, der stiger lige op, til træer, der bliver rykket op."@da ; f:title "Beauforts vindskala, Lex" ; f:url <https://lex.dk/Beauforts_vindskala> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:vejret-i-dag-regn a f:OrderTask ; f:exercises f:vejret-i-dag ;
+  f:prompt "Sådan bliver en regndråbe til. Læg i rækkefølge."@da ;
+  f:order ( "Luften stiger op"@da "Luften bliver kold"@da "Små dråber bliver til"@da "Dråberne støder sammen"@da "En tung dråbe falder"@da ) ;
+  f:hint "Du kan ikke se vandet i luften, før noget er sket med den."@da ;
+  f:because "Kulden samler vandet til små dråber. De falder så langsomt, at luften holder dem oppe, til de er vokset nok."@da ;
+  f:sources (
+    [ f:claim "Når opstigende luft bliver kølet til dugpunktet, dannes dråber."@da ; f:title "Skyer, Lex" ; f:url <https://lex.dk/skyer> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:vejret-i-dag-toej a f:SortTask ; f:exercises f:vejret-i-dag ;
+  f:prompt "Hvad hjælper tøjet mest imod?"@da ;
+  f:groups (
+    [ f:label "Regn"@da ; f:cards ( f:vejret-i-dag-toej-jakke f:vejret-i-dag-toej-stoevler ) ]
+    [ f:label "Kulde"@da ; f:cards ( f:vejret-i-dag-toej-hue f:vejret-i-dag-toej-troeje f:vejret-i-dag-toej-vante ) ]
+    [ f:label "Stærk sol"@da ; f:cards ( f:vejret-i-dag-toej-solhat f:vejret-i-dag-toej-briller ) ]
+  ) ;
+  f:hint "Er stoffet tæt som en dåse, tykt med luft i, eller giver det skygge?"@da ;
+  f:because "Tæt stof stopper vand. Tykt stof gemmer luft og holder på varmen. En bred skygge og mørke glas stopper lyset."@da .
+
+f:vejret-i-dag-lag a f:OrderTask ; f:exercises f:vejret-i-dag ;
+  f:prompt "Hvad sidder inderst, og hvad sidder yderst? Begynd inderst."@da ;
+  f:order ( "Din hud"@da "Tynd undertrøje"@da "Tyk uldtrøje"@da "Tæt jakke"@da "Vinden"@da ) ;
+  f:hint "Hvad skal være tættest på vinden for at stoppe den?"@da ;
+  f:because "Uldtrøjen gemmer luften, og jakken sørger for, at vinden ikke blæser den ud."@da .
+
+f:vejret-i-dag-hagl a f:NumberTask ; f:exercises f:vejret-i-dag ;
+  f:figure "weather-hail-task" ;
+  f:prompt "Her er et andet hagl skåret over. Midten er den lille kugle, det begyndte med. Hvor mange lag is er kommet uden på?"@da ;
+  f:answer 6 ;
+  f:hint "Begynd ved midten og tæl udad. Midten tæller ikke med."@da ;
+  f:because "Der ligger seks ringe uden om kuglen. Haglet har altså fået et nyt lag is seks gange, før det ramte jorden."@da .
+
+f:vejret-i-dag-regn-og-blaest a f:NumberTask ; f:exercises f:vejret-i-dag ;
+  f:figure "weather-week" ;
+  f:prompt "Se på ugen. På hvor mange dage var der både regn og vind?"@da ;
+  f:answer 2 ;
+  f:hint "Find først regndagene. Se så på flaget under hver af dem."@da ;
+  f:because "Det regnede på fire dage. Kun på to af dem, torsdag og fredag, blæser flaget ud."@da .
+
+f:vejret-i-dag-uldtroeje a f:NumberTask ; f:exercises f:vejret-i-dag ;
+  f:figure "weather-week" ;
+  f:prompt "Se på ugen igen. Du har kun en tør uldtrøje og ingen jakke. På hvor mange dage slipper du for både regn og vind?"@da ;
+  f:answer 1 ;
+  f:hint "Tag en dag ad gangen. Er den både tør og stille?"@da ;
+  f:because "Kun mandag er både tør og stille. Onsdag og lørdag er tørre, men dér ville vinden blæse den varme luft ud af trøjen."@da .
+
+f:vejret-i-dag-spor a f:SortTask ; f:exercises f:vejret-i-dag ;
+  f:prompt "Du var ikke ude i nat. Hvad fortæller sporene om vejret?"@da ;
+  f:groups (
+    [ f:label "Det har regnet"@da ; f:cards ( f:vejret-i-dag-spor-pyt f:vejret-i-dag-spor-mudder ) ]
+    [ f:label "Det har blæst"@da ; f:cards ( f:vejret-i-dag-spor-gren f:vejret-i-dag-spor-spand ) ]
+    [ f:label "Det har frosset"@da ; f:cards ( f:vejret-i-dag-spor-is f:vejret-i-dag-spor-rim ) ]
+  ) ;
+  f:hint "Tænk på, hvad der skulle til for at lave sporet."@da ;
+  f:because "Vand bliver kun til is, når det er under 0 grader. En gren knækker kun af, hvis noget skubber hårdt til den. Sådan peger sporet tilbage på vejret."@da .
+
+f:vejret-i-dag-fryser a f:EvidenceTask ; f:exercises f:vejret-i-dag ;
+  f:prompt "Ida har tykt tøj på, og solen skinner. Hvorfor fryser Ida? Peg på de to linjer, der viser det."@da ;
+  f:passage f:tekst-vejret-i-dag-fryser ;
+  f:evidence ( "Regnen fra i morges sad stadig i trøjen."@da "Flagene stod lige ud."@da ) ;
+  f:hint "Hvad kan tage den varme luft væk fra kroppen?"@da ;
+  f:because "Trøjen er våd, så luften mellem trådene er væk. Og vinden bærer varmen med sig. Derfor fryser Ida, selv om solen skinner."@da .
+
+f:vejret-i-dag-vejret-i-gaar a f:EvidenceTask ; f:exercises f:vejret-i-dag ;
+  f:prompt "Hvordan var vejret på turen? Peg på den linje, der viser, at det blæste hårdt."@da ;
+  f:passage f:tekst-vejret-i-dag-vejret-i-gaar ;
+  f:evidence ( "Vi måtte holde fast i vores huer."@da ) ;
+  f:hint "Ordet vind står der ikke. Hvad kan kun vinden gøre?"@da ;
+  f:because "En hue flyver kun af, hvis luften skubber hårdt. De andre linjer fortæller om sol og tørvejr."@da .
+
+f:vejret-i-dag-valg a f:OrderTask ; f:exercises f:vejret-i-dag ;
+  f:prompt "Det er koldt om morgenen og bliver varmt til middag. Læg i rækkefølge, hvad der er klogt at gøre."@da ;
+  f:order ( "Se på vejrudsigten"@da "Tag flere tynde lag på"@da "Mærk, at det bliver varmt"@da "Tag det yderste lag af"@da "Læg det i tasken"@da ) ;
+  f:hint "Hvad skal du vide, før du vælger?"@da ;
+  f:because "Med flere lag kan du ændre dit tøj, når vejret ændrer sig. Med én tyk jakke kan du kun vælge alt eller intet."@da .
+
+f:vejret-i-dag-nedboer-hagl a f:Card ; f:label "hagl"@da ; f:figure "weather-c-hail" ; f:source <https://lex.dk/nedb%C3%B8r> .
+f:vejret-i-dag-nedboer-slud a f:Card ; f:label "slud"@da ; f:figure "weather-c-sleet" ; f:source <https://lex.dk/nedb%C3%B8r> .
+f:vejret-i-dag-nedboer-sne a f:Card ; f:label "sne"@da ; f:figure "thing-snow" ; f:source <https://lex.dk/nedb%C3%B8r> .
+f:vejret-i-dag-nedboer-regn a f:Card ; f:label "regn"@da ; f:figure "thing-rain" ; f:source <https://lex.dk/nedb%C3%B8r> .
+f:vejret-i-dag-nedboer-taage a f:Card ; f:label "tåge"@da ; f:figure "weather-c-fog" ; f:source <https://lex.dk/t%C3%A5ge> .
+f:vejret-i-dag-nedboer-vind a f:Card ; f:label "vind"@da ; f:figure "weather-c-wind" ; f:source <https://lex.dk/vind> .
+f:vejret-i-dag-nedboer-sol a f:Card ; f:label "solskin"@da ; f:figure "word-sun" ; f:source <https://snl.no/v%C3%A6r> .
+f:vejret-i-dag-toej-jakke a f:Card ; f:label "regnjakke"@da ; f:figure "weather-c-raincoat" ; f:source <https://en.wikipedia.org/wiki/Layered_clothing> .
+f:vejret-i-dag-toej-stoevler a f:Card ; f:label "gummistøvler"@da ; f:figure "weather-c-boots" ; f:source <https://en.wikipedia.org/wiki/Clothing_insulation> .
+f:vejret-i-dag-toej-hue a f:Card ; f:label "uldhue"@da ; f:figure "card-woolhat" ; f:source <https://en.wikipedia.org/wiki/Clothing_insulation> .
+f:vejret-i-dag-toej-troeje a f:Card ; f:label "tyk trøje"@da ; f:figure "card-sweater" ; f:source <https://en.wikipedia.org/wiki/Clothing_insulation> .
+f:vejret-i-dag-toej-vante a f:Card ; f:label "vanter"@da ; f:figure "weather-c-mitten" ; f:source <https://en.wikipedia.org/wiki/Clothing_insulation> .
+f:vejret-i-dag-toej-solhat a f:Card ; f:label "solhat"@da ; f:figure "weather-c-sunhat" ; f:source <https://lex.dk/solbeskyttelse> .
+f:vejret-i-dag-toej-briller a f:Card ; f:label "solbriller"@da ; f:figure "weather-c-glasses" ; f:source <https://lex.dk/solbeskyttelse> .
+f:vejret-i-dag-spor-pyt a f:Card ; f:label "vandpytter"@da ; f:figure "weather-c-puddle" ; f:source <https://lex.dk/regn> .
+f:vejret-i-dag-spor-mudder a f:Card ; f:label "mudder på stien"@da ; f:figure "weather-c-mudpath" ; f:source <https://lex.dk/regn> .
+f:vejret-i-dag-spor-gren a f:Card ; f:label "grene på jorden"@da ; f:figure "weather-c-branch-ground" ; f:source <https://lex.dk/Beauforts_vindskala> .
+f:vejret-i-dag-spor-spand a f:Card ; f:label "en væltet skraldespand"@da ; f:figure "weather-c-bin" ; f:source <https://lex.dk/Beauforts_vindskala> .
+f:vejret-i-dag-spor-is a f:Card ; f:label "is på vandpytten"@da ; f:figure "weather-c-icepond" ; f:source <https://snl.no/v%C3%A6r> .
+f:vejret-i-dag-spor-rim a f:Card ; f:label "rim på ruden"@da ; f:figure "weather-c-rime" ; f:source <https://en.wikipedia.org/wiki/Frost> .
+
+f:tekst-vejret-i-dag-fryser a f:Passage ; f:lines (
+    "Solen skinnede fra en klar himmel."@da
+    "Ida stod på havnen."@da
+    "Uldtrøjen var tyk og blød."@da
+    "Regnen fra i morges sad stadig i trøjen."@da
+    "Flagene stod lige ud."@da
+    "Klokken var to om eftermiddagen."@da
+    "En måge sad på en pæl."@da
+  ) .
+
+f:tekst-vejret-i-dag-vejret-i-gaar a f:Passage ; f:lines (
+    "Vi havde solbriller på hele vejen."@da
+    "Skyggerne var korte og mørke."@da
+    "Støvlerne var stadig tørre om aftenen."@da
+    "Vi måtte holde fast i vores huer."@da
+    "Vi spiste madpakkerne på en bænk."@da
+    "Vandet i flasken var koldt."@da
+  ) .
