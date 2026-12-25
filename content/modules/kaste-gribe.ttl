@@ -1,0 +1,181 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit:
+# - Buerne er tegnet med formlen for et kast uden luftmodstand. Et script regner toppen og landingen ud igen.
+# - Kortene med blik og med arm er tegnet ud fra vinkler i scriptet, og grupperne følger af vinklerne.
+# - Kast og fald står på Ting falder ned: Jorden trækker lige meget hele vejen, og farten til siden ændrer ikke på faldet.
+# - Et trin uden kilde siger noget, man selv kan se, prøve eller tænke sig til.
+
+f:modul-kaste-gribe a f:Module ;
+  f:teaches f:kaste-gribe ;
+  f:question "Hvorfor hopper bolden ud af hænderne på dig?"@da ;
+  f:steps (
+    [ f:figure "catch-stiff-give" ;
+      f:text "Kast en bold mod en væg. Den hopper tilbage. {b:Hænder}, der står helt stille og stive, er næsten som en væg. Så hopper {a:bolden} ud igen, før fingrene når at lukke sig."@da ]
+    [ f:figure "catch-stiff-give" ;
+      f:text "Gør det omvendte. Lad {b:hænderne} være ude foran dig. Når {a:bolden} rører dem, trækker du dem ind mod dig sammen med bolden. Man siger, at hænderne giver efter. Så bliver bolden liggende."@da ]
+    [ f:figure "catch-push-size" ;
+      f:text "Hvorfor hjælper det? Bolden har fart, og farten skal væk. Sker det på {b:et kort stykke}, skal hånden skubbe hårdt imod. Sker det på {b:et langt stykke}, er et lille skub nok. Et lille skub gør ikke ondt, og bolden bliver kun trykket lidt sammen."@da ]
+    [ f:figure "catch-push-size" ;
+      f:text "Hvorfor hopper {a:bolden} mere af et stort skub? Den bliver trykket flad, og så retter den sig ud igen, ligesom en fjeder. Jo fladere den bliver, jo hårdere skubber den sig væk. Prøv med en vandballon. Den viser med det samme, om du giver efter."@da ]
+    [ f:figure "catch-hands-chest" ;
+      f:text "Hvorfor ikke gribe med brystet? Det kan ikke give ret meget efter. Det kan heller ikke lukke sig om {a:bolden}. Armene skal nå at klemme, før bolden er hoppet væk igen. Hænder ude foran kroppen kan både følge med og holde fast."@da ]
+    [ f:figure "catch-high-low" ;
+      f:text "Hvordan skal hænderne vende? Kommer bolden højt, peger fingrene op, og {a:tommelfingrene} er tæt på hinanden. Kommer den under maven, peger fingrene ned, og lillefingrene er tæt på hinanden. Så er der ikke noget hul midt i, og ingen finger peger lige mod bolden."@da ]
+    [ f:figure "catch-reaction" ;
+      f:text "{a:Bolden} når ikke at vente på dig. Først ser øjet den. Så skal hjernen tænke, og så går {b:hånden} i gang. Der går cirka en femtedel af et sekund, og imens flyver bolden videre. Derfor må du række ud efter det sted, hvor bolden er om lidt."@da ;
+      f:sources (
+        [ f:claim "Der går cirka 0,15 til 0,22 sekunder fra et lys bliver tændt, til man reagerer."@da ; f:title "Reaktionstid, Lex" ; f:url <https://lex.dk/reaktionstid> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "throw-two-moves" ;
+      f:text "Så hvor er den om lidt? Når {a:bolden} har sluppet hånden, skubber du ikke mere til den. Farten fremad bliver den ved med at have. Samtidig {b:trækker Jorden} den nedad hele tiden. De to ting på én gang giver en bue."@da ]
+    [ f:figure "throw-arc-dots" ;
+      f:text "Her er {a:bolden} tegnet hver gang, der er gået lige lang tid. Til siden er der lige langt mellem dem. Op og ned er der længst forneden og kortest øverst. Den bliver langsommere på vej op, vender og bliver hurtigere på vej ned."@da ]
+    [ f:figure "throw-arc-dots" ;
+      f:text "Buen er ens på begge sider af toppen. Jorden tager fart fra bolden på vej op og giver lige så meget tilbage på vej ned. Har du set toppen, kan du altså regne resten ud. Sådan en bue hedder en parabel."@da ;
+      f:sources (
+        [ f:claim "Et skråt kast følger næsten en parabel, og den kaldes en kasteparabel."@da ; f:title "Parabel, matematisk begreb, Lex" ; f:url <https://lex.dk/parabel_-_matematisk_begreb> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "throw-shuttlecock" ;
+      f:text "Passer det altid? Nej, luften skubber imod. En tung {a:bold} mærker det kun lidt. {b:En fjerbold} er let og bred, så luften tager det meste af farten. Den falder næsten lige ned til sidst."@da ]
+    [ f:figure "throw-three-arcs" ;
+      f:text "Der er mange buer fra din hånd til den samme spand. Et fladt kast er hurtigt fremme. {a:Et højt kast} er længe i luften, så den, der griber, får god tid. Det er kun højden, der bestemmer tiden. Hvor langt bolden også skal til siden, ændrer ikke på det."@da ]
+    [ f:figure "throw-three-ranges" ;
+      f:text "Hvilken bue når længst? Lige op når ingen steder. Lige ud rammer jorden for hurtigt. Uden luft er det bedste midt imellem de to, når bolden lander i samme højde. Det er {a:den midterste bue}."@da ;
+      f:sources (
+        [ f:claim "Uden luftmodstand når et kast længst, når retningen er midt mellem vandret og lodret."@da ; f:title "Projectile motion, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Projectile_motion> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "throw-three-ranges" ;
+      f:text "Mennesker kaster lidt fladere end det. Hånden slipper bolden højt over jorden, så {a:bolden} har noget at falde ned igennem. Den tid får den gratis. Desuden kan armen give bolden mere fart fremad end opad."@da ;
+      f:sources (
+        [ f:claim "Når noget bliver kastet fra et sted over jorden, er den bedste vinkel mindre end midt imellem."@da ; f:title "Projectile motion, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Projectile_motion> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "catch-gaze" ;
+      f:text "Hvad så, hvis du skal løbe for at gribe? Du behøver ikke regne. Løb sådan, at {a:dit blik} bliver ved med at pege lige skråt op. Stiger det, er du for langt fremme. Falder det, skal du længere frem."@da ;
+      f:sources (
+        [ f:claim "Den, der griber, kan løbe, så vinklen op til bolden er den samme hele tiden. Så behøver man ikke regne banen ud."@da ; f:title "Gaze heuristic, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Gaze_heuristic> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "catch-gaze" ;
+      f:text "Reglen gælder, når du løber. Står du stille, snyder {a:blikket}. Så stiger det også, når bolden kommer lige imod dig, for den kommer jo ind over dig. Begynder det at falde, lander bolden foran dig."@da ]
+    [ f:figure "catch-gaze" ;
+      f:text "Hvordan gør hjernen det helt præcist? Det er forskerne ikke enige om. Nogle mener, at den følger en simpel regel for {a:blikket}. Andre mener, at den også gætter på, hvor bolden lander. Du kan godt gribe uden at vide det."@da ;
+      f:sources (
+        [ f:claim "Forskere er uenige om, hvordan man styrer sit løb mod en høj bold."@da ; f:title "When a Fly Ball Is Out of Reach" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC5383721/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "throw-chain" ;
+      f:text "Når du selv kaster, begynder kraften ikke i armen. {a:1} er foden, der skubber fra. {a:2} er hoften, der drejer. Så følger {a:3} brystet, {a:4} albuen og til sidst {a:5} hånden. Hver del får farten fra den før og lægger lidt til."@da ]
+    [ f:figure "throw-chain" ;
+      f:text "Kaster du med højre hånd, så sæt venstre fod forrest. Så kan hoften dreje et langt stykke, før du slipper. Jo længere stykke du skubber {a:bolden}, jo mere fart får den. Med højre fod forrest er hoften næsten drejet færdig, før du er begyndt. Prøv begge dele."@da ]
+    [ f:figure "throw-release" ;
+      f:text "Bolden flyver den vej, {b:hånden} bevægede sig, lige da du slap. Hånden svinger i en bue. Slipper du for tidligt, er den på vej op, og bolden ryger for højt. Slipper du for sent, er den på vej ned, og bolden ryger i jorden."@da ]
+    [ f:figure "throw-chimp" ;
+      f:text "{a:Mennesker} er dyrenes bedste kastere. {b:En chimpanse} er stærk, men kaster kun med cirka 30 kilometer i timen. De hurtigste baseballspillere når cirka 145. Når vi fører armen bagud, bliver sener og ledbånd i skulderen strakt som en elastik. Den slipper vi."@da ;
+      f:sources (
+        [ f:claim "Chimpanser kan kaste med cirka 30 kilometer i timen, og de hurtigste mennesker når cirka 145."@da ; f:title "Throwing, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Throwing> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Skulderens sener og ledbånd bliver strakt og gemmer energi, når armen føres bagud."@da ; f:title "Elastic energy storage in the shoulder and the evolution of high-speed throwing in Homo" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC3785139/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "catch-stiff-give" ;
+      f:text "Så hvorfor hopper {a:bolden} ud? Fordi {b:hænderne} stopper den for brat. Se på den hele vejen, ræk ud mod den, og giv efter. Hvor mange gange i træk kan du kaste op og gribe?"@da ]
+  ) ;
+  f:tasks (
+    f:kaste-gribe-bliver-liggende
+    f:kaste-gribe-toppen
+    f:kaste-gribe-hele-kroppen
+    f:kaste-gribe-kastet-fra
+    f:kaste-gribe-blikket
+    f:kaste-gribe-haenderne
+    f:kaste-gribe-slip
+    f:kaste-gribe-tid-i-luften
+    f:kaste-gribe-i-god-tid
+  ) .
+
+f:kaste-gribe-bliver-liggende a f:SortTask ; f:exercises f:kaste-gribe ;
+  f:prompt "En bold rammer seks ting. Hvor hopper den tilbage, og hvor bliver den næsten liggende?"@da ;
+  f:groups (
+    [ f:label "Hopper tilbage"@da ; f:cards ( f:kaste-gribe-mur f:kaste-gribe-gulv f:kaste-gribe-bord ) ]
+    [ f:label "Bliver liggende"@da ; f:cards ( f:kaste-gribe-net f:kaste-gribe-dyne f:kaste-gribe-giv ) ]
+  ) ;
+  f:hint "Stopper bolden på et kort eller et langt stykke?"@da ;
+  f:because "Nettet, dynen og hænderne flytter sig med bolden. Den stopper på et langt stykke, så den bliver næsten ikke trykket sammen."@da .
+
+f:kaste-gribe-toppen a f:NumberTask ; f:exercises f:kaste-gribe ;
+  f:figure "throw-task-top" ;
+  f:prompt "Bolden er tegnet hver gang, der er gået lige lang tid. Nummer 6 er øverst. Hvilket nummer har den bold, der er tilbage på den stiplede linje, hvor nummer 1 var?"@da ;
+  f:answer 11 ;
+  f:hint "Hvor mange skridt gik der fra 1 til toppen? Hvor mange er der så ned igen?"@da ;
+  f:because "Der er 5 skridt fra 1 op til 6. Ned er der også 5: 7, 8, 9, 10, 11."@da .
+
+f:kaste-gribe-hele-kroppen a f:OrderTask ; f:exercises f:kaste-gribe ;
+  f:prompt "Du kaster langt. Læg det, der sker, i rækkefølge."@da ;
+  f:order ( "foden skubber fra"@da "hoften drejer"@da "brystet drejer"@da "albuen bliver strakt"@da "hånden slipper bolden"@da ) ;
+  f:hint "Farten vandrer op gennem kroppen. Hvad rører ved jorden?"@da ;
+  f:because "Hver del får fart fra den før. Derfor er hånden den hurtigste af dem alle, når bolden slipper."@da .
+
+f:kaste-gribe-kastet-fra a f:NumberTask ; f:exercises f:kaste-gribe ;
+  f:figure "throw-task-from" ;
+  f:prompt "Bolden lander ved 13. Den var øverst lige over 8. Kast og landing er i samme højde. Ved hvilket tal blev den kastet?"@da ;
+  f:answer 3 ;
+  f:hint "Tæl, hvor langt der er fra toppen til landingen. Hvor langt er der så på den anden side af toppen?"@da ;
+  f:because "Der er 5 fra 8 til 13. Buen er ens på begge sider, så der er også 5 den anden vej, fra 8 til 3."@da .
+
+f:kaste-gribe-blikket a f:SortTask ; f:exercises f:kaste-gribe ;
+  f:prompt "Bolden er højt oppe, og du løber for at gribe den. Tallene viser, hvor du ser den først, så og til sidst. Hvad skal du gøre?"@da ;
+  f:groups (
+    [ f:label "Længere bagud"@da ; f:cards ( f:kaste-gribe-b1 f:kaste-gribe-b2 ) ]
+    [ f:label "Længere frem"@da ; f:cards ( f:kaste-gribe-f1 f:kaste-gribe-f2 ) ]
+    [ f:label "Bliv ved som nu"@da ; f:cards ( f:kaste-gribe-s1 ) ]
+  ) ;
+  f:hint "Følg linjerne 1, 2 og 3. Bliver de stejlere, fladere, eller ligger de oven i hinanden?"@da ;
+  f:because "Bliver blikket stejlere, er du for langt fremme, og bolden flyver over dig. Bliver det fladere, lander den foran dig. Peger det samme vej hele tiden, mødes du med bolden."@da .
+
+f:kaste-gribe-haenderne a f:SortTask ; f:exercises f:kaste-gribe ;
+  f:prompt "Bolden kommer i fire højder. Hvordan skal hænderne vende?"@da ;
+  f:groups (
+    [ f:label "Fingrene op"@da ; f:cards ( f:kaste-gribe-hoved f:kaste-gribe-bryst ) ]
+    [ f:label "Fingrene ned"@da ; f:cards ( f:kaste-gribe-knae f:kaste-gribe-skinne ) ]
+  ) ;
+  f:hint "Hold hænderne op foran dig, og flyt dem langsomt ned. Hvornår er du nødt til at vende dem?"@da ;
+  f:because "Over maven peger fingrene op, og under maven peger de ned. Så står ingen finger lige imod bolden."@da .
+
+f:kaste-gribe-slip a f:SortTask ; f:exercises f:kaste-gribe ;
+  f:prompt "En arm svinger frem. Pilen viser, hvor bolden flyver hen. Målet er lige ud. Hvornår blev bolden sluppet?"@da ;
+  f:groups (
+    [ f:label "For tidligt"@da ; f:cards ( f:kaste-gribe-t1 f:kaste-gribe-t2 ) ]
+    [ f:label "For sent"@da ; f:cards ( f:kaste-gribe-sent-1 f:kaste-gribe-sent-2 ) ]
+  ) ;
+  f:hint "Hånden svinger fra bag til for. Er den nået forbi det øverste punkt?"@da ;
+  f:because "På vej op peger farten opad, og på vej ned peger den nedad. Bolden følger den retning, hånden havde, da den slap."@da .
+
+f:kaste-gribe-tid-i-luften a f:OrderTask ; f:exercises f:kaste-gribe ;
+  f:prompt "Fire kast går lige langt og bliver grebet i samme højde, som de blev kastet fra. Hvilken bold er kortest i luften? Læg den først."@da ;
+  f:order ( "en bue lige over dit hoved"@da "en bue over en dør"@da "en bue over et hus"@da "en bue over et kirketårn"@da ) ;
+  f:hint "Skal bolden højere op, skal den også længere ned igen."@da ;
+  f:because "Det er højden, der bestemmer tiden. Derfor kaster man højt, når den, der griber, skal nå langt."@da .
+
+f:kaste-gribe-i-god-tid a f:NumberTask ; f:exercises f:kaste-gribe ;
+  f:figure "catch-task-react" ;
+  f:prompt "Bolden flytter sig én prik ad gangen hen til hånden ved prik 10. Hjernen bruger 3 prikker, før hånden går i gang. Hånden bruger 2 prikker på at komme på plads. Ved hvilken prik skal du senest se, hvor bolden er på vej hen?"@da ;
+  f:answer 5 ;
+  f:hint "Begynd ved 10, og gå baglæns. Først de prikker, hånden bruger, og så dem, hjernen bruger."@da ;
+  f:because "10, så 2 tilbage til 8 og 3 tilbage til 5. En hurtigere bold har færre prikker, og så må du gætte tidligere."@da .
+
+f:kaste-gribe-mur a f:Card ; f:label "en mur"@da ; f:figure "catch-card-wall" ; f:source <https://en.wikipedia.org/wiki/Projectile_motion> .
+f:kaste-gribe-gulv a f:Card ; f:label "et hårdt gulv"@da ; f:figure "catch-card-floor" ; f:source <https://en.wikipedia.org/wiki/Projectile_motion> .
+f:kaste-gribe-bord a f:Card ; f:label "et bord af træ"@da ; f:figure "catch-card-table" ; f:source <https://en.wikipedia.org/wiki/Projectile_motion> .
+f:kaste-gribe-net a f:Card ; f:label "et løst net"@da ; f:figure "catch-card-net" ; f:source <https://en.wikipedia.org/wiki/Projectile_motion> .
+f:kaste-gribe-dyne a f:Card ; f:label "en tyk dyne"@da ; f:figure "catch-card-duvet" ; f:source <https://en.wikipedia.org/wiki/Projectile_motion> .
+f:kaste-gribe-giv a f:Card ; f:label "hænder der giver efter"@da ; f:figure "catch-card-give" ; f:source <https://en.wikipedia.org/wiki/Projectile_motion> .
+f:kaste-gribe-b1 a f:Card ; f:label "bold B"@da ; f:figure "catch-card-gaze-1" ; f:source <https://en.wikipedia.org/wiki/Projectile_motion> .
+f:kaste-gribe-b2 a f:Card ; f:label "bold D"@da ; f:figure "catch-card-gaze-2" ; f:source <https://en.wikipedia.org/wiki/Projectile_motion> .
+f:kaste-gribe-f1 a f:Card ; f:label "bold A"@da ; f:figure "catch-card-gaze-3" ; f:source <https://en.wikipedia.org/wiki/Projectile_motion> .
+f:kaste-gribe-f2 a f:Card ; f:label "bold E"@da ; f:figure "catch-card-gaze-4" ; f:source <https://en.wikipedia.org/wiki/Projectile_motion> .
+f:kaste-gribe-s1 a f:Card ; f:label "bold C"@da ; f:figure "catch-card-gaze-5" ; f:source <https://en.wikipedia.org/wiki/Projectile_motion> .
+f:kaste-gribe-hoved a f:Card ; f:label "mod hovedet"@da ; f:figure "catch-card-head" ; f:source <https://en.wikipedia.org/wiki/Projectile_motion> .
+f:kaste-gribe-bryst a f:Card ; f:label "mod brystet"@da ; f:figure "catch-card-chest" ; f:source <https://en.wikipedia.org/wiki/Projectile_motion> .
+f:kaste-gribe-knae a f:Card ; f:label "mod knæet"@da ; f:figure "catch-card-knee" ; f:source <https://en.wikipedia.org/wiki/Projectile_motion> .
+f:kaste-gribe-skinne a f:Card ; f:label "mod skinnebenet"@da ; f:figure "catch-card-shin" ; f:source <https://en.wikipedia.org/wiki/Projectile_motion> .
+f:kaste-gribe-t1 a f:Card ; f:label "kast B"@da ; f:figure "throw-card-release-1" ; f:source <https://en.wikipedia.org/wiki/Projectile_motion> .
+f:kaste-gribe-t2 a f:Card ; f:label "kast D"@da ; f:figure "throw-card-release-2" ; f:source <https://en.wikipedia.org/wiki/Projectile_motion> .
+f:kaste-gribe-sent-1 a f:Card ; f:label "kast A"@da ; f:figure "throw-card-release-3" ; f:source <https://en.wikipedia.org/wiki/Projectile_motion> .
+f:kaste-gribe-sent-2 a f:Card ; f:label "kast C"@da ; f:figure "throw-card-release-4" ; f:source <https://en.wikipedia.org/wiki/Projectile_motion> .
