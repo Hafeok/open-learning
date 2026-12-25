@@ -1,0 +1,165 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Ændret krav i grafen: Dele i stedet for Gange. Dele står selv på Gange. Man skal kunne regne fra newton tilbage til kilogram.
+#
+# Kontrol af facit:
+# - Der er regnet med 10 newton i hvert kilogram på Jorden og 6 gange mindre på Månen. Et script regner alle talopgaver efter.
+# - De rigtige tal er 9,8 på Jorden, 1,6 på Månen, 3,7 på Mars, 8,9 på Venus, 24,8 på Jupiter og 274 på Solen: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
+# - Månen har 81 gange mindre masse end Jorden, og dens radius er 3,7 gange mindre. 81 delt med 3,7 gange 3,7 er cirka 6.
+# - 6400 km oppe er man dobbelt så langt fra midten. Så er trækket 4 gange mindre.
+# - På toppen af Mount Everest er 600 newton blevet til 598,3.
+# - Den store planet: 8 delt med 2 gange 2 er 2, og 2 gange 10 er 20.
+# - Et hop med samme fart fra jorden når 6 gange så højt, når trækket er 6 gange mindre.
+#
+# Kilder: masse i rummet måles med en fjeder: https://www.smithsonianmag.com/air-space-magazine/how-do-astronauts-weigh-themselves-space-180953884/
+# Cavendish 1798: https://lex.dk/Henry_Cavendish
+# Siderne er fundet med søgning eller kendt i forvejen. De kunne ikke åbnes, da modulet blev skrevet.
+
+f:modul-masse-og-tyngdekraft a f:Module ;
+  f:teaches f:masse-og-tyngdekraft ;
+  f:question "Hvorfor kan man hoppe så højt på Månen?"@da ;
+  f:steps (
+    [ f:figure "mass-two-questions" ;
+      f:text "Man kan stille to spørgsmål om dig. Hvor meget stof er der i dig? Det er din {a:masse}, og den måles i kilogram. Hvor hårdt trækker Jorden i dig? Det er {b:tyngdekraften} på dig, og den måles i newton."@da ]
+    [ f:figure "mass-each-kilo" ;
+      f:text "De to hænger sammen. Jorden trækker med cirka {b:10 newton} i hvert {a:kilogram}. 3 kilogram giver 3 gange 10, altså 30 newton. Helt præcist er det lidt under 10, men vi regner med 10 her."@da ]
+    [ f:figure "mass-moon" ;
+      f:text "Tag til Månen. Din {a:masse} er stadig 60 kilogram, for du har ikke mistet noget. På Jorden bliver du trukket i med 600 newton. Månen {b:trækker} cirka 6 gange mindre, og 600 delt med 6 er 100. Du ville føle dig meget let, men du er lige så stor."@da ]
+    [ f:figure "mass-close" ;
+      f:text "Hvorfor trækker Månen mindre? Jo mere masse, jo stærkere træk, og Månen har 81 gange mindre masse end Jorden. Hvorfor er trækket så kun 6 gange mindre? Fordi Månen er lille. Når du står på den, er du meget {a:tættere på midten}."@da ]
+    [ f:figure "mass-spread" ;
+      f:text "Trækket bliver svagere, jo længere væk du er. Det breder sig ud til alle sider ligesom lyset fra en lampe. Dobbelt så langt væk skal det dække {a:4 tern} i stedet for 1. Derfor er det 4 gange så svagt. Afstanden måler man fra midten."@da ]
+    [ f:figure "mass-close" ;
+      f:text "Nu kan du regne efter. Månens midte er {a:næsten 4 gange tættere på}. Det gør trækket cirka 13 gange stærkere. Men Månen har 81 gange mindre masse. 81 delt med 13 er lidt over 6, og det passer."@da ]
+    [ f:figure "mass-everest" ;
+      f:text "Er du så lettere på toppen af det højeste bjerg? Ja, men du kan ikke mærke det. {a:Bjerget} er 9 kilometer højt, og {b:ind til Jordens midte} er der 6400. Trækker Jorden normalt i dig med 600 newton, er det under 2 newton mindre deroppe."@da ]
+    [ f:figure "mass-inside" ;
+      f:text "Bliver trækket så kæmpestort helt inde i Jordens midte? Nej, dér ville du svæve. Jorden er rundt om dig, og {b:alle sider trækker} lige meget, så kræfterne går lige op. Reglen om afstand gælder kun, når hele kloden er på den ene side af dig."@da ]
+    [ f:figure "mass-hard-to-move" ;
+      f:text "På Månen kan du løfte {a:en stor sten}, som du aldrig kunne løfte her. Den gnider også mindre mod jorden. Men læg den på noget helt glat. Så er den lige så svær at sætte i gang og at stoppe som på Jorden. Det bestemmer massen nemlig, og den er den samme."@da ]
+    [ f:figure "orbit-station" ;
+      f:text "I en rumstation svæver alt. Er Jordens træk så væk? Nej, 400 kilometer oppe er {b:trækket} næsten lige så stort som hernede. Men astronauten og hele rumstationen falder sammen rundt om Jorden. Så trykker man ikke på en vægt, og den viser nul."@da ]
+    [ f:figure "mass-swing-scale" ;
+      f:text "Hvordan måler man så masse dér? Astronauten sætter sig på {a:en fjeder} og {b:svinger frem og tilbage}. Jo mere masse, jo langsommere går det. Så kan man regne massen ud."@da ]
+    [ f:figure "mass-pair" ;
+      f:text "Nu kan du se, hvorfor en tung og en let ting falder lige hurtigt. 2 kilogram bliver {b:trukket i} med dobbelt så meget som 1 kilogram. Men {a:dobbelt masse} er også dobbelt så svær at sætte i gang. Det går lige op hver gang."@da ]
+    [ f:figure "mass-pair" ;
+      f:text "Er det ikke mærkeligt? {a:Massen} bestemmer, hvor hårdt en ting bliver trukket i. Den bestemmer også, hvor svær tingen er at sætte i gang. De to har altid passet sammen, hver gang nogen har målt. For Einstein var det ikke et tilfælde, men begyndelsen til hans forklaring på tyngdekraften."@da ]
+    [ f:figure "mass-table" ;
+      f:text "Hver klode trækker på sin måde. Her er tallene for 1 kilogram. På Mars er det cirka 4 newton, og på Jupiter er det cirka 25. Øverst i Solens gas er det omkring 270. Dér ville du være 27 gange så tung."@da ]
+    [ f:figure "mass-jump" ;
+      f:text "Nu kan du svare på spørgsmålet. Regn med, at du forlader jorden med {a:den samme fart} begge steder. Månen bremser dig 6 gange så svagt. Så går der 6 gange så lang tid, før du vender. I al den tid er du på vej op, så du når 6 gange så højt."@da ]
+    [ f:figure "mass-jump" ;
+      f:text "Et hop på 30 centimeter bliver altså til 180. Det er endda lidt for lavt regnet. På Månen skal dine ben løfte mindre. Så når du at få {a:mere fart} på, før du slipper jorden. Til gengæld skal du have en tung og stiv rumdragt på."@da ]
+    [ f:figure "mass-cavendish" ;
+      f:text "Alt med masse trækker, også {b:to store blykugler}. I 1798 fortalte Henry Cavendish, hvor lidt de trak i {a:to små kugler} på en stang. Han kendte kuglernes masse. Så kunne man sammenligne med Jordens træk og regne Jordens masse ud. Den er et 6-tal med 24 nuller efter, målt i kilogram."@da ]
+  ) ;
+  f:tasks (
+    f:masse-og-tyngdekraft-syv-kilo
+    f:masse-og-tyngdekraft-hvad-aendrer-sig
+    f:masse-og-tyngdekraft-dragt-paa-maanen
+    f:masse-og-tyngdekraft-massen-paa-maanen
+    f:masse-og-tyngdekraft-fra-newton
+    f:masse-og-tyngdekraft-klodernes-traek
+    f:masse-og-tyngdekraft-ukendt-planet
+    f:masse-og-tyngdekraft-maanesten
+    f:masse-og-tyngdekraft-dobbelt-saa-langt
+    f:masse-og-tyngdekraft-hop
+    f:masse-og-tyngdekraft-astronaut-med-dragt
+    f:masse-og-tyngdekraft-mars-kasse
+    f:masse-og-tyngdekraft-samme-skub
+    f:masse-og-tyngdekraft-stor-planet
+  ) .
+
+f:masse-og-tyngdekraft-syv-kilo a f:NumberTask ; f:exercises f:masse-og-tyngdekraft ;
+  f:prompt "En hund har en masse på 7 kilogram. Hvor mange newton trækker Jorden i den med? Regn med 10 newton for hvert kilogram."@da ;
+  f:answer 70 ;
+  f:hint "Hvert kilogram bliver trukket i for sig."@da ;
+  f:because "7 gange 10 er 70 newton."@da .
+
+f:masse-og-tyngdekraft-hvad-aendrer-sig a f:SortTask ; f:exercises f:masse-og-tyngdekraft ;
+  f:prompt "Du tager en sten og fire måleredskaber med fra Jorden til Månen. Hvilke viser mindre deroppe, og hvilke viser det samme?"@da ;
+  f:groups (
+    [ f:label "Viser mindre"@da ; f:cards ( f:masse-kraftmaaler f:masse-badevaegt ) ]
+    [ f:label "Viser det samme"@da ; f:cards ( f:masse-skaalvaegt f:masse-lineal ) ]
+  ) ;
+  f:hint "Måler tingen, hvor hårdt der bliver trukket? Eller sammenligner den to ting?"@da ;
+  f:because "Kraftmåleren og badevægten mærker trækket. På vægten med lodder trækker Månen lige lidt i begge sider. Linealen måler kun, hvor lang stenen er."@da .
+
+f:masse-og-tyngdekraft-dragt-paa-maanen a f:NumberTask ; f:exercises f:masse-og-tyngdekraft ;
+  f:prompt "Jorden trækker i en taske med 120 newton. Hvor mange newton trækker Månen i den med?"@da ;
+  f:answer 20 ;
+  f:hint "Månen trækker 6 gange mindre."@da ;
+  f:because "120 delt med 6 er 20 newton."@da .
+
+f:masse-og-tyngdekraft-massen-paa-maanen a f:NumberTask ; f:exercises f:masse-og-tyngdekraft ;
+  f:prompt "En taske har en masse på 12 kilogram på Jorden. Hvor mange kilogram er dens masse på Månen?"@da ;
+  f:answer 12 ;
+  f:hint "Er der blevet mindre stof i tasken?"@da ;
+  f:because "Der er lige så meget stof i tasken. Massen er stadig 12 kilogram. Kun trækket er mindre."@da .
+
+f:masse-og-tyngdekraft-fra-newton a f:NumberTask ; f:exercises f:masse-og-tyngdekraft ;
+  f:prompt "Jorden trækker i en meget stor hund med 450 newton. Hvor mange kilogram er hundens masse?"@da ;
+  f:answer 45 ;
+  f:hint "Der er 10 newton for hvert kilogram. Hvor mange tiere er der i 450?"@da ;
+  f:because "450 delt med 10 er 45 kilogram."@da .
+
+f:masse-og-tyngdekraft-klodernes-traek a f:OrderTask ; f:exercises f:masse-og-tyngdekraft ;
+  f:prompt "Hvor bliver der trukket mindst i 1 kilogram? Læg det sted først."@da ;
+  f:order ( "Månen"@da "Mars"@da "Jorden"@da "Jupiter"@da "Solen"@da ) ;
+  f:hint "Hvor var søjlerne lavest?"@da ;
+  f:because "På Månen er det under 2 newton, på Mars 4, på Jorden 10, på Jupiter 25 og på Solen 270."@da .
+
+f:masse-og-tyngdekraft-ukendt-planet a f:NumberTask ; f:exercises f:masse-og-tyngdekraft ;
+  f:figure "mass-task-unknown" ;
+  f:prompt "På en fremmed planet hænger du en sten på 3 kilogram i en kraftmåler. Den viser 27 newton. Hvor mange newton trækker planeten i hvert kilogram?"@da ;
+  f:answer 9 ;
+  f:hint "De 27 newton er delt lige mellem 3 kilogram."@da ;
+  f:because "27 delt med 3 er 9. Det er næsten som på Jorden. Venus trækker cirka så meget."@da .
+
+f:masse-og-tyngdekraft-maanesten a f:NumberTask ; f:exercises f:masse-og-tyngdekraft ;
+  f:prompt "En sten hænger i en kraftmåler på Månen. Den viser 10 newton. Hvor mange newton ville den vise på Jorden?"@da ;
+  f:answer 60 ;
+  f:hint "Hvem trækker mest? Hvor mange gange?"@da ;
+  f:because "Jorden trækker 6 gange så meget. 10 gange 6 er 60 newton."@da .
+
+f:masse-og-tyngdekraft-dobbelt-saa-langt a f:NumberTask ; f:exercises f:masse-og-tyngdekraft ;
+  f:prompt "Jorden trækker i en astronaut med 800 newton nede på jorden. Astronauten flyver så langt ud, at der er dobbelt så langt til Jordens midte. Hvor mange newton trækker Jorden nu?"@da ;
+  f:answer 200 ;
+  f:hint "Tænk på ternene. Hvor mange skal trækket dække nu?"@da ;
+  f:because "Trækket er bredt ud over 4 gange så meget. 800 delt med 4 er 200."@da .
+
+f:masse-og-tyngdekraft-hop a f:NumberTask ; f:exercises f:masse-og-tyngdekraft ;
+  f:prompt "En frø hopper 20 centimeter op på Jorden. Hvor mange centimeter ville den nå op på Månen, hvis den forlader jorden med den samme fart?"@da ;
+  f:answer 120 ;
+  f:hint "Månen bremser 6 gange så svagt."@da ;
+  f:because "20 gange 6 er 120 centimeter. Frøen skulle selvfølgelig have en rumdragt på."@da .
+
+f:masse-og-tyngdekraft-astronaut-med-dragt a f:NumberTask ; f:exercises f:masse-og-tyngdekraft ;
+  f:prompt "En astronaut har en masse på 90 kilogram, og dragten har også en masse på 90. Hvor mange newton trækker Månen i dem tilsammen?"@da ;
+  f:answer 300 ;
+  f:hint "Find først massen i alt. Hvor meget ville Jorden trække?"@da ;
+  f:because "90 plus 90 er 180 kilogram. Jorden ville trække med 1800 newton. 1800 delt med 6 er 300."@da .
+
+f:masse-og-tyngdekraft-mars-kasse a f:NumberTask ; f:exercises f:masse-og-tyngdekraft ;
+  f:prompt "Mars trækker med cirka 4 newton i hvert kilogram. Du kan løfte noget, der bliver trukket i med 200 newton. Hvor mange kilogram kan du løfte på Mars?"@da ;
+  f:answer 50 ;
+  f:hint "Hvor mange gange går 4 op i 200?"@da ;
+  f:because "200 delt med 4 er 50 kilogram. På Jorden kan du med den samme kraft kun løfte 20."@da .
+
+f:masse-og-tyngdekraft-samme-skub a f:OrderTask ; f:exercises f:masse-og-tyngdekraft ;
+  f:prompt "Fire kasser får det samme skub lige længe. Intet gnider mod dem. Læg den først, der får mest fart."@da ;
+  f:order ( "1 kilogram på Jorden"@da "2 kilogram på Mars"@da "4 kilogram på Månen"@da "10 kilogram ude i rummet"@da ) ;
+  f:hint "Du skubber til siden og løfter ikke. Hvad gør en ting svær at sætte i gang?"@da ;
+  f:because "Det er kun massen, der bestemmer. 1 kilogram er lettest at sætte i gang, uanset hvor hårdt kloden trækker."@da .
+
+f:masse-og-tyngdekraft-stor-planet a f:NumberTask ; f:exercises f:masse-og-tyngdekraft ;
+  f:prompt "En planet har 8 gange så meget masse som Jorden. Men den er også så stor, at der er dobbelt så langt ind til midten, når du står på den. Hvor mange newton trækker den i 1 kilogram? Regn med 10 newton på Jorden."@da ;
+  f:answer 20 ;
+  f:hint "Tag én ting ad gangen. Hvad gør massen ved trækket? Hvad gør afstanden så?"@da ;
+  f:because "8 gange så meget masse giver 80 newton. Dobbelt så langt til midten gør trækket 4 gange svagere, og 80 delt med 4 er 20."@da .
+
+f:masse-kraftmaaler a f:Card ; f:label "kraftmåler"@da ; f:figure "mass-card-spring" ; f:source <https://denstoredanske.lex.dk/masse> .
+f:masse-badevaegt a f:Card ; f:label "badevægt"@da ; f:figure "mass-card-bath" ; f:source <https://denstoredanske.lex.dk/masse> .
+f:masse-skaalvaegt a f:Card ; f:label "vægt med lodder"@da ; f:figure "mass-card-balance" ; f:source <https://denstoredanske.lex.dk/masse> .
+f:masse-lineal a f:Card ; f:label "lineal"@da ; f:figure "tool-ruler" ; f:source <https://denstoredanske.lex.dk/masse> .
