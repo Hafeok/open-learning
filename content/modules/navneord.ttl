@@ -1,0 +1,151 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hvert ord i hver sætning er prøvet med en, et, mange eller noget foran og med -en eller -et bagpå. Sætninger
+# med ord, der kan læses på to måder, er skrevet om. Ordene står i den danske Hunspell-ordbog (Ubuntu-pakken hunspell-da).
+# De opfundne ord, blonk, snurf, glimpe og flonk, står der ikke.
+# Den tyske sætning: Katze, Milch og Haus er navneord og skrives med stort på tysk.
+
+f:modul-navneord a f:Module ;
+  f:teaches f:navneord ;
+  f:question "Hvorfor er en drøm et navneord, når man ikke kan røre ved den?"@da ;
+  f:steps (
+    [ f:figure "noun-names" ;
+      f:text "Alt, vi vil tale om, skal have et navn. {a:Kat}, {a:hus} og {a:sol} er sådan nogle navne. De hedder navneord. Uden dem kunne du kun pege, og du kan ikke pege på noget, der ikke er her."@da ]
+    [ f:figure "noun-test" ;
+      f:text "Der er en prøve. Sæt {b:en} eller {b:et} foran. En kat og et hus lyder rigtigt, så det er navneord. En ofte og et sover lyder forkert. Så er det noget andet end navneord."@da ]
+    [ f:figure "noun-dream" ;
+      f:text "Prøv med en drøm, en lyd, et minut og en idé. Prøven er ligeglad med, om du kan røre ved det. Med et navneord kan vi tale om alt, som om det var en ting. Vi kan huske drømmen, dele den og tælle, hvor mange vi har haft."@da ]
+    [ f:figure "noun-between" ;
+      f:text "Der kan stå ord imellem. {b:En} stor rød {a:bil}. Spørg: En hvad? En bil. Stor og rød fortæller kun, hvilken slags bil det er. Ordet en hører til bilen, selv om det står langt væk."@da ]
+    [ f:figure "noun-behind" ;
+      f:text "På dansk kan det lille ord også hoppe om bagved. {b:En} kat er en eller anden kat. Katt{b:en} er den kat, vi begge kender. På engelsk skal der et ord foran, the cat. Når du ser -en eller -et bagpå, er det tit et navneord."@da ;
+      f:sources (
+        [ f:claim "På dansk bøjes navneord i bestemthed, fx en stol og stolen."@da ; f:title "substantiv, Lex" ; f:url <https://lex.dk/substantiv> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "noun-many" ;
+      f:text "En biler går ikke, for der er mere end én. Sæt {b:mange} foran i stedet. Og hvad med mælk og sand? Dem kan man ikke tælle, man kan kun måle dem. Sæt {b:noget} foran. Prøv også med -en eller -et bagpå: bilerne, mælken og sandet."@da ]
+    [ f:figure "noun-trick" ;
+      f:text "En prøve kan snyde. {b:Noget} sjovt lyder rigtigt, og {b:en} stor går også an. Er de så navneord? Prøv med -en eller -et bagpå. Mælken går, men sjovtet og storen gør ikke. En stor venter på et ord til: En stor hvad? Brug to prøver, når du er i tvivl."@da ]
+    [ f:figure "noun-two-jobs" ;
+      f:text "Et ord kan snyde, når det står alene. {b:Et} {a:løb} er noget, man kan se på. Så er løb et navneord. Løb hurtigt! Her er det noget, du skal gøre. Bogstaverne er de samme. Se derfor altid på hele sætningen og ikke kun på ordet."@da ]
+    [ f:figure "noun-one-name" ;
+      f:text "Nogle navneord er navnet på bare én. Der er mange lande, men kun ét {a:Danmark}. De hedder egennavne, og de har stort bogstav. Man sætter ikke en eller et foran dem. Man behøver ikke at sige hvilket."@da ;
+      f:sources (
+        [ f:claim "Navne på én bestemt person eller ét bestemt sted hedder egennavne."@da ; f:title "substantiv, Lex" ; f:url <https://lex.dk/substantiv> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Egennavne skrives med stort begyndelsesbogstav."@da ; f:title "Retskrivningsordbogen, § 12" ; f:url <https://ro.dsn.dk/?type=rulesearch&sektion=11-14> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "noun-swap-name" ;
+      f:text "Hvordan ved man, at {a:Danmark} er et navneord, når en og et ikke passer? Byt det ud. {a:Landet} er lille. {a:Danmark} er lille. De passer på samme plads. Mange mennesker kan have det samme navn. Men når du siger navnet, mener du én bestemt."@da ]
+    [ f:figure "noun-en-et-old" ;
+      f:text "Hvorfor hedder det {b:en} stol, men {b:et} bord? Der er ingen grund, man kan se på bordet. Engang var der tre slags navneord på dansk: hankøn, hunkøn og intetkøn. I middelalderen begyndte de to første at smelte sammen, og de blev til en. På Bornholm er der stadig nogle, der taler med alle tre."@da ;
+      f:sources (
+        [ f:claim "Dansk har haft hankøn, hunkøn og intetkøn, og hankøn og hunkøn begyndte at smelte sammen i middelalderen."@da ; f:title "det danske sprogs historie, Lex" ; f:url <https://lex.dk/det_danske_sprogs_historie> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Bornholmsk har stadig tre køn."@da ; f:title "Bornholmsk, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Bornholmsk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "noun-old-groups" ;
+      f:text "Var en {a:sten} så en han? Nej. Hankøn, hunkøn og intetkøn var navne på tre grupper af ord. En sten var hankøn, en {a:bro} var hunkøn, og et {a:horn} var intetkøn. Tingene selv havde ikke noget køn."@da ;
+      f:sources (
+        [ f:claim "Sten var hankøn, bro var hunkøn, og horn var intetkøn."@da ; f:title "det danske sprogs historie, Lex" ; f:url <https://lex.dk/det_danske_sprogs_historie> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "noun-1948" ;
+      f:text "Før 1948 var navneord lette at finde. På dansk skrev man dem alle med stort bogstav. Så lavede man reglerne om. Man ville blandt andet skrive mere som i Norge og Sverige. På tysk gør man det stadig. I en gammel bog kan du altså se navneordene med det samme."@da ;
+      f:sources (
+        [ f:claim "I 1948 holdt man op med at skrive navneord med stort på dansk. Et af målene var at komme nærmere norsk og svensk. På tysk skriver man dem stadig med stort."@da ; f:title "Retskrivningsreformen i 1948, Lex" ; f:url <https://lex.dk/retskrivningsreformen_i_1948> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "noun-nonsense" ;
+      f:text "{b:En} {a:blonk} sad på {b:et} {a:snurf}. Ingen ved, hvad en blonk er. Alligevel kan du høre, at blonk og snurf er navneord. Det er ikke tingen, der gør et ord til et navneord. Det er pladsen i sætningen og de små ord omkring det."@da ]
+  ) ;
+  f:tasks (
+    f:navneord-katten
+    f:navneord-osten
+    f:navneord-otte-ord
+    f:navneord-uden-at-roere
+    f:navneord-danser-en-dans
+    f:navneord-loeb
+    f:navneord-mange-biler
+    f:navneord-jupiter
+    f:navneord-kan-ikke-taelles
+    f:navneord-gammel-bog
+    f:navneord-tysk
+    f:navneord-blonk
+    f:navneord-to-saetninger
+  ) .
+
+f:navneord-katten a f:MarkWordsTask ; f:exercises f:navneord ;
+  f:prompt "Tryk på navneordene. Der er tre."@da ;
+  f:text "[Katten] sover på en [stol] i [køkkenet]."@da ;
+  f:hint "Hvor kan der stå en eller et foran? Et par af dem har det bagpå i stedet."@da ;
+  f:because "En kat, en stol og et køkken. I katten og køkkenet er det lille ord hoppet om bagved."@da .
+
+f:navneord-osten a f:MarkWordsTask ; f:exercises f:navneord ;
+  f:prompt "Tryk på navneordene. Der er tre."@da ;
+  f:text "Den lille [mus] finder en stor gul [ost] under [sofaen]."@da ;
+  f:hint "En stor hvad? En lille hvad? Ordet, der svarer, er navneordet."@da ;
+  f:because "En mus, en ost og en sofa. Lille, stor og gul fortæller kun, hvordan de er."@da .
+
+f:navneord-otte-ord a f:NumberTask ; f:exercises f:navneord ;
+  f:prompt "Hvor mange af de 8 ord er navneord: hest, ofte, skole, meget, tanke, stor, minut, aldrig?"@da ;
+  f:answer 4 ;
+  f:hint "Sæt en eller et foran. Er du så færdig, eller venter du på et ord til?"@da ;
+  f:because "En hest, en skole, en tanke og et minut. En stor venter på mere: En stor hvad? Så stor er ikke et navneord."@da .
+
+f:navneord-uden-at-roere a f:MarkWordsTask ; f:exercises f:navneord ;
+  f:prompt "Tryk på navneordene. Der er tre, og du kan ikke tage nogen af dem i hånden."@da ;
+  f:text "Efter et [minut] fik jeg en god [idé] og et stort [smil]."@da ;
+  f:hint "Spørg: Et hvad? En hvad? Et stort hvad?"@da ;
+  f:because "Et minut, en idé og et smil. Man kan ikke holde dem i hånden, men man kan tale om dem og tælle dem."@da .
+
+f:navneord-danser-en-dans a f:MarkWordsTask ; f:exercises f:navneord ;
+  f:prompt "Tryk på navneordene. Der er to."@da ;
+  f:text "Vi danser en [dans], og vi synger en [sang]."@da ;
+  f:hint "To og to ligner ordene hinanden. Hvilke af dem står der en foran i sætningen?"@da ;
+  f:because "En dans og en sang er noget, man kan tale om. Danser og synger er det, vi gør."@da .
+
+f:navneord-loeb a f:MarkWordsTask ; f:exercises f:navneord ;
+  f:prompt "Tryk på navneordene. Der er tre."@da ;
+  f:text "Efter et langt [løb] løb [hunden] ned til [søen]."@da ;
+  f:hint "Det samme ord står der to gange. Spørg: Et langt hvad? Og hvad gjorde hunden?"@da ;
+  f:because "Et løb er noget, man kan tale om. Det andet løb er det, hunden gjorde. En hund og en sø er også navneord."@da .
+
+f:navneord-mange-biler a f:MarkWordsTask ; f:exercises f:navneord ;
+  f:prompt "Tryk på navneordene. Der er tre."@da ;
+  f:text "Mange [biler] holder stille, fordi to [køer] går på [vejen]."@da ;
+  f:hint "Lav ordet om, så der kun er én af dem. Passer en eller et så?"@da ;
+  f:because "En bil, en ko og en vej. En biler lyder forkert, men mange biler er rigtigt."@da .
+
+f:navneord-jupiter a f:MarkWordsTask ; f:exercises f:navneord ;
+  f:prompt "Tryk på navneordene. To af dem er egennavne. Der er fire i alt."@da ;
+  f:text "[Jupiter] er en [planet], og [Danmark] er et [land]."@da ;
+  f:hint "Egennavne har stort bogstav og står uden en eller et. De to andre står lige efter en og et."@da ;
+  f:because "Jupiter og Danmark er navne på bare én. Der er mange planeter og mange lande."@da .
+
+f:navneord-kan-ikke-taelles a f:NumberTask ; f:exercises f:navneord ;
+  f:prompt "Syv navneord: sand, stol, vand, luft, sko, sne, bog. Hvor mange af dem kan du ikke tælle, før du kommer dem i en spand, et glas eller en pose?"@da ;
+  f:answer 4 ;
+  f:hint "Kan du sige én, to, tre om dem? Eller må du sige noget sand og meget sand?"@da ;
+  f:because "Sand, vand, luft og sne skal måles. Tre spande sand kan du tælle, men så er det spandene, du tæller."@da .
+
+f:navneord-gammel-bog a f:NumberTask ; f:exercises f:navneord ;
+  f:prompt "I en bog fra 1930 kunne der stå: En Kat sad paa en Stol ved et Vindue og saa ud i en Have. Hvor mange navneord er der?"@da ;
+  f:answer 4 ;
+  f:hint "De store bogstaver hjælper dig. Men et af dem står der af en anden grund."@da ;
+  f:because "Kat, Stol, Vindue og Have. Det første En har stort bogstav, fordi det begynder sætningen."@da .
+
+f:navneord-tysk a f:MarkWordsTask ; f:exercises f:navneord ;
+  f:prompt "Sætningen er på tysk. Tryk på navneordene, selv om du ikke kan tysk. Der er tre."@da ;
+  f:text "Die [Katze] trinkt gern kalte [Milch] im warmen [Haus]."@da ;
+  f:hint "På tysk har alle navneord stort bogstav. Hvilket stort bogstav har en anden grund?"@da ;
+  f:because "Katze er kat, Milch er mælk, og Haus er hus. Die er bare det første ord. Katten drikker gerne kold mælk i det varme hus."@da .
+
+f:navneord-blonk a f:MarkWordsTask ; f:exercises f:navneord ;
+  f:prompt "Nogle af ordene findes ikke. Tryk på de to navneord."@da ;
+  f:text "En stor [blonk] glimpede hen over et gammelt [snurf]."@da ;
+  f:hint "Du kan ikke slå dem op. Brug de små ord: En stor hvad? Et gammelt hvad?"@da ;
+  f:because "En blonk og et snurf. Du fandt dem uden at vide, hvad de betyder."@da .
+
+f:navneord-to-saetninger a f:MarkWordsTask ; f:exercises f:navneord ;
+  f:prompt "Her er to sætninger uden tegn. Tryk på navneordene. Der er tre."@da ;
+  f:text "den gamle [hund] gaber en lille [fugl] synger i [haven]"@da ;
+  f:hint "Del først teksten i to sætninger. Led så i hver af dem."@da ;
+  f:because "Den gamle hund gaber. En lille fugl synger i haven. En hund, en fugl og en have."@da .
