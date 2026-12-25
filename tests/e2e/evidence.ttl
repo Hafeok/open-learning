@@ -1,0 +1,22 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Test data only: a text to point in.
+f:test-belaeg a f:Concept ; f:label "Testbelæg"@da ; f:subject f:Sprog ; f:strand f:sprog-strand-laese ; f:stage f:sprog-stage-0 .
+f:modul-test-belaeg a f:Module ; f:teaches f:test-belaeg ; f:question "Hvad viser det?"@da ;
+  f:steps ( [ f:text "Læs."@da ] ) ; f:tasks ( f:e1 f:e2 ) .
+f:tekst-paraply a f:Passage ; f:lines (
+    "Klokken var næsten fem."@da
+    "Bo åbnede døren og råbte hej."@da
+    "Han rystede sin paraply på måtten."@da
+    "Hunden kom løbende ud fra køkkenet."@da
+    "Den slikkede vandet af hans støvler."@da
+    "Der duftede af nybagte boller."@da
+    "Bo smed tasken på gulvet og skyndte sig ind til bordet."@da
+    "Han tog to boller, før nogen kunne nå at sige noget."@da ) .
+f:e1 a f:EvidenceTask ; f:figure "test" ; f:exercises f:test-belaeg ; f:prompt "Bo er sulten. Peg på den linje, der viser det."@da ;
+  f:passage f:tekst-paraply ; f:evidence ( "Han tog to boller, før nogen kunne nå at sige noget."@da ) ;
+  f:hint "Vink e1."@da ; f:because "Fordi e1."@da .
+f:e2 a f:EvidenceTask ; f:exercises f:test-belaeg ; f:prompt "Det regner udenfor. Peg på de to linjer, der viser det."@da ;
+  f:passage f:tekst-paraply ;
+  f:evidence ( "Han rystede sin paraply på måtten."@da "Den slikkede vandet af hans støvler."@da ) ;
+  f:hint "Vink e2."@da ; f:because "Fordi e2."@da .

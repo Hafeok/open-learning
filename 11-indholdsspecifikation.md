@@ -281,6 +281,7 @@ flowchart TD
   R -->|Ja| MW[MatchWordsTask]
   R -->|Nej| FS[FillSentencesTask]
   Q -->|At barnet kan stave eller dele ord| BW[BuildWordTask, SplitWordTask]
+  Q -->|Hvor i en tekst det står| EV[EvidenceTask]
   Q -->|En form eller bevægelse| SP[GridTask, MirrorTask, GearTask]
 ```
 
@@ -296,6 +297,7 @@ flowchart TD
 | `FillSentencesTask` | Lægger et ord i hullet i hver sætning | `sentences` med `text` (hullet er `_`), `word` og `figure`, `distractors` | Mindst 3 sætninger og 2 for meget | `Det er en ko. …` |
 | `BuildWordTask` | Bygger et ord af brikker | `word`, `parts`, `distractors` | Delene giver ordet, mindst 1 for meget | `hus+båd` |
 | `SplitWordTask` | Deler et ord | `word`, `parts` | Præcis 2 dele | `brand+bil` |
+| `EvidenceTask` | Peger på de linjer i en tekst, der viser svaret | `passage`: teksten. `evidence`: linjerne, ordret som i teksten | Teksten har 6 til 12 forskellige linjer. Belægget er 1 til 3 af dem | `Bo rystede paraplyen.` |
 | `GridTask` | Fylder lige lange rækker | `cells` | 2 til 24, højst 4 rækker med 6 | `3 · 4` |
 | `MirrorTask` | Fylder den anden side af et spejl | `cells`: række for række, `#` er fyldt. `side`: `right`, `left`, `down`, `up` | Højst 4 ud fra spejlet og 6 langs det. Figuren er ikke sit eget spejlbillede | `..#/###/#.#` |
 | `GearTask` | Forudsiger, hvilken vej hjulene drejer | `teeth`: antal tænder på hvert hjul | Mindst 5 hjul med 6 til 24 tænder | `mod uret, …` |
@@ -304,6 +306,30 @@ flowchart TD
 Alle former undtagen `CalculationTemplate` kan også have en `figure` ved siden af. Et modul kan blande former, og alle tæller med i de 5 rigtige. Har det både tal- og figuropgaver, vælger barnet selv.
 
 Et kort i `SortTask` er en `Card` med `label`, `figure` og `source`. Kilden er en adresse, for hvad noget *er*, kan ikke regnes ud.
+
+En tekst, man peger i, er en `Passage` med `lines` og evt. `readAlone`. Flere opgaver kan spørge til den samme tekst. Hver linje har en knap, der læser den op. Med `readAlone true` er knappen væk, og det bruges kun, når opgaven er at læse selv.
+
+```turtle
+f:tekst-bo-kommer-hjem a f:Passage ; f:lines (
+    "Bo åbnede døren."@da
+    "Han rystede sin paraply på måtten."@da
+    # fire linjer mere
+  ) .
+f:regne-det-ud-vejret a f:EvidenceTask ; f:exercises f:regne-det-ud ;
+  f:prompt "Hvordan er vejret udenfor? Peg på den linje, der viser det."@da ;
+  f:passage f:tekst-bo-kommer-hjem ; f:evidence ( "Han rystede sin paraply på måtten."@da ) ;
+  f:hint "Led efter en ting, man kun bruger i en slags vejr."@da ;
+  f:because "Man ryster en paraply, når den er våd. Så det regner."@da .
+```
+
+| # | Regel | Kontrol |
+|---|---|---|
+| B1 | Prøv hver af de andre linjer som svar. Kan én af dem også vise det, så ret teksten eller spørgsmålet (O6) | Læs |
+| B2 | Er der mere end én linje at finde, siger `prompt` hvor mange | Læs |
+| B3 | Vinket gengiver ikke linjen | Test |
+| B4 | En linje er en hel sætning eller et vers, og den kan forstås, når den bliver læst op alene | Læs |
+| B5 | Teksten er skrevet til opgaven eller fri at bruge. Er den hentet, står kilden i en kommentar | Læs |
+| B6 | Hver tekst bruges af mindst én opgave | Test |
 
 | # | Regel | Kontrol |
 |---|---|---|
@@ -366,6 +392,7 @@ Et forkert facit er værre end ingen opgave. Hvordan det kontrolleres, afhænger
 | Regnet | Regnes efter af et særskilt script, ikke af den, der skrev opgaven | *Hvad er 36 gange 10?* |
 | Talt på en figur | Et script tæller i svg-filen | *Hvor mange hjul drejer med uret?* |
 | Et faktum | En kilde, man kan åbne. Læs den, og skriv adressen i `source` eller i kommentaren | *En flagermus er et pattedyr* |
+| Belæg i en tekst | Hver linje i teksten prøves som svar (B1) | *Hvilken linje viser, at det regner?* |
 | En sprogregel eller aftale | Slås op i en ordbog. Hvert ord prøves i hvert hul | *Lad os _ ud* |
 
 Er kilderne uenige, så vælg et andet eksempel, eller sig i teksten, at forskerne er uenige.
@@ -403,7 +430,6 @@ Skriv i PR'en, hvad modulet lærer fra sig, hvad det står på, hvordan facit er
 | Hul | Følge |
 |---|---|
 | App'en kan ikke tælle *prøvet* (beslutning 29) | De 13 emner med `f:answer-creation` kan ikke få et modul endnu |
-| Ingen form til at pege på belæg i en tekst | De 42 emner med `f:answer-evidence` mangler en svarform, før de kan få et godt modul |
 | `answerKind` findes kun i dansk | Andre fag har også emner uden facit, fx i billedkunst og filosofi. De er ikke mærket |
 | Slettede id'er opdages ikke af testene | Kør linjen med `git diff` ovenfor |
 
