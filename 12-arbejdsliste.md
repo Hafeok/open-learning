@@ -7,13 +7,13 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 | | Emner |
 |---|---|
 | På kortet | 1200 |
-| Har et modul | 134 |
-| Mangler til 1.0 | 212 |
+| Har et modul | 144 |
+| Mangler til 1.0 | 202 |
 | Venter til efter 1.0 | 854 |
 
 ```mermaid
 flowchart LR
-  A["Bølge 1: alle krav er bygget<br/>69 emner"]
+  A["Bølge 1: alle krav er bygget<br/>59 emner"]
   B["Bølge 2: står på bølge 1<br/>107 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 150 |
-| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 95 |
-| Mindst én af dem | | 212 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 142 |
+| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 92 |
+| Mindst én af dem | | 202 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -39,15 +39,15 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 
 | Mål | Emner på vejen | Mangler |
 |---|---|---|
-| Opfinder | 64 | 0 |
-| Astronaut | 82 | 9 |
-| Brandmand | 66 | 10 |
-| Spiludvikler | 59 | 15 |
+| Opfinder | 73 | 0 |
+| Astronaut | 84 | 9 |
+| Brandmand | 68 | 10 |
+| Spiludvikler | 62 | 15 |
 | Racerkører | 65 | 18 |
+| Dyrlæge | 66 | 21 |
 | Pilot | 77 | 24 |
 | Jægersoldat | 67 | 27 |
 | Skiskytte | 48 | 27 |
-| Dyrlæge | 65 | 29 |
 | Forfatter | 54 | 41 |
 
 ## Platformen først
@@ -72,7 +72,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **A6 Energi, strøm og magneter** (0) | ~~Hvad er energi?~~, ~~Ledere og isolatorer~~, ~~Magneter~~, ~~Kompasset~~, ~~Serie og parallel~~, ~~Energiformer~~, ~~Strøm og spænding~~, ~~Varme flytter sig~~ | - |
 | **A7 Materialer, blandinger og ild** (0) | ~~Hvad er det lavet af?~~, ~~Materialers egenskaber~~, ~~Opløse~~, ~~Blandinger~~, ~~Ild~~, ~~Skille blandinger ad~~, ~~Rene stoffer~~, ~~Nyt stof eller samme stof?~~, ~~Intet forsvinder~~ | - |
 | **A8 Kroppen** (0) | ~~Kroppens dele~~, ~~Skelettet~~, ~~Vask hænder~~, ~~Vejrtrækning~~, ~~Muskler og led~~, ~~Bakterier, virus og svampe~~, ~~Hjertet og blodet~~, ~~Rent køkken~~, ~~Kondition og motion~~, ~~Udholdenhed~~ | - |
-| **A9 Dyr, planter og arv** (10) | Levesteder, Naturen året rundt °, Plantens dele °, Fødekæder, Ingen er helt ens, Livets gang, Hvordan nyt liv opstår, Tilpasning, Unger ligner deres forældre, Naturlig udvælgelse | - |
+| **A9 Dyr, planter og arv** (0) | ~~Levesteder~~, ~~Naturen året rundt~~, ~~Plantens dele~~, ~~Fødekæder~~, ~~Ingen er helt ens~~, ~~Livets gang~~, ~~Hvordan nyt liv opstår~~, ~~Tilpasning~~, ~~Unger ligner deres forældre~~, ~~Naturlig udvælgelse~~ | - |
 | **A10 Programmer og opfindelser** (0) | ~~En opskrift i trin~~, ~~Et spørgsmål, man kan undersøge~~, ~~Hvad er teknologi?~~, ~~Et problem, der er værd at løse~~, ~~Ind og ud~~, ~~Rækkefølgen betyder noget~~, ~~Åbne, lukke, dreje~~, ~~Finde fejlen~~, ~~Hvis, så~~, ~~Prototyper~~ | - |
 | **A11 Ord og deres betydning** (9) | Først, så, til sidst, Hvad ord betyder, Rim °, Stavelser °, Alfabetisk orden, Ord med to betydninger °, Overbegreber, Synonymer og modsætninger °, Slå op i ordbogen | - |
 | **A12 Sætninger og tegn** (11) | Hvad er en sætning?, Bindeord, Navneord, Punktum og stort bogstav, Udsagnsord, Grundled og udsagnsled, Stedord, Tillægsord, Udsagnsleddets faste plads, Hovedsætning og ledsætning, Komma | - |
@@ -111,7 +111,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Fag | På kortet | Har modul | Mangler til 1.0 | Venter |
 |---|---|---|---|---|
 | Billedkunst | 31 | 0 | 5 | 26 |
-| Biologi | 92 | 10 | 24 | 58 |
+| Biologi | 92 | 20 | 14 | 58 |
 | Dansk | 120 | 8 | 48 | 64 |
 | Engelsk | 47 | 0 | 11 | 36 |
 | Filosofi | 36 | 0 | 5 | 31 |
@@ -141,9 +141,9 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Biologi
 
-- *Se og sortere:* **Levesteder**, **Naturen året rundt**, **Plantens dele**, **Sanserne**
-- *Organismer:* Madens vej gennem kroppen, Søvn og hvile, **Fødekæder**, Hvad planter har brug for, Hvilken art er det?, **Ingen er helt ens**, **Livets gang**, **Sanser, vi ikke har**, Svampe, orme og andre oprydere, Læse spor, **Unger ligner deres forældre**
-- *Samspil:* **Se det meget små**, Have det godt, Fossiler, Grænser og samtykke, Livsbetingelser, Nerver og hjerne, Fødenet, Hvad kroppen bruger mad til, **Hvordan nyt liv opstår**, **Tilpasning**, Undersøge et stykke natur, Arter, der hjælper hinanden, Dinosaurer, **Hvorfor gør dyr sådan?**, Livet i dybhavet, Livets familie, **Naturlig udvælgelse**, Pubertet, Økosystemer, Superorganismer
+- *Se og sortere:* **Sanserne**
+- *Organismer:* Madens vej gennem kroppen, Søvn og hvile, Hvad planter har brug for, Hvilken art er det?, **Sanser, vi ikke har**, Svampe, orme og andre oprydere, Læse spor
+- *Samspil:* **Se det meget små**, Have det godt, Fossiler, Grænser og samtykke, Livsbetingelser, Nerver og hjerne, Fødenet, Hvad kroppen bruger mad til, Undersøge et stykke natur, Arter, der hjælper hinanden, Dinosaurer, **Hvorfor gør dyr sådan?**, Livet i dybhavet, Livets familie, Pubertet, Økosystemer, Superorganismer
 - *Celler og stofskifte:* **Cellen**, Øret, Hjernens dele, Nikotin, alkohol og hjernen, Plante-, dyre- og bakterieceller, Fra celle til krop, Fra ulv til hund, Fra æg til barn, Hormoner, **Immunforsvaret**, Tekniske idéer fra naturen, Biodiversitet, Fotosyntese, Hvorfor har påfuglen en hale?, Prævention og sygdomme, Respiration, Øjet, Gæring
 - *Arv og udvikling:* **Celledeling**, Livets historie, De store udryddelser, **DNA**, Bestande, der vokser og falder, **Gener**, Kroppen i balance, Nye arter, Vacciner, Energi gennem naturen, **Kønsceller**, Landbrug og natur, **Mutationer**, Stoffer går i ring, **Krydsningsskemaer**, Livsstil og levevilkår, Når sygdom breder sig
 - *Liv i forandring:* Hvordan begyndte livet?, Læse et helt genom, Menneskets udvikling, Fra gen til protein, Når arter forsvinder, Hvem bestemmer over naturen?, Kræft, Ændre gener, **Evolution med gener**, Levende fabrikker, Må vi?, **Resistente bakterier**
