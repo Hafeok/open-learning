@@ -1106,7 +1106,7 @@ test('what is ready comes first, and home is always one step away @touch', async
 });
 
 test('puts a number on a line and tiles in order @touch', async ({ page, context }) => {
-    const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('modules/line.ttl', line));
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('modules/line.ttl', line), hashed('figures/test.svg', figure));
     await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'line', files } }));
     await context.route('**/content/modules/line.ttl', route => route.fulfill({ body: line }));
     await page.goto('/');
@@ -1173,6 +1173,16 @@ test('puts a number on a line and tiles in order @touch', async ({ page, context
     await crossing(5, 9).click();
     await answer(page);
     await expect(page.getByRole('status')).toContainText('Ja. Fordi p1.');
+    await next(page);
+
+    // With a figure and long tiles, the question, the answer and the button still stand on the screen together.
+    await expect(page.locator('.app-figure svg')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true);
+    for (const [slot, tile] of ['det korte', 'det, der sker som det næste', 'så kommer det her bagefter', 'til sidst kommer det her'].entries()) {
+        await place(page, tile, slot + 1);
+    }
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi o3.');
 });
 
 test('writes a number with a comma, and a fraction @touch', async ({ page, context }) => {

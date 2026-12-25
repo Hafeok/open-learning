@@ -1,9 +1,9 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kobling: potenser af ti sammen med gange og dele.
 # Kontrol af facit: alle stykker er regnet efter med hele tal i et særskilt script.
 # Lysets fart er 299.792 km i sekundet. Solens lys er 490 til 507 sekunder om turen til Jorden og cirka 43,2 minutter (2592 sekunder) om turen til Jupiter:
-# https://www.universetoday.com/articles/how-long-does-it-take-sunlight-to-reach-the-earth
 
 f:modul-store-tal-i-hovedet a f:Module ;
   f:teaches f:store-tal-i-hovedet ;
@@ -34,7 +34,11 @@ f:modul-store-tal-i-hovedet a f:Module ;
     [ f:figure "bighead-same" ;
       f:text "Er potensen den samme, går det godt. {a:3 millioner} plus {b:4 millioner} er 7 millioner. Det er ligesom 3 æbler plus 4 æbler."@da ]
     [ f:figure "bighead-sun" ;
-      f:text "Nu kan du regne ud, hvor langt der er til Solen. Lyset når cirka {a:3} gange {b:10 i femte} km på et sekund. Turen hertil tager cirka {a:5} gange {b:10 i anden} sekunder. Svaret er 15 gange 10 i syvende. Det er 150 millioner km."@da ]
+      f:text "Nu kan du regne ud, hvor langt der er til Solen. Lyset når cirka {a:3} gange {b:10 i femte} km på et sekund. Turen hertil tager cirka {a:5} gange {b:10 i anden} sekunder. Svaret er 15 gange 10 i syvende. Det er 150 millioner km."@da ;
+      f:sources (
+        [ f:claim "Lyset når cirka 300.000 kilometer på et sekund."@da ; f:title "Lysets hastighed" ; f:url <https://lex.dk/lysets_hastighed> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Sollyset er cirka 8,3 minutter om turen til Jorden."@da ; f:title "Sunlight" ; f:url <https://en.wikipedia.org/wiki/Sunlight> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:store-tal-i-hovedet-4-mio-2-tusind

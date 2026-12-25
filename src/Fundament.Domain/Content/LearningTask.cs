@@ -422,7 +422,7 @@ public sealed record MatchWordsTask(
 }
 
 /// <summary>A sentence about a picture. The word goes where the text has a <see cref="Gap"/>.</summary>
-public sealed record GapSentence(string Text, string Word, string Figure)
+public sealed record GapSentence(string Text, string Word, string Figure, string? Language = null)
 {
     public const char Gap = '_';
 
@@ -431,7 +431,7 @@ public sealed record GapSentence(string Text, string Word, string Figure)
     public string After => Text[(Text.IndexOf(Gap) + 1)..].TrimStart();
 
     /// <summary>The sentence as it is said.</summary>
-    public string Whole => With(Word);
+    public string Whole => MarkedText.Wrap(Language, With(Word));
 
     public string With(string word) => Text.Replace(Gap.ToString(), word);
 }
@@ -518,6 +518,9 @@ public abstract record SentenceTask(string Id, string ConceptId, string Prompt, 
     /// <summary>With fewer words the child could guess.</summary>
     public const int MinWords = 5;
 
+    /// <summary>The language of the text, or null when it is Danish.</summary>
+    public string? Language { get; init; }
+
     /// <summary>The words between the spaces, as the content writes them.</summary>
     protected IReadOnlyList<string> Written { get; } = Text.Split(' ');
 
@@ -527,7 +530,8 @@ public abstract record SentenceTask(string Id, string ConceptId, string Prompt, 
     /// The text as it is read aloud, which is how it stands on the screen before anything is chosen. With the missing marks
     /// the voice would pause and give the answer away.
     /// </summary>
-    public string Heard => string.Join(' ', Enumerable.Range(0, Count).Select(i => Show(i, new HashSet<int>())));
+    public string Heard =>
+        MarkedText.Wrap(Language, string.Join(' ', Enumerable.Range(0, Count).Select(i => Show(i, new HashSet<int>()))));
 
     /// <summary>The words that must be chosen.</summary>
     public abstract IReadOnlySet<int> Chosen { get; }
