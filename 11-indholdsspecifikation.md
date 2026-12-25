@@ -302,7 +302,7 @@ flowchart TD
 
 | Form | Barnet | Egne felter | Grænser (Test) | Svar i loggen |
 |---|---|---|---|---|
-| `NumberTask` | Skriver et tal | `answer`, evt. `build`: byg det i klodser først | 0 til 999.999.999 | `12` |
+| `NumberTask` | Skriver et tal | `answer`, evt. `build`: byg det i klodser først | Hele tal med højst 9 cifre, også under nul. Er ét svar i modulet under nul, får alle modulets talopgaver en minustast | `12` |
 | `LineTask` | Sætter et tal på en tallinje | `answer`, `from`, `to`, `step` mellem stregerne, `marks`: tallene under linjen | 9 til 21 streger. Svaret har en streg, men står der ikke | `70` |
 | `OrderTask` | Lægger brikker i rækkefølge | `order`: den rigtige rækkefølge. App'en blander | 4 til 6 forskellige brikker | `8, 19, 80, 91` |
 | `SortTask` | Lægger billedkort i grupper | `groups` med `label` og `cards` | 2 eller 3 grupper, mindst 4 kort i alt | `Fugle: and, ugle; …` |
@@ -404,7 +404,7 @@ Et modul med ren regning har skabeloner i stedet for opgaver. Barnet vælger sel
 | # | Regel | Kontrol |
 |---|---|---|
 | F1 | Hver figur, der er nævnt, findes som `content/figures/<navn>.svg`. Navnet er engelsk | Findes: Test |
-| F2 | Farverne kommer fra designsystemet: `var(--ink)`, `var(--part-a)`, `var(--part-b)`. Aldrig en fast farve | Test |
+| F2 | Farverne kommer fra designsystemet: `var(--ink)`, `var(--part-a)`, `var(--part-b)`. Aldrig en fast farve. Handler figuren om selve farverne, hedder den `colour-…` og må bruge `var(--hue-red)` og de andre `hue`-farver. Farven står aldrig alene: et ord eller en form siger det samme | Navn og farve: Test. Aldrig alene: Læs |
 | F3 | Ingen scripts, stilark, billeder, bevægelse eller links ud | Test |
 | F4 | En figur i et trin eller ved en opgave har `aria-label`. Den siger, hvad man ser, og aldrig svaret | Findes: Test. Røber svaret: Læs |
 | F5 | Tegningen passer: 24 tænder er 24 tænder, og en mængde, der skal tælles, kan tælles | Læs, og helst et script |
