@@ -1,0 +1,157 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: tal, der skal tælles eller aflæses, er tegnet ud fra data i et script og talt igen af et andet.
+# Slagene er lavet af en computer med tilfældige tal. De 12, 60 og 600 slag er begyndelsen af de samme 6000. Blandt mange serier er der valgt en, der ser almindelig ud. Den skæve terning er lavet, så en sekser er 1,7 gange så sandsynlig som hver af de andre sider.
+# De 1000 gange 600 slag er også lavet af en computer. Det største antal seksere var 133. 150 eller flere sker cirka 1 gang ud af 7 millioner (regnet med binomialfordelingen).
+
+f:modul-chance-forsoeg a f:Module ;
+  f:teaches f:chance-forsoeg ;
+  f:question "Hvordan kan du opdage, at en terning snyder?"@da ;
+  f:steps (
+    [ f:figure "trial-question" ;
+      f:text "Nogen giver dig en terning og siger: Den er helt almindelig. Den ligner også en. Kan du stole på det? Du kan ikke se det. Men du kan lave et forsøg."@da ]
+    [ f:figure "trial-loaded" ;
+      f:text "En {b:ærlig} terning har lige stor chance for alle seks tal, og det har en skæv ikke. Hvordan kan den blive skæv? Der kan være gemt noget tungt i den ene side. Den side lander oftere nedad, for en ting ligger mest roligt med det tunge nederst. Så kommer {a:tallet overfor} for tit."@da ]
+    [ f:figure "trial-table" ;
+      f:text "Skriv først dit spørgsmål: Kommer alle seks tal lige tit? Lav så en tabel, før du slår. Sæt {a:én streg} for hvert slag. Så skal du ikke huske noget, og ingen kan sige, at du husker forkert."@da ]
+    [ f:figure "trial-twelve" ;
+      f:text "Her er 12 slag. Der kom {a:fire treere} og {b:ingen firere}. Det er for tidligt at sige, om terningen er skæv. Med så få slag ser det næsten altid ujævnt ud, også med en ærlig terning. Slå selv 12 gange, og se."@da ]
+    [ f:figure "trial-twelve" ;
+      f:text "Er alle seks tal lige sandsynlige, så del de 12 slag i 6 lige store dele. Du venter 2 af hver. Hvorfor kom de ikke? Fordi chance ikke er en aftale. Terningen ved ikke, at den mangler en firer."@da ]
+    [ f:figure "trial-sixty" ;
+      f:text "Vi slår videre til 60 slag. Nu venter du cirka 10 af hver. {b:Firerne} er kommet med. Søjlerne er stadig ikke lige høje, men ingen er helt tomme."@da ]
+    [ f:figure "trial-six-hundred" ;
+      f:text "Her er 600 slag. Vi venter cirka 100 af hver. {a:Linjen} viser, hvor 100 er. Søjlerne ligger tæt på den. Forsøget falder til ro, når du slår mange gange."@da ;
+      f:sources (
+        [ f:claim "Jo flere gange man gentager et forsøg, jo tættere kommer andelen på sandsynligheden."@da ; f:title "de store tals lov" ; f:url <https://lex.dk/de_store_tals_lov> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "trial-drown" ;
+      f:text "Hvorfor falder det til ro? Bliver heldet lavet om til uheld bagefter? Nej. De første 12 slag er her stadig, helt skæve. Der er bare kommet så mange nye, at de {a:drukner}."@da ]
+    [ f:figure "trial-gap" ;
+      f:text "Pas på, for der er en fælde. Efter 60 slag er der 8 fra den laveste til den højeste søjle. Efter 600 er der 21, og efter 6000 er der 91. Afstanden er {a:vokset}, men søjlerne er vokset meget mere. Derfor ser de lige høje ud."@da ]
+    [ f:figure "trial-again" ;
+      f:text "Hvorfor vokser afstanden langsommere end søjlerne? Se på sekseren, den {a:sidste søjle}. I forsøg 2 kom den tit, og i forsøg 3 kom den sjældent. Terningen retter ikke op på noget. Men nyt held peger sjældent samme vej hver gang."@da ]
+    [ f:figure "trial-skew" ;
+      f:text "Den terning ser ærlig ud. Så får du en ny. Her er 600 slag med den. {b:Sekseren} er kommet 150 gange. Kan det være held?"@da ]
+    [ f:figure "trial-honest" ;
+      f:text "Lad en computer slå 600 gange med en helt ærlig terning og tælle sekserne. Lad den gøre det 1000 gange. Den fik aldrig flere end {a:133}. Din terning fik {b:150}. Så er det meget svært at tro på held."@da ]
+    [ f:figure "trial-honest" ;
+      f:text "Hvordan kan en computer slå, når den følger regler? Den regner sig til tal, der hopper rundt uden et mønster, man kan se. De er ikke helt tilfældige. Men de ligner så godt, at de kan bruges her."@da ;
+      f:sources (
+        [ f:claim "En computer laver tal, der ligner tilfældige tal, efter en fast regel."@da ; f:title "tilfældige tal" ; f:url <https://lex.dk/tilfældige_tal> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "trial-honest" ;
+      f:text "Er det så bevist? Ikke helt. En ærlig terning kan godt give 150 seksere eller flere. Det sker cirka 1 gang ud af 7 millioner, men den beregning kræver mere matematik. Et forsøg med chance kan gøre dig meget sikker, men aldrig helt sikker."@da ]
+    [ f:figure "trial-pin" ;
+      f:text "Hvad med en tegnestift? Lander den på {a:hovedet} eller på {b:siden}? Der er to muligheder, men de er ikke lige store. Her kan du ikke tælle sider som på en terning. Kun et forsøg kan give dig svaret."@da ]
+    [ f:figure "trial-rules" ;
+      f:text "Bestem reglerne, før du begynder. Hvor mange gange vil du slå? Tæller et slag, der ruller ned på gulvet? Bestemmer du det bagefter, kommer du til at vælge det, der passer dig."@da ]
+    [ f:figure "trial-stop" ;
+      f:text "Stop heller ikke, lige når du kan lide svaret. Stopper du {a:her}, er 3 af 4 slag seksere. Stopper du {b:her}, er det kun 3 af 12. Den, der selv vælger, hvornår der skal tælles, kan tit få det til at passe."@da ]
+    [ f:figure "trial-again" ;
+      f:text "Gør forsøget om. Du får andre tal, og det er ikke en fejl. Det, der er værd at tro på, er det, der kommer igen hver gang."@da ]
+    [ f:figure "trial-kerrich" ;
+      f:text "Under anden verdenskrig sad John Kerrich fanget i en lejr i Danmark. Sammen med en anden fange, Eric Christensen, kastede Kerrich en mønt 10.000 gange. Den viste {a:krone} 5067 gange. Halvdelen er 5000."@da ;
+      f:sources (
+        [ f:claim "John Kerrich og Eric Christensen kastede en mønt 10.000 gange i en lejr i Danmark og fik krone 5067 gange."@da ; f:title "John Edmund Kerrich" ; f:url <https://en.wikipedia.org/wiki/John_Edmund_Kerrich> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "trial-kerrich" ;
+      f:text "5067 er 67 mere end halvdelen. Var mønten så skæv? Det kan man ikke sige. Så langt fra halvdelen, eller længere, kommer en ærlig mønt cirka 18 ud af 100 gange. Den beregning kræver mere matematik."@da ]
+  ) ;
+  f:tasks (
+    f:chance-forsoeg-tael-toere
+    f:chance-forsoeg-hvilket-tal-mangler
+    f:chance-forsoeg-ventet-30
+    f:chance-forsoeg-den-skaeve
+    f:chance-forsoeg-hvem-ved-mest
+    f:chance-forsoeg-kaedet-sammen
+    f:chance-forsoeg-krone-40
+    f:chance-forsoeg-tegnestiften
+    f:chance-forsoeg-stol-paa-det
+    f:chance-forsoeg-ikke-tilbage
+    f:chance-forsoeg-afstanden
+    f:chance-forsoeg-stop-selv
+  ) .
+
+f:chance-forsoeg-tael-toere a f:NumberTask ; f:exercises f:chance-forsoeg ;
+  f:figure "trial-task-dice" ;
+  f:prompt "Her er 24 slag med en terning. Hvor mange gange blev det en toer?"@da ;
+  f:answer 3 ;
+  f:hint "Gå én række igennem ad gangen, og sæt en streg for hver toer."@da ;
+  f:because "Du har lavet et tal ud af 24 slag. Det er sådan, en tabel begynder."@da .
+
+f:chance-forsoeg-hvilket-tal-mangler a f:NumberTask ; f:exercises f:chance-forsoeg ;
+  f:figure "trial-task-dice" ;
+  f:prompt "Her er 24 slag med en terning. Hvilket tal kom færrest gange?"@da ;
+  f:answer 1 ;
+  f:hint "Lav en tabel med seks rækker, og sæt streger."@da ;
+  f:because "Det betyder ikke, at terningen er skæv. 24 slag er for få til at vide det."@da .
+
+f:chance-forsoeg-ventet-30 a f:NumberTask ; f:exercises f:chance-forsoeg ;
+  f:prompt "Du vil slå 30 gange med en ærlig terning. Cirka hvor mange seksere skal du vente?"@da ;
+  f:answer 5 ;
+  f:hint "Når du slår 6 gange, venter du 1 sekser. Hvor mange gange 6 slag er der i 30?"@da ;
+  f:because "6, 12, 18, 24, 30. Det er 5 gange. Du skal ikke blive overrasket, hvis det bliver 3 eller 8."@da .
+
+f:chance-forsoeg-den-skaeve a f:NumberTask ; f:exercises f:chance-forsoeg ;
+  f:figure "trial-task-skew" ;
+  f:prompt "Her er 280 slag med en anden terning. Ét tal kommer for tit. Hvilket?"@da ;
+  f:answer 5 ;
+  f:hint "Hvilken søjle er langt fra de andre?"@da ;
+  f:because "Fem af søjlerne er næsten lige høje. Den sjette er cirka dobbelt så høj. Med så mange slag er det svært at tro på held."@da .
+
+f:chance-forsoeg-hvem-ved-mest a f:OrderTask ; f:exercises f:chance-forsoeg ;
+  f:prompt "Fire hold vil undersøge den samme mønt. Hvem kan stole mest på deres svar? Læg den, der kan stole mindst på svaret, først."@da ;
+  f:order ( "kastede 5 gange"@da "kastede 20 gange"@da "kastede 200 gange"@da "kastede 5000 gange"@da ) ;
+  f:hint "Hvornår kan en enkelt heldig række ændre det hele?"@da ;
+  f:because "Jo flere kast, jo mere drukner heldet."@da .
+
+f:chance-forsoeg-kaedet-sammen a f:OrderTask ; f:exercises f:chance-forsoeg ;
+  f:prompt "En ven vil vide, om en terning er skæv. Læg det, din ven skal gøre, i rækkefølge."@da ;
+  f:order ( "stille et spørgsmål"@da "lave regler og en tom tabel"@da "slå og sætte streger"@da "tælle stregerne"@da "svare på spørgsmålet"@da ) ;
+  f:hint "Hvad skal være klar før det første slag? Og hvad skal du vide, før du kan svare?"@da ;
+  f:because "Alt, der kan give dig lyst til at snyde, er bestemt før det første slag."@da .
+
+f:chance-forsoeg-krone-40 a f:NumberTask ; f:exercises f:chance-forsoeg ;
+  f:prompt "Du kaster en mønt 40 gange. Den viser krone 23 gange. Hvor mange flere er det, end du ventede?"@da ;
+  f:answer 3 ;
+  f:hint "Hvor mange kroner venter du, når plat og krone har lige stor chance?"@da ;
+  f:because "Du venter 20 af hver. 21, 22, 23. Det er helt almindeligt at ramme lidt ved siden af."@da .
+
+f:chance-forsoeg-tegnestiften a f:NumberTask ; f:exercises f:chance-forsoeg ;
+  f:prompt "En tegnestift bliver kastet 100 gange. Den lander på siden 62 gange. Resten af gangene lander den på hovedet. Hvor mange gange er det?"@da ;
+  f:answer 38 ;
+  f:hint "Tæl fra 62 op til 70, og så videre op til 100."@da ;
+  f:because "8 op til 70, og 30 mere op til 100. Det er 38. Nu ved du noget, som du ikke kunne se på stiften."@da .
+
+f:chance-forsoeg-stol-paa-det a f:SortTask ; f:exercises f:chance-forsoeg ;
+  f:prompt "Her er resultatet af fem forsøg med hver sin terning. Hvilke terninger er næsten sikkert skæve, og hvilke kan sagtens være ærlige?"@da ;
+  f:groups (
+    [ f:label "Næsten sikkert skæv"@da ; f:cards ( f:forsoeg-2 f:forsoeg-5 ) ]
+    [ f:label "Kan være ærlig"@da ; f:cards ( f:forsoeg-1 f:forsoeg-3 f:forsoeg-4 ) ]
+  ) ;
+  f:hint "Se både på søjlerne og på, hvor mange slag der er. Få slag ser næsten altid ujævne ud."@da ;
+  f:because "Forsøg 2 og 5 har 600 slag, og én søjle er dobbelt så høj som de andre. Forsøg 1 har kun 12 slag. Der kan det ujævne sagtens være held. Forsøg 4 har 60 slag, og det er også få."@da .
+
+f:chance-forsoeg-ikke-tilbage a f:NumberTask ; f:exercises f:chance-forsoeg ;
+  f:prompt "En ærlig mønt har vist krone 10 gange i de første 10 kast. Nu kaster du 100 gange mere. Cirka hvor mange gange venter du krone i alt i de 110 kast?"@da ;
+  f:answer 60 ;
+  f:hint "Mønten kan ikke huske noget. Hvad venter du i de 100 nye kast for sig?"@da ;
+  f:because "Du venter 50 i de nye kast, og så er der de 10. De 10 bliver ikke taget tilbage. De drukner bare."@da .
+
+f:chance-forsoeg-afstanden a f:NumberTask ; f:exercises f:chance-forsoeg ;
+  f:figure "trial-task-600" ;
+  f:prompt "Diagrammet viser 600 slag. Hvor mange flere toere end seksere er der?"@da ;
+  f:answer 21 ;
+  f:hint "Tallene står over søjlerne. Tæl fra det mindste op til det største."@da ;
+  f:because "92 til 113 er 21. Det lyder af meget, men søjlerne er næsten lige høje."@da .
+
+f:chance-forsoeg-stop-selv a f:NumberTask ; f:exercises f:chance-forsoeg ;
+  f:prompt "En, der gerne vil have mange kroner, kaster en mønt og stopper efter det kast, hvor der er flest kroner i forhold til plat. Kastene er plat, krone, krone, krone, plat, plat, plat, krone. Efter hvilket kast stopper snyderen?"@da ;
+  f:answer 4 ;
+  f:hint "Hold øje med, hvor mange flere kroner end plat der er, efter hvert kast."@da ;
+  f:because "Efter 4 kast er der 3 kroner og 1 plat. Alle 8 kast giver 4 af hver. Den, der selv vælger, hvornår der stoppes, kan få det til at se skævt ud."@da .
+
+f:forsoeg-1 a f:Card ; f:label "forsøg 1"@da ; f:figure "trial-card-1" ; f:source <https://lex.dk/sandsynlighed> .
+f:forsoeg-2 a f:Card ; f:label "forsøg 2"@da ; f:figure "trial-card-2" ; f:source <https://lex.dk/sandsynlighed> .
+f:forsoeg-3 a f:Card ; f:label "forsøg 3"@da ; f:figure "trial-card-3" ; f:source <https://lex.dk/sandsynlighed> .
+f:forsoeg-4 a f:Card ; f:label "forsøg 4"@da ; f:figure "trial-card-4" ; f:source <https://lex.dk/sandsynlighed> .
+f:forsoeg-5 a f:Card ; f:label "forsøg 5"@da ; f:figure "trial-card-5" ; f:source <https://lex.dk/sandsynlighed> .
