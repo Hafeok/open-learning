@@ -6,6 +6,14 @@
     @* Read-only, so there is no screen keyboard and no cursor to misplace. The keys of a real keyboard work as the pad. *@
     <input class="f-answer number" @ref="field" value="@NumberTask.Show(number)" readonly disabled="@Disabled"
            aria-label="Dit svar" @onkeydown="KeyAsync" />
+    @if (HasComma)
+    {
+        <button class="f-btn f-btn--round number" aria-label="Komma" disabled="@(Disabled || !CanSplit)" hidden="@Disabled" @onclick="() => SplitAsync(',')">,</button>
+    }
+    @if (HasBar)
+    {
+        <button class="f-btn f-btn--round number" aria-label="Brøkstreg" disabled="@(Disabled || !CanSplit)" hidden="@Disabled" @onclick="() => SplitAsync('/')">/</button>
+    }
     <button class="f-btn f-btn--round" aria-label="Slet" disabled="@Disabled" hidden="@Disabled" @onclick="DeleteAsync"><Icon Name="delete" /></button>
 </div>
 <div class="f-pad label" hidden="@Disabled">
@@ -16,8 +24,6 @@
 </div>
 
 @code {
-    private const int MaxDigits = 9;
-
     private string number = "";
     private ElementReference field;
 
@@ -28,12 +34,21 @@
     /// <summary>Whether the child can write a number below zero.</summary>
     [Parameter] public bool HasMinus { get; set; }
 
-    /// <summary>The number, or null when there is none.</summary>
+    /// <summary>Whether the child can write a number with a comma.</summary>
+    [Parameter] public bool HasComma { get; set; }
+
+    /// <summary>Whether the child can write a fraction.</summary>
+    [Parameter] public bool HasBar { get; set; }
+
+    /// <summary>The number, or null while there is none, or only the beginning of one, such as "3/".</summary>
     [Parameter] public EventCallback<string?> AnswerChanged { get; set; }
 
     [Parameter] public EventCallback Submitted { get; set; }
 
     private bool IsNegative => number.StartsWith('-');
+
+    /// <summary>A number has one comma or one fraction bar, and a digit before it.</summary>
+    private bool CanSplit => number.Any(char.IsAsciiDigit) && !number.Contains(',') && !number.Contains('/');
 
     protected override void OnInitialized() => number = Initial ?? "";
 
@@ -49,9 +64,11 @@
 
     private Task SetAsync(string text)
     {
-        number = text.Count(char.IsAsciiDigit) > MaxDigits ? number : text;
-        return AnswerChanged.InvokeAsync(number.Any(char.IsAsciiDigit) ? number : null);
+        number = text.Count(char.IsAsciiDigit) > Numeral.MaxDigits ? number : text;
+        return AnswerChanged.InvokeAsync(Numeral.Parse(number) is null ? null : number);
     }
+
+    private Task SplitAsync(char mark) => CanSplit ? SetAsync(number + mark) : Task.CompletedTask;
 
     // The sign can be put on and taken off at any time, so it does not matter whether the child thinks of it first or last.
     private Task TurnSignAsync() => SetAsync(IsNegative ? number[1..] : $"-{number}");
@@ -60,6 +77,8 @@
     {
         [var digit] when char.IsAsciiDigit(digit) => SetAsync(number + digit),
         "-" when HasMinus => TurnSignAsync(),
+        "," or "." when HasComma => SplitAsync(','),
+        "/" when HasBar => SplitAsync('/'),
         "Backspace" => DeleteAsync(),
         "Enter" => Submitted.InvokeAsync(),
         _ => Task.CompletedTask,

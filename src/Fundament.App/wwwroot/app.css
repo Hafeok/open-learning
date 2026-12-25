@@ -57,6 +57,9 @@ a.f-btn,a.f-node{text-decoration:none}
 .f-chain{max-width:none}
 .f-gear:focus:not(:focus-visible){outline:none}
 input.f-answer{width:320px;text-align:center;color:var(--ink)}
+/* With keys beside it, the field gives way, so the row stays one row. */
+.f-row:has(>input.f-answer~.f-btn~.f-btn){flex-wrap:nowrap}
+.f-row>input.f-answer:has(~.f-btn~.f-btn){flex:0 1 320px;min-width:150px}
 .app-build{display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--space-2);align-items:center;padding:var(--space-2);border:3px solid var(--ink);border-radius:var(--radius-soft)}
 .app-build p{margin:0}
 @container(max-width:900px){.f-screen main.is-grid{grid-template-columns:minmax(0,1fr)}.f-screen main:has(.f-pad) .app-figure svg{max-height:260px}}
