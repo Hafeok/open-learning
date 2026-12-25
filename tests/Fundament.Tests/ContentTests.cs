@@ -364,7 +364,7 @@ public class ContentTests
     /// <summary>A misspelt mark, such as {eng:Hello}, or one inside another would be shown to the child as it stands.</summary>
     [Fact]
     public void Every_mark_in_a_text_is_understood() =>
-        Assert.Empty(ContentFiles.Package.SpokenTexts.Select(MarkedText.Plain).Where(t => t.Contains('{') || t.Contains('}')));
+        Assert.DoesNotContain(ContentFiles.Package.SpokenTexts.Select(MarkedText.Plain), t => t.Contains('{') || t.Contains('}'));
 
     [Fact]
     public void A_recording_is_found_by_the_text_without_marks()
