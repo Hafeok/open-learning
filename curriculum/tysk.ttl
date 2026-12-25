@@ -18,17 +18,18 @@ f:tysk-strand-verden a f:Strand ; f:label "Lande, der taler tysk"@da .
 
 f:ty-hilse a f:Concept ; f:label "Hallo!"@da ; f:subject f:Tysk ;
   f:strand f:tysk-strand-samtale ; f:stage f:tysk-stage-0 ; f:gradeBand 9 ;
-  f:requires f:lytte ;
+  f:requires f:lytte, f:laese-ord ;
   f:goal "Jeg kan hilse og præsentere mig"@da .
 
 f:ty-ligner-dansk a f:Concept ; f:label "Ord, der ligner"@da ; f:subject f:Tysk ;
   f:strand f:tysk-strand-ord ; f:stage f:tysk-stage-0 ; f:gradeBand 9 ;
+  f:requires f:laese-ord ;
   f:goal "Jeg kan gætte Haus, Milch og Finger"@da .
 
 f:ty-lyde a f:Concept ; f:label "Tyske lyde"@da ; f:subject f:Tysk ;
   f:strand f:tysk-strand-ord ; f:stage f:tysk-stage-0 ; f:gradeBand 9 ;
-  f:requires f:ty-hilse ;
-  f:goal "Jeg kan sige ich, ach, z og ü"@da .
+  f:requires f:ty-hilse, f:ty-ligner-dansk ;
+  f:goal "Jeg kan regne ud, hvordan ch, z og ü siges i et tysk ord"@da .
 
 f:ty-tal a f:Concept ; f:label "Eins, zwei, drei"@da ; f:subject f:Tysk ;
   f:strand f:tysk-strand-ord ; f:stage f:tysk-stage-1 ; f:gradeBand 9 ;
@@ -47,7 +48,7 @@ f:ty-spoergeord a f:Concept ; f:label "Wer, wie, was"@da ; f:subject f:Tysk ;
 
 f:ty-laese-ord a f:Concept ; f:label "Fra lyd til skrift"@da ; f:subject f:Tysk ;
   f:strand f:tysk-strand-tekst ; f:stage f:tysk-stage-1 ; f:gradeBand 9 ;
-  f:requires f:ty-lyde, f:laese-ord ;
+  f:requires f:ty-lyde ;
   f:goal "Jeg kan læse et nyt ord rigtigt op, fordi reglerne næsten altid holder"@da .
 
 f:ty-lange-ord a f:Concept ; f:label "Verdens længste ord"@da ; f:subject f:Tysk ;
