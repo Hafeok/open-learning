@@ -1,0 +1,188 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Emnet kræver Gentagelser og Plus. Derfor bliver alt lagt sammen, og der bliver ikke trukket fra.
+#
+# Kontrol af facit: hvert program er skrevet af i Python og kørt. Svaret er det tal, der blev vist.
+# Rækkefølgen, når man bytter to variable, er prøvet i alle rækkefølger: kun én bytter rigtigt, uden at et tal går tabt.
+# At 255 bliver til 0, er regnet med 8 bit.
+
+f:modul-variabel-i-kode a f:Module ;
+  f:teaches f:variabel-i-kode ;
+  f:question "Hvordan husker et spil, hvor mange point du har?"@da ;
+  f:steps (
+    [ f:figure "mem-box" ;
+      f:text "Et spil skal huske dine point. Derfor får det et sted at gemme et tal. Stedet har {a:en værdi}, og det har et navn. Det hedder en variabel. Her er navnet point, og værdien er 7. Navnet bliver ved med at være det samme, men værdien må gerne skifte."@da ;
+      f:sources (
+        [ f:claim "En variabel er et navn på et sted i hukommelsen, hvor der ligger en værdi."@da ; f:title "Variable (computer science) på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Variable_(computer_science)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-start" ;
+      f:text "Hvad er der i en variabel, før nogen har lagt noget i? I nogle sprog kan man ikke vide det. Der ligger et tal, men ingen ved hvilket. Derfor begynder spillet med at sige: {a:sæt point til 0}. Det hedder at give den en startværdi."@da ;
+      f:sources (
+        [ f:claim "En variabel uden startværdi har en værdi, men ikke en, man kan forudsige."@da ; f:title "Uninitialized variable på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Uninitialized_variable> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-add" ;
+      f:text "Du fanger en mønt. Så står der: sæt point til point + 1. Læs det bagfra. Computeren kigger i kassen og finder {a:7}. Den regner 7 + 1 ud. Så lægger den {b:8} ned i den samme kasse. Tallet 7 er væk, for der er kun plads til ét ad gangen."@da ]
+    [ f:figure "mem-equal" ;
+      f:text "I mange sprog skriver man {a:x = x + 1}. I matematik ville det være umuligt, for intet tal er én større end sig selv. Men her betyder lighedstegnet ikke er lig med. Det betyder: regn højre side ud, og læg svaret i x. Det er en ordre og ikke en påstand."@da ;
+      f:sources (
+        [ f:claim "I mange programmeringssprog betyder lighedstegnet, at en værdi bliver lagt i en variabel, og ikke at to ting er ens."@da ; f:title "Assignment (computer science) på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Assignment_(computer_science)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-equal" ;
+      f:text "Hvorfor valgte man så det tegn? Det gjorde nogle af de første sprog omkring 1950, og så blev det en vane. Mange synes, det var et dårligt valg. Nogle sprog bruger i stedet et kolon foran lighedstegnet, så man ikke tager fejl. Andre bruger en pil mod venstre. Pilen siger det tydeligst: noget bliver flyttet ind i x."@da ;
+      f:sources (
+        [ f:claim "Lighedstegnet som tildeling går tilbage til omkring 1950 og blev udbredt af Fortran. Det er blevet kritiseret, og nogle sprog bruger kolon og lighedstegn eller en pil."@da ; f:title "Assignment (computer science) på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Assignment_(computer_science)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-loop" ;
+      f:text "Sæt nu variablen ind i en løkke. Hver runde lægger {b:5} til. Teksten i løkken er den samme hver gang, men tallet er nyt. Det er hele tricket. Robotten kom videre i sin løkke, fordi dens felt blev et nyt hver gang. Point skal også huskes fra runde til runde. Det gør variablen."@da ]
+    [ f:figure "mem-loop" ;
+      f:text "Nu kan du også se, hvordan robotten talte sine runder. Den har en variabel, der hedder runde. Den begynder på 0 og får 1 mere, hver gang løkken er færdig. Når den er nået til 4, går den videre. Gentag 4 gange er bare en kort måde at skrive det på."@da ]
+    [ f:figure "mem-order" ;
+      f:text "Rækkefølgen betyder noget her. {a:Sæt til 3} og {b:læg 2 til} giver 5. Bytter du dem om, giver det 3, for det sidste visker alt ud, der var før. At sætte er noget andet end at lægge til. Den fejl er der mange spil, der har haft."@da ]
+    [ f:figure "mem-copy" ;
+      f:text "Hvad sker der, når der står b = a? {b:b} får en kopi af tallet. De to bliver ikke bundet sammen. Sætter du bagefter {a:a} til 9, er b stadig 4. Computeren husker ikke, hvor tallet kom fra. Den husker kun tallet."@da ]
+    [ f:figure "mem-swap" ;
+      f:text "Nu en gåde: a er 3, og b er 8. Byt dem! Skriver du a = b, bliver a til 8. Men så er 3 væk, og b = a hjælper ikke. Du skal bruge {a:en ekstra kasse}. Det er som at bytte saft og mælk mellem to glas. Du må have et tomt glas."@da ;
+      f:sources (
+        [ f:claim "To variable byttes tit ved hjælp af en tredje, midlertidig variabel."@da ; f:title "Swap (computer programming) på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Swap_(computer_programming)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-names" ;
+      f:text "Computeren er ligeglad med, hvad du kalder en variabel. Den kan ikke læse {a:point} og tænke på point. Men det kan mennesker. Om et halvt år er du selv en fremmed i dit program. Så giv den et navn, der siger, hvad tallet betyder."@da ]
+    [ f:figure "mem-kinds" ;
+      f:text "En variabel kan gemme andet end tal. Den kan gemme {b:et ord}, som dit navn. Den kan gemme ja eller nej, som om du har fundet nøglen. Et spil har tusindvis af dem: hvor du står, hvor hurtigt du løber, og hvilken farve hatten har. Alle dem tilsammen er spillets tilstand."@da ]
+    [ f:figure "mem-power" ;
+      f:text "Kassen er et rigtigt sted. Den ligger i en hukommelse, der hedder RAM. RAM er hurtig, men den glemmer alt, når strømmen går. Derfor er dine point væk, hvis du ikke har gemt. At gemme er at kopiere variablerne over et sted, der husker uden strøm."@da ;
+      f:sources (
+        [ f:claim "RAM mister sit indhold, når strømmen bliver afbrudt."@da ; f:title "RAM i Lex" ; f:url <https://lex.dk/RAM> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-power" ;
+      f:text "Hvorfor glemmer den? Hvert lille ja eller nej er en bitte lille smule elektricitet i en slags spand. Og spanden er utæt! Derfor læser computeren den og fylder den op igen, mange gange i sekundet. Uden strøm er der ingen til at fylde på."@da ;
+      f:sources (
+        [ f:claim "I DRAM ligger hver bit som ladning i en lille kondensator, der lækker og derfor hele tiden må genopfriskes."@da ; f:title "Dynamic random-access memory på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Dynamic_random-access_memory> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-memory" ;
+      f:text "Hukommelsen er en lang række små rum, og hvert rum har et nummer. Når du skriver {a:point}, slår computeren op, hvilket rum det er. Så slipper du for at huske numrene. Et navn i stedet for et nummer er en af de bedste ideer i programmering."@da ;
+      f:sources (
+        [ f:claim "Et variabelnavn står for en adresse i hukommelsen."@da ; f:title "Variable (computer science) på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Variable_(computer_science)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-bits" ;
+      f:text "Inde i et rum er der ingen cifre. Der er små kontakter, tændt eller slukket. Én hedder en bit, og {a:otte} på række hedder en byte. Én kontakt kan stå på 2 måder. Hver ny kontakt fordobler det: 4, 8, 16, 32, 64, 128, 256. Det mindste tal er 0, så det største er 255."@da ;
+      f:sources (
+        [ f:claim "En bit har to mulige værdier."@da ; f:title "Bit, binær enhed i Lex" ; f:url <https://lex.dk/bit_-_binær_enhed> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En byte er 8 bit og kan have 256 forskellige værdier."@da ; f:title "Byte i Lex" ; f:url <https://lex.dk/byte> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-overflow" ;
+      f:text "Hvad sker der så, når {a:255} får 1 til? Alle kontakter er tændt, og der er ikke flere. De slår alle sammen om, og så står der {b:0}. Det er som en gammel kilometertæller, der går fra 999 til 000. Det hedder overløb."@da ;
+      f:sources (
+        [ f:claim "Når et tal bliver for stort til de bits, der er, begynder det forfra. For 8 bit er det største tal 255."@da ; f:title "Integer overflow på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Integer_overflow> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-overflow" ;
+      f:text "Det er sket i et berømt spil. I Pac-Man gemte man nummeret på banen i 8 bit. Men dygtige spillere nåede til bane 256. Så løb tallet over, og banen blev tegnet forkert. Den kan ikke gennemføres, uanset hvor god man er."@da ;
+      f:sources (
+        [ f:claim "På bane 256 i Pac-Man giver et overløb en bane, der er indlæst forkert og ikke kan gennemføres."@da ; f:title "Pac-Man på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Pac-Man> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mem-try" ;
+      f:text "Prøv selv! Skriv point på en kop, og læg klodser i. Lad en ven læse et program op, én linje ad gangen. Du er hukommelsen. Sæt til 3 betyder: tøm koppen, og læg 3 i. Læg 2 til betyder: lad dem ligge, og læg 2 oveni."@da ]
+  ) ;
+  f:tasks (
+    f:variabel-i-kode-foelg-tallet
+    f:variabel-i-kode-variabel-eller-fast
+    f:variabel-i-kode-guld-i-loekke
+    f:variabel-i-kode-altid-fem
+    f:variabel-i-kode-kopien
+    f:variabel-i-kode-byt-to-glas
+    f:variabel-i-kode-ord-om-hukommelse
+    f:variabel-i-kode-trekanten
+    f:variabel-i-kode-fordobling
+    f:variabel-i-kode-overloeb
+  ) .
+
+f:variabel-i-kode-foelg-tallet a f:NumberTask ; f:exercises f:variabel-i-kode ;
+  f:figure "mem-t-trace" ;
+  f:prompt "Kør programmet. Hvilket tal bliver vist?"@da ;
+  f:answer 10 ;
+  f:hint "Skriv værdien af point ned efter hver linje. Streg den gamle ud."@da ;
+  f:because "Efter linje 1 er der 4. Så er der 7, og så er der 10."@da .
+
+f:variabel-i-kode-variabel-eller-fast a f:SortTask ; f:exercises f:variabel-i-kode ;
+  f:prompt "Et brætspil er lavet om til en computer. Hvad skifter, mens man spiller, og hvad er det samme hele tiden?"@da ;
+  f:groups (
+    [ f:label "Skifter"@da ; f:cards ( f:vk-point f:vk-liv f:vk-tid ) ]
+    [ f:label "Altid det samme"@da ; f:cards ( f:vk-felter f:vk-uge f:vk-titel ) ]
+  ) ;
+  f:hint "Tænk på midten af et spil. Er det anderledes end i begyndelsen?"@da ;
+  f:because "Det, der skifter, skal have en variabel. Det, der altid er ens, kan skrives én gang og stå fast."@da .
+
+f:variabel-i-kode-guld-i-loekke a f:NumberTask ; f:exercises f:variabel-i-kode ;
+  f:figure "mem-t-loop" ;
+  f:prompt "Kør programmet. Hvilket tal bliver vist?"@da ;
+  f:answer 22 ;
+  f:hint "Linje 1 står uden for løkken. Hvor mange gange bliver linje 3 gjort?"@da ;
+  f:because "Der er 10 fra begyndelsen. Tre runder giver 14, 18 og 22."@da .
+
+f:variabel-i-kode-altid-fem a f:NumberTask ; f:exercises f:variabel-i-kode ;
+  f:figure "mem-t-reset" ;
+  f:prompt "Du vil have 5 point for hver af de 4 runder. Men programmet viser et andet tal. Hvilket?"@da ;
+  f:answer 5 ;
+  f:hint "Kør én runde. Hvad sker der med pointene i linje 2 i den næste runde?"@da ;
+  f:because "Linje 2 sætter point til 0 i hver runde, så det gamle bliver visket ud. Linjen skal stå før løkken og kun gøres én gang."@da .
+
+f:variabel-i-kode-kopien a f:NumberTask ; f:exercises f:variabel-i-kode ;
+  f:figure "mem-t-copy" ;
+  f:prompt "Kør programmet. Hvilket tal bliver vist?"@da ;
+  f:answer 6 ;
+  f:hint "Hvad står der i b lige efter linje 2? Er der nogen linje, der lægger noget nyt i b bagefter?"@da ;
+  f:because "b fik en kopi af 6. Da a blev til 11, skete der ikke noget med b. Kun en linje, der begynder med b, kan ændre b."@da .
+
+f:variabel-i-kode-byt-to-glas a f:OrderTask ; f:exercises f:variabel-i-kode ;
+  f:figure "mem-t-swap" ;
+  f:prompt "Byt tallene i a og b. Du har også en tom variabel, der hedder ekstra. Begynd med at gemme a. Her betyder a = b, at a får tallet fra b."@da ;
+  f:order ( "ekstra = a"@da "a = b"@da "b = ekstra"@da "vis a og b"@da ) ;
+  f:sources (
+    [ f:claim "To variable byttes tit med en midlertidig variabel."@da ; f:title "Swap (computer programming) på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Swap_(computer_programming)> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
+  f:hint "Hvilket tal går tabt, hvis du ikke gemmer det først?"@da ;
+  f:because "Først ligger a sikkert i ekstra. Så må a få tallet fra b. Til sidst får b det, der blev gemt."@da .
+
+f:variabel-i-kode-ord-om-hukommelse a f:FillSentencesTask ; f:exercises f:variabel-i-kode ;
+  f:prompt "Læg det ord i hvert hul, der passer."@da ;
+  f:sentences (
+    [ f:text "Når du fanger en mønt, får point en ny _."@da ; f:word "værdi" ; f:figure "mem-c-score" ]
+    [ f:text "Det første tal, point får, hedder dens _."@da ; f:word "startværdi" ; f:figure "mem-c-title" ]
+    [ f:text "Går strømmen, bliver RAM _."@da ; f:word "tom" ; f:figure "mem-c-hearts" ]
+    [ f:text "Navnet skal fortælle, hvad tallet _."@da ; f:word "betyder" ; f:figure "mem-c-time" ]
+  ) ;
+  f:distractors ( "adresse" "evig" ) ;
+  f:hint "Læs sætningen højt med ordet i."@da ;
+  f:because "Navn, værdi og startværdi. De tre ting skal du have styr på for hver variabel."@da .
+
+f:variabel-i-kode-trekanten a f:NumberTask ; f:exercises f:variabel-i-kode ;
+  f:figure "mem-t-two" ;
+  f:prompt "Følg både a og b. Hvilket tal er der i b til sidst?"@da ;
+  f:answer 10 ;
+  f:hint "Lav en tabel med to søjler, a og b. Skriv en ny række for hver runde."@da ;
+  f:because "b får først 1, så 2, så 3 og så 4. Det giver 1, 3, 6 og 10. To variable, der hjælper hinanden, kan meget mere end én."@da .
+
+f:variabel-i-kode-fordobling a f:NumberTask ; f:exercises f:variabel-i-kode ;
+  f:figure "mem-t-double" ;
+  f:prompt "I linje 3 bliver x lagt til sig selv. Hvilket tal bliver vist?"@da ;
+  f:answer 32 ;
+  f:hint "Hvad er x efter den første runde? Og efter den næste? Brug altid det nyeste tal."@da ;
+  f:because "1 bliver til 2, 4, 8, 16 og 32. Hver runde begynder med det, den forrige sluttede med. Med 8 runder ville du nå 256, ligesom med 8 bit."@da .
+
+f:variabel-i-kode-overloeb a f:NumberTask ; f:exercises f:variabel-i-kode ;
+  f:figure "mem-overflow" ;
+  f:prompt "Et gammelt spil gemmer point i én byte, så det højeste tal er 255. Efter 255 kommer 0. Du har 250 point og får 10 mere. Hvilket tal viser spillet?"@da ;
+  f:answer 4 ;
+  f:sources (
+    [ f:claim "Med 8 bit er 255 det største tal, og derefter begynder det forfra."@da ; f:title "Integer overflow på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Integer_overflow> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
+  f:hint "Tæl 10 frem fra 250. Hvad kommer efter 255?"@da ;
+  f:because "Fem skridt bringer dig til 255. Det sjette giver 0. De sidste fire giver 1, 2, 3 og 4."@da .
+
+f:vk-point a f:Card ; f:label "dine point"@da ; f:figure "mem-c-score" ; f:source <https://en.wikipedia.org/wiki/Variable_(computer_science)> .
+f:vk-liv a f:Card ; f:label "dine liv"@da ; f:figure "mem-c-hearts" ; f:source <https://en.wikipedia.org/wiki/Variable_(computer_science)> .
+f:vk-tid a f:Card ; f:label "tiden der er tilbage"@da ; f:figure "mem-c-time" ; f:source <https://en.wikipedia.org/wiki/Variable_(computer_science)> .
+f:vk-felter a f:Card ; f:label "felter på brættet"@da ; f:figure "mem-c-board" ; f:source <https://en.wikipedia.org/wiki/Variable_(computer_science)> .
+f:vk-uge a f:Card ; f:label "dage i en uge"@da ; f:figure "mem-c-days" ; f:source <https://en.wikipedia.org/wiki/Variable_(computer_science)> .
+f:vk-titel a f:Card ; f:label "spillets navn"@da ; f:figure "mem-c-title" ; f:source <https://en.wikipedia.org/wiki/Variable_(computer_science)> .
