@@ -83,11 +83,50 @@ public class ContentTests
             ContentFiles.Paths.Where(p => p.StartsWith("modules/", StringComparison.Ordinal)),
             path => Assert.Contains("Kontrol af facit", ContentFiles.Read(path)));
 
+    /// <summary>
+    /// An address in a comment is seen by nobody who learns. The modules in the list are from before the rule.
+    /// Give one its sources, and delete its line in the same pull request.
+    /// </summary>
+    [Fact]
+    public void Every_module_shows_its_sources_or_says_why_it_has_none()
+    {
+        HashSet<string> waiting = [.. File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "modules-without-sources.txt"))];
+        Assert.All(
+            ContentFiles.Paths.Where(p => p.StartsWith("modules/", StringComparison.Ordinal) && !waiting.Contains(Path.GetFileNameWithoutExtension(p))),
+            path =>
+            {
+                string file = ContentFiles.Read(path);
+                Assert.DoesNotMatch("(?m)^ *#.*https?://", file);
+                Assert.Matches(@"f:sources? |# Ingen kilder:", file);
+            });
+    }
+
+    [Theory]
+    [InlineData("f:modul-test a f:Module ;", ".")]
+    [InlineData("f:test a f:NumberTask ;", ".")]
+    [InlineData("f:modul-test a f:Module ; f:steps ( [ f:text \"Vand.\"@da ;", "] ) .")]
+    public void A_source_says_what_it_backs_and_where_to_read_it(string place, string end)
+    {
+        const string good = "f:claim \"Vand koger.\"@da ; f:title \"Vand\" ; f:url <https://lex.dk/vand>";
+        Assert.False(IsRefused(good));
+        Assert.False(IsRefused(good + " ; f:read \"2026-12-25\"^^xsd:date"));
+        Assert.True(IsRefused(good + " ; f:read \"i går\""));
+        Assert.True(IsRefused(good.Replace("f:claim \"Vand koger.\"@da ;", "")));
+        Assert.True(IsRefused(good.Replace("f:title \"Vand\" ;", "")));
+        Assert.True(IsRefused(good.Replace("<https://lex.dk/vand>", "\"lex.dk\"")));
+
+        bool IsRefused(string source) => Violations($"""
+            @prefix f: <https://example.org/fundament#> .
+            @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+            {place} f:sources ( [ {source} ] ) {end}
+            """).Any(m => m.Contains("En kilde har"));
+    }
+
     [Fact]
     public void Every_dream_says_where_its_facts_come_from() =>
         Assert.All(
             ContentFiles.Paths.Where(p => p.StartsWith("dreams/", StringComparison.Ordinal)),
-            path => Assert.Matches("(?s)# Kilder:.*https://", ContentFiles.Read(path)));
+            path => Assert.Matches("(?s)(# Kilder:|f:sources ).*https://", ContentFiles.Read(path)));
 
     [Fact]
     public void A_dream_uses_a_concept_once() =>

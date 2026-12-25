@@ -5,7 +5,10 @@ f:modul-test a f:Module ;
   f:teaches f:sammensatte-ord ;
   f:question "Et spørgsmål?"@da ;
   f:steps ( [ f:figure "test" ; f:text "Her er {a:hus} og {b:båd}."@da ] [ f:text "Nu er det en {a:hus}{b:båd}."@da ] ) ;
-  f:tasks ( f:t1 f:t2 f:t3 f:t4 f:t5 f:t6 ) .
+  f:tasks ( f:t1 f:t2 f:t3 f:t4 f:t5 f:t6 ) ;
+  f:sources (
+    [ f:claim "En husbåd er en båd, man bor på."@da ; f:title "Husbåd" ; f:url <https://example.org/husbåd> ; f:read "2026-12-25"^^<http://www.w3.org/2001/XMLSchema#date> ]
+    [ f:claim "En båd flyder."@da ; f:title "Båd" ; f:url <https://example.org/båd> ] ) .
 
 f:t1 a f:BuildWordTask ; f:exercises f:sammensatte-ord ; f:prompt "Byg t1."@da ; f:word "husbåd" ;
   f:parts ( "hus" "båd" ) ; f:distractors ( "ko" ) ; f:hint "Vink 1."@da ; f:because "Fordi 1."@da .
