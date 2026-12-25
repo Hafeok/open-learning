@@ -1,18 +1,22 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Målet for første version. Konceptet kræver Tandhjul og Forhold.
 # Cyklen har en kæde mellem hjulene. Her bruges kun, at tænderne stadig følges ad. Resten hører til Kæde, rem og cykelgear.
 # De to rumlige opgaver er tand-nummer og mærkerne, der mødes (beslutning 25).
 #
 # Kontrol af facit: et særskilt script tæller tænderne på hvert tandhjul i SVG-filerne og drejer hjulene tand for tand.
-# Omdrejningerne står i omvendt forhold til antallet af tænder (https://lex.dk/gear).
+# Omdrejningerne står i omvendt forhold til antallet af tænder.
 #
 # De nye trin er regnet efter: 32 delt med 8 er 4, 30 delt med 10 er 3. Tænderne på figurerne er talt i svg-filerne.
-# Drejer et hjul 3 gange så hurtigt, er drejningsmomentet en tredjedel, når man ser bort fra gnidning (https://lex.dk/gear).
+# Drejer et hjul 3 gange så hurtigt, er drejningsmomentet en tredjedel, når man ser bort fra gnidning.
 
 f:modul-udveksling a f:Module ;
   f:teaches f:udveksling ;
   f:question "Hvorfor kører cyklen hurtigere i et højt gear?"@da ;
+  f:sources (
+    [ f:claim "Omdrejningerne står i omvendt forhold til antallet af tænder."@da ; f:title "Gear" ; f:url <https://lex.dk/gear> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
   f:steps (
     [ f:figure "ratio-gears-24-8" ;
       f:text "{a:Det store hjul} har 24 tænder. {b:Det lille hjul} har 8. Tænderne følges ad, så når det store flytter sig 1 tand, flytter det lille sig også 1 tand."@da ]

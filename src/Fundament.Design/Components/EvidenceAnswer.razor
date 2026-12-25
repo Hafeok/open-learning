@@ -7,7 +7,7 @@
             {
                 <SpeechButton Text="@line" Label="@($"Læs linje {index + 1} op")" />
             }
-            <button class="read-medium" disabled="@Disabled" aria-pressed="@(chosen.Contains(line) ? "true" : "false")" @onclick="() => PointAsync(line)">@line</button>
+            <button class="read-medium" disabled="@Disabled" aria-pressed="@(chosen.Contains(line) ? "true" : "false")" @onclick="() => PointAsync(line)">@MarkedText.Plain(line)</button>
         </div>
     }
     @if (Task.Evidence.Count > 1)

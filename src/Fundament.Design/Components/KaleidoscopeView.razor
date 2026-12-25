@@ -13,7 +13,7 @@
     }
     <div class="app-kaleidoscope-bar label">
         <div class="f-row" role="group" aria-label="Vinklen mellem spejlene">
-            <ActionButton Icon="less" Name="Færre spejlbilleder" disabled="@(Index == 0)" OnClick="() => OpenAsync(-1)" />
+            <ActionButton Icon="less" Name="Færre spejlbilleder" disabled="@(!isReady || Index == 0)" OnClick="() => OpenAsync(-1)" />
             <output class="app-angle" aria-label="@Description">
                 <svg viewBox="-29 -3 58 32" aria-hidden="true">
                     <path class="is-real" d="@Slice" />
@@ -21,12 +21,12 @@
                 </svg>
                 <span><b>@degrees°</b><span>@Kaleidoscope.Pictures(degrees) billeder</span></span>
             </output>
-            <ActionButton Icon="more" Name="Flere spejlbilleder" disabled="@(Index == Kaleidoscope.Angles.Count - 1)" OnClick="() => OpenAsync(1)" />
+            <ActionButton Icon="more" Name="Flere spejlbilleder" disabled="@(!isReady || Index == Kaleidoscope.Angles.Count - 1)" OnClick="() => OpenAsync(1)" />
         </div>
         <div class="f-row">
-            <ActionButton Icon="slice" Name="Se det ægte stykke" aria-pressed="@(isAlone ? "true" : "false")" OnClick="ToggleAloneAsync" />
-            <ActionButton Icon="@(isTurning ? "pause" : "turn")" Name="@(isTurning ? "Stop" : "Drej")" OnClick="ToggleTurningAsync" />
-            <ActionButton Icon="die" Name="Nyt glas" OnClick="ShakeAsync" />
+            <ActionButton Icon="slice" Name="Se det ægte stykke" disabled="@(!isReady)" aria-pressed="@(isAlone ? "true" : "false")" OnClick="ToggleAloneAsync" />
+            <ActionButton Icon="@(isTurning ? "pause" : "turn")" Name="@(isTurning ? "Stop" : "Drej")" disabled="@(!isReady)" OnClick="ToggleTurningAsync" />
+            <ActionButton Icon="die" Name="Nyt glas" disabled="@(!isReady)" OnClick="ShakeAsync" />
             <ActionButton Icon="erase" Name="Visk ud" disabled="@(!hasDrawing)" OnClick="ClearAsync" />
         </div>
     </div>
@@ -39,6 +39,9 @@
     private DotNetObjectReference<KaleidoscopeView>? self;
     private int degrees;
     private bool isMissing;
+
+    /// <summary>The picture listens. A press before that would change the text and not the picture.</summary>
+    private bool isReady;
     private bool isAlone;
     private bool isTurning = true;
     private bool hasDrawing;
@@ -78,6 +81,7 @@
 
             picture = await module.InvokeAsync<IJSObjectReference>("start", canvas, Kaleidoscope.Axes(degrees), self);
             isTurning = await picture.InvokeAsync<bool>("isTurning");
+            isReady = true;
         }
         catch (JSException)
         {

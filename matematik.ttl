@@ -259,11 +259,31 @@ f:to-terninger a f:Concept ; f:label "To terninger"@da ; f:subject f:Matematik ;
   f:related f:udfaldsrum, f:kombinatorik ;
   f:goal "Jeg kan regne ud, hvilken sum der kommer oftest med to terninger"@da .
 
+f:skaeve-figurer a f:Concept ; f:label "Skæve figurer på tern"@da ; f:subject f:Matematik ;
+  f:strand f:strand-measurement ; f:stage f:stage-1 ;
+  f:requires f:tangram, f:areal, f:linjer, f:minus, f:dele ;
+  f:combines f:tangram, f:areal, f:linjer, f:minus, f:dele ;
+  f:related f:areal-figurer, f:pythagoras ;
+  f:goal "Jeg kan finde arealet af en skæv figur på ternet papir"@da .
+
+f:dobbelt-saa-stor a f:Concept ; f:label "Dobbelt så stor"@da ; f:subject f:Matematik ;
+  f:strand f:strand-measurement ; f:stage f:stage-2 ;
+  f:requires f:rumfang-kasse, f:potenser ;
+  f:combines f:rumfang-kasse, f:areal, f:potenser ;
+  f:related f:skalering ;
+  f:goal "Jeg kan regne ud, hvor meget mere der er i noget, når alle mål bliver lige mange gange så lange"@da .
+
 f:to-termometre a f:Concept ; f:label "To termometre"@da ; f:subject f:Matematik ;
   f:strand f:strand-algebra ; f:stage f:stage-3 ;
   f:requires f:formler, f:regne-negative-tal, f:temperatur ;
   f:combines f:formler, f:regne-negative-tal, f:temperatur, f:talfoelger ;
   f:goal "Jeg kan regne grader om mellem celsius og fahrenheit, også under nul"@da .
+
+f:to-maalinger a f:Concept ; f:label "To målinger"@da ; f:subject f:Matematik ;
+  f:strand f:strand-algebra ; f:stage f:stage-4 ;
+  f:requires f:lineaere-funktioner, f:temperatur ;
+  f:combines f:lineaere-funktioner, f:talfoelger, f:regne-negative-tal, f:temperatur ;
+  f:goal "Jeg kan finde reglen bag to målinger og forudsige, hvad der sker langt væk"@da .
 
 f:talnavne a f:Concept ; f:label "Million, milliard, billion"@da ; f:subject f:Matematik ;
   f:strand f:strand-numbers ; f:stage f:stage-2 ;
@@ -371,7 +391,7 @@ f:funktioner a f:Concept ; f:label "Funktioner"@da ; f:subject f:Matematik ;
 
 f:proportionalitet a f:Concept ; f:label "Ligefrem proportionalitet"@da ; f:subject f:Matematik ;
   f:strand f:strand-algebra ; f:stage f:stage-4 ; f:gradeBand 9 ;
-  f:requires f:funktioner, f:forhold ;
+  f:requires f:funktioner, f:forhold, f:regne-negative-tal ;
   f:goal "Jeg kan genkende y = ax"@da .
 
 f:omvendt-proportionalitet a f:Concept ; f:label "Omvendt proportionalitet"@da ; f:subject f:Matematik ;
@@ -381,7 +401,7 @@ f:omvendt-proportionalitet a f:Concept ; f:label "Omvendt proportionalitet"@da ;
 
 f:lineaere-funktioner a f:Concept ; f:label "Lineære funktioner"@da ; f:subject f:Matematik ;
   f:strand f:strand-algebra ; f:stage f:stage-4 ; f:gradeBand 9 ;
-  f:requires f:proportionalitet, f:regne-negative-tal ;
+  f:requires f:proportionalitet ;
   f:goal "Jeg kan forklare a og b i y = ax + b"@da .
 
 f:ligningssystemer a f:Concept ; f:label "To ligninger med to ubekendte"@da ; f:subject f:Matematik ;
@@ -406,6 +426,7 @@ f:renters-rente a f:Concept ; f:label "Renters rente, lån og opsparing"@da ; f:
 
 f:plane-figurer a f:Concept ; f:label "Plane figurer"@da ; f:subject f:Matematik ;
   f:strand f:strand-geometry ; f:stage f:stage-0 ; f:gradeBand 3 ;
+  f:requires f:taelle ;
   f:goal "Jeg kan genkende figurer på sider og hjørner"@da .
 
 f:rumlige-figurer a f:Concept ; f:label "Rumlige figurer"@da ; f:subject f:Matematik ;
@@ -425,7 +446,7 @@ f:placering a f:Concept ; f:label "Placering i gitter"@da ; f:subject f:Matemati
 
 f:vinkler a f:Concept ; f:label "Vinkler"@da ; f:subject f:Matematik ;
   f:strand f:strand-geometry ; f:stage f:stage-1 ; f:gradeBand 6 ;
-  f:requires f:plane-figurer ;
+  f:requires f:plane-figurer, f:omdrejning ;
   f:goal "Jeg kan kende spids, ret og stump vinkel"@da .
 
 f:maale-vinkler a f:Concept ; f:label "Måle vinkler"@da ; f:subject f:Matematik ;
@@ -611,16 +632,17 @@ f:sortere-data a f:Concept ; f:label "Sortere og tælle data"@da ; f:subject f:M
 
 f:tabel-diagram a f:Concept ; f:label "Tabeller og søjlediagrammer"@da ; f:subject f:Matematik ;
   f:strand f:strand-data ; f:stage f:stage-0 ; f:gradeBand 3 ;
-  f:requires f:sortere-data, f:sammenligne-tal ;
+  f:requires f:sortere-data, f:tallinje ;
   f:goal "Jeg kan vise data og aflæse dem igen"@da .
 
 f:chance a f:Concept ; f:label "Chance"@da ; f:subject f:Matematik ;
   f:strand f:strand-data ; f:stage f:stage-0 ; f:gradeBand 3 ;
+  f:requires f:sammenligne-tal ;
   f:goal "Jeg kan sige, hvad der er mest og mindst sandsynligt"@da .
 
 f:chance-forsoeg a f:Concept ; f:label "Chanceforsøg"@da ; f:subject f:Matematik ;
   f:strand f:strand-data ; f:stage f:stage-1 ; f:gradeBand 3 ;
-  f:requires f:chance, f:tabel-diagram ;
+  f:requires f:chance, f:tabel-diagram, f:minus, f:dele ;
   f:goal "Jeg kan slå med en terning og notere resultatet"@da .
 
 f:undersoegelse a f:Concept ; f:label "Egen undersøgelse"@da ; f:subject f:Matematik ;
@@ -690,8 +712,14 @@ f:udfaldsrum a f:Concept ; f:label "Udfald og sandsynlighed"@da ; f:subject f:Ma
 
 f:kombinatorik a f:Concept ; f:label "Tælle kombinationer"@da ; f:subject f:Matematik ;
   f:strand f:strand-data ; f:stage f:stage-2 ; f:gradeBand 9 ;
-  f:requires f:gange ;
+  f:requires f:gange, f:minus ;
   f:goal "Jeg kan bruge tælletræ og gangeprincip"@da .
+
+f:opdigtede-kast a f:Concept ; f:label "Det opdigtede møntkast"@da ; f:subject f:Matematik ;
+  f:strand f:strand-data ; f:stage f:stage-2 ;
+  f:requires f:chance-forsoeg, f:kombinatorik ;
+  f:combines f:chance-forsoeg, f:tabel-diagram, f:kombinatorik ;
+  f:goal "Jeg kan afsløre opdigtede møntkast ved at tælle serier og skift"@da .
 
 f:teori-og-forsoeg a f:Concept ; f:label "Teori mod forsøg"@da ; f:subject f:Matematik ;
   f:strand f:strand-data ; f:stage f:stage-2 ; f:gradeBand 9 ;
@@ -712,17 +740,18 @@ f:chancemodeller a f:Concept ; f:label "Sandsynlighedsmodeller"@da ; f:subject f
 
 f:nim a f:Concept ; f:label "Vind hver gang"@da ; f:subject f:Matematik ;
   f:strand f:strand-logic ; f:stage f:stage-0 ;
-  f:requires f:taelle ;
+  f:requires f:sammenligne-tal ;
   f:goal "Jeg kan finde ud af, hvorfor den ene altid kan vinde et spil med tændstikker"@da .
 
 f:labyrinter a f:Concept ; f:label "Labyrinter"@da ; f:subject f:Matematik ;
   f:strand f:strand-logic ; f:stage f:stage-0 ;
-  f:requires f:placering ;
+  f:requires f:placering, f:sammenligne-tal ;
   f:related f:flowdiagram, f:korteste-vej ;
   f:goal "Jeg kan finde en metode, der kan løse mange labyrinter"@da .
 
 f:sandhed-og-loegn a f:Concept ; f:label "Riddere og løgnere"@da ; f:subject f:Matematik ;
   f:strand f:strand-logic ; f:stage f:stage-0 ;
+  f:requires f:sammenligne-tal ;
   f:goal "Jeg kan finde ud af, hvem der taler sandt"@da .
 
 f:tangram a f:Concept ; f:label "Samle former"@da ; f:subject f:Matematik ;
@@ -774,6 +803,19 @@ f:skak-strategi a f:Concept ; f:label "Tænke flere træk frem"@da ; f:subject f
   f:strand f:strand-logic ; f:stage f:stage-1 ;
   f:requires f:placering, f:nim ;
   f:goal "Jeg kan planlægge tre træk og se modstanderens bedste svar"@da .
+
+f:taarnet-i-hjoernet a f:Concept ; f:label "Tårnet i hjørnet"@da ; f:subject f:Matematik ;
+  f:strand f:strand-logic ; f:stage f:stage-1 ;
+  f:requires f:labyrinter, f:skak-strategi ;
+  f:combines f:placering, f:nim, f:labyrinter, f:skak-strategi ;
+  f:goal "Jeg kan finde vinderfelterne på et bræt ved at begynde i målet"@da .
+
+f:kryds-af a f:Concept ; f:label "Kryds mulighederne af"@da ; f:subject f:Matematik ;
+  f:strand f:strand-logic ; f:stage f:stage-2 ;
+  f:requires f:sandhed-og-loegn, f:tabel-diagram, f:kombinatorik ;
+  f:combines f:sandhed-og-loegn, f:tabel-diagram, f:kombinatorik ;
+  f:related f:sandhedstabeller ;
+  f:goal "Jeg kan løse en gåde ved at skrive alle muligheder op og krydse dem ud, der ikke passer"@da .
 
 f:sandhedstabeller a f:Concept ; f:label "Og, eller, ikke"@da ; f:subject f:Matematik ;
   f:strand f:strand-logic ; f:stage f:stage-1 ;

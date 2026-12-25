@@ -1,13 +1,11 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver ingenting. Gættet med en grund kommer i Gæt med en grund (f:hypotese) og bruges ikke her.
 #
 # Kontrol af facit: forskellene mellem de to forsøg er skrevet op én for én. Potterne er sammenlignet to og to af et script, som finder det par, hvor kun én ting er forskellig.
-# Hver sortering er et fakta om spørgsmålet: kan svaret måles, kan det findes i spor, eller er det smag? Metoden: https://en.wikipedia.org/wiki/Scientific_method
+# Hver sortering er et fakta om spørgsmålet: kan svaret måles, kan det findes i spor, eller er det smag?
 # En snegl og en bold kan måles med en lineal. Det skal ikke slås op.
-#
-# Francesco Redi 1668, kød i åbne og dækkede glas: https://en.wikipedia.org/wiki/Francesco_Redi. Der kom maddiker på stoffet, men ikke på kødet under det.
-# Forskerne er uenige om, hvorfor vi drømmer: https://en.wikipedia.org/wiki/Dream
 
 f:modul-undre-spoergsmaal a f:Module ;
   f:teaches f:undre-spoergsmaal ;
@@ -30,15 +28,28 @@ f:modul-undre-spoergsmaal a f:Module ;
     [ f:figure "wonder-again" ;
       f:text "Hvor mange gange er nok? Det kommer an på, hvor meget svarene hopper. Ligger de tæt, er få nok. Ligger de spredt, skal du bruge flere. Hvor mange præcis kan man regne ud, men det kræver mere matematik."@da ]
     [ f:figure "wonder-no" ;
-      f:text "Hvad nu, hvis svaret er nej? Så har prøven virket. Før troede du noget, og {a:nu ved du mere}. Den, der kun leder efter ja, bliver let snydt af sig selv."@da ]
+      f:text "Hvad nu, hvis svaret er nej? Så har prøven virket. Før troede du noget, og {a:nu ved du mere}. Den, der kun leder efter ja, bliver let snydt af sig selv."@da ;
+      f:sources (
+        [ f:claim "Mennesker leder tit for meget efter det, der passer med det, de tror i forvejen."@da ; f:title "Tænkning" ; f:url <https://lex.dk/tænkning> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "wonder-redi" ;
-      f:text "Engang troede mange, at råddent kød selv lavede maddiker. I 1668 prøvede Francesco Redi det. Han lagde kød i glas. Nogle var åbne, og nogle havde stof over. Alt andet var ens."@da ]
+      f:text "Engang troede mange, at råddent kød selv lavede maddiker. I 1668 skrev Francesco Redi om en prøve. Han havde lagt kød i glas. Nogle var åbne, og nogle havde stof over. Alt andet var ens."@da ;
+      f:sources (
+        [ f:claim "Mange troede engang, at fluer opstod af råddent kød."@da ; f:title "Spontan genese" ; f:url <https://lex.dk/spontan_genese> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Francesco Redi viste med forsøg, at fluer ikke opstår af noget dødt."@da ; f:title "Francesco Redi" ; f:url <https://lex.dk/Francesco_Redi> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Redi udgav i 1668 en bog om sine forsøg med åbne og dækkede glas."@da ; f:title "Francesco Redi (engelsk Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Francesco_Redi> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "wonder-redi" ;
-      f:text "Der kom kun maddiker på kødet i de åbne glas. Fluerne kunne komme ind dér. De lagde æg, og æggene blev til maddiker. Under stoffet blev kødet også råddent, men uden maddiker."@da ]
+      f:text "Der kom kun maddiker på kødet i de åbne glas. Fluerne kunne komme ind dér. De lagde æg, og æggene blev til maddiker. Under stoffet blev kødet også råddent, men uden maddiker."@da ;
+      f:sources (
+        [ f:claim "Fluer lægger æg på dødt kød, og larverne kaldes maddiker."@da ; f:title "Spyfluer" ; f:url <https://lex.dk/spyfluer> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "wonder-redi" ;
-      f:text "Hvorfor brugte han stof og ikke kun et låg? Under et tæt låg kommer der ikke ny luft ind. Så kunne nogen sige, at det var luften, der manglede. Stof lader luften komme ind, men ikke fluerne. Og der kom maddiker oven på stoffet."@da ]
+      f:text "Hvorfor brugte han stof og ikke kun et låg? Under et tæt låg kommer der ikke ny luft ind. Så kunne nogen sige, at det var luften, der manglede. Stof lader luften komme ind, men ikke fluerne. Og der kom maddiker oven på stoffet."@da ;
+      f:sources (
+        [ f:claim "Redi dækkede nogle glas med stof, så luften kunne komme ind, og der kom maddiker oven på stoffet."@da ; f:title "Francesco Redi (engelsk Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Francesco_Redi> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "wonder-traces" ;
-      f:text "Nogle spørgsmål kan man ikke prøve, fordi det er sket. Hvad spiste dinosaurerne? Så leder man efter spor: tænder og rester af mad i maven. Man finder også gammel afføring, der er blevet til sten. Man spørger stadig, og sporene svarer."@da ]
+      f:text "Nogle spørgsmål kan man ikke prøve, fordi det er sket. Hvad spiste dinosaurerne? Så leder man efter spor, fx tænder. Man finder også afføring, der er blevet til sten, og i den kan der ligge rester af maden. Man spørger stadig, og sporene svarer."@da ;
+      f:sources (
+        [ f:claim "Afføring kan blive til sten, og i den kan man nogle gange se, hvad dyret spiste."@da ; f:title "Koprolit (fossil)" ; f:url <https://lex.dk/koprolit_-_fossil> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Tænderne viser, om en dinosaur åd planter eller kød."@da ; f:title "Dinosaurer" ; f:url <https://lex.dk/dinosaurer> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "wonder-opinion" ;
       f:text "Er blå den pæneste farve? Det kan ingen måle, for svaret ligger ikke i farven. Men du kan ændre spørgsmålet: {a:Hvor mange vælger blå?} Det kan man tælle. Læg mærke til, at det nu er et andet spørgsmål."@da ]
     [ f:figure "wonder-danger" ;
@@ -46,9 +57,14 @@ f:modul-undre-spoergsmaal a f:Module ;
     [ f:figure "wonder-why" ;
       f:text "En prøve fortæller, hvad der sker. Den fortæller ikke altid hvorfor. Men mange små svar kan pege samme vej. Så begynder du at ane en forklaring."@da ]
     [ f:figure "wonder-why" ;
-      f:text "Se på isen igen. Varme går fra det varme til det kolde. Vand ligger tæt om isen og giver varmen hurtigere fra sig end luft. Knust is har flere sider, hvor varmen kan komme ind. Solen sender mere varme ned. Alle tre svar siger: mere varme på kortere tid."@da ]
+      f:text "Se på isen igen. Varme går fra det varme til det kolde. Vand ligger tæt om isen og giver varmen hurtigere fra sig end luft. Knust is har flere sider, hvor varmen kan komme ind. Solen sender mere varme ned. Alle tre svar siger: mere varme på kortere tid."@da ;
+      f:sources (
+        [ f:claim "Vand leder varme over 20 gange så godt som luft, når begge står stille."@da ; f:title "Varmeledningsevne (dansk Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Varmeledningsevne> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Knust is smelter hurtigere end hele isterninger."@da ; f:title "Isterning (dansk Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Isterning> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "wonder-why" ;
-      f:text "Er alting så undersøgt? Slet ikke. Hvorfor drømmer vi? Det er forskerne uenige om. De store gåder bliver løst sådan her: nogen finder et lille spørgsmål, de kan prøve."@da ]
+      f:text "Er alting så undersøgt? Slet ikke. Hvorfor drømmer vi? Det er forskerne uenige om. De store gåder bliver løst sådan her: nogen finder et lille spørgsmål, de kan prøve."@da ;
+      f:sources (
+        [ f:claim "Der er mange forskellige teorier om, hvorfor vi drømmer."@da ; f:title "Drøm" ; f:url <https://lex.dk/drøm> ; f:read "2026-12-25"^^xsd:date ] ) ]
   ) ;
   f:tasks (
     f:undre-spoergsmaal-kan-proeves
@@ -174,14 +190,14 @@ f:undre-spoergsmaal-byg-en-proeve a f:NumberTask ; f:exercises f:undre-spoergsma
   f:hint "Kald papiret A og B. Hver af dem skal prøves med begge slags næser."@da ;
   f:because "A med spids næse, A med stump, B med spids og B med stump. Det er 4. Så kan du se på papiret og på næsen hver for sig."@da .
 
-f:spm-is a f:Card ; f:label "Smelter is hurtigst i vand eller i luft?"@da ; f:figure "thing-ice" ; f:source <https://en.wikipedia.org/wiki/Scientific_method> .
-f:spm-bolde a f:Card ; f:label "Hvilken bold hopper højst?"@da ; f:figure "wonder-c-balls" ; f:source <https://en.wikipedia.org/wiki/Scientific_method> .
-f:spm-papirfly a f:Card ; f:label "Hvor længe flyver papirflyet?"@da ; f:figure "wonder-c-plane" ; f:source <https://en.wikipedia.org/wiki/Scientific_method> .
-f:spm-farver a f:Card ; f:label "Er blå pænere end rød?"@da ; f:figure "wonder-c-colours" ; f:source <https://en.wikipedia.org/wiki/Scientific_method> .
-f:spm-soed a f:Card ; f:label "Er katte sødere end hunde?"@da ; f:figure "word-cat" ; f:source <https://en.wikipedia.org/wiki/Scientific_method> .
-f:redi-aabent-koed a f:Card ; f:label "kød i åbent glas"@da ; f:figure "wonder-jar-open" ; f:source <https://en.wikipedia.org/wiki/Francesco_Redi> .
-f:redi-aabent-fisk a f:Card ; f:label "fisk i åbent glas"@da ; f:figure "wonder-jar-fish" ; f:source <https://en.wikipedia.org/wiki/Francesco_Redi> .
-f:redi-stof a f:Card ; f:label "kød med stof over"@da ; f:figure "wonder-jar-cloth" ; f:source <https://en.wikipedia.org/wiki/Francesco_Redi> .
-f:redi-laag a f:Card ; f:label "kød med tæt låg"@da ; f:figure "wonder-jar-lid" ; f:source <https://en.wikipedia.org/wiki/Francesco_Redi> .
-f:spm-dino a f:Card ; f:label "Hvad spiste dinosauren?"@da ; f:figure "dino-bones" ; f:source <https://en.wikipedia.org/wiki/Paleontology> .
-f:spm-hus a f:Card ; f:label "Hvem boede i huset for 200 år siden?"@da ; f:figure "wonder-c-old" ; f:source <https://en.wikipedia.org/wiki/Historical_method> .
+f:spm-is a f:Card ; f:label "Smelter is hurtigst i vand eller i luft?"@da ; f:figure "thing-ice" ; f:source <https://lex.dk/eksperiment> .
+f:spm-bolde a f:Card ; f:label "Hvilken bold hopper højst?"@da ; f:figure "wonder-c-balls" ; f:source <https://lex.dk/eksperiment> .
+f:spm-papirfly a f:Card ; f:label "Hvor længe flyver papirflyet?"@da ; f:figure "wonder-c-plane" ; f:source <https://lex.dk/eksperiment> .
+f:spm-farver a f:Card ; f:label "Er blå pænere end rød?"@da ; f:figure "wonder-c-colours" ; f:source <https://lex.dk/eksperiment> .
+f:spm-soed a f:Card ; f:label "Er katte sødere end hunde?"@da ; f:figure "word-cat" ; f:source <https://lex.dk/eksperiment> .
+f:redi-aabent-koed a f:Card ; f:label "kød i åbent glas"@da ; f:figure "wonder-jar-open" ; f:source <https://lex.dk/spyfluer> .
+f:redi-aabent-fisk a f:Card ; f:label "fisk i åbent glas"@da ; f:figure "wonder-jar-fish" ; f:source <https://lex.dk/spyfluer> .
+f:redi-stof a f:Card ; f:label "kød med stof over"@da ; f:figure "wonder-jar-cloth" ; f:source <https://lex.dk/spyfluer> .
+f:redi-laag a f:Card ; f:label "kød med tæt låg"@da ; f:figure "wonder-jar-lid" ; f:source <https://lex.dk/spyfluer> .
+f:spm-dino a f:Card ; f:label "Hvad spiste dinosauren?"@da ; f:figure "dino-bones" ; f:source <https://lex.dk/palæontologi> .
+f:spm-hus a f:Card ; f:label "Hvem boede i huset for 200 år siden?"@da ; f:figure "wonder-c-old" ; f:source <https://lex.dk/kilde_-_historievidenskabeligt_begreb> .

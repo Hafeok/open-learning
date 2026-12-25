@@ -35,6 +35,9 @@
     case LineTask line:
         <LineAnswer Task="line" Initial="@Initial" Disabled="IsAnswered" AnswerChanged="AnswerChanged" />
         break;
+    case PointTask points:
+        <PointAnswer Task="points" Initial="@Initial" Disabled="IsAnswered" AnswerChanged="AnswerChanged" />
+        break;
     case OrderTask order:
         <OrderAnswer Task="order" Initial="@Initial" Disabled="IsAnswered" AnswerChanged="AnswerChanged" />
         break;
@@ -62,7 +65,7 @@
     [Parameter] public EventCallback Submitted { get; set; }
 
     /// <summary>The answer is as large as a figure, so it stands beside the question and not under it.</summary>
-    public static bool StandsAlone(LearningTask task) => task is GridTask or MirrorTask or EvidenceTask;
+    public static bool StandsAlone(LearningTask task) => task is GridTask or MirrorTask or PointTask or EvidenceTask;
 
     private bool IsAnswered => Correct is not null;
 }

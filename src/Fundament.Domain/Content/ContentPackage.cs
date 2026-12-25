@@ -30,10 +30,18 @@ public sealed class ContentPackage
     /// <summary>The names of the recordings the texts in the modules would have, each once.</summary>
     public IEnumerable<string> Recordings => modules.Values.SelectMany(m => m.Recordings()).Distinct();
 
+    /// <summary>The names of the recordings the texts in the modules of these subjects would have.</summary>
+    internal IEnumerable<string> RecordingsIn(Func<Subject, bool> isChosen) => modules.Values
+        .Where(m => Graph.Contains(m.Summary.ConceptId) && isChosen(Graph[m.Summary.ConceptId].Subject))
+        .SelectMany(m => m.Recordings());
+
+    // The question is the first text in a module, so the index already has its hash.
+    internal IEnumerable<string> QuestionRecordings => modules.Values.Select(m => m.Recordings().First());
+
     /// <summary>What a child can want to be, in the order they are shown. Empty when the content has none.</summary>
     public IReadOnlyList<Dream> Dreams { get; }
 
-    /// <summary>Every text in the modules that the app can read aloud, without marks.</summary>
+    /// <summary>Every text in the modules that the app can read aloud. Only the marks for languages are left.</summary>
     public IEnumerable<string> ModuleTexts => Modules.SelectMany(TextsOf).Distinct();
 
     internal static IEnumerable<string> TextsOf(Module module) => module.Steps.Select(s => s.Text)
@@ -42,10 +50,10 @@ public sealed class ContentPackage
         .Concat(module.Tasks.OfType<FillSentencesTask>().SelectMany(t => t.Sentences.Select(s => s.Whole)))
         .Concat(module.Tasks.OfType<EvidenceTask>().Where(t => !t.Passage.ReadAlone).SelectMany(t => t.Passage.Lines))
         .Concat(module.Tasks.OfType<SentenceTask>().Select(t => t.Heard))
-        .Select(MarkedText.Plain);
+        .Select(MarkedText.Spoken);
 
     /// <summary>Every text about the dreams that the app can read aloud.</summary>
-    public IEnumerable<string> DreamTexts => Dreams.SelectMany(d => d.Texts).Select(MarkedText.Plain).Distinct();
+    public IEnumerable<string> DreamTexts => Dreams.SelectMany(d => d.Texts).Select(MarkedText.Spoken).Distinct();
 
     /// <summary>The names of the buttons, said when a press rests on one.</summary>
     public IEnumerable<string> ButtonTexts => ButtonNames.In(this);
@@ -53,7 +61,7 @@ public sealed class ContentPackage
     /// <summary>Everything the app can read aloud: the modules, the dreams, the goals of the concepts, and the names of the buttons.</summary>
     public IEnumerable<string> SpokenTexts => ModuleTexts
         .Concat(DreamTexts)
-        .Concat(Graph.Concepts.Select(c => c.Goal).OfType<string>().Select(MarkedText.Plain))
+        .Concat(Graph.Concepts.Select(c => c.Goal).OfType<string>().Select(MarkedText.Spoken))
         .Concat(ButtonTexts)
         .Distinct();
 
@@ -188,6 +196,8 @@ public sealed class ContentPackage
             "LineTask" => new LineTask(
                 id, concept, prompt, hint, because, Written("answer"), Written("from"), Written("to"), Written("step"),
                 Texts("marks").Select(ReadNumeral).ToList()),
+            "PointTask" => new PointTask(
+                id, concept, prompt, hint, because, Points("points"), Axis("across"), Axis("up"), Points("given")),
             "OrderTask" => new OrderTask(id, concept, prompt, hint, because, Texts("order")),
             "GearTask" => new GearTask(id, concept, prompt, hint, because, Texts("teeth").Select(Number).ToList()),
             "MirrorTask" => new MirrorTask(id, concept, prompt, hint, because, ReadMirror(graph, task)),
@@ -202,22 +212,38 @@ public sealed class ContentPackage
             "FillSentencesTask" => new FillSentencesTask(
                 id, concept, prompt, hint, because,
                 graph.List(task, "sentences")
-                    .Select(s => new GapSentence(
-                        graph.RequiredText(s, "text"), graph.RequiredText(s, "word"), graph.RequiredText(s, "figure")))
+                    .Select(ReadGapSentence)
                     .ToList(),
                 Texts("distractors")),
             "EvidenceTask" => new EvidenceTask(
                 id, concept, prompt, hint, because, ReadPassage(graph.Objects(task, "passage").First()), Texts("evidence")),
-            "MarkWordsTask" => new MarkWordsTask(id, concept, prompt, hint, because, graph.RequiredText(task, "text")),
+            "MarkWordsTask" => new MarkWordsTask(id, concept, prompt, hint, because, Unmarked().Text) { Language = Unmarked().Language },
             "PunctuateTask" => new PunctuateTask(
-                id, concept, prompt, hint, because, graph.RequiredText(task, "text"), graph.RequiredText(task, "mark")),
+                id, concept, prompt, hint, because, Unmarked().Text, graph.RequiredText(task, "mark")) { Language = Unmarked().Language },
             _ => throw new FormatException($"Unknown task type {type}"),
         };
         return read with { Figure = graph.Text(task, "figure"), Sources = ReadSources(graph, task) };
 
+        // These tasks take the text apart, so the language is kept beside it.
+        (string? Language, string Text) Unmarked() => MarkedText.Unwrap(graph.RequiredText(task, "text"));
+
         Numeral Written(string localName) => ReadNumeral(graph.RequiredText(task, localName));
 
         List<string> Texts(string localName) => graph.List(task, localName).Select(t => t.Value()).ToList();
+
+        List<PlanePoint> Points(string localName) => Texts(localName)
+            .Select(t => PlanePoint.Parse(t) ?? throw new FormatException($"\"{t}\" is not a point"))
+            .ToList();
+
+        PlaneAxis Axis(string localName) => Texts(localName).Select(ReadNumeral).ToList() is [var from, var to, var step]
+            ? new(from, to, step, graph.Text(task, $"{localName}Name"))
+            : throw new FormatException($"{id}: {localName} must be the first number, the last and the step");
+
+        GapSentence ReadGapSentence(RdfTerm sentence)
+        {
+            (string? language, string text) = MarkedText.Unwrap(graph.RequiredText(sentence, "text"));
+            return new(text, graph.RequiredText(sentence, "word"), graph.RequiredText(sentence, "figure"), language);
+        }
 
         Passage ReadPassage(RdfTerm passage) => new(
             graph.List(passage, "lines").Select(l => l.Value()).ToList(), graph.Text(passage, "readAlone") == "true");

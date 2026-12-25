@@ -1,21 +1,21 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver Et problem, der er værd at løse. Alt, hvad man måler, bliver talt eller sammenlignet.
 #
 # Kontrol af facit: et særskilt script tæller de første tryk, sammenligner modellerne to og to og finder det sted, hvor to ting er ændret på én gang.
 # Tallene i tabellen over broer er fundet på til opgaven. De er ikke målt. Tiderne i figuren med søjlerne er skøn, og teksten siger cirka.
-# Hvad en model kan svare på: https://en.wikipedia.org/wiki/Prototype og https://en.wikipedia.org/wiki/Paper_prototyping
 #
-# Brødrene Wright og vindkassen i 1901: https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/wind-tunnel/
-# Dysons 5127 modeller, 1979 til 1984: https://en.wikipedia.org/wiki/Dyson_(company)
-# Store ting bærer dårligere på sig selv end små: https://en.wikipedia.org/wiki/Square-cube_law
+# At en ting, der er dobbelt så stor, vejer 8 gange så meget og kun bliver 4 gange så stærk, er regnet ud med klodser: 2 · 2 · 2 og 2 · 2.
 
 f:modul-prototype a f:Module ;
   f:teaches f:prototype ;
   f:question "Hvorfor bygger opfindere noget i pap, når det skal laves af metal?"@da ;
   f:steps (
     [ f:figure "proto-card" ;
-      f:text "En prototype er en model, man bygger for at finde ud af noget. Den må gerne være grim, og den må gerne være {a:af pap}. Den skal ikke sælges. Den skal lære dig noget."@da ]
+      f:text "En prototype er en model, man bygger for at finde ud af noget. Den må gerne være grim, og den må gerne være {a:af pap}. Den skal ikke sælges. Den skal lære dig noget."@da ;
+      f:sources (
+        [ f:claim "Man kan bygge en idé som en prototype, prøve den og gøre den bedre."@da ; f:title "Lean startup" ; f:url <https://lex.dk/lean_startup> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "proto-cost" ;
       f:text "Hvorfor pap? Fordi den første idé næsten altid har en fejl. I pap tager det cirka 10 minutter at rette den. Er fabrikken bygget, kan det tage måneder. Så er det bedst at tage fejl tidligt."@da ]
     [ f:figure "proto-card" ;
@@ -33,19 +33,28 @@ f:modul-prototype a f:Module ;
     [ f:figure "proto-loop" ;
       f:text "Ret så {a:én ting}, og {b:lad nogen prøve} igen. Du går rundt i en ring. Tit bliver tingen bedre, men ikke hver gang. Skriv nummer på dine modeller, så du kan gå tilbage."@da ]
     [ f:figure "proto-wright" ;
-      f:text "Brødrene Wright ville flyve. I stedet for at bygge store fly hver gang byggede de en kasse med vind i 1901. I den prøvede de {b:mange små vinger}, op mod 200. To år efter fløj de."@da ]
+      f:text "Brødrene Wright ville flyve. I stedet for at bygge store fly hver gang byggede de en kasse med vind i 1901. I den prøvede de {b:flere hundrede små vinger}. To år efter fløj de."@da ;
+      f:sources (
+        [ f:claim "I 1901 prøvede brødrene Wright flere hundrede vingeformer i en vindtunnel. De fløj første gang i december 1903."@da ; f:title "Wilbur Wright" ; f:url <https://lex.dk/Wilbur_Wright> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "proto-numbers" ;
-      f:text "James Dyson ville lave en støvsuger uden pose. Han byggede {a:5127 modeller} på fem år. De andre var ikke spildt. Hver af dem fortalte noget, og det brugte han i den næste."@da ]
+      f:text "James Dyson ville lave en støvsuger uden pose. Han byggede {a:5127 modeller} på fem år. De andre var ikke spildt. Hver af dem fortalte noget, og det brugte han i den næste."@da ;
+      f:sources (
+        [ f:claim "James Dyson byggede 5127 modeller på fem år og siger, at han lærte af hver af dem."@da ; f:title "James Dyson (engelsk Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/James_Dyson> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "proto-scale" ;
       f:text "En lille model kan også snyde dig. {a:En lille bro} af pap holder fint. Gør du alt dobbelt så stort, bliver den otte gange så tung. Men pappet bliver kun fire gange så stærkt. Derfor skal det vigtigste til sidst prøves i rigtig størrelse."@da ]
     [ f:figure "proto-cubes" ;
       f:text "Hvorfor otte? Tænk på en klods. Gør den dobbelt så lang, dobbelt så bred og dobbelt så høj. Det kræver 8 klodser. Men {a:kun de 4 nederste} bærer det hele. Hver af dem bærer altså dobbelt så meget som før."@da ]
     [ f:figure "proto-wright" ;
-      f:text "Hvorfor kunne Wright så bruge små vinger? De spurgte ikke, om vingen kunne holde. De spurgte, hvilken form luften løfter bedst. Alle vingerne var små, så de kunne sammenlignes. En lille model kan svare godt på ét og snyde om noget andet."@da ]
+      f:text "Hvorfor kunne Wright så bruge små vinger? De spurgte ikke, om vingen kunne holde. De spurgte, hvilken form luften løfter bedst. Alle vingerne var små, så de kunne sammenlignes. En lille model kan svare godt på ét og snyde om noget andet."@da ;
+      f:sources (
+        [ f:claim "I en vindtunnel kan man finde ud af, hvor godt en vingeform løfter."@da ; f:title "Simulering" ; f:url <https://lex.dk/simulering_-_imitation> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "proto-wright" ;
       f:text "Er luften om en lille vinge så helt som om en stor? Ikke helt. Den lille passer kun nogenlunde. Hvor meget den snyder, kan man regne ud, men det kræver svær matematik."@da ]
     [ f:figure "proto-crash" ;
-      f:text "Er det farligt, når det går galt? Så prøver man først uden mennesker. Biler bliver kørt ind i en mur med {b:dukker} i, og fly bliver først prøvet i en computer. Til sidst må et menneske prøve, og det er øvet i det."@da ]
+      f:text "Er det farligt, når det går galt? Så prøver man først uden mennesker. Biler bliver kørt ind i en mur med {b:dukker} i, og fly bliver først prøvet i en computer. Til sidst må et menneske prøve, og det er øvet i det."@da ;
+      f:sources (
+        [ f:claim "Når biler prøves, sidder der dukker fast i sæderne."@da ; f:title "Euro NCAP (dansk Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Euro_NCAP> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Er en prøve for farlig, kan man lade en computer efterligne den."@da ; f:title "Simulering" ; f:url <https://lex.dk/simulering_-_imitation> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "proto-stop" ;
       f:text "Hvornår er du færdig? {b:Når den løser behovet.} Ikke når den er perfekt, for det bliver den aldrig. Og løser den det ikke efter mange runder, må du måske vælge en helt anden idé. Det er svært, når man er glad for sin egen."@da ]
     [ f:figure "proto-card" ;
@@ -157,8 +166,8 @@ f:prototype-kaempens-ben a f:NumberTask ; f:exercises f:prototype ;
   f:hint "Se på én af de nederste klodser. Hvad står der på den? Tæl den selv med."@da ;
   f:because "Med 2 på hver led var søjlen 2 høj, og nu er den 3. Hver nederste klods skal altså bære mere, jo større terningen er. Derfor kan en kæmpe ikke bare være et stort menneske. Benene ville knække."@da .
 
-f:pap-haand a f:Card ; f:label "Passer den i hånden?"@da ; f:figure "proto-c-hand" ; f:source <https://en.wikipedia.org/wiki/Paper_prototyping> .
-f:pap-knapper a f:Card ; f:label "Er knapperne store nok?"@da ; f:figure "proto-c-buttons" ; f:source <https://en.wikipedia.org/wiki/Paper_prototyping> .
-f:pap-lomme a f:Card ; f:label "Kan den være i lommen?"@da ; f:figure "proto-c-pocket" ; f:source <https://en.wikipedia.org/wiki/Paper_prototyping> .
-f:pap-batteri a f:Card ; f:label "Hvor længe holder batteriet?"@da ; f:figure "proto-c-battery" ; f:source <https://en.wikipedia.org/wiki/Paper_prototyping> .
-f:pap-lyd a f:Card ; f:label "Er lyden god?"@da ; f:figure "proto-c-sound" ; f:source <https://en.wikipedia.org/wiki/Paper_prototyping> .
+f:pap-haand a f:Card ; f:label "Passer den i hånden?"@da ; f:figure "proto-c-hand" ; f:source <https://lex.dk/usability> .
+f:pap-knapper a f:Card ; f:label "Er knapperne store nok?"@da ; f:figure "proto-c-buttons" ; f:source <https://lex.dk/usability> .
+f:pap-lomme a f:Card ; f:label "Kan den være i lommen?"@da ; f:figure "proto-c-pocket" ; f:source <https://lex.dk/usability> .
+f:pap-batteri a f:Card ; f:label "Hvor længe holder batteriet?"@da ; f:figure "proto-c-battery" ; f:source <https://lex.dk/usability> .
+f:pap-lyd a f:Card ; f:label "Er lyden god?"@da ; f:figure "proto-c-sound" ; f:source <https://lex.dk/usability> .

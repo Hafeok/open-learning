@@ -1,0 +1,199 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hver regel er skrevet som en funktion i et script, og svaret er det, den giver. Graferne er tegnet af de samme regler.
+
+f:modul-funktioner a f:Module ;
+  f:teaches f:funktioner ;
+  f:question "Hvad har en formel, en graf og en prisliste til fælles?"@da ;
+  f:steps (
+    [ f:figure "func-machine" ;
+      f:text "Tænk på en maskine med en regel. Det tal, der går ind, hedder {a:input}. Maskinen ganger det med 2 og lægger 3 til. Det, der kommer ud, hedder {b:output}. Sender du 4 ind, får du 11."@da ]
+    [ f:figure "func-one-output" ;
+      f:text "Sender du 4 ind en gang til, får du 11 igen. Det gør du hver gang. En regel, der giver præcis ét {b:output} til hvert {a:input}, hedder en funktion."@da ;
+      f:sources (
+        [ f:claim "En funktion giver til hvert input præcis ét output."@da ; f:title "Funktion (matematik) (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Funktion_(matematik)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "func-one-output" ;
+      f:text "Hvorfor er det så vigtigt med præcis ét? Fordi du så kan stole på den. En prisliste med to priser på den samme is hjælper ingen. Med ét svar kan du regne videre på det."@da ]
+    [ f:figure "func-not" ;
+      f:text "Er {b:højden} en funktion af {a:alderen}? To børn på 10 år kan være 138 og 149 centimeter høje. Så giver 10 ikke ét svar, og det er ikke en funktion. Men vælg ét bestemt barn og ét bestemt øjeblik. Så er der kun én højde."@da ]
+    [ f:figure "func-same-output" ;
+      f:text "To input må gerne give det samme output. {a:Januar} og {a:marts} har begge {b:31} dage. Det er stadig en funktion, for hver måned har kun ét svar. Det er kun ét input med to output, der er forbudt. Februar skal have et årstal med, for den skifter."@da ]
+    [ f:figure "func-words" ;
+      f:text "Behøver det at være tal? Nej. {a:Et ord} kan gå ind, og {b:antallet af bogstaver} kan komme ud. Alt kan være input og output, så længe reglen altid giver ét svar."@da ]
+    [ f:figure "func-four-ways" ;
+      f:text "Den samme funktion kan tit vises på fire måder: med ord, som formel, som tabel og som graf. En prisliste er en tabel. Du slår én ting op og får ét svar. Det er det, de alle har til fælles."@da ]
+    [ f:figure "func-four-ways" ;
+      f:text "Hvorfor have fire, når de siger det samme? Ordene er nemme at forstå. Tabellen viser enkelte tal præcist. Grafen viser formen på én gang. Formlen fylder mindst og virker for alle tal."@da ]
+    [ f:figure "func-notation" ;
+      f:text "Man giver tit maskinen et navn, fx f. Så skriver man {a:det, der går ind}, i en parentes efter navnet. Man læser det som f af 4. Parentesen betyder altså ikke gange her. f af 4 er {b:11}."@da ]
+    [ f:figure "func-notation" ;
+      f:text "f af x er 2x plus 3. Her er x bare en tom plads. Skriv 10 på pladsen alle steder, hvor x står. Så er f af 10 lig med 2 gange 10 plus 3, altså 23. Sætter du a ind, får du 2a plus 3."@da ]
+    [ f:figure "func-four-ways" ;
+      f:text "Før skrev vi y. Nu skriver vi f af x. Det er det samme tal, nemlig det, der kommer ud. Så på en graf læser du f af x på y-aksen. Navnet er godt, når der er flere maskiner, for så kan den næste hedde g."@da ]
+    [ f:figure "func-notation" ;
+      f:text "Hvem fandt på den skrivemåde? Leonhard Euler skrev sådan i 1734. Bogstavet f passer fint til ordet funktion. Men du må kalde maskinen, hvad du vil."@da ;
+      f:sources (
+        [ f:claim "Leonhard Euler brugte i 1734 skrivemåden f(x)."@da ; f:title "Funktion (matematik) (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Funktion_(matematik)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "func-vertical" ;
+      f:text "Er enhver streg graf for en funktion? Flyt {b:en lodret linje} hen over den. Den lodrette linje er ét x. Rammer den to steder, har det x to y, og så er det ikke en funktion. Derfor kan {a:en cirkel} ikke være det."@da ;
+      f:sources (
+        [ f:claim "En kurve er graf for en funktion, når enhver lodret linje højst rammer den ét sted."@da ; f:title "Function (mathematics) (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Function_(mathematics)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "func-chain" ;
+      f:text "Man kan sætte maskiner efter hinanden. Det, der kommer ud af den første, går ind i den næste. Betyder rækkefølgen noget? {a:5} bliver til {b:13}, når du ganger først. Lægger du til først, bliver det {b:16}, for så bliver de 3 også ganget."@da ]
+    [ f:figure "func-back" ;
+      f:text "Der kom 17 ud. Hvad gik ind? Det sidste, maskinen gjorde, skal af først. Træk 3 fra, så har du 14. Del med 2, så har du {b:7}."@da ]
+    [ f:figure "func-back-not" ;
+      f:text "Baglæns går det ikke altid. En måned har {a:31} dage, men det har {b:syv} forskellige. Så giver ét input flere output, og det er ikke en funktion. Kun når hvert output kommer fra ét input, kan man altid komme tilbage."@da ]
+    [ f:figure "func-domain" ;
+      f:text "Tag reglen 12 delt med x. Alt undtagen 0 kan gå ind, for intet tal gange 0 giver 12. {a:Grafen} viser x over 0. Tæt ved 0 bliver den højere og højere, men den rører aldrig y-aksen. Til en funktion hører altså også, hvad den tager imod."@da ]
+    [ f:figure "func-flat" ;
+      f:text "Er det en funktion, hvis reglen er: svar altid 5? Ja. Hvert input får ét svar. Det gør ikke noget, at det er det samme hver gang. {a:Grafen} er flad og kedelig, men den bryder ingen regler."@da ]
+    [ f:figure "func-steps" ;
+      f:text "En graf må gerne springe. På en parkeringsplads koster hver time, du er begyndt på, 20 kroner. Efter præcis 1 time er prisen 20, og et øjeblik senere er den 40. {a:Den fyldte prik} gælder lige på kanten, og den tomme gør ikke. Så er der kun én pris."@da ]
+    [ f:figure "func-no-formula" ;
+      f:text "Skal der være en formel? Mål temperaturen ét sted et helt døgn. På hvert tidspunkt er der kun én, så den er en funktion af tiden. Men ingen kender en formel for {a:den graf}. Funktionen er der alligevel."@da ]
+    [ f:figure "func-no-formula" ;
+      f:text "For Leonhard Euler var en funktion en formel. Det skrev han i 1748. I 1829 brugte Dirichlet ordet om enhver fast sammenhæng, også dem uden en formel. Sådan bruger man det i dag. Også ord i matematik bliver bedre med tiden."@da ;
+      f:sources (
+        [ f:claim "Euler definerede i 1748 en funktion som et analytisk udtryk. Det moderne begreb, hvor funktionen ikke behøver at være et regneudtryk, skyldes blandt andre Dirichlet, som i 1829 skrev om sådan en funktion."@da ; f:title "funktion (Lex)" ; f:url <https://lex.dk/funktion> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "func-two-rules" ;
+      f:text "Du ser kun tallene: 1 giver 2, og 2 giver 4. Hvad er reglen? Det kan være {a:2x}, men også {b:x gange x, minus x, plus 2}. Prøv med 3, så giver den ene 6 og den anden 8. Få tal kan altid passe til flere regler."@da ]
+    [ f:figure "func-cause" ;
+      f:text "Et bestemt sted på en bestemt dag er temperaturen en funktion af klokken. Men det er ikke uret, der varmer. Det gør {a:Solen}. En funktion siger, hvad der hører sammen. Den siger ikke hvorfor."@da ]
+  ) ;
+  f:tasks (
+    f:funktioner-f-af-6
+    f:funktioner-aflaes-f-af-3
+    f:funktioner-baglaens-7
+    f:funktioner-funktion-eller-ej
+    f:funktioner-tilbage-fra-29
+    f:funktioner-forskel-i-raekkefoelge
+    f:funktioner-tegn-funktionen
+    f:funktioner-parkering
+    f:funktioner-to-gange-f
+    f:funktioner-tal-der-ikke-kan
+    f:funktioner-hvilket-x
+    f:funktioner-samme-ind-som-ud
+    f:funktioner-dage-i-februar
+    f:funktioner-stoerste-output
+    f:funktioner-spejlet-regel
+    f:funktioner-halver-eller-tredobl
+  ) .
+
+f:funktioner-f-af-6 a f:NumberTask ; f:exercises f:funktioner ;
+  f:prompt "Reglen er: f af x er 3x minus 4. Hvad er f af 6?"@da ;
+  f:answer 14 ;
+  f:hint "Skriv 6 på x's plads."@da ;
+  f:because "3 gange 6 er 18, og 18 minus 4 er 14."@da .
+
+f:funktioner-aflaes-f-af-3 a f:NumberTask ; f:exercises f:funktioner ;
+  f:figure "func-task-graph" ;
+  f:prompt "Grafen viser funktionen f. Hvad er f af 3?"@da ;
+  f:answer 1 ;
+  f:hint "3 er det, der går ind. Find det på x-aksen, og gå op til grafen."@da ;
+  f:because "Over 3 ligger grafen ud for 1."@da .
+
+f:funktioner-baglaens-7 a f:NumberTask ; f:exercises f:funktioner ;
+  f:figure "func-task-graph" ;
+  f:prompt "Grafen viser funktionen f. For hvilket x er f af x lig med 7?"@da ;
+  f:answer 6 ;
+  f:hint "Nu kender du det, der kommer ud. Begynd på y-aksen."@da ;
+  f:because "Grafen når kun op til 7, når x er 6."@da .
+
+f:funktioner-funktion-eller-ej a f:SortTask ; f:exercises f:funktioner ;
+  f:prompt "Hvilke streger er graf for en funktion?"@da ;
+  f:groups (
+    [ f:label "Er graf for en funktion"@da ; f:cards ( f:kort-funktion-a f:kort-funktion-c f:kort-funktion-f ) ]
+    [ f:label "Er det ikke"@da ; f:cards ( f:kort-funktion-b f:kort-funktion-d f:kort-funktion-e ) ]
+  ) ;
+  f:hint "Flyt en lodret linje hen over stregen. Hvor mange steder rammer den?"@da ;
+  f:because "Rammer en lodret linje to steder, er der to y til det samme x. Det må der ikke være."@da .
+
+f:funktioner-tilbage-fra-29 a f:NumberTask ; f:exercises f:funktioner ;
+  f:prompt "En maskine ganger med 4 og lægger 5 til. Der kom 29 ud. Hvad gik ind?"@da ;
+  f:answer 6 ;
+  f:hint "Gå baglæns. Hvad gjorde maskinen til sidst?"@da ;
+  f:because "29 minus 5 er 24, og 24 delt med 4 er 6."@da .
+
+f:funktioner-forskel-i-raekkefoelge a f:NumberTask ; f:exercises f:funktioner ;
+  f:prompt "Den ene maskine lægger 4 til. Den anden ganger med 3. Du sender 6 igennem dem begge, i begge rækkefølger. Hvor stor er forskellen på de to svar?"@da ;
+  f:answer 8 ;
+  f:hint "Regn begge veje ud. Hvilken en bliver størst?"@da ;
+  f:because "6 plus 4 er 10, og 3 gange 10 er 30. 3 gange 6 er 18, og 18 plus 4 er 22. Forskellen er 8, for de 4 bliver ganget med 3 i det ene."@da .
+
+f:funktioner-tegn-funktionen a f:PointTask ; f:exercises f:funktioner ;
+  f:prompt "f af x er x gange x, minus 3. Sæt punkterne for x lig med 0, 1, 2 og 3."@da ;
+  f:points ( "0 -3" "1 -2" "2 1" "3 6" ) ; f:across ( 0 5 1 ) ; f:up ( -4 7 1 ) ;
+  f:acrossName "x"@da ; f:upName "y"@da ;
+  f:hint "Hvad er f af 0? Gang først, og træk så 3 fra."@da ;
+  f:because "Svarene er minus 3, minus 2, 1 og 6."@da .
+
+f:funktioner-parkering a f:NumberTask ; f:exercises f:funktioner ;
+  f:prompt "På en parkeringsplads koster hver time, man er begyndt på, 20 kroner. Hvad koster det at holde der i 3 timer og 10 minutter?"@da ;
+  f:answer 80 ;
+  f:hint "Hvor mange timer er man begyndt på?"@da ;
+  f:because "Man er begyndt på den fjerde time. 4 gange 20 er 80 kroner."@da .
+
+f:funktioner-to-gange-f a f:NumberTask ; f:exercises f:funktioner ;
+  f:prompt "Reglen er: f af x er 2x plus 1. Send 5 ind i f, og send svaret ind i f igen. Hvad kommer der ud?"@da ;
+  f:answer 23 ;
+  f:hint "Regn f af 5 ud først. Det er det, der går ind næste gang."@da ;
+  f:because "f af 5 er 11, og f af 11 er 23."@da .
+
+f:funktioner-tal-der-ikke-kan a f:NumberTask ; f:exercises f:funktioner ;
+  f:prompt "En maskine trækker først 3 fra. Så deler den 20 med det, den har. Ét tal kan ikke gå ind. Hvilket?"@da ;
+  f:answer 3 ;
+  f:hint "Hvad kan man aldrig dele med? Hvornår får maskinen netop det tal?"@da ;
+  f:because "3 minus 3 er 0, og man kan ikke dele med 0. Alle andre tal kan gå ind."@da .
+
+f:funktioner-hvilket-x a f:NumberTask ; f:exercises f:funktioner ;
+  f:prompt "En tabel har x lig med 1, 2, 3, 2 og 5. y er 4, 7, 9, 8 og 11. Det er ikke en funktion. Hvilket x er skyld i det?"@da ;
+  f:answer 2 ;
+  f:hint "Er der et x, der står der mere end én gang?"@da ;
+  f:because "2 giver både 7 og 8. Et input må kun have ét output."@da .
+
+f:funktioner-samme-ind-som-ud a f:NumberTask ; f:exercises f:funktioner ;
+  f:prompt "En maskine ganger med 3 og trækker 8 fra. Ét tal kommer uændret ud. Hvilket?"@da ;
+  f:answer 4 ;
+  f:hint "Prøv dig frem med små tal. Kommer der for lidt eller for meget ud?"@da ;
+  f:because "3 gange 4 er 12, og 12 minus 8 er 4."@da .
+
+f:funktioner-dage-i-februar a f:NumberTask ; f:exercises f:funktioner ;
+  f:prompt "En maskine får et årstal ind og giver antallet af dage i februar det år. Den får årene 2025, 2026, 2027 og 2028. Kun 2028 er et skudår. Hvor mange forskellige output kommer der?"@da ;
+  f:answer 2 ;
+  f:hint "Hvor mange dage kan februar have?"@da ;
+  f:because "De tre første giver 28, og 2028 giver 29. Flere input må gerne give det samme output."@da .
+
+f:funktioner-stoerste-output a f:OrderTask ; f:exercises f:funktioner ;
+  f:prompt "Send 5 ind i hver regel. Læg den, der giver mindst, først."@da ;
+  f:order ( "20 minus 3x" "2x minus 1" "x plus 6" "x gange x" ) ;
+  f:hint "Regn dem ud én ad gangen med 5 på x's plads."@da ;
+  f:because "De giver 5, 9, 11 og 25."@da .
+
+f:funktioner-spejlet-regel a f:PointTask ; f:exercises f:funktioner ;
+  f:prompt "Reglen er: y er 8 delt med x. Sæt punkterne for x lig med 1, 2, 4 og 8."@da ;
+  f:points ( "1 8" "2 4" "4 2" "8 1" ) ; f:across ( 0 8 1 ) ; f:up ( 0 8 1 ) ;
+  f:acrossName "x"@da ; f:upName "y"@da ;
+  f:hint "Hvad er 8 delt med 1? Og 8 delt med 2?"@da ;
+  f:because "y er 8, 4, 2 og 1. Bytter du om på x og y, får du de samme fire punkter."@da .
+
+f:funktioner-halver-eller-tredobl a f:NumberTask ; f:exercises f:funktioner ;
+  f:prompt "En maskine har to regler. Er tallet lige, så del det med 2. Er det ulige, så gang med 3 og læg 1 til. Send 6 ind, og send svaret ind igen og igen. Hvor mange gange går der, før der kommer 1 ud?"@da ;
+  f:answer 8 ;
+  f:hint "Skriv tallene ned på en række. Det første svar er 3."@da ;
+  f:because "3, 10, 5, 16, 8, 4, 2, 1. Det er 8 gange. Alle hele tal over 0, som man har prøvet, når ned til 1. Men ingen har bevist, at det gælder for alle."@da ;
+  f:sources (
+    [ f:claim "Ingen har bevist, at rækken altid ender på 1, men det passer for alle de hele tal over 0, der er prøvet."@da ; f:title "Collatz conjecture (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Collatz_conjecture> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:kort-funktion-a a f:Card ; f:label "A"@da ; f:figure "func-card-line" ; f:source <https://en.wikipedia.org/wiki/Function_(mathematics)> .
+f:kort-funktion-c a f:Card ; f:label "C"@da ; f:figure "func-card-wave" ; f:source <https://en.wikipedia.org/wiki/Function_(mathematics)> .
+f:kort-funktion-f a f:Card ; f:label "F"@da ; f:figure "func-card-flat" ; f:source <https://en.wikipedia.org/wiki/Function_(mathematics)> .
+f:kort-funktion-b a f:Card ; f:label "B"@da ; f:figure "func-card-circle" ; f:source <https://en.wikipedia.org/wiki/Function_(mathematics)> .
+f:kort-funktion-d a f:Card ; f:label "D"@da ; f:figure "func-card-sideways" ; f:source <https://en.wikipedia.org/wiki/Function_(mathematics)> .
+f:kort-funktion-e a f:Card ; f:label "E"@da ; f:figure "func-card-loop" ; f:source <https://en.wikipedia.org/wiki/Function_(mathematics)> .
