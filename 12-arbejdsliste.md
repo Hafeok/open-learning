@@ -6,14 +6,14 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 
 | | Emner |
 |---|---|
-| På kortet | 1203 |
-| Har et modul | 167 |
-| Mangler til 1.0 | 182 |
+| På kortet | 1205 |
+| Har et modul | 176 |
+| Mangler til 1.0 | 175 |
 | Venter til efter 1.0 | 854 |
 
 ```mermaid
 flowchart LR
-  A["Bølge 1: alle krav er bygget<br/>39 emner"]
+  A["Bølge 1: alle krav er bygget<br/>32 emner"]
   B["Bølge 2: står på bølge 1<br/>107 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 124 |
-| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 86 |
-| Mindst én af dem | | 182 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 118 |
+| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 83 |
+| Mindst én af dem | | 175 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -39,15 +39,15 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 
 | Mål | Emner på vejen | Mangler |
 |---|---|---|
-| Opfinder | 73 | 0 |
+| Opfinder | 80 | 0 |
+| Brandmand | 71 | 8 |
 | Astronaut | 84 | 9 |
-| Brandmand | 68 | 10 |
-| Spiludvikler | 70 | 12 |
-| Racerkører | 67 | 17 |
+| Spiludvikler | 78 | 12 |
+| Racerkører | 68 | 14 |
 | Dyrlæge | 69 | 18 |
+| Pilot | 78 | 18 |
 | Skiskytte | 48 | 20 |
-| Pilot | 77 | 21 |
-| Jægersoldat | 68 | 26 |
+| Jægersoldat | 69 | 21 |
 | Forfatter | 56 | 30 |
 
 ## Platformen først
@@ -64,7 +64,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 | Pakke | Emner | Står på |
 |---|---|---|
-| **A1 Figurer og rum** (7) | Plane figurer, Rumlige figurer, Samle former °, Vinkler, Parallelle og vinkelrette linjer, Areal med tern, Rumfang af kasser | - |
+| **A1 Figurer og rum** (0) | ~~Plane figurer~~, ~~Rumlige figurer~~, ~~Samle former~~, ~~Vinkler~~, ~~Areal med tern~~, ~~Parallelle og vinkelrette linjer~~, ~~Rumfang af kasser~~ | - |
 | **A2 Brøker, decimaltal og store stykker** (8) | Plus og minus med store tal, Brøker, Gange og dele store tal, Decimaltal, Forlænge og forkorte, Gange og dele med brøker, Procent, Regne med decimaltal | - |
 | **A3 Spil, chance og data** (0) | ~~Placering i gitter~~, ~~Chance~~, ~~Labyrinter~~, ~~Riddere og løgnere~~, ~~Vind hver gang~~, ~~Tabeller og søjlediagrammer~~, ~~Tælle kombinationer~~, ~~Tænke flere træk frem~~, ~~Chanceforsøg~~ | - |
 | **A4 Mønstre, negative tal og bogstaver** (0) | ~~Mønstre~~, ~~Bytte om og samle~~, ~~Negative tal~~, ~~Talfølger~~, ~~Regne med negative tal~~, ~~Variable~~, ~~Udtryk med variable~~, ~~Formler~~ | - |
@@ -124,7 +124,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Idræt | 35 | 1 | 12 | 22 |
 | Kemi | 58 | 15 | 10 | 33 |
 | Madkundskab | 29 | 1 | 3 | 25 |
-| Matematik | 181 | 62 | 25 | 94 |
+| Matematik | 183 | 71 | 18 | 94 |
 | Musik | 35 | 0 | 5 | 30 |
 | Religion | 33 | 0 | 5 | 28 |
 | Samfund | 52 | 0 | 6 | 46 |
@@ -134,10 +134,10 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 ### Billedkunst
 
 - *Se og prøve:* **Farver**, **Hvad ser du?**, **Klippe og sætte sammen**, **Modellere**, **Streger**
-- *Grundgreb:* Blande farver, Former i alting, Tage et billede, Tegne det, man ser, Tryk, Skulptur
-- *Virkemidler:* Farver, der arbejder, Foran og bagved, Hvor skal øjet hen?, Lys og skygge på papir, Stopmotion, Huse og rum, Ansigter, Tegneserier
-- *Rum og idé:* Tegn og symboler i billeder, Kamera og klip, Lave en udstilling, Når idéen er kunsten, Perspektiv, Plakat og logo, Mønstre uden ende
-- *Kunst i verden:* Billeder uden ting, Kunst gennem tiden, Umulige billeder, Billeder og magt, Billeder, der lyver
+- *Grundgreb:* Blande farver, Tage et billede, Tegne det, man ser, Tryk, Former i alting, Skulptur
+- *Virkemidler:* Farver, der arbejder, Hvor skal øjet hen?, Stopmotion, Foran og bagved, Lys og skygge på papir, Huse og rum, Ansigter, Tegneserier
+- *Rum og idé:* Tegn og symboler i billeder, Kamera og klip, Lave en udstilling, Når idéen er kunsten, Plakat og logo, Perspektiv, Mønstre uden ende
+- *Kunst i verden:* Billeder uden ting, Kunst gennem tiden, Billeder og magt, Umulige billeder, Billeder, der lyver
 
 ### Biologi
 
@@ -145,7 +145,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 - *Organismer:* Madens vej gennem kroppen, Søvn og hvile, Hvad planter har brug for, Hvilken art er det?, **Sanser, vi ikke har**, Svampe, orme og andre oprydere, Læse spor
 - *Samspil:* **Se det meget små**, Have det godt, Fossiler, Grænser og samtykke, Livsbetingelser, Nerver og hjerne, Fødenet, Hvad kroppen bruger mad til, Arter, der hjælper hinanden, Dinosaurer, **Hvorfor gør dyr sådan?**, Livet i dybhavet, Livets familie, Pubertet, Undersøge et stykke natur, Økosystemer, Superorganismer
 - *Celler og stofskifte:* **Cellen**, Øret, Hjernens dele, Nikotin, alkohol og hjernen, Plante-, dyre- og bakterieceller, Fra celle til krop, Fra ulv til hund, Fra æg til barn, Hormoner, **Immunforsvaret**, Tekniske idéer fra naturen, Biodiversitet, Fotosyntese, Hvorfor har påfuglen en hale?, Prævention og sygdomme, Respiration, Øjet, Gæring
-- *Arv og udvikling:* **Celledeling**, Livets historie, De store udryddelser, **DNA**, Bestande, der vokser og falder, **Gener**, Kroppen i balance, Nye arter, Vacciner, Energi gennem naturen, **Kønsceller**, Landbrug og natur, **Mutationer**, Stoffer går i ring, **Krydsningsskemaer**, Livsstil og levevilkår, Når sygdom breder sig
+- *Arv og udvikling:* **Celledeling**, Livets historie, **DNA**, Bestande, der vokser og falder, De store udryddelser, **Gener**, Kroppen i balance, Nye arter, Vacciner, Energi gennem naturen, **Kønsceller**, Landbrug og natur, **Mutationer**, Stoffer går i ring, **Krydsningsskemaer**, Livsstil og levevilkår, Når sygdom breder sig
 - *Liv i forandring:* Hvordan begyndte livet?, Læse et helt genom, Menneskets udvikling, Fra gen til protein, Når arter forsvinder, Hvem bestemmer over naturen?, Kræft, Ændre gener, **Evolution med gener**, Levende fabrikker, Må vi?, **Resistente bakterier**
 
 ### Dansk
@@ -162,8 +162,8 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 - *Lytte og lege:* **Engelsk omkring mig**, **Hello!**, **Sange og rim**, **Tal, farver og dyr**
 - *Faste sætninger:* Ord, der ligner, Simon says, Lyde, vi ikke har, Læse engelske ord, **Please and thank you**, **This is me**, **Where is it?**
 - *Bygge sætninger:* **Hvem gør hvad**, Hvorfor staves det sådan?, **He runs**, Læse en lille bog, One cat, two cats, Big, bigger, biggest, **Do you like it?**, I, you, he, she, She is running, Slå op og gætte
-- *Fortælle:* Fange det vigtigste, Hvor taler man engelsk?, Børn i andre lande, Film uden danske tekster, Yesterday I went, **Holde samtalen i gang**, Læse om det, jeg elsker, Skrive en historie, Will og going to
-- *Nuancer:* Can, must, should, Have you ever?, Mange slags engelsk, USA og Storbritannien, Because, although, if, I disagree, It was made, Læse en hel roman, Præsentere på engelsk, Raining cats and dogs
+- *Fortælle:* Fange det vigtigste, Film uden danske tekster, Hvor taler man engelsk?, Yesterday I went, Børn i andre lande, **Holde samtalen i gang**, Læse om det, jeg elsker, Skrive en historie, Will og going to
+- *Nuancer:* Can, must, should, Have you ever?, Mange slags engelsk, Because, although, if, I disagree, It was made, Læse en hel roman, Præsentere på engelsk, Raining cats and dogs, USA og Storbritannien
 - *Sprog i brug:* Hvorfor blev det engelsk?, Berømte taler, Digte og sangtekster, Shakespeare, Skrive et essay, Formelt og uformelt, Ordenes rejse
 
 ### Filosofi
@@ -178,15 +178,15 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 - *Lytte og lege:* **Fransk, du allerede kan**, **Bonjour!**, **Lyde i næsen**
 - *Faste sætninger:* Je m'appelle, Un, deux, trois, Bogstaver, man ikke siger, Fransk melodi, Qui, où, quand
-- *Bygge sætninger:* Fange det vigtigste, Je parle, tu parles, Le og la, Tu og vous, Fransk på fem kontinenter, Ne og pas, Un chat noir, Être og avoir
-- *Fortælle:* Hos bageren, Læse en kort tekst, Aller, faire, vouloir, J'ai mangé, Ung i Frankrig og Senegal, Je vais, Skrive en besked
+- *Bygge sætninger:* Fange det vigtigste, Je parle, tu parles, Le og la, Tu og vous, Ne og pas, Un chat noir, Être og avoir, Fransk på fem kontinenter
+- *Fortælle:* Hos bageren, Læse en kort tekst, Aller, faire, vouloir, J'ai mangé, Je vais, Skrive en besked, Ung i Frankrig og Senegal
 - *Nuancer:* Den lille prins, Digt og sang, Je le vois, Je pense que
 - *Sprog i brug:* Hvorfor taler man fransk i Afrika?, Frihed, lighed, broderskab, Latins børn
 
 ### Fysik
 
 - *Opdage:* **Flyde eller synke**, **Lyd er noget, der ryster**
-- *Måle og forudsige:* Gæt med en grund, Høje og dybe toner, Hjul og aksel, Lys og spejle, Skråplan, Hvorfor falder snurretoppen ikke?, Månens former, Trisse og talje, Gynger og penduler
+- *Måle og forudsige:* Gæt med en grund, Høje og dybe toner, Hjul og aksel, Skråplan, Hvorfor falder snurretoppen ikke?, Lys og spejle, Månens former, Trisse og talje, Gynger og penduler
 - *Sammenhænge:* Farver i lyset, Modeller af virkeligheden, Et fair forsøg, Knaster og krumtap, Magnetfelter, Energikæder, Formørkelser, Hvorfor vi har årstider, Varme får ting til at fylde mere, Energikilder, Massefylde, **Snekke, kegle og tandstang**, Broer, der holder, Kæde, rem og cykelgear, Urværket
 - *Love:* Bølger, Arbejde, Fra Jorden i midten til Solen i midten, Konkludere ud fra data, **Tryk**, Dampmaskinen, Elektromagnet, Energi forsvinder ikke, Hvor præcist måler vi?, Linser og brydning, Lydens fart, Resonans, Tidevand, **Differentialet**, Enheder bygget af enheder, **Grafer over bevægelse**, Hvorfor skibe flyder, **Hydraulik**, Maskinernes gyldne regel, Sol, vind og vand, Effekt
 - *Det usynlige:* Bølger, der lægger sammen, Usynligt lys, Jordens magnetfelt og nordlys, Galakser og lysår, Isotoper, Kaos, Motoren i en bil, Elmotor, Hvorfor går tiden kun én vej?, Induktion, Radioaktivitet, Beliggenheds- og bevægelsesenergi, Fra energikilde til stikkontakt, Hvor meget varme skal der til?, Vekselstrøm, Ohms lov, **Acceleration**, Bølgeligningen, Elektroniske komponenter, Nyttevirkning, Watt og kilowatt-timer, Newtons love
@@ -195,20 +195,20 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 ### Geografi
 
 - *Stedet, hvor jeg er:* **By og land**, **Hvor kommer det fra?**, **Set oppefra**, **Vejret i dag**, **Sten og jord**
-- *Kort og vejr:* **Kortets tegn**, Verdenshjørnerne, Danmarkskortet, Globus og fladt kort, Skyer og regn, Vand former landet, Vandets kredsløb, Verdensdele og have, **Måle vejret**, Tegn din egen verden
-- *Jordens mønstre:* Derfor ligger byen der, **Højdekurver**, Jordens indre, Huler, grotter og havgrave, Istiden formede Danmark, Jorden under os, Kort, der viser data, Lande og hovedstæder, Grundvand, Hvor mange bor hvor?, **Hvorfor det blæser**, Længde og bredde, Vejr er ikke klima, Klimazoner, Plantebælter, Verdens yderste steder, **Afstande på kort**
-- *Kræfter og processer:* Jordens lange tid, Jordens plader, Bjerge, Danske landskaber, Jordskælv og tsunamier, Vulkaner, Alle verdenskort lyver, Drivhuseffekten, Folk flytter, Havstrømme, **Lufttryk og fronter**, Orkaner og tornadoer, Stenenes kredsløb, Befolkningspyramider, Jordens store vinde, Klimadiagrammer, Hvad lever folk af?
-- *Mennesker og ressourcer:* Grænser, Råstoffer, Hvorfor ligger magten der?, Klimaet før mennesker, Kul, olie og gas, Vulkaner på andre planeter, Byer, der vokser, Klimaforandringer, Mad til verden, For lidt og for meget vand, Levevilkår, Digitale kort, Når et land skifter fart
+- *Kort og vejr:* **Kortets tegn**, Verdenshjørnerne, Danmarkskortet, Skyer og regn, Globus og fladt kort, Vand former landet, Vandets kredsløb, **Måle vejret**, Tegn din egen verden, Verdensdele og have
+- *Jordens mønstre:* Derfor ligger byen der, **Højdekurver**, Istiden formede Danmark, Jorden under os, Jordens indre, Kort, der viser data, Grundvand, Huler, grotter og havgrave, Hvor mange bor hvor?, **Hvorfor det blæser**, Lande og hovedstæder, Længde og bredde, Vejr er ikke klima, Klimazoner, Plantebælter, Verdens yderste steder, **Afstande på kort**
+- *Kræfter og processer:* Jordens lange tid, Danske landskaber, Jordens plader, Alle verdenskort lyver, Bjerge, Drivhuseffekten, Folk flytter, Havstrømme, Jordskælv og tsunamier, **Lufttryk og fronter**, Orkaner og tornadoer, Vulkaner, Befolkningspyramider, Jordens store vinde, Klimadiagrammer, Stenenes kredsløb, Hvad lever folk af?
+- *Mennesker og ressourcer:* Råstoffer, Grænser, Klimaet før mennesker, Kul, olie og gas, Byer, der vokser, Hvorfor ligger magten der?, Klimaforandringer, Mad til verden, Vulkaner på andre planeter, For lidt og for meget vand, Levevilkår, Digitale kort, Når et land skifter fart
 - *Verden hænger sammen:* Bæredygtighed, Den grønne omstilling, Klimaets fremtid, Leve med et nyt klima, En T-shirts rejse, Kamp om ressourcer, Hvem laver hvad i verden?, Rige og fattige lande, Hjælp mellem lande, Virksomheder i mange lande
 
 ### Historie
 
 - *Før og nu:* **Før og nu**, **At være barn før**, **Hvad fortæller en ting?**, **Min families historie**
 - *Spor og tidslinje:* Jægere og samlere, Spor bliver til kilder, De første billeder, Ertebøllefolket, Grave som en arkæolog, Årstal og århundreder
-- *De første riger:* Runer, Da mennesker blev bønder, Demokratiet i Athen, Kejser Augustus og Rom, Kina og Indien i oldtiden, Silkevejen og andre ruter, Skriften bliver opfundet, Solvognen og bronzealderen, Tutankhamon og Egypten, Vikingerne, Jellingstenen, Romernes byggeri
+- *De første riger:* Runer, Da mennesker blev bønder, Demokratiet i Athen, Kejser Augustus og Rom, Kina og Indien i oldtiden, Skriften bliver opfundet, Solvognen og bronzealderen, Tutankhamon og Egypten, Vikingerne, Jellingstenen, Romernes byggeri, Silkevejen og andre ruter
 - *Middelalder og nye verdener:* Aztekere og inkaer, Bagdads visdomshus, Columbus, Livet i middelalderen, Mongolerne, Reformationen, Renæssancen, Riger i Afrika, Absalon og byerne, Bogtrykket, Borge og belejring, Den sorte død, Kalmarunionen
-- *Enevælde og oplysning:* Christian 4., Industrialiseringen, Kolonier og imperier, Oplysningstiden, Slavehandlen og dens ophør, Statskuppet 1660, Den Westfalske Fred, Galilei og Newton, Stavnsbåndets ophævelse, Stormen på Bastillen, Københavns bombardement
-- *Den moderne verden:* 11. september 2001, Dybbøl 1864, Grønland, Færøerne og Danmark, Kapløbet til Månen, Den russiske revolution, Første Verdenskrig, Genforeningen, Grundloven 1849, Kampen for lige rettigheder, Lande bliver frie, Slaget på Fælleden, Energikrisen 1973, Hvordan demokratier dør, Kanslergadeforliget, Kvinders valgret, Systemskiftet 1901, Anden Verdenskrig, Holocaust og redningen i 1943, Hvem fortæller?, Kvindekamp og ungdomsoprør, Maastricht 1992, Danmark besat, Den kolde krig, FN's menneskerettigheder, Historie bruges, Hvad nu, hvis?, Murens fald
+- *Enevælde og oplysning:* Christian 4., Industrialiseringen, Oplysningstiden, Slavehandlen og dens ophør, Statskuppet 1660, Den Westfalske Fred, Galilei og Newton, Kolonier og imperier, Stavnsbåndets ophævelse, Stormen på Bastillen, Københavns bombardement
+- *Den moderne verden:* 11. september 2001, Dybbøl 1864, Grønland, Færøerne og Danmark, Kapløbet til Månen, Den russiske revolution, Genforeningen, Grundloven 1849, Kampen for lige rettigheder, Slaget på Fælleden, Energikrisen 1973, Første Verdenskrig, Kanslergadeforliget, Kvinders valgret, Lande bliver frie, Systemskiftet 1901, Hvem fortæller?, Hvordan demokratier dør, Kvindekamp og ungdomsoprør, Maastricht 1992, Anden Verdenskrig, Historie bruges, Holocaust og redningen i 1943, Hvad nu, hvis?, Danmark besat, Den kolde krig, FN's menneskerettigheder, Murens fald
 
 ### Hjernen og sindet
 
@@ -251,9 +251,8 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Matematik
 
-- *Tal og former:* **Plane figurer**, **Rumlige figurer**, **Samle former**
-- *Regnearter:* **Vinkler**, Broerne i Königsberg, Cirklen, Foldning, Omkreds, **Parallelle og vinkelrette linjer**, **Areal med tern**, Fire farver er nok, Gemte klodser, **Plus og minus med store tal**, Tal på andre måder, Afrunding og overslag, Egen undersøgelse, **Gange og dele store tal**, Gennemsnit, Kaninernes tal, Magiske kvadrater, Median, typetal og variationsbredde, **Måle vinkler**, Og, eller, ikke, Trekanttal og kvadrattal, Flytninger, Polygoner, Mønstre, der dækker gulvet, Polyedre og cylindre
-- *Talområder og forhold:* Den korteste vej, Linjer i cirkler, Papiret med kun én side, **Brøker**, **Koordinatsystemet**, Pascals trekant, **Rumfang af kasser**, Spil med to vindere, **Decimaltal**, Der må være to ens, **Forlænge og forkorte**, Kvadratrod, Kvartiler og boksplot, Primtal og faktorer, **Udfald og sandsynlighed**, Vinkler ved linjer, Areal af trekanter og firkanter, **Gange og dele med brøker**, Kongruens, Linjer i trekanter, Plus og minus med brøker, **Procent**, **Regne med decimaltal**, Tricks med delelighed, Vinkelsum, Brøk, decimaltal og procent, De fem perfekte legemer, Hjørner, kanter og flader, Hyppighed og frekvens, **Omregne enheder**, Penge og budget, Pi og cirklens omkreds, Procentvis ændring, Præcise konstruktioner, Tegne rum på papir, Cirkeldiagram, Grupperede data, **Målestoksforhold**, Rente, Sammensatte enheder, Simulere chance, Stikprøver, Sumkurver, Teori mod forsøg
+- *Regnearter:* Broerne i Königsberg, Cirklen, Omkreds, Fire farver er nok, Foldning, Gemte klodser, **Plus og minus med store tal**, Tal på andre måder, Afrunding og overslag, Egen undersøgelse, **Gange og dele store tal**, Gennemsnit, Kaninernes tal, Magiske kvadrater, Median, typetal og variationsbredde, **Måle vinkler**, Og, eller, ikke, Trekanttal og kvadrattal, Flytninger, Polygoner, Mønstre, der dækker gulvet, Polyedre og cylindre
+- *Talområder og forhold:* Den korteste vej, **Brøker**, **Koordinatsystemet**, Linjer i cirkler, Papiret med kun én side, Pascals trekant, Spil med to vindere, **Decimaltal**, Der må være to ens, **Forlænge og forkorte**, Kvadratrod, Kvartiler og boksplot, Primtal og faktorer, **Udfald og sandsynlighed**, Vinkler ved linjer, Areal af trekanter og firkanter, **Gange og dele med brøker**, Kongruens, Linjer i trekanter, Plus og minus med brøker, **Procent**, **Regne med decimaltal**, Tricks med delelighed, Vinkelsum, Brøk, decimaltal og procent, De fem perfekte legemer, Hjørner, kanter og flader, Hyppighed og frekvens, **Omregne enheder**, Penge og budget, Pi og cirklens omkreds, Procentvis ændring, Præcise konstruktioner, Tegne rum på papir, Cirkeldiagram, Grupperede data, **Målestoksforhold**, Rente, Sammensatte enheder, Simulere chance, Stikprøver, Sumkurver, Teori mod forsøg
 - *Algebra og formler:* **Grafer**, Gange ind i parenteser, Potensregler, Uligheder, Læg 1 til 100 sammen, Meget store og små tal, Sætte uden for parentes, Cirklens areal, Overfladeareal, Rumfang af prismer og cylindre, Rumfang af kegler, pyramider og kugler
 - *Sammenhænge:* Det gyldne snit, Fraktaler, **Funktioner**, Ligedannethed, Pythagoras, Afstand mellem punkter, Irrationelle og reelle tal, **Ligefrem proportionalitet**, **Lineære funktioner**, Omvendt proportionalitet, Længde-, areal- og rumfangsforhold, Sammenhæng mellem datasæt, To ligninger med to ubekendte, Kritisk blik på statistik
 - *Modeller:* Den fjerde dimension, **Sammensat sandsynlighed**, Kan spillet betale sig?, Trigonometri, Eksponentiel vækst, Parabler, Sandsynlighedsmodeller, Andengradsligninger, Hvor stejl er kurven lige her?, Renters rente, lån og opsparing
@@ -282,7 +281,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 - *Samfundets dele:* Kultur, Behov og ønsker, Handel, Kommunen, Når folk vil noget forskelligt, Spørge mange
 - *Systemer:* Hvordan bliver vi, som vi er?, Demokrati, Hvorfor koster det det?, Folketinget og regeringen, Forbruger, Magtens tredeling, Grundloven i dag, Løn, pris og overskud, Retssikkerhed, Skat, Valg og mandater, Menneskerettigheder, Ytringsfrihed, Min egen økonomi
 - *Sammenhænge:* Ideologier, Stereotyper, Når kulturer mødes, Arbejdsmarkedet, Lighed og ulighed, Marked og stat, Partierne, Banken, Diktatur og demokrati, Medier og magt, Velfærdsstaten, Det økonomiske kredsløb, Undersøge et samfundsproblem
-- *Verden og fremtiden:* Byg dit eget land, Græsmarken, der blev spist op, Krig, diplomati og fred, EU, Findes et perfekt valg?, Aktier og bobler, Bryde mønstre, FN, NATO og andre alliancer, Falske nyheder, Globalisering, Når penge taber værdi, Opsving og krise, Vækst og klodens grænser
+- *Verden og fremtiden:* Byg dit eget land, Græsmarken, der blev spist op, EU, Krig, diplomati og fred, Findes et perfekt valg?, Aktier og bobler, Bryde mønstre, FN, NATO og andre alliancer, Falske nyheder, Globalisering, Når penge taber værdi, Opsving og krise, Vækst og klodens grænser
 
 ### Teknologi
 
@@ -297,7 +296,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 - *Lytte og lege:* **Ord, der ligner**, **Hallo!**, **Tyske lyde**
 - *Faste sætninger:* Eins, zwei, drei, Ich heiße, Fra lyd til skrift, Verdens længste ord, Wer, wie, was
-- *Bygge sætninger:* Der, die, das, Du og Sie, Fange det vigtigste, Ich spiele, du spielst, Alle navneord er store, Sein og haben, Tyskland, Østrig og Schweiz, Udsagnsordet på plads to
+- *Bygge sætninger:* Der, die, das, Du og Sie, Fange det vigtigste, Ich spiele, du spielst, Alle navneord er store, Sein og haben, Udsagnsordet på plads to, Tyskland, Østrig og Schweiz
 - *Fortælle:* Købe ind og spise ude, Den og ham, Können og müssen, Læse en kort tekst, Ich habe gespielt, Ung i Tyskland, Skrive en besked
 - *Nuancer:* Dativ, Weil og dass, Es war einmal, Ich finde, dass, Ind i eller inde i?, Brødrene Grimm
 - *Sprog i brug:* Dansk og tysk i grænselandet, Sange og digte, Øst og Vest, Dansk, tysk og engelsk er fætre
