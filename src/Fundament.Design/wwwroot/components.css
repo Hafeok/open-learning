@@ -487,7 +487,7 @@ button.app-pixel:not(:disabled):hover{background:#ffffff26}
 
 /* The coordinate system. One unit is the way from one line to the next, and there is one unit more for the numbers. */
 .app-plane{display:grid;grid-template-columns:max-content;gap:var(--space-1);justify-items:center;justify-self:center;--rest:350px;--unit:min(64px,(100cqw - 40px)/(var(--cols) + 1),(100dvh - var(--rest))/(var(--rows) + 1))}
-@container(max-width:900px){.app-plane{--rest:600px}}
+@container(max-width:900px){.app-plane{--rest:calc(590px + 46px*var(--ask))}.f-screen main:has(.app-plane) :is(.f-stack,.f-read,.read-large){max-width:640px}}
 .app-board{position:relative;display:grid;grid-template:repeat(calc(var(--rows) + 1),var(--unit))/repeat(calc(var(--cols) + 1),var(--unit));grid-row:2}
 .app-board svg{position:absolute;pointer-events:none;inset:0;width:100%;height:100%}
 .app-board path{stroke:var(--ink-soft);stroke-width:.025;opacity:.55}
