@@ -43,12 +43,10 @@
 
     private IReadOnlyList<string> animals = [];
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
-        base.OnInitialized();
-
         // Only the animals this content has a drawing of.
-        string drawings = State.FigureMarkup("tree") ?? "";
+        string drawings = await State.ReadFigureAsync("tree") ?? "";
         animals = ProfileMark.Animals.Where(a => drawings.Contains($"id=\"tree-{a}\"", StringComparison.Ordinal)).ToList();
     }
 }

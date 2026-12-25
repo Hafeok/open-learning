@@ -6,6 +6,8 @@
     <ServiceWorkerAssetsManifest>service-worker-assets.js</ServiceWorkerAssetsManifest>
     <!-- Recordings are compressed already. -->
     <CompressionExcludePatterns>$(CompressionExcludePatterns);**/*.mp3</CompressionExcludePatterns>
+    <!-- Fundament.Publishing runs on the machine that builds, and the app in the browser. -->
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
   </PropertyGroup>
 
   <ItemGroup>
@@ -13,6 +15,8 @@
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.16" PrivateAssets="all" />
     <PackageReference Include="Varve.Store.Browser" Version="$(VarveVersion)" />
     <ProjectReference Include="../Fundament.Domain/Fundament.Domain.csproj" />
+    <!-- Only run by the build. Nothing of it is in the app. -->
+    <ProjectReference Include="../Fundament.Publishing/Fundament.Publishing.csproj" ReferenceOutputAssembly="false" OutputItemType="ContentPublisher" Private="false" />
   </ItemGroup>
 
   <ItemGroup>
@@ -21,8 +25,8 @@
 
   <!--
     The content lives outside the app, so it can be reviewed and later published on its own. It is copied
-    into wwwroot, because the development server does not serve files that are only linked there. The build
-    writes the manifest from the files it finds, so two modules never have to edit the same list.
+    into wwwroot, because the development server does not serve files that are only linked there. Then
+    Fundament.Publishing writes the index of the modules and the manifest from the files it finds.
   -->
   <ItemGroup>
     <Content Remove="wwwroot/content/**" />
@@ -30,36 +34,10 @@
     <PublishedContent Include="../../curriculum/**;../../matematik.ttl" Folder="curriculum/" />
   </ItemGroup>
 
-  <UsingTask TaskName="WriteManifest" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
-    <ParameterGroup>
-      <Folder ParameterType="System.String" Required="true" />
-    </ParameterGroup>
-    <Task>
-      <Using Namespace="System.IO" />
-      <Using Namespace="System.Linq" />
-      <Using Namespace="System.Security.Cryptography" />
-      <Using Namespace="System.Text" />
-      <Code Type="Fragment" Language="cs"><![CDATA[
-        string root = Path.GetFullPath(Folder);
-        using (SHA256 sha256 = SHA256.Create())
-        {
-            Func<byte[], string> hash = bytes => BitConverter.ToString(sha256.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
-            string files = string.Join(",\n", Directory.GetFiles(root, "*", SearchOption.AllDirectories)
-                .Select(file => new { File = file, Path = file.Substring(root.Length).Replace('\\', '/').TrimStart('/') })
-                .OrderBy(f => f.Path, StringComparer.Ordinal)
-                .Select(f => "    { \"path\": \"" + f.Path + "\", \"sha256\": \"" + hash(File.ReadAllBytes(f.File)) + "\" }"));
-            string version = hash(Encoding.UTF8.GetBytes(files)).Substring(0, 8);
-            File.WriteAllText(Path.Combine(root, "manifest.json"),
-                "{\n  \"version\": \"" + version + "\",\n  \"schema\": 1,\n  \"files\": [\n" + files + "\n  ]\n}\n");
-        }
-      ]]></Code>
-    </Task>
-  </UsingTask>
-
-  <Target Name="CopyPublishedContent" BeforeTargets="AssignTargetPaths;ResolveProjectStaticWebAssets">
+  <Target Name="CopyPublishedContent" DependsOnTargets="ResolveProjectReferences" BeforeTargets="AssignTargetPaths;ResolveProjectStaticWebAssets">
     <RemoveDir Directories="wwwroot/content" />
     <Copy SourceFiles="@(PublishedContent)" DestinationFiles="@(PublishedContent->'wwwroot/content/%(Folder)%(RecursiveDir)%(Filename)%(Extension)')" />
-    <WriteManifest Folder="wwwroot/content" />
+    <Exec Command="dotnet exec &quot;@(ContentPublisher)&quot; wwwroot/content" />
     <ItemGroup>
       <Content Include="wwwroot/content/**" />
     </ItemGroup>
