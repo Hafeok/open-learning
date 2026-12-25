@@ -1,19 +1,10 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
 # - Bakkerne på figurerne er regnet ud af en formel, og kurverne er trukket af et program. Højden i hvert punkt, antallet af øer og turens højder er læst af den samme formel i et særskilt script.
 # - Stigningen på ruten: 55 minus 20 er 35, og 60 minus 35 er 25. 35 plus 25 er 60.
 # - Den inderste kurve er 60, og den næste ville være 70. Et helt antal meter under 70 er højst 69.
-#
-# Kilder, åbnet og læst 25. december 2026:
-# - Trin om kurven, tallene og tæt eller langt: https://lex.dk/højdekurver og https://da.wikipedia.org/wiki/Højdekurve
-# - Trin om havet som nul: middelvandstanden er et gennemsnit over 10 til 20 år: https://lex.dk/Dansk_Normal_Nul . Ordet kote: https://lex.dk/kote
-# - Trin om Danmark: Møllehøj er 170,86 meter: https://lex.dk/Møllehøj . Mount Everest er 8848,86 meter: https://lex.dk/Mount_Everest
-# - Trin om springet og de tykke kurver: på kort i 1:25.000 er der tykke linjer for hver 25 meter, tynde for hver 5 og stiplede for hver 2,5: https://da.wikipedia.org/wiki/Højdekurve
-# - Trin om dybdekurver: vanddybder vises med lodskud og ligedybdekurver: https://lex.dk/søkort
-# - Trin om måling: kikkert og målestok (nivellement): https://lex.dk/nivellement . Laser fra fly gav den første digitale højdemodel i 2009: https://lex.dk/topografisk_kort . Lidar måler på lysets tid: https://lex.dk/lidar
-# - Trin om vejrkort: samme temperatur: https://lex.dk/isoterm . Samme lufttryk: https://lex.dk/vejrkort
-# Uden kilde, men regnet ud af figurernes bakker: at spidserne peger op ad en dal og ned ad en ryg, og at vandet løber på tværs af kurverne.
 
 f:modul-hoejdekurver a f:Module ;
   f:teaches f:hoejdekurver ;
@@ -26,15 +17,24 @@ f:modul-hoejdekurver a f:Module ;
     [ f:figure "contour-water" ;
       f:text "Tænk dig {a:en bakke} af ler i et kar. Hæld {b:vand} i, til det når et stykke op. Vandet er helt fladt. Det rører bakken i en ring, og alle steder på den ring er lige høje. Tegn en streg langs vandet, hæld mere i, og tegn igen."@da ]
     [ f:figure "contour-one-line" ;
-      f:text "Her er én af stregerne. Fra siden er den {b:vandret}. Lige oppefra er den {b:en ring}. En streg gennem steder, der er lige høje, hedder en højdekurve."@da ]
+      f:text "Her er én af stregerne. Fra siden er den {b:vandret}. Lige oppefra er den {b:en ring}. En streg gennem steder, der er lige høje, hedder en højdekurve."@da ;
+      f:sources (
+        [ f:claim "En højdekurve er en linje gennem steder, der ligger lige højt over havet."@da ; f:title "Højdekurve (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Højdekurve> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "contour-two-views" ;
       f:text "Nu er alle stregerne med. De er lige langt fra hinanden i højden. På kortet bliver de til ringe inden i hinanden. De stiplede linjer viser, hvor hver streg bliver af. Sådan ser en bakke ud på et kort."@da ]
     [ f:figure "contour-numbers" ;
       f:text "På kurverne står der {b:tal}. De siger, hvor mange meter højt der er. Går du fra 10 til 20 og videre til 30, går du opad. Følger du én kurve hele vejen, går du hverken op eller ned."@da ]
     [ f:figure "contour-sea" ;
-      f:text "Højt over hvad? Over {b:havet}, som er nul. Havet går op og ned med bølger og tidevand. Derfor har man målt i mange år og brugt midten. Så kan man sammenligne en bakke i Jylland med en på Sjælland."@da ]
+      f:text "Højt over hvad? Over {b:havet}, som er nul. Havet går op og ned med bølger og tidevand. Derfor har man målt i mange år og brugt midten. Så kan man sammenligne en bakke i Jylland med en på Sjælland."@da ;
+      f:sources (
+        [ f:claim "Nul er havets middelvandstand, som er et gennemsnit af målinger over 10 til 20 år."@da ; f:title "Dansk Normal Nul (Lex)" ; f:url <https://lex.dk/Dansk_Normal_Nul> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "contour-steep" ;
-      f:text "Kig på afstanden mellem kurverne. Mellem to af dem stiger det altid lige meget. {b:Ligger de tæt}, stiger det på et kort stykke, så der er stejlt. {a:Ligger de langt fra hinanden}, er der næsten fladt. Sådan kan du se en hård tur, før du går den."@da ]
+      f:text "Kig på afstanden mellem kurverne. Mellem to af dem stiger det altid lige meget. {b:Ligger de tæt}, stiger det på et kort stykke, så der er stejlt. {a:Ligger de langt fra hinanden}, er der næsten fladt. Sådan kan du se en hård tur, før du går den."@da ;
+      f:sources (
+        [ f:claim "Afstanden mellem højdekurverne viser, hvor stejlt der er."@da ; f:title "Højdekurver (Lex)" ; f:url <https://lex.dk/højdekurver> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "contour-top" ;
       f:text "Den inderste ring er {a:50}. Toppen er over 50, for ringen ligger rundt om noget højere. Den er under 60, for ellers var der en ring mere. Kortet kan sætte {b:en prik med et tal} på toppen, så du ved det helt."@da ]
     [ f:figure "contour-walk" ;
@@ -56,17 +56,37 @@ f:modul-hoejdekurver a f:Module ;
     [ f:figure "contour-between" ;
       f:text "Er det gæt sikkert? Her er en {b:pukkel} mellem kurven 20 og kurven 30. Den når ikke op til 30, så den får ingen kurve. Kortet kan altså ikke vise den."@da ]
     [ f:figure "contour-high-low" ;
-      f:text "Danmark er fladt. Det højeste sted i landskabet, Møllehøj, er cirka {b:171 meter}. Danske kort kan have en kurve for hver to en halv meter. Brugte man det på Mount Everest, blev kortet helt fyldt med streger. Derfor står der på kortet, hvor stort springet er."@da ]
+      f:text "Danmark er fladt. Det højeste sted i landskabet, Møllehøj, er cirka {b:171 meter}. Danske kort kan have en kurve for hver to en halv meter. Brugte man det på Mount Everest, blev kortet helt fyldt med streger. Derfor står der på kortet, hvor stort springet er."@da ;
+      f:sources (
+        [ f:claim "Møllehøj er 170,86 meter og det højeste naturlige sted i Danmark."@da ; f:title "Møllehøj (Lex)" ; f:url <https://lex.dk/Møllehøj> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kort i 1:25.000 har en kurve for hver 2,5 meter."@da ; f:title "Højdekurve (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Højdekurve> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Mount Everest er 8848,86 meter højt."@da ; f:title "Mount Everest (Lex)" ; f:url <https://lex.dk/Mount_Everest> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "contour-bold" ;
-      f:text "Mange kurver er svære at tælle. Derfor er hver femte tit tyk. Er der 10 meter mellem to kurver, er der 50 mellem to {b:tykke}. Så tæller du de tykke først og de tynde bagefter."@da ]
+      f:text "Mange kurver er svære at tælle. Derfor er hver femte tit tyk. Er der 10 meter mellem to kurver, er der 50 mellem to {b:tykke}. Så tæller du de tykke først og de tynde bagefter."@da ;
+      f:sources (
+        [ f:claim "På danske kort er der en tynd linje for hver 5 meter og en tyk for hver 25."@da ; f:title "Højdekurve (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Højdekurve> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "contour-depth" ;
-      f:text "Under vand hedder de dybdekurver, og {b:tallene} siger, hvor dybt der er. En sømand kan ikke se bunden, og skibet går i stykker, hvis det rammer den. På land kan man bare kigge efter bakken. Derfor er kurverne ekstra vigtige på et søkort."@da ]
+      f:text "Under vand hedder de dybdekurver, og {b:tallene} siger, hvor dybt der er. En sømand kan ikke se bunden, og skibet går i stykker, hvis det rammer den. På land kan man bare kigge efter bakken. Derfor er kurverne ekstra vigtige på et søkort."@da ;
+      f:sources (
+        [ f:claim "Et søkort viser dybder med kurver, der går gennem steder med samme dybde."@da ; f:title "Søkort (Lex)" ; f:url <https://lex.dk/søkort> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "contour-laser" ;
-      f:text "Før gik folk ud og målte højden med kikkert og målestok, fra sted til sted. Nu sender et fly laserlys ned og måler, hvor længe det er om at komme tilbage. {b:Noget af lyset} rammer træerne. {a:Resten} når jorden og er længere om det. Så kan computeren fjerne skoven."@da ]
+      f:text "Før gik folk ud og målte højden med kikkert og målestok, fra sted til sted. Nu sender et fly laserlys ned og måler, hvor længe det er om at komme tilbage. {b:Noget af lyset} rammer træerne. {a:Resten} når jorden og er længere om det. Så kan computeren fjerne skoven."@da ;
+      f:sources (
+        [ f:claim "Man måler højder med en kikkert, der sigter vandret, og en målestok, der står lodret."@da ; f:title "Nivellement (Lex)" ; f:url <https://lex.dk/nivellement> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Danmarks første digitale højdemodel kom i 2009 og blev målt med laser fra fly."@da ; f:title "Topografisk kort (Lex)" ; f:url <https://lex.dk/topografisk_kort> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En lidar måler afstand med den tid, laserlyset er undervejs."@da ; f:title "Lidar (Lex)" ; f:url <https://lex.dk/lidar> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "contour-rain" ;
       f:text "Hvor løber regnen hen? Den tager den stejleste vej, og det er {b:lige på tværs af kurverne}. Langs en kurve er der jo intet fald. Derfor kan man se på kortet, hvor vandet samler sig. Dér skal man ikke bygge et hus."@da ]
     [ f:figure "contour-weather" ;
-      f:text "Idéen virker for alt, der kan måles. På et vejrkort går linjerne gennem steder med {b:lige mange grader}. Andre går gennem steder, hvor luften trykker lige meget. Kan du læse højdekurver, kan du også læse dem."@da ]
+      f:text "Idéen virker for alt, der kan måles. På et vejrkort går linjerne gennem steder med {b:lige mange grader}. Andre går gennem steder, hvor luften trykker lige meget. Kan du læse højdekurver, kan du også læse dem."@da ;
+      f:sources (
+        [ f:claim "En isoterm går gennem steder med samme temperatur."@da ; f:title "Isoterm (Lex)" ; f:url <https://lex.dk/isoterm> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Isobarer på et vejrkort går gennem steder med samme lufttryk."@da ; f:title "Isobar (Lex)" ; f:url <https://lex.dk/isobar> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "contour-try" ;
       f:text "Læg {a:en halv kartoffel} med snitfladen ned i en skål. Hæld en centimeter vand i, og rids en streg langs {b:vandkanten}. Bliv ved, til den er dækket. Kig så lige ned. Du har lavet et kort over et bjerg."@da ]
   ) ;

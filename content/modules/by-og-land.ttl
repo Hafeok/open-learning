@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Emnet kræver Større og mindre, fordi modulet sammenligner antal.
 #
@@ -6,16 +7,6 @@
 # - Huse og døre er talt af et særskilt script i de tal, figurerne er tegnet med.
 # - Reglen for en by i Danmark er Danmarks Statistiks: mindst 200 indbyggere, og normalt højst 200 meter mellem husene. Stederne i tabellen er opfundet. Med præcis 200 er man med.
 # - Hvad der er på landet og i byen, er spurgt som det, der er mest almindeligt.
-#
-# Kilder, åbnet og læst 25. december 2026:
-# - Trin om, hvornår noget er en by: mindst 200 indbyggere og højst 200 meter mellem husene: https://lex.dk/by . Andre lande har andre grænser: https://lex.dk/urbanisering
-# - Trin om 100 mennesker: 86 procent boede i en by i 2006: https://lex.dk/by . Danmarks Statistiks tal for 2025 er 88,6 procent, kun set som søgeuddrag: https://www.dst.dk/nyt/51231 . Begge runder til 9 ud af 10.
-# - Samme trin: knap 60 procent af landet er dyrket: https://lex.dk/Danmark
-# - Trin om marken og maskinerne: bondelandet kom før byerne, og i byen deler man arbejdet: https://lex.dk/urbanisering . Landbrug og fiskeri beskæftiger 2,1 procent: https://lex.dk/Danmark
-# - Trin om varme og regn: byen er typisk 1 til 2 grader varmere, bygninger gemmer varme, planters fordampning køler, og regnen ledes i kloak: https://lex.dk/byklima . Kloakken kan løbe over: https://lex.dk/skybrud
-# - Trin om stjerner: https://da.wikipedia.org/wiki/Lysforurening
-# - Trin om dyr: ræven finder mad i skraldespande i byer: https://da.wikipedia.org/wiki/Ræv . Duer: https://lex.dk/klippedue
-# - Trin om den største by: Jakarta har 11,6 millioner indbyggere, og cirka 45 millioner med det hele: https://lex.dk/Jakarta . Danmark, Norge og Sverige har tilsammen cirka 22 millioner: https://lex.dk/Danmark , https://lex.dk/Norge og https://lex.dk/Sverige . At FN regner den for den største, er kun set som søgeuddrag: https://www.un.org/en/node/236908
 
 f:modul-by-og-land a f:Module ;
   f:teaches f:by-og-land ;
@@ -26,13 +17,25 @@ f:modul-by-og-land a f:Module ;
     [ f:figure "town-same-square" ;
       f:text "Vil du sammenligne to steder, så tegn to firkanter, der er lige store. Tæl husene i hver. {a:Her} ligger de tæt, og {b:her} ligger de spredt. Er firkanterne ikke lige store, snyder tallene."@da ]
     [ f:figure "town-rule" ;
-      f:text "Hvornår er noget en by? I Danmark tæller man sådan: Der skal bo mindst 200 mennesker. Husene skal {a:høre sammen}, normalt med højst 200 meter imellem. {b:De to huse} her ligger for langt væk. Andre lande har andre regler, for det er en aftale."@da ]
+      f:text "Hvornår er noget en by? I Danmark tæller man sådan: Der skal bo mindst 200 mennesker. Husene skal {a:høre sammen}, normalt med højst 200 meter imellem. {b:De to huse} her ligger for langt væk. Andre lande har andre regler, for det er en aftale."@da ;
+      f:sources (
+        [ f:claim "I Danmark er en by mindst 200 mennesker, og der er normalt højst 200 meter mellem husene."@da ; f:title "By (Lex)" ; f:url <https://lex.dk/by> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Andre lande har andre grænser for, hvornår noget er en by."@da ; f:title "Urbanisering (Lex)" ; f:url <https://lex.dk/urbanisering> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "town-hundred" ;
-      f:text "Tænk dig, at Danmark kun havde 100 mennesker. Så boede cirka {a:90 i en by} og {b:10 på landet}. Alligevel er mere end halvdelen af landet marker. De fleste mennesker bor altså på en lille del af pladsen."@da ]
+      f:text "Tænk dig, at Danmark kun havde 100 mennesker. Så boede cirka {a:90 i en by} og {b:10 på landet}. Alligevel er mere end halvdelen af landet marker. De fleste mennesker bor altså på en lille del af pladsen."@da ;
+      f:sources (
+        [ f:claim "86 procent af danskerne boede i en by i 2006."@da ; f:title "By (Lex)" ; f:url <https://lex.dk/by> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "88,6 procent boede i en by 1. januar 2025."@da ; f:title "Danmarks Statistik" ; f:url <https://www.dst.dk/nyt/51231> ]
+        [ f:claim "Knap 60 procent af Danmark er dyrket."@da ; f:title "Danmark (Lex)" ; f:url <https://lex.dk/Danmark> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "town-old-times" ;
       f:text "Sådan har det ikke altid været. Engang arbejdede de fleste {a:i marken}. En familie kunne kun lige dyrke mad nok til sig selv og lidt til. Så var der ikke mange, der kunne lave {b:noget andet}."@da ]
     [ f:figure "town-farmer" ;
-      f:text "Så kom der bedre redskaber og maskiner. Nu kan {a:én landmand} dyrke mad til rigtig {b:mange}. De andre behøver ikke bo ved en mark. De kan bygge, bage, undervise og lave film. Derfor kunne byerne vokse."@da ]
+      f:text "Så kom der bedre redskaber og maskiner. Nu kan {a:én landmand} dyrke mad til rigtig {b:mange}. De andre behøver ikke bo ved en mark. De kan bygge, bage, undervise og lave film. Derfor kunne byerne vokse."@da ;
+      f:sources (
+        [ f:claim "Landbrug og fiskeri giver arbejde til cirka 2 ud af 100, der arbejder."@da ; f:title "Danmark (Lex)" ; f:url <https://lex.dk/Danmark> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "town-hospital" ;
       f:text "Men hvorfor bor de så tæt? Nogle ting kræver mange mennesker. {a:Et hospital} har læger til alt muligt, og de skal have nok at lave. Det går kun, når {b:mange bor i nærheden}. Det samme gælder en biograf og en metro."@da ]
     [ f:figure "town-pipes" ;
@@ -42,17 +45,35 @@ f:modul-by-og-land a f:Module ;
     [ f:figure "town-exchange" ;
       f:text "Kan byen klare sig alene? Nej, der er ikke marker nok i den til alle. {b:Maden kommer fra landet}. Landet får {a:læger, bøger og redskaber} fra byen. De to steder bytter hele tiden og har brug for hinanden."@da ]
     [ f:figure "town-heat" ;
-      f:text "En stor by er tit 1 til 2 grader varmere end landet. {a:Asfalt og mure} bliver varme i solen og giver varmen fra sig hele natten. {b:Græs og træer} sender vand ud i luften, og det køler. Derfor hjælper det at plante træer i en by."@da ]
+      f:text "En stor by er tit 1 til 2 grader varmere end landet. {a:Asfalt og mure} bliver varme i solen og giver varmen fra sig hele natten. {b:Græs og træer} sender vand ud i luften, og det køler. Derfor hjælper det at plante træer i en by."@da ;
+      f:sources (
+        [ f:claim "En større by er typisk 1 til 2 grader varmere end landet omkring. Bygninger gemmer varme, og planternes fordampning køler landet."@da ; f:title "Byklima (Lex)" ; f:url <https://lex.dk/byklima> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "town-rain" ;
-      f:text "På en mark {b:synker regnen ned} i jorden. Gennem asfalt kan den ikke komme ned. Så skal den løbe væk i rør. Regner det meget på én gang, kan rørene ikke følge med. Så står gaden under vand."@da ]
+      f:text "På en mark {b:synker regnen ned} i jorden. Gennem asfalt kan den ikke komme ned. Så skal den løbe væk i rør. Regner det meget på én gang, kan rørene ikke følge med. Så står gaden under vand."@da ;
+      f:sources (
+        [ f:claim "I byen løber regnen væk i kloakken."@da ; f:title "Byklima (Lex)" ; f:url <https://lex.dk/byklima> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Ved skybrud kan vandet ikke ledes væk lige så hurtigt, som det falder."@da ; f:title "Skybrud (Lex)" ; f:url <https://lex.dk/skybrud> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "town-stars" ;
-      f:text "På landet kan du se mange flere stjerner. De er der også over byen. Men {a:byens lamper} lyser luften op, og så drukner de svage stjerner i lyset. Du ser kun de stærkeste."@da ]
+      f:text "På landet kan du se mange flere stjerner. De er der også over byen. Men {a:byens lamper} lyser luften op, og så drukner de svage stjerner i lyset. Du ser kun de stærkeste."@da ;
+      f:sources (
+        [ f:claim "Lys fra mennesker gør det sværere at se nattehimlen."@da ; f:title "Lysforurening (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Lysforurening> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "town-wild" ;
-      f:text "Er byen uden natur? {a:Ræve} finder mad i haver og skrald. {b:Duer} bygger rede på høje huse, for deres forfædre boede på klipper. Og en mark med kun hvede er ikke vild natur. Den er også lavet af mennesker."@da ]
+      f:text "Er byen uden natur? {a:Ræve} finder mad i haver og skrald. {b:Duer} bygger rede på høje huse, for deres forfædre boede på klipper. Og en mark med kun hvede er ikke vild natur. Den er også lavet af mennesker."@da ;
+      f:sources (
+        [ f:claim "I byerne finder ræven tit sin mad i skraldespande."@da ; f:title "Rød ræv (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Ræv> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Tamduen stammer fra klippeduen, som yngler på klipper."@da ; f:title "Klippedue (Lex)" ; f:url <https://lex.dk/klippedue> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "town-slide" ;
       f:text "Der er sjældent en skarp grænse. Kør ud fra midten af {a:en stor by}. Husene bliver lavere, og haverne bliver større. Til sidst er der marker og {b:gårde}. Mange steder er midt imellem."@da ]
     [ f:figure "town-borders" ;
-      f:text "Hvor stor er en af verdens største byer, Jakarta? Tæller man kun {a:den inderste del}, bor der cirka 12 millioner. Tæller man {b:alt med, der hænger sammen}, er det cirka 45 millioner. Det er flere end i Danmark, Norge og Sverige til sammen. Spørg altid, hvad der er talt med."@da ]
+      f:text "Hvor stor er en af verdens største byer, Jakarta? Tæller man kun {a:den inderste del}, bor der cirka 12 millioner. Tæller man {b:alt med, der hænger sammen}, er det cirka 45 millioner. Det er flere end i Danmark, Norge og Sverige til sammen. Spørg altid, hvad der er talt med."@da ;
+      f:sources (
+        [ f:claim "Jakarta har 11,6 millioner indbyggere, og cirka 45 millioner med byerne omkring."@da ; f:title "Jakarta (Lex)" ; f:url <https://lex.dk/Jakarta> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Danmark har 6 millioner indbyggere."@da ; f:title "Danmark (Lex)" ; f:url <https://lex.dk/Danmark> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "town-choose" ;
       f:text "Hvor er det bedst at bo? Det har ikke ét svar. {a:Byen} har kort vej til meget og flere mennesker at møde. {b:Landet} har plads, stilhed og dyr. Folk vælger forskelligt, og man kan også skifte mening."@da ]
     [ f:figure "town-try" ;
@@ -155,23 +176,23 @@ f:by-og-land-byen-vokser a f:OrderTask ; f:exercises f:by-og-land ;
   f:hint "Hvad skal være sket, før nogen kan holde op med at dyrke mad?"@da ;
   f:because "Når få kan lave mad til mange, kan resten lave andet. Det arbejde ligger tit, hvor der er mange mennesker, så byen vokser."@da .
 
-f:by-hoejhus a f:Card ; f:label "højhus"@da ; f:figure "town-c-tower" ; f:source <https://lex.dk/by> .
-f:by-metro a f:Card ; f:label "metro"@da ; f:figure "town-c-metro" ; f:source <https://lex.dk/by> .
-f:by-trafiklys a f:Card ; f:label "trafiklys"@da ; f:figure "town-c-lights" ; f:source <https://lex.dk/by> .
-f:by-ko a f:Card ; f:label "ko"@da ; f:figure "town-c-cow" ; f:source <https://lex.dk/by> .
+f:by-hoejhus a f:Card ; f:label "højhus"@da ; f:figure "town-c-tower" ; f:source <https://lex.dk/højhus> .
+f:by-metro a f:Card ; f:label "metro"@da ; f:figure "town-c-metro" ; f:source <https://lex.dk/metro> .
+f:by-trafiklys a f:Card ; f:label "trafiklys"@da ; f:figure "town-c-lights" ; f:source <https://lex.dk/trafiklys> .
+f:by-ko a f:Card ; f:label "ko"@da ; f:figure "town-c-cow" ; f:source <https://lex.dk/ko> .
 f:by-lade a f:Card ; f:label "lade"@da ; f:figure "town-c-barn" ; f:source <https://lex.dk/by> .
-f:by-mark a f:Card ; f:label "mark"@da ; f:figure "town-c-field" ; f:source <https://lex.dk/by> .
-f:by-hospital a f:Card ; f:label "hospital"@da ; f:figure "town-c-hospital" ; f:source <https://lex.dk/by> .
+f:by-mark a f:Card ; f:label "mark"@da ; f:figure "town-c-field" ; f:source <https://lex.dk/landbrug> .
+f:by-hospital a f:Card ; f:label "hospital"@da ; f:figure "town-c-hospital" ; f:source <https://lex.dk/hospital> .
 f:by-stadion a f:Card ; f:label "stadion"@da ; f:figure "town-c-stadium" ; f:source <https://lex.dk/by> .
 f:by-zoo a f:Card ; f:label "zoologisk have"@da ; f:figure "town-c-zoo" ; f:source <https://lex.dk/by> .
-f:by-broend a f:Card ; f:label "brønd"@da ; f:figure "town-c-well" ; f:source <https://lex.dk/by> .
-f:by-koekkenhave a f:Card ; f:label "køkkenhave"@da ; f:figure "town-c-garden" ; f:source <https://lex.dk/by> .
-f:by-maelk a f:Card ; f:label "mælk"@da ; f:figure "town-c-milk" ; f:source <https://lex.dk/by> .
-f:by-korn a f:Card ; f:label "korn"@da ; f:figure "town-c-grain" ; f:source <https://lex.dk/by> .
-f:by-guleroedder a f:Card ; f:label "gulerødder"@da ; f:figure "town-c-carrots" ; f:source <https://lex.dk/by> .
-f:by-tandlaege a f:Card ; f:label "tandlæge"@da ; f:figure "town-c-tooth" ; f:source <https://lex.dk/by> .
-f:by-biograf a f:Card ; f:label "biograf"@da ; f:figure "town-c-cinema" ; f:source <https://lex.dk/by> .
-f:by-asfalt a f:Card ; f:label "asfalt"@da ; f:figure "town-c-asphalt" ; f:source <https://lex.dk/by> .
-f:by-mur a f:Card ; f:label "mur"@da ; f:figure "town-c-wall" ; f:source <https://lex.dk/by> .
-f:by-graes a f:Card ; f:label "græs"@da ; f:figure "town-c-grass" ; f:source <https://lex.dk/by> .
-f:by-traeer a f:Card ; f:label "træer"@da ; f:figure "town-c-trees" ; f:source <https://lex.dk/by> .
+f:by-broend a f:Card ; f:label "brønd"@da ; f:figure "town-c-well" ; f:source <https://lex.dk/brønd> .
+f:by-koekkenhave a f:Card ; f:label "køkkenhave"@da ; f:figure "town-c-garden" ; f:source <https://lex.dk/køkkenhave> .
+f:by-maelk a f:Card ; f:label "mælk"@da ; f:figure "town-c-milk" ; f:source <https://lex.dk/mælk> .
+f:by-korn a f:Card ; f:label "korn"@da ; f:figure "town-c-grain" ; f:source <https://lex.dk/korn> .
+f:by-guleroedder a f:Card ; f:label "gulerødder"@da ; f:figure "town-c-carrots" ; f:source <https://lex.dk/gulerod> .
+f:by-tandlaege a f:Card ; f:label "tandlæge"@da ; f:figure "town-c-tooth" ; f:source <https://lex.dk/tandlæge> .
+f:by-biograf a f:Card ; f:label "biograf"@da ; f:figure "town-c-cinema" ; f:source <https://lex.dk/biograf> .
+f:by-asfalt a f:Card ; f:label "asfalt"@da ; f:figure "town-c-asphalt" ; f:source <https://lex.dk/asfalt> .
+f:by-mur a f:Card ; f:label "mur"@da ; f:figure "town-c-wall" ; f:source <https://lex.dk/mur> .
+f:by-graes a f:Card ; f:label "græs"@da ; f:figure "town-c-grass" ; f:source <https://lex.dk/græs> .
+f:by-traeer a f:Card ; f:label "træer"@da ; f:figure "town-c-trees" ; f:source <https://lex.dk/træ> .

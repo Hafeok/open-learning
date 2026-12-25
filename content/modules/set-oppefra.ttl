@@ -1,15 +1,10 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
 # - Klodserne, boldene bag skabet og skyggerne er regnet efter i et særskilt script ud fra de tal, figurerne er tegnet med. Sigtelinjerne til boldene er prøvet mod midten og kanten af hver bold.
 # - Hvad der kan ses lige oppefra, følger af reglen: det, der ligger øverst, skjuler det, der er lige under.
 # - Højre og venstre er set af en person, der går ind ad døren og kigger ind i rummet.
-#
-# Kilder, åbnet og læst 25. december 2026:
-# - Trin om to billeder fra et fly: fotos tages med overlap, og af to billeder kan man måle højden (stereofotogrammetri): https://lex.dk/fotogrammetri
-# - Trin om ballonen: et flyfoto viser ting uden for midten fra siden, og det rettes ved opretning, før det bruges til kort: https://lex.dk/fotogrammetri
-# - Trin om lertavlen: en kortskitse på en lertavle fra Nippur viser et kvarter med mure og kanaler. Den gjorde det lettere at genskabe templets træk: https://da.wikipedia.org/wiki/Nippur
-# Uden kilde: snittet gennem vinduerne på en plan er almindelig tegneskik. Skygger, der røber højden, følger af lysets rette linjer.
 
 f:modul-set-oppefra a f:Module ;
   f:teaches f:set-oppefra ;
@@ -44,15 +39,24 @@ f:modul-set-oppefra a f:Module ;
     [ f:figure "above-shadow" ;
       f:text "Skygger røber også højden. {a:Det ene tag} har en kort skygge, og {b:det andet} har en lang. Når Solen står samme sted, kaster det højeste hus den længste skygge. Det gælder på fladt land. Den, der læser billeder fra fly, kigger efter skyggerne."@da ]
     [ f:figure "above-two-looks" ;
-      f:text "Der er en måde til. En flyver tager et billede {b:to steder}. Toppen af {a:det høje tårn} er tættest på flyveren. Derfor rykker den sig mest fra billede til billede. Af forskellen kan man regne højden ud."@da ]
+      f:text "Der er en måde til. En flyver tager et billede {b:to steder}. Toppen af {a:det høje tårn} er tættest på flyveren. Derfor rykker den sig mest fra billede til billede. Af forskellen kan man regne højden ud."@da ;
+      f:sources (
+        [ f:claim "To flyfotos af det samme sted, taget to steder fra, kan bruges til at måle højden."@da ; f:title "Fotogrammetri (Lex)" ; f:url <https://lex.dk/fotogrammetri> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "above-straight" ;
       f:text "Så kan en fugl se, hvor højt et hus er? Ikke fra {b:et sted lige over taget}, når den står stille. Men fuglen flyver videre og ser huset {a:på skrå} og fra mange steder. Så det kan den godt. Det er kun det ene billede lige oppefra, der mangler højden."@da ]
     [ f:figure "above-edge" ;
-      f:text "Fra en ballon ser du kun det lige oppefra, der er lige under dig. Huse længere ude ser du på skrå, både {a:taget} og noget af {b:væggen}. En computer kan rette billedet, så alt ser ud til at være set lige ned. Det gør man, når man laver kort."@da ]
+      f:text "Fra en ballon ser du kun det lige oppefra, der er lige under dig. Huse længere ude ser du på skrå, både {a:taget} og noget af {b:væggen}. En computer kan rette billedet, så alt ser ud til at være set lige ned. Det gør man, når man laver kort."@da ;
+      f:sources (
+        [ f:claim "På et flyfoto ses det, der ikke er lige under kameraet, fra siden. Det bliver rettet, før billedet bruges til et kort."@da ; f:title "Fotogrammetri (Lex)" ; f:url <https://lex.dk/fotogrammetri> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "above-walk" ;
       f:text "Man behøver ikke at flyve for at tegne en plan. Du kan måle på gulvet. Tæl skridt langs {a:den ene væg} og så langs {b:den næste}. Tegn det, du har målt. Så har du set rummet oppefra inde i hovedet."@da ]
     [ f:figure "above-clay" ;
-      f:text "Det har mennesker kunnet længe. På {a:en lertavle} fra oldtiden er mure og {b:kanaler} i byen Nippur tegnet lige oppefra. Den er flere tusind år gammel. Ingen kunne flyve dengang. Alligevel var den så god, at den hjalp dem, der gravede byen frem."@da ]
+      f:text "Det har mennesker kunnet længe. På {a:en lertavle} fra oldtiden er mure og {b:kanaler} i byen Nippur tegnet lige oppefra. Den er flere tusind år gammel. Ingen kunne flyve dengang. Alligevel var den så god, at den hjalp dem, der gravede byen frem."@da ;
+      f:sources (
+        [ f:claim "En lertavle fra Nippur viser et kvarter i byen med mure og kanaler, og den gjorde det lettere at genskabe templets form."@da ; f:title "Nippur (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Nippur> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "above-try" ;
       f:text "Hold {a:en kop} under dit {b:øje}, og luk det andet. Kan du se, hvor dyb den er? Tegn så en plan af et rum, gem en ting, og sæt et kryds på planen. Finder en anden den, er din plan god."@da ]
   ) ;
@@ -160,23 +164,23 @@ f:set-oppefra-byg-en-plan a f:OrderTask ; f:exercises f:set-oppefra ;
   f:hint "Hvad skal være der, før det næste kan få sin plads?"@da ;
   f:because "Hver ting får sin plads ud fra det, der er tegnet i forvejen. Derfor kommer det store før det små."@da .
 
-f:opp-kop a f:Card ; f:label "kop"@da ; f:figure "above-c-mug-top" ; f:source <https://lex.dk/fotogrammetri> .
-f:opp-trae a f:Card ; f:label "træ"@da ; f:figure "above-c-tree-top" ; f:source <https://lex.dk/fotogrammetri> .
-f:opp-paraply a f:Card ; f:label "paraply"@da ; f:figure "above-c-umb-top" ; f:source <https://lex.dk/fotogrammetri> .
+f:opp-kop a f:Card ; f:label "kop"@da ; f:figure "above-c-mug-top" ; f:source <https://lex.dk/kop> .
+f:opp-trae a f:Card ; f:label "træ"@da ; f:figure "above-c-tree-top" ; f:source <https://lex.dk/træ> .
+f:opp-paraply a f:Card ; f:label "paraply"@da ; f:figure "above-c-umb-top" ; f:source <https://lex.dk/paraply> .
 f:opp-stol a f:Card ; f:label "stol"@da ; f:figure "above-c-chair-side" ; f:source <https://lex.dk/fotogrammetri> .
-f:opp-hus a f:Card ; f:label "hus"@da ; f:figure "above-c-house-side" ; f:source <https://lex.dk/fotogrammetri> .
-f:opp-bord a f:Card ; f:label "bord"@da ; f:figure "above-c-table-side" ; f:source <https://lex.dk/fotogrammetri> .
-f:opp-bold a f:Card ; f:label "bold"@da ; f:figure "above-c-ball" ; f:source <https://lex.dk/fotogrammetri> .
+f:opp-hus a f:Card ; f:label "hus"@da ; f:figure "above-c-house-side" ; f:source <https://lex.dk/hus> .
+f:opp-bord a f:Card ; f:label "bord"@da ; f:figure "above-c-table-side" ; f:source <https://lex.dk/bord> .
+f:opp-bold a f:Card ; f:label "bold"@da ; f:figure "above-c-ball" ; f:source <https://lex.dk/bold> .
 f:opp-daase a f:Card ; f:label "dåse"@da ; f:figure "above-c-can" ; f:source <https://lex.dk/fotogrammetri> .
-f:opp-kegle a f:Card ; f:label "kegle"@da ; f:figure "above-c-cone" ; f:source <https://lex.dk/fotogrammetri> .
+f:opp-kegle a f:Card ; f:label "kegle"@da ; f:figure "above-c-cone" ; f:source <https://lex.dk/kegle> .
 f:opp-pyramide a f:Card ; f:label "pyramide"@da ; f:figure "above-c-pyramid" ; f:source <https://lex.dk/fotogrammetri> .
 f:opp-aeske a f:Card ; f:label "æske"@da ; f:figure "above-c-book" ; f:source <https://lex.dk/fotogrammetri> .
-f:opp-kat-tag a f:Card ; f:label "kat på bordet"@da ; f:figure "above-c-cat-roof" ; f:source <https://lex.dk/fotogrammetri> .
-f:opp-bold-mur a f:Card ; f:label "bold bag muren"@da ; f:figure "above-c-ball-wall" ; f:source <https://lex.dk/fotogrammetri> .
-f:opp-hat a f:Card ; f:label "hat på hovedet"@da ; f:figure "above-c-hat" ; f:source <https://lex.dk/fotogrammetri> .
-f:opp-kat-bord a f:Card ; f:label "kat under bordet"@da ; f:figure "above-c-cat-table" ; f:source <https://lex.dk/fotogrammetri> .
-f:opp-sko a f:Card ; f:label "sko under sengen"@da ; f:figure "above-c-shoe-bed" ; f:source <https://lex.dk/fotogrammetri> .
-f:opp-n-seng a f:Card ; f:label "seng"@da ; f:figure "above-n-bed" ; f:source <https://lex.dk/fotogrammetri> .
+f:opp-kat-tag a f:Card ; f:label "kat på bordet"@da ; f:figure "above-c-cat-roof" ; f:source <https://lex.dk/bord> .
+f:opp-bold-mur a f:Card ; f:label "bold bag muren"@da ; f:figure "above-c-ball-wall" ; f:source <https://lex.dk/bold> .
+f:opp-hat a f:Card ; f:label "hat på hovedet"@da ; f:figure "above-c-hat" ; f:source <https://lex.dk/hat> .
+f:opp-kat-bord a f:Card ; f:label "kat under bordet"@da ; f:figure "above-c-cat-table" ; f:source <https://lex.dk/bord> .
+f:opp-sko a f:Card ; f:label "sko under sengen"@da ; f:figure "above-c-shoe-bed" ; f:source <https://lex.dk/seng> .
+f:opp-n-seng a f:Card ; f:label "seng"@da ; f:figure "above-n-bed" ; f:source <https://lex.dk/seng> .
 f:opp-n-lampe a f:Card ; f:label "lampe"@da ; f:figure "above-n-lamp" ; f:source <https://lex.dk/fotogrammetri> .
-f:opp-n-bord a f:Card ; f:label "bord"@da ; f:figure "above-n-table" ; f:source <https://lex.dk/fotogrammetri> .
+f:opp-n-bord a f:Card ; f:label "bord"@da ; f:figure "above-n-table" ; f:source <https://lex.dk/bord> .
 f:opp-n-reol a f:Card ; f:label "reol"@da ; f:figure "above-n-shelf" ; f:source <https://lex.dk/fotogrammetri> .
