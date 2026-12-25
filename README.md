@@ -143,6 +143,7 @@ cd tests/e2e && npm install && npx playwright install chromium && npm test
 
 ## Vær med
 
+- **Hvad mangler:** [12-arbejdsliste.md](12-arbejdsliste.md) viser de emner, der mangler et modul, og i hvilken rækkefølge de bygges.
 - **Indhold:** Læs [11-indholdsspecifikation.md](11-indholdsspecifikation.md), før du skriver. Hvert svar skal have et facit, der er kontrolleret. Indhold har sin egen pull request, og et menneske godkender den.
 - **Kode:** Kør testene, før du åbner en pull request. Kode, kommentarer og commits er på engelsk.
 - **Privatliv:** Repoet er offentligt. Skriv aldrig om et bestemt barn eller en bestemt familie, heller ikke i en issue.
