@@ -67,6 +67,7 @@
 | 66 | Hvert fag har sit eget farvetema: en fuld farve, en kantfarve og en lys flade. Alt, der hører til faget, har dem, og toppen af skærmen viser fagets farve og tegn. Fagfamilien giver stadig formen. Arbejdsfladen i et modul er hvid. En test kræver, at teksten kan læses, at fag i samme familie også kan skelnes med rød-grøn farveblindhed, og at ingen fagfarve ligner farven for rigtigt, dele i en figur eller det, der lyser | Man skal kunne se, hvor man er. Med 20 fag er farven ikke nok alene, så tegn og form følger altid med. Farver i figurer og svar betyder noget andet, og derfor må de ikke blandes sammen |
 | 67 | Kalejdoskopet er en rigtig model af to spejle: kun stykket mellem dem er ægte, og resten er spejlet derfra. Barnet kan altid slå spejlbillederne fra og se det ægte stykke. Der er kun vinkler, hvor billederne går op. Det har sin egen side og kan stå i en forklaring | Det må gerne være flot for at være flot, for det får et barn til selv at åbne platformen. Men det flotte skal også være sandt, så det forklarer noget |
 | 68 | Et almindeligt spejl med et ord på et ark forklarer, hvorfor skrift ser forkert ud: arket bliver vendt, og spejlet viser det lige over for. Barnet kan skrive sit eget ord. Ordet gemmes aldrig | Et spejl bytter om på for og bag, ikke på højre og venstre. Det kan ses, når barnet selv vender arket. Mange vil skrive deres navn, og et navn hører ikke til i loggen (59) |
+| 70 | 1.0 er klar, når alle emner på vejen til et mål har et modul, og hvert fag har alle emner på sit første trin. `12-arbejdsliste.md` viser, hvad der mangler, og i hvilken rækkefølge det bygges | Et mål må ikke ende i et tomt emne, og intet fag må være tomt, når det åbnes. Alle emner på kortet ville gøre 1.0 fire gange så stor |
 
 ### Foreslået, afventer redaktøren
 
@@ -78,7 +79,6 @@
 | 58 | Tidspunktet for mestring regnes ud af svarene og er ikke en event. Forældresiden viser datoen | Efter en import kan de 5 svar komme fra to enheder, og så har ingen af dem set det ske. Det virker også for det, der allerede er mestret |
 | 59 | Dyr, tal/figur og talstørrelse er events. Navn og alder er stadig indstillinger på enheden | Det nyeste valg gælder, også efter en import. Det, der er skrevet i loggen, bliver i dens historik, og derfor holdes navn og alder ude |
 | 69 | En agent, `laerer`, læser moduler igennem som lærer med speciale i børn og unge med høj IQ og foreslår nyt. Den retter og godkender aldrig selv | Testene ser formen, ikke om forklaringen er dyb og sand. Redaktøren godkender stadig alt indhold |
-| 70 | 1.0 er klar, når alle emner på vejen til et mål har et modul, og hvert fag har alle emner på sit første trin. `12-arbejdsliste.md` viser, hvad der mangler, og i hvilken rækkefølge det bygges | Et mål må ikke ende i et tomt emne, og intet fag må være tomt, når det åbnes. Alle emner på kortet ville gøre 1.0 fire gange så stor |
 
 ### Kontrol af opgaver
 
