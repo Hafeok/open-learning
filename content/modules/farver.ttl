@@ -1,0 +1,292 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hver farve i figurerne er lavet af en ren farve plus hvid, sort eller grå. Et script læser tallene og kontrollerer,
+# hvad der er lysest, mest mættet og har samme kulør. Ordene kulør, mætning og lyshed følger Lex.
+# Kilden står ved det trin eller den opgave, den støtter. En kilde uden read er kun set i en søgning.
+# Farvekortene har farvens navn, så de kan sorteres af den, der ser farver anderledes. Kortene med numre handler om, hvor grå eller lys en farve er.
+
+f:modul-farver a f:Module ;
+  f:teaches f:farver ;
+  f:question "Hvorfor er en tomat rød?"@da ;
+  f:steps (
+    [ f:figure "colour-tomato" ;
+      f:text "Lyset fra solen ser hvidt ud. Men der er alle regnbuens farver i det på én gang. Alle farverne rammer tomaten. Kun det røde kommer videre til dit øje."@da ;
+      f:sources (
+        [ f:claim "Hvidt lys, for eksempel sollys, er sat sammen af alle farver lys."@da ; f:title "Farvesyn i Lex" ; f:url <https://lex.dk/farvesyn> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "colour-swallow" ;
+      f:text "Hvor blev de andre farver af? Tomaten har slugt dem. I den sidder et farvestof, der hedder lycopen. Det sluger mest grønt og blåt lys og kaster det røde tilbage. Derfor er tomaten rød."@da ;
+      f:sources (
+        [ f:claim "Lycopen er et rødt farvestof i tomater."@da ; f:title "Lycopen i Lex" ; f:url <https://lex.dk/lycopen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En tings farve afhænger af, hvilke farver lys overfladen kaster tilbage."@da ; f:title "Farve i Lex" ; f:url <https://lex.dk/farve> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "colour-portions" ;
+      f:text "Hvorfor sluger farvestoffet ikke det røde? Lys kommer i bittesmå portioner. De blå er store, de grønne er mindre, og de røde er de mindste. Et stof kan kun sluge portioner, der passer til det. De røde er for små til lycopen, så de slipper væk igen."@da ;
+      f:sources (
+        [ f:claim "Lys kan kun afgive sin energi i mindsteportioner, fotoner, hvis energi er bestemt af bølgelængden."@da ; f:title "Farve i Lex" ; f:url <https://lex.dk/farve> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "colour-swallow" ;
+      f:text "Så farven er det lys, tingen ikke beholder. Tomaten tager imod det grønne og det blå og sender det røde væk. Lyset, der bliver slugt, bliver til varme. Derfor bliver en sort trøje varmere i solen end en hvid."@da ;
+      f:sources (
+        [ f:claim "Lys, der bliver slugt af et stof, afgiver sin energi til omgivelserne."@da ; f:title "Absorption i Lex" ; f:url <https://lex.dk/absorption> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "colour-white-black" ;
+      f:text "En hvid ting sender næsten alt lys tilbage. En sort ting sluger næsten alt. En grå ting sender lidt af alle farver tilbage. De tre har ingen kulør. Kulør er det, der er forskellen på rød, grøn og blå."@da ;
+      f:sources (
+        [ f:claim "Hvid, grå og sort har ingen mætning. Kulør er forskellen på rød, grøn og blå."@da ; f:title "Farve i Lex" ; f:url <https://lex.dk/farve> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kulør er, om en farve er rød, gul, grøn eller blå."@da ; f:title "Kulør, kvalitet ved farve eller til brug i mad i Lex" ; f:url <https://lex.dk/kulør_-_kvalitet_ved_farve_eller_til_brug_i_mad> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "colour-dark" ;
+      f:text "Hvad sker der, når du slukker lyset? Så er der ikke noget rødt lys at sende tilbage. Tomaten er ikke rød i mørke. Den har stadig sit farvestof, så farven kommer igen, når lyset gør."@da ;
+      f:sources (
+        [ f:claim "En tings farve afhænger af det lys, der rammer den."@da ; f:title "Farve i Lex" ; f:url <https://lex.dk/farve> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "colour-cones" ;
+      f:text "Bagest i øjet sidder små celler, der hedder tappe. Du har tre slags. De tager hver især mest imod blåt, grønt eller gulrødt lys. Hjernen sammenligner de tre og laver alle de farver, du kender."@da ;
+      f:sources (
+        [ f:claim "Øjet har tre slags tappe, der er mest følsomme for hver sin del af lyset, og hjernen laver farverne af deres signaler."@da ; f:title "Farvesyn i Lex" ; f:url <https://lex.dk/farvesyn> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "colour-dim" ;
+      f:text "Tappene skal bruge meget lys. I svagt lys virker de ikke. Så ser du med nogle andre celler, der hedder stave. Der er kun én slags af dem, så hjernen har ikke noget at sammenligne. Derfor er alting gråt om natten."@da ;
+      f:sources (
+        [ f:claim "Tappene virker i dagslys. Stavene virker i svagt lys og registrerer kun gråtoner."@da ; f:title "Farvesyn i Lex" ; f:url <https://lex.dk/farvesyn> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "colour-blind" ;
+      f:text "Cirka 8 ud af 100 mænd ser farver anderledes end de fleste. En slags tappe mangler hos dem, eller den virker anderledes. Tit er det rød og grøn, der kommer til at ligne hinanden. Det kalder man at være farveblind, selv om de fleste stadig ser mange farver."@da ;
+      f:sources (
+        [ f:claim "Cirka otte procent af alle mænd har mangelfuldt farvesyn, og en slags tappe mangler eller virker anderledes."@da ; f:title "Farveblindhed i Lex" ; f:url <https://lex.dk/farveblindhed> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "colour-blind" ;
+      f:text "Hos kvinder er det mindre end 1 ud af 100. Opskriften på to af slagsene ligger i noget, der hedder X-kromosomet. Kvinder har to af dem, mænd har kun ét. Er opskriften forkert ét sted, har kvinder næsten altid en god til."@da ;
+      f:sources (
+        [ f:claim "Knap én procent af alle kvinder har mangelfuldt farvesyn."@da ; f:title "Farveblindhed i Lex" ; f:url <https://lex.dk/farveblindhed> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Rødgrøn farveblindhed sidder på X-kromosomet. Mænd har ét, kvinder har to."@da ; f:title "Farveblindhed i Lex" ; f:url <https://lex.dk/farveblindhed> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "colour-bee" ;
+      f:text "En bi har også tre slags tappe, men det er tre andre. Den ser ultraviolet lys, som dine øjne ikke kan se. Nogle blomster har en mørk midte, som kun kan ses i det lys. Her er den tegnet violet. Farver er altså noget, øjet og hjernen laver sammen."@da ;
+      f:sources (
+        [ f:claim "Bier kan se ultraviolet lys, og det kan mennesker ikke."@da ; f:title "Ultraviolet på dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Ultraviolet> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Nogle blomster har en mørkere midte, der kun kan ses i ultraviolet lys, som insekter kan se."@da ; f:title "Bestøvning på dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Bestøvning> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Biers tre slags synsceller er andre end menneskets."@da ; f:title "Bee learning and communication" ; f:url <https://en.wikipedia.org/wiki/Bee_learning_and_communication> ]
+      ) ]
+    [ f:figure "colour-ring" ;
+      f:text "Farver kan sorteres. Den første måde er efter kulør. I regnbuen glider de over i hinanden, og vi plejer at dele dem i seks: rød, orange, gul, grøn, blå og violet. Man kan bøje rækken til en ring, så violet og rød mødes. I ringen ligner hver farve sine naboer mest."@da ;
+      f:sources (
+        [ f:claim "I regnbuen ligger violet inderst og rød yderst."@da ; f:title "Regnbue i Lex" ; f:url <https://lex.dk/regnbue> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Isaac Newton bøjede farverne til en cirkel, hvor de to yderste mødes."@da ; f:title "Farve på dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Farve> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "colour-purple" ;
+      f:text "Men er der noget mellem violet og rød? Ikke i regnbuen. Der er den ene yderst og den anden inderst. Får øjet rødt og blåt lys på én gang, laver hjernen en farve, der ligger imellem. Den hedder purpur, og den er kun til, når lys bliver blandet."@da ;
+      f:sources (
+        [ f:claim "Blandinger af rødt og blåt lys fra spektrets to ender findes ikke som én ren farve i spektret."@da ; f:title "Farve i Lex" ; f:url <https://lex.dk/farve> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Linjen med purpur går mellem spektrets to ender og findes ikke i regnbuen."@da ; f:title "Line of purples" ; f:url <https://en.wikipedia.org/wiki/Line_of_purples> ]
+      ) ]
+    [ f:figure "colour-screen" ;
+      f:text "En skærm bruger det samme. Den har kun tre slags lys: rødt, grønt og blåt. Vil den vise gul, tænder den rødt og grønt lige ved siden af hinanden. Så bliver to slags tappe ramt, ligesom de gør af gult lys, og hjernen siger gul."@da ;
+      f:sources (
+        [ f:claim "En tv-skærm har tre små lyskilder, der lyser rødt, grønt og blåt."@da ; f:title "Farve i Lex" ; f:url <https://lex.dk/farve> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Rødt og grønt lys tilsammen ses som gult."@da ; f:title "Farve i Lex" ; f:url <https://lex.dk/farve> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "colour-lightness" ;
+      f:text "Den anden måde er efter lyshed. Blander du mere og mere hvid i blå, bliver den lysere. Blander du sort i, bliver den mørkere. Kuløren er blå hele vejen."@da ;
+      f:sources (
+        [ f:claim "Lyshed er en af de tre ting, der beskriver en farve."@da ; f:title "Farve i Lex" ; f:url <https://lex.dk/farve> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "colour-saturation" ;
+      f:text "Den tredje måde er efter mætning. En mættet farve er så ren og kraftig, som den kan blive. Blander du grå i, bliver den mat. Hvid og sort tager også lidt af mætningen. Med meget grå kan ingen se, hvilken kulør den kom fra."@da ;
+      f:sources (
+        [ f:claim "Mætning er høj for de rene farver og falder, når de bliver blandet op."@da ; f:title "Farve i Lex" ; f:url <https://lex.dk/farve> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "colour-three" ;
+      f:text "Alle farver kan beskrives med de tre ting: kulør, lyshed og mætning. Hvor er brun så? Brun er orange, der er gjort mørk. Lyserød er rød, der er gjort lys. Kuløren er den samme, men de har fået deres egne navne."@da ;
+      f:sources (
+        [ f:claim "Alle farver kan beskrives med kulør, mætning og lyshed."@da ; f:title "Farve i Lex" ; f:url <https://lex.dk/farve> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "colour-words" ;
+      f:text "Navnene bestemmer hvert sprog selv. På russisk har lyseblå og mørkeblå hver sit navn, som rød og lyserød har på dansk. Farverne er de samme. Det er kun kasserne, vi lægger dem i, der er forskellige."@da ;
+      f:sources (
+        [ f:claim "Russisk har to forskellige grundord for lyseblå og mørkeblå."@da ; f:title "Blue-green distinction in language" ; f:url <https://en.wikipedia.org/wiki/Blue%E2%80%93green_distinction_in_language> ]
+      ) ]
+    [ f:figure "colour-warm" ;
+      f:text "Rød, orange og gul hedder varme farver. Blå hedder en kold farve, og grøn og violet ligger på grænsen. Ordene handler om, hvad farverne minder om: ild og sol, vand og is. De handler ikke om grader. En blå gasflamme er meget varm."@da ;
+      f:sources (
+        [ f:claim "Farver bliver delt i varme og kolde, og et rum i blågrønne farver føles koldere."@da ; f:title "Farve i Lex" ; f:url <https://lex.dk/farve> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En gasflamme, der er blandet godt med luft, lyser svagt blåt."@da ; f:title "Flamme i Lex" ; f:url <https://lex.dk/flamme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "colour-neighbour" ;
+      f:text "Hjernen ser aldrig en farve alene. De to små firkanter er præcis lige grå. Alligevel ser den på sort lysere ud. Dæk det sorte og det hvide med hænderne, og se dem igen. Øjet sammenligner hele tiden med det, der ligger ved siden af."@da ;
+      f:sources (
+        [ f:claim "Hvor lys en ting ser ud, afhænger af baggrunden."@da ; f:title "Simultankontrast i Lex" ; f:url <https://lex.dk/simultankontrast> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:farver-samme-kuloer
+    f:farver-lys-og-moerk
+    f:farver-maettet-og-mat
+    f:farver-blaa-trappe
+    f:farver-rundt-i-ringen
+    f:farver-har-kuloer
+    f:farver-hvem-er-orange
+    f:farver-varm-eller-kold
+    f:farver-hvad-er-aendret
+    f:farver-lysest-foerst
+    f:farver-roed-lampe
+    f:farver-sokken
+  ) .
+
+f:farver-samme-kuloer a f:SortTask ; f:exercises f:farver ;
+  f:prompt "Læg farverne sammen efter kulør. Se ikke på, om de er lyse eller mørke."@da ;
+  f:groups (
+    [ f:label "Blå"@da ; f:cards ( f:kort-farve-sky f:kort-farve-navy ) ]
+    [ f:label "Rød"@da ; f:cards ( f:kort-farve-pink f:kort-farve-darkred ) ]
+    [ f:label "Grøn"@da ; f:cards ( f:kort-farve-mint f:kort-farve-bottle ) ]
+  ) ;
+  f:hint "De mørke ligner hinanden, og de lyse ligner hinanden. Hvilken ren farve blev der blandet hvid eller sort i?"@da ;
+  f:because "Hvid og sort ændrer lysheden. Kuløren er den samme."@da .
+
+f:farver-lys-og-moerk a f:SortTask ; f:exercises f:farver ;
+  f:prompt "Nu skal de samme farver sorteres efter lyshed. Er der blandet hvid eller sort i?"@da ;
+  f:groups (
+    [ f:label "Hvid i"@da ; f:cards ( f:kort-farve-sky f:kort-farve-pink f:kort-farve-mint ) ]
+    [ f:label "Sort i"@da ; f:cards ( f:kort-farve-navy f:kort-farve-darkred f:kort-farve-bottle ) ]
+  ) ;
+  f:hint "Knib øjnene sammen, så du næsten ikke ser kuløren."@da ;
+  f:because "Himmelblå og natblå har samme kulør, men de havner i hver sin bunke, når man sorterer efter lyshed."@da .
+
+f:farver-maettet-og-mat a f:SortTask ; f:exercises f:farver ;
+  f:prompt "Hver kulør er her to gange. Hvilke er mættede, og hvilke er matte?"@da ;
+  f:groups (
+    [ f:label "Mættet"@da ; f:cards ( f:kort-farve-red-1 f:kort-farve-blue-2 f:kort-farve-green-1 ) ]
+    [ f:label "Mat"@da ; f:cards ( f:kort-farve-red-2 f:kort-farve-blue-1 f:kort-farve-green-2 ) ]
+  ) ;
+  f:hint "Den ene af hvert par har fået grå blandet i. Hvilken er tættest på en grå sten?"@da ;
+  f:because "Grå gør farven mat. En mættet farve har ingen grå i sig."@da .
+
+f:farver-blaa-trappe a f:OrderTask ; f:exercises f:farver ;
+  f:prompt "En maler blander fem slags blå. Læg dem i rækkefølge med den lyseste først."@da ;
+  f:order ( "blå med meget hvid"@da "blå med lidt hvid"@da "ren blå"@da "blå med lidt sort"@da "blå med meget sort"@da ) ;
+  f:hint "Den rene blå ligger midt på trappen. Hvilken vej går hvid, og hvilken vej går sort?"@da ;
+  f:because "Hvid flytter farven op mod det lyse, og sort flytter den ned mod det mørke. Jo mere, jo længere."@da .
+
+f:farver-rundt-i-ringen a f:OrderTask ; f:exercises f:farver ;
+  f:prompt "Start ved rød i farveringen, og gå mod gul hele vejen rundt. Læg farverne i den rækkefølge, du møder dem."@da ;
+  f:order ( "rød"@da "orange"@da "gul"@da "grøn"@da "blå"@da "violet"@da ) ;
+  f:sources (
+    [ f:claim "Farverne i spektret går fra rød over orange, gul, grøn og blå til violet."@da ; f:title "Farve på dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Farve> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
+  f:hint "Tænk på regnbuen. Hvilken farve ligner både rød og gul? Hvilken ligner både gul og blå?"@da ;
+  f:because "Hver farve ligger mellem de to, den ligner mest. Efter violet kommer du tilbage til rød."@da .
+
+f:farver-har-kuloer a f:SortTask ; f:exercises f:farver ;
+  f:prompt "Hvilke farver har en kulør, og hvilke har ikke?"@da ;
+  f:groups (
+    [ f:label "Har en kulør"@da ; f:cards ( f:kort-farve-brown f:kort-farve-pink f:kort-farve-navy ) ]
+    [ f:label "Ingen kulør"@da ; f:cards ( f:kort-farve-white f:kort-farve-grey f:kort-farve-black ) ]
+  ) ;
+  f:hint "Kunne den ligge et sted i ringen, hvis du gjorde den lysere eller mere mættet?"@da ;
+  f:because "Hvid, grå og sort er lige meget eller lige lidt af alle farver. Brun har en kulør. Den er mørk orange."@da .
+
+f:farver-hvem-er-orange a f:SortTask ; f:exercises f:farver ;
+  f:prompt "To af farverne er lavet af orange, og to er lavet af gul. Find dem."@da ;
+  f:groups (
+    [ f:label "Orange"@da ; f:cards ( f:kort-farve-brown f:kort-farve-peach ) ]
+    [ f:label "Gul"@da ; f:cards ( f:kort-farve-lemon f:kort-farve-olive ) ]
+  ) ;
+  f:hint "Gør de mørke lysere og de lyse mørkere inde i hovedet. Hvor i ringen lander de?"@da ;
+  f:because "Brun er mørk orange, og fersken er lys orange. Oliven er mørk gul, og citron er lys gul. Navnene skjuler kuløren."@da .
+
+f:farver-varm-eller-kold a f:SortTask ; f:exercises f:farver ;
+  f:prompt "Hvad kalder man farverne, varme eller kolde?"@da ;
+  f:groups (
+    [ f:label "Varme"@da ; f:cards ( f:kort-farve-orange f:kort-farve-yellow f:kort-farve-darkred ) ]
+    [ f:label "Kolde"@da ; f:cards ( f:kort-farve-sky f:kort-farve-blue-2 f:kort-farve-navy ) ]
+  ) ;
+  f:hint "Minder de om ild og sol eller om vand og is?"@da ;
+  f:because "Ordene handler om, hvad farverne minder om. De siger ikke noget om grader."@da .
+
+f:farver-hvad-er-aendret a f:SortTask ; f:exercises f:farver ;
+  f:prompt "På hvert kort er der to farver. Hvad er mest forandret: kulør, lyshed eller mætning?"@da ;
+  f:groups (
+    [ f:label "Kulør"@da ; f:cards ( f:kort-farve-par-3 f:kort-farve-par-6 ) ]
+    [ f:label "Lyshed"@da ; f:cards ( f:kort-farve-par-1 f:kort-farve-par-4 ) ]
+    [ f:label "Mætning"@da ; f:cards ( f:kort-farve-par-2 f:kort-farve-par-5 ) ]
+  ) ;
+  f:hint "Er den ene blevet hvidere eller sortere? Er den blevet mere grå? Ellers er det en helt anden farve."@da ;
+  f:because "Rød og blå har hver sin kulør, og det har blå og violet også. Hvid og sort ændrer lysheden, og grå ændrer mætningen. Derfor skal der tre ord til at beskrive en farve."@da .
+
+f:farver-lysest-foerst a f:OrderTask ; f:exercises f:farver ;
+  f:figure "colour-five" ;
+  f:prompt "Et billede bliver kopieret, så der kun er hvid, grå og sort tilbage. Læg de fem farver i rækkefølge med den lyseste først."@da ;
+  f:order ( "hvid"@da "gul"@da "orange"@da "blå"@da "sort"@da ) ;
+  f:sources (
+    [ f:claim "Mættede farver har ikke samme lyshed. Gul er meget lysere end violet."@da ; f:title "Farve i Lex" ; f:url <https://lex.dk/farve> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
+  f:hint "Knib øjnene sammen, og se på figuren. Hvilken farve lyser op, og hvilken bliver næsten sort?"@da ;
+  f:because "Rene farver er ikke lige lyse. Gul er den lyseste af dem, og blå er meget mørkere."@da .
+
+f:farver-roed-lampe a f:SortTask ; f:exercises f:farver ;
+  f:figure "colour-red-lamp" ;
+  f:prompt "Et rum har kun en lampe med rødt lys. Der er intet andet lys. Hvilke ting ser næsten sorte ud?"@da ;
+  f:groups (
+    [ f:label "Lyser rødt"@da ; f:cards ( f:kort-farve-t-tomat f:kort-farve-t-papir f:kort-farve-t-bil ) ]
+    [ f:label "Næsten sort"@da ; f:cards ( f:kort-farve-t-blad f:kort-farve-t-troeje ) ]
+  ) ;
+  f:sources (
+    [ f:claim "En tings farve afhænger både af det lys, der rammer den, og af det, overfladen kaster tilbage."@da ; f:title "Farve i Lex" ; f:url <https://lex.dk/farve> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
+  f:hint "En ting kan kun sende det lys tilbage, som den får. Hvad sender den, og hvad sluger den?"@da ;
+  f:because "Bladet og trøjen sluger rødt lys, og der er ikke andet at sende tilbage. Papiret sender alt tilbage, og her er alt rødt."@da .
+
+f:farver-sokken a f:EvidenceTask ; f:exercises f:farver ;
+  f:prompt "Øjets tappe skal have meget lys for at virke. Hvilken linje viser, hvad øjnene så, da tappene ikke virkede?"@da ;
+  f:passage f:tekst-sokken ; f:evidence ( "Alle sokkerne var grå."@da ) ;
+  f:sources (
+    [ f:claim "Stavene, der virker i svagt lys, registrerer kun gråtoner."@da ; f:title "Farvesyn i Lex" ; f:url <https://lex.dk/farvesyn> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
+  f:hint "Hvad så hun, før lampen blev tændt?"@da ;
+  f:because "I svagt lys ser du kun med stavene, og de kan ikke kende farver fra hinanden. Rød og grøn blev begge til grå, så hun tog fejl."@da .
+
+f:kort-farve-sky a f:Card ; f:label "himmelblå"@da ; f:figure "colour-c-sky" ; f:source <https://lex.dk/farve> .
+f:kort-farve-navy a f:Card ; f:label "natblå"@da ; f:figure "colour-c-navy" ; f:source <https://lex.dk/farve> .
+f:kort-farve-pink a f:Card ; f:label "lyserød"@da ; f:figure "colour-c-pink" ; f:source <https://lex.dk/farve> .
+f:kort-farve-darkred a f:Card ; f:label "vinrød"@da ; f:figure "colour-c-darkred" ; f:source <https://lex.dk/farve> .
+f:kort-farve-mint a f:Card ; f:label "mintgrøn"@da ; f:figure "colour-c-mint" ; f:source <https://lex.dk/farve> .
+f:kort-farve-bottle a f:Card ; f:label "flaskegrøn"@da ; f:figure "colour-c-bottle" ; f:source <https://lex.dk/farve> .
+f:kort-farve-red-1 a f:Card ; f:label "rød nummer 1"@da ; f:figure "colour-c-red-pure" ; f:source <https://lex.dk/farve> .
+f:kort-farve-blue-2 a f:Card ; f:label "blå nummer 2"@da ; f:figure "colour-c-blue-pure" ; f:source <https://lex.dk/farve> .
+f:kort-farve-green-1 a f:Card ; f:label "grøn nummer 1"@da ; f:figure "colour-c-green-pure" ; f:source <https://lex.dk/farve> .
+f:kort-farve-red-2 a f:Card ; f:label "rød nummer 2"@da ; f:figure "colour-c-red-dull" ; f:source <https://lex.dk/farve> .
+f:kort-farve-blue-1 a f:Card ; f:label "blå nummer 1"@da ; f:figure "colour-c-blue-dull" ; f:source <https://lex.dk/farve> .
+f:kort-farve-green-2 a f:Card ; f:label "grøn nummer 2"@da ; f:figure "colour-c-green-dull" ; f:source <https://lex.dk/farve> .
+f:kort-farve-brown a f:Card ; f:label "brun"@da ; f:figure "colour-c-brown" ; f:source <https://lex.dk/farve> .
+f:kort-farve-white a f:Card ; f:label "hvid"@da ; f:figure "colour-c-white" ; f:source <https://lex.dk/farve> .
+f:kort-farve-grey a f:Card ; f:label "grå"@da ; f:figure "colour-c-grey" ; f:source <https://lex.dk/farve> .
+f:kort-farve-black a f:Card ; f:label "sort"@da ; f:figure "colour-c-black" ; f:source <https://lex.dk/farve> .
+f:kort-farve-peach a f:Card ; f:label "fersken"@da ; f:figure "colour-c-peach" ; f:source <https://lex.dk/farve> .
+f:kort-farve-lemon a f:Card ; f:label "lys citron"@da ; f:figure "colour-c-lemon" ; f:source <https://lex.dk/farve> .
+f:kort-farve-olive a f:Card ; f:label "oliven"@da ; f:figure "colour-c-olive" ; f:source <https://lex.dk/farve> .
+f:kort-farve-orange a f:Card ; f:label "orange"@da ; f:figure "colour-c-orange" ; f:source <https://lex.dk/farve> .
+f:kort-farve-yellow a f:Card ; f:label "gul"@da ; f:figure "colour-c-yellow" ; f:source <https://lex.dk/farve> .
+f:kort-farve-par-3 a f:Card ; f:label "par 3"@da ; f:figure "colour-p-3" ; f:source <https://lex.dk/farve> .
+f:kort-farve-par-6 a f:Card ; f:label "par 6"@da ; f:figure "colour-p-6" ; f:source <https://lex.dk/farve> .
+f:kort-farve-par-1 a f:Card ; f:label "par 1"@da ; f:figure "colour-p-1" ; f:source <https://lex.dk/farve> .
+f:kort-farve-par-4 a f:Card ; f:label "par 4"@da ; f:figure "colour-p-4" ; f:source <https://lex.dk/farve> .
+f:kort-farve-par-2 a f:Card ; f:label "par 2"@da ; f:figure "colour-p-2" ; f:source <https://lex.dk/farve> .
+f:kort-farve-par-5 a f:Card ; f:label "par 5"@da ; f:figure "colour-p-5" ; f:source <https://lex.dk/farve> .
+f:kort-farve-t-tomat a f:Card ; f:label "tomat"@da ; f:figure "colour-t-tomato" ; f:source <https://lex.dk/farve> .
+f:kort-farve-t-papir a f:Card ; f:label "hvidt papir"@da ; f:figure "colour-t-paper" ; f:source <https://lex.dk/farve> .
+f:kort-farve-t-bil a f:Card ; f:label "rød bil"@da ; f:figure "colour-t-car" ; f:source <https://lex.dk/farve> .
+f:kort-farve-t-blad a f:Card ; f:label "grønt blad"@da ; f:figure "colour-t-leaf" ; f:source <https://lex.dk/farve> .
+f:kort-farve-t-troeje a f:Card ; f:label "blå trøje"@da ; f:figure "colour-t-shirt" ; f:source <https://lex.dk/farve> .
+
+f:tekst-sokken a f:Passage ; f:lines (
+    "Det var tidlig morgen, og alle sov."@da
+    "Ida ville finde sine røde sokker uden at vække nogen."@da
+    "Hun trak skuffen ud, så stille hun kunne."@da
+    "Alle sokkerne var grå."@da
+    "Hun tog et par, der føltes bløde, og gik ud i køkkenet."@da
+    "Der tændte hun lampen."@da
+    "Sokkerne på hendes fødder var grønne."@da
+  ) .
+

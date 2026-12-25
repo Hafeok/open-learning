@@ -1,0 +1,205 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et script læser udsving og afstande i figurerne og regner rækkefølgen ud.
+# Tallene for decibel er fra tabellen i Lex. Hvert kort er prøvet med ét spørgsmål: kommer der mere eller mindre bevægelse frem til øret?
+# Appen har ingen lydprøver. Derfor prøver opgaverne, om man kan forudsige styrken.
+# Kilden står ved det trin eller den opgave, den støtter. En kilde uden read er kun set i en søgning.
+
+f:modul-kraftig-svag a f:Module ;
+  f:teaches f:kraftig-svag ;
+  f:question "Hvorfor lyder din stemme kraftigere i et badeværelse?"@da ;
+  f:steps (
+    [ f:figure "loud-swing" ;
+      f:text "Knips let til en lineal, og lyden er {b:svag}. Knips hårdt, og den svinger længere ud, så lyden er {a:kraftig}. Hvor langt den svinger ud, hedder udsvinget. Tonen er den samme, for den svinger lige så mange gange i sekundet. Den skal længere, men den bliver også trukket hårdere tilbage."@da ]
+    [ f:figure "loud-push" ;
+      f:text "Et {a:stort udsving} skubber hårdere til luften. Så bliver trommehinden også skubbet hårdere. Et {b:lille udsving} giver kun et lille skub. Kraftig lyd er altså kraftige skub."@da ]
+    [ f:figure "loud-spread" ;
+      f:text "Hvorfor bliver lyden svagere, når du går væk? {a:Lyden} breder sig ud til alle sider som en boble, der vokser. Det er den samme bevægelse, men den skal dække mere og mere. Så får hvert sted kun en lille del."@da ]
+    [ f:figure "loud-bathroom" ;
+      f:text "Nu kan du svare på spørgsmålet. I et badeværelse er væggene tunge og stive. {b:Lyden} kan næsten ikke få dem til at svinge, så det meste bliver kastet tilbage. Dit øre får lyden fra munden og kort efter den samme lyd fra alle væggene. Det bliver lagt oven i hinanden."@da ;
+      f:sources (
+        [ f:claim "Når en lydbølge rammer et stof, hvor lyden har en helt anden fart, bliver en stor del kastet tilbage."@da ; f:title "Lyd i Lex" ; f:url <https://lex.dk/lyd> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Hårde flader kaster lyd tilbage."@da ; f:title "Ekko i Lex" ; f:url <https://lex.dk/ekko> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "loud-soft" ;
+      f:text "I en stue er der gardiner, tæpper og en sofa. Dér kryber {b:lyden} ind mellem {a:trådene}. Luften gnider mod dem, og bevægelsen bliver til en lille smule varme. Den lyd kommer ikke tilbage. Derfor lyder et tomt rum anderledes end et rum med møbler."@da ;
+      f:sources (
+        [ f:claim "Porøse stoffer som tekstiler opsluger lyd, og energien bliver ofte til varme."@da ; f:title "Lydabsorption i Lex" ; f:url <https://lex.dk/lydabsorption> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "loud-funnel" ;
+      f:text "Man kan også styre lyden. Hold hænderne som en tragt foran munden, og råb. Nu breder {b:lyden} sig ikke til alle sider. Mere af den går den ene vej, så den når længere. Holder du hånden bag øret, samler du lyd på samme måde."@da ]
+    [ f:figure "loud-box" ;
+      f:text "{a:En streng} er så tynd, at den skærer gennem luften uden at skubbe ret meget til den. Sæt den på en kasse. Nu svinger kassens tynde træ med og skubber til meget mere luft. Derfor har en guitar en krop. Til gengæld dør tonen hurtigere ud, for kassen bruger af strengens bevægelse."@da ;
+      f:sources (
+        [ f:claim "En resonanskasse svinger med og gør lyden fra strengen kraftigere."@da ; f:title "Resonans i Lex" ; f:url <https://lex.dk/resonans> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "loud-choir" ;
+      f:text "Bliver to sangere dobbelt så kraftige som én? Nej, kun lidt kraftigere. Der skal cirka ti til, før det lyder dobbelt så kraftigt. Øret lægger nemlig mærke til, hvor mange gange større lyden bliver, og ikke hvor meget der kommer til. Derfor kan det klare både en hvisken og et tordenskrald."@da ;
+      f:sources (
+        [ f:claim "En ændring på cirka 10 decibel bliver oplevet som dobbelt så kraftig."@da ; f:title "Decibel på dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Decibel> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Dobbelt så meget lydenergi er 3 decibel mere."@da ; f:title "Decibel i Lex" ; f:url <https://lex.dk/decibel> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Hvor meget kraftigere en lyd bliver oplevet, afhænger af forholdet mellem ændringen og den lydstyrke, der var før."@da ; f:title "Lyd i Lex" ; f:url <https://lex.dk/lyd> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "loud-decibel" ;
+      f:text "Lydstyrke bliver målt i decibel. En almindelig samtale er cirka 60 og en rockkoncert cirka 110. For hver 10, tallet vokser, lyder det cirka dobbelt så kraftigt. Så 80 lyder cirka fire gange så kraftigt som 60. Ved cirka 140 gør det ondt."@da ;
+      f:sources (
+        [ f:claim "En almindelig samtale er 60 decibel, en rockkoncert 110, og smertegrænsen er 140."@da ; f:title "Decibel i Lex" ; f:url <https://lex.dk/decibel> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En ændring på cirka 10 decibel bliver oplevet som dobbelt så kraftig."@da ; f:title "Decibel på dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Decibel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "loud-haircells" ;
+      f:text "Kan lyd ødelægge noget? Inde i øret sidder celler med {a:bittesmå hår}, der svinger med. Er skubbene for hårde for længe, bliver cellerne ødelagt. Hos mennesker vokser de ikke ud igen. Fugle kan lave nye."@da ;
+      f:sources (
+        [ f:claim "Høretab i det indre øre er som regel varigt, fordi hårcellerne er skadet."@da ; f:title "Hørenedsættelse i Lex" ; f:url <https://lex.dk/hørenedsættelse> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Fugle kan danne nye hårceller, og mennesker kan ikke."@da ; f:title "Noise-Induced Hearing Loss" ; f:url <https://www.nidcd.nih.gov/health/noise-induced-hearing-loss> ]
+      ) ]
+    [ f:figure "loud-haircells" ;
+      f:text "Er lyden kraftig nok, kan ét smæld være nok. Så bevæger det indre øre sig så voldsomt, at hårene bliver revet i stykker med det samme. Over 110 decibel kan det ske på meget kort tid. Er lyden svagere, skal der lang tid til."@da ;
+      f:sources (
+        [ f:claim "Et enkelt smæld kan rive hårene på sansecellerne i det indre øre i stykker. Over 110 decibel kan høreskader opstå på ganske kort tid."@da ; f:title "Støj, arbejdsmiljø i Lex" ; f:url <https://lex.dk/støj_-_arbejdsmiljø> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "loud-time" ;
+      f:text "Det er styrke og tid tilsammen. Ved {b:85} decibel kan ørerne klare cirka 8 timer om dagen. Hver gang der kommer 3 decibel til, er det den halve tid. Ved {b:94} er det 1 time og ved {a:100} et kvarter. Derfor hjælper det at skrue bare lidt ned."@da ;
+      f:sources (
+        [ f:claim "Over 85 decibel i mere end otte timer om dagen skader hørelsen, siger WHO."@da ; f:title "Høreværn i Lex" ; f:url <https://lex.dk/høreværn> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Når lyden bliver 3 decibel kraftigere, skal tiden halveres."@da ; f:title "Lyd i Lex" ; f:url <https://lex.dk/lyd> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "loud-crescendo" ;
+      f:text "I musik skriver man styrken på noderne med italienske ord. Piano betyder svagt og forte kraftigt. Pianissimo er meget svagt, og fortissimo er meget kraftigt. To linjer, der åbner sig, betyder: bliv kraftigere lidt efter lidt. Det hedder et crescendo."@da ;
+      f:sources (
+        [ f:claim "Pianissimo betyder meget svagt og er svagere end piano."@da ; f:title "Pianissimo i Lex" ; f:url <https://lex.dk/pianissimo> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Crescendo er lydstyrke, der vokser lidt efter lidt, og kan tegnes som en kile."@da ; f:title "Crescendo i Lex" ; f:url <https://lex.dk/crescendo> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Forte betyder kraftigt."@da ; f:title "Forte, musikalsk styrkeangivelse i Lex" ; f:url <https://lex.dk/forte_-_musikalsk_styrkeangivelse> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Fortissimo betyder meget kraftigt."@da ; f:title "Fortissimo i Lex" ; f:url <https://lex.dk/fortissimo> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "loud-mood" ;
+      f:text "Styrken gør noget ved den, der lytter. Hvisker du, læner folk sig ind for at høre det. Kommer der et brag, farer de sammen. Bliver musikken langsomt kraftigere, venter man på, at der snart sker noget. Det kan en filmskaber bruge."@da ]
+    [ f:figure "loud-volcano" ;
+      f:text "Hvor langt kan lyd nå? I 1883 gik vulkanen Krakatau i luften. Braget blev hørt på øen Rodrigues, som ligger 4776 kilometer væk. Dér troede man, at det var kanoner. Det er længere end fra Danmark til Nordpolen."@da ;
+      f:sources (
+        [ f:claim "Udbruddet fra Krakatau i 1883 blev hørt på Rodrigues, 4776 kilometer væk, og lød som kanoner."@da ; f:title "Krakatau på dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Krakatau> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Udbruddet kunne høres i Alice Springs, mere end 3600 kilometer væk."@da ; f:title "Krakatau i Lex" ; f:url <https://lex.dk/Krakatau> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "loud-mask" ;
+      f:text "En svag lyd kan også blive væk uden at blive svagere. {b:En hvisken} er let at høre i et stille rum. Står du ved en motorvej, er den der stadig, men {a:larmen} dækker den. Derfor taler man kraftigere, når der er støj, uden at tænke over det."@da ]
+  ) ;
+  f:tasks (
+    f:kraftig-svag-mere-eller-mindre
+    f:kraftig-svag-fem-boern
+    f:kraftig-svag-stoerre-udsving
+    f:kraftig-svag-hvor-runger-det
+    f:kraftig-svag-svagest-foerst
+    f:kraftig-svag-oeret-faar-ro
+    f:kraftig-svag-noder
+    f:kraftig-svag-natten
+    f:kraftig-svag-klokke-i-krukke
+  ) .
+
+f:kraftig-svag-mere-eller-mindre a f:SortTask ; f:exercises f:kraftig-svag ;
+  f:prompt "Bliver lyden kraftigere eller svagere for dig?"@da ;
+  f:groups (
+    [ f:label "Kraftigere"@da ; f:cards ( f:kort-styrke-slaa f:kort-styrke-naer f:kort-styrke-kasse ) ]
+    [ f:label "Svagere"@da ; f:cards ( f:kort-styrke-pude f:kort-styrke-vaek ) ]
+  ) ;
+  f:hint "Kommer der mere eller mindre bevægelse frem til dit øre?"@da ;
+  f:because "Man kan ændre det, der svinger, vejen til øret og afstanden. Alle tre dele tæller."@da .
+
+f:kraftig-svag-fem-boern a f:OrderTask ; f:exercises f:kraftig-svag ;
+  f:figure "loud-t-distance" ;
+  f:prompt "Klokken ringer. Læg bogstaverne i rækkefølge efter, hvem der hører den kraftigst. Den kraftigste først."@da ;
+  f:order ( "B"@da "D"@da "A"@da "E"@da "C"@da ) ;
+  f:hint "Hvor stor er boblen af lyd, når den når frem til hver af dem? Den breder sig til begge sider."@da ;
+  f:because "Jo længere væk, jo mere er lyden bredt ud. B står tættest på og får mest."@da .
+
+f:kraftig-svag-stoerre-udsving a f:SortTask ; f:exercises f:kraftig-svag ;
+  f:prompt "Den øverste lineal er den samme på alle kort. Er lyden fra den nederste kraftigere eller svagere end lyden fra den øverste?"@da ;
+  f:groups (
+    [ f:label "Kraftigere"@da ; f:cards ( f:kort-styrke-udsving-2 f:kort-styrke-udsving-3 f:kort-styrke-udsving-5 ) ]
+    [ f:label "Svagere"@da ; f:cards ( f:kort-styrke-udsving-1 f:kort-styrke-udsving-4 ) ]
+  ) ;
+  f:hint "Linealerne er lige lange. Se kun på, hvor langt de stiplede linjer er fra hinanden."@da ;
+  f:because "Et større udsving skubber mere til luften. Tonen er den samme for dem alle, for de er lige lange."@da .
+
+f:kraftig-svag-hvor-runger-det a f:SortTask ; f:exercises f:kraftig-svag ;
+  f:prompt "Du klapper én gang i hvert rum. Hvor bliver lyden kastet mest tilbage?"@da ;
+  f:groups (
+    [ f:label "Meget tilbage"@da ; f:cards ( f:kort-styrke-fliser f:kort-styrke-hal f:kort-styrke-trappe ) ]
+    [ f:label "Lidt tilbage"@da ; f:cards ( f:kort-styrke-taeppe f:kort-styrke-skab ) ]
+  ) ;
+  f:sources (
+    [ f:claim "Tekstiler opsluger lyd. En væg kaster den tilbage."@da ; f:title "Lydabsorption i Lex" ; f:url <https://lex.dk/lydabsorption> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
+  f:hint "Er fladerne hårde og glatte, eller er der tråde og huller, lyden kan krybe ind i?"@da ;
+  f:because "Hårde flader kaster lyden tilbage. Mellem tråde bliver bevægelsen til varme."@da .
+
+f:kraftig-svag-svagest-foerst a f:OrderTask ; f:exercises f:kraftig-svag ;
+  f:prompt "Læg lydene i rækkefølge efter decibel med den svageste først."@da ;
+  f:order ( "stille hvisken"@da "to, der taler sammen"@da "en gade med tæt trafik"@da "rockkoncert"@da "jetmotor tæt på"@da ) ;
+  f:sources (
+    [ f:claim "En sagte hvisken er 20 decibel, en samtale 60, en trafikeret gade 80, en rockkoncert 110 og en jetmotor 140."@da ; f:title "Decibel i Lex" ; f:url <https://lex.dk/decibel> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
+  f:hint "Hvad kan du tale hen over? Hvad skal man råbe hen over? Hvad gør ondt?"@da ;
+  f:because "De er cirka 20, 60, 80, 110 og 140 decibel. Jetmotoren sender tusind milliarder gange så meget energi af sted som hvisken."@da .
+
+f:kraftig-svag-oeret-faar-ro a f:SortTask ; f:exercises f:kraftig-svag ;
+  f:prompt "Hvad får dine ører til at holde til en koncert i længere tid, og hvad gør det modsatte?"@da ;
+  f:groups (
+    [ f:label "Skåner ørerne"@da ; f:cards ( f:kort-styrke-hoerevaern f:kort-styrke-pause f:kort-styrke-afstand ) ]
+    [ f:label "Slider på dem"@da ; f:cards ( f:kort-styrke-taet f:kort-styrke-skrue ) ]
+  ) ;
+  f:hint "Tænk på de to ting, det handler om: hvor hårde skubbene er, og hvor længe de varer."@da ;
+  f:because "Høreværn og afstand gør skubbene mindre. Pausen gør tiden kortere."@da .
+
+f:kraftig-svag-noder a f:OrderTask ; f:exercises f:kraftig-svag ;
+  f:prompt "En sang begynder næsten uden lyd og ender så kraftigt som muligt. Læg ordene på noderne i rækkefølge."@da ;
+  f:order ( "pianissimo"@da "piano"@da "forte"@da "fortissimo"@da ) ;
+  f:sources (
+    [ f:claim "Pianissimo er svagere end piano."@da ; f:title "Pianissimo i Lex" ; f:url <https://lex.dk/pianissimo> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Fortissimo er kraftigere end forte."@da ; f:title "Fortissimo i Lex" ; f:url <https://lex.dk/fortissimo> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
+  f:hint "Endelsen -issimo betyder meget. Meget hvad?"@da ;
+  f:because "Piano er svagt, og forte er kraftigt. Med -issimo bliver begge mere, end de var, så de ender yderst."@da .
+
+f:kraftig-svag-natten a f:EvidenceTask ; f:exercises f:kraftig-svag ;
+  f:prompt "Om natten lød køleskabet kraftigere. Hvilken linje viser hvorfor?"@da ;
+  f:passage f:tekst-koeleskabet ; f:evidence ( "Klokken elleve holdt bilerne på gaden op med at køre."@da ) ;
+  f:hint "Køleskabet havde ikke ændret sig. Hvad var så anderledes?"@da ;
+  f:because "Larmen fra bilerne havde dækket brummen. Da den holdt op, kunne man høre det, der hele tiden havde været der."@da .
+
+f:kraftig-svag-klokke-i-krukke a f:OrderTask ; f:exercises f:kraftig-svag ;
+  f:figure "loud-t-jar" ;
+  f:prompt "En klokke begynder at ringe inde i en krukke. Så bliver luften suget ud og til sidst lukket ind igen. Læg det i rækkefølge."@da ;
+  f:order ( "klokken ringer, og man hører den tydeligt"@da "luften bliver suget ud"@da "klokken ryster, men man hører næsten intet"@da "luften bliver lukket ind"@da "lyden kommer tilbage"@da ) ;
+  f:hint "Lyd skal have noget at gå igennem. Hvornår mangler det?"@da ;
+  f:because "Klokken svingede lige meget hele tiden. Men uden luft var der ikke noget at skubbe til, så styrken faldt næsten til nul."@da .
+
+f:kort-styrke-slaa a f:Card ; f:label "slå hårdere"@da ; f:figure "loud-c-hit" ; f:source <https://lex.dk/lyd> .
+f:kort-styrke-naer a f:Card ; f:label "gå tættere på"@da ; f:figure "loud-c-near" ; f:source <https://lex.dk/lyd> .
+f:kort-styrke-kasse a f:Card ; f:label "sæt en kasse på"@da ; f:figure "loud-c-box" ; f:source <https://lex.dk/resonans> .
+f:kort-styrke-pude a f:Card ; f:label "læg en pude over"@da ; f:figure "loud-c-pillow" ; f:source <https://lex.dk/lydabsorption> .
+f:kort-styrke-vaek a f:Card ; f:label "gå længere væk"@da ; f:figure "loud-c-far" ; f:source <https://lex.dk/lyd> .
+f:kort-styrke-udsving-2 a f:Card ; f:label "lineal 2"@da ; f:figure "loud-a-2" ; f:source <https://lex.dk/lyd> .
+f:kort-styrke-udsving-3 a f:Card ; f:label "lineal 3"@da ; f:figure "loud-a-3" ; f:source <https://lex.dk/lyd> .
+f:kort-styrke-udsving-5 a f:Card ; f:label "lineal 5"@da ; f:figure "loud-a-5" ; f:source <https://lex.dk/lyd> .
+f:kort-styrke-udsving-1 a f:Card ; f:label "lineal 1"@da ; f:figure "loud-a-1" ; f:source <https://lex.dk/lyd> .
+f:kort-styrke-udsving-4 a f:Card ; f:label "lineal 4"@da ; f:figure "loud-a-4" ; f:source <https://lex.dk/lyd> .
+f:kort-styrke-fliser a f:Card ; f:label "rum med fliser"@da ; f:figure "loud-c-tiles" ; f:source <https://lex.dk/ekko> .
+f:kort-styrke-hal a f:Card ; f:label "tom sportshal"@da ; f:figure "loud-c-hall" ; f:source <https://lex.dk/ekko> .
+f:kort-styrke-trappe a f:Card ; f:label "trappe af beton"@da ; f:figure "loud-c-stairs" ; f:source <https://lex.dk/ekko> .
+f:kort-styrke-taeppe a f:Card ; f:label "rum med tykke tæpper"@da ; f:figure "loud-c-carpet" ; f:source <https://lex.dk/lydabsorption> .
+f:kort-styrke-skab a f:Card ; f:label "skab med tøj"@da ; f:figure "loud-c-wardrobe" ; f:source <https://lex.dk/lydabsorption> .
+f:kort-styrke-hoerevaern a f:Card ; f:label "høreværn"@da ; f:figure "loud-c-muffs" ; f:source <https://lex.dk/høreværn> .
+f:kort-styrke-pause a f:Card ; f:label "en stille pause"@da ; f:figure "loud-c-break" ; f:source <https://lex.dk/lyd> .
+f:kort-styrke-afstand a f:Card ; f:label "væk fra højttaler"@da ; f:figure "loud-c-away" ; f:source <https://lex.dk/lyd> .
+f:kort-styrke-taet a f:Card ; f:label "øret mod højttaler"@da ; f:figure "loud-c-close" ; f:source <https://lex.dk/lyd> .
+f:kort-styrke-skrue a f:Card ; f:label "skrue op"@da ; f:figure "loud-c-turnup" ; f:source <https://lex.dk/lyd> .
+
+f:tekst-koeleskabet a f:Passage ; f:lines (
+    "Om dagen lagde ingen mærke til køleskabet."@da
+    "Det stod og brummede ved siden af vinduet."@da
+    "Klokken elleve holdt bilerne på gaden op med at køre."@da
+    "Nu fyldte brummen hele køkkenet."@da
+    "Noah målte lyden med sin telefon."@da
+    "Køleskabet brummede lige så meget som før."@da
+  ) .
+
