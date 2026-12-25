@@ -1,0 +1,180 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: Claude har prøvet alle andre rækkefølger af brikkerne i hver opgave. Med stort bogstav først og punktum
+# sidst er der kun én, der er dansk. Ordene er talt af et script. Ordene står i den danske Hunspell-ordbog (Ubuntu-pakken hunspell-da).
+# Den tyske sætning: heute er i dag, trinkt er drikker, die Katze er katten, Milch er mælk.
+
+f:modul-udsagnsleddets-plads a f:Module ;
+  f:teaches f:udsagnsleddets-plads ;
+  f:question "Hvorfor lyder det forkert at sige: I dag jeg spiser kage?"@da ;
+  f:steps (
+    [ f:figure "slot-four" ;
+      f:text "Del sætningen i led. Et led er et stykke, der hører sammen og kan flyttes samlet. Her er fire led. {b:Spiser} står på plads 2."@da ]
+    [ f:figure "slot-move" ;
+      f:text "Flyt nu et andet led op foran. I dag {b:spiser} jeg kage. Kage {b:spiser} jeg i dag. Alt kan flytte sig, men udsagnsordet bliver på plads 2. Det er som et søm, resten drejer rundt om."@da ;
+      f:sources (
+        [ f:claim "I en dansk hovedsætning står der ét led forrest, og derefter kommer udsagnsordet."@da ; f:title "dansk syntaks, Lex" ; f:url <https://lex.dk/dansk_syntaks> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "slot-jump" ;
+      f:text "Hvorfor lyder I dag jeg spiser kage forkert? Der er kun plads til ét led foran udsagnsordet. Når i dag sætter sig dér, må {a:jeg} rykke om bagved. Ellers står {b:spiser} på plads 3."@da ;
+      f:sources (
+        [ f:claim "Der kan kun stå ét led foran udsagnsordet."@da ; f:title "Sætningsskema, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Sætningsskema> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "slot-long" ;
+      f:text "Plads 2 er ikke det samme som ord nummer 2. Hver eneste dag efter skole {b:sover} katten. Fem ord er sammen om plads 1, for de svarer på ét spørgsmål: Hvornår?"@da ]
+    [ f:figure "slot-clause" ;
+      f:text "Plads 1 kan endda være en lille sætning. Når det regner, {b:bliver} vejen våd. Når det regner svarer også på hvornår. Den fylder, men det er stadig kun ét led."@da ]
+    [ f:figure "slot-split" ;
+      f:text "Hvad nu, når udsagnsleddet er to ord? I dag {b:har} jeg {a:spist} kage. Kun det første bliver på plads 2. Det er det ord, der viser tiden: har eller havde. Resten af udsagnsleddet står længere bagude."@da ]
+    [ f:figure "slot-why-front" ;
+      f:text "Hvorfor flytte rundt, når det betyder det samme? Det, du sætter forrest, er det, du vil tale om. {a:Kage} spiser jeg, men ikke fisk. Du kan også binde til det, der lige blev sagt: Vi gik ind i skoven. Dér boede en ulv."@da ]
+    [ f:figure "slot-question" ;
+      f:text "Lad plads 1 stå tom, så har du tit et spørgsmål. {b:Spiser} du kage? Den, der lytter, ved det allerede ved det første ord. Med hvem, hvad og hvor er plads 1 fyldt igen: Hvad {b:spiser} du?"@da ;
+      f:sources (
+        [ f:claim "Når den forreste plads er tom, er det et spørgsmål til ja eller nej, en ordre eller et ønske."@da ; f:title "Sætningsskema, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Sætningsskema> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "slot-order" ;
+      f:text "En ordre har også plads 1 tom: {b:Spis} din kage! Hvordan kender man så forskel? I spørgsmålet kommer grundleddet lige efter: {b:Spiser} {a:du} din kage? I ordren er der ikke noget grundled, og udsagnsordet har sin helt korte form."@da ;
+      f:sources (
+        [ f:claim "Ordrer har en tom plads forrest."@da ; f:title "Sætningsskema, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Sætningsskema> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Bydemåde har ingen endelse, og grundleddet bliver som regel ikke sagt."@da ; f:title "imperativ, Lex" ; f:url <https://lex.dk/imperativ> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "slot-zero" ;
+      f:text "Og, men og eller tæller ikke med. Men i dag {b:spiser} jeg kage. Bindeordet står uden for sætningen og holder fast i den forrige. Først efter det begynder du at tælle pladser."@da ;
+      f:sources (
+        [ f:claim "Bindeord, der sideordner, står helt forrest, uden for de andre pladser."@da ; f:title "dansk syntaks, Lex" ; f:url <https://lex.dk/dansk_syntaks> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "slot-two-so" ;
+      f:text "Det regner, så vi {b:går} ud. Først spiser vi. Så {b:går} vi ud. Hvorfor bytter vi og går plads? Ordet så er to forskellige ord. Det første er et bindeord og står uden for pladserne, ligesom og. Det andet er et led ligesom bagefter, og det fylder plads 1."@da ]
+    [ f:figure "slot-languages" ;
+      f:text "På tysk er reglen den samme. På engelsk står der Today I eat cake, og så er udsagnsordet nummer 3. For over tusind år siden havde engelsk næsten samme regel som os. Der er rester endnu: Never have I seen it. Det betyder: Aldrig har jeg set det."@da ;
+      f:sources (
+        [ f:claim "Tysk har udsagnsordet på plads 2 i hovedsætninger."@da ; f:title "German sentence structure, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/German_sentence_structure> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "På engelsk står udsagnsordet som regel efter grundleddet, og her er engelsk anderledes end dansk."@da ; f:title "engelsk, Lex" ; f:url <https://lex.dk/engelsk> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Oldengelsk havde tit udsagnsordet på plads 2, og der er rester af det i dag."@da ; f:title "Old English grammar, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Old_English_grammar> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Efter never i begyndelsen af en engelsk sætning bytter grundleddet og udsagnsordet plads."@da ; f:title "Negative inversion, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Negative_inversion> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "slot-why-two" ;
+      f:text "Hvorfor lige {b:plads 2}? Dansk, norsk, svensk, tysk og engelsk er vokset ud af det samme gamle sprog. De fire første har reglen. Engelsk har næsten mistet den, så det kan også være anderledes. Et kort svar på hvorfor findes ikke. Men se, hvad reglen gør. Når du fortæller noget, er der én plads forrest til det, du vil begynde med."@da ;
+      f:sources (
+        [ f:claim "Alle germanske sprog undtagen engelsk har udsagnsordet på plads 2."@da ; f:title "German sentence structure, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/German_sentence_structure> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "De germanske sprog, som dansk, tysk og engelsk, kommer af det samme gamle sprog."@da ; f:title "germanske sprog, Lex" ; f:url <https://lex.dk/germanske_sprog> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "slot-learners" ;
+      f:text "Den, der er ved at lære dansk, kommer let til at sige: I går jeg så en film. Det er ikke dumt. Tit er det en god regel fra et andet sprog. Du har selv lært den danske uden at vide det. Nu kan du forklare den for andre."@da ]
+    [ f:figure "slot-maybe" ;
+      f:text "Er der undtagelser? Ja. Ordet måske er en. Man kan sige både måske {b:kommer} han og måske han {b:kommer}. Ordet kommer af noget, der engang betød kan ske. Der gemmer sig altså et udsagnsord i det, og måske er det derfor. Det er et gæt. Og i små sætninger efter fordi og at er der andre regler. De har deres eget modul."@da ;
+      f:sources (
+        [ f:claim "Måske kommer af et nedertysk udtryk, der betød kan ske."@da ; f:title "måske, Wiktionary" ; f:url <https://da.wiktionary.org/wiki/måske> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:udsagnsleddets-plads-i-dag
+    f:udsagnsleddets-plads-pindsvinet
+    f:udsagnsleddets-plads-plads-1
+    f:udsagnsleddets-plads-otte
+    f:udsagnsleddets-plads-kaptajnen
+    f:udsagnsleddets-plads-baad
+    f:udsagnsleddets-plads-byttet-om
+    f:udsagnsleddets-plads-gedden
+    f:udsagnsleddets-plads-naar-det-regner
+    f:udsagnsleddets-plads-pingvin
+    f:udsagnsleddets-plads-fire-brikker
+    f:udsagnsleddets-plads-men-om-natten
+    f:udsagnsleddets-plads-derfor
+    f:udsagnsleddets-plads-tysk
+  ) .
+
+f:udsagnsleddets-plads-i-dag a f:OrderTask ; f:exercises f:udsagnsleddets-plads ;
+  f:prompt "Byg sætningen."@da ;
+  f:order ( "I dag" "spiser" "jeg" "kage." ) ;
+  f:hint "I dag fylder plads 1. Hvad skal så stå på plads 2?"@da ;
+  f:because "Udsagnsordet tager plads 2, og jeg må stå bagved."@da .
+
+f:udsagnsleddets-plads-pindsvinet a f:OrderTask ; f:exercises f:udsagnsleddets-plads ;
+  f:prompt "Byg sætningen."@da ;
+  f:order ( "Om vinteren" "sover" "pindsvinet" "under" "bladene." ) ;
+  f:hint "Hvilken brik er udsagnsordet? Den har en fast plads."@da ;
+  f:because "Om vinteren er plads 1, og sover er plads 2."@da ;
+  f:sources (
+    [ f:claim "Hvor det er køligt, går pindsvin i lang vinterdvale."@da ; f:title "pindsvin, Lex" ; f:url <https://lex.dk/pindsvin> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:udsagnsleddets-plads-plads-1 a f:MarkWordsTask ; f:exercises f:udsagnsleddets-plads ;
+  f:prompt "Tryk på alle de ord, der står på plads 1."@da ;
+  f:text "[Efter] [den] [lange] [tur] sover hunden tungt."@da ;
+  f:hint "Find udsagnsordet. Alt det, der står foran, er ét led."@da ;
+  f:because "Efter den lange tur svarer på hvornår. Fire ord, men kun ét led."@da .
+
+f:udsagnsleddets-plads-otte a f:NumberTask ; f:exercises f:udsagnsleddets-plads ;
+  f:prompt "Den lille sorte kat med de hvide poter sover. Hvor mange ord er der på plads 1?"@da ;
+  f:answer 8 ;
+  f:hint "Hvor står udsagnsordet? Hvor mange ord kommer før det?"@da ;
+  f:because "Otte ord er sammen om plads 1, og sover står på plads 2, selv om det er ord nummer 9."@da .
+
+f:udsagnsleddets-plads-kaptajnen a f:OrderTask ; f:exercises f:udsagnsleddets-plads ;
+  f:prompt "Byg sætningen."@da ;
+  f:order ( "Hver eneste morgen" "drikker" "den gamle kaptajn" "varm" "kakao." ) ;
+  f:hint "Hvornår sker det? Det står først. Hvad er på plads 2?"@da ;
+  f:because "Tre ord på plads 1 og drikker på plads 2."@da .
+
+f:udsagnsleddets-plads-baad a f:OrderTask ; f:exercises f:udsagnsleddets-plads ;
+  f:prompt "Byg sætningen. Udsagnsleddet er delt i to."@da ;
+  f:order ( "I morgen" "skal" "vi" "bygge" "en båd." ) ;
+  f:hint "Det ord, der viser tiden, skal stå på plads 2. Hvad med resten af udsagnsleddet?"@da ;
+  f:because "Skal står på plads 2, og bygge kommer bagefter vi."@da .
+
+f:udsagnsleddets-plads-byttet-om a f:MarkWordsTask ; f:exercises f:udsagnsleddets-plads ;
+  f:prompt "To ord ved siden af hinanden er byttet om. Tryk på dem begge."@da ;
+  f:text "I går så vi en ugle, og i dag [vi] [leder] efter den igen."@da ;
+  f:hint "Her er to sætninger. Find plads 1 i hver af dem. Hvad står lige efter?"@da ;
+  f:because "I dag leder vi efter den igen. I dag fylder plads 1, så leder skal stå før vi."@da .
+
+f:udsagnsleddets-plads-gedden a f:MarkWordsTask ; f:exercises f:udsagnsleddets-plads ;
+  f:prompt "Tryk på det ord, der står på plads 2."@da ;
+  f:text "I den dybe, mørke sø [bor] en gammel gedde."@da ;
+  f:hint "Hvor meget hører sammen forrest? Det svarer på hvor."@da ;
+  f:because "I den dybe, mørke sø er ét led. Så er bor nummer 2."@da .
+
+f:udsagnsleddets-plads-naar-det-regner a f:OrderTask ; f:exercises f:udsagnsleddets-plads ;
+  f:prompt "Byg sætningen."@da ;
+  f:order ( "Når det regner," "bliver" "vejen" "helt" "våd." ) ;
+  f:hint "En hel lille sætning kan fylde plads 1. Hvad kommer lige bagefter?"@da ;
+  f:because "Når det regner er plads 1. Derfor hedder det bliver vejen og ikke vejen bliver."@da .
+
+f:udsagnsleddets-plads-pingvin a f:OrderTask ; f:exercises f:udsagnsleddets-plads ;
+  f:prompt "Byg et spørgsmål."@da ;
+  f:order ( "Kan" "en" "pingvin" "flyve?" ) ;
+  f:hint "I et spørgsmål uden hvem, hvad eller hvor er plads 1 tom."@da ;
+  f:because "Kan står forrest, for plads 1 er tom. Svaret er nej, men pingvinen er god til at svømme."@da ;
+  f:sources (
+    [ f:claim "Pingviner er havfugle, der ikke kan flyve."@da ; f:title "pingviner, Lex" ; f:url <https://lex.dk/pingviner> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:udsagnsleddets-plads-fire-brikker a f:NumberTask ; f:exercises f:udsagnsleddets-plads ;
+  f:prompt "Musen, spiser, osten, nu. Det er musen, der spiser. Hvor mange af de fire brikker kan stå forrest, når du fortæller noget og ikke spørger?"@da ;
+  f:answer 3 ;
+  f:hint "Prøv hver af dem forrest. Udsagnsordet skal hele tiden blive på plads 2."@da ;
+  f:because "Musen, osten og nu kan stå forrest. Sætter du spiser forrest, bliver det et spørgsmål."@da .
+
+f:udsagnsleddets-plads-men-om-natten a f:OrderTask ; f:exercises f:udsagnsleddets-plads ;
+  f:prompt "Byg en sætning om en ugle. Sæt tiden på plads 1."@da ;
+  f:order ( "Men" "om natten" "er" "den" "vågen." ) ;
+  f:hint "Men står uden for. Begynd først at tælle pladser bagefter."@da ;
+  f:because "Men tæller ikke med. Om natten er plads 1, og er står på plads 2."@da ;
+  f:sources (
+    [ f:claim "Næsten alle ugler er vågne om natten eller i skumringen."@da ; f:title "ugler, Lex" ; f:url <https://lex.dk/ugler> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:udsagnsleddets-plads-derfor a f:OrderTask ; f:exercises f:udsagnsleddets-plads ;
+  f:prompt "Byg sætningen."@da ;
+  f:order ( "Derfor" "vil" "musen" "ikke" "hjem." ) ;
+  f:hint "Derfor er et led ligesom i dag. Det fylder plads 1."@da ;
+  f:because "Derfor er ikke et bindeord. Det fylder plads 1, så vil må stå lige efter."@da .
+
+f:udsagnsleddets-plads-tysk a f:OrderTask ; f:exercises f:udsagnsleddets-plads ;
+  f:prompt "Byg en sætning på tysk. Heute er i dag, trinkt er drikker, die Katze er katten, og Milch er mælk."@da ;
+  f:order ( "Heute" "trinkt" "die Katze" "Milch." ) ;
+  f:hint "Tysk har samme regel som dansk om plads 2."@da ;
+  f:because "Heute trinkt die Katze Milch. I dag drikker katten mælk. Du brugte en dansk regel på et andet sprog, og den passede."@da .

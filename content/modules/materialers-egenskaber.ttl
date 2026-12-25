@@ -1,69 +1,126 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver Hvad er det lavet af? og Sortere og tælle data. Der er ingen regning, kun tælling i et skema.
 #
 # Kontrol af facit: skemaet er talt igennem af et særskilt script. Sorteringerne er fakta med kilde på kortet.
-# - Skemaet: "leder varme" er metallerne. Stål og aluminium leder over 40 watt pr. meter og kelvin, glas cirka 1, plast og gummi under 0,5
-#   (https://www.engineeringtoolbox.com/thermal-conductivity-d_429.html). Ovnglas er borosilikat. Klar plast er her PET eller polykarbonat.
-# - Vægten af 1 liter: træ cirka 600 gram, plast (polyethylen) 950, glas 2500, aluminium 2700, stål 7800, bly 11.300
-#   (https://www.engineeringtoolbox.com/density-solids-d_1265.html).
-# - Håndtag af hærdeplast smelter ikke, men forkuller: https://chemed.chem.purdue.edu/genchem/demosheets/25.6.html
-# - Rustfrit stål leder cirka 14, almindeligt stål over 40. Fluebenet gælder begge, for glas og plast er langt under.
-# - Smeltepunkter: aluminium 660, stål cirka 1500, wolfram 3422 (https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)).
-# - Hårdhed efter Mohs: kobber 3, jern 4, glas 5,5, kvarts 7, diamant 10 (https://en.wikipedia.org/wiki/Mohs_scale).
-# - Kulfiber: cirka lige så stærkt som stål og meget lettere (https://www.f1technical.net/articles/3).
-# - Revner i glas og metal: https://en.wikipedia.org/wiki/Fracture. Gummi: https://en.wikipedia.org/wiki/Rubber_elasticity
+# - Skemaet: "leder varme" er metallerne. Rustfrit stål leder cirka 14 watt pr. meter og kelvin, almindeligt stål cirka 50 og aluminium over 200.
+#   Glas leder cirka 1, plast og gummi cirka 0,5 eller mindre. Ovnglas er borosilikat. Klar plast er her PET eller polykarbonat.
 
 f:modul-materialers-egenskaber a f:Module ;
   f:teaches f:materialers-egenskaber ;
   f:question "Hvorfor er en gryde af metal, når håndtaget er af plast?"@da ;
   f:steps (
     [ f:figure "prop-pan" ;
-      f:text "Bunden af en gryde skal sende varmen op til maden. Det er {a:metal} godt til. Håndtaget skal holde varmen væk fra din hånd. Det er {b:plast} godt til. Det, et materiale kan og ikke kan, er dets egenskaber."@da ]
+      f:text "Bunden af en gryde skal sende varmen op til maden. Det er {a:metal} godt til. Håndtaget skal holde varmen væk fra din hånd. Det er {b:plast} godt til. Det, et materiale kan og ikke kan, er dets egenskaber."@da ;
+      f:sources (
+        [ f:claim "Metaller leder varme godt."@da ; f:title "Varmeledning" ; f:url <https://lex.dk/varmeledning> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Plast leder varme dårligt."@da ; f:title "Plast" ; f:url <https://lex.dk/plast> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "prop-conduct" ;
       f:text "Hvorfor er metal så godt til varme? Alt er bygget af bittesmå dele, der altid ryster. Jo varmere, jo mere ryster de."@da ]
     [ f:figure "prop-conduct" ;
-      f:text "I metal er der også nogle endnu mindre dele, {a:elektroner}, som farer frit rundt. De tager varmen med sig. I {b:plast} sidder elektronerne fast. Så må varmen skubbes langsomt videre fra del til del."@da ]
+      f:text "I metal er der også nogle endnu mindre dele, {a:elektroner}, som farer frit rundt. De tager varmen med sig. I {b:plast} sidder elektronerne fast. Så må varmen skubbes langsomt videre fra del til del."@da ;
+      f:sources (
+        [ f:claim "I metal bærer frie elektroner varmen."@da ; f:title "Metal" ; f:url <https://lex.dk/metal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "prop-hard" ;
-      f:text "Hårdt betyder, at det er svært at ridse. Prøv to ting mod hinanden. Den, der får ridsen, er blødest. Et søm kan ridse {a:træ}, og et sandkorn kan ridse {b:glas}."@da ]
+      f:text "Hårdt betyder, at det er svært at ridse. Prøv to ting mod hinanden. Den, der får ridsen, er blødest. Et søm kan ridse {a:træ}, og et sandkorn kan ridse {b:glas}."@da ;
+      f:sources (
+        [ f:claim "Et mineral er hårdere end et andet, hvis det kan ridse det. Kvarts har hårdhed 7."@da ; f:title "Hårdhedsskala" ; f:url <https://lex.dk/h%C3%A5rdhedsskala> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "prop-hard" ;
-      f:text "Diamant er det hårdeste mineral, vi finder i naturen. Hvorfor det? Når du ridser noget, river du dele løs. I diamant sidder hver del meget hårdt fast til fire andre."@da ]
+      f:text "Diamant er det hårdeste mineral, vi finder i naturen. Hvorfor det? Når du ridser noget, river du dele løs. I diamant sidder hver del meget hårdt fast til fire andre."@da ;
+      f:sources (
+        [ f:claim "Diamant er det hårdeste mineral, man kender."@da ; f:title "Diamant" ; f:url <https://lex.dk/diamant> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "prop-crack" ;
-      f:text "Hårdt er ikke det samme som stærkt. Glas er hårdt, men det er sprødt. En lille {b:revne i glas} løber lige igennem. Delene i glas ligger hulter til bulter og sidder fast."@da ]
+      f:text "Hårdt er ikke det samme som stærkt. Glas er hårdt, men det er sprødt. En lille {b:revne i glas} løber lige igennem. Delene i glas ligger hulter til bulter og sidder fast."@da ;
+      f:sources (
+        [ f:claim "Glas er skørt, fordi selv usynlige revner kan få det til at knække."@da ; f:title "Glas" ; f:url <https://lex.dk/glas> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "prop-crack" ;
-      f:text "I {a:metal} ligger delene i lag, og de kan glide lidt. Så bliver revnen stump og stopper. Derfor får en bil en bule, mens en rude går i stykker."@da ]
+      f:text "I {a:metal} ligger delene i lag, og de kan glide lidt. Så bliver revnen stump og stopper. Derfor får en bil en bule, mens en rude går i stykker."@da ;
+      f:sources (
+        [ f:claim "Metal kan give efter, uden at det splintres. Skøre materialer kan ikke."@da ; f:title "Brud" ; f:url <https://lex.dk/brud_-_materialebrud> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "prop-concrete" ;
-      f:text "Et materiale kan være stærkt på én måde og svagt på en anden. Beton kan bære et højt hus, for det tåler {b:tryk}."@da ]
+      f:text "Et materiale kan være stærkt på én måde og svagt på en anden. Beton kan bære et højt hus, for det tåler {b:tryk}."@da ;
+      f:sources (
+        [ f:claim "Beton tåler et stort tryk."@da ; f:title "Beton" ; f:url <https://da.wikipedia.org/wiki/Beton> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "prop-concrete" ;
-      f:text "Men beton er fuld af små revner. {a:Træk} åbner dem, mens tryk lukker dem. Derfor lægger man stænger af stål i beton. Stålet holder til trækket."@da ]
+      f:text "Men beton er fuld af små revner. {a:Træk} åbner dem, mens tryk lukker dem. Derfor lægger man stænger af stål i beton. Stålet holder til trækket."@da ;
+      f:sources (
+        [ f:claim "Stænger af stål i beton gør, at den tåler træk meget bedre."@da ; f:title "Beton" ; f:url <https://da.wikipedia.org/wiki/Beton> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "prop-rubber" ;
-      f:text "Noget går tilbage til sin form, når du slipper. Det hedder elastisk. Gummi er lange kæder, der ligger {a:krøllet} sammen. Når du trækker, bliver de rettet ud."@da ]
+      f:text "Noget går tilbage til sin form, når du slipper. Det hedder elastisk. Gummi er lange kæder, der ligger {a:krøllet} sammen. Når du trækker, bliver de rettet ud."@da ;
+      f:sources (
+        [ f:claim "Gummi er lange, tynde kæder, som kan rulle sig sammen."@da ; f:title "Gummi" ; f:url <https://lex.dk/gummi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "prop-rubber" ;
-      f:text "Hvorfor krøller de sig sammen igen? {a:Kæderne} ryster hele tiden. Der er rigtig mange måder at være krøllet på, men kun få at være strakt på. Så ender de næsten altid med at være krøllede. Modellervoks har ikke den slags kæder, så det bliver i den nye form."@da ]
+      f:text "Hvorfor krøller de sig sammen igen? {a:Kæderne} ryster hele tiden. Der er rigtig mange måder at være krøllet på, men kun få at være strakt på. Så ender de næsten altid med at være krøllede. Modellervoks har ikke den slags kæder, så det bliver i den nye form."@da ;
+      f:sources (
+        [ f:claim "Gummi trækker sig sammen, fordi der er langt flere måder for kæderne at være krøllede på."@da ; f:title "Rubber elasticity" ; f:url <https://en.wikipedia.org/wiki/Rubber_elasticity> ]
+      ) ]
     [ f:figure "prop-rubber" ;
-      f:text "En fjeder af stål har heller ingen kæder. Men den er snoet, så hvert sted kun bliver bøjet lidt. Så trækker delene hinanden på plads igen. Bøjer du for meget, glider lagene, og så bliver den skæv."@da ]
+      f:text "En fjeder af stål har heller ingen kæder. Men den er snoet, så hvert sted kun bliver bøjet lidt. Så trækker delene hinanden på plads igen. Bøjer du for meget, glider lagene, og så bliver den skæv."@da ;
+      f:sources (
+        [ f:claim "En fjeder går tilbage til sin form, når kraften er væk."@da ; f:title "Fjeder" ; f:url <https://lex.dk/fjeder> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "prop-cubes" ;
-      f:text "Hvad er tungest? Det kan man kun sige, hvis klodserne er lige store. En liter træ vejer cirka {a:600 gram}."@da ]
+      f:text "Hvad er tungest? Det kan man kun sige, hvis klodserne er lige store. En liter træ vejer cirka {a:600 gram}."@da ;
+      f:sources (
+        [ f:claim "En liter tørt træ vejer cirka 450 til 700 gram."@da ; f:title "Densitet" ; f:url <https://lex.dk/densitet_-_massefylde> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "prop-cubes" ;
-      f:text "En liter bly vejer over {a:11 kilo}. Blyets dele er selv tunge, og i træ er der små hulrum med luft. En liter aluminium vejer under 3 kilo, og en liter stål vejer næsten 8. Derfor er de fleste fly af aluminium og ikke af stål."@da ]
+      f:text "En liter bly vejer over {a:11 kilo}. Blyets dele er selv tunge, og i træ er der små hulrum med luft. En liter aluminium vejer under 3 kilo, og en liter stål vejer næsten 8. Derfor er de fleste fly af aluminium og ikke af stål."@da ;
+      f:sources (
+        [ f:claim "En liter bly vejer 11,3 kilo, jern og stål cirka 7,8 kilo og aluminium 2,7 kilo."@da ; f:title "Densitet" ; f:url <https://lex.dk/densitet_-_massefylde> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Det meste af et trafikfly er lavet af blandinger med aluminium."@da ; f:title "Flyvemaskine" ; f:url <https://lex.dk/flyvemaskine> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "prop-water" ;
-      f:text "Papir suger vand, fordi der er små gange mellem trådene. {b:Vandet} kryber ind i dem. I {a:plast} er der ingen gange, så dråben bliver liggende. Metal er også tæt, men jern har et andet problem. Vand og luft får det til at ruste."@da ]
+      f:text "Papir suger vand, fordi der er små gange mellem trådene. {b:Vandet} kryber ind i dem. I {a:plast} er der ingen gange, så dråben bliver liggende. Metal er også tæt, men jern har et andet problem. Vand og luft får det til at ruste."@da ;
+      f:sources (
+        [ f:claim "Jern ruster, når der er vand og ilt."@da ; f:title "Rust" ; f:url <https://lex.dk/rust> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "prop-heat" ;
-      f:text "Hvor varmt kan det blive? Meget plast er blødt ved cirka {a:100 grader}. Aluminium smelter ved {a:660 grader}, stål ved cirka 1500 og wolfram først ved over 3400. Derfor brugte man wolfram til tråden i gamle pærer."@da ]
+      f:text "Hvor varmt kan det blive? Meget plast er blødt ved cirka {a:100 grader}. Aluminium smelter ved {a:660 grader}, stål ved cirka 1500 og wolfram først ved over 3400. Derfor brugte man wolfram til tråden i gamle pærer."@da ;
+      f:sources (
+        [ f:claim "Klar, hård plast af polystyren bliver blød ved 100 grader."@da ; f:title "Polystyren" ; f:url <https://lex.dk/polystyren> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Aluminium smelter ved 660 grader og jern ved cirka 1540."@da ; f:title "Eutektikum" ; f:url <https://lex.dk/eutektikum> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Wolfram smelter ved 3422 grader."@da ; f:title "Wolfram" ; f:url <https://da.wikipedia.org/wiki/Wolfram> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Wolfram har det højeste smeltepunkt af alle metaller og har været brugt til tråden i pærer."@da ; f:title "Wolfram" ; f:url <https://lex.dk/wolfram> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "prop-heat" ;
-      f:text "Træ smelter slet ikke. Over cirka 200 grader bliver det langsomt til kul. Ved næsten 300 grader kan det brænde."@da ]
+      f:text "Træ smelter slet ikke. Over cirka 200 grader bliver det brunt. Ved cirka 300 grader falder det fra hinanden og bliver til kul."@da ;
+      f:sources (
+        [ f:claim "Træ bliver brunt ved cirka 220 grader og smuldrer til kul ved cirka 310."@da ; f:title "Trækul" ; f:url <https://da.wikipedia.org/wiki/Tr%C3%A6kul> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "prop-heat" ;
-      f:text "Meget plast bliver blødt ved cirka 100 grader. Hvorfor gør grydens håndtag så ikke? Det er en anden slags plast. Dens kæder er bundet sammen på kryds og tværs, så de ikke kan glide. Den bliver ikke blød af varme, men til kul, hvis den bliver alt for varm."@da ]
+      f:text "Meget plast bliver blødt ved cirka 100 grader. Hvorfor gør grydens håndtag så ikke? Det er en anden slags plast. Dens kæder er bundet sammen på kryds og tværs, så de ikke kan glide. Den bliver ikke blød af varme, men til kul, hvis den bliver alt for varm."@da ;
+      f:sources (
+        [ f:claim "Hærdeplast kan ikke smeltes."@da ; f:title "Hærdeplast" ; f:url <https://lex.dk/h%C3%A6rdeplast> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kæderne i plast kan være bundet sammen på tværs til et net."@da ; f:title "Polymer" ; f:url <https://lex.dk/polymer> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Bakelit tåler varme og er brugt til håndtag på pander."@da ; f:title "Bakelit" ; f:url <https://da.wikipedia.org/wiki/Bakelit> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "prop-table" ;
       f:text "Sådan vælger man. Skriv først, hvad tingen skal kunne. Kig i skemaet, og stryg alt det, der mangler {a:et flueben}. Det, der er tilbage, kan bruges. Leder varme betyder her, at varmen løber hurtigt igennem."@da ]
     [ f:figure "prop-trade" ;
-      f:text "Man får sjældent det hele. Kulfiber er tynde tråde af kulstof i hård plast. Det er meget let og meget stærkt, men det er dyrt og svært at bruge igen."@da ]
+      f:text "Man får sjældent det hele. Kulfiber er tynde tråde af kulstof i hård plast. Det er meget let og meget stærkt, men det er dyrt og svært at bruge igen."@da ;
+      f:sources (
+        [ f:claim "Kulfiber i plast er stærkere end de fleste metaller, når man sammenligner samme vægt."@da ; f:title "Kompositmaterialer" ; f:url <https://lex.dk/kompositmaterialer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "prop-trade" ;
       f:text "{a:Træ} er billigt og let at save i, men det suger vand og kan rådne. Der findes ikke ét bedste materiale. Det kommer an på opgaven."@da ]
     [ f:figure "prop-shape" ;
       f:text "Formen betyder også noget. Et fladt ark papir kan ikke bære {a:en bog}. Rul fire ark til rør, så kan de. Hvorfor?"@da ]
     [ f:figure "prop-shape" ;
-      f:text "Når et rør bliver bøjet, bliver den ene side trukket ud og den anden trykket sammen. De to sider sidder langt fra hinanden, og derfor holder røret godt imod. I et fladt ark er der næsten ingen afstand. Derfor er mange knogler og cykelstel rør."@da ]
+      f:text "Når et rør bliver bøjet, bliver den ene side trukket ud og den anden trykket sammen. De to sider sidder langt fra hinanden, og derfor holder røret godt imod. I et fladt ark er der næsten ingen afstand. Derfor er mange knogler og cykelstel rør."@da ;
+      f:sources (
+        [ f:claim "I de lange knogler sidder den hårde knogle som en cylinder rundt om marven."@da ; f:title "Knogler" ; f:url <https://lex.dk/knogler> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:materialers-egenskaber-varme
@@ -86,7 +143,10 @@ f:materialers-egenskaber-varme a f:SortTask ; f:exercises f:materialers-egenskab
     [ f:label "Langsomt"@da ; f:cards ( f:ege-hue f:ege-prop f:ege-klods ) ]
   ) ;
   f:hint "Hvilke af dem er af metal?"@da ;
-  f:because "I metal kan elektronerne fare rundt med varmen. Træ, kork og uld har ingen frie elektroner, og i kork og uld er der også luft."@da .
+  f:because "I metal kan elektronerne fare rundt med varmen. Træ, kork og uld har ingen frie elektroner, og i kork og uld er der også luft."@da ;
+  f:sources (
+    [ f:claim "Metaller leder varme mange gange bedre end træ, kork og uld."@da ; f:title "Varmeledningsevne" ; f:url <https://da.wikipedia.org/wiki/Varmeledningsevne> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
 
 f:materialers-egenskaber-elastisk a f:SortTask ; f:exercises f:materialers-egenskaber ;
   f:prompt "Her er en elastik, en fjeder af stål, en gummibold, modellervoks, sølvpapir og vådt ler. Du klemmer eller trækker lidt og slipper. Hvad går tilbage til sin form?"@da ;
@@ -110,14 +170,23 @@ f:materialers-egenskaber-blodest a f:OrderTask ; f:exercises f:materialers-egens
   f:prompt "Kvarts kan ridse glas. Glas kan ridse et søm af jern. Diamant kan ridse kvarts. Sømmet kan ridse en mønt af kobber. Læg det blødeste først."@da ;
   f:order ( "kobber"@da "jern"@da "glas"@da "kvarts"@da "diamant"@da ) ;
   f:hint "Den, der bliver ridset, er blødest. Hvem bliver ridset af alle de andre?"@da ;
-  f:because "Kobber bliver ridset af jern, jern af glas, glas af kvarts og kvarts af diamant."@da .
+  f:because "Kobber bliver ridset af jern, jern af glas, glas af kvarts og kvarts af diamant."@da ;
+  f:sources (
+    [ f:claim "Kvarts har hårdhed 7 og diamant 10."@da ; f:title "Hårdhedsskala" ; f:url <https://lex.dk/h%C3%A5rdhedsskala> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Mønter af kobber har hårdhed cirka 3,5."@da ; f:title "Mohs' hårdhedsskala" ; f:url <https://da.wikipedia.org/wiki/Mohs'_h%C3%A5rdhedsskala> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Jern har hårdhed cirka 4,5."@da ; f:title "Jern" ; f:url <https://da.wikipedia.org/wiki/Jern> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Glas har hårdhed cirka 5,5."@da ; f:title "Mohs scale" ; f:url <https://en.wikipedia.org/wiki/Mohs_scale> ]
+  ) .
 
 f:materialers-egenskaber-kogegrej a f:NumberTask ; f:exercises f:materialers-egenskaber ;
   f:figure "prop-table" ;
   f:prompt "Bunden af en gryde skal være vandtæt, lede varme og tåle 200 grader. Hvor mange af de 6 materialer i skemaet kan det?"@da ;
   f:answer 2 ;
   f:hint "Find først dem, der leder varme. Har de også de to andre flueben?"@da ;
-  f:because "Stål og aluminium har alle tre flueben. Rustfrit stål leder varmen dårligere end aluminium, så der er tit aluminium inde i bunden."@da .
+  f:because "Stål og aluminium har alle tre flueben. Rustfrit stål leder varmen dårligere end aluminium, så der er tit aluminium inde i bunden."@da ;
+  f:sources (
+    [ f:claim "Rustfrit stål leder varme dårligere end aluminium, men langt bedre end glas og plast."@da ; f:title "Varmeledningsevne" ; f:url <https://da.wikipedia.org/wiki/Varmeledningsevne> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
 
 f:materialers-egenskaber-rude-ved-boldbane a f:NumberTask ; f:exercises f:materialers-egenskaber ;
   f:figure "prop-table" ;
@@ -173,18 +242,18 @@ f:ege-klods a f:Card ; f:label "træklods"@da ; f:figure "card-woodblock" ; f:so
 f:ege-elastik a f:Card ; f:label "elastik"@da ; f:figure "card-elastic" ; f:source <https://lex.dk/gummi> .
 f:ege-fjeder a f:Card ; f:label "fjeder af stål"@da ; f:figure "card-spring" ; f:source <https://lex.dk/fjeder> .
 f:ege-bold a f:Card ; f:label "gummibold"@da ; f:figure "card-rubberball" ; f:source <https://lex.dk/gummi> .
-f:ege-voks a f:Card ; f:label "modellervoks"@da ; f:figure "card-clay" ; f:source <https://lex.dk/modellervoks> .
+f:ege-voks a f:Card ; f:label "modellervoks"@da ; f:figure "card-clay" ; f:source <https://lex.dk/elasticitet> .
 f:ege-soelvpapir a f:Card ; f:label "sølvpapir"@da ; f:figure "card-foil" ; f:source <https://lex.dk/aluminium> .
 f:ege-ler a f:Card ; f:label "vådt ler"@da ; f:figure "card-wetclay" ; f:source <https://lex.dk/ler> .
 f:ege-kop a f:Card ; f:label "kop af porcelæn"@da ; f:figure "card-cup" ; f:source <https://lex.dk/porcel%C3%A6n> .
 f:ege-rude a f:Card ; f:label "rude"@da ; f:figure "card-window" ; f:source <https://lex.dk/glas> .
-f:ege-spejl a f:Card ; f:label "spejl"@da ; f:figure "card-mirror" ; f:source <https://lex.dk/spejl> .
+f:ege-spejl a f:Card ; f:label "spejl"@da ; f:figure "card-mirror" ; f:source <https://lex.dk/spejl_-_til_at_spejle_sig_i> .
 f:ege-daase a f:Card ; f:label "dåse"@da ; f:figure "card-can" ; f:source <https://lex.dk/aluminium> .
-f:ege-gynge a f:Card ; f:label "kæde på en gynge"@da ; f:figure "card-swing" ; f:source <https://en.wikipedia.org/wiki/Tension_(physics)> .
-f:ege-kran a f:Card ; f:label "wire på en kran"@da ; f:figure "card-crane" ; f:source <https://en.wikipedia.org/wiki/Tension_(physics)> .
-f:ege-skammel a f:Card ; f:label "ben på en skammel"@da ; f:figure "card-stool" ; f:source <https://en.wikipedia.org/wiki/Compression_(physics)> .
-f:ege-mur a f:Card ; f:label "nederste mursten"@da ; f:figure "card-wall" ; f:source <https://en.wikipedia.org/wiki/Compression_(physics)> .
-f:ege-soejle a f:Card ; f:label "søjle under en bro"@da ; f:figure "card-pillar" ; f:source <https://en.wikipedia.org/wiki/Compression_(physics)> .
+f:ege-gynge a f:Card ; f:label "kæde på en gynge"@da ; f:figure "card-swing" ; f:source <https://lex.dk/tr%C3%A6kstyrke> .
+f:ege-kran a f:Card ; f:label "wire på en kran"@da ; f:figure "card-crane" ; f:source <https://lex.dk/tr%C3%A6kstyrke> .
+f:ege-skammel a f:Card ; f:label "ben på en skammel"@da ; f:figure "card-stool" ; f:source <https://lex.dk/trykstyrke> .
+f:ege-mur a f:Card ; f:label "nederste mursten"@da ; f:figure "card-wall" ; f:source <https://lex.dk/trykstyrke> .
+f:ege-soejle a f:Card ; f:label "søjle under en bro"@da ; f:figure "card-pillar" ; f:source <https://lex.dk/trykstyrke> .
 f:ege-daek a f:Card ; f:label "cykeldæk"@da ; f:figure "card-tyre" ; f:source <https://lex.dk/gummi> .
 f:ege-viskelaeder a f:Card ; f:label "viskelæder"@da ; f:figure "card-eraser" ; f:source <https://lex.dk/gummi> .
 f:ege-sav a f:Card ; f:label "sav"@da ; f:figure "card-saw" ; f:source <https://lex.dk/st%C3%A5l> .

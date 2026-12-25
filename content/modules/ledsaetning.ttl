@@ -1,0 +1,181 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hver ledsætning er prøvet med ikke, og den er byttet ud med ét kort led. Claude har prøvet alle andre rækkefølger
+# af brikkerne. I tale kan man høre fordi han kommer ikke. Derfor beder opgaverne med fordi om rækkefølgen, der kun findes i ledsætninger,
+# eller også er der kun én mulighed. Ordene står i den danske Hunspell-ordbog (Ubuntu-pakken hunspell-da).
+
+f:modul-ledsaetning a f:Module ;
+  f:teaches f:ledsaetning ;
+  f:question "Hvorfor kan fordi det regner ikke stå alene?"@da ;
+  f:steps (
+    [ f:figure "sub-two" ;
+      f:text "Her er to sætninger i én. Begge har grundled og udsagnsled. {a:Vi bliver inde} kan stå alene. Den slags hedder en hovedsætning. {b:Fordi det regner} kan ikke. Den hedder en ledsætning."@da ;
+      f:sources (
+        [ f:claim "En hovedsætning kan stå alene. En ledsætning er en del af en anden sætning."@da ; f:title "sætning – sprogvidenskabeligt begreb, Lex" ; f:url <https://lex.dk/sætning_-_sprogvidenskabeligt_begreb> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sub-answer" ;
+      f:text "Men man siger da {b:fordi det regner}, når nogen spørger hvorfor. Ja, og alle forstår det. Svaret låner bare resten fra spørgsmålet: Vi bliver inde. Uden et spørgsmål før sig hænger det i luften."@da ]
+    [ f:figure "sub-is-a-part" ;
+      f:text "Hvorfor kan den ikke stå alene? Navnet siger det. En ledsætning er en sætning, der er et led i en anden. Vi går ud {b:i dag}. Vi går ud, {b:når det regner}. Begge svarer på hvornår, og begge er kun et stykke."@da ;
+      f:sources (
+        [ f:claim "En ledsætning er en sætning, som er et led i en anden sætning."@da ; f:title "ledsætning, Lex" ; f:url <https://lex.dk/ledsætning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sub-needs" ;
+      f:text "Kan resten så altid stå alene? Nej. Musen ved, {b:at katten sover}. Tag ledsætningen ud: {a:Musen ved}. Hvad ved den? Nogle ledsætninger kan ikke undværes. Her kan du bytte den ud med ét lille ord: {a:Musen ved} {b:det}."@da ]
+    [ f:figure "sub-not-test" ;
+      f:text "Der er en prøve. Sæt ordet {b:ikke} ind, og se på det udsagnsord, der viser tiden. Musen {a:sover} {b:ikke}. Det er en hovedsætning, for {b:ikke} kommer bagefter. Fordi musen {b:ikke} {a:sover}. Det er en ledsætning, for {b:ikke} kommer foran."@da ;
+      f:sources (
+        [ f:claim "I en ledsætning kommer ord som ikke før det udsagnsord, der viser tiden."@da ; f:title "dansk syntaks, Lex" ; f:url <https://lex.dk/dansk_syntaks> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sub-not-two" ;
+      f:text "Hvad nu, når der er to udsagnsord? Musen {a:har} {b:ikke} sovet. Her står ikke foran sovet, men det tæller ikke. Det er {a:har}, der viser tiden. I ledsætningen hedder det: fordi musen {b:ikke} {a:har} sovet."@da ]
+    [ f:figure "sub-why" ;
+      f:text "Hvorfor bytter de plads? Tænk dig, at udsagnsordet hører til længere bagude. I en hovedsætning rykker det frem på plads 2, forbi {b:ikke}. I en ledsætning har bindeordet taget den plads, som udsagnsordet ellers rykker frem til. Så bliver udsagnsordet, hvor det var. Det er en måde at tænke på, og den passer næsten altid."@da ]
+    [ f:figure "sub-words" ;
+      f:text "Mange ledsætninger begynder med {b:at, fordi, når, hvis, som} eller {b:der}. Men stol ikke kun på listen. Da gik musen hjem er en hovedsætning. Dér bor en ulv er også en hovedsætning. Er du i tvivl, så sæt ordet ikke ind."@da ]
+    [ f:figure "sub-question" ;
+      f:text "Et spørgsmål kan også gemme sig i en ledsætning. Hvor {a:bor} musen? Jeg ved, {b:hvor musen} {a:bor}. Hør, hvordan bor flytter sig om bagved. Det samme sker med hvad og hvornår."@da ]
+    [ f:figure "sub-question-who" ;
+      f:text "Spørger du om grundleddet, kommer der et ekstra ord ind. Hvem sover? Jeg ved, hvem {b:der} sover. Er det et spørgsmål, man svarer ja eller nej til, bruger man ordet {b:om}. Sover musen? Jeg spørger, {b:om} musen sover."@da ]
+    [ f:figure "sub-places" ;
+      f:text "En ledsætning kan stå forrest, bagest eller midt i hovedsætningen. Prøv at bytte ledsætningen ud med noget kort: I dag bliver vi inde. Står den i midten, så prøv at løfte den ud: Musen sover. Går det, har du skåret rigtigt."@da ]
+    [ f:figure "sub-which" ;
+      f:text "{b:Som} og {b:der} peger på et navneord ligesom et stedord. Hvilken {a:mus}? Den, som bor i skoen. Sådan en ledsætning gør samme arbejde som et tillægsord. Den lille mus. Musen, som er lille."@da ;
+      f:sources (
+        [ f:claim "En sætning med som eller der lægger sig til et navneord."@da ; f:title "relativsætning, Lex" ; f:url <https://lex.dk/relativsætning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sub-hidden-that" ;
+      f:text "Nogle gange er bindeordet væk. Jeg tror, det regner. Prøv at sætte {b:at} ind. Jeg tror, at det regner. Det betyder det samme. Pladsen er stadig optaget, selv om ordet ikke bliver sagt. Det kan du høre med ikke: Jeg tror, det ikke regner."@da ;
+      f:sources (
+        [ f:claim "At og som kan udelades, og så er bindeordets plads tom."@da ; f:title "dansk syntaks, Lex" ; f:url <https://lex.dk/dansk_syntaks> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sub-verb-first" ;
+      f:text "Der er en slags ledsætning, hvor prøven snyder. {b:Regner det}, bliver vi inde. Den ligner et spørgsmål. Bindeordet er væk, og udsagnsordet er rykket hen på den tomme plads. Sæt ordet hvis ind i stedet: {b:Hvis det regner}. Så kan du se det igen."@da ;
+      f:sources (
+        [ f:claim "En sætning, der er bygget som et spørgsmål, kan være et led i en anden: varer smerten ved, bør De søge læge."@da ; f:title "dansk syntaks, Lex" ; f:url <https://lex.dk/dansk_syntaks> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sub-seat" ;
+      f:text "Hvorfor er pladsen tom her, når den var optaget før? Ordet at er kun sprunget over. Du kan sætte det ind igen, uden at noget flytter sig. Prøv med hvis: Hvis regner det. Det går ikke, for {b:udsagnsordet} har taget pladsen."@da ]
+    [ f:figure "sub-for" ;
+      f:text "For og fordi betyder næsten det samme, men de er to slags. Vi går ud, {a:for} det regner {b:ikke}. Vi går ud, {a:fordi} det {b:ikke} regner. Efter for kommer en hovedsætning. Efter fordi kommer en ledsætning. Flyt ordet ikke, så kan du høre det."@da ;
+      f:sources (
+        [ f:claim "For binder hovedsætninger sammen. Fordi indleder en ledsætning."@da ; f:title "konjunktion – bindeord, Lex" ; f:url <https://lex.dk/konjunktion_-_bindeord> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sub-speech" ;
+      f:text "Når folk taler, siger de tit: fordi jeg gider ikke. Så er det bygget som en hovedsætning. Det sker også efter at: Jeg tror, at han kommer ikke. Prøv derfor at bygge den om: fordi jeg ikke gider. Kan du det, er det en ledsætning."@da ;
+      f:sources (
+        [ f:claim "I talt dansk er det udbredt at bygge en ledsætning som en hovedsætning: de vidste, at jeg var ikke klar."@da ; f:title "ledsætning, Lex" ; f:url <https://lex.dk/ledsætning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sub-nested" ;
+      f:text "En ledsætning kan have sin egen ledsætning. Jeg tror, at du ved, at musen sover. Den er som dukker inde i dukker. Der er ingen grænse for, hvor mange der kan være. Men til sidst kan man ikke overskue det."@da ;
+      f:sources (
+        [ f:claim "En sætning kan i princippet lægges ind i en anden igen og igen, men til sidst mister man overblikket."@da ; f:title "sætning – sprogvidenskabeligt begreb, Lex" ; f:url <https://lex.dk/sætning_-_sprogvidenskabeligt_begreb> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sub-subject" ;
+      f:text "En ledsætning kan også være grundled. {b:At musen sover}, {a:er} godt. Hvad er godt? At musen sover. Byt det ud med det, så passer det. En hel sætning har fået den rolle, som ét ord plejer at have."@da ;
+      f:sources (
+        [ f:claim "En ledsætning kan være grundled i en anden sætning."@da ; f:title "ledsætning, Lex" ; f:url <https://lex.dk/ledsætning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:ledsaetning-regner
+    f:ledsaetning-solen
+    f:ledsaetning-musen-ved
+    f:ledsaetning-ikke-alene
+    f:ledsaetning-i-skoen
+    f:ledsaetning-fem-linjer
+    f:ledsaetning-hunden-som
+    f:ledsaetning-hun-griner
+    f:ledsaetning-for-fordi-at
+    f:ledsaetning-skjult-at
+    f:ledsaetning-kan-ikke-flyve
+    f:ledsaetning-dukker
+    f:ledsaetning-grundled
+  ) .
+
+f:ledsaetning-regner a f:MarkWordsTask ; f:exercises f:ledsaetning ;
+  f:prompt "Tryk på alle ordene i ledsætningen."@da ;
+  f:text "Vi bliver inde, [fordi] [det] [regner]."@da ;
+  f:hint "Hvilken del kan ikke stå alene? Bindeordet hører med til den."@da ;
+  f:because "Fordi det regner. Sæt ikke ind: fordi det ikke regner. Det står foran udsagnsordet."@da .
+
+f:ledsaetning-solen a f:MarkWordsTask ; f:exercises f:ledsaetning ;
+  f:prompt "Tryk på alle ordene i ledsætningen."@da ;
+  f:text "[Når] [solen] [skinner], smelter sneen på taget."@da ;
+  f:hint "Hvilken del svarer på hvornår?"@da ;
+  f:because "Når solen skinner kan byttes ud med i dag. Den fylder plads 1 i den store sætning."@da .
+
+f:ledsaetning-musen-ved a f:MarkWordsTask ; f:exercises f:ledsaetning ;
+  f:prompt "Tryk på alle ordene i ledsætningen."@da ;
+  f:text "Musen ved, [at] [katten] [sover]."@da ;
+  f:hint "Hvad er det, musen ved?"@da ;
+  f:because "At katten sover. Med ikke hedder det: at katten ikke sover."@da .
+
+f:ledsaetning-ikke-alene a f:OrderTask ; f:exercises f:ledsaetning ;
+  f:prompt "Byg sætningen."@da ;
+  f:order ( "Musen er glad," "fordi" "den" "ikke" "er alene." ) ;
+  f:hint "Efter fordi kommer en ledsætning. Hvor står ikke så?"@da ;
+  f:because "Fordi den ikke er alene. Ikke står foran udsagnsordet i ledsætningen."@da .
+
+f:ledsaetning-i-skoen a f:OrderTask ; f:exercises f:ledsaetning ;
+  f:prompt "Byg sætningen. Der er ingen ledsætning i den."@da ;
+  f:order ( "I dag" "sover" "musen" "ikke" "i skoen." ) ;
+  f:hint "Det er en hovedsætning. Hvad står på plads 2?"@da ;
+  f:because "I dag sover musen ikke. I hovedsætningen står udsagnsordet før ikke."@da .
+
+f:ledsaetning-fem-linjer a f:NumberTask ; f:exercises f:ledsaetning ; f:figure "sub-five-lines" ;
+  f:prompt "Her er fem linjer. Katten ikke sover. Musen løber ikke. Vi ikke har set den. Uglen ikke fandt noget. De spiser ikke fisk. Stod der et bindeord forrest, er det fjernet. Hvor mange af linjerne er ledsætninger?"@da ;
+  f:answer 3 ;
+  f:hint "Se på, hvor ikke står. Er det foran eller efter det udsagnsord, der viser tiden?"@da ;
+  f:because "Katten ikke sover, vi ikke har set den, og uglen ikke fandt noget. Ikke står foran, så de mangler et bindeord."@da .
+
+f:ledsaetning-hunden-som a f:MarkWordsTask ; f:exercises f:ledsaetning ;
+  f:prompt "Tryk på alle ordene i ledsætningen."@da ;
+  f:text "Hunden, [som] [bor] [her], er meget gammel."@da ;
+  f:hint "Tag noget ud af midten, så resten stadig er en hel sætning."@da ;
+  f:because "Hunden er meget gammel. Som bor her fortæller, hvilken hund det er."@da .
+
+f:ledsaetning-hun-griner a f:MarkWordsTask ; f:exercises f:ledsaetning ;
+  f:prompt "Tag ledsætningen ud. Tryk på de ord, der er tilbage af hovedsætningen."@da ;
+  f:text "[Hun] [griner], selv om hun er meget træt."@da ;
+  f:hint "Hvilken del kan stå helt alene?"@da ;
+  f:because "Hun griner. Selv om hun er meget træt må læne sig op ad den."@da .
+
+f:ledsaetning-for-fordi-at a f:FillSentencesTask ; f:exercises f:ledsaetning ;
+  f:prompt "Se, hvor ikke står. Læg så det rigtige bindeord i hver sætning."@da ;
+  f:sentences (
+    [ f:text "Vi går hjem, _ det er ikke sjovt mere."@da ; f:word "for" ; f:figure "door-10" ]
+    [ f:text "Vi går hjem, _ det ikke er sjovt mere."@da ; f:word "fordi" ; f:figure "door-10" ]
+    [ f:text "Jeg ved, _ det ikke er sjovt mere."@da ; f:word "at" ; f:figure "picture-in-the-head" ]
+  ) ;
+  f:distractors ( "med" "under" ) ;
+  f:hint "To af ordene begynder en ledsætning. Det tredje begynder en hovedsætning."@da ;
+  f:because "Efter for står udsagnsordet før ikke, så det er en hovedsætning. Efter fordi og at står ikke først."@da .
+
+f:ledsaetning-skjult-at a f:MarkWordsTask ; f:exercises f:ledsaetning ;
+  f:prompt "Bindeordet at er sprunget over. Tryk på det ord, det skulle stå lige foran."@da ;
+  f:text "Jeg tror [katten] er sulten igen i dag."@da ;
+  f:hint "Hvad er det, jeg tror? Hvor begynder den del?"@da ;
+  f:because "Jeg tror, at katten er sulten igen i dag. Ledsætningen begynder med katten, når at er væk."@da .
+
+f:ledsaetning-kan-ikke-flyve a f:OrderTask ; f:exercises f:ledsaetning ;
+  f:prompt "Byg sætningen."@da ;
+  f:order ( "Pingvinen er en fugl," "som" "ikke" "kan" "flyve." ) ;
+  f:hint "Som begynder en ledsætning. Hvor står ikke i sådan en?"@da ;
+  f:because "Som ikke kan flyve. Ikke står foran kan, så det er en ledsætning."@da ;
+  f:sources (
+    [ f:claim "Pingviner er havfugle, der ikke kan flyve."@da ; f:title "pingviner, Lex" ; f:url <https://lex.dk/pingviner> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:ledsaetning-dukker a f:NumberTask ; f:exercises f:ledsaetning ;
+  f:prompt "Jeg tror, at du ved, at musen siger, at osten er væk. Hvor mange ledsætninger er der?"@da ;
+  f:answer 3 ;
+  f:hint "Find hvert at. Hvad begynder dér?"@da ;
+  f:because "Hvert at begynder en ny ledsætning inde i den forrige. Kun jeg tror er tilbage som begyndelsen på hovedsætningen."@da .
+
+f:ledsaetning-grundled a f:MarkWordsTask ; f:exercises f:ledsaetning ;
+  f:prompt "Tryk på alle ordene i ledsætningen. Den er grundled denne gang."@da ;
+  f:text "[At] [musen] [sover], er en god nyhed."@da ;
+  f:hint "Hvad er en god nyhed? Byt det ud med ordet det."@da ;
+  f:because "At musen sover, er en god nyhed. Det er en god nyhed. Hele ledsætningen har rollen som grundled."@da .

@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kilder:
 # Flyet, der løb tør for brændstof i 1983: https://en.wikipedia.org/wiki/Gimli_Glider
@@ -6,11 +7,15 @@
 # Vægt og balance i fly: https://www.faa.gov/regulations_policies/handbooks_manuals/aviation
 # Baners numre er retningen i grader delt med 10: https://en.wikipedia.org/wiki/Runway
 # Regnet: 270 delt med 10 er 27. 900 delt med 60 er 15
-# Vand synker til bunds i flyets tank: https://www.aopa.org/training-and-safety/students/presolo/skills/checking-fuel-samples
 
 f:droem-pilot a f:Dream ; f:label "Pilot"@da ; f:order 6 ; f:figure "dream-pilot" ;
   f:question "Hvordan lander man et fly, når man ikke kan se jorden?"@da ;
   f:text "En pilot flyver mennesker og ting sikkert frem. Det meste af arbejdet sker, før flyet letter: Hvor meget vejer vi? Hvor meget brændstof? Hvordan bliver vejret? I tåge kan man ikke stole på sine øjne eller sin mave. Så flyver man efter tallene på instrumenterne og lander alligevel."@da ;
+  f:sources (
+    [ f:claim "Lufthavnen Gardermoen har to parallelle baner."@da ; f:title "Gardermoen" ; f:url <https://lex.dk/Gardermoen> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Ligger to parallelle baner for tæt, kan kun én bruges ad gangen."@da ; f:title "Gatwick Airport" ; f:url <https://lex.dk/Gatwick_Airport> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Vand synker til bunds i flyets tank, og piloten tapper en prøve fra bunden før turen."@da ; f:title "Checking fuel samples" ; f:url <https://www.aopa.org/training-and-safety/students/presolo/skills/checking-fuel-samples> ]
+  ) ;
   f:parts (
     [ f:label "Før man letter"@da ; f:uses (
       [ f:concept f:si-enheder ; f:text "I 1983 løb et stort fly tør for brændstof midt i luften. Nogen havde regnet i pund, hvor de skulle bruge kilo. Der var under halvdelen af det, der skulle være. Piloten svævede flyet ned, og alle overlevede."@da ]
@@ -30,6 +35,7 @@ f:droem-pilot a f:Dream ; f:label "Pilot"@da ; f:order 6 ; f:figure "dream-pilot
     ) ]
     [ f:label "Finde ned"@da ; f:uses (
       [ f:concept f:maale-vinkler ; f:text "Landingsbanen hedder et tal. Bane 27 peger 270 grader rundt på kompasset, altså mod vest. Kender man tallet, ved man, hvilken vej man skal flyve, også i tåge."@da ]
+      [ f:concept f:linjer ; f:text "Store lufthavne har landingsbaner, der ligger ved siden af hinanden og peger samme vej. De er parallelle. Er der langt nok imellem dem, kan to fly lande samtidig uden at komme tættere på hinanden. Drejer det ene bare lidt ind mod det andet, krydser deres veje hinanden, og derfor holder nogen øje hele tiden."@da ]
       [ f:concept f:vind ; f:text "Man lander helst mod vinden. Så er farten hen over jorden mindre, og flyet kan stoppe på kortere bane. Kommer vinden fra siden, må flyet flyve lidt skråt som en krabbe."@da ]
       [ f:concept f:dag-og-nat ; f:text "Jorden drejer mod øst. Flyver man mod vest, følger man efter Solen, og dagen bliver lang. Flyver man mod øst, kommer natten hurtigt. Piloten skal vide, om der er mørkt, når man lander."@da ]
       [ f:concept f:lufttryk ; f:text "Højdemåleren måler ikke højde. Den måler luftens tryk og regner højden ud. Når vejret skifter, skifter trykket også. Derfor skal piloten stille måleren, før flyet lander."@da ]
