@@ -1,0 +1,218 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et script bygger hvert relæ ud fra tegningens data og regner ud, om begge ringe er hele. Det prøver alle 8 måder med tre relæer og går kæderne og knapperne igennem ét tryk ad gangen.
+# Tegningerne med pile viser kun, hvem der styrer hvem. Batterierne er udeladt dér.
+
+f:modul-kontakt-styrer-kontakt a f:Module ;
+  f:teaches f:kontakt-styrer-kontakt ;
+  f:question "Hvordan kan en maskine trykke på sin egen kontakt?"@da ;
+  f:steps (
+    [ f:figure "relay-finger" ;
+      f:text "Når du tænder en lampe, er det {a:din finger}, der lukker ringen. Men inde i en computer er der ingen fingre. Hvem trykker så på dens kontakter?"@da ]
+    [ f:figure "relay-coil" ;
+      f:text "Først skal vi bruge en magnet, man kan tænde og slukke. Vikl en ledning med plast om mange gange rundt om et jernsøm. Send strøm gennem ledningen. Så bliver {a:sømmet} til en magnet. Bryd ringen, og den slipper igen."@da ;
+      f:sources (
+        [ f:claim "En elektromagnet er en ledning viklet om jern, og den er kun magnetisk, når der løber strøm."@da ; f:title "Elektromagnet" ; f:url <https://lex.dk/elektromagnet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "relay-coil" ;
+      f:text "Ligner det en kortslutning? Ja, og med en kort ledning kan både ledning og batteri blive varme. I et rigtigt relæ er ledningen lang og tynd. Den er svær at komme igennem, så strømmen er lille. De mange vindinger gør magneten stærk nok alligevel."@da ;
+      f:sources (
+        [ f:claim "Ledningens modstand bliver til varme, og mange vindinger kan give samme magnet med mindre strøm."@da ; f:title "Electromagnet" ; f:url <https://en.wikipedia.org/wiki/Electromagnet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "relay-why" ;
+      f:text "Der er altid lidt magnetisme rundt om en ledning med strøm. Det er en af naturens grundregler, og ingen ved, hvorfor den er sådan. Én ledning er svag. Vikler man den mange gange, lægger alle omgangene kræfterne sammen. {a:Jernet} hjælper til, for det bliver selv til en magnet."@da ;
+      f:sources (
+        [ f:claim "Magnetfeltet bliver stærkere af flere vindinger og af en kerne af jern."@da ; f:title "Electromagnet" ; f:url <https://en.wikipedia.org/wiki/Electromagnet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "relay-parts" ;
+      f:text "Lad nu {a:magneten} trække i en arm af jern. Armen er selv en kontakt, og den sidder i {b:en anden ring}. Når der løber strøm i ring 1, trækker magneten armen ind. Så er ring 2 lukket, og pæren lyser. Tingen hedder et relæ."@da ;
+      f:sources (
+        [ f:claim "I et relæ trækker en elektromagnet i en arm, der lukker eller åbner en anden kreds."@da ; f:title "Relæ" ; f:url <https://lex.dk/rel%C3%A6> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "relay-off" ;
+      f:text "Hvad sker der, når du slipper knappen? Ring 1 er brudt, og magneten er bare et søm igen. En lille fjeder trækker armen væk. Så er ring 2 også brudt. Uden fjederen kunne armen blive hængende."@da ]
+    [ f:figure "relay-parts" ;
+      f:text "Se godt på de to ringe. De rører aldrig hinanden. Strømmen fra {a:ring 1} kommer aldrig over i {b:ring 2}. Det eneste, der går over, er et træk. Så ring 1 sender en besked, ikke strøm."@da ;
+      f:sources (
+        [ f:claim "I et relæ er armen elektrisk adskilt fra spolen, og kun en lille smule strøm i spolen kan styre meget mere."@da ; f:title "Galvanic isolation" ; f:url <https://en.wikipedia.org/wiki/Galvanic_isolation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "relay-strong" ;
+      f:text "Derfor kan noget {a:svagt} styre noget {b:stærkt}. En lille strøm er nok til at flytte armen. Armen kan lukke for en strøm, der er mange gange større. Sådan kan en lille knap starte en stor motor."@da ;
+      f:sources (
+        [ f:claim "Med et relæ kan en svag strøm styre en meget stærkere."@da ; f:title "Relæ" ; f:url <https://lex.dk/rel%C3%A6> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "relay-far" ;
+      f:text "Relæet blev brugt i telegrafen. Man sendte bip gennem lange ledninger. Men en lang ledning er svær at komme igennem, og lidt strøm siver væk undervejs. Så satte man et relæ ind, før bippet var for svagt. Den svage strøm flyttede armen, og {a:et nyt batteri} sendte en frisk strøm videre."@da ;
+      f:sources (
+        [ f:claim "Relæer blev brugt i telegrafen til at sende et svagt signal videre med ny styrke."@da ; f:title "Relay" ; f:url <https://en.wikipedia.org/wiki/Relay> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Lange telegrafledninger har stor modstand."@da ; f:title "Electrical telegraph" ; f:url <https://en.wikipedia.org/wiki/Electrical_telegraph> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "relay-not" ;
+      f:text "Man kan også bygge relæet omvendt. Så hviler armen på sin kontakt, når der ingen strøm er. {b:Pæren} lyser altså, når du ikke trykker. Trykker du, trækker magneten armen væk, og pæren går ud. Den slags relæ siger »ikke«."@da ;
+      f:sources (
+        [ f:claim "Et relæ kan have en kontakt, der er lukket i hvile og åbner, når der kommer strøm i spolen."@da ; f:title "Relay" ; f:url <https://en.wikipedia.org/wiki/Relay> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "relay-and-or" ;
+      f:text "Sæt to relæer efter hinanden. Så lyser pæren kun, når A og B er tændt. Sæt dem på hver sin vej. Så er det nok, at A eller B er tændt. Fra nu af tegner vi ikke batteriet og vejen tilbage, men de er der stadig."@da ]
+    [ f:figure "relay-chain" ;
+      f:text "Nu det vigtigste: Ring 2 kan være ring 1 for det næste relæ. Så styrer en kontakt en kontakt, der styrer en kontakt. Med »og«, »eller« og »ikke« i lange kæder kan man bygge enhver regel om ja og nej. Tal og billeder kan også skrives med ja og nej. Så det rækker langt."@da ;
+      f:sources (
+        [ f:claim "Porte kan sættes i kæder, og med dem kan man bygge alt, der kan beskrives med og, eller og ikke, helt op til en hel computer."@da ; f:title "Logic gate" ; f:url <https://en.wikipedia.org/wiki/Logic_gate> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "relay-hold" ;
+      f:text "Et relæ kan også huske. Nu forbinder vi de to ringe med vilje. {b:Armen} sender strøm tilbage til sin egen magnet. Tryk kort på start, og relæet holder sig selv tændt. Først når du trykker på stop, bliver ringen brudt."@da ;
+      f:sources (
+        [ f:claim "Et relæ kan huske, når dets egen udgang bliver ført tilbage som indgang."@da ; f:title "Relay" ; f:url <https://en.wikipedia.org/wiki/Relay> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "relay-buzz" ;
+      f:text "Hvad sker der, hvis et omvendt relæ slukker for sin egen magnet? Magneten trækker {b:armen} væk. Så er ringen brudt, og {a:magneten} slipper. Armen falder tilbage, og det hele begynder forfra. Sådan ringer en gammel dørklokke, mange gange i sekundet."@da ;
+      f:sources (
+        [ f:claim "I en elektrisk ringeklokke bryder armen strømmen til sin egen magnet og falder tilbage, igen og igen."@da ; f:title "Electric bell" ; f:url <https://en.wikipedia.org/wiki/Electric_bell> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "relay-computer" ;
+      f:text "I 1941 blev Konrad Zuse færdig med en computer af 2600 relæer. Den hed Z3. Den tog 5 til 10 små skridt i sekundet. En arm skal nemlig flytte sig hver gang, og det tager tid."@da ;
+      f:sources (
+        [ f:claim "Z3 var færdig i 1941, havde 2600 relæer og arbejdede 5 til 10 gange i sekundet."@da ; f:title "Z3 (computer)" ; f:url <https://en.wikipedia.org/wiki/Z3_(computer)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "relay-swap" ;
+      f:text "I 1947 kom der noget bedre: transistoren. Den er også en kontakt, der styrer en kontakt, men intet bevæger sig. Den er lavet af et stof, der kan skifte. Nogle gange slipper det strøm igennem, andre gange ikke."@da ;
+      f:sources (
+        [ f:claim "Transistoren blev opfundet i 1947."@da ; f:title "Transistor" ; f:url <https://lex.dk/transistor> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "relay-transistor" ;
+      f:text "Den slags, vi bruger mest i dag, er fra 1959. Giv {a:porten} et lille elektrisk skub. Så trækker den ladninger hen under sig. De laver en vej, hvor {b:strømmen} kan løbe. Uden skub er der ingen vej."@da ;
+      f:sources (
+        [ f:claim "Den type transistor, der bruges mest i dag, er opfundet i 1959."@da ; f:title "MOSFET" ; f:url <https://en.wikipedia.org/wiki/MOSFET> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Spænding på porten trækker elektroner til sig, og de laver en kanal, strømmen kan løbe igennem."@da ; f:title "MOSFET" ; f:url <https://en.wikipedia.org/wiki/MOSFET> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "relay-many" ;
+      f:text "Når intet skal flytte sig, kan man lave kontakten bitte lille. I 1958 satte man flere dele sammen på ét stykke materiale. Det blev til {a:chippen}. I dag kan der sidde mange milliarder transistorer på én chip. De kan tænde og slukke milliarder af gange i sekundet."@da ;
+      f:sources (
+        [ f:claim "Avancerede chips arbejder ved flere GHz, altså milliarder af gange i sekundet."@da ; f:title "Chip" ; f:url <https://lex.dk/chip> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Den første chip er fra 1958."@da ; f:title "Integrated circuit" ; f:url <https://en.wikipedia.org/wiki/Integrated_circuit> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "De største processorer har mange milliarder transistorer."@da ; f:title "Transistor count" ; f:url <https://en.wikipedia.org/wiki/Transistor_count> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "relay-domino" ;
+      f:text "Skal det være strøm? Nej. Man kan bygge »og« og »eller« af dominobrikker, der vælter hinanden. Folk har lagt tal sammen på den måde. Strømmen er bare hurtigere og stiller sig selv op igen."@da ;
+      f:sources (
+        [ f:claim "Man har bygget porte og maskiner, der lægger tal sammen, af dominobrikker."@da ; f:title "Domino computer" ; f:url <https://en.wikipedia.org/wiki/Domino_computer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "relay-chain" ;
+      f:text "Så er svaret: maskinen trykker på sine kontakter med strøm. Svaret fra den ene kontakt tænder eller slukker for den næste. Den første kan være en finger, en føler eller en kontakt, der slukker for sig selv."@da ]
+  ) ;
+  f:tasks (
+    f:kontakt-styrer-kontakt-hvem-lyser
+    f:kontakt-styrer-kontakt-hvad-sker-foerst
+    f:kontakt-styrer-kontakt-omvendte-relaeer
+    f:kontakt-styrer-kontakt-to-relaeer
+    f:kontakt-styrer-kontakt-tre-veje
+    f:kontakt-styrer-kontakt-syv-paa-raekke
+    f:kontakt-styrer-kontakt-telegrafens-master
+    f:kontakt-styrer-kontakt-start-og-stop
+    f:kontakt-styrer-kontakt-a-men-ikke-b
+    f:kontakt-styrer-kontakt-tre-i-kaede
+    f:kontakt-styrer-kontakt-fra-klik-til-chip
+  ) .
+
+f:kontakt-styrer-kontakt-hvem-lyser a f:SortTask ; f:exercises f:kontakt-styrer-kontakt ;
+  f:prompt "Armen er tegnet, som den hænger, før der kommer strøm i magneten. Hvilke pærer kommer til at lyse?"@da ;
+  f:groups (
+    [ f:label "Lyser"@da ; f:cards ( f:ks-foerst-1 ) ]
+    [ f:label "Lyser ikke"@da ; f:cards ( f:ks-foerst-2 f:ks-foerst-3 f:ks-foerst-4 ) ]
+  ) ;
+  f:hint "Gå først rundt i ring 1. Er den hel? Gå så rundt i ring 2."@da ;
+  f:because "Begge ringe skal være hele. Ét hul er nok til, at pæren er mørk, uanset hvilken ring hullet er i."@da .
+
+f:kontakt-styrer-kontakt-hvad-sker-foerst a f:OrderTask ; f:exercises f:kontakt-styrer-kontakt ;
+  f:prompt "Du trykker på knappen til et relæ. Læg det, der sker, i rækkefølge."@da ;
+  f:order ( "ring 1 bliver lukket"@da "sømmet bliver en magnet"@da "armen bliver trukket ind"@da "ring 2 bliver lukket"@da "pæren lyser"@da ) ;
+  f:hint "Hvad må være sket, før armen kan flytte sig?"@da ;
+  f:because "Hvert led er grunden til det næste. Det går så hurtigt, at det ser ud til at ske på én gang."@da .
+
+f:kontakt-styrer-kontakt-omvendte-relaeer a f:SortTask ; f:exercises f:kontakt-styrer-kontakt ;
+  f:prompt "Nogle af relæerne er omvendte. Armen er igen tegnet, som den er, før der kommer strøm i magneten. Hvilke pærer kommer til at lyse?"@da ;
+  f:groups (
+    [ f:label "Lyser"@da ; f:cards ( f:ks-hvile-2 f:ks-hvile-3 ) ]
+    [ f:label "Lyser ikke"@da ; f:cards ( f:ks-hvile-1 f:ks-hvile-4 f:ks-hvile-5 ) ]
+  ) ;
+  f:hint "Rører armen begge prikker fra starten? Kommer der så strøm i magneten, der ændrer det?"@da ;
+  f:because "Et omvendt relæ lyser, når ring 1 er åben. Men ring 2 skal stadig være hel alle andre steder."@da .
+
+f:kontakt-styrer-kontakt-to-relaeer a f:SortTask ; f:exercises f:kontakt-styrer-kontakt ;
+  f:prompt "A og B er kontakterne i to relæer. De er tegnet, som de er nu. Hvilke pærer lyser?"@da ;
+  f:groups (
+    [ f:label "Lyser"@da ; f:cards ( f:ks-par-2 f:ks-par-3 f:ks-par-5 ) ]
+    [ f:label "Lyser ikke"@da ; f:cards ( f:ks-par-1 f:ks-par-4 ) ]
+  ) ;
+  f:hint "Kan du komme rundt i ringen med fingeren uden at hoppe over et hul?"@da ;
+  f:because "Sidder de efter hinanden, skal begge være lukkede. Har de hver sin vej, er én nok."@da .
+
+f:kontakt-styrer-kontakt-tre-veje a f:NumberTask ; f:exercises f:kontakt-styrer-kontakt ;
+  f:figure "relay-task-side" ;
+  f:prompt "Tre relæer A, B og C sidder på hver sin vej. Hvert relæ kan være tændt eller slukket. Det giver 8 forskellige måder. På hvor mange af dem lyser pæren?"@da ;
+  f:answer 7 ;
+  f:hint "Det er nemmere at finde de måder, hvor den ikke lyser."@da ;
+  f:because "Pæren er kun mørk, når alle tre er slukket. Det er 1 måde. På de andre 7 er der mindst én vej."@da .
+
+f:kontakt-styrer-kontakt-syv-paa-raekke a f:NumberTask ; f:exercises f:kontakt-styrer-kontakt ;
+  f:figure "relay-task-chain" ;
+  f:prompt "Hvert relæ er omvendt. Er det tændt, slukker det for det næste. Er det slukket, tænder det for det næste. Relæ 1 er tændt. Hvor mange af de 7 er tændt i alt?"@da ;
+  f:answer 4 ;
+  f:hint "Skriv tændt eller slukket under hvert, fra venstre."@da ;
+  f:because "Det skifter hver gang. 1, 3, 5 og 7 er tændt. Det er 4."@da .
+
+f:kontakt-styrer-kontakt-telegrafens-master a f:NumberTask ; f:exercises f:kontakt-styrer-kontakt ;
+  f:figure "relay-task-poles" ;
+  f:prompt "Batteriet ved mast 1 kan sende et bip 3 master videre, altså til mast 4. Et relæ med nyt batteri kan også sende 3 master videre. Hvor mange relæer skal der mindst til, for at bippet når pæren ved mast 12?"@da ;
+  f:answer 3 ;
+  f:hint "Sæt det første relæ så langt væk som muligt. Hvor når det hen?"@da ;
+  f:because "Relæer ved mast 4, 7 og 10. Fra mast 10 kan bippet nå til 13, så det når pæren ved 12. Med 2 relæer når det kun til mast 10."@da .
+
+f:kontakt-styrer-kontakt-start-og-stop a f:NumberTask ; f:exercises f:kontakt-styrer-kontakt ;
+  f:figure "relay-hold" ;
+  f:prompt "Relæet holder sig selv tændt, til nogen trykker på stop. Det er slukket fra begyndelsen. Der bliver trykket: start, start, stop, start, stop, stop, start. Hvor mange gange går pæren fra slukket til tændt?"@da ;
+  f:answer 3 ;
+  f:hint "Hvad sker der, hvis man trykker på start, når den allerede lyser?"@da ;
+  f:because "Det andet tryk på start ændrer ingenting, for relæet er allerede tændt. Pæren tænder ved tryk 1, 4 og 7."@da .
+
+f:kontakt-styrer-kontakt-a-men-ikke-b a f:NumberTask ; f:exercises f:kontakt-styrer-kontakt ;
+  f:figure "relay-task-not" ;
+  f:prompt "Relæ A lukker, når du trykker på A. Relæ B er omvendt og åbner, når du trykker på B. De sidder efter hinanden. Du prøver fem ting: kun A, både A og B, kun B, ingen, kun A. Hvor mange af gangene lyser pæren?"@da ;
+  f:answer 2 ;
+  f:hint "Begge kontakter skal være lukkede. Hvornår er B lukket?"@da ;
+  f:because "Pæren lyser, når A er trykket, og B ikke er. Det sker første og sidste gang. Du har bygget reglen »A og ikke B«."@da .
+
+f:kontakt-styrer-kontakt-tre-i-kaede a f:NumberTask ; f:exercises f:kontakt-styrer-kontakt ;
+  f:figure "relay-task-time" ;
+  f:prompt "Når A er tændt, tænder den B. Når B er tændt, slukker den C. Ellers er C tændt. Når C er tændt, lyser pæren. A er tændt i sekund 1, 2 og 5. I hvor mange af de 8 sekunder lyser pæren?"@da ;
+  f:answer 5 ;
+  f:hint "Tag ét sekund ad gangen, og følg kæden hele vejen."@da ;
+  f:because "Når A er tændt, er pæren mørk. Det er den i 3 sekunder. I de andre 5 lyser den. Kæden siger »ikke A«."@da .
+
+f:kontakt-styrer-kontakt-fra-klik-til-chip a f:OrderTask ; f:exercises f:kontakt-styrer-kontakt ;
+  f:prompt "Læg opfindelserne i rækkefølge. Begynd med den ældste."@da ;
+  f:order ( "telegrafens relæer"@da "en computer af relæer"@da "den første transistor"@da "den første chip"@da ) ;
+  f:hint "Hvad skal være opfundet, før man kan bygge det næste af det?"@da ;
+  f:because "Telegrafen er fra 1800-tallet. Zuses computer er fra 1941, transistoren fra 1947 og chippen fra 1958. Siden er kontakten blevet mindre og mindre."@da ;
+  f:sources (
+    [ f:claim "Z3 var færdig i 1941."@da ; f:title "Z3 (computer)" ; f:url <https://en.wikipedia.org/wiki/Z3_(computer)> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Transistoren blev opfundet i 1947."@da ; f:title "Transistor" ; f:url <https://lex.dk/transistor> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Relæet blev brugt i telegrafen i 1800-tallet."@da ; f:title "Relay" ; f:url <https://en.wikipedia.org/wiki/Relay> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Den første chip er fra 1958."@da ; f:title "Integrated circuit" ; f:url <https://en.wikipedia.org/wiki/Integrated_circuit> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:ks-foerst-1 a f:Card ; f:label "relæ 1"@da ; f:figure "relay-c-first-1" ; f:source <https://lex.dk/rel%C3%A6> .
+f:ks-foerst-2 a f:Card ; f:label "relæ 2"@da ; f:figure "relay-c-first-2" ; f:source <https://lex.dk/rel%C3%A6> .
+f:ks-foerst-3 a f:Card ; f:label "relæ 3"@da ; f:figure "relay-c-first-3" ; f:source <https://lex.dk/rel%C3%A6> .
+f:ks-foerst-4 a f:Card ; f:label "relæ 4"@da ; f:figure "relay-c-first-4" ; f:source <https://lex.dk/rel%C3%A6> .
+f:ks-hvile-1 a f:Card ; f:label "relæ 1"@da ; f:figure "relay-c-rest-1" ; f:source <https://en.wikipedia.org/wiki/Relay> .
+f:ks-hvile-2 a f:Card ; f:label "relæ 2"@da ; f:figure "relay-c-rest-2" ; f:source <https://en.wikipedia.org/wiki/Relay> .
+f:ks-hvile-3 a f:Card ; f:label "relæ 3"@da ; f:figure "relay-c-rest-3" ; f:source <https://en.wikipedia.org/wiki/Relay> .
+f:ks-hvile-4 a f:Card ; f:label "relæ 4"@da ; f:figure "relay-c-rest-4" ; f:source <https://en.wikipedia.org/wiki/Relay> .
+f:ks-hvile-5 a f:Card ; f:label "relæ 5"@da ; f:figure "relay-c-rest-5" ; f:source <https://en.wikipedia.org/wiki/Relay> .
+f:ks-par-1 a f:Card ; f:label "tegning 1"@da ; f:figure "relay-c-pair-1" ; f:source <https://en.wikipedia.org/wiki/Logic_gate> .
+f:ks-par-2 a f:Card ; f:label "tegning 2"@da ; f:figure "relay-c-pair-2" ; f:source <https://en.wikipedia.org/wiki/Logic_gate> .
+f:ks-par-3 a f:Card ; f:label "tegning 3"@da ; f:figure "relay-c-pair-3" ; f:source <https://en.wikipedia.org/wiki/Logic_gate> .
+f:ks-par-4 a f:Card ; f:label "tegning 4"@da ; f:figure "relay-c-pair-4" ; f:source <https://en.wikipedia.org/wiki/Logic_gate> .
+f:ks-par-5 a f:Card ; f:label "tegning 5"@da ; f:figure "relay-c-pair-5" ; f:source <https://en.wikipedia.org/wiki/Logic_gate> .
