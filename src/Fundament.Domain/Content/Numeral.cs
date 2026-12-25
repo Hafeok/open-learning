@@ -86,6 +86,16 @@ public readonly struct Numeral : IEquatable<Numeral>
             : new(top, bottom, false);
     }
 
+    /// <summary>
+    /// How many whole steps there are from this number to another. It is counted without rounding: a sixth has no exact
+    /// decimal, so with <see cref="Value"/> the last step would be lost.
+    /// </summary>
+    public int StepsTo(Numeral to, Numeral step)
+    {
+        Int128 distance = ((Int128)to.numerator * Denominator) - ((Int128)numerator * to.Denominator);
+        return (int)(distance * step.Denominator / ((Int128)step.numerator * Denominator * to.Denominator));
+    }
+
     /// <summary>The number as the log keeps it. A fraction stays as it was written, and zeros that end the decimals fall away.</summary>
     public override string ToString() => IsFraction
         ? string.Create(CultureInfo.InvariantCulture, $"{numerator}/{denominator}")
