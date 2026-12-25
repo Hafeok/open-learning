@@ -1,12 +1,15 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Kilder:
-# Teksterne bygger på emnernes egne mål i curriculum/sprog.ttl. Bogstaver og lyde på dansk: https://lex.dk/alfabet
-# Vikingernes hjelme havde ikke horn: https://lex.dk/MYTE_Havde_vikingernes_hjelme_horn%3F
+# Teksterne bygger på emnernes egne mål i curriculum/sprog.ttl.
 
 f:droem-forfatter a f:Dream ; f:label "Forfatter"@da ; f:order 9 ; f:figure "dream-writer" ;
   f:question "Hvordan kan sorte tegn på papir få nogen til at græde?"@da ;
   f:text "En forfatter bygger mennesker, steder og hele verdener af ord. Læseren sidder et helt andet sted, måske om hundrede år, og ser det alligevel for sig. Det er ikke magi. Der er valgt hvert eneste ord, og mange er streget ud igen. En forfatter lytter til sprog, som en musiker lytter til toner."@da ;
+  f:sources (
+    [ f:claim "I et alfabet står tegnene for lyde."@da ; f:title "Alfabet" ; f:url <https://lex.dk/alfabet> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Vikingernes hjelme havde ikke horn."@da ; f:title "Myte: Havde vikingernes hjelme horn?" ; f:url <https://lex.dk/MYTE_Havde_vikingernes_hjelme_horn%3F> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
   f:parts (
     [ f:label "Ordene"@da ; f:uses (
       [ f:concept f:lyde-i-ord ; f:text "»Regnen risler ned ad ruden.« Kan du høre regnen? De ord er valgt for lydens skyld. En forfatter læser sine sætninger højt og lytter efter, om de lyder rigtigt."@da ]
@@ -24,6 +27,7 @@ f:droem-forfatter a f:Dream ; f:label "Forfatter"@da ; f:order 9 ; f:figure "dre
     [ f:label "Historien"@da ; f:uses (
       [ f:concept f:historiens-problem ; f:text "Et barn får en hund, og alt går godt. Det er ikke en historie endnu. Et barn får en hund, som tilhører en anden. Nu vil man vide, hvad der sker."@da ]
       [ f:concept f:fortaelling-opbygning ; f:text "Fortæller du hemmeligheden på side 1, er der ingen grund til at læse side 2. Forfatteren bestemmer, hvad læseren får at vide, og hvornår."@da ]
+      [ f:concept f:sandhed-og-loegn ; f:text "I en krimi lyver mindst én. Forfatteren skal vide præcist, hvem der siger noget sandt, og hvad der følger af det. En skarp læser regner efter og opdager det, hvis løgnen ikke passer."@da ]
       [ f:concept f:synsvinkel ; f:text "Er ulven ond? Spørg grisene. Spørg så ulven. Det er de samme ting, der sker, men det er ikke den samme historie."@da ]
       [ f:concept f:hvad-foeler-personen ; f:text "Skriv ikke, at hun er bange. Skriv, at hun tæller trinene til døren. Så opdager læseren det selv, og så gør det mere indtryk."@da ]
       [ f:concept f:skrive-en-historie ; f:text "Til sidst er der kun én måde at blive forfatter på: at skrive en historie færdig. Den må gerne være kort. Den næste bliver bedre."@da ]

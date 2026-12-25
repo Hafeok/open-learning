@@ -5,7 +5,7 @@
         {
             <span class="w @(index == spoken ? "is-spoken" : "")">@foreach (TextRun run in word)
             {
-                <span class="@run.Part">@run.Text</span>
+                <span class="@run.Part" lang="@run.Language">@run.Text</span>
             }</span>@(" ")
         }
     </p>
@@ -15,7 +15,7 @@
     private IReadOnlyList<IReadOnlyList<TextRun>> words = [];
     private int spoken = -1;
 
-    /// <summary>May mark parts with {a:...} and {b:...}.</summary>
+    /// <summary>May mark parts with {a:...} and {b:...}, and words in another language with {en:...}, {de:...} and {fr:...}.</summary>
     [Parameter, EditorRequired] public string Text { get; set; } = "";
     [Parameter] public string Style { get; set; } = "read-large";
 

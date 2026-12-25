@@ -1,0 +1,160 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hvert ord er prøvet imellem en og et navneord og efter er. Sætninger med ord, der kan læses på to måder, er
+# skrevet om. Talord som to og fire er holdt ude af sætninger, hvor man skal finde alle tillægsord. Ordene står i den danske Hunspell-ordbog (Ubuntu-pakken hunspell-da). De opfundne ord står der ikke.
+# Rækkefølgen størrelse, farve, stof er Claudes eget sprogskøn. Trinnet siger tit og ikke altid.
+
+f:modul-tillaegsord a f:Module ;
+  f:teaches f:tillaegsord ;
+  f:question "Kan en lille elefant være større end en stor mus?"@da ;
+  f:steps (
+    [ f:figure "adj-which" ;
+      f:text "Her er to biler. Siger du bilen, ved ingen, hvilken en du mener. Siger du den {b:lille} bil, er der ingen tvivl. Et ord, der fortæller, hvordan noget er, hedder et tillægsord. Det lægger noget til navneordet."@da ]
+    [ f:figure "adj-between" ;
+      f:text "Der er en prøve. Lav et hul mellem en og {a:bil}. Ord, der passer i hullet, er tillægsord: en {b:rød} bil, en {b:gammel} bil, en {b:hurtig} bil. En ofte bil går ikke."@da ]
+    [ f:figure "adj-how" ;
+      f:text "En {b:hurtig} {a:hest}. Hesten løber hurtigt. Det ligner det samme ord, men det arbejder to steder. Først fortæller det noget om hesten. Så fortæller det, hvordan den løber, og derfor får det et t. Her leder vi efter dem, der hører til et navneord."@da ;
+      f:sources (
+        [ f:claim "Et tillægsord kan få -t og fortælle, hvordan noget bliver gjort."@da ; f:title "Retskrivningsordbogen, § 36-37" ; f:url <https://ro.dsn.dk/?type=rulesearch&sektion=36-39> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "adj-after" ;
+      f:text "Tillægsordet kan også stå efter er. {a:Bilen} er {b:rød}. Det peger stadig på bilen. Forskellen er, at i den røde bil ved du det i forvejen. I bilen er rød får du det at vide."@da ]
+    [ f:figure "adj-agree" ;
+      f:text "Tillægsordet retter sig efter navneordet. En {b:rød} bil, et {b:rødt} hus, to {b:røde} biler. Farven er den samme. Hvorfor så gøre det? Det binder ordene sammen. Hører du rødt, ved du, at det handler om huset og ikke om bilen."@da ;
+      f:sources (
+        [ f:claim "Tillægsord bøjes efter navneordets køn og tal."@da ; f:title "bøjningsforhold i dansk, Lex" ; f:url <https://lex.dk/bøjningsforhold_i_dansk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "adj-the" ;
+      f:text "Den {b:røde} bil. Der er kun én, så hvorfor hedder det ikke rød? Det e hører sammen med ordet den. Begge siger, at du ved, hvilken bil det er. Med det går det på samme måde: det {b:røde} hus. Det er en gammel vane i sproget."@da ;
+      f:sources (
+        [ f:claim "Efter den og det får tillægsordet endelsen -e."@da ; f:title "bøjningsforhold i dansk, Lex" ; f:url <https://lex.dk/bøjningsforhold_i_dansk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "adj-degree" ;
+      f:text "Mange tillægsord kan vokse: {b:stor, større, størst} og {b:rød, rødere, rødest}. Med dem kan du sammenligne to ting. Kan du sige mere eller mindre om et ord, er det tit et tillægsord."@da ;
+      f:sources (
+        [ f:claim "Tillægsord kan gradbøjes, som sød, sødere og sødest."@da ; f:title "adjektiv, Lex" ; f:url <https://lex.dk/adjektiv> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "adj-relative" ;
+      f:text "Kan {a:en lille elefant} være større end {b:en stor mus}? Ja, meget. En nyfødt elefant vejer omkring 100 kilo. Der findes over 1000 slags mus, og selv de største vejer højst cirka 2 kilo. Lille betyder lille for en elefant. Ordet har ikke en fast størrelse. Det måler ud fra den ting, det hører til."@da ;
+      f:sources (
+        [ f:claim "En nyfødt elefant vejer omkring 100 kilo."@da ; f:title "elefanter, Lex" ; f:url <https://lex.dk/elefanter> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Der er næsten 1150 arter af mus, og de vejer fra 6 gram til 2 kilo."@da ; f:title "mus – dyr, Lex" ; f:url <https://lex.dk/mus_-_dyr> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "adj-absolute" ;
+      f:text "Nogle tillægsord er ikke sådan. En fugl er død, eller også er den ikke. Man siger ikke, at den ene er dødere end den anden. Siger nogen, at musen er meget levende, så mener de noget andet. Så er den livlig. Sproget tager gerne et ord uden skala og giver det en."@da ]
+    [ f:figure "adj-opinion" ;
+      f:text "En {a:rund, gul} ost. Det kan alle se efter. En {b:dejlig} ost. Det kan du ikke se på osten. Det siger noget om den, der taler. Læg mærke til det, når nogen vil sælge dig noget. Er ordet noget, man kan måle, eller er det noget, de synes?"@da ]
+    [ f:figure "adj-order" ;
+      f:text "En lille rød træbil lyder rigtigt. En rød lille træbil lyder skævt. Ingen har lært dig det. Størrelse kommer tit før farve. Stof kommer til sidst, og i træbil er det vokset sammen med navneordet. Måske står det tættest på, der hører mest fast til tingen. Det er kun et gæt. Prøv det på andre ord, og se, om det holder."@da ]
+    [ f:figure "adj-fake" ;
+      f:text "En stor {a:diamant} er en {a:diamant}. Men en {b:falsk} diamant er slet ikke en {a:diamant}. Den kan være af glas. Tillægsordet lægger ikke bare noget til. Det laver tingen om til noget andet."@da ]
+    [ f:figure "adj-former" ;
+      f:text "Der er flere af den slags. En {b:tidligere} konge er ikke konge mere. Et {b:opdigtet} dyr findes slet ikke. Læg mærke til dem, når du læser. Et lille ord kan tage hele tingen væk."@da ]
+    [ f:figure "adj-few" ;
+      f:text "Skal man bruge mange tillægsord, når man skriver? Næsten alle elefanter er store og grå. De ord fortæller ikke noget nyt. En elefant med huller i ørerne ser du for dig med det samme. Vælg det, der gør netop den her anderledes."@da ]
+  ) ;
+  f:tasks (
+    f:tillaegsord-gammel-bil
+    f:tillaegsord-himlen
+    f:tillaegsord-mus-med-oerer
+    f:tillaegsord-roed
+    f:tillaegsord-stejl-bakke
+    f:tillaegsord-mindst-til-stoerst
+    f:tillaegsord-vand
+    f:tillaegsord-mere-eller-mindre
+    f:tillaegsord-mening
+    f:tillaegsord-diamant
+    f:tillaegsord-sammenligne
+    f:tillaegsord-opfundet
+    f:tillaegsord-elefanten
+  ) .
+
+f:tillaegsord-gammel-bil a f:MarkWordsTask ; f:exercises f:tillaegsord ;
+  f:prompt "Tryk på tillægsordene. Der er to."@da ;
+  f:text "Den [gamle] bil har en [rusten] dør."@da ;
+  f:hint "Hvordan er bilen? Hvordan er døren?"@da ;
+  f:because "Gammel hører til bilen, og rusten hører til døren."@da .
+
+f:tillaegsord-himlen a f:MarkWordsTask ; f:exercises f:tillaegsord ;
+  f:prompt "Tryk på tillægsordene. Der er to, og de står ikke foran deres navneord."@da ;
+  f:text "Himlen er [blå], og græsset er [vådt]."@da ;
+  f:hint "Se efter ordet er. Hvad kommer bagefter?"@da ;
+  f:because "En blå himmel og et vådt græs. Passer ordet i hullet foran navneordet, er det et tillægsord."@da .
+
+f:tillaegsord-mus-med-oerer a f:MarkWordsTask ; f:exercises f:tillaegsord ;
+  f:prompt "Tryk på tillægsordene. Der er tre."@da ;
+  f:text "En [lille] mus med [lange] ører spiser en [gul] ost."@da ;
+  f:hint "Tag ét navneord ad gangen. Musen, ørerne og osten har hver sit."@da ;
+  f:because "Lille hører til musen, lange til ørerne og gul til osten."@da .
+
+f:tillaegsord-roed a f:FillSentencesTask ; f:exercises f:tillaegsord ;
+  f:prompt "Læg den rigtige form i hver sætning."@da ;
+  f:sentences (
+    [ f:text "Han bor i et _ hus."@da ; f:word "rødt" ; f:figure "word-house" ]
+    [ f:text "Hun har en _ bil."@da ; f:word "rød" ; f:figure "word-car" ]
+    [ f:text "Her er to _ sko."@da ; f:word "røde" ; f:figure "word-shoe" ]
+  ) ;
+  f:distractors ( "rødme" "rødder" ) ;
+  f:hint "Se på det lille ord foran: et, en eller to."@da ;
+  f:because "Et hus er rødt, en bil er rød, og to sko er røde. Farven er den samme, men formen følger navneordet."@da .
+
+f:tillaegsord-stejl-bakke a f:MarkWordsTask ; f:exercises f:tillaegsord ;
+  f:prompt "Tryk på de to tillægsord, der hører til et navneord."@da ;
+  f:text "En [træt] hest løber hurtigt ned ad den [stejle] bakke."@da ;
+  f:hint "Hurtigt fortæller, hvordan den løber. Du skal finde ord, der siger, hvordan en ting eller et dyr er."@da ;
+  f:because "En træt hest og en stejl bakke. Hurtigt hører til løber og ikke til et navneord."@da .
+
+f:tillaegsord-mindst-til-stoerst a f:OrderTask ; f:exercises f:tillaegsord ;
+  f:prompt "Læg dem i rækkefølge. Den, der vejer mindst, kommer først. Den lille elefant er lige født."@da ;
+  f:order ( "en stor myre" "en lille mus" "en stor kat" "en lille elefant" "en lille blåhval" ) ;
+  f:hint "Glem lille og stor et øjeblik. Hvilket dyr er det?"@da ;
+  f:because "En lille blåhval er meget tungere end en stor kat. Lille og stor måler kun ud fra dyret selv."@da ;
+  f:sources (
+    [ f:claim "En nyfødt elefant vejer omkring 100 kilo."@da ; f:title "elefanter, Lex" ; f:url <https://lex.dk/elefanter> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "En nyfødt blåhval vejer omkring 2,5 ton."@da ; f:title "blåhval, Lex" ; f:url <https://lex.dk/blåhval> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Katte vejer typisk 3 til 6 kilo."@da ; f:title "Kat, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Kat> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Mus vejer mindst omkring 6 gram."@da ; f:title "mus – dyr, Lex" ; f:url <https://lex.dk/mus_-_dyr> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:tillaegsord-vand a f:OrderTask ; f:exercises f:tillaegsord ;
+  f:prompt "Læg ordene i rækkefølge, som de passer på vand. Det koldeste kommer først."@da ;
+  f:order ( "iskoldt" "køligt" "lunkent" "varmt" "kogende" ) ;
+  f:hint "Lunkent vand kan du næsten ikke mærke på hånden."@da ;
+  f:because "Tillægsord kan ligge på en skala, ligesom tallene på et termometer. Ordene er bare ikke så præcise."@da .
+
+f:tillaegsord-mere-eller-mindre a f:NumberTask ; f:exercises f:tillaegsord ;
+  f:prompt "Seks tillægsord: høj, død, lang, gift, stærk, gravid. Hvor mange af dem kan man være mere af end en anden?"@da ;
+  f:answer 3 ;
+  f:hint "Prøv: En er højere end en anden. Kan en være mere gravid end en anden?"@da ;
+  f:because "Høj, lang og stærk kan man være mere eller mindre af. De tre andre er man, eller også er man det ikke."@da .
+
+f:tillaegsord-mening a f:MarkWordsTask ; f:exercises f:tillaegsord ;
+  f:prompt "Tryk på det tillægsord, der siger, hvad nogen synes om osten."@da ;
+  f:text "En rund, [dejlig], gul ost ligger på det runde bord."@da ;
+  f:hint "Hvad kan alle se på osten? Hvad kan man være uenige om?"@da ;
+  f:because "Dejlig er en mening. Rund og gul kan alle se efter."@da .
+
+f:tillaegsord-diamant a f:MarkWordsTask ; f:exercises f:tillaegsord ;
+  f:prompt "Ét af tillægsordene gør, at det slet ikke er en diamant. Tryk på det."@da ;
+  f:text "Den lille, [falske] diamant skinner i den gamle ring."@da ;
+  f:hint "En lille diamant er stadig en diamant. Hvad med de andre?"@da ;
+  f:because "En falsk diamant er noget, der ligner. Lille og gamle ændrer ikke, hvad tingen er."@da .
+
+f:tillaegsord-sammenligne a f:MarkWordsTask ; f:exercises f:tillaegsord ;
+  f:prompt "To af tillægsordene sammenligner. Tryk på dem."@da ;
+  f:text "Den [højeste] giraf er [højere] end det nye hus."@da ;
+  f:hint "Hvilke ord kan man ikke bruge, hvis der kun er én ting i hele verden?"@da ;
+  f:because "Højere sammenligner to, og højeste er den øverste af dem alle. Nye siger kun noget om huset."@da .
+
+f:tillaegsord-opfundet a f:MarkWordsTask ; f:exercises f:tillaegsord ;
+  f:prompt "Nogle af ordene findes ikke. Tryk på de to tillægsord."@da ;
+  f:text "En [snurfet] blonk hoppede op på en [glimpet] flonk."@da ;
+  f:hint "Find først navneordene: En hvad hoppede op på en hvad? Hvad står foran dem?"@da ;
+  f:because "Snurfet og glimpet står i hullet mellem en og navneordet. Pladsen viser, hvad de er."@da .
+
+f:tillaegsord-elefanten a f:MarkWordsTask ; f:exercises f:tillaegsord ;
+  f:prompt "Tryk kun på de tillægsord, der hører til elefanten."@da ;
+  f:text "En [lille], [grå] elefant leger med en rød bold."@da ;
+  f:hint "Hvilke navneord er der? Hvilke ord står foran hvert af dem?"@da ;
+  f:because "En lille, grå elefant. Rød hører til bolden. Tillægsord hører altid til et bestemt navneord."@da .
