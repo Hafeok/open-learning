@@ -286,6 +286,7 @@ flowchart TD
   N -->|Ja, ren regning| CT[CalculationTemplate]
   N -->|Nej| NT[NumberTask]
   Q -->|En plads på en skala| LT[LineTask]
+  Q -->|Et punkt med to tal, eller en graf| PT[PointTask]
   Q -->|Hvad der kommer først| OT[OrderTask]
   Q -->|Hvad der hører sammen| ST[SortTask]
   Q -->|At barnet kan læse| R{Kan ordet tegnes?}
@@ -306,6 +307,7 @@ flowchart TD
 |---|---|---|---|---|
 | `NumberTask` | Skriver et tal | `answer`, evt. `build`: byg det i klodser først, og `exact`: brøken skal skrives præcis sådan | Højst 9 cifre: et helt tal, `0.7` eller en brøk som tekst, `"3/4"`. Er ét svar i modulet under nul, med komma eller en brøk, får alle modulets talopgaver den tast | `12`, `0,7`, `3/4` |
 | `LineTask` | Sætter et tal på en tallinje | `answer`, `from`, `to`, `step` mellem stregerne, `marks`: tallene under linjen | 9 til 21 streger. Svaret har en streg, men står der ikke. Tallene kan skrives som i `NumberTask`, og er `step` en brøk, er stregerne brøker | `70`, `3/8` |
+| `PointTask` | Sætter 1 til 6 punkter i et koordinatsystem | `points`: punkterne som `"3 -2"`, først hen og så op. `across` og `up`: første tal, sidste tal og skridtet på hver akse. Evt. `acrossName` og `upName`: hvad akserne tæller, og `given`: punkter, der står der i forvejen | 6 til 13 linjer hver vej. Hvert punkt ligger i et kryds, og intet svar står der i forvejen. Flere end ét punkt: `prompt` siger hvor mange | `(-2; 30), (3; 0)` |
 | `OrderTask` | Lægger brikker i rækkefølge | `order`: den rigtige rækkefølge. App'en blander | 4 til 6 forskellige brikker | `8, 19, 80, 91` |
 | `SortTask` | Lægger billedkort i grupper | `groups` med `label` og `cards` | 2 eller 3 grupper, mindst 4 kort i alt | `Fugle: and, ugle; …` |
 | `MatchWordsTask` | Læser og lægger teksten ved en tegning | `pictures` med `word` og `figure`, `distractors` | Mindst 4 par og 1 for meget | `sol: sol, mus: hus, …` |

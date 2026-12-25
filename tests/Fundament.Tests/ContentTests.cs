@@ -16,7 +16,7 @@ public class ContentTests
 {
     private static readonly string[] TaskTypes =
     [
-        "TryTask", "BuildWordTask", "SplitWordTask", "NumberTask", "GridTask", "LineTask", "OrderTask", "GearTask", "MirrorTask",
+        "TryTask", "BuildWordTask", "SplitWordTask", "NumberTask", "GridTask", "LineTask", "PointTask", "OrderTask", "GearTask", "MirrorTask",
         "SortTask", "MatchWordsTask", "FillSentencesTask", "MarkWordsTask", "PunctuateTask", "EvidenceTask", "CalculationTemplate",
     ];
 
@@ -235,6 +235,10 @@ public class ContentTests
     [Fact]
     public void A_number_line_has_a_tick_for_the_answer_and_does_not_show_it() =>
         Assert.All(ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<LineTask>(), t => Assert.True(t.IsPossible, t.Id));
+
+    [Fact]
+    public void A_point_has_a_crossing_and_is_not_drawn_there_already() =>
+        Assert.All(ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<PointTask>(), t => Assert.True(t.IsPossible, t.Id));
 
     [Fact]
     public void Tiles_to_order_are_distinct_and_do_not_lie_in_order_already() =>
