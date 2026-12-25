@@ -1,0 +1,226 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit:
+# - Bakkerne på figurerne er regnet ud af en formel, og kurverne er trukket af et program. Højden i hvert punkt, antallet af øer og turens højder er læst af den samme formel i et særskilt script.
+# - Stigningen på ruten: 55 minus 20 er 35, og 60 minus 35 er 25. 35 plus 25 er 60.
+# - Den inderste kurve er 60, og den næste ville være 70. Et helt antal meter under 70 er højst 69.
+# - Mellem to mål: 100 skridt delt i 10 meter er 10 skridt for hver meter, og 4 gange 10 er 40.
+
+f:modul-hoejdekurver a f:Module ;
+  f:teaches f:hoejdekurver ;
+  f:question "Hvordan kan et fladt stykke papir vise et bjerg?"@da ;
+  f:steps (
+    [ f:figure "contour-lost" ;
+      f:text "{a:Fra siden} kan du se en bakke. {b:Lige oppefra} forsvinder højden, og bakken bliver til en flad plet. Et kort er set lige oppefra. Hvordan får man så bakken med?"@da ]
+    [ f:figure "contour-spots" ;
+      f:text "Man kan skrive {b:højden} mange steder, ligesom tal på tårne af klodser. Så er alt med. Men kan du se bakken? Det er svært. Der er for mange tal og ingen form."@da ]
+    [ f:figure "contour-water" ;
+      f:text "Tænk dig {a:en bakke} af ler i et kar. Hæld {b:vand} i, til det når et stykke op. Er vand højere ét sted, løber det ned, til det er fladt. Derfor er alle steder langs vandkanten lige høje. Tegn en streg dér, hæld mere i, og tegn igen."@da ]
+    [ f:figure "contour-one-line" ;
+      f:text "Her er én af stregerne. Fra siden er den {b:vandret}. Lige oppefra er den {b:en ring}. En streg gennem steder, der er lige høje, hedder en højdekurve."@da ;
+      f:sources (
+        [ f:claim "En højdekurve er en linje gennem steder, der ligger lige højt over havet."@da ; f:title "Højdekurver (Lex)" ; f:url <https://lex.dk/højdekurver> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "contour-two-views" ;
+      f:text "Nu er alle stregerne med. De er lige langt fra hinanden i højden. På kortet bliver de til ringe inden i hinanden. De stiplede linjer viser, hvor hver streg bliver af. Sådan ser en bakke ud på et kort."@da ]
+    [ f:figure "contour-numbers" ;
+      f:text "På kurverne står der {b:tal}. De siger, hvor mange meter højt der er. Går du fra 10 til 20 og videre til 30, går du opad. Følger du én kurve hele vejen, går du hverken op eller ned."@da ]
+    [ f:figure "contour-sea" ;
+      f:text "Højt over hvad? Over {b:havet}, som er nul. Havet går op og ned, både af bølger og fordi Månen trækker i vandet. Derfor har man målt i mange år og brugt midten. Så kan man sammenligne en bakke i Jylland med en på Sjælland."@da ;
+      f:sources (
+        [ f:claim "Nul er havets middelvandstand, som er et gennemsnit af målinger over 10 til 20 år."@da ; f:title "Dansk Normal Nul (Lex)" ; f:url <https://lex.dk/Dansk_Normal_Nul> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Tidevand skyldes, at Månen og Solen trækker i havet."@da ; f:title "Tidevand (Lex)" ; f:url <https://lex.dk/tidevand> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "contour-steep" ;
+      f:text "Kig på afstanden mellem kurverne. Fra ét tal til det næste stiger det lige meget over hele kortet. {b:Ligger de tæt}, stiger det på et kort stykke, så der er stejlt. {a:Ligger de langt fra hinanden}, er der næsten fladt. Sådan kan du se en hård tur, før du går den."@da ;
+      f:sources (
+        [ f:claim "Afstanden mellem højdekurverne viser, hvor stejlt der er."@da ; f:title "Højdekurver (Lex)" ; f:url <https://lex.dk/højdekurver> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "contour-top" ;
+      f:text "Den inderste ring er {a:50}. Toppen er over 50, for ringen ligger rundt om noget højere. Den er under 60, for ellers var der en ring mere. Kortet kan sætte {b:en prik med et tal} på toppen, så du ved det helt."@da ]
+    [ f:figure "contour-walk" ;
+      f:text "Følg {b:kurven 20} med fingeren. Du kommer altid tilbage til begyndelsen. En kurve kan ikke bare holde op, for vandkanten på en bakke har intet hul. På et rigtigt kort kan den løbe ud over papirets kant. Så lukker den sig på nabokortet."@da ]
+    [ f:figure "contour-cross" ;
+      f:text "Kan to kurver krydse hinanden? Så skulle ét sted være både {a:20} og {b:30} meter højt. Det går ikke. Den eneste undtagelse er en klippe, der hænger ud over sig selv. Dér er der to steder over hinanden."@da ]
+    [ f:figure "contour-cliff" ;
+      f:text "Er en klippe helt lodret, ligger kurverne lige over hinanden. Set oppefra bliver de til {b:én tyk streg}. Den kan være svær at læse. Derfor har mange kort et særligt tegn for en klippe."@da ]
+    [ f:figure "contour-hole" ;
+      f:text "En grusgrav giver også ringe. Hvordan ser du, om det er en bakke eller et hul? Læs tallene. Her bliver de mindre indad. Mange kort sætter også {b:små streger} på kurven, og de peger nedad."@da ]
+    [ f:figure "contour-valley" ;
+      f:text "Løber der {b:en å} ned ad en skråning, ligger den i en dal. Tit har vandet selv gravet den. For at finde den samme højde nede i dalen må du gå længere op ad åen. Derfor peger spidserne op ad bakke, mod de større tal."@da ]
+    [ f:figure "contour-ridge" ;
+      f:text "På {a:en ryg} er det omvendt. En ryg er en lang bakke, der stikker frem. Dér er der højere end ved siden af. Så du må gå længere ned for at finde den samme højde. Spidserne peger ned ad bakke, mod de mindre tal."@da ]
+    [ f:figure "contour-saddle" ;
+      f:text "Her er {a:to toppe}. Hver har sine egne ringe, og de yderste går rundt om dem begge. {b:Stedet imellem} hedder en saddel. Mod toppene stiger det, og til siderne falder det. Vil du over på den anden side, er sadlen det sted, hvor du skal mindst op."@da ]
+    [ f:figure "contour-slices" ;
+      f:text "Nu kan du bygge bjerget. Klip en plade pap for hver kurve, og læg dem oven på hinanden. Pladerne bliver til trin. Det rigtige bjerg har ingen trin. Mellem to kurver må du gætte på en jævn skråning."@da ]
+    [ f:figure "contour-between" ;
+      f:text "Er det gæt sikkert? Her er en {b:pukkel} mellem kurven 20 og kurven 30. Den når ikke op til 30, så den får ingen kurve. Kortet kan altså ikke vise den."@da ]
+    [ f:figure "contour-high-low" ;
+      f:text "Danmark er fladt. Det højeste naturlige sted, Møllehøj, er cirka {b:171 meter}. Danske kort kan have en kurve for hver to en halv meter. Brugte man det på Mount Everest, blev kortet helt fyldt med streger. Derfor står der på kortet, hvor stort springet er."@da ;
+      f:sources (
+        [ f:claim "Møllehøj er 170,86 meter og det højeste naturlige sted i Danmark."@da ; f:title "Møllehøj (Lex)" ; f:url <https://lex.dk/Møllehøj> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kort i 1:25.000 har en kurve for hver 2,5 meter."@da ; f:title "Højdekurve (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Højdekurve> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Mount Everest er 8848,86 meter højt."@da ; f:title "Mount Everest (Lex)" ; f:url <https://lex.dk/Mount_Everest> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "contour-bold" ;
+      f:text "Mange kurver er svære at tælle. Derfor har man aftalt, at hver femte tit er tyk. Er der 10 meter mellem to kurver, er der 50 mellem to {b:tykke}. Så tæller du de tykke først og de tynde bagefter."@da ;
+      f:sources (
+        [ f:claim "På danske kort er der en tynd linje for hver 5 meter og en tyk for hver 25."@da ; f:title "Højdekurve (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Højdekurve> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "contour-depth" ;
+      f:text "Under vand hedder de dybdekurver, og {b:tallene} siger, hvor dybt der er. En sømand kan ikke se bunden, og skibet går i stykker, hvis det rammer den. På land kan man bare kigge efter bakken. Her er springene ikke lige store, så læs tallene."@da ;
+      f:sources (
+        [ f:claim "Et søkort viser dybder med kurver, der går gennem steder med samme dybde."@da ; f:title "Søkort (Lex)" ; f:url <https://lex.dk/søkort> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "contour-laser" ;
+      f:text "Før gik folk ud og målte højden med kikkert og målestok, fra sted til sted. Nu sender et fly laserlys ned og måler, hvor længe det er om at komme tilbage. {b:Noget af lyset} rammer træerne. {a:Resten} kommer ned gennem huller mellem bladene og er længere om det. Så kan computeren fjerne skoven."@da ;
+      f:sources (
+        [ f:claim "Man måler højder med en kikkert, der sigter vandret, og en målestok, der står lodret."@da ; f:title "Nivellerinstrument (Lex)" ; f:url <https://lex.dk/nivellerinstrument> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Danmarks første digitale højdemodel kom i 2009 og blev målt med laser fra fly."@da ; f:title "Topografisk kort (Lex)" ; f:url <https://lex.dk/topografisk_kort> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En lidar måler afstand med den tid, laserlyset er undervejs."@da ; f:title "Lidar (Lex)" ; f:url <https://lex.dk/lidar> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "contour-points" ;
+      f:text "Hvordan bliver målingerne til kurver? Man måler højden mange steder. Er {a:ét sted 23 og det næste 33}, må {b:kurven 30} gå et sted imellem. Man gætter på en jævn skråning og finder stedet."@da ;
+      f:sources (
+        [ f:claim "Man måler højden i udvalgte steder og regner ud, hvor kurven går imellem dem."@da ; f:title "Højdekurver (Lex)" ; f:url <https://lex.dk/højdekurver> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "contour-rain" ;
+      f:text "Hvor løber regnen hen? {b:Lige på tværs af kurverne}, for det er den korteste vej ned til den næste kurve. Dér falder det mest for hvert skridt. Derfor kan man se på kortet, at vandet samler sig i dale og huller. Et hus dér kan få vand i kælderen."@da ]
+    [ f:figure "contour-weather" ;
+      f:text "Idéen virker for alt, der kan måles. På et vejrkort går linjerne gennem steder med {b:lige mange grader}. Andre går gennem steder, hvor luften trykker lige meget. Kan du læse højdekurver, kan du også læse dem."@da ;
+      f:sources (
+        [ f:claim "En isoterm går gennem steder med samme temperatur."@da ; f:title "Isoterm (Lex)" ; f:url <https://lex.dk/isoterm> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Isobarer på et vejrkort går gennem steder med samme lufttryk."@da ; f:title "Isobar (Lex)" ; f:url <https://lex.dk/isobar> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "contour-try" ;
+      f:text "Læg {a:en halv kartoffel} med snitfladen ned i en skål. Hæld en centimeter vand i, og rids en streg langs {b:vandkanten}. Bliv ved, til den er dækket. Kig så lige ned. Du har lavet et kort over et bjerg."@da ]
+  ) ;
+  f:tasks (
+    f:hoejdekurver-punkt-p
+    f:hoejdekurver-stejl-side
+    f:hoejdekurver-op-eller-ned
+    f:hoejdekurver-laveste-foerst
+    f:hoejdekurver-hvor-hoejt-op
+    f:hoejdekurver-grusgraven
+    f:hoejdekurver-dal-eller-ryg
+    f:hoejdekurver-springet
+    f:hoejdekurver-hoejeste-top
+    f:hoejdekurver-oeer
+    f:hoejdekurver-hele-turen
+    f:hoejdekurver-byg-bjerget
+    f:hoejdekurver-mellem-to-maal
+  ) .
+
+f:hoejdekurver-punkt-p a f:NumberTask ; f:exercises f:hoejdekurver ;
+  f:figure "contour-t-between" ;
+  f:prompt "Hver kurve er 10 meter højere end den uden om. Hvor mange meter højt ligger punktet P?"@da ;
+  f:answer 30 ;
+  f:hint "Begynd ved et tal, du kan se. Tæl én kurve ad gangen ind til P."@da ;
+  f:because "Fra 10 går du til 20 og så til 30. P ligger på den tredje kurve."@da .
+
+f:hoejdekurver-stejl-side a f:SortTask ; f:exercises f:hoejdekurver ;
+  f:prompt "Her er seks bakker på et kort. Er venstre eller højre side stejlest?"@da ;
+  f:groups (
+    [ f:label "Venstre side"@da ; f:cards ( f:kurve-l1 f:kurve-l2 ) ]
+    [ f:label "Højre side"@da ; f:cards ( f:kurve-r1 f:kurve-r2 ) ]
+    [ f:label "Lige stejle"@da ; f:cards ( f:kurve-e1 f:kurve-e2 ) ]
+  ) ;
+  f:hint "På hvilken side skal du gå det korteste stykke for at komme en kurve op?"@da ;
+  f:because "Hvor kurverne ligger tæt, stiger det lige så meget på et kortere stykke. Dér er der stejlest."@da .
+
+f:hoejdekurver-op-eller-ned a f:SortTask ; f:exercises f:hoejdekurver ;
+  f:prompt "Pilen er din vej. Går du op, ned eller ingen af delene?"@da ;
+  f:groups (
+    [ f:label "Op"@da ; f:cards ( f:kurve-op1 f:kurve-op2 ) ]
+    [ f:label "Ned"@da ; f:cards ( f:kurve-ned1 f:kurve-ned2 ) ]
+    [ f:label "Ingen af delene"@da ; f:cards ( f:kurve-lige ) ]
+  ) ;
+  f:hint "Læs tallene i den rækkefølge, pilen møder dem."@da ;
+  f:because "Bliver tallene større, går du op. På tur 3 følger pilen én kurve, og den er lige høj hele vejen."@da .
+
+f:hoejdekurver-laveste-foerst a f:OrderTask ; f:exercises f:hoejdekurver ;
+  f:figure "contour-t-order" ;
+  f:prompt "De tykke kurver er 50 meter. Der er 10 meter mellem hver kurve. Læg det laveste punkt først."@da ;
+  f:order ( "punkt B"@da "punkt D"@da "punkt C"@da "punkt A"@da ) ;
+  f:hint "Tæl fra den tykke kurve. Ligger punktet uden for den eller inden i den?"@da ;
+  f:because "B er tre kurver uden for den tykke, så den er 20. D er to kurver udenfor og er 30. C ligger på den tykke. A er en kurve indenfor og er 60."@da .
+
+f:hoejdekurver-hvor-hoejt-op a f:NumberTask ; f:exercises f:hoejdekurver ;
+  f:prompt "Hytten ligger på kurven 40. Toppen er mærket 170. Du går fra hytten til toppen, og det går opad hele vejen. Hvor mange meter kommer du op?"@da ;
+  f:answer 130 ;
+  f:hint "Du begynder ikke ved nul. Hvor langt er der fra 40 til 170?"@da ;
+  f:because "170 minus 40 er 130. Tallene på kortet er højden over havet, ikke hvor langt der er op."@da .
+
+f:hoejdekurver-grusgraven a f:NumberTask ; f:exercises f:hoejdekurver ;
+  f:figure "contour-t-hole" ;
+  f:prompt "S ligger på den yderste kurve i en grusgrav, og F ligger på den inderste. Hvor mange meter lavere ligger F end S?"@da ;
+  f:answer 30 ;
+  f:hint "Find den kurve, S ligger på, og den, F ligger på."@da ;
+  f:because "S ligger på 40 og F på 10. 40 minus 10 er 30. Tallene falder indad, så det er et hul og ikke en bakke."@da .
+
+f:hoejdekurver-dal-eller-ryg a f:SortTask ; f:exercises f:hoejdekurver ;
+  f:prompt "Kurverne har form som et V. Er det en dal eller en ryg?"@da ;
+  f:groups (
+    [ f:label "Dal"@da ; f:cards ( f:kurve-v1 f:kurve-v2 ) ]
+    [ f:label "Ryg"@da ; f:cards ( f:kurve-v3 f:kurve-v4 ) ]
+  ) ;
+  f:hint "Se på midten og siderne samtidig. Er midten højere eller lavere end kanten lige ud for?"@da ;
+  f:because "I en dal peger spidsen mod de større tal. På en ryg peger den mod de mindre."@da .
+
+f:hoejdekurver-springet a f:NumberTask ; f:exercises f:hoejdekurver ;
+  f:figure "contour-t-interval" ;
+  f:prompt "Den ene tykke kurve er 100 meter, og den næste er 150. Der er lige stort spring mellem alle kurver. Hvor mange meter er der fra en kurve til den næste?"@da ;
+  f:answer 10 ;
+  f:hint "Tæl springene og ikke kurverne. Prøv med 5: 105, 110, 115, 120, 125. Nåede du 150?"@da ;
+  f:because "Fire tynde kurver giver fem spring. 110, 120, 130, 140, 150. Hvert spring er 10."@da .
+
+f:hoejdekurver-hoejeste-top a f:NumberTask ; f:exercises f:hoejdekurver ;
+  f:figure "contour-t-top" ;
+  f:prompt "Der er 10 meter mellem kurverne. Den inderste er 60, og der er ingen flere. Hvor mange hele meter kan toppen højst være?"@da ;
+  f:answer 69 ;
+  f:hint "Hvad ville der være på kortet, hvis toppen nåede op til 70?"@da ;
+  f:because "Nåede toppen 70, ville der være en kurve mere. Så den er højst 69 hele meter, og den er over 60."@da .
+
+f:hoejdekurver-oeer a f:NumberTask ; f:exercises f:hoejdekurver ;
+  f:figure "contour-t-islands" ;
+  f:prompt "Tænk dig, at havet steg 40 meter. Så blev kurven 40 til den nye kyst. Der er 10 meter mellem kurverne. Hvor mange øer ville der være?"@da ;
+  f:answer 3 ;
+  f:hint "Tæl indad på hver bakke for sig. Hvilke bakker har en kurve, der er 40?"@da ;
+  f:because "Tre af bakkerne når op over 40. Den fjerde har kun kurver til 30 og er under vand."@da .
+
+f:hoejdekurver-hele-turen a f:NumberTask ; f:exercises f:hoejdekurver ;
+  f:figure "contour-t-climb" ;
+  f:prompt "Ruten går fra A over toppen på 55 meter, ned til 35 meter og op til B. A ligger på kurven 20 og B på kurven 60. Hvor mange meter går du opad i alt?"@da ;
+  f:answer 60 ;
+  f:hint "Du går opad to gange. Regn hver gang for sig, og læg dem sammen."@da ;
+  f:because "Fra 20 til 55 er der 35 meter op. Fra 35 til 60 er der 25 meter op. Det er 60 i alt, selv om B kun ligger 40 meter højere end A."@da .
+
+f:hoejdekurver-byg-bjerget a f:OrderTask ; f:exercises f:hoejdekurver ;
+  f:prompt "Du vil bygge en bakke af pap ud fra et kort. Læg det i rækkefølge."@da ;
+  f:order ( "læs springet på kortet"@da "vælg tykt nok pap"@da "klip en plade for hver kurve"@da "læg den største nederst"@da "læg den mindste øverst"@da ) ;
+  f:hint "Hvad skal du vide, før du kan vælge pap? Og hvilken plade skal bære de andre?"@da ;
+  f:because "Springet mellem to kurver bestemmer, hvor tyk en plade skal være. Den laveste kurve går længst ud, så dens plade er størst og ligger nederst."@da .
+
+f:hoejdekurver-mellem-to-maal a f:NumberTask ; f:exercises f:hoejdekurver ;
+  f:prompt "Du tegner selv et kort. Ved en sten har du målt 26 meter. 100 skridt væk, ved et træ, har du målt 36 meter. Det stiger lige meget for hvert skridt. Hvor mange skridt fra stenen skal kurven 30 gå?"@da ;
+  f:answer 40 ;
+  f:hint "Hvor mange skridt skal du gå for at komme 1 meter op? Hvor mange meter mangler stenen i at være 30?"@da ;
+  f:because "Der er 10 meter op på 100 skridt, altså 10 skridt for hver meter. Fra 26 til 30 er der 4 meter, så det er 40 skridt."@da .
+
+f:kurve-l1 a f:Card ; f:label "bakke 2"@da ; f:figure "contour-c-l1" ; f:source <https://lex.dk/højdekurver> .
+f:kurve-l2 a f:Card ; f:label "bakke 5"@da ; f:figure "contour-c-l2" ; f:source <https://lex.dk/højdekurver> .
+f:kurve-r1 a f:Card ; f:label "bakke 1"@da ; f:figure "contour-c-r1" ; f:source <https://lex.dk/højdekurver> .
+f:kurve-r2 a f:Card ; f:label "bakke 6"@da ; f:figure "contour-c-r2" ; f:source <https://lex.dk/højdekurver> .
+f:kurve-e1 a f:Card ; f:label "bakke 3"@da ; f:figure "contour-c-e1" ; f:source <https://lex.dk/højdekurver> .
+f:kurve-e2 a f:Card ; f:label "bakke 4"@da ; f:figure "contour-c-e2" ; f:source <https://lex.dk/højdekurver> .
+f:kurve-op1 a f:Card ; f:label "tur 4"@da ; f:figure "contour-c-up1" ; f:source <https://lex.dk/højdekurver> .
+f:kurve-op2 a f:Card ; f:label "tur 1"@da ; f:figure "contour-c-up2" ; f:source <https://lex.dk/højdekurver> .
+f:kurve-ned1 a f:Card ; f:label "tur 5"@da ; f:figure "contour-c-down1" ; f:source <https://lex.dk/højdekurver> .
+f:kurve-ned2 a f:Card ; f:label "tur 2"@da ; f:figure "contour-c-down2" ; f:source <https://lex.dk/højdekurver> .
+f:kurve-lige a f:Card ; f:label "tur 3"@da ; f:figure "contour-c-flat1" ; f:source <https://lex.dk/højdekurver> .
+f:kurve-v1 a f:Card ; f:label "kort 3"@da ; f:figure "contour-c-v1" ; f:source <https://lex.dk/højdekurver> .
+f:kurve-v2 a f:Card ; f:label "kort 2"@da ; f:figure "contour-c-v2" ; f:source <https://lex.dk/højdekurver> .
+f:kurve-v3 a f:Card ; f:label "kort 1"@da ; f:figure "contour-c-v3" ; f:source <https://lex.dk/højdekurver> .
+f:kurve-v4 a f:Card ; f:label "kort 4"@da ; f:figure "contour-c-v4" ; f:source <https://lex.dk/højdekurver> .
