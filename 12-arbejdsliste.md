@@ -6,15 +6,15 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 
 | | Emner |
 |---|---|
-| På kortet | 1208 |
-| Har et modul | 179 |
-| Mangler til 1.0 | 175 |
+| På kortet | 1209 |
+| Har et modul | 199 |
+| Mangler til 1.0 | 156 |
 | Venter til efter 1.0 | 854 |
 
 ```mermaid
 flowchart LR
   A["Bølge 1: alle krav er bygget<br/>32 emner"]
-  B["Bølge 2: står på bølge 1<br/>107 emner"]
+  B["Bølge 2: står på bølge 1<br/>88 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
   V(("1.0"))
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 118 |
-| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 83 |
-| Mindst én af dem | | 175 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 101 |
+| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 76 |
+| Mindst én af dem | | 156 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -40,15 +40,15 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 | Mål | Emner på vejen | Mangler |
 |---|---|---|
 | Opfinder | 82 | 0 |
-| Brandmand | 71 | 8 |
-| Astronaut | 85 | 9 |
-| Spiludvikler | 79 | 12 |
-| Racerkører | 70 | 14 |
-| Dyrlæge | 69 | 18 |
+| Racerkører | 70 | 4 |
+| Brandmand | 88 | 8 |
+| Astronaut | 87 | 9 |
+| Spiludvikler | 81 | 11 |
+| Dyrlæge | 69 | 15 |
+| Skiskytte | 48 | 15 |
 | Pilot | 79 | 18 |
-| Skiskytte | 48 | 20 |
 | Jægersoldat | 69 | 21 |
-| Forfatter | 56 | 30 |
+| Forfatter | 57 | 30 |
 
 ## Platformen først
 
@@ -83,12 +83,12 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 | Pakke | Emner | Står på |
 |---|---|---|
-| **B1 Grafer og acceleration** (7) | Koordinatsystemet, Grafer, Grafer over bevægelse, Funktioner, Ligefrem proportionalitet, Lineære funktioner, Acceleration | A3, A4 |
+| **B1 Grafer og acceleration** (0) | ~~Koordinatsystemet~~, ~~Grafer~~, ~~Grafer over bevægelse~~, ~~Funktioner~~, ~~Ligefrem proportionalitet~~, ~~Lineære funktioner~~, ~~Acceleration~~ | A3, A4 |
 | **B2 Måle, målestok og sandsynlighed** (6) | Måle vinkler, Udfald og sandsynlighed, Omregne enheder, Sammensat sandsynlighed, Målestoksforhold, Afstande på kort | A1, A2, A3, A13 |
 | **B3 Tryk, vejr og differentiale** (8) | Vejret i dag, Måle vejret, Tryk, Hvorfor det blæser, Snekke, kegle og tandstang, Differentialet, Hydraulik, Lufttryk og fronter | A1, A3, A5, A6 |
 | **B4 Kemiens sprog og batterier** (10) | Grundstoffer, Det periodiske system, Ioner, Kemiens alfabet, Salte, Reaktionsskemaer, Forbrænding, Rust og redox, Batteri, Elektrolyse | A4, A6, A7 |
 | **B5 Celler og gener** (8) | Se det meget små, Cellen, Celledeling, DNA, Immunforsvaret, Gener, Kønsceller, Mutationer | A8, A9 |
-| **B6 Sanser, følelser og hukommelse** (12) | Følelsernes navne, Hvad ved de andre? °, Følelser i kroppen, Hvor meget kan jeg huske?, Sanserne, De fem smage °, Hvordan øver man bedst?, Når følelsen er for stor, Synsbedrag, Opmærksomhed, Sanser, vi ikke har, Hvorfor gør dyr sådan? | A8, A9 |
+| **B6 Sanser, følelser og hukommelse** (0) | ~~Følelsernes navne~~, ~~Hvad ved de andre?~~, ~~Følelser i kroppen~~, ~~Hvor meget kan jeg huske?~~, ~~Sanserne~~, ~~De fem smage~~, ~~Hvordan øver man bedst?~~, ~~Når følelsen er for stor~~, ~~Synsbedrag~~, ~~Opmærksomhed~~, ~~Sanser, vi ikke har~~, ~~Hvorfor gør dyr sådan?~~ | A8, A9 |
 | **B7 Løkker, koder, køkken og værksted** (9) | Sikkert værksted °, Skære sikkert °, Stærkt papir °, Følge en opskrift °, Mærke materialer °, Flette og knytte °, Hemmelige koder, Gentagelser, Variable i kode | A4, A7, A10 |
 | **B8 Forstå en historie** (14) | Lytte efter, Sige hvorfor, Genfortælle, Påstand og belæg, Hvad føler personen?, Regne ud, hvad der ikke bliver sagt, Virkelig eller opdigtet °, Hvad vil personen?, Historiens problem, Læse med forståelse, Historiens form, Hvem fortæller?, Læse mellem linjerne, Synsvinkel | A11, A12 |
 | **B9 Bolde, balance og vand** (12) | Balancere, Flyde eller synke, Kaste og gribe, Løbe, hoppe og lande, Rulle, klatre og hænge °, Tryg i vand, Drible, Sparke og ramme, Svømme, Aflevere i fart, Finde det frie rum, Taktik | A3 |
@@ -111,20 +111,20 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Fag | På kortet | Har modul | Mangler til 1.0 | Venter |
 |---|---|---|---|---|
 | Billedkunst | 31 | 0 | 5 | 26 |
-| Biologi | 92 | 20 | 14 | 58 |
+| Biologi | 92 | 23 | 11 | 58 |
 | Dansk | 120 | 19 | 37 | 64 |
 | Engelsk | 47 | 0 | 11 | 36 |
 | Filosofi | 36 | 0 | 5 | 31 |
 | Fransk | 30 | 0 | 3 | 27 |
-| Fysik | 130 | 41 | 8 | 81 |
+| Fysik | 130 | 43 | 6 | 81 |
 | Geografi | 73 | 1 | 11 | 61 |
 | Historie | 73 | 0 | 4 | 69 |
-| Hjernen og sindet | 27 | 0 | 8 | 19 |
+| Hjernen og sindet | 27 | 8 | 0 | 19 |
 | Håndværk og design | 30 | 0 | 4 | 26 |
 | Idræt | 35 | 1 | 12 | 22 |
 | Kemi | 58 | 15 | 10 | 33 |
-| Madkundskab | 29 | 1 | 3 | 25 |
-| Matematik | 183 | 71 | 18 | 94 |
+| Madkundskab | 29 | 2 | 2 | 25 |
+| Matematik | 184 | 77 | 13 | 94 |
 | Musik | 35 | 0 | 5 | 30 |
 | Religion | 33 | 0 | 5 | 28 |
 | Samfund | 52 | 0 | 6 | 46 |
@@ -141,9 +141,8 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Biologi
 
-- *Se og sortere:* **Sanserne**
-- *Organismer:* Madens vej gennem kroppen, Søvn og hvile, Hvad planter har brug for, Hvilken art er det?, **Sanser, vi ikke har**, Svampe, orme og andre oprydere, Læse spor
-- *Samspil:* **Se det meget små**, Have det godt, Fossiler, Grænser og samtykke, Livsbetingelser, Nerver og hjerne, Fødenet, Hvad kroppen bruger mad til, Arter, der hjælper hinanden, Dinosaurer, **Hvorfor gør dyr sådan?**, Livet i dybhavet, Livets familie, Pubertet, Undersøge et stykke natur, Økosystemer, Superorganismer
+- *Organismer:* Madens vej gennem kroppen, Søvn og hvile, Hvad planter har brug for, Hvilken art er det?, Svampe, orme og andre oprydere, Læse spor
+- *Samspil:* **Se det meget små**, Have det godt, Fossiler, Grænser og samtykke, Livsbetingelser, Nerver og hjerne, Fødenet, Hvad kroppen bruger mad til, Arter, der hjælper hinanden, Dinosaurer, Livet i dybhavet, Livets familie, Pubertet, Undersøge et stykke natur, Økosystemer, Superorganismer
 - *Celler og stofskifte:* **Cellen**, Øret, Hjernens dele, Nikotin, alkohol og hjernen, Plante-, dyre- og bakterieceller, Fra celle til krop, Fra ulv til hund, Fra æg til barn, Hormoner, **Immunforsvaret**, Tekniske idéer fra naturen, Biodiversitet, Fotosyntese, Hvorfor har påfuglen en hale?, Prævention og sygdomme, Respiration, Øjet, Gæring
 - *Arv og udvikling:* **Celledeling**, Livets historie, **DNA**, Bestande, der vokser og falder, De store udryddelser, **Gener**, Kroppen i balance, Nye arter, Vacciner, Energi gennem naturen, **Kønsceller**, Landbrug og natur, **Mutationer**, Stoffer går i ring, **Krydsningsskemaer**, Livsstil og levevilkår, Når sygdom breder sig
 - *Liv i forandring:* Hvordan begyndte livet?, Læse et helt genom, Menneskets udvikling, Fra gen til protein, Når arter forsvinder, Hvem bestemmer over naturen?, Kræft, Ændre gener, **Evolution med gener**, Levende fabrikker, Må vi?, **Resistente bakterier**
@@ -188,8 +187,8 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 - *Opdage:* **Flyde eller synke**, **Lyd er noget, der ryster**
 - *Måle og forudsige:* Gæt med en grund, Høje og dybe toner, Hjul og aksel, Skråplan, Hvorfor falder snurretoppen ikke?, Lys og spejle, Månens former, Trisse og talje, Gynger og penduler
 - *Sammenhænge:* Farver i lyset, Modeller af virkeligheden, Et fair forsøg, Knaster og krumtap, Magnetfelter, Energikæder, Formørkelser, Hvorfor vi har årstider, Varme får ting til at fylde mere, Energikilder, Massefylde, **Snekke, kegle og tandstang**, Broer, der holder, Kæde, rem og cykelgear, Urværket
-- *Love:* Bølger, Arbejde, Fra Jorden i midten til Solen i midten, Konkludere ud fra data, **Tryk**, Dampmaskinen, Elektromagnet, Energi forsvinder ikke, Hvor præcist måler vi?, Linser og brydning, Lydens fart, Resonans, Tidevand, **Differentialet**, Enheder bygget af enheder, **Grafer over bevægelse**, Hvorfor skibe flyder, **Hydraulik**, Maskinernes gyldne regel, Sol, vind og vand, Effekt
-- *Det usynlige:* Bølger, der lægger sammen, Usynligt lys, Jordens magnetfelt og nordlys, Galakser og lysår, Isotoper, Kaos, Motoren i en bil, Elmotor, Hvorfor går tiden kun én vej?, Induktion, Radioaktivitet, Beliggenheds- og bevægelsesenergi, Fra energikilde til stikkontakt, Hvor meget varme skal der til?, Vekselstrøm, Ohms lov, **Acceleration**, Bølgeligningen, Elektroniske komponenter, Nyttevirkning, Watt og kilowatt-timer, Newtons love
+- *Love:* Bølger, Arbejde, Fra Jorden i midten til Solen i midten, Konkludere ud fra data, **Tryk**, Dampmaskinen, Elektromagnet, Energi forsvinder ikke, Hvor præcist måler vi?, Linser og brydning, Lydens fart, Resonans, Tidevand, **Differentialet**, Enheder bygget af enheder, Hvorfor skibe flyder, **Hydraulik**, Maskinernes gyldne regel, Sol, vind og vand, Effekt
+- *Det usynlige:* Bølger, der lægger sammen, Usynligt lys, Jordens magnetfelt og nordlys, Galakser og lysår, Isotoper, Kaos, Motoren i en bil, Elmotor, Hvorfor går tiden kun én vej?, Induktion, Radioaktivitet, Beliggenheds- og bevægelsesenergi, Fra energikilde til stikkontakt, Hvor meget varme skal der til?, Vekselstrøm, Ohms lov, Bølgeligningen, Elektroniske komponenter, Nyttevirkning, Watt og kilowatt-timer, Newtons love
 - *Store systemer:* Bølge og partikel på én gang, Liv andre steder?, Superledere, Mindre end atomet, Raketter og sammenstød, Big Bang, Kernesammensmeltning, Satellitter og rumfart, Sorte huller, Stjerners liv, Tiden går ikke lige hurtigt, Tyngdekraft som krumt rum, Halveringstid, Kernespaltning, Stråling, der skader og helbreder, Kernekraft, Transformator, Trådløs kommunikation, Gemme energi, Danmarks energiforsyning
 
 ### Geografi
@@ -212,8 +211,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Hjernen og sindet
 
-- *Mærke efter:* **Følelsernes navne**, **Hvad ved de andre?**, **Følelser i kroppen**, **Hvor meget kan jeg huske?**, **Synsbedrag**
-- *Tricks og vaner:* Huskepaladset, **Hvordan øver man bedst?**, Løse en uenighed, **Når følelsen er for stor**, **Opmærksomhed**, Vaner
+- *Tricks og vaner:* Huskepaladset, Løse en uenighed, Vaner
 - *Sådan virker sindet:* Hvorfor drømmer vi?, Frygt og mod, Kort og lang hukommelse, Når alle andre gør det, Når det skal være perfekt, Test dig selv, Hjernens genveje, Hvad vil det sige at være klog?
 - *Undersøge sindet:* Hvorfor adlyder mennesker?, Hvorfor gider jeg?, Et forsøg med mennesker, Født sådan eller blevet sådan?, Hjernen ændrer sig, Hvad er bevidsthed?, Vi ser det, vi tror på, Reklamens tricks
 
@@ -243,7 +241,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Madkundskab
 
-- *I køkkenet:* **Skære sikkert**, **Følge en opskrift**, **De fem smage**
+- *I køkkenet:* **Skære sikkert**, **Følge en opskrift**
 - *Grundteknikker:* Fra jord til bord, Måle og veje i køkkenet, Smage til, Bage, Koge
 - *Teknik og forståelse:* Mad til fest, Næsen smager med, Hvad får dejen til at hæve?, Hvorfor bliver mad dårlig?, Kostrådene, Opskrift til mange, Jævne, Stege og brune
 - *Undersøge:* Verdens køkkener, Brug resterne, Mad og klima, Få olie og vand til at blive venner, Læse en vare, Hvorfor smager skorpen bedst?, Mad, der lever, Når ægget stivner
@@ -252,9 +250,9 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 ### Matematik
 
 - *Regnearter:* Broerne i Königsberg, Cirklen, Omkreds, Fire farver er nok, Foldning, Gemte klodser, **Plus og minus med store tal**, Tal på andre måder, Afrunding og overslag, Egen undersøgelse, **Gange og dele store tal**, Gennemsnit, Kaninernes tal, Magiske kvadrater, Median, typetal og variationsbredde, **Måle vinkler**, Og, eller, ikke, Trekanttal og kvadrattal, Flytninger, Polygoner, Mønstre, der dækker gulvet, Polyedre og cylindre
-- *Talområder og forhold:* Den korteste vej, **Brøker**, **Koordinatsystemet**, Linjer i cirkler, Papiret med kun én side, Pascals trekant, Spil med to vindere, **Decimaltal**, Der må være to ens, **Forlænge og forkorte**, Kvadratrod, Kvartiler og boksplot, Primtal og faktorer, **Udfald og sandsynlighed**, Vinkler ved linjer, Areal af trekanter og firkanter, **Gange og dele med brøker**, Kongruens, Linjer i trekanter, Plus og minus med brøker, **Procent**, **Regne med decimaltal**, Tricks med delelighed, Vinkelsum, Brøk, decimaltal og procent, De fem perfekte legemer, Hjørner, kanter og flader, Hyppighed og frekvens, **Omregne enheder**, Penge og budget, Pi og cirklens omkreds, Procentvis ændring, Præcise konstruktioner, Tegne rum på papir, Cirkeldiagram, Grupperede data, **Målestoksforhold**, Rente, Sammensatte enheder, Simulere chance, Stikprøver, Sumkurver, Teori mod forsøg
-- *Algebra og formler:* **Grafer**, Gange ind i parenteser, Potensregler, Uligheder, Læg 1 til 100 sammen, Meget store og små tal, Sætte uden for parentes, Cirklens areal, Overfladeareal, Rumfang af prismer og cylindre, Rumfang af kegler, pyramider og kugler
-- *Sammenhænge:* Det gyldne snit, Fraktaler, **Funktioner**, Ligedannethed, Pythagoras, Afstand mellem punkter, Irrationelle og reelle tal, **Ligefrem proportionalitet**, **Lineære funktioner**, Omvendt proportionalitet, Længde-, areal- og rumfangsforhold, Sammenhæng mellem datasæt, To ligninger med to ubekendte, Kritisk blik på statistik
+- *Talområder og forhold:* Den korteste vej, **Brøker**, Linjer i cirkler, Papiret med kun én side, Pascals trekant, Spil med to vindere, **Decimaltal**, Der må være to ens, **Forlænge og forkorte**, Kvadratrod, Kvartiler og boksplot, Primtal og faktorer, **Udfald og sandsynlighed**, Vinkler ved linjer, Areal af trekanter og firkanter, **Gange og dele med brøker**, Kongruens, Linjer i trekanter, Plus og minus med brøker, **Procent**, **Regne med decimaltal**, Tricks med delelighed, Vinkelsum, Brøk, decimaltal og procent, De fem perfekte legemer, Hjørner, kanter og flader, Hyppighed og frekvens, **Omregne enheder**, Penge og budget, Pi og cirklens omkreds, Procentvis ændring, Præcise konstruktioner, Tegne rum på papir, Cirkeldiagram, Grupperede data, **Målestoksforhold**, Rente, Sammensatte enheder, Simulere chance, Stikprøver, Sumkurver, Teori mod forsøg
+- *Algebra og formler:* Gange ind i parenteser, Potensregler, Uligheder, Læg 1 til 100 sammen, Meget store og små tal, Sætte uden for parentes, Cirklens areal, Overfladeareal, Rumfang af prismer og cylindre, Rumfang af kegler, pyramider og kugler
+- *Sammenhænge:* Det gyldne snit, Fraktaler, Ligedannethed, Pythagoras, Afstand mellem punkter, Irrationelle og reelle tal, Omvendt proportionalitet, Længde-, areal- og rumfangsforhold, Sammenhæng mellem datasæt, To ligninger med to ubekendte, Kritisk blik på statistik
 - *Modeller:* Den fjerde dimension, **Sammensat sandsynlighed**, Kan spillet betale sig?, Trigonometri, Eksponentiel vækst, Parabler, Sandsynlighedsmodeller, Andengradsligninger, Hvor stejl er kurven lige her?, Renters rente, lån og opsparing
 - *Beviser og uendelighed:* Hilberts hotel, En halv plus en kvart plus, Et bevis, Bevis ved modstrid, Dominobeviset, Symmetriens regning, Ét modeksempel er nok, Der er altid et primtal mere, Større end uendelig, Bevis for Pythagoras, Tallet, der ikke er en brøk, Et tal, der ganget med sig selv giver minus 1
 

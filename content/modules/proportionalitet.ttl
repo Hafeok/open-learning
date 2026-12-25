@@ -1,0 +1,178 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hver regel er regnet efter i et script, og graferne er tegnet af de samme tal.
+
+f:modul-proportionalitet a f:Module ;
+  f:teaches f:proportionalitet ;
+  f:question "Hvorfor kan man nogle gange bare gange, og andre gange ikke?"@da ;
+  f:steps (
+    [ f:figure "propor-table" ;
+      f:text "Et æble koster 4 kroner. Så koster 2 æbler 8, og 3 æbler koster 12. Køber du ingen, koster det ingenting. {a:x} er antallet af æbler. {b:y} er prisen."@da ]
+    [ f:figure "propor-double" ;
+      f:text "Læg mærke til noget. {b:2 æbler} koster 8 kroner. Dobbelt så mange koster dobbelt så meget, altså 16. Tre gange så mange koster tre gange så meget. Når det altid passer, siger man, at x og y er ligefrem proportionale."@da ]
+    [ f:figure "propor-factor" ;
+      f:text "Hvordan finder man ud af, om to rækker tal er proportionale? Del {b:y} med {a:x} i hver række. Får du det samme hver gang, er de proportionale. Her får du 4. Er x lig med 0, kan du ikke dele, og dér skal y også være 0."@da ;
+      f:sources (
+        [ f:claim "To størrelser er ligefrem proportionale, når forholdet mellem dem er konstant. Konstanten hedder proportionalitetsfaktoren."@da ; f:title "proportionalitet (Lex)" ; f:url <https://lex.dk/proportionalitet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "propor-formula" ;
+      f:text "Tallet, der kommer igen, kalder man {a:a}. Det hedder proportionalitetsfaktoren. Det betyder bare: det tal, du ganger med. Så er reglen y er lig med a gange x. For æblerne er a 4, og det er prisen for ét æble."@da ]
+    [ f:figure "propor-line" ;
+      f:text "Tegn punkterne. De ligger på en ret linje, og {a:linjen} går gennem origo. Origo er punktet 0 og 0. Det må den, for ingen æbler koster ingen kroner."@da ]
+    [ f:figure "propor-stairs" ;
+      f:text "Hvorfor bliver linjen ret? Hver gang du går 1 hen, går du 4 op, for hvert æble koster det samme. {b:Trinene} er ens hele vejen. Så er trappen lige skrå overalt, og linjen bøjer aldrig."@da ]
+    [ f:figure "propor-steep" ;
+      f:text "Hvad gør a ved linjen? a er, hvor meget du går op for hver 1 hen. Er akserne de samme, giver et stort a {a:en stejl linje} og et mindre a {b:en fladere}. Alle linjerne går gennem origo."@da ]
+    [ f:figure "propor-scooter" ;
+      f:text "Ikke alle rette linjer viser proportionalitet. Et løbehjul koster {b:10 kroner} at låse op og 3 kroner i minuttet. 2 minutter koster 16, og 4 minutter koster 22. Det er ikke det dobbelte, for de 10 kroner betaler man jo kun én gang."@da ]
+    [ f:figure "propor-square" ;
+      f:text "Det er heller ikke nok at gå gennem origo. x gange x begynder i origo, men {b:kurven} krummer. 2 giver 4, og 4 giver 16. Det dobbelte x giver fire gange så stort y. Der skal både en ret linje og origo til."@da ]
+    [ f:figure "propor-one-point" ;
+      f:text "Er noget proportionalt, behøver du kun én måling. {b:2 kasser} vejer 6 kilo. Origo kender du i forvejen. Læg {a:linjen} gennem de to punkter, så kender du alle de andre. 5 kasser vejer 15 kilo."@da ]
+    [ f:figure "propor-via-one" ;
+      f:text "6 poser koster 42 kroner, og prisen er proportional med antallet. Del med 6, så koster én pose 7. Gang så med 10, og du har prisen for 10 poser. Er noget proportionalt, kan du altid gå over 1."@da ]
+    [ f:figure "propor-back" ;
+      f:text "Du kan også gå den anden vej. Fra {a:x} til {b:y} ganger du med a. Så fra y til x deler du med a. x er altså også proportional med y. For 28 kroner får du 7 æbler, for 28 delt med 4 er 7."@da ]
+    [ f:figure "propor-spring" ;
+      f:text "Naturen gør det også. Hæng en klods i en fjeder, og den bliver 2 centimeter længere. Hæng to i, og den bliver 4 centimeter længere. Det er ikke hele længden, der er proportional, men {b:det, der er kommet til}."@da ;
+      f:sources (
+        [ f:claim "Hookes lov siger, at forlængelsen af en fjeder er proportional med kraften, inden for en vis grænse."@da ; f:title "Hookes lov (Lex)" ; f:url <https://lex.dk/Hookes_lov> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "propor-spring" ;
+      f:text "Hvorfor bliver det dobbelte til det dobbelte? To ens klodser trækker dobbelt så hårdt som én. Fjederen trækker igen, og den trækker hårdere, jo længere den er strakt. Den skal strækkes dobbelt så meget for at trække dobbelt så hårdt. Det har man målt på mange fjedre."@da ;
+      f:sources (
+        [ f:claim "Hookes lov siger, at forlængelsen af en fjeder er proportional med kraften, inden for en vis grænse."@da ; f:title "Hookes lov (Lex)" ; f:url <https://lex.dk/Hookes_lov> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "propor-limit" ;
+      f:text "Men kun til en grænse. Hænger du for meget i, bliver fjederen {b:trukket ud} og kommer aldrig helt tilbage. Så passer den rette linje ikke mere. En regel i naturen gælder tit kun et stykke af vejen. Det er en del af reglen at vide hvor langt."@da ;
+      f:sources (
+        [ f:claim "Når en fjeder bliver belastet over sin elastiske grænse, gælder Hookes lov ikke længere, og den kan få en blivende ændring."@da ; f:title "Hooke's law (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Hooke's_law> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "propor-offer" ;
+      f:text "Butikker laver det også om. Én pose koster 15 kroner. {b:3 poser} koster 40, ikke 45. Det er et tilbud. Så er prisen ikke proportional med antallet, og så må du ikke bare gange."@da ]
+    [ f:figure "propor-height" ;
+      f:text "Vokser du proportionalt med din alder? Så skulle et barn på 5 år blive dobbelt så højt, når det er 10. Og en på 80 ville være flere meter høj. {b:Begyndelsen} passer heller ikke. Ingen er 0 centimeter lange, når de bliver født."@da ]
+    [ f:figure "propor-unit" ;
+      f:text "Skifter du enhed, ændrer a sig. 1 kasse vejer {a:2 kilo} eller {b:2000 gram}. Så a er ikke kun et tal. Det er 2 kilo for hver kasse. Linjerne ser lige stejle ud, fordi tallene på aksen også er lavet om."@da ]
+    [ f:figure "propor-negative" ;
+      f:text "Reglen y er 3x gælder også under 0. Så går {a:linjen} videre gennem {b:origo} og ned i hjørnet nederst til venstre. Minus 2 giver minus 6. Men minus 2 æbler kan du ikke købe. Så regn kun med det, der giver mening."@da ]
+    [ f:figure "propor-falling" ;
+      f:text "a kan også være negativ. Er a minus 2, går du 2 ned for hver 1 hen. {a:Linjen} går ned mod højre. Men den er stadig ret, og den går gennem {b:origo}. Så y er stadig proportional med x."@da ]
+    [ f:figure "propor-formula" ;
+      f:text "Nu har du tre måder at kende det på. I tallene: y delt med x er altid det samme, når x ikke er 0. I formlen: y er a gange x, og ikke mere. På grafen: en ret linje gennem origo. Passer den ene, passer de alle tre."@da ]
+  ) ;
+  f:tasks (
+    f:proportionalitet-find-faktoren
+    f:proportionalitet-tolv-boeger
+    f:proportionalitet-proportional-eller-ej
+    f:proportionalitet-tegn-to-x
+    f:proportionalitet-aflaes-a
+    f:proportionalitet-tilbage-til-x
+    f:proportionalitet-hvilken-er-forkert
+    f:proportionalitet-fjederen
+    f:proportionalitet-gennem-et-punkt
+    f:proportionalitet-mest-stejl
+    f:proportionalitet-pris-for-tid
+    f:proportionalitet-to-led
+    f:proportionalitet-toej-paa-snoren
+    f:proportionalitet-minus-siden
+  ) .
+
+f:proportionalitet-find-faktoren a f:NumberTask ; f:exercises f:proportionalitet ;
+  f:prompt "3 kasser vejer 24 kilo. Vægten er proportional med antallet. Hvad er a?"@da ;
+  f:answer 8 ;
+  f:hint "a er det, én kasse vejer."@da ;
+  f:because "24 delt med 3 er 8."@da .
+
+f:proportionalitet-tolv-boeger a f:NumberTask ; f:exercises f:proportionalitet ;
+  f:prompt "5 ens bøger er 15 centimeter høje i en stak. Hvor høje er 12?"@da ;
+  f:answer 36 ;
+  f:hint "Hvor tyk er én bog?"@da ;
+  f:because "15 delt med 5 er 3, og 12 gange 3 er 36."@da .
+
+f:proportionalitet-proportional-eller-ej a f:SortTask ; f:exercises f:proportionalitet ;
+  f:prompt "Hvilke grafer viser, at y er proportional med x?"@da ;
+  f:groups (
+    [ f:label "Proportional"@da ; f:cards ( f:kort-proportional-b f:kort-proportional-c f:kort-proportional-f ) ]
+    [ f:label "Ikke proportional"@da ; f:cards ( f:kort-proportional-a f:kort-proportional-d f:kort-proportional-e ) ]
+  ) ;
+  f:hint "Se både på formen, og på hvor grafen begynder."@da ;
+  f:because "Grafen skal være en ret linje, og den skal gå gennem origo."@da .
+
+f:proportionalitet-tegn-to-x a f:PointTask ; f:exercises f:proportionalitet ;
+  f:prompt "Sæt tre punkter på grafen for y er 2x. Brug x lig med 1, 3 og 5."@da ;
+  f:points ( "1 2" "3 6" "5 10" ) ; f:across ( 0 6 1 ) ; f:up ( 0 12 1 ) ; f:given ( "0 0" ) ;
+  f:acrossName "x"@da ; f:upName "y"@da ;
+  f:hint "Gang hvert x med 2."@da ;
+  f:because "1 giver 2, 3 giver 6, og 5 giver 10."@da .
+
+f:proportionalitet-aflaes-a a f:NumberTask ; f:exercises f:proportionalitet ;
+  f:figure "propor-task-line" ;
+  f:prompt "Linjen går gennem origo og prikken. Hvad er a?"@da ;
+  f:answer 7 ;
+  f:hint "Læs punktet ved prikken. Del så y med x."@da ;
+  f:because "Prikken er 6 og 42, og 42 delt med 6 er 7."@da .
+
+f:proportionalitet-tilbage-til-x a f:NumberTask ; f:exercises f:proportionalitet ;
+  f:prompt "y er 9x. Hvilket x giver y lig med 72?"@da ;
+  f:answer 8 ;
+  f:hint "Du kender det, der kom ud. Hvad er det modsatte af at gange?"@da ;
+  f:because "72 delt med 9 er 8."@da .
+
+f:proportionalitet-hvilken-er-forkert a f:NumberTask ; f:exercises f:proportionalitet ;
+  f:prompt "x er 2, 3, 5 og 8. y er 14, 21, 36 og 56. De skulle være proportionale, men ét y er målt galt. Hvad skulle det have været?"@da ;
+  f:answer 35 ;
+  f:hint "Del hvert y med sit x. Hvilken række skiller sig ud?"@da ;
+  f:because "De andre giver 7. 5 gange 7 er 35, ikke 36."@da .
+
+f:proportionalitet-fjederen a f:NumberTask ; f:exercises f:proportionalitet ;
+  f:prompt "En fjeder er 20 centimeter lang og kan holde til 10 klodser. Med 3 klodser er den 26 centimeter. Hvor lang er den med 7 klodser?"@da ;
+  f:answer 34 ;
+  f:hint "Det er ikke længden, men det, der kommer til, som er proportionalt."@da ;
+  f:because "3 klodser giver 6 centimeter mere, så én giver 2. 7 klodser giver 14, og 20 plus 14 er 34."@da .
+
+f:proportionalitet-gennem-et-punkt a f:PointTask ; f:exercises f:proportionalitet ;
+  f:prompt "En linje går gennem origo og punktet i figuren. Sæt de to punkter på linjen, hvor x er 1, og hvor x er 4."@da ;
+  f:points ( "1 3" "4 12" ) ; f:across ( 0 6 1 ) ; f:up ( 0 12 1 ) ; f:given ( "0 0" "2 6" ) ;
+  f:acrossName "x"@da ; f:upName "y"@da ;
+  f:hint "Punktet er 2 hen og 6 op. Hvor langt er der op ved 1?"@da ;
+  f:because "6 delt med 2 er 3, så reglen er y er 3x. 4 gange 3 er 12."@da .
+
+f:proportionalitet-mest-stejl a f:OrderTask ; f:exercises f:proportionalitet ;
+  f:prompt "Linjerne går gennem origo og hver sit punkt. Læg den fladeste linje først."@da ;
+  f:order ( "gennem 5 og 10" "gennem 4 og 12" "gennem 2 og 10" "gennem 1 og 6" ) ;
+  f:hint "Find a for hver linje. Hvor meget går den op for hver 1 hen?"@da ;
+  f:because "a er 2, 3, 5 og 6. Når a er over 0, er linjen stejlere, jo større a er."@da .
+
+f:proportionalitet-pris-for-tid a f:NumberTask ; f:exercises f:proportionalitet ;
+  f:prompt "Prisen er proportional med tiden. 4 timer koster 200 kroner. Hvor mange timer får man for 350 kroner?"@da ;
+  f:answer 7 ;
+  f:hint "Hvad koster én time?"@da ;
+  f:because "200 delt med 4 er 50, og 350 delt med 50 er 7."@da .
+
+f:proportionalitet-to-led a f:NumberTask ; f:exercises f:proportionalitet ;
+  f:prompt "y er 3x, og z er 4y. Så er z også proportional med x. Hvad er a fra x til z?"@da ;
+  f:answer 12 ;
+  f:hint "Prøv med x lig med 1. Hvad bliver y, og hvad bliver z?"@da ;
+  f:because "1 giver y lig med 3 og z lig med 12. Man ganger de to faktorer."@da .
+
+f:proportionalitet-toej-paa-snoren a f:NumberTask ; f:exercises f:proportionalitet ;
+  f:prompt "3 håndklæder hænger på en lang snor i solen. De er tørre efter 2 timer. Hvor mange timer tager det for 6 ens håndklæder, når der er god plads?"@da ;
+  f:answer 2 ;
+  f:hint "Skal det ene håndklæde vente på det andet?"@da ;
+  f:because "De tørrer på samme tid. Tiden er ikke proportional med antallet, så her må du ikke gange."@da .
+
+f:proportionalitet-minus-siden a f:PointTask ; f:exercises f:proportionalitet ;
+  f:prompt "Sæt tre punkter på grafen for y er minus 2x. Brug x lig med 1, 2 og 3."@da ;
+  f:points ( "1 -2" "2 -4" "3 -6" ) ; f:across ( -3 3 1 ) ; f:up ( -6 6 1 ) ; f:given ( "0 0" ) ;
+  f:acrossName "x"@da ; f:upName "y"@da ;
+  f:hint "Når x bliver 1 større, bliver y 2 mindre. Begynd i origo."@da ;
+  f:because "Punkterne går 2 ned for hver 1 hen. De ligger på en ret linje gennem origo."@da .
+
+f:kort-proportional-b a f:Card ; f:label "B"@da ; f:figure "propor-card-steep" ; f:source <https://lex.dk/proportionalitet> .
+f:kort-proportional-c a f:Card ; f:label "C"@da ; f:figure "propor-card-gentle" ; f:source <https://lex.dk/proportionalitet> .
+f:kort-proportional-f a f:Card ; f:label "F"@da ; f:figure "propor-card-middle" ; f:source <https://lex.dk/proportionalitet> .
+f:kort-proportional-a a f:Card ; f:label "A"@da ; f:figure "propor-card-high" ; f:source <https://lex.dk/proportionalitet> .
+f:kort-proportional-d a f:Card ; f:label "D"@da ; f:figure "propor-card-curved" ; f:source <https://lex.dk/proportionalitet> .
+f:kort-proportional-e a f:Card ; f:label "E"@da ; f:figure "propor-card-falling" ; f:source <https://lex.dk/proportionalitet> .
