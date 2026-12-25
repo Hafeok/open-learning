@@ -56,7 +56,7 @@ else
         }
         @if (task is MirrorTask mirror)
         {
-            <MirrorAnswer Board="mirror.Board" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
+            <MirrorAnswer Board="mirror.Board" Initial="@previous" Disabled="@(correct is not null)" IsSolved="@(correct == true)" AnswerChanged="a => answer = a" />
         }
         <div class="f-stack">
             <ReadAloud Text="@task.Prompt" />

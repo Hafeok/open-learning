@@ -70,6 +70,7 @@ public sealed class ContentPackage
             .Select(s => new ExplanationStep(graph.Text(s, "figure"), graph.RequiredText(s, "text"))
             {
                 Mirror = graph.List(s, "cells").Count > 0 ? ReadMirror(graph, s) : null,
+                KaleidoscopeAngle = graph.Text(s, "degrees") is { } degrees ? Number(degrees) : null,
             })
             .ToList(),
         graph.List(module, "tasks").Select(t => ReadTask(graph, t)).ToList())

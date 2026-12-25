@@ -51,6 +51,7 @@ f:ModuleShape a sh:NodeShape ;
   sh:property [ sh:path f:question ; sh:minCount 1 ; sh:maxCount 1 ; sh:languageIn ( "da" ) ; sh:pattern "[?]$" ] ;
   sh:property [ sh:path f:steps ; sh:minCount 1 ; sh:maxCount 1 ] ;
   sh:property [ sh:path ( f:steps [ sh:zeroOrMorePath rdf:rest ] rdf:first f:text ) ; sh:minCount 1 ; sh:languageIn ( "da" ) ] ;
+  sh:property [ sh:path ( f:steps [ sh:zeroOrMorePath rdf:rest ] rdf:first f:degrees ) ; sh:in ( 180 90 60 45 36 30 20 15 ) ] ;
   sh:or (
     [ sh:property [ sh:path ( f:tasks [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:minCount 8 ] ]
     [ sh:property [ sh:path f:tasks ; sh:maxCount 0 ] ;
@@ -287,5 +288,5 @@ f:CalculationTemplateFields a sh:NodeShape ;
 
 f:StepFields a sh:NodeShape ;
   sh:targetClass f:Module ;
-  sh:property [ sh:path ( f:steps [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:node [ sh:closed true ; sh:ignoredProperties ( f:text f:figure f:cells f:side ) ] ;
-    sh:message "Et trin har kun text og enten figure eller cells og side" ] .
+  sh:property [ sh:path ( f:steps [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:node [ sh:closed true ; sh:ignoredProperties ( f:text f:figure f:cells f:side f:degrees ) ] ;
+    sh:message "Et trin har kun text og enten figure, cells og side eller degrees" ] .
