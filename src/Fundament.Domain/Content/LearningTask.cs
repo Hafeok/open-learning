@@ -431,8 +431,11 @@ public abstract record SentenceTask(string Id, string ConceptId, string Prompt, 
 
     public int Count => Written.Count;
 
-    /// <summary>The text as it is said.</summary>
-    public abstract string Whole { get; }
+    /// <summary>
+    /// The text as it is read aloud, which is how it stands on the screen before anything is chosen. With the missing marks
+    /// the voice would pause and give the answer away.
+    /// </summary>
+    public string Heard => string.Join(' ', Enumerable.Range(0, Count).Select(i => Show(i, new HashSet<int>())));
 
     /// <summary>The words that must be chosen.</summary>
     public abstract IReadOnlySet<int> Chosen { get; }
@@ -482,8 +485,6 @@ public abstract record SentenceTask(string Id, string ConceptId, string Prompt, 
 public sealed record MarkWordsTask(string Id, string ConceptId, string Prompt, string Hint, string Because, string Text)
     : SentenceTask(Id, ConceptId, Prompt, Hint, Because, Text)
 {
-    public override string Whole { get; } = Bare(Text);
-
     public override IReadOnlySet<int> Chosen { get; } =
         Text.Split(' ').Index().Where(w => w.Item.Contains('[')).Select(w => w.Index).ToHashSet();
 
@@ -518,8 +519,6 @@ public sealed record PunctuateTask(
     : SentenceTask(Id, ConceptId, Prompt, Hint, Because, Text)
 {
     public const string FullStop = ".";
-
-    public override string Whole { get; } = Text.Replace($"({Mark})", "");
 
     public override IReadOnlySet<int> Chosen { get; } =
         Text.Split(' ').Index().Where(w => w.Item.EndsWith(Mark, StringComparison.Ordinal)).Select(w => w.Index).ToHashSet();

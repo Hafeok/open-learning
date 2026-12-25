@@ -218,7 +218,7 @@ public class LearningTaskTests
     {
         MarkWordsTask task = new("t", "navneord", "", "", "", "[Katten] sover på en [stol].");
         Assert.Equal(correct, task.IsCorrect(answer));
-        Assert.Equal("Katten sover på en stol.", task.Whole);
+        Assert.Equal("Katten sover på en stol.", task.Heard);
         Assert.Equal("stol.", task.Show(4, task.Chosen));
     }
 
@@ -233,6 +233,7 @@ public class LearningTaskTests
         Assert.Equal(correct, task.IsCorrect(answer));
         Assert.Equal("Det regner bilen er våd", task.Format(new HashSet<int>()));
         Assert.Equal([0, 4], task.Read("Det. Regner bilen er våd."));
+        Assert.Equal("Det regner bilen er våd", task.Heard);
     }
 
     [Theory]
@@ -244,7 +245,7 @@ public class LearningTaskTests
     {
         PunctuateTask task = new("t", "komma", "", "", "", "Jeg tror(,) at det regner, og bilen er våd.", ",");
         Assert.Equal(correct, task.IsCorrect(answer));
-        Assert.Equal("Jeg tror at det regner, og bilen er våd.", task.Whole);
+        Assert.Equal("Jeg tror at det regner og bilen er våd.", task.Heard);
         Assert.False(task.CanChoose(8));
     }
 
