@@ -28,7 +28,7 @@
                     }
                 </div>
             </div>
-            @if (chosen is not null && State.ModuleFor(chosen) is { } module)
+            @if (chosen is not null && State.SummaryFor(chosen) is { } module)
             {
                 <aside class="app-chosen @SubjectTheme.Of(State.Graph[chosen].Subject)" aria-label="@State.Graph[chosen].Label" @key="chosen">
                     <ModulePicture Module="module" />
@@ -94,7 +94,7 @@
             return;
         }
 
-        tree = new SkillTree(State.Graph, c => State.ModuleFor(c) is not null);
+        tree = new SkillTree(State.Graph, State.HasModule);
         needs = tree.Edges.ToLookup(e => e.To.Concept.Id, e => e.From.Concept.Id);
         Choose(State.Onward() ?? tree.Nodes.FirstOrDefault()?.Concept.Id);
     }

@@ -22,7 +22,63 @@ public class ContentLibraryTests
         source.IsOffline = true;
         LoadedContent opened = (await NewLibrary().OpenCachedAsync())!;
         Assert.Equal("1", opened.Version);
-        Assert.Equal("<svg>1</svg>", opened.Figures["x"]);
+    }
+
+    [Fact]
+    public async Task The_first_visit_opens_without_the_figures_and_fetches_them_afterwards()
+    {
+        LoadedContent content = (await NewLibrary().FetchUpdateAsync())!;
+        Assert.Equal(["a.ttl"], source.Fetched);
+
+        await NewLibrary().FetchTheRestAsync(content);
+        source.IsOffline = true;
+
+        Assert.Equal("<svg>1</svg>", await NewLibrary().ReadFigureAsync(content, "x"));
+        Assert.Null(await NewLibrary().ReadFigureAsync(content, "unknown"));
+    }
+
+    [Fact]
+    public async Task A_figure_that_is_shown_before_it_is_on_the_device_is_fetched_and_kept()
+    {
+        LoadedContent content = (await NewLibrary().FetchUpdateAsync())!;
+        Assert.Equal("<svg>1</svg>", await NewLibrary().ReadFigureAsync(content, "x"));
+
+        source.IsOffline = true;
+        Assert.Equal("<svg>1</svg>", await NewLibrary().ReadFigureAsync(content, "x"));
+    }
+
+    [Fact]
+    public async Task A_module_in_the_index_is_read_when_it_is_opened()
+    {
+        PublishModule("1", "Q?", "S.");
+        LoadedContent content = (await NewLibrary().FetchUpdateAsync())!;
+
+        Assert.Equal(new ModuleSummary("a", "Q?", null), content.Package.SummaryFor("a"));
+        Assert.Equal("S.", content.Package.ModuleFor("a")!.Steps.Single().Text);
+        Assert.Equal(2, content.Package.Recordings.Count());
+    }
+
+    [Fact]
+    public async Task A_changed_module_that_cannot_be_read_leaves_the_old_in_place()
+    {
+        PublishModule("1", "Q?", "S.");
+        await NewLibrary().FetchUpdateAsync();
+        PublishModule("2", "Q?", "S.", "f:tasks ( [ a f:FutureTask ; f:exercises f:a ] )");
+
+        await Assert.ThrowsAsync<ContentRejectedException>(NewLibrary().FetchUpdateAsync);
+        Assert.Equal("1", (await NewLibrary().OpenCachedAsync())!.Version);
+    }
+
+    // The index is made from the readable part, as a newer app would make it.
+    private void PublishModule(string version, string question, string step, string tasks = "f:tasks ()")
+    {
+        string Text(string t) => $"""
+            @prefix f: <https://example.org/fundament#> .
+            f:modul-a a f:Module ; f:teaches f:a ; f:question "{question}" ; f:steps ( [ f:text "{step}" ] ) ; {t} .
+            """;
+        IndexedModule known = ContentIndex.Build([Text("f:tasks ()")]).Modules.Single();
+        string hash = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(Text(tasks))));
+        source.Publish(version, ("index.json", new ContentIndex([known with { Files = [hash] }]).ToJson()), ("modules/a.ttl", Text(tasks)));
     }
 
     [Fact]
@@ -34,8 +90,8 @@ public class ContentLibraryTests
 
         LoadedContent updated = (await NewLibrary().FetchUpdateAsync())!;
 
-        Assert.Equal("<svg>2</svg>", updated.Figures["x"]);
         Assert.Equal(["figures/x.svg"], source.Fetched);
+        Assert.Equal("<svg>2</svg>", await NewLibrary().ReadFigureAsync(updated, "x"));
         Assert.Equal(2, cache.Files.Count);
     }
 
@@ -86,7 +142,7 @@ public class ContentLibraryTests
         source.Publish("1", ("tree/animals.tree", "Metazoa | dyr"), ("tree/species.index", "01 1 Metazoa"), (species, "Metazoa\n Canis lupus"));
         LoadedContent fetched = (await NewLibrary().FetchUpdateAsync())!;
         Assert.DoesNotContain(species, source.Fetched);
-        await NewLibrary().FetchSpeciesAsync(fetched);
+        await NewLibrary().FetchTheRestAsync(fetched);
         source.IsOffline = true;
 
         ContentLibrary library = NewLibrary();
@@ -114,10 +170,10 @@ public class ContentLibraryTests
         Assert.Equal(["a.ttl"], source.Fetched);
         Assert.Equal("1", (await NewLibrary().OpenCachedAsync())!.Version);
 
-        await NewLibrary().FetchSpeechAsync(content);
+        await NewLibrary().FetchTheRestAsync(content);
         source.Fetched.Clear();
         source.Publish("2", ("a.ttl", ""), ("speech/x.mp3", "sound"));
-        await NewLibrary().FetchSpeechAsync((await NewLibrary().FetchUpdateAsync())!);
+        await NewLibrary().FetchTheRestAsync((await NewLibrary().FetchUpdateAsync())!);
 
         Assert.Empty(source.Fetched);
         Assert.Equal(["", "sound"], cache.Files.Values.Order(StringComparer.Ordinal));
@@ -129,7 +185,7 @@ public class ContentLibraryTests
         source.Publish("1", ("a.ttl", ""), ("speech/x.mp3", "sound"), ("speech/y.mp3", "other"));
         source.Files["speech/x.mp3"] = "noise";
 
-        await NewLibrary().FetchSpeechAsync((await NewLibrary().FetchUpdateAsync())!);
+        await NewLibrary().FetchTheRestAsync((await NewLibrary().FetchUpdateAsync())!);
 
         Assert.Equal(["", "other"], cache.Files.Values.Order(StringComparer.Ordinal));
     }
@@ -188,7 +244,8 @@ public class ContentLibraryTests
             return Task.CompletedTask;
         }
 
-        public Task<bool> HasFileAsync(string sha256) => Task.FromResult(Files.ContainsKey(sha256));
+        public Task<IReadOnlyCollection<string>> FindMissingAsync(IReadOnlyCollection<string> sha256) =>
+            Task.FromResult<IReadOnlyCollection<string>>([.. sha256.Where(f => !Files.ContainsKey(f))]);
 
         public Task WriteSpeechAsync(string sha256, byte[] recording) =>
             WriteFileAsync(sha256, Encoding.UTF8.GetString(recording));
