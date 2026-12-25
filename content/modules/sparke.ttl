@@ -1,0 +1,175 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit:
+# - Et script regner ud, hvor linjen fra foden gennem boldens midte rammer rækken af mål.
+# - Felterne uden for målmandens rækkevidde tælles i figuren.
+# - Afstanden til siden vokser i takt: 1 felt for hver 3 meter, altså 4 felter efter 12 meter.
+# - Et trin uden kilde siger noget, man selv kan se, prøve eller tænke sig til.
+
+f:modul-sparke a f:Module ;
+  f:teaches f:sparke ;
+  f:question "Hvorfor ryger bolden over målet, selv om du sigtede på det?"@da ;
+  f:steps (
+    [ f:figure "kick-over-goal" ;
+      f:text "Du kigger på målet og sparker. Bolden flyver {a:for højt}. Bolden ved ikke, hvor du kiggede hen. Den mærker kun foden, og kun i et kort øjeblik. Hvad er det, foden fortæller bolden?"@da ]
+    [ f:figure "kick-ball-height" ;
+      f:text "Rammer du bolden under midten, ryger den {a:op}. Foden skubber skråt opad, og bolden går den vej, den bliver skubbet. Rammer du midt på, går den lige frem. Rammer du over midten, bliver den skubbet ned i jorden."@da ]
+    [ f:figure "kick-ball-side" ;
+      f:text "Det samme gælder til siderne. Rammer du {a:bolden} på dens venstre side, går den til højre. Rammer du den på højre side, går den til venstre. Tænk på en linje fra foden gennem boldens midte. Den peger næsten derhen, hvor bolden går, men fodens sving trækker også lidt."@da ]
+    [ f:figure "kick-inside-toe" ;
+      f:text "Hvorfor sparke med {a:indersiden}? Den er lang og næsten flad. Rammer du en smule skævt, peger fladen stadig samme vej. {b:Tåen} er en lille rund spids. Rammer den en centimeter forkert, peger linjen et helt andet sted hen."@da ]
+    [ f:figure "kick-instep-speed" ;
+      f:text "{a:Vristen} er oversiden af foden, dér hvor snørebåndene sidder. Den kan sende bolden af sted med op til 126 kilometer i timen hos voksne. {b:Indersiden} styrer bedre. Men så er foden drejet ud, og benet kan ikke svinge lige så langt. Så inderside til aflevering og vrist, når der er langt."@da ;
+      f:sources (
+        [ f:claim "Ved hårde vristspark får bolden mellem 18 og 35 meter i sekundet på. Præcise spark er langsommere."@da ; f:title "Biomechanical Characteristics and Determinants of Instep Soccer Kick" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC3786235/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "kick-instep-speed" ;
+      f:text "Hvorfor bliver man mindre {b:præcis}, når man sparker hårdere? Benet skal svinge langt og hurtigt. Så er der mindre tid til at rette en lille fejl. Forskere bad gode spillere sparke så hårdt, de kunne. Så ramte de dårligere."@da ;
+      f:sources (
+        [ f:claim "Spillere i den bedste svenske række ramte bedst med rolig fart og stillestående bold."@da ; f:title "The Influence of Task Conditions on Side Foot-Kick Accuracy" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC5844211/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "kick-small-error" ;
+      f:text "Her er noget, der driller. Du rammer kun {b:lidt} forkert. Men linjerne bliver ved med at gå fra hinanden, så langt væk er fejlen {b:stor}. Dobbelt så langt væk giver dobbelt så stor fejl. Derfor er det klogt at gå tættere på, før man skyder."@da ]
+    [ f:figure "kick-support-foot" ;
+      f:text "Den fod, der ikke sparker, bestemmer meget. Sæt støttefoden ved siden af {a:bolden}, så tæerne peger mod målet. Hoften drejer med tæerne, og benet svinger den vej, hoften peger. Står støttefoden for langt bagude, når {b:sparkefoden} kun lige ind under bolden."@da ]
+    [ f:figure "kick-lean" ;
+      f:text "Nu kan du svare på, hvorfor {a:den} går over målet. Læner du dig bagover, svinger foden opad, når den rammer. Så kommer den under midten. Bøj dig lidt ind over bolden, så knæet er over den. Så rammer foden midt på."@da ]
+    [ f:figure "kick-support-foot" ;
+      f:text "Prøv at stå på ét ben og svinge det andet hårdt. Du vælter næsten. Overkroppen må læne sig, og armen i den modsatte side svinger imod. At sparke er altså også at balancere. Den fod, du står på, skal bære det hele, mens {b:den anden} svinger."@da ]
+    [ f:figure "kick-chain" ;
+      f:text "Farten begynder i hoften. Den drejer og trækker låret med. Så stopper låret næsten, og {b:underbenet} smutter frem som en pisk. {a:Foden} er yderst og når længst på samme tid. Derfor er den hurtigst."@da ;
+      f:sources (
+        [ f:claim "Et spark går fra led til led, fra hoften og ud mod foden."@da ; f:title "Biomechanical Characteristics and Determinants of Instep Soccer Kick" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC3786235/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "kick-run-angle" ;
+      f:text "De fleste løber {a:skråt} mod bolden. Så er der plads til, at hoften kan dreje, og benet kan svinge langt. Kommer du {b:lige bagfra}, er støttebenet i vejen. I et forsøg ramte spillerne bedst, når de kom lidt fra siden."@da ;
+      f:sources (
+        [ f:claim "Med det ben, spillerne helst brugte, ramte de bedst med et tilløb på 30 grader fra siden."@da ; f:title "The Influence of Task Conditions on Side Foot-Kick Accuracy" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC5844211/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "kick-follow" ;
+      f:text "Stop ikke foden, når den rammer. Lad den fortsætte efter {a:bolden}. Bolden er allerede væk, så hvad hjælper det? Hvis du vil stoppe foden bagefter, må du begynde at bremse før. Så er den langsom, netop når den rammer."@da ]
+    [ f:figure "kick-curl" ;
+      f:text "Kan bolden dreje i luften? Ja. Rammer du den ude i siden og stryger foden forbi, får den {b:drej}. Så flyver den i {a:en bue}, også til siden. Sådan kan den komme uden om en mur af spillere."@da ;
+      f:sources (
+        [ f:claim "Et skævt spark, der får bolden til at dreje, sender den i en bue til siden."@da ; f:title "Curl (association football), Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Curl_(association_football)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "kick-curl" ;
+      f:text "Hvad er forskellen på at sende bolden til siden og at få den til at dreje? Skubber foden mod boldens midte, går al farten til at flytte den. Stryger foden forbi midten, trækker skoen i boldens overflade. Det er gnidning. Så går noget af farten til {b:drej}, og bolden flyver langsommere."@da ]
+    [ f:figure "kick-curl-why" ;
+      f:text "Hvorfor buer den? Den drejende bold hiver {b:luften} med sig rundt. Så bliver luften bag bolden sendt skråt til den ene side. Når {a:bolden} skubber luft den ene vej, skubber luften bolden den anden vej. Det kaldes Magnus-effekten."@da ;
+      f:sources (
+        [ f:claim "En drejende bold bøjer af fra den bane, den ellers ville følge. Det kaldes Magnus-effekten."@da ; f:title "Magnus effect, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Magnus_effect> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "kick-angles" ;
+      f:text "Tegn en linje fra bolden til hver stolpe. Mellem linjerne ligger alle de skud, der går ind. Tæt på er det {a:en bred vifte}. Langt væk er den {b:smal}. Så må sparket være meget mere nøjagtigt."@da ]
+    [ f:figure "kick-side-angle" ;
+      f:text "Afstanden er ikke alt. {a:Midt for} målet ser du det i hele sin bredde. {b:Fra siden} ser det smalt ud, ligesom en dør, du ser fra kanten. Derfor løber gode spillere ind mod midten, før de skyder."@da ]
+    [ f:figure "kick-reaction" ;
+      f:text "Der er også en målmand. {b:Midten} kan målmanden nå. Ude ved stolperne og oppe i hjørnerne er der langt. Et præcist, roligt spark derud kan være bedre end et hårdt lige på. I straffesparkskonkurrencer ved VM og EM gik cirka 3 ud af 4 ind."@da ;
+      f:sources (
+        [ f:claim "Af 395 straffespark i konkurrencer ved VM og EM gik cirka 73 procent ind."@da ; f:title "The Interplay of Goalkeepers and Penalty Takers Affects Their Chances of Success" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC7985061/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "kick-over-goal" ;
+      f:text "Så hvorfor ryger bolden {a:for højt}, når du sigtede på målet? Fordi foden ramte under midten, ofte fordi du lænede dig bagover. Du skal altså sigte to gange. Først på målet. Og så på det sted på bolden, der sender den derhen."@da ]
+  ) ;
+  f:tasks (
+    f:sparke-hvilket-maal
+    f:sparke-op-ned
+    f:sparke-felter
+    f:sparke-fejlen
+    f:sparke-viften
+    f:sparke-vinklen
+    f:sparke-sparket
+    f:sparke-hvilket-spark
+    f:sparke-hoejt-lavt
+  ) .
+
+f:sparke-hvilket-maal a f:NumberTask ; f:exercises f:sparke ;
+  f:figure "kick-task-lines" ;
+  f:prompt "Foden rammer bolden ved prikken og skubber mod boldens midte. Hvilket mål går bolden ind i?"@da ;
+  f:answer 4 ;
+  f:hint "Læg en lineal fra prikken gennem boldens midte."@da ;
+  f:because "Prikken er til venstre på bolden, så bolden går til højre. Linjen ender ved mål 4."@da .
+
+f:sparke-op-ned a f:SortTask ; f:exercises f:sparke ;
+  f:prompt "Pilen viser, hvor foden rammer bolden. Går bolden op, lige frem eller ned?"@da ;
+  f:groups (
+    [ f:label "Op"@da ; f:cards ( f:sparke-lavt f:sparke-under ) ]
+    [ f:label "Lige frem"@da ; f:cards ( f:sparke-midt ) ]
+    [ f:label "Ned"@da ; f:cards ( f:sparke-hoejt f:sparke-top ) ]
+  ) ;
+  f:hint "Tegn en linje fra pilens spids gennem boldens midte. Hvor kommer den ud?"@da ;
+  f:because "Bolden går væk fra det sted, den bliver ramt. Et skub nedefra sender den op, og et skub oppefra sender den ned."@da .
+
+f:sparke-felter a f:NumberTask ; f:exercises f:sparke ;
+  f:figure "kick-task-grid" ;
+  f:prompt "Målet har 18 felter. De blå kan målmanden nå. Hvor mange felter kan målmanden ikke nå?"@da ;
+  f:answer 10 ;
+  f:hint "Tæl de hvide felter, og husk den øverste række."@da ;
+  f:because "Der er 6 hvide felter øverst og 2 i hver side nedenunder. Det er 10."@da .
+
+f:sparke-fejlen a f:NumberTask ; f:exercises f:sparke ;
+  f:figure "kick-task-error" ;
+  f:prompt "Efter 3 meter er bolden 1 felt ved siden af. Den fortsætter lige ud. Hvor mange felter er den ved siden af efter 12 meter?"@da ;
+  f:answer 4 ;
+  f:hint "Gå 3 meter frem ad gangen. Hvad sker der med fejlen hver gang?"@da ;
+  f:because "Efter 3, 6, 9 og 12 meter er fejlen 1, 2, 3 og 4 felter. Den vokser hele vejen."@da .
+
+f:sparke-viften a f:OrderTask ; f:exercises f:sparke ;
+  f:prompt "En bold kan ligge fire steder midt for målet. Hvor er det lettest at ramme mål? Læg det først."@da ;
+  f:order ( "5 meter fra målet"@da "11 meter fra målet"@da "20 meter fra målet"@da "35 meter fra målet"@da ) ;
+  f:hint "Hvor er viften mellem stolperne bredest?"@da ;
+  f:because "Jo tættere på bolden ligger, jo bredere er viften, og jo mindre betyder en lille fejl."@da .
+
+f:sparke-vinklen a f:SortTask ; f:exercises f:sparke ;
+  f:prompt "Alle bolde er set oppefra, og målet er foroven. Er viften mellem stolperne bred eller smal?"@da ;
+  f:groups (
+    [ f:label "Bred"@da ; f:cards ( f:sparke-taet f:sparke-naer-side ) ]
+    [ f:label "Smal"@da ; f:cards ( f:sparke-midt-for f:sparke-siden f:sparke-langt ) ]
+  ) ;
+  f:hint "Kig på de to linjer. Hvor meget åbner de sig?"@da ;
+  f:because "Både lang afstand og en plads ude i siden gør viften smal. Tæt på og næsten midt for er den bred."@da .
+
+f:sparke-sparket a f:OrderTask ; f:exercises f:sparke ;
+  f:prompt "Hvad sker først i et hårdt spark, og hvad så?"@da ;
+  f:order ( "støttefoden bliver sat ved bolden"@da "hoften drejer frem"@da "knæet retter sig ud"@da "foden rammer bolden"@da ) ;
+  f:hint "Begynd ved jorden. Hvad er yderst på benet?"@da ;
+  f:because "Farten går fra hoften til knæet og til sidst til foden. Støttefoden må stå, før noget kan svinge."@da .
+
+f:sparke-hvilket-spark a f:SortTask ; f:exercises f:sparke ;
+  f:prompt "Hvad passer bedst: et roligt spark med indersiden eller et hårdt spark med vristen?"@da ;
+  f:groups (
+    [ f:label "Inderside"@da ; f:cards ( f:sparke-ven f:sparke-hjoerne ) ]
+    [ f:label "Vrist"@da ; f:cards ( f:sparke-langt-ud f:sparke-langskud ) ]
+  ) ;
+  f:hint "Er det vigtigst at ramme præcist eller at få fart på?"@da ;
+  f:because "Indersiden er flad og styrer bedst. Vristen giver mest fart, og den skal man bruge, når der er langt."@da .
+
+f:sparke-hoejt-lavt a f:SortTask ; f:exercises f:sparke ;
+  f:prompt "Fire spillere sparker lige hårdt. Hvis bold bliver høj, og hvis bliver lav?"@da ;
+  f:groups (
+    [ f:label "Høj bold"@da ; f:cards ( f:sparke-bagover f:sparke-stoette-bag ) ]
+    [ f:label "Lav bold"@da ; f:cards ( f:sparke-ind-over f:sparke-stoette-ved ) ]
+  ) ;
+  f:hint "Hvor på bolden rammer foden? Er foden på vej op, når den rammer?"@da ;
+  f:because "Læner man sig bagover, eller står støttefoden for langt tilbage, rammer foden under midten på vej op. Er kroppen over bolden, rammer foden midt på."@da .
+
+f:sparke-lavt a f:Card ; f:label "spark B"@da ; f:figure "kick-card-low" ; f:source <https://en.wikipedia.org/wiki/Curl_(association_football)> .
+f:sparke-under a f:Card ; f:label "spark D"@da ; f:figure "kick-card-under" ; f:source <https://en.wikipedia.org/wiki/Curl_(association_football)> .
+f:sparke-midt a f:Card ; f:label "spark A"@da ; f:figure "kick-card-mid" ; f:source <https://en.wikipedia.org/wiki/Curl_(association_football)> .
+f:sparke-hoejt a f:Card ; f:label "spark C"@da ; f:figure "kick-card-top" ; f:source <https://en.wikipedia.org/wiki/Curl_(association_football)> .
+f:sparke-top a f:Card ; f:label "spark E"@da ; f:figure "kick-card-top2" ; f:source <https://en.wikipedia.org/wiki/Curl_(association_football)> .
+f:sparke-taet a f:Card ; f:label "bold B"@da ; f:figure "kick-card-angle-near" ; f:source <https://en.wikipedia.org/wiki/Curl_(association_football)> .
+f:sparke-naer-side a f:Card ; f:label "bold E"@da ; f:figure "kick-card-angle-near-side" ; f:source <https://en.wikipedia.org/wiki/Curl_(association_football)> .
+f:sparke-midt-for a f:Card ; f:label "bold A"@da ; f:figure "kick-card-angle-mid" ; f:source <https://en.wikipedia.org/wiki/Curl_(association_football)> .
+f:sparke-siden a f:Card ; f:label "bold C"@da ; f:figure "kick-card-angle-side" ; f:source <https://en.wikipedia.org/wiki/Curl_(association_football)> .
+f:sparke-langt a f:Card ; f:label "bold D"@da ; f:figure "kick-card-angle-far-side" ; f:source <https://en.wikipedia.org/wiki/Curl_(association_football)> .
+f:sparke-ven a f:Card ; f:label "aflevere til en ven tæt på"@da ; f:figure "kick-use-pass" ; f:source <https://en.wikipedia.org/wiki/Curl_(association_football)> .
+f:sparke-hjoerne a f:Card ; f:label "ramme et lille mål"@da ; f:figure "kick-use-small" ; f:source <https://en.wikipedia.org/wiki/Curl_(association_football)> .
+f:sparke-langt-ud a f:Card ; f:label "sende bolden langt væk"@da ; f:figure "kick-use-far" ; f:source <https://en.wikipedia.org/wiki/Curl_(association_football)> .
+f:sparke-langskud a f:Card ; f:label "skyde på langt hold"@da ; f:figure "kick-use-shot" ; f:source <https://en.wikipedia.org/wiki/Curl_(association_football)> .
+f:sparke-bagover a f:Card ; f:label "læner sig bagover"@da ; f:figure "kick-card-lean-back" ; f:source <https://en.wikipedia.org/wiki/Curl_(association_football)> .
+f:sparke-stoette-bag a f:Card ; f:label "støttefod langt bag bolden"@da ; f:figure "kick-card-support-back" ; f:source <https://en.wikipedia.org/wiki/Curl_(association_football)> .
+f:sparke-ind-over a f:Card ; f:label "bøjet ind over bolden"@da ; f:figure "kick-card-lean-over" ; f:source <https://en.wikipedia.org/wiki/Curl_(association_football)> .
+f:sparke-stoette-ved a f:Card ; f:label "støttefod ved siden af"@da ; f:figure "kick-card-support-by" ; f:source <https://en.wikipedia.org/wiki/Curl_(association_football)> .

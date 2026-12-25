@@ -1,0 +1,170 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Emnet kræver sekvens og mønstre. Derfor bliver der talt og ikke ganget.
+#
+# Kontrol af facit: en simulator kører alle programmer felt for felt på samme bræt som i Rækkefølgen betyder noget.
+# Den svarer, hvor robotten ender, hvor næsen peger, og hvor mange kommandoer den har udført. Hegnet er tegnet og talt.
+# Løkken med hullet er prøvet med alle tal fra 1 til 9, og kun ét af dem ender på stjernen.
+
+f:modul-loekke a f:Module ;
+  f:teaches f:loekke ;
+  f:question "Hvordan kan to linjer få en robot til at gå hele dagen?"@da ;
+  f:steps (
+    [ f:figure "loop-long" ;
+      f:text "Robotten skal gå rundt i en lille firkant. Programmet til venstre har otte kommandoer. Kig godt på det. Det er de samme to linjer igen og igen. Til højre står det samme på tre linjer: {a:gentag 4 gange}."@da ]
+    [ f:figure "loop-square" ;
+      f:text "Sådan et stykke hedder en løkke. Robotten gør det, der står inden for stregen. Når den når bunden, går den op til toppen og begynder igen. Efter 4 runder går den videre. Her ender den, hvor den begyndte, med næsen samme vej."@da ;
+      f:sources (
+        [ f:claim "En løkke betyder, at en del af algoritmen bliver gentaget."@da ; f:title "Algoritme i Lex" ; f:url <https://lex.dk/algoritme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "loop-core" ;
+      f:text "Du kender det fra mønstre. Et mønster har en kerne, og kernen kommer igen. Kernen i dette program er {a:frem}, {b:højre}. En løkke er altså et mønster, man har skrevet ned med to ting: kernen, og hvor mange gange den kommer."@da ]
+    [ f:figure "loop-change" ;
+      f:text "Hvorfor gøre det kort? Ikke for at spare papir. Du vil have firkanten større, så frem 1 skal være frem 2. I det lange program skal du rette {a:fire steder}. Glemmer du ét, går det galt. I løkken retter du ét sted, og så passer resten af sig selv."@da ]
+    [ f:figure "loop-inside" ;
+      f:text "Pas på, hvad der står inde i løkken, og hvad der står udenfor. Stregen viser det. Til venstre bliver {b:drej til højre} gjort hver gang. Til højre venter den, til løkken er færdig. Det er de samme ord, men det er to forskellige programmer."@da ]
+    [ f:figure "loop-inside-paths" ;
+      f:text "Her er vejene, de to programmer giver. Den ene drejer for hvert skridt og går om et hjørne. Den anden går 3 felter ligeud og drejer til sidst. Er du i tvivl, så sæt fingeren på robotten, og gør én linje ad gangen."@da ]
+    [ f:figure "loop-count" ;
+      f:text "Hvordan ved robotten, at den har gjort det 4 gange? Den tæller. Efter hver runde tæller den {b:én mere} og spørger: er det nok? Er svaret nej, går den op igen. En løkke er altså en rækkefølge, der har en pil tilbage."@da ]
+    [ f:figure "loop-until" ;
+      f:text "Nogle gange kender man ikke antallet. Hvor mange skridt er der til muren? Så siger man: {b:gentag, til du er ved muren}. Robotten spørger før hvert skridt, for måske står den der allerede. Det samme program virker nu i et lille rum og i en kæmpe sal."@da ]
+    [ f:figure "loop-until" ;
+      f:text "Hvad er bedst? {a:Kender du antallet}, så skriv tallet. Du dækker bord til 6, så gentag 6 gange. {b:Kender du det ikke}, så skriv, hvornår det skal stoppe. Du hælder vand i et glas, til det er fuldt. Du tæller ikke dråber."@da ]
+    [ f:figure "loop-forever" ;
+      f:text "Hvad nu, hvis løkken aldrig bliver færdig? Så kører den for evigt. Det kan være en fejl, og så hænger computeren. Men det kan også være meningen. Et spil er en stor løkke: {a:læs knapperne}, flyt alt, {b:tegn billedet}, og så forfra. Det gør den mange gange i sekundet."@da ;
+      f:sources (
+        [ f:claim "En uendelig løkke kan være en fejl eller lavet med vilje, for eksempel i spil, der kører, til de bliver slukket."@da ; f:title "Infinite loop på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Infinite_loop> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "loop-forever" ;
+      f:text "Der var svaret på spørgsmålet. Skriv gentag for evigt, og sæt frem 1 indeni. Det er to linjer, og robotten går hele dagen. Den stopper først, når nogen slukker, eller når batteriet er tomt. Længden af programmet siger intet om, hvor længe det kører."@da ]
+    [ f:figure "loop-fence" ;
+      f:text "Nu en fælde, som mange programmører er faldet i. Et hegn har 4 stykker. Hvor mange pæle? Ikke 4, men {a:5}. Hvert {b:stykke} har en pæl efter sig. Men der skal også stå en pæl, før det første stykke kan hænge på noget."@da ;
+      f:sources (
+        [ f:claim "Et lige hegn på 30 fod med 3 fod mellem pælene har 10 stykker og 11 pæle. Fejlen er almindelig i løkker."@da ; f:title "Off-by-one error på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Off-by-one_error> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "loop-fence-code" ;
+      f:text "Sådan skriver man det. {a:Den første pæl} står uden for løkken. Inde i løkken er kernen {b:et stykke} og en pæl. Det er næsten altid enderne, det går galt med. Så prøv altid en løkke med et lille tal først, og tæl efter."@da ]
+    [ f:figure "loop-nested" ;
+      f:text "En løkke kan ligge inde i en løkke. {b:Den inderste} laver 4 prikker, altså en hel linje. {a:Den yderste} gør det 3 gange. For hver gang den yderste går én runde, går den inderste alle sine runder. Tænk på et ur: sekundviseren går en hel gang rundt, hver gang minutviseren flytter sig én streg."@da ]
+    [ f:figure "loop-ada" ;
+      f:text "Løkker er ældre end computere. I 1843 skrev {a:Ada Lovelace} om en maskine, der endnu ikke var bygget. Hun beskrev trin, som maskinen skulle gentage, indtil noget var opfyldt. Hun så, at maskinen kunne gå tilbage og bruge de samme trin igen."@da ;
+      f:sources (
+        [ f:claim "Ada Lovelace beskrev i 1843 et program, der gentager trin, indtil en betingelse er opfyldt."@da ; f:title "Ada Lovelace i Lex" ; f:url <https://lex.dk/Ada_Lovelace> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "loop-halt" ;
+      f:text "Kan man lave et program, der ser på andre programmer og altid svarer rigtigt: {a:stopper} det, eller kører det {b:for evigt}? Nej! Det kan man bevise. Ideen bygger på noget, Alan Turing skrev i 1936. Ingen computer kan det, uanset hvor hurtig den er."@da ;
+      f:sources (
+        [ f:claim "Ingen algoritme kan afgøre for alle programmer, om de stopper. Beviset bliver tit tilskrevet Turings artikel fra 1936, men den skriver ikke selv om at stoppe."@da ; f:title "Halting problem på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Halting_problem> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "loop-halt" ;
+      f:text "Kan man ikke bare køre programmet og se efter? {a:Stopper} det, ved du det. Men er det ikke stoppet endnu, ved du ingenting. Måske stopper det om et minut. Måske kører det {b:for evigt}. Om mange programmer kan man godt vide det. Der er bare ingen metode, der virker på dem alle."@da ]
+    [ f:figure "loop-halt" ;
+      f:text "Hvorfor ikke? Tænk, at maskinen fandtes. Så bygger vi en driller. Den spørger maskinen om sig selv og gør det modsatte. Siger maskinen {a:stopper}, så kører drilleren for evigt. Siger den {b:for evigt}, så stopper den. Maskinen kan altså aldrig få ret. Derfor findes den ikke."@da ;
+      f:sources (
+        [ f:claim "Beviset bygger et program, der gør det modsatte af det, maskinen siger om det."@da ; f:title "Halting problem på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Halting_problem> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "loop-try" ;
+      f:text "Prøv selv! Find på en dans med fire trin, og skriv den som en løkke. Lad en anden danse den præcis, som den står. Sæt så ét af trinnene uden for løkken. Hvad blev anderledes?"@da ]
+  ) ;
+  f:tasks (
+    f:loekke-trappen
+    f:loekke-hvor-mange-kommandoer
+    f:loekke-fem-runder
+    f:loekke-taelle-eller-stoppe
+    f:loekke-byg-loekken
+    f:loekke-hullet
+    f:loekke-taet-paa-hegnet
+    f:loekke-goer-det-kort
+    f:loekke-for-mange-bip
+    f:loekke-klap-og-tramp
+    f:loekke-naeste-i-raekken
+  ) .
+
+f:loekke-trappen a f:NumberTask ; f:exercises f:loekke ;
+  f:figure "loop-t-stairs" ;
+  f:prompt "Kør programmet. Hvilket felt ender robotten på?"@da ;
+  f:answer 9 ;
+  f:hint "Kør løkken én gang. Hvor er robotten nu, og hvilken vej peger næsen? Så er der én runde til."@da ;
+  f:because "Hver runde går ét felt op og ét til højre, og næsen peger op igen. To runder fører fra 17 til 13 og videre til 9."@da .
+
+f:loekke-hvor-mange-kommandoer a f:NumberTask ; f:exercises f:loekke ;
+  f:figure "loop-t-two" ;
+  f:prompt "Robotten læser kun 5 linjer. Men hvor mange kommandoer udfører den i alt? Tæl hver frem og hver drej. Linjerne med gentag tæller ikke med."@da ;
+  f:answer 6 ;
+  f:hint "Skriv en streg på papiret, hver gang robotten gør noget."@da ;
+  f:because "Den første løkke giver 3 frem. Så kommer 1 drej. Den sidste løkke giver 2 frem. Det er 6 i alt."@da .
+
+f:loekke-fem-runder a f:NumberTask ; f:exercises f:loekke ;
+  f:figure "loop-t-five" ;
+  f:prompt "Løkken kører 5 gange. Hvilket felt ender robotten på?"@da ;
+  f:answer 8 ;
+  f:hint "Hvor er robotten efter 4 runder? Skal du virkelig køre dem alle?"@da ;
+  f:because "Efter 4 runder står den, hvor den begyndte. Den femte runde er som den første, så den ender ét felt oppe."@da .
+
+f:loekke-taelle-eller-stoppe a f:SortTask ; f:exercises f:loekke ;
+  f:prompt "Ved du på forhånd, hvor mange gange det skal gøres? Eller skal man stoppe, når noget er sket?"@da ;
+  f:groups (
+    [ f:label "Kender antallet"@da ; f:cards ( f:lo-uge f:lo-ben ) ]
+    [ f:label "Stop, når det sker"@da ; f:cards ( f:lo-mur f:lo-glas f:lo-seks f:lo-sov ) ]
+  ) ;
+  f:hint "Kan du sige et tal, før du går i gang?"@da ;
+  f:because "Et bord har et bestemt antal ben, og en uge har 7 dage. Men ingen ved, hvor mange slag der skal til, før terningen viser 6."@da .
+
+f:loekke-byg-loekken a f:OrderTask ; f:exercises f:loekke ;
+  f:prompt "Et hegn skal have 3 stykker og 4 pæle. Byg programmet. De to linjer efter gentag er dem, der er inde i løkken."@da ;
+  f:order ( "sæt den første pæl"@da "gentag 3 gange"@da "hæng et stykke på pælen"@da "sæt pæl for enden af det"@da "sig: færdig"@da ) ;
+  f:hint "Hvad skal gøres én gang, og hvad skal gøres tre gange?"@da ;
+  f:because "Den første pæl står uden for løkken. Så giver 3 runder 3 stykker og 3 pæle mere, og det er 4 pæle."@da .
+
+f:loekke-hullet a f:NumberTask ; f:exercises f:loekke ;
+  f:figure "loop-t-hole" ;
+  f:prompt "Tallet i den første løkke er væk. Robotten skal ende på stjernen. Hvad skal der stå ved spørgsmålstegnet?"@da ;
+  f:answer 3 ;
+  f:hint "Stjernen er i øverste række. Hvor mange felter skal robotten op, før den drejer?"@da ;
+  f:because "Der er 3 felter op til øverste række. Så drejer den, og de 4 skridt fører hen til stjernen. Med 2 ender den én række for langt nede."@da .
+
+f:loekke-taet-paa-hegnet a f:NumberTask ; f:exercises f:loekke ;
+  f:figure "loop-t-fence" ;
+  f:prompt "Et hegn skal have 10 stykker. Der skal være en pæl i begge ender og mellem alle stykker. Hvor mange pæle?"@da ;
+  f:answer 11 ;
+  f:sources (
+    [ f:claim "Et hegn med 10 stykker har 11 pæle."@da ; f:title "Off-by-one error på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Off-by-one_error> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
+  f:hint "Tegn et lille hegn med 1 stykke, så med 2. Hvad ser du?"@da ;
+  f:because "Hvert stykke har en pæl efter sig. Og så står der én pæl helt forrest."@da .
+
+f:loekke-goer-det-kort a f:NumberTask ; f:exercises f:loekke ;
+  f:figure "loop-t-long" ;
+  f:prompt "Det lange program skal skrives som en løkke. Kernen skal være så kort som muligt. Hvilket tal skal stå efter gentag?"@da ;
+  f:answer 4 ;
+  f:hint "Hvor begynder det hele forfra første gang? Sæt en streg dér, og fortsæt."@da ;
+  f:because "Kernen er frem 1, frem 1, drej til højre. Den kommer 4 gange. Nu er 12 linjer blevet til 4."@da .
+
+f:loekke-for-mange-bip a f:NumberTask ; f:exercises f:loekke ;
+  f:figure "loop-t-bug" ;
+  f:prompt "Robotten skal gå hele vejen rundt og så sige bip én gang. Men den siger bip 4 gange. Hvilken linje skal flyttes ud af løkken?"@da ;
+  f:answer 4 ;
+  f:hint "Hvilken linje bliver gjort for tit?"@da ;
+  f:because "Linje 4 står inde i løkken, så den bliver gjort i hver runde. Flyt den ned under stregen, så kommer der kun ét bip."@da .
+
+f:loekke-klap-og-tramp a f:NumberTask ; f:exercises f:loekke ;
+  f:figure "loop-t-nested" ;
+  f:prompt "Kør programmet. Hvor mange gange bliver der klappet?"@da ;
+  f:answer 6 ;
+  f:hint "Skriv lydene op: klap, klap, tramp. Hvad kommer så?"@da ;
+  f:because "Hver yderste runde giver klap, klap, tramp. Der er 3 af dem, så du hører 6 klap og 3 tramp."@da .
+
+f:loekke-naeste-i-raekken a f:NumberTask ; f:exercises f:loekke ;
+  f:prompt "Et lys blinker i en løkke for evigt. Kernen er rød, gul, grøn. Rød kommer på blink 1. Hvilket nummer har det femte gule blink?"@da ;
+  f:answer 14 ;
+  f:hint "Hvilke numre har de første tre gule? Hvad er reglen?"@da ;
+  f:because "Gul er nummer to i hver kerne og kommer på 2, 5, 8, 11 og 14. Løkken er uden ende, men mønstret gør, at du kan regne ud, hvad der sker."@da .
+
+f:lo-uge a f:Card ; f:label "en tegning hver ugedag"@da ; f:figure "loop-c-week" ; f:source <https://lex.dk/algoritme> .
+f:lo-ben a f:Card ; f:label "skru ben på et bord"@da ; f:figure "loop-c-table4" ; f:source <https://lex.dk/algoritme> .
+f:lo-mur a f:Card ; f:label "gå til du rammer muren"@da ; f:figure "loop-c-wall" ; f:source <https://lex.dk/algoritme> .
+f:lo-glas a f:Card ; f:label "hæld til glasset er fuldt"@da ; f:figure "loop-c-glass" ; f:source <https://lex.dk/algoritme> .
+f:lo-seks a f:Card ; f:label "slå til du får en sekser"@da ; f:figure "loop-c-dice" ; f:source <https://lex.dk/algoritme> .
+f:lo-sov a f:Card ; f:label "sov til du vågner"@da ; f:figure "loop-c-sleep" ; f:source <https://lex.dk/algoritme> .
