@@ -1,0 +1,15 @@
+@* Where the facts come from, for anyone who asks how we know. A page opens in a tab of its own, so the app stays where it was, and it is not told where the visitor came from. *@
+<ul class="app-sources">
+    @foreach (Source source in Sources)
+    {
+        <li @key="source">
+            <span class="read-medium">@source.Claim</span>
+            <a class="label" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Title, @source.Site</a>
+            <span class="label app-source-read">@(source.Read is { } read ? $"Læst {read.Day}.{read.Month}.{read.Year}" : "Ikke læst igennem endnu")</span>
+        </li>
+    }
+</ul>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<Source> Sources { get; set; } = [];
+}

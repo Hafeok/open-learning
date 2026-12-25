@@ -142,6 +142,20 @@ test('explanation, wrong answer, foundation and back, mastery @touch', async ({ 
         .toContainText(`${today[0]}. ${months[today[1]]} ${today[2]}`);
 });
 
+test('a module says where its facts come from, and which pages someone has read @touch', async ({ page }) => {
+    await openTasks(page);
+    await page.getByRole('link', { name: 'Hvor ved vi det fra?' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hvor ved vi det fra?');
+    await expect(page.getByRole('listitem').filter({ hasText: 'En husbåd er en båd, man bor på.' })).toContainText('Læst 25.12.2026');
+    await expect(page.getByRole('listitem').filter({ hasText: 'En båd flyder.' })).toContainText('Ikke læst igennem endnu');
+    const link = page.getByRole('link', { name: 'Husbåd, example.org' });
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.getByRole('link', { name: 'Tilbage til Sammensatte ord' }).click();
+    await expect(page.getByText('Et spørgsmål?')).toBeVisible();
+});
+
 test('the child goes back to an answer and makes it again @touch', async ({ page }) => {
     await openTasks(page);
     await page.getByRole('button', { name: 'Til opgaven' }).click();
