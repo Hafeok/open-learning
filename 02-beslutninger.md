@@ -78,6 +78,7 @@
 | 58 | Tidspunktet for mestring regnes ud af svarene og er ikke en event. Forældresiden viser datoen | Efter en import kan de 5 svar komme fra to enheder, og så har ingen af dem set det ske. Det virker også for det, der allerede er mestret |
 | 59 | Dyr, tal/figur og talstørrelse er events. Navn og alder er stadig indstillinger på enheden | Det nyeste valg gælder, også efter en import. Det, der er skrevet i loggen, bliver i dens historik, og derfor holdes navn og alder ude |
 | 69 | En agent, `laerer`, læser moduler igennem som lærer med speciale i børn og unge med høj IQ og foreslår nyt. Den retter og godkender aldrig selv | Testene ser formen, ikke om forklaringen er dyb og sand. Redaktøren godkender stadig alt indhold |
+| 70 | 1.0 er klar, når alle emner på vejen til et mål har et modul, og hvert fag har alle emner på sit første trin. `12-arbejdsliste.md` viser, hvad der mangler, og i hvilken rækkefølge det bygges | Et mål må ikke ende i et tomt emne, og intet fag må være tomt, når det åbnes. Alle emner på kortet ville gøre 1.0 fire gange så stor |
 
 ### Kontrol af opgaver
 
