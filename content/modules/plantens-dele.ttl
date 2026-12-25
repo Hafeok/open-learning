@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Emnet kræver kun Levende eller ikke. Fotosyntese får sit eget emne senere. Her er den fortalt i ord.
 #
@@ -7,9 +8,8 @@
 # - Hvilken del af planten man spiser, er et faktum. Kilden står på hvert kort.
 # - Belæg: hver linje i teksten er prøvet som svar.
 #
-# Kilder: hver kilde står lige over det trin eller den opgave, den støtter. »Læst« betyder, at siden er åbnet, og at den siger det samme.
-# »Ikke åbnet« betyder, at netværket spærrede for siden. Så er påstanden kun set i et søgeresultat.
-# Kilden til hvert kort står på kortet. Den viser, hvad dyret eller planten er.
+# Kilderne står ved det trin eller den opgave, de er belæg for. Uden f:read er siden ikke åbnet.
+# Kilden på et kort viser, hvad dyret eller planten er.
 
 f:modul-plantens-dele a f:Module ;
   f:teaches f:plantens-dele ;
@@ -17,68 +17,100 @@ f:modul-plantens-dele a f:Module ;
   f:steps (
     [ f:figure "plant-parts" ;
       f:text "En plante har fire dele, der hver har et arbejde. Roden er i jorden, og stængelen holder planten oppe. Bladene fanger lys, og blomsten laver frø. Ingen af dem er en mund. Hvordan spiser den så?"@da ]
-    # Kilde, læst: roden optager vand og salte. https://lex.dk/planters_optag_af_mineraln%C3%A6ring
     [ f:figure "plant-root" ;
-      f:text "{a:Roden holder planten fast}, så vinden ikke vælter den. Den drikker også. Fra jorden suger den {b:vand}, og i vandet er der lidt salte. Dem bruger planten, ligesom du bruger vitaminer."@da ]
-    # Kilde, læst: rodhår giver en meget stor overflade. https://lex.dk/vandoptagelse
+      f:text "{a:Roden holder planten fast}, så vinden ikke vælter den. Den drikker også. Fra jorden suger den {b:vand}, og i vandet er der lidt salte. Dem bruger planten, ligesom du bruger vitaminer."@da ;
+      f:sources (
+        [ f:claim "Roden optager vand og salte fra jorden."@da ; f:title "Planters optag af mineralnæring, Lex" ; f:url <https://lex.dk/planters_optag_af_mineraln%C3%A6ring> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "plant-root-hairs" ;
-      f:text "Yderst på roden sidder der {b:rodhår}. De er tyndere end dit eget hår. Hvorfor så mange tynde hår og ikke én tyk rod? Vandet kan kun komme ind gennem overfladen. Mange tynde hår har meget mere overflade."@da ]
+      f:text "Yderst på roden sidder der {b:rodhår}. De er tyndere end dit eget hår. Hvorfor så mange tynde hår og ikke én tyk rod? Vandet kan kun komme ind gennem overfladen. Mange tynde hår har meget mere overflade."@da ;
+      f:sources (
+        [ f:claim "Rodhår giver roden en meget stor overflade."@da ; f:title "Vandoptagelse, Lex" ; f:url <https://lex.dk/vandoptagelse> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "plant-tubes" ;
       f:text "Stængelen er vejen op. Inde i den løber der tynde rør med {b:vand}. Prøv det: sæt en hvid blomst i vand med blå frugtfarve. Næste dag er kanten af blomsten blå. Andre rør fører sukker fra bladene ned til roden."@da ]
     [ f:figure "plant-tubes" ;
       f:text "Hvordan kan en blød stængel stå op? Den er fuld af vand. Vandet presser udad, som luften i en ballon. Mangler der vand, bliver den slap."@da ]
-    # Kilde, læst: fordampning fra bladene driver vandet op. https://lex.dk/vandbalance_hos_planter
-    # Kilde, læst: et træ kan blive over 110 meter. https://lex.dk/redwood
     [ f:figure "plant-pull" ;
-      f:text "Hvordan kommer vandet op i et træ på 100 meter uden en pumpe? {a:Øverst fordamper} der vand fra bladene. Vandet hænger sammen som en kæde helt fra roden. Når det øverste forsvinder, bliver {b:resten trukket med op}. Solen gør arbejdet."@da ]
-    # Kilde, læst: CO2, vand og lys bliver til sukker og ilt. https://lex.dk/fotosyntese
+      f:text "Hvordan kommer vandet op i et træ på 100 meter uden en pumpe? {a:Øverst fordamper} der vand fra bladene. Vandet hænger sammen som en kæde helt fra roden. Når det øverste forsvinder, bliver {b:resten trukket med op}. Solen gør arbejdet."@da ;
+      f:sources (
+        [ f:claim "Vandet bliver trukket op, fordi bladene fordamper vand."@da ; f:title "Vandbalance hos planter, Lex" ; f:url <https://lex.dk/vandbalance_hos_planter> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Et redwoodtræ kan blive over 110 meter højt."@da ; f:title "Redwood, Lex" ; f:url <https://lex.dk/redwood> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "plant-factory" ;
-      f:text "Her er svaret på spørgsmålet. Træet har ingen mund, fordi det laver sin mad selv. Bladet tager {b:vand} fra roden og en gas fra luften, der hedder CO2. {a:Lyset} giver energi til at bygge dem sammen til sukker. Der bliver ilt til overs, og den ånder du."@da ]
+      f:text "Her er svaret på spørgsmålet. Træet har ingen mund, fordi det laver sin mad selv. Bladet tager {b:vand} fra roden og en gas fra luften, der hedder CO2. {a:Lyset} giver energi til at bygge dem sammen til sukker. Der bliver ilt til overs, og den ånder du."@da ;
+      f:sources (
+        [ f:claim "Planten laver sukker og ilt af luftens CO2, vand og lys."@da ; f:title "Fotosyntese, Lex" ; f:url <https://lex.dk/fotosyntese> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "plant-factory" ;
       f:text "Hvad bruger træet sukkeret til? Noget af det bliver til træ og blade. Resten giver kraft til at leve, og til det skal der ilt. Træet ånder altså også, både dag og nat. Men i lys laver det mere ilt, end det bruger."@da ]
-    # Kilde, ikke åbnet: piletræet, tallene er efter flere uvidenskabelige sider, der er enige. https://faculty.csbsju.edu/ssaupe/biol115/van_helmont.htm
     [ f:figure "plant-willow" ;
-      f:text "Hvor kommer et stort træ fra? Mange troede, at det spiste jorden. For næsten 400 år siden vejede Jan van Helmont et lille piletræ og jorden i krukken. Efter fem år var {b:træet} blevet 75 kilo tungere. Jorden vejede næsten det samme."@da ]
-    # Kilde, læst: van Helmont så vand som det grundlæggende stof. https://lex.dk/Jan_Baptista_van_Helmont
+      f:text "Hvor kommer et stort træ fra? Mange troede, at det spiste jorden. For næsten 400 år siden vejede Jan van Helmont et lille piletræ og jorden i krukken. Efter fem år var {b:træet} blevet 75 kilo tungere. Jorden vejede næsten det samme."@da ;
+      f:sources (
+        [ f:claim "Van Helmont dyrkede et piletræ i fem år og vejede både træet og jorden."@da ; f:title "Van Helmont, College of Saint Benedict og Saint John’s University" ; f:url <https://faculty.csbsju.edu/ssaupe/biol115/van_helmont.htm> ]
+      ) ]
     [ f:figure "plant-willow" ;
-      f:text "Van Helmont troede, at træet var lavet af vand alene. Det var kun det halve svar. Resten kom fra luften, og det vidste ingen dengang. Et træ er mest bygget af luft og vand. Tænk på det, næste gang du sidder på en stol af træ."@da ]
-    # Kilde, læst: spalteåbninger, mest på undersiden, lukker ved tørke. https://lex.dk/spalte%C3%A5bning
+      f:text "Van Helmont troede, at træet var lavet af vand alene. Det var kun det halve svar. Resten kom fra luften, og det vidste ingen dengang. Et træ er mest bygget af luft og vand. Tænk på det, næste gang du sidder på en stol af træ."@da ;
+      f:sources (
+        [ f:claim "Van Helmont mente, at vand er det, andre stoffer bliver til af."@da ; f:title "Jan Baptista van Helmont, Lex" ; f:url <https://lex.dk/Jan_Baptista_van_Helmont> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "plant-stomata" ;
-      f:text "Hvordan kommer luften ind i bladet? Gennem bittesmå porte, mest på undersiden. Men når de er åbne, slipper der også {a:vand ud}. Er det tørt, lukker planten dem. Så taber den ikke vand, men den kan heller ikke lave mad."@da ]
-    # Kilde, læst: blåt og rødt bliver brugt, grønt kastes tilbage. https://lex.dk/fotosyntese
+      f:text "Hvordan kommer luften ind i bladet? Gennem bittesmå porte, mest på undersiden. Men når de er åbne, slipper der også {a:vand ud}. Er det tørt, lukker planten dem. Så taber den ikke vand, men den kan heller ikke lave mad."@da ;
+      f:sources (
+        [ f:claim "Luften kommer ind gennem spalteåbninger, som kan lukke, når planten mangler vand."@da ; f:title "Spalteåbning, Lex" ; f:url <https://lex.dk/spalte%C3%A5bning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "plant-green" ;
-      f:text "Hvorfor er blade grønne? I sollys er der alle farver. Stoffet klorofyl i bladet {a:bruger mest det røde og det blå}. Meget af {b:det grønne} bliver sendt tilbage, og det rammer dit øje. Du ser altså det lys, bladet ikke brugte."@da ]
-    # Kilde, ikke åbnet: idéen om jævn energi (Science 2020). https://cnas.ucr.edu/media/2020/06/25/plants-are-green-because-they-reject-harmful-colors
+      f:text "Hvorfor er blade grønne? I sollys er der alle farver. Stoffet klorofyl i bladet {a:bruger mest det røde og det blå}. Meget af {b:det grønne} bliver sendt tilbage, og det rammer dit øje. Du ser altså det lys, bladet ikke brugte."@da ;
+      f:sources (
+        [ f:claim "Klorofyl bruger mest blåt og rødt lys og kaster det grønne tilbage."@da ; f:title "Fotosyntese, Lex" ; f:url <https://lex.dk/fotosyntese> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "plant-green" ;
-      f:text "Hvorfor bruger bladet ikke alt det grønne? Det er et ægte spørgsmål. Måske får bladet mere jævn energi, når lyset hele tiden skifter. Det er en idé, som forskere stadig undersøger."@da ]
-    # Kilde, læst: pollen fra støvdrager til støvfang. https://lex.dk/pollen
+      f:text "Hvorfor bruger bladet ikke alt det grønne? Det er et ægte spørgsmål. Måske får bladet mere jævn energi, når lyset hele tiden skifter. Det er en idé, som forskere stadig undersøger."@da ;
+      f:sources (
+        [ f:claim "Nogle forskere mener, at bladet kaster grønt lys tilbage for at få en jævn mængde energi."@da ; f:title "Plants are green because they reject harmful colors, University of California, Riverside" ; f:url <https://cnas.ucr.edu/media/2020/06/25/plants-are-green-because-they-reject-harmful-colors> ]
+      ) ]
     [ f:figure "plant-flower-parts" ;
-      f:text "Blomsten skal lave frø. {b:Støvdragerne} har et pulver, der hedder pollen. Det skal over på {a:støvvejen}, helst i en anden blomst af samme slags. Så begynder der at vokse frø i bunden."@da ]
-    # Kilde, læst: bier lever af nektar og pollen. https://lex.dk/bier
-    # Kilde, læst: græs bestøves af vinden. https://lex.dk/gr%C3%A6sfamilien
+      f:text "Blomsten skal lave frø. {b:Støvdragerne} har et pulver, der hedder pollen. Det skal over på {a:støvvejen}, helst i en anden blomst af samme slags. Så begynder der at vokse frø i bunden."@da ;
+      f:sources (
+        [ f:claim "Pollen skal fra støvdrager til støvfang, før blomsten kan lave frø."@da ; f:title "Pollen, Lex" ; f:url <https://lex.dk/pollen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "plant-bee-wind" ;
-      f:text "Planten kan ikke gå hen til en anden plante. Nogle betaler bier med sød saft, og farven er skiltet. Bien får pollen på kroppen og tager det med videre. Græs bruger vinden. Derfor har det ingen store farver: vinden kan ikke se."@da ]
-    # Kilde, læst: frugten er det, der bliver af blomsten. https://lex.dk/frugt
-    # Kilde, læst: frø kan passere gennem dyr og spire. https://lex.dk/fr%C3%B8
+      f:text "Planten kan ikke gå hen til en anden plante. Nogle betaler bier med sød saft, og farven er skiltet. Bien får pollen på kroppen og tager det med videre. Græs bruger vinden. Derfor har det ingen store farver: vinden kan ikke se."@da ;
+      f:sources (
+        [ f:claim "Bier lever af nektar og pollen fra blomster."@da ; f:title "Bier, Lex" ; f:url <https://lex.dk/bier> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Græsser bliver bestøvet af vinden."@da ; f:title "Græsfamilien, Lex" ; f:url <https://lex.dk/gr%C3%A6sfamilien> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "plant-fruit" ;
-      f:text "Når blomsten er færdig, falder kronbladene af. Bunden svulmer op og bliver til en frugt med frø i. Derfor er en tomat også en frugt. Hvorfor er mange frugter søde? Så spiser dyr dem, og frøene bliver båret langt væk og lagt med gødning på."@da ]
-    # Kilde, læst: guleroden er en pælerod. https://lex.dk/gulerod
-    # Kilde, læst: kartoflen er en stængelknold. https://lex.dk/knold
-    # Kilde, læst: løget er omdannede blade. https://da.wikipedia.org/wiki/L%C3%B8gplante
-    # Mangler kilde: kaktussens torne er blade.
+      f:text "Når blomsten er færdig, falder kronbladene af. Bunden svulmer op og bliver til en frugt med frø i. Derfor er en tomat også en frugt. Hvorfor er mange frugter søde? Så spiser dyr dem, og frøene bliver båret langt væk og lagt med gødning på."@da ;
+      f:sources (
+        [ f:claim "Frugten bliver til af blomsten."@da ; f:title "Frugt, Lex" ; f:url <https://lex.dk/frugt> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Frø kan komme ud igen, når et dyr har spist frugten, og så spire."@da ; f:title "Frø, Lex" ; f:url <https://lex.dk/fr%C3%B8> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "plant-disguise" ;
-      f:text "Delene kan være klædt ud. Guleroden er en rod fuld af gemt mad. Kartoflen er en stængel under jorden, og dens øjne er små knopper. Løget er tykke blade. Kaktussens torne er også blade, og stængelen laver maden i stedet."@da ]
-    # Kilde, læst: længdevæksten sker i spidsen. https://lex.dk/st%C3%A6ngel
+      f:text "Delene kan være klædt ud. Guleroden er en rod fuld af gemt mad. Kartoflen er en stængel under jorden, og dens øjne er små knopper. Løget er tykke blade. Kaktussens torne er også blade, og stængelen laver maden i stedet."@da ;
+      f:sources (
+        [ f:claim "Guleroden er en rod."@da ; f:title "Gulerod, Lex" ; f:url <https://lex.dk/gulerod> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kartoflen er en del af stænglen."@da ; f:title "Knold, Lex" ; f:url <https://lex.dk/knold> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Løget består af omdannede blade."@da ; f:title "Løgplante, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/L%C3%B8gplante> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kaktussens torne er omdannede blade."@da ; f:title "Kaktus-familien, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Kaktus-familien> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "plant-rings" ;
-      f:text "Et træ er også en plante, og stammen er en stængel. Hvert år lægger den {a:en ring} mere på udenpå. Men træet bliver kun højere i {b:spidserne af grenene}. Stammen strækker sig ikke som et elastikbånd."@da ]
-    # Kilde, læst: lyst om foråret, mørkt sidst, ingen klare ringe i regnskov. https://da.wikipedia.org/wiki/%C3%85rring
+      f:text "Et træ er også en plante, og stammen er en stængel. Hvert år lægger den {a:en ring} mere på udenpå. Men træet bliver kun højere i {b:spidserne af grenene}. Stammen strækker sig ikke som et elastikbånd."@da ;
+      f:sources (
+        [ f:claim "En stængel vokser i spidsen."@da ; f:title "Stængel, Lex" ; f:url <https://lex.dk/st%C3%A6ngel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "plant-rings" ;
-      f:text "Hvorfor kan man se ringene? Om foråret vokser træet hurtigt, og det nye træ bliver lyst. Sidst på sommeren vokser det langsomt og bliver mørkt. Om vinteren holder det pause. Hvor det er varmt hele året, har mange træer ingen tydelige ringe."@da ]
-    # Kilde, læst: mosser hæfter sig med tråde, ikke rødder. https://lex.dk/mosser
-    # Kilde, læst: fluefangeren klapper sammen. https://da.wikipedia.org/wiki/K%C3%B8d%C3%A6dende_plante
-    # Kilde, læst: kødædende planter får kvælstof og fosfor af byttet. https://lex.dk/k%C3%B8d%C3%A6dende_planter
+      f:text "Hvorfor kan man se ringene? Om foråret vokser træet hurtigt, og det nye træ bliver lyst. Sidst på sommeren vokser det langsomt og bliver mørkt. Om vinteren holder det pause. Hvor det er varmt hele året, har mange træer ingen tydelige ringe."@da ;
+      f:sources (
+        [ f:claim "Træet laver lyst ved om foråret og mørkt ved sidst på sommeren. I regnskoven er der tit ingen klare ringe."@da ; f:title "Årring, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/%C3%85rring> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "plant-trap" ;
-      f:text "Har alle planter de fire dele? Nej, mos har ingen rigtige rødder, og en bregne får aldrig blomster. Fluefangeren har blade, der klapper sammen om fluer. Den lever stadig af lys. Fluerne giver den de salte, der mangler i den dårlige jord."@da ]
+      f:text "Har alle planter de fire dele? Nej, mos har ingen rigtige rødder, og en bregne får aldrig blomster. Fluefangeren har blade, der klapper sammen om fluer. Den lever stadig af lys. Fluerne giver den de salte, der mangler i den dårlige jord."@da ;
+      f:sources (
+        [ f:claim "Mosser har ikke rigtige rødder."@da ; f:title "Mosser, Lex" ; f:url <https://lex.dk/mosser> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Fluefangeren klapper sine blade sammen om et insekt."@da ; f:title "Kødædende plante, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/K%C3%B8d%C3%A6dende_plante> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kødædende planter får kvælstof og fosfor fra de dyr, de fanger."@da ; f:title "Kødædende planter, Lex" ; f:url <https://lex.dk/k%C3%B8d%C3%A6dende_planter> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:plantens-dele-rod-staengel-blad

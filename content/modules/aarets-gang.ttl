@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Emnet kræver kun Levende eller ikke. Årstidernes årsag er forklaret kort her. Den får sit eget emne senere (f:aarstider-forklaret).
 #
@@ -8,9 +9,8 @@
 # - Månederne i Pindsvinets dvale er talt efter i kalenderen. Resten er fakta og rækkefølger, og kilderne står her og på kortene.
 # - Belæg: hver linje i teksterne er prøvet som svar.
 #
-# Kilder: hver kilde står lige over det trin eller den opgave, den støtter. »Læst« betyder, at siden er åbnet, og at den siger det samme.
-# »Ikke åbnet« betyder, at netværket spærrede for siden. Så er påstanden kun set i et søgeresultat.
-# Kilden til hvert kort står på kortet. Den viser, hvad dyret eller planten er.
+# Kilderne står ved det trin eller den opgave, de er belæg for. Uden f:read er siden ikke åbnet.
+# Kilden på et kort viser, hvad dyret eller planten er.
 
 f:modul-aarets-gang a f:Module ;
   f:teaches f:aarets-gang ;
@@ -18,76 +18,111 @@ f:modul-aarets-gang a f:Module ;
   f:steps (
     [ f:figure "year-ring" ;
       f:text "Året går i ring: forår, sommer, efterår og vinter. Så begynder det forfra. Det sker i samme rækkefølge hver gang. Derfor kan dyr og planter gøre sig klar, før det bliver koldt."@da ]
-    # Kilde, læst: Solen højt og lange dage om sommeren, lavt og korte dage om vinteren. https://lex.dk/%C3%A5rstider
     [ f:figure "year-sun" ;
-      f:text "Om sommeren står Solen {a:højt}, og dagen er lang. Om vinteren står den lavt, og dagen er kort. Lavt lys bliver bredt ud over {b:mere jord}. Så er der mindre varme til hvert sted."@da ]
-    # Kilde, læst: Jordens hældning giver årstiderne. https://lex.dk/%C3%A5rstider
-    # Kilde, læst: Jorden er nærmest Solen i januar. https://lex.dk/Jorden
+      f:text "Om sommeren står Solen {a:højt}, og dagen er lang. Om vinteren står den lavt, og dagen er kort. Lavt lys bliver bredt ud over {b:mere jord}. Så er der mindre varme til hvert sted."@da ;
+      f:sources (
+        [ f:claim "Om sommeren står Solen højt, og dagene er lange. Om vinteren er det omvendt."@da ; f:title "Årstider, Lex" ; f:url <https://lex.dk/%C3%A5rstider> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "year-tilt" ;
-      f:text "Hvorfor skifter det? Jorden hælder, og den rejser rundt om Solen på et år. {a:Vores del} af Jorden vender først mod Solen og et halvt år senere væk fra den. Det er ikke, fordi vi kommer tættere på. Jorden er faktisk tættest på Solen i januar."@da ]
-    # Kilde, læst: et stort sammenstød, da Jorden var ny. https://lex.dk/M%C3%A5nen
-    # Mangler kilde: sammenstødet også gav hældningen.
+      f:text "Hvorfor skifter det? Jorden hælder, og den rejser rundt om Solen på et år. {a:Vores del} af Jorden vender først mod Solen og et halvt år senere væk fra den. Det er ikke, fordi vi kommer tættere på. Jorden er faktisk tættest på Solen i januar."@da ;
+      f:sources (
+        [ f:claim "Jordens hældning giver årstiderne."@da ; f:title "Årstider, Lex" ; f:url <https://lex.dk/%C3%A5rstider> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Jorden er tættest på Solen i januar."@da ; f:title "Jorden, Lex" ; f:url <https://lex.dk/Jorden> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "year-tilt" ;
-      f:text "Hvorfor hælder Jorden? De fleste forskere tror, at noget meget stort ramte den, da den var ny. Årstiderne får også deres eget emne."@da ]
-    # Kilde, læst: løvfald begynder, når dagens længde og temperaturen kommer under en grænse. https://lex.dk/l%C3%B8vfald
-    # Kilde, læst: bævreasp går efter lyset og ikke vejret, men hvad i lyset er ikke afklaret (2021). https://pmc.ncbi.nlm.nih.gov/articles/PMC8248097
-    # Kilde, læst: æble og pære går efter kulde og ikke efter dagens længde. https://pmc.ncbi.nlm.nih.gov/articles/PMC3223040
+      f:text "Hvorfor hælder Jorden? De fleste forskere tror, at noget meget stort ramte den, da den var ny. Årstiderne får også deres eget emne."@da ;
+      f:sources (
+        [ f:claim "Et stort sammenstød, da Jorden var ny, menes at have lavet Månen."@da ; f:title "Månen, Lex" ; f:url <https://lex.dk/M%C3%A5nen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Det samme sammenstød kan have givet Jorden sin hældning."@da ; f:title "Giant-impact hypothesis, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Giant-impact_hypothesis> ]
+      ) ]
     [ f:figure "year-days" ;
-      f:text "Så hvordan ved træet, at det snart bliver vinter? Mange træer mærker på lyset, at det er efterår. Vejret kan snyde, men {a:dagens længde} er den samme på den samme dato hvert år. Æbletræet går mere efter kulden. Præcis hvad i lyset træerne mærker, undersøger forskerne stadig."@da ]
-    # Kilde, læst: det gule ses, når klorofyl bliver nedbrudt. https://lex.dk/carotenoider
+      f:text "Så hvordan ved træet, at det snart bliver vinter? Mange træer mærker på lyset, at det er efterår. Vejret kan snyde, men {a:dagens længde} er den samme på den samme dato hvert år. Æbletræet går mere efter kulden. Præcis hvad i lyset træerne mærker, undersøger forskerne stadig."@da ;
+      f:sources (
+        [ f:claim "Løvfald begynder, når dagens længde og temperaturen kommer under en grænse."@da ; f:title "Løvfald, Lex" ; f:url <https://lex.dk/l%C3%B8vfald> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Bævreaspen går efter lyset og ikke efter vejret. Præcis hvad i lyset den mærker, er ikke afklaret."@da ; f:title "Stem girdling affects the onset of autumn senescence in aspen in interaction with metabolic signals, Physiologia Plantarum" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC8248097> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Æble og pære går efter kulden og ikke efter dagens længde."@da ; f:title "Temperature rather than photoperiod controls growth cessation and dormancy in Sorbus species, Journal of Experimental Botany" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC3223040> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "year-colours" ;
-      f:text "Bladet er {b:grønt}, fordi det er fuldt af klorofyl, stoffet, der fanger lyset. Om efteråret holder træet op med at lave det. Så kan man se det {a:gule}. Det var der hele sommeren, gemt under det grønne."@da ]
-    # Kilde, læst: de røde farver dannes om efteråret, mest i sol og kulde. https://lex.dk/carotenoider
-    # Kilde, ikke åbnet: hvorfor bladene bliver røde, er ikke afklaret. https://videnskab.dk/naturvidenskab/hvorfor-skifter-bladene-farve-om-efteraaret/
+      f:text "Bladet er {b:grønt}, fordi det er fuldt af klorofyl, stoffet, der fanger lyset. Om efteråret holder træet op med at lave det. Så kan man se det {a:gule}. Det var der hele sommeren, gemt under det grønne."@da ;
+      f:sources (
+        [ f:claim "Det gule i bladet ses, når det grønne klorofyl er nedbrudt."@da ; f:title "Carotenoider, Lex" ; f:url <https://lex.dk/carotenoider> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "year-colours" ;
-      f:text "Nogle blade bliver røde. Den farve var der ikke før, for træet laver den om efteråret, lige før bladet falder. Hvorfor bruge kræfter på det? Måske beskytter den mod sollys, eller måske advarer den insekter. Det er forskerne ikke enige om."@da ]
+      f:text "Nogle blade bliver røde. Den farve var der ikke før, for træet laver den om efteråret, lige før bladet falder. Hvorfor bruge kræfter på det? Måske beskytter den mod sollys, eller måske advarer den insekter. Det er forskerne ikke enige om."@da ;
+      f:sources (
+        [ f:claim "De røde farver bliver dannet om efteråret."@da ; f:title "Carotenoider, Lex" ; f:url <https://lex.dk/carotenoider> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Forskerne er ikke enige om, hvorfor bladene bliver røde."@da ; f:title "Hvorfor skifter bladene farve om efteråret?, Videnskab.dk" ; f:url <https://videnskab.dk/naturvidenskab/hvorfor-skifter-bladene-farve-om-efteraaret/> ]
+      ) ]
     [ f:figure "year-leaf-off" ;
       f:text "Hvorfor ender bladet med at være brunt? Til sidst går det gule også i stykker. Så ser man de brune stoffer, der er tilbage."@da ]
-    # Kilde, læst: løvfald sparer vand, og et lag dannes ved bladstilken. https://lex.dk/l%C3%B8vfald
     [ f:figure "year-leaf-off" ;
-      f:text "Hvorfor smider træet bladene væk? Et blad taber vand hele tiden. Om vinteren er vandet i jorden koldt eller frosset, og så kan rødderne næsten ikke drikke. Med blade på ville træet tørre ud. {a:Mellem gren og blad} danner det et tyndt lag, og så slipper bladet."@da ]
-    # Kilde, læst: lærk taber sine nåle. https://lex.dk/l%C3%A6rk
+      f:text "Hvorfor smider træet bladene væk? Et blad taber vand hele tiden. Om vinteren er vandet i jorden koldt eller frosset, og så kan rødderne næsten ikke drikke. Med blade på ville træet tørre ud. {a:Mellem gren og blad} danner det et tyndt lag, og så slipper bladet."@da ;
+      f:sources (
+        [ f:claim "Træet sparer vand ved at tabe bladene, og et særligt lag ved bladstilken slipper dem."@da ; f:title "Løvfald, Lex" ; f:url <https://lex.dk/l%C3%B8vfald> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "year-needles" ;
-      f:text "Grantræet beholder sine nåle. En nål er smal og har et lag voks, så den {a:taber lidt vand}. Så kan træet begynde med det samme, når lyset kommer. Lærken er en undtagelse. Den har nåle, men den taber dem hver vinter."@da ]
-    # Mangler kilde: nålen sidder i nogle år.
+      f:text "Grantræet beholder sine nåle. En nål er smal og har et lag voks, så den {a:taber lidt vand}. Så kan træet begynde med det samme, når lyset kommer. Lærken er en undtagelse. Den har nåle, men den taber dem hver vinter."@da ;
+      f:sources (
+        [ f:claim "Lærken er et nåletræ, der taber sine nåle om vinteren."@da ; f:title "Lærk, Lex" ; f:url <https://lex.dk/l%C3%A6rk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "year-needles" ;
-      f:text "Falder grannåle så aldrig af? Jo. En nål sidder i nogle år, og så falder den. Men de falder lidt efter lidt, og der kommer nye. Derfor er træet altid grønt."@da ]
-    # Kilde, læst: svalen flyver til det sydlige Afrika og spiser flyvende insekter. https://da.wikipedia.org/wiki/Landsvale
-    # Kilde, læst: musvitten æder også andet end insekter om vinteren. https://da.wikipedia.org/wiki/Musvit
-    # Mangler kilde: turen er cirka 10.000 kilometer.
+      f:text "Falder grannåle så aldrig af? Jo. Under et grantræ ligger der tit et lag af brune nåle. Men de falder lidt efter lidt, og der kommer nye. Derfor er træet altid grønt."@da ;
+      f:sources (
+        [ f:claim "Rødgranen er stedsegrøn."@da ; f:title "Rødgran, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/R%C3%B8dgran> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "year-swallow" ;
-      f:text "Svalen spiser insekter, mens den flyver. Om vinteren er der ingen i luften. Så flyver den til det sydlige Afrika, cirka {b:10.000 kilometer} væk. Det er mest maden, den rejser efter, ikke varmen. Musvitten kan spise frø, så den kan blive."@da ]
-    # Kilde, læst: maden om sommeren, Solen, stjernerne og magnetfeltet. https://lex.dk/fugletr%C3%A6k
+      f:text "Svalen spiser insekter, mens den flyver. Om vinteren er der ingen i luften. Så flyver den hele vejen til {b:det sydlige Afrika}. Det er mest maden, den rejser efter, ikke varmen. Musvitten kan spise frø, så den kan blive."@da ;
+      f:sources (
+        [ f:claim "Landsvalen spiser flyvende insekter og flyver til det sydlige Afrika om vinteren."@da ; f:title "Landsvale, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Landsvale> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Musvitten æder også frø om vinteren."@da ; f:title "Musvit, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Musvit> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "year-swallow" ;
-      f:text "Hvorfor bliver svalen ikke i Afrika? Om sommeren er der mange insekter her, og dagen er lang. Så kan den hente mere mad til sine unger. Den finder vej med Solen, stjernerne og Jordens magnetfelt. Hvordan det hele virker, ved forskerne ikke endnu."@da ]
-    # Kilde, læst: pulsen falder fra cirka 190 til cirka 20 slag, og kroppen kan blive 1 grad varm. https://lex.dk/pindsvin
+      f:text "Hvorfor bliver svalen ikke i Afrika? Om sommeren er der mange insekter her, og dagen er lang. Så kan den hente mere mad til sine unger. Den finder vej med Solen, stjernerne og Jordens magnetfelt. Hvordan det hele virker, ved forskerne ikke endnu."@da ;
+      f:sources (
+        [ f:claim "Trækfugle rejser efter maden og finder vej efter Solen, stjernerne og Jordens magnetfelt."@da ; f:title "Fugletræk, Lex" ; f:url <https://lex.dk/fugletr%C3%A6k> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "year-hedgehog" ;
-      f:text "Pindsvinet spiser også smådyr, men det kan ikke flyve væk. Det æder sig tykt og går i dvale. Dvale er ikke bare søvn, for kroppen bliver meget kold. Hjertet slår {b:cirka 20 slag} i minuttet i stedet for {a:190}. Så rækker fedtet hele vinteren."@da ]
+      f:text "Pindsvinet spiser også smådyr, men det kan ikke flyve væk. Det æder sig tykt og går i dvale. Dvale er ikke bare søvn, for kroppen bliver meget kold. Hjertet slår {b:cirka 20 slag} i minuttet i stedet for {a:190}. Så rækker fedtet hele vinteren."@da ;
+      f:sources (
+        [ f:claim "I dvale falder pindsvinets puls fra cirka 190 til cirka 20 slag i minuttet, og kroppen bliver kold."@da ; f:title "Pindsvin, Lex" ; f:url <https://lex.dk/pindsvin> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "year-hedgehog" ;
       f:text "Hvad sker der, når det fryser hårdt? Så bruger pindsvinet mere af sit fedt og varmer sig lidt op. Ellers ville det fryse til is. Når det bliver forår, varmer kroppen sig selv helt op igen."@da ]
-    # Kilde, læst: samler forråd og går ikke i dvale. https://lex.dk/egerngruppen
-    # Kilde, læst: sneharen skifter til hvid vinterpels. https://lex.dk/pels
-    # Kilde, læst: pelsskiftet følger mest dagens længde (undersøgt hos sneskoharen). https://pmc.ncbi.nlm.nih.gov/articles/PMC3973274
     [ f:figure "year-stay" ;
-      f:text "Egernet sover meget om vinteren, men det går ikke i dvale. Det lever af de nødder, det har gemt. Haren er vågen og får tykkere pels. I Norge skifter fjeldharen til hvid pels. Også den går mest efter dagens længde og ikke efter sneen."@da ]
-    # Kilde, læst: mariehønen overvintrer under løs bark. https://da.wikipedia.org/wiki/Marieh%C3%B8ns
-    # Kilde, læst: nældens takvinge overvintrer som voksen. https://da.wikipedia.org/wiki/N%C3%A6ldens_takvinge
-    # Kilde, læst: cellerne får mere sukker, så de ikke fryser i stykker. https://lex.dk/dvale
+      f:text "Egernet sover meget om vinteren, men det går ikke i dvale. Det lever af de nødder, det har gemt. Haren er vågen og får tykkere pels. I Norge skifter fjeldharen til hvid pels. Også den går mest efter dagens længde og ikke efter sneen."@da ;
+      f:sources (
+        [ f:claim "Egernet samler forråd og går ikke i dvale."@da ; f:title "Egerngruppen, Lex" ; f:url <https://lex.dk/egerngruppen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Sneharen får hvid pels om vinteren."@da ; f:title "Pels, Lex" ; f:url <https://lex.dk/pels> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Harens pelsskifte følger mest dagens længde. Det er undersøgt hos sneskoharen."@da ; f:title "Snowshoe hares display limited phenotypic plasticity to mismatch in seasonal camouflage, Proceedings of the Royal Society B: Biological Sciences" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC3973274> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "year-insects" ;
-      f:text "Hvor bliver insekterne af? De fleste er der endnu, men de sidder stille. Mariehønen sidder i en sprække. Nogle sommerfugle ligger i et hylster, en puppe, hele vinteren, og nogle er voksne og gemmer sig i et skur. Mange laver et stof i kroppen, så de ikke fryser til is."@da ]
-    # Kilde, læst: blomstrer i april og maj og har en jordstængel. https://da.wikipedia.org/wiki/Hvid_anemone
+      f:text "Hvor bliver insekterne af? De fleste er der endnu, men de sidder stille. Mariehønen sidder i en sprække. Nogle sommerfugle ligger i et hylster, en puppe, hele vinteren, og nogle er voksne og gemmer sig i et skur. Mange laver et stof i kroppen, så de ikke fryser til is."@da ;
+      f:sources (
+        [ f:claim "Mariehønen overvintrer som voksen, blandt andet under løs bark."@da ; f:title "Mariehøns, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Marieh%C3%B8ns> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Nældens takvinge overvintrer som voksen."@da ; f:title "Nældens takvinge, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/N%C3%A6ldens_takvinge> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Dyr i dvale kan have mere sukker i cellerne, så de ikke fryser i stykker."@da ; f:title "Dvale, Lex" ; f:url <https://lex.dk/dvale> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "year-anemone" ;
-      f:text "Hvorfor blomstrer anemonen, før træerne får blade? Fordi {a:lyset} så når helt ned til jorden. I juni er der skygge. Anemonen kan skynde sig, fordi den har mad gemt i en stængel under jorden fra sidste år."@da ]
-    # Kilde, læst: æble og pære skal have kulde for at bryde hvilen. https://pmc.ncbi.nlm.nih.gov/articles/PMC3223040
-    # Kilde, ikke åbnet: løg skal have kulde før blomst. https://extension.illinois.edu/blogs/garden-scoop/2015-01-09-vernalization-why-plants-need-winter
+      f:text "Hvorfor blomstrer anemonen, før træerne får blade? Fordi {a:lyset} så når helt ned til jorden. I juni er der skygge. Anemonen kan skynde sig, fordi den har mad gemt i en stængel under jorden fra sidste år."@da ;
+      f:sources (
+        [ f:claim "Den hvide anemone blomstrer i april og maj og har en jordstængel."@da ; f:title "Hvid anemone, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Hvid_anemone> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "year-anemone" ;
-      f:text "Hvorfor springer blomsterne så ikke ud i en varm uge i november? Mange løg og knopper skal først have været kolde i flere uger. Knoppen er som låst. Kulden låser op, og så kan varmen få den til at springe ud."@da ]
-    # Kilde, læst: byttet om på den sydlige halvkugle, regntid og tørtid ved ækvator. https://lex.dk/%C3%A5rstider
+      f:text "Hvorfor springer blomsterne så ikke ud i en varm uge i november? Mange løg og knopper skal først have været kolde i flere uger. Knoppen er som låst. Kulden låser op, og så kan varmen få den til at springe ud."@da ;
+      f:sources (
+        [ f:claim "Æble og pære skal have kulde i en tid, før knopperne kan springe ud."@da ; f:title "Temperature rather than photoperiod controls growth cessation and dormancy in Sorbus species, Journal of Experimental Botany" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC3223040> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Mange løg skal have en kold tid, før de kan blomstre."@da ; f:title "Vernalization: why plants need winter, University of Illinois Extension" ; f:url <https://extension.illinois.edu/blogs/garden-scoop/2015-01-09-vernalization-why-plants-need-winter> ]
+      ) ]
     [ f:figure "year-two-halves" ;
-      f:text "Når det er vinter i Danmark, er det sommer i Australien. Den ene halvdel af Jorden vender mod Solen, når den anden vender væk. {a:Midt på Jorden} er der ingen vinter. Dér står Solen højt på himlen hele året. Mange steder dér har de en regntid og en tørketid i stedet."@da ]
-    # Kilde, ikke åbnet: musvitter og larver, der ikke længere passer sammen (Visser m.fl. 1998). https://doi.org/10.1098/rspb.1998.0514
+      f:text "Når det er vinter i Danmark, er det sommer i Australien. Den ene halvdel af Jorden vender mod Solen, når den anden vender væk. {a:Midt på Jorden} er der ingen vinter. Dér står Solen højt på himlen hele året. Mange steder dér har de en regntid og en tørketid i stedet."@da ;
+      f:sources (
+        [ f:claim "På den sydlige halvkugle er årstiderne byttet om, og nær ækvator er der regntid og tørtid."@da ; f:title "Årstider, Lex" ; f:url <https://lex.dk/%C3%A5rstider> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "year-days" ;
-      f:text "Hvad sker der, når foråret bliver varmere end før? Larverne kommer tidligere, for de går efter varmen. Musvitten går mest efter dagens længde. Nogle steder får den nu unger, når de fleste larver er væk. De to ure passer ikke længere sammen."@da ]
+      f:text "Hvad sker der, når foråret bliver varmere end før? Larverne kommer tidligere, for de går efter varmen. Musvitten går mest efter dagens længde. Nogle steder får den nu unger, når de fleste larver er væk. De to ure passer ikke længere sammen."@da ;
+      f:sources (
+        [ f:claim "Musvittens unger og larverne passer ikke længere sammen, når foråret bliver varmere."@da ; f:title "Visser m.fl., 1998: Warmer springs lead to mistimed reproduction in great tits, Proceedings of the Royal Society B" ; f:url <https://doi.org/10.1098/rspb.1998.0514> ]
+      ) ]
   ) ;
   f:tasks (
     f:aarets-gang-hvad-goer-dyret
@@ -103,7 +138,6 @@ f:modul-aarets-gang a f:Module ;
     f:aarets-gang-for-tidligt
   ) .
 
-# Kilde, læst: vandflagermusen er i dvale frostfrie steder. https://da.wikipedia.org/wiki/Vandflagermus
 f:aarets-gang-hvad-goer-dyret a f:SortTask ; f:exercises f:aarets-gang ;
   f:prompt "Her er en hare, en vandflagermus, et pindsvin, en ræv og en svale. Hvad gør de om vinteren i Danmark?"@da ;
   f:groups (
@@ -112,7 +146,10 @@ f:aarets-gang-hvad-goer-dyret a f:SortTask ; f:exercises f:aarets-gang ;
     [ f:label "Er vågen"@da ; f:cards ( f:vinter-hare f:vinter-raev ) ]
   ) ;
   f:hint "Hvad spiser de? Kan man finde det i januar?"@da ;
-  f:because "Svalen, vandflagermusen og pindsvinet lever af smådyr, og dem er der næsten ingen af. Nogle andre flagermus rejser, men vandflagermusen lever af sit fedt et køligt sted uden frost. Haren finder græs og bark, og ræven finder mus."@da .
+  f:because "Svalen, vandflagermusen og pindsvinet lever af smådyr, og dem er der næsten ingen af. Nogle andre flagermus rejser, men vandflagermusen lever af sit fedt et køligt sted uden frost. Haren finder græs og bark, og ræven finder mus."@da ;
+  f:sources (
+    [ f:claim "Vandflagermusen er i dvale på frostfrie steder."@da ; f:title "Vandflagermus, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Vandflagermus> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
 
 f:aarets-gang-naale-og-blade a f:SortTask ; f:exercises f:aarets-gang ;
   f:prompt "Her er bøg, fyr, gran, lærk og et æbletræ. Hvem står bar om vinteren?"@da ;
@@ -155,12 +192,14 @@ f:aarets-gang-svalens-aar a f:OrderTask ; f:exercises f:aarets-gang ;
   f:hint "Hvorfor rejser den? Det skal ske, før den tager af sted."@da ;
   f:because "Der er mange insekter om sommeren, og dem skal ungerne have. Når de bliver færre, flyver svalen efter maden."@da .
 
-# Kilde, læst: samme svar som i trinnet om lyset. https://pmc.ncbi.nlm.nih.gov/articles/PMC8248097
 f:aarets-gang-varm-oktober a f:OrderTask ; f:exercises f:aarets-gang ;
   f:prompt "Det bliver en usædvanligt varm uge sidst i oktober. Alligevel mister bævreaspen sine blade. Den går efter lyset. Læg det i den rækkefølge, det sker."@da ;
   f:order ( "Der kommer mindre lys hver dag"@da "Bladene mærker det"@da "Træet laver ikke mere klorofyl"@da "Bladene bliver gule"@da "Bladene falder, mens det er varmt"@da ) ;
   f:hint "Hvad holder træet øje med? Er det varmen?"@da ;
-  f:because "Lyset aftager på samme måde hvert år, om det er varmt eller koldt. Derfor lader bævreaspen sig ikke snyde. Kulde kan gøre det hurtigere, men den er ikke nødvendig."@da .
+  f:because "Lyset aftager på samme måde hvert år, om det er varmt eller koldt. Derfor lader bævreaspen sig ikke snyde. Kulde kan gøre det hurtigere, men den er ikke nødvendig."@da ;
+  f:sources (
+    [ f:claim "Bævreaspen skifter farve på næsten samme dato hvert år, uanset vejret."@da ; f:title "Stem girdling affects the onset of autumn senescence in aspen in interaction with metabolic signals, Physiologia Plantarum" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC8248097> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
 
 f:aarets-gang-omvendt-aar a f:NumberTask ; f:exercises f:aarets-gang ;
   f:prompt "En familie i Australien fejrer midsommer sidst i december. Hvor mange måneder senere er det midsommer i Danmark?"@da ;
@@ -168,13 +207,15 @@ f:aarets-gang-omvendt-aar a f:NumberTask ; f:exercises f:aarets-gang ;
   f:hint "Når det er sommer det ene sted, er det vinter det andet. Hvilken måned er det midsommer hos os? Tæl dertil."@da ;
   f:because "Midsommer i Danmark er sidst i juni. Det er et halvt år senere, altså 6 måneder. Så vender vores halvdel af Jorden mod Solen."@da .
 
-# Kilde, læst: pindsvinets puls. https://lex.dk/pindsvin
-# Kilde, læst: en voksens hvilepuls er 50 til 80. https://lex.dk/puls
 f:aarets-gang-hjertet-slaar a f:OrderTask ; f:exercises f:aarets-gang ;
   f:prompt "Hvis hjerte slår langsomst? Læg det langsomste først."@da ;
   f:order ( "et pindsvin i dvale"@da "et voksent menneske, der hviler sig"@da "et voksent menneske, der går en tur"@da "et pindsvin om sommeren"@da ) ;
   f:hint "Pindsvinets hjerte er meget hurtigt, når det er vågent. Hvor mange slag var det?"@da ;
-  f:because "I dvale er det cirka 20 slag i minuttet. Et voksent menneske, der hviler sig, har mellem 50 og 80. På en gåtur går hjertet hurtigere, tit omkring 100. Det vågne pindsvin har cirka 190."@da .
+  f:because "I dvale er det cirka 20 slag i minuttet. Et voksent menneske, der hviler sig, har mellem 50 og 80. På en gåtur går hjertet hurtigere, tit omkring 100. Det vågne pindsvin har cirka 190."@da ;
+  f:sources (
+    [ f:claim "Pindsvinets puls falder fra cirka 190 til cirka 20 slag i minuttet i dvale."@da ; f:title "Pindsvin, Lex" ; f:url <https://lex.dk/pindsvin> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "En voksen, der hviler, har en puls mellem 50 og 80."@da ; f:title "Puls, Lex" ; f:url <https://lex.dk/puls> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
 
 f:aarets-gang-for-tidligt a f:EvidenceTask ; f:exercises f:aarets-gang ;
   f:prompt "En musvit får færre unger, end den plejer. Peg på den linje, der viser, hvad ungerne manglede."@da ;

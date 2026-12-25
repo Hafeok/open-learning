@@ -1,64 +1,88 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
 # - Et særskilt script tæller båndene i vary-snails-task og søjlerne i vary-chart-task.
 # - Hvad der er forskelle inden for én art, er fakta. Kilden står på hvert kort eller her.
 # - Belæg: hver linje i teksterne er prøvet som svar.
 #
-# Kilder: hver kilde står lige over det trin eller den opgave, den støtter. »Læst« betyder, at siden er åbnet, og at den siger det samme.
-# »Ikke åbnet« betyder, at netværket spærrede for siden. Så er påstanden kun set i et søgeresultat.
-# Kilden til hvert kort står på kortet. Den viser, hvad dyret eller planten er.
+# Kilderne står ved det trin eller den opgave, de er belæg for. Uden f:read er siden ikke åbnet.
+# Kilden på et kort viser, hvad dyret eller planten er.
 
 f:modul-variation a f:Module ;
   f:teaches f:variation ;
   f:question "Hvordan kan en pingvinunge finde sin mor eller far blandt tusind andre?"@da ;
   f:steps (
-    # Kilde, læst: lundsneglens bånd. https://lex.dk/lundsnegl
     [ f:figure "vary-two-snails" ;
-      f:text "Her er to lundsnegle. Den ene har fem bånd på huset, og den anden har ingen. De ligner to slags, men de er samme slags. Slår du dem op i en bog, står der ét navn."@da ]
-    # Kilde, læst: hvad en art er, og undtagelserne. https://lex.dk/art
+      f:text "Her er to lundsnegle. Den ene har fem bånd på huset, og den anden har ingen. De ligner to slags, men de er samme slags. Slår du dem op i en bog, står der ét navn."@da ;
+      f:sources (
+        [ f:claim "Lundsnegle har forskellige farver og bånd."@da ; f:title "Lundsnegl, Lex" ; f:url <https://lex.dk/lundsnegl> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "vary-duck-pair" ;
-      f:text "En slags hedder en art. Dyr af samme art kan få unger sammen, og ungerne kan selv få unger. Hannen og hunnen af en gråand ser meget forskellige ud, men de er én art. Reglen har undtagelser, og biologer kan være uenige om en art."@da ]
-    # Kilde, læst: op til 5 bånd eller ingen, hos den nære slægtning havesneglen. https://da.wikipedia.org/wiki/Havesnegl
+      f:text "En slags hedder en art. Dyr af samme art kan få unger sammen, og ungerne kan selv få unger. Hannen og hunnen af en gråand ser meget forskellige ud, men de er én art. Reglen har undtagelser, og biologer kan være uenige om en art."@da ;
+      f:sources (
+        [ f:claim "Dyr af samme art kan få unger, der selv kan få unger."@da ; f:title "Art, Lex" ; f:url <https://lex.dk/art> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "vary-two-ways" ;
-      f:text "Der er to slags forskelle. Nogle kan tælles, som antallet af bånd fra 0 til 5. Andre glider lidt efter lidt, som længden. Der er altid plads til en snegl midt imellem to andre."@da ]
+      f:text "Der er to slags forskelle. Nogle kan tælles, som antallet af bånd fra 0 til 5. Andre glider lidt efter lidt, som længden. Der er altid plads til en snegl midt imellem to andre."@da ;
+      f:sources (
+        [ f:claim "Havesneglen, som er i nær slægt med lundsneglen, har op til fem bånd eller ingen."@da ; f:title "Havesnegl, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Havesnegl> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "vary-chart" ;
       f:text "Mål 12 snegle, og sæt dem i {a:søjler}. De fleste er midt i. Få er meget små, og få er meget store. Sådan ser det tit ud, når man måler en flok af samme art og alder."@da ]
     [ f:figure "vary-coins" ;
       f:text "Hvorfor er de fleste midt i? Længden bestemmes af mange små ting. Nogle {a:gør sneglen større}, og nogle {b:gør den mindre}. Tit går de lige op. Det er sjældent, at alle peger samme vej på én gang."@da ]
     [ f:figure "vary-recipe" ;
       f:text "Hvor kommer forskellene fra? For det første fra forældrene. Hver unge får en opskrift, der er blandet af {a:den enes} og {b:den andens}. Opskriften hedder dna. Den bliver blandet på en ny måde hver gang, så to søskende er næsten aldrig ens."@da ]
-    # Kilde, læst: farven skifter med jordens surhed. https://pmc.ncbi.nlm.nih.gov/articles/PMC9739076
     [ f:figure "vary-hortensia" ;
-      f:text "For det andet fra det liv, man får. De to blomster er stiklinger af den samme plante, så opskriften er den samme. I {b:sur jord} bliver de blå. I {a:jord med kalk} bliver de lyserøde. Mad, lys og sygdom ændrer også et dyr."@da ]
-    # Kilde, læst: aluminium og sur jord giver den blå farve. https://pmc.ncbi.nlm.nih.gov/articles/PMC3430636
+      f:text "For det andet fra det liv, man får. De to blomster er stiklinger af den samme plante, så opskriften er den samme. I {b:sur jord} bliver de blå. I {a:jord med kalk} bliver de lyserøde. Mad, lys og sygdom ændrer også et dyr."@da ;
+      f:sources (
+        [ f:claim "Den samme hortensia får en anden farve, når jorden bliver mere eller mindre sur."@da ; f:title "Comparative Transcriptome Analysis Unveils the Molecular Mechanism Underlying Sepal Colour Changes under Acidic pH Substratum in Hydrangea macrophylla, International Journal of Molecular Sciences" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC9739076> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "vary-hortensia" ;
-      f:text "Hvorfor {b:blå} i sur jord? Der er metallet aluminium i jorden. I sur jord kan planten suge det op, og så bliver blomsten blå. Er der kalk, sidder det fast i jorden. Hvide hortensiaer skifter ikke."@da ]
-    # Kilde, læst: fingeraftryk dannes i fosteret og er forskellige fra person til person. https://lex.dk/fingeraftryk
-    # Kilde, læst: enæggede tvillinger har samme arv. https://lex.dk/tvillinger
+      f:text "Hvorfor {b:blå} i sur jord? Der er metallet aluminium i jorden. I sur jord kan planten suge det op, og så bliver blomsten blå. Er der kalk, sidder det fast i jorden. Hvide hortensiaer skifter ikke."@da ;
+      f:sources (
+        [ f:claim "Aluminium fra sur jord gør hortensiaen blå."@da ; f:title "Tonoplast- and Plasma Membrane-Localized Aquaporin-Family Transporters in Blue Hydrangea Sepals of Aluminum Hyperaccumulating Plant, PLoS ONE" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC3430636> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "vary-fingerprint" ;
-      f:text "For det tredje fra små tilfældigheder. Enæggede tvillinger begyndte som én celle, blev til en klump, og så delte klumpen sig i to. De har samme opskrift og vokser i den samme mave. Alligevel er deres fingeraftryk ikke ens. Huden folder sig, mens fingeren vokser, og små skub gør linjerne forskellige."@da ]
-    # Kilde, læst: ændringer kan være skadelige eller nyttige. https://lex.dk/mutation
-    # Kilde, læst: de fleste ændringer betyder ikke noget. https://lex.dk/Kimura_Motoo
+      f:text "For det tredje fra små tilfældigheder. Enæggede tvillinger begyndte som én celle, blev til en klump, og så delte klumpen sig i to. De har samme opskrift og vokser i den samme mave. Alligevel er deres fingeraftryk ikke ens. Huden folder sig, mens fingeren vokser, og små skub gør linjerne forskellige."@da ;
+      f:sources (
+        [ f:claim "Fingeraftryk bliver dannet, før man er født, og er forskellige fra person til person."@da ; f:title "Fingeraftryk, Lex" ; f:url <https://lex.dk/fingeraftryk> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Enæggede tvillinger har den samme arv."@da ; f:title "Tvillinger, Lex" ; f:url <https://lex.dk/tvillinger> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "vary-recipe" ;
-      f:text "Hvor kommer helt nye forskelle fra? En opskrift bliver kopieret igen og igen. En gang imellem sker der en lille fejl. De fleste mærker man ikke, nogle er skadelige, og få er nyttige. Det får sit eget emne: Mutationer."@da ]
-    # Kilde, ikke åbnet: mønstret er forskelligt og ændrer sig ikke med alderen. https://peerj.com/articles/5690
+      f:text "Hvor kommer helt nye forskelle fra? En opskrift bliver kopieret igen og igen. En gang imellem sker der en lille fejl. De fleste mærker man ikke, nogle er skadelige, og få er nyttige. Det får sit eget emne: Mutationer."@da ;
+      f:sources (
+        [ f:claim "En ændring i arven kan være skadelig eller nyttig."@da ; f:title "Mutation, Lex" ; f:url <https://lex.dk/mutation> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "De fleste ændringer betyder ikke noget for dyret."@da ; f:title "Kimura Motoo, Lex" ; f:url <https://lex.dk/Kimura_Motoo> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "vary-giraffe" ;
-      f:text "En giraf har de samme pletter hele livet, og ingen anden har præcis de samme. Derfor kan forskere genkende den på et foto. De behøver ikke sætte et mærke i øret. Det samme kan man gøre med zebraer og med hvalers haler."@da ]
-    # Kilde, ikke åbnet: kaldet og 0,23 sekund (Jouventin m.fl. 1999). https://doi.org/10.1006/anbe.1999.1086
+      f:text "En giraf har de samme pletter hele livet, og ingen anden har præcis de samme. Derfor kan forskere genkende den på et foto. De behøver ikke sætte et mærke i øret. Det samme kan man gøre med zebraer og med hvalers haler."@da ;
+      f:sources (
+        [ f:claim "Giraffens pletter har den samme form hele livet."@da ; f:title "Lee m.fl., 2018: Seeing spots, om giraffers pletter, PeerJ" ; f:url <https://peerj.com/articles/5690> ]
+      ) ]
     [ f:figure "vary-penguins" ;
-      f:text "Dyr kender også forskel på hinanden. {b:Forælderen} kommer hjem med mad og kalder. Hver voksen kongepingvin har sit eget kald. {a:Ungen} kan høre det midt i larmen. Den behøver kun at høre cirka et kvart sekund."@da ]
+      f:text "Dyr kender også forskel på hinanden. {b:Forælderen} kommer hjem med mad og kalder. Hver voksen kongepingvin har sit eget kald. {a:Ungen} kan høre det midt i larmen. Den behøver kun at høre cirka et kvart sekund."@da ;
+      f:sources (
+        [ f:claim "Kongepingvinens unge kan kende sin forælders kald på et øjeblik."@da ; f:title "Jouventin m.fl., 1999: om kongepingviners kald, Animal Behaviour" ; f:url <https://doi.org/10.1006/anbe.1999.1086> ]
+      ) ]
     [ f:figure "vary-penguins" ;
       f:text "Hvorfor skal ungen finde netop sin egen? De andre voksne har kun mad med til deres egen unge. Finder den ikke den rigtige, sulter den. Forskellen i kaldet er altså ikke pynt. Den kan redde et liv."@da ]
-    # Kilde, læst: kartoffelpesten fra 1845. https://lex.dk/kartoffel
     [ f:figure "vary-potato" ;
-      f:text "Forskelle kan redde en hel flok. I 1845 kom der en ny kartoffelsygdom til Irland. Næsten alle dyrkede den samme slags kartoffel, og planterne var kopier af hinanden. Så den, der slog én ihjel, kunne slå dem alle ihjel. Er planterne forskellige, klarer nogle sig tit."@da ]
-    # Kilde, læst: over en million døde. https://da.wikipedia.org/wiki/Kartoffelskimmel
+      f:text "Forskelle kan redde en hel flok. I 1845 kom der en ny kartoffelsygdom til Irland. Næsten alle dyrkede den samme slags kartoffel, og planterne var kopier af hinanden. Så den, der slog én ihjel, kunne slå dem alle ihjel. Er planterne forskellige, klarer nogle sig tit."@da ;
+      f:sources (
+        [ f:claim "Kartoffelsygdommen kom til Irland i 1845."@da ; f:title "Kartoffel, Lex" ; f:url <https://lex.dk/kartoffel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "vary-potato" ;
-      f:text "Mange fattige i Irland levede næsten kun af kartofler. Cirka en million mennesker døde af sult og sygdom, og endnu flere rejste væk. Der var anden mad i landet, men mange havde ikke råd til den."@da ]
-    # Kilde, læst: 4 til 5 millioner forskelle ud af cirka 3 milliarder tegn. https://pmc.ncbi.nlm.nih.gov/articles/PMC4750478
+      f:text "Mange fattige i Irland levede næsten kun af kartofler. Cirka en million mennesker døde af sult og sygdom, og endnu flere rejste væk. Der var anden mad i landet, men mange havde ikke råd til den."@da ;
+      f:sources (
+        [ f:claim "Over en million mennesker døde af hungersnøden i Irland."@da ; f:title "Kartoffelskimmel, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Kartoffelskimmel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "vary-recipe" ;
-      f:text "Hvor forskellige er mennesker så? To menneskers opskrifter er cirka 999 ud af 1000 dele ens. Den sidste del giver hår, højde og meget andet. Så begge dele er sandt: ingen er helt ens, og alle er næsten ens."@da ]
+      f:text "Hvor forskellige er mennesker så? To menneskers opskrifter er cirka 999 ud af 1000 dele ens. Den sidste del giver hår, højde og meget andet. Så begge dele er sandt: ingen er helt ens, og alle er næsten ens."@da ;
+      f:sources (
+        [ f:claim "To mennesker er forskellige 4 til 5 millioner steder i en opskrift på cirka 3 milliarder tegn."@da ; f:title "A global reference for human genetic variation, Nature" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC4750478> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:variation-taelle-eller-maale
