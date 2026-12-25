@@ -321,7 +321,7 @@ flowchart TD
 
 Alle former undtagen `CalculationTemplate` kan også have en `figure` ved siden af. Et modul kan blande former, og alle tæller med i de 5 rigtige. Har det både tal- og figuropgaver, vælger barnet selv.
 
-I `PunctuateTask` får ordet efter et punktum selv stort begyndelsesbogstav, når barnet sætter det. Lad derfor aldrig et navn eller ordet *I* stå først efter et punktum i teksten, for så viser app'en det med lille. Teksten må kun kunne deles på én måde.
+I `PunctuateTask` får ordet efter et punktum selv stort begyndelsesbogstav, når barnet sætter det. Lad derfor aldrig et navn eller ordet *I* stå først efter et punktum i teksten, for så viser app'en det med lille. Teksten må kun kunne deles på én måde. Oplæsningen læser teksten uden de tegn, der mangler, for ellers røber pauserne svaret.
 
 En `TryTask` bliver ikke rettet, så to af felterne bruges anderledes. `hint` kan ses fra begyndelsen og hjælper den, der ikke kan komme i gang. `because` kommer efter *Færdig* og siger, hvad barnet kan se efter i sit eget. App'en skriver hverken *Ja.* eller *Ikke endnu.* foran.
 
