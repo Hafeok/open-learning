@@ -35,7 +35,20 @@ Pilene går kun én vej. Serveren får aldrig noget om børnene, og den skriver 
 | Fremskridt | Aldrig af en opdatering | Varve i IndexedDB |
 
 Kan det nye ikke bruges (forkert hash, nyere `schema`, ingen forbindelse), bliver det gamle. Siden *Forældre* viser, hvordan det gik.
-Byggeriet finder selv filerne og skriver `manifest.json` med hver fils hash. Listen ligger ikke i repoet, så to nye moduler støder aldrig sammen i den. Indholdets version er udregnet af filerne.
+Byggeriet finder selv filerne og kører `Fundament.Publishing`, som skriver `index.json` og `manifest.json`. Manifestet har hver fils hash. De ligger ikke i repoet, så to nye moduler støder aldrig sammen i dem. Indholdets version er udregnet af filerne.
+
+### Hvad der hentes hvornår
+
+App'en må ikke blive langsommere at åbne, når der kommer flere moduler. Derfor venter den kun på det, den ikke kan åbne uden.
+
+| Del | Hentes | Læses |
+|---|---|---|
+| Emner, mål, dyr, stoffer og `index.json` | Før app'en åbner | Når den åbner |
+| Moduler | Før app'en åbner | Når modulet åbnes. Kortene på oversigterne tager spørgsmål og figur fra `index.json` |
+| Figurer | I baggrunden, eller når de vises | Når de vises |
+| Lydfiler og arter | I baggrunden efter figurerne | Når de bruges |
+
+Ved en opdatering hentes de nye figurer, og de ændrede moduler læses, før det nye indhold tages i brug. Går noget galt, bliver det gamle.
 
 ```bash
 dotnet publish src/Fundament.App -o artifacts/site   # artifacts/site/wwwroot er hele siden

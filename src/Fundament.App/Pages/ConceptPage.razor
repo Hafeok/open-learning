@@ -115,13 +115,13 @@ else if (HasProfile)
         }
 
         // What the child can work on comes first. The rest would bury it.
-        ILookup<bool, string> above = State.Graph.Carries(Id).ToLookup(c => State.ModuleFor(c) is not null);
+        ILookup<bool, string> above = State.Graph.Carries(Id).ToLookup(State.HasModule);
         carries = above[true].ToList();
         drafts = above[false].ToList();
         users = [.. State.Dreams.Where(d => d.Uses.Any(u => u.ConceptId == Id))];
         state = State.Progress.State(Id);
         cameFrom = From is not null && State.Graph.Contains(From) ? State.Graph[From] : null;
-        hasModule = State.ModuleFor(Id) is not null;
+        hasModule = State.HasModule(Id);
     }
 
     private void ShowDrafts()
