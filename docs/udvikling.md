@@ -61,6 +61,8 @@ uv run tools/speech.py --animals         # også stamtræet
 
 Hver sætning indtales op til fem gange, og en talegenkendelse vælger den, der ligger tættest på teksten. Til sidst vises de sætninger, der bør høres igennem af et menneske. Uden grafikkort bliver det til cirka fire sætninger i minuttet på fire kerner. Lyden er indhold og skal i sin egen PR.
 
+Mangler der meget, kan 20 af GitHubs maskiner dele arbejdet: start `record` i `.github/workflows/record.yml` i hånden. Hver maskine tager sin del med `--share`, og resultatet lægges i en branch, `recordings/<nummer>`, som ikke er godkendt endnu.
+
 Mangler lyden til en tekst, bruger app'en en dansk stemme på enheden, aldrig en på nettet. En enkelt lyd, fx `/s/`, og tekst med fremmede ord siges kun af en lydfil. Er der heller ingen dansk stemme, er højttaleren skjult ved den tekst. På Ubuntu:
 
 ```bash
