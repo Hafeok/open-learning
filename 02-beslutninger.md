@@ -70,6 +70,7 @@
 | 69 | Hvert nyt eller ændret modul bliver gennemgået af agenten `laerer`, lærer med speciale i børn og unge med høj IQ, før pull requesten vises til redaktøren. Den finder fejl og foreslår nyt, men retter og godkender aldrig selv | Testene ser formen, ikke om forklaringen er dyb og sand. I en prøve fandt den alle fem fejl, der var lagt ind med vilje, og en ægte fejl, ingen havde set. Redaktøren godkender stadig alt indhold |
 | 70 | 1.0 er klar, når alle emner på vejen til et mål har et modul, og hvert fag har alle emner på sit første trin. `12-arbejdsliste.md` viser, hvad der mangler, og i hvilken rækkefølge det bygges | Et mål må ikke ende i et tomt emne, og intet fag må være tomt, når det åbnes. Alle emner på kortet ville gøre 1.0 fire gange så stor |
 | 71 | Læreren spørger *hvorfor* til hver forklaring og følger svaret ned. Et *hvorfor*, hverken modulet eller fundamentet svarer på, er en mangel (regel D6) | Hurtige hjerner er ekstra nysgerrige og spørger videre. Et ubesvaret *hvorfor* viser præcist, hvor et trin, et krav eller et emne mangler |
+| 76 | Designsystemet er et projekt i løsningen, `src/Fundament.Design`: farver, skrift, ikoner, komponenter og svarformer. App'en har kun skærme og det, der kender barnets fremskridt. Figurer tegnes med `tools/figures`, som har de samme farver og de ting, der går igen. `/design` viser det hele i en udviklingsudgave | Det skal ikke bygges igen til hvert modul. Hver pakke af moduler havde sin egen udgave af det samme tegneværktøj, og de var ved at blive forskellige |
 
 ### Foreslået, afventer redaktøren
 
