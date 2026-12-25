@@ -1,0 +1,233 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: partiklerne i boksene er lagt ud af et script og talt i svg-filerne. Regnestykkerne er regnet efter af et særskilt script.
+# Sukker er C12H22O11: 12, 22 og 11 atomer er 45. Vand er 2 brint for hver ilt.
+# Opgaven med A, B, C og D følger af reglen i trinnene: det, der kan deles i to andre stoffer, er ikke et grundstof.
+# Antallet af grundstoffer i naturen er uenigt i kilderne, 92 eller 94. Derfor står der cirka 90, som i Atomer.
+# Kilderne til engelsk Wikipedia er læst i Wikimedias egen udgave af artiklerne fra 1. november 2023.
+
+f:modul-grundstoffer a f:Module ;
+  f:teaches f:grundstoffer ;
+  f:question "Hvorfor kunne ingen lave bly om til guld?"@da ;
+  f:steps (
+    [ f:figure "element-alchemist" ;
+      f:text "I hundredvis af år prøvede folk at lave bly om til guld. Bly er billigt, og det er tungt ligesom guld. De kogte det, brændte det og blandede det med alt muligt. De hed alkymister. Ingen af dem fik det til at virke. Hvorfor ikke?"@da ;
+      f:sources (
+        [ f:claim "Alkymister lavede forsøg for at fremstille guld."@da ; f:title "Alkymi, Lex" ; f:url <https://lex.dk/alkymi> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Bly er et blødt og tungt metal, som har været kendt siden oldtiden."@da ; f:title "Bly, Lex" ; f:url <https://lex.dk/bly> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "element-gold-lead" ;
+      f:text "Kig helt tæt på. I {a:guld} er alle atomer guldatomer. Hvert af dem har 79 protoner i kernen. I bly har hvert atom 82. Et stof, hvor alle atomer har lige mange protoner, hedder et grundstof."@da ;
+      f:sources (
+        [ f:claim "Et grundstof består af atomer, som alle har samme antal protoner i kernen."@da ; f:title "Grundstof, Lex" ; f:url <https://lex.dk/grundstof> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Guld er grundstof nummer 79."@da ; f:title "Guld, Lex" ; f:url <https://lex.dk/guld> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Bly er grundstof nummer 82."@da ; f:title "Bly, Lex" ; f:url <https://lex.dk/bly> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "element-compound" ;
+      f:text "Vand er ikke et grundstof. Der er to slags atomer i det: {a:brint} og {b:ilt}. De sidder fast på hinanden. Et stof, hvor forskellige slags atomer sidder fast sammen, hedder en kemisk forbindelse."@da ]
+    [ f:figure "element-compound" ;
+      f:text "I en forbindelse er der altid det samme forhold. Tæl selv: for hver {b:ilt} i vand er der 2 {a:brint}. Er der bare én mere eller én mindre, så er det ikke vand."@da ]
+    [ f:figure "element-mixture" ;
+      f:text "Pas på forskellen. Brint og ilt i en flaske er bare en blanding. Partiklerne flyver rundt mellem hinanden, og du bestemmer selv, hvor meget der er af hver. I en forbindelse sidder {a:brint} og {b:ilt} fast på hinanden."@da ]
+    [ f:figure "element-not-like-parts" ;
+      f:text "En forbindelse ligner ikke det, den er lavet af. Brint er en gas, der kan brænde. Ilt er en gas, der får {a:ild} til at vokse. Sætter de sig sammen, får du {b:vand}, og det slukker ild!"@da ;
+      f:sources (
+        [ f:claim "Når hydrogen og oxygen reagerer med hinanden, bliver der dannet vand."@da ; f:title "Hydrogen, Lex" ; f:url <https://lex.dk/hydrogen> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "element-not-like-parts" ;
+      f:text "Hvorfor kan vand noget helt andet? Et stof møder verden med sine yderste elektroner. Når atomerne sætter sig sammen, får de yderste elektroner nye pladser. Så møder stoffet verden på en ny måde. Kernerne er de samme som før."@da ]
+    [ f:figure "element-salt" ;
+      f:text "Her er et endnu vildere eksempel. {a:Natrium} er et blødt metal, der reagerer voldsomt med vand. {b:Klor} er en giftig gas. Sætter de sig sammen, bliver det til salt. Det kommer du på dine kartofler."@da ;
+      f:sources (
+        [ f:claim "Natrium er et blødt metal, som ofte reagerer eksplosivt med luftens ilt og med vand."@da ; f:title "Natrium, Lex" ; f:url <https://lex.dk/natrium> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Klor er en giftig gas."@da ; f:title "Klor, Lex" ; f:url <https://lex.dk/klor> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Køkkensalt er natriumklorid."@da ; f:title "Kogsalt, Lex" ; f:url <https://lex.dk/kogsalt> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "element-oxygen-ozone" ;
+      f:text "Skal atomerne så være alene i et grundstof? Nej. I den ilt, du trækker vejret med, sidder {b:iltatomerne} to og to. Det er stadig et grundstof, for der er kun én slags atomer. De kan også sidde tre og tre, og så hedder det ozon."@da ;
+      f:sources (
+        [ f:claim "Ozon er tre iltatomer sammen og bliver dannet af almindelig ilt."@da ; f:title "Ozon, Lex" ; f:url <https://lex.dk/ozon> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "element-oxygen-ozone" ;
+      f:text "Ozon har en stikkende lugt, og den kommer tit i tordenvejr. Almindelig ilt kan du slet ikke lugte. Så det samme grundstof kan være flere stoffer. Det kommer an på, hvordan atomerne sidder. Diamant og grafit er også begge kun kulstof. Grafit er det grå i en blyant."@da ;
+      f:sources (
+        [ f:claim "Stiften i en blyant er lavet af ler og grafit."@da ; f:title "Blyant, Lex" ; f:url <https://lex.dk/blyant> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Ozon har en stikkende lugt og bliver ofte dannet i tordenvejr."@da ; f:title "Ozon, Lex" ; f:url <https://lex.dk/ozon> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Diamant er rent kulstof ligesom grafit, men med en anden opbygning."@da ; f:title "Diamant, Lex" ; f:url <https://lex.dk/diamant> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "element-same-different" ;
+      f:text "Er alle atomer i et grundstof så helt ens? Ikke helt. De har lige mange {a:protoner}, men nogle har flere neutroner end andre. Så vejer de lidt mere. De opfører sig næsten ens, for de yderste elektroner er de samme."@da ;
+      f:sources (
+        [ f:claim "De forskellige isotoper af et grundstof har forskelligt antal neutroner i kernen."@da ; f:title "Grundstof, Lex" ; f:url <https://lex.dk/grundstof> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "element-split" ;
+      f:text "Man kan jo ikke se atomerne. Hvordan fandt man så grundstofferne? Man prøvede at dele stofferne. Strøm kan dele vand i {a:brint} og {b:ilt}, så vand er en forbindelse. Men ingen kunne dele brint i noget, der var mere simpelt."@da ;
+      f:sources (
+        [ f:claim "Vand blev i år 1800 delt i brint og ilt med strøm."@da ; f:title "Hydrogen, Lex" ; f:url <https://lex.dk/hydrogen> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "element-list" ;
+      f:text "I 1789 lavede Lavoisier en liste med 33 grundstoffer. Kun 23 af dem var rigtige. Han havde også lys og varme med! Og han havde kalk med, fordi ingen kunne dele den. I 1808 blev kalk delt med stærk strøm. Så blev den streget af listen."@da ;
+      f:sources (
+        [ f:claim "Lavoisiers bog har 33 grundstoffer, og 23 af dem er det også i dag. Lys og varmestof stod på listen."@da ; f:title "Traité Élémentaire de Chimie, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Trait%C3%A9_%C3%89l%C3%A9mentaire_de_Chimie> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Lavoisiers bog udkom i 1789."@da ; f:title "Grundstof, Lex" ; f:url <https://lex.dk/grundstof> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Davy lavede natrium og kalium i 1807 og calcium året efter med strøm fra et batteri."@da ; f:title "Humphry Davy, Lex" ; f:url <https://lex.dk/Humphry_Davy> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "element-list" ;
+      f:text "Kan det så ske igen? Nej, for nu kan man tælle protonerne i kernen. Man skyder på atomerne og måler det røntgenlys, der kommer ud. Alle numre fra 1 til 118 er fundet, uden huller. Så der gemmer sig ikke et nyt grundstof mellem guld og bly."@da ;
+      f:sources (
+        [ f:claim "Røntgenstrålerne fra et grundstof viser dets nummer. Det fandt Moseley i 1913."@da ; f:title "Moseley's law, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Moseley's_law> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Alle grundstoffer fra nummer 1 til 118 er kendt."@da ; f:title "Chemical element, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Chemical_element> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "element-fire-core" ;
+      f:text "Nu kan du svare på spørgsmålet. For at lave bly om til guld skal man fjerne 3 protoner fra hver {a:kerne}. Men ild og syre når kun de yderste {b:elektroner}. Kernen sidder langt inde og holdes sammen af en meget stærkere kraft. En ild giver cirka en million gange for lidt energi."@da ;
+      f:sources (
+        [ f:claim "Energien i en kernereaktion er omkring en million gange større end i en kemisk reaktion."@da ; f:title "Nuclear binding energy, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Nuclear_binding_energy> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "element-gold-lead" ;
+      f:text "Kan det slet ikke lade sig gøre? Jo! I 1980 skød forskere på grundstoffet bismuth, så der fløj protoner ud af kernerne. De fik nogle tusinde atomer {a:guld}. Det er alt for lidt til at se. Og det kostede langt mere, end guldet var værd."@da ;
+      f:sources (
+        [ f:claim "I 1980 lavede Glenn Seaborg nogle tusinde atomer bismuth om til guld. Det var alt for dyrt til at bruge."@da ; f:title "Synthesis of precious metals, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Synthesis_of_precious_metals> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "element-near-miss" ;
+      f:text "I dag sker det faktisk med bly! Ved Genève farer blykerner næsten lige så hurtigt som lys. Tit suser to af dem lige forbi hinanden. Skubbet er så hårdt, at en kerne kan tabe {a:3 protoner}. Så er den guld. Men den rammer røret næsten med det samme og går i stykker."@da ;
+      f:sources (
+        [ f:claim "Kerner af bly bliver til guld i LHC, når de passerer tæt forbi hinanden og taber tre protoner."@da ; f:title "Synthesis of precious metals, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Synthesis_of_precious_metals> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "element-phosphorus" ;
+      f:text "Alkymisterne var ikke dumme. De vidste bare ikke, at der er kerner. I 1669 kogte Hennig Brand en masse tis ind for at finde guld. Tilbage fik han et stof, der {a:lyste} i mørke. Det var fosfor. Det lyser, fordi det langsomt går sammen med luftens ilt."@da ;
+      f:sources (
+        [ f:claim "Hvidt fosfor lyser svagt grønt, når det møder ilt."@da ; f:title "Phosphorus, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Phosphorus> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Hennig Brand opdagede fosfor i 1669, da han arbejdede med urin."@da ; f:title "Hennig Brand, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Hennig_Brand> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Stoffet så ud til at lyse af sig selv."@da ; f:title "Fosfor, Lex" ; f:url <https://lex.dk/fosfor> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "element-star" ;
+      f:text "Hvor kommer grundstofferne så fra? Næsten al brinten er lige så gammel som universet. De fleste andre er lavet inde i stjerner. Dér er der så varmt og trangt, at {a:små kerner} smelter sammen til {b:større}. Så jernet i dit blod har været i en stjerne. Mere står der i Atomets kerne."@da ;
+      f:sources (
+        [ f:claim "I stjerner bliver grundstoffer lavet om til andre, når kerner smelter sammen."@da ; f:title "Grundstof, Lex" ; f:url <https://lex.dk/grundstof> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "element-made" ;
+      f:text "Vi kender 118 grundstoffer. Cirka {b:90} findes i naturen. Resten er {a:lavet} af mennesker, som har skudt kerner ind i hinanden. Af nummer 118 er der kun lavet ganske få atomer. Hvert af dem var væk på cirka en tusindedel af et sekund."@da ;
+      f:sources (
+        [ f:claim "Nummer 118 hedder oganesson. Der er kun lavet fem atomer, og halvdelen er væk på under en tusindedel sekund."@da ; f:title "Oganesson, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Oganesson> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "element-made" ;
+      f:text "Hvorfor går de i stykker? I en meget stor kerne skubber så mange protoner til hinanden, at den ikke kan holde sammen. Kan man lave nummer 119? Det ved ingen endnu. Nogen prøver lige nu."@da ;
+      f:sources (
+        [ f:claim "Forskere har prøvet at lave grundstofferne efter nummer 118, men det er ikke lykkedes."@da ; f:title "Extended periodic table, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Extended_periodic_table> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "element-where" ;
+      f:text "Hvad er der så mest af? Af 100 kilo almindeligt stof i universet er de 74 {a:brint}. Af 100 kilo sten fra Jordens skorpe er de 47 {b:ilt}! Ilten sidder fast på andre atomer inde i stenen. En krop er mest vand, så dér er der også mest ilt. Der er flere brintatomer, men et iltatom vejer 16 gange så meget."@da ;
+      f:sources (
+        [ f:claim "Brint er cirka 74 procent og helium 23-25 procent af det almindelige stof i universet."@da ; f:title "Abundance of the chemical elements, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Abundance_of_the_chemical_elements> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Ilt er 47 procent af Jordens skorpe."@da ; f:title "Oxygen, Lex" ; f:url <https://lex.dk/oxygen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Silicium er 27,7 procent af Jordens skorpe."@da ; f:title "Jordskorpen, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Jordskorpen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Der er mest ilt i kroppen, fordi den er mest vand."@da ; f:title "Composition of the human body, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Composition_of_the_human_body> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kulstof er det næstmest i kroppen, omkring 18,5 procent."@da ; f:title "Kulstof, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Kulstof> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "element-where" ;
+      f:text "Hvorfor er der så lidt {a:brintgas} og helium på Jorden, når universet er fuldt af det? De er de letteste gasser, der findes. Dengang Jorden blev til, var det varmt tæt på Solen. De lette gasser blev ikke her, men hos store, kolde planeter som Jupiter. Den brint, vi har, sidder mest fast i vand."@da ;
+      f:sources (
+        [ f:claim "Varmen fra Solen fjernede brint, helium og andre lette stoffer fra de indre planeter."@da ; f:title "Abundance of the chemical elements, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Abundance_of_the_chemical_elements> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "element-millions" ;
+      f:text "118 grundstoffer lyder af lidt. Men af dem kan man lave utrolig mange forbindelser. Kemikere har skrevet over 200 millioner ned, og der kommer nye hver dag. Alkymisterne fik aldrig deres guld. Men de var begyndt på at skille verden ad, og det gør kemikere stadig."@da ;
+      f:sources (
+        [ f:claim "Kemikernes store register har over 200 millioner stoffer."@da ; f:title "CAS Registry Number, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/CAS_Registry_Number> ; f:read "2026-12-25"^^xsd:date ] ) ]
+  ) ;
+  f:tasks (
+    f:grundstoffer-bokse
+    f:grundstoffer-slags
+    f:grundstoffer-ilt-til-vand
+    f:grundstoffer-sukker
+    f:grundstoffer-ting
+    f:grundstoffer-guld-af-bismuth
+    f:grundstoffer-hvad-ved-du
+    f:grundstoffer-jordens-skorpe
+    f:grundstoffer-kun-ilt
+    f:grundstoffer-protoner-i-vand
+    f:grundstoffer-streget-af-listen
+  ) .
+
+f:grundstoffer-bokse a f:SortTask ; f:exercises f:grundstoffer ;
+  f:prompt "I hver boks er der partikler. Atomer, der rører hinanden eller har en streg imellem, sidder fast sammen. Er der et grundstof, en forbindelse eller en blanding i boksen?"@da ;
+  f:groups (
+    [ f:label "Grundstof"@da ; f:cards ( f:grundstoffer-bokse-1 f:grundstoffer-bokse-3 f:grundstoffer-bokse-6 ) ]
+    [ f:label "Forbindelse"@da ; f:cards ( f:grundstoffer-bokse-2 f:grundstoffer-bokse-4 ) ]
+    [ f:label "Blanding"@da ; f:cards ( f:grundstoffer-bokse-5 ) ]
+  ) ;
+  f:hint "Spørg først: er alle atomerne samme slags? Hvis ikke, så se, om de forskellige slags sidder fast på hinanden."@da ;
+  f:because "I B, D og F er der kun én slags atomer. Det er lige meget, om de sidder to og to eller tre og tre. I A og E sidder to slags fast sammen. I C er der to slags partikler, der ikke sidder fast på hinanden."@da .
+
+f:grundstoffer-slags a f:NumberTask ; f:exercises f:grundstoffer ;
+  f:figure "element-task-kinds" ;
+  f:prompt "Hvor mange forskellige grundstoffer er der i boksen? Se på atomerne, ikke på partiklerne. Der står fire navne nedenunder, men ikke alle er med."@da ;
+  f:answer 3 ;
+  f:hint "Tæl hver farve atom én gang, også selv om den er med i flere partikler."@da ;
+  f:because "Der er brint, ilt og kulstof. Ilten er med i alle tre slags partikler, men det er stadig kun ét grundstof."@da .
+
+f:grundstoffer-ilt-til-vand a f:NumberTask ; f:exercises f:grundstoffer ;
+  f:prompt "I vand er der 2 brintatomer for hvert iltatom. Du har 6 brintatomer. Hvor mange iltatomer skal du bruge for at bygge vand af dem alle?"@da ;
+  f:answer 3 ;
+  f:hint "Læg brintatomerne i bunker med 2 i hver."@da ;
+  f:because "2 og 2 og 2 er 6, så det bliver 3 partikler vand. Hver af dem skal have 1 iltatom."@da .
+
+f:grundstoffer-sukker a f:NumberTask ; f:exercises f:grundstoffer ;
+  f:prompt "En partikel sukker har 12 kulstofatomer, 22 brintatomer og 11 iltatomer. Hvor mange atomer er der i alt?"@da ;
+  f:answer 45 ;
+  f:hint "Læg to af tallene sammen først."@da ;
+  f:because "12 plus 22 er 34, og 34 plus 11 er 45. Der er tre grundstoffer i, men sukker selv er én forbindelse."@da ;
+  f:sources (
+    [ f:claim "Almindeligt sukker har formlen C12H22O11."@da ; f:title "Sukrose, Lex" ; f:url <https://lex.dk/sukrose> ; f:read "2026-12-25"^^xsd:date ] ) .
+
+f:grundstoffer-ting a f:SortTask ; f:exercises f:grundstoffer ;
+  f:prompt "Her er guld, luft, helt rent vand, helium i en ballon, salt og saltvand. Hvad er et grundstof, hvad er en forbindelse, og hvad er en blanding?"@da ;
+  f:groups (
+    [ f:label "Grundstof"@da ; f:cards ( f:grundstoffer-ting-guld f:grundstoffer-ting-helium ) ]
+    [ f:label "Forbindelse"@da ; f:cards ( f:grundstoffer-ting-vand f:grundstoffer-ting-salt ) ]
+    [ f:label "Blanding"@da ; f:cards ( f:grundstoffer-ting-luft f:grundstoffer-ting-saltvand ) ]
+  ) ;
+  f:hint "Salt er lavet af natrium og klor. Hvad er der i, når salt er kommet i vand? Kan du skrue op og ned for, hvor meget der er?"@da ;
+  f:because "I guld og helium er der én slags atomer. I vand og salt er forholdet altid det samme. Luft er mange gasser mellem hinanden. I saltvand bestemmer du selv, hvor meget salt der er."@da .
+
+f:grundstoffer-guld-af-bismuth a f:NumberTask ; f:exercises f:grundstoffer ;
+  f:prompt "Bismuth har 83 protoner, og guld har 79. Forskerne skød på bismuth. Hvor mange protoner skulle de have ud af hver kerne?"@da ;
+  f:answer 4 ;
+  f:hint "Begynd ved 79, og tæl op til 83."@da ;
+  f:because "Fra 79 er der 4 op til 83. Der røg også neutroner ud, men det er protonerne, der bestemmer, hvilket grundstof det er."@da ;
+  f:sources (
+    [ f:claim "Bismuth er grundstof nummer 83."@da ; f:title "Bismuth, Lex" ; f:url <https://lex.dk/bismuth> ; f:read "2026-12-25"^^xsd:date ] ) .
+
+f:grundstoffer-hvad-ved-du a f:SortTask ; f:exercises f:grundstoffer ;
+  f:prompt "Du har fem rene stoffer. Strøm deler A i B og C. Når B og D brænder sammen, bliver de til E. Ingen har kunnet dele B, C eller D, og de har ingen slags atomer til fælles. Hvilke stoffer er helt sikkert forbindelser?"@da ;
+  f:groups (
+    [ f:label "Helt sikkert"@da ; f:cards ( f:grundstoffer-hvad-ved-du-a f:grundstoffer-hvad-ved-du-e ) ]
+    [ f:label "Måske et grundstof"@da ; f:cards ( f:grundstoffer-hvad-ved-du-b f:grundstoffer-hvad-ved-du-c f:grundstoffer-hvad-ved-du-d ) ]
+  ) ;
+  f:hint "Kan et grundstof deles i to nye stoffer? Kan et grundstof bygges af to andre?"@da ;
+  f:because "A blev delt, og E blev bygget af to andre. Så begge har mindst to slags atomer. De tre andre er måske grundstoffer. Men husk Lavoisier og kalken: at ingen kan dele et stof, beviser ikke, at det er umuligt."@da .
+
+f:grundstoffer-jordens-skorpe a f:OrderTask ; f:exercises f:grundstoffer ;
+  f:prompt "Forestil dig 100 kilo sten fra Jordens skorpe. Der er 47 kilo ilt, 28 kilo silicium og 8 kilo aluminium. Resten er alt det andet tilsammen. Læg det i rækkefølge, med det tungeste først."@da ;
+  f:order ( "ilt"@da "silicium"@da "alt det andet"@da "aluminium"@da ) ;
+  f:hint "Læg de tre tal sammen. Hvor meget mangler der op til 100?"@da ;
+  f:because "47, 28 og 8 er 83 i alt. Så er der 17 kilo tilbage til alt det andet. Det er mere end aluminium og mindre end silicium."@da ;
+  f:sources (
+    [ f:claim "Jordens skorpe er 47 procent ilt, 28 procent silicium og 8 procent aluminium."@da ; f:title "Jordskorpen, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Jordskorpen> ; f:read "2026-12-25"^^xsd:date ] ) .
+
+f:grundstoffer-kun-ilt a f:NumberTask ; f:exercises f:grundstoffer ;
+  f:prompt "I en flaske er der 12 iltatomer. Nogle sidder to og to som almindelig ilt. Resten sidder tre og tre som ozon. Der er 2 partikler ozon. Hvor mange partikler almindelig ilt er der?"@da ;
+  f:answer 3 ;
+  f:hint "Hvor mange atomer bruger ozonen? Resten sidder to og to."@da ;
+  f:because "De 2 partikler ozon bruger 3 og 3, altså 6 atomer. Der er 6 tilbage, og det er 3 par. Flasken er en blanding af to stoffer, men kun ét grundstof."@da .
+
+f:grundstoffer-protoner-i-vand a f:NumberTask ; f:exercises f:grundstoffer ;
+  f:prompt "Brint har 1 proton, og ilt har 8. Hvor mange protoner er der i alt i 1 partikel vand?"@da ;
+  f:answer 10 ;
+  f:hint "Der er to brintatomer og ét iltatom."@da ;
+  f:because "1 og 1 og 8 er 10. Neon har også 10 protoner, men i én kerne. I vand er de delt på tre kerner. Derfor er vand ikke et grundstof."@da .
+
+f:grundstoffer-streget-af-listen a f:OrderTask ; f:exercises f:grundstoffer ;
+  f:prompt "Sådan opdager man, at et stof ikke er et grundstof. Læg det i rækkefølge."@da ;
+  f:order ( "alle tror, det er et grundstof"@da "nogen får en ny, stærkere metode"@da "stoffet bliver delt i to"@da "man ser, at delene er nye stoffer"@da "det bliver streget af listen"@da ) ;
+  f:hint "Tænk på kalken på Lavoisiers liste."@da ;
+  f:because "Sådan gik det med kalk. En liste i videnskaben er altid det bedste, man ved lige nu. Den må gerne blive rettet."@da .
+
+f:grundstoffer-bokse-1 a f:Card ; f:label "B"@da ; f:figure "element-card-1" ; f:source <https://lex.dk/grundstof> .
+f:grundstoffer-bokse-3 a f:Card ; f:label "D"@da ; f:figure "element-card-3" ; f:source <https://lex.dk/diamant> .
+f:grundstoffer-bokse-6 a f:Card ; f:label "F"@da ; f:figure "element-card-6" ; f:source <https://lex.dk/ozon> .
+f:grundstoffer-bokse-2 a f:Card ; f:label "A"@da ; f:figure "element-card-2" ; f:source <https://lex.dk/vand> .
+f:grundstoffer-bokse-4 a f:Card ; f:label "E"@da ; f:figure "element-card-4" ; f:source <https://lex.dk/kuldioxid> .
+f:grundstoffer-bokse-5 a f:Card ; f:label "C"@da ; f:figure "element-card-5" ; f:source <https://lex.dk/hydrogen> .
+f:grundstoffer-ting-guld a f:Card ; f:label "guld"@da ; f:figure "element-thing-gold" ; f:source <https://lex.dk/guld> .
+f:grundstoffer-ting-helium a f:Card ; f:label "helium"@da ; f:figure "element-thing-balloon" ; f:source <https://lex.dk/helium> .
+f:grundstoffer-ting-vand a f:Card ; f:label "helt rent vand"@da ; f:figure "element-thing-drop" ; f:source <https://lex.dk/vand> .
+f:grundstoffer-ting-salt a f:Card ; f:label "salt"@da ; f:figure "element-thing-salt" ; f:source <https://lex.dk/kogsalt> .
+f:grundstoffer-ting-luft a f:Card ; f:label "luft"@da ; f:figure "element-thing-wind" ; f:source <https://lex.dk/luft> .
+f:grundstoffer-ting-saltvand a f:Card ; f:label "saltvand"@da ; f:figure "element-thing-sea" ; f:source <https://lex.dk/salte> .
+f:grundstoffer-hvad-ved-du-a a f:Card ; f:label "A"@da ; f:figure "element-jar-a" ; f:source <https://lex.dk/grundstof> .
+f:grundstoffer-hvad-ved-du-e a f:Card ; f:label "E"@da ; f:figure "element-jar-e" ; f:source <https://lex.dk/grundstof> .
+f:grundstoffer-hvad-ved-du-b a f:Card ; f:label "B"@da ; f:figure "element-jar-b" ; f:source <https://lex.dk/grundstof> .
+f:grundstoffer-hvad-ved-du-c a f:Card ; f:label "C"@da ; f:figure "element-jar-c" ; f:source <https://lex.dk/grundstof> .
+f:grundstoffer-hvad-ved-du-d a f:Card ; f:label "D"@da ; f:figure "element-jar-d" ; f:source <https://lex.dk/grundstof> .
