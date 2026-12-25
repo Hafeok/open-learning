@@ -1,0 +1,196 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hver opgave er regnet med eksakte brøker i det script, der skrev filen. Cifre og rester på figurerne er regnet af scriptet med division, ét ciffer ad gangen.
+
+f:modul-broek-decimal-procent a f:Module ;
+  f:teaches f:broek-decimal-procent ;
+  f:question "Hvorfor holder nogle decimaltal aldrig op?"@da ;
+  f:steps (
+    [ f:figure "same-three" ;
+      f:text "Brøk, decimaltal og procent er tre sprog for de samme tal. {a:3 fjerdedele}, {b:0,75} og 75 procent er ét punkt på tallinjen. Hvert sprog er godt til noget. Så det gælder om at kunne skifte."@da ]
+    [ f:figure "same-compare" ;
+      f:text "Her er der noget at vinde ved at skifte. Hvad er størst, {a:17 tyvendedele} eller {b:21 femogtyvendedele}? Du kan gange over kors: 17 gange 25 er 425, og 21 gange 20 er 420. Eller skift begge til hundrededele: 85 og 84. Det kan du i hovedet."@da ]
+    [ f:figure "same-hop" ;
+      f:text "Fra decimaltal til procent rykker cifrene to pladser til venstre. Så {a:0,075} er {b:7,5 procent}. Hvorfor to? Procent er hundrededele, og hundrededele ligger to pladser efter kommaet. Den anden vej rykker cifrene to pladser til højre."@da ]
+    [ f:figure "same-read" ;
+      f:text "Fra decimaltal til brøk læser du bare tallet højt. {a:0,35} er 35 hundrededele. Forkort, så er det {b:7 tyvendedele}. Alle decimaltal, der stopper, kan blive til en brøk på den måde."@da ]
+    [ f:figure "same-eighth" ;
+      f:text "Fra brøk til decimaltal deler du. 3 ottendedele er 3 delt med 8. {b:Resten} bliver vekslet til 10 gange så mange af de næste små dele. Når resten er {b:0}, er du færdig: {a:0,375}."@da ]
+    [ f:figure "same-third" ;
+      f:text "Med 1 delt med 3 går det anderledes. 10 delt med 3 er {a:3}, og {b:1} er til rest. Så står du præcis, hvor du begyndte. Derfor kommer der {a:3} igen, hver gang, for altid."@da ]
+    [ f:figure "same-seventh" ;
+      f:text "1 delt med 7 er sværere at gennemskue. Følg {b:resterne}: 1, 3, 2, 6, 4, 5. Og så 1 igen! Fra nu af sker alt det samme en gang til. Cifrene {a:142857} gentager sig for evigt."@da ]
+    [ f:figure "same-ring" ;
+      f:text "Det stykke, der gentager sig, hedder perioden. Man siger, at decimaltallet er periodisk."@da ;
+      f:sources (
+        [ f:claim "Et decimaltal er periodisk, når en gruppe af cifre gentager sig fra et vist trin. Gruppen hedder perioden."@da ; f:title "decimaltal" ; f:url <https://lex.dk/decimaltal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "same-ring" ;
+      f:text "Skal det altid gå i ring? Når du deler med 7, kan {b:resten} kun være 0 til 6. Bliver den 0, stopper tallet. Ellers må en rest komme igen, senest efter 6 gange. Så enhver brøk stopper eller gentager sig."@da ]
+    [ f:figure "same-sixth" ;
+      f:text "Går ringen altid tilbage til begyndelsen? Nej. 1 delt med 6 giver {b:resterne} 1, 4, 4 og 4. Det er 4, der kommer igen, og ikke 1. Så perioden begynder først efter det første ciffer: {a:0,1666} uden ende."@da ]
+    [ f:figure "same-stop" ;
+      f:text "Hvilke brøker {a:stopper}? 2, 4, 5, 8 og 10 stopper. 3, 6, 7 og 9 gør ikke. Kan du se, hvad der er specielt ved den første gruppe?"@da ]
+    [ f:figure "same-factors" ;
+      f:text "Et tal med ende er tiendedele, hundrededele, tusindedele eller mindre. Så nævneren skal kunne ganges op til 10, 100, 1000 og så videre. {a:20} er 2 gange 2 gange 5, altså kun toere og femmere. Det går. {b:30} har et 3-tal med, og det går ikke."@da ]
+    [ f:figure "same-pairs" ;
+      f:text "Hvorfor er 2 og 5 altid nok? 10 er 2 gange 5, så hver {a:toer} skal have en {b:femmer}. 8 er tre toere. Gang med tre femmere, så har du 1000. Derfor har en ottendedel præcis tre decimaler."@da ]
+    [ f:figure "same-threes" ;
+      f:text "Og hvorfor kan 3 aldrig gå op i 10, 100 eller en million? 10 er {a:9} og {b:1} mere. 100 er {a:99} og {b:1} mere. 3 går altid op i nitallerne, og så er der altid 1 til rest, lige meget hvor stort tallet er."@da ]
+    [ f:figure "same-twelfths" ;
+      f:text "Reglen gælder kun, når brøken er forkortet. {b:3 tolvtedele} ser ud til at blive uendelig, for 12 er 3 gange 4. Men det er {a:en fjerdedel}, og den stopper."@da ]
+    [ f:figure "same-base" ;
+      f:text "Er en tredjedel så et mærkeligt tal? Nej, det er 10, der ikke kan deles i 3. Havde vi talt i bunker på 12, var en tredjedel præcis 4 tolvtedele. Den ville stoppe efter ét ciffer."@da ]
+    [ f:figure "same-near" ;
+      f:text "Derfor er {a:0,33} og {b:en tredjedel} ikke det samme tal. De er tæt på hinanden, men tre gange 0,33 er kun 0,99. Bruger du afkortede tal mange gange, vokser fejlen. Med brøken er der ingen fejl."@da ]
+    [ f:figure "same-nines" ;
+      f:text "{a:En tredjedel} er 0,333 uden ende. Gang begge sider med 3. Så er {b:1} det samme som {b:0,999 uden ende}. Det er ikke næsten 1, det er 1. Var de forskellige, skulle der være tal imellem dem, og det er der ikke plads til."@da ;
+      f:sources (
+        [ f:claim "0,999… med uendelig mange nitaller er præcis det samme tal som 1."@da ; f:title "0,999..." ; f:url <https://da.wikipedia.org/wiki/0,999...> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "same-trick" ;
+      f:text "Fra decimaler til brøk: 1 niendedel er 0,111 uden ende, så {a:0,777} uden ende er 7 niendedele. 1 over 99 er 0,010101 uden ende. Så {b:0,232323} uden ende er 23 over 99. Hvorfor? 100 delt med 99 er 1, og 1 er til rest, så det begynder forfra."@da ]
+    [ f:figure "same-tenth" ;
+      f:text "Pas på, når perioden ikke begynder med det samme. 0,1666 uden ende er ikke 16 over 99. Del det op: {a:1 tiendedel}, og så {b:0,0666} uden ende, som er en tiendedel af 6 niendedele. Som tresindstyvendedele er det 6 og 4, altså 10. Det er en sjettedel."@da ]
+    [ f:figure "same-irrational" ;
+      f:text "Findes der tal, der hverken stopper eller gentager sig? Ja, byg selv et: {b:0,1010010001} og så videre, med et nul mere for hver gang. Der er et mønster, men ikke ét stykke, der kommer igen og igen uden andet imellem. Rækken af nuller bliver til sidst længere end enhver periode. Så det er ikke en brøk, og det hedder et irrationalt tal."@da ;
+      f:sources (
+        [ f:claim "Et irrationalt tal har en decimalbrøk, der hverken er endelig eller periodisk. Kvadratroden af 2, e og pi er irrationale."@da ; f:title "irrationale tal" ; f:url <https://lex.dk/irrationale_tal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "same-pi" ;
+      f:text "Pi er en cirkels {a:omkreds} delt med dens {b:bredde}: 3,14159 og så videre. Ingen kan se alle cifrene. Hvordan ved man så, at de aldrig går i ring? Man har bevist, at pi ikke er en brøk. Beviset kræver matematik på et højt niveau."@da ;
+      f:sources (
+        [ f:claim "Pi er et irrationalt tal. Det kan ikke skrives som en brøk af to hele tal, så decimalerne hverken stopper eller gentager sig."@da ; f:title "Pi" ; f:url <https://en.wikipedia.org/wiki/Pi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "same-table" ;
+      f:text "De her er gode at kunne udenad. Resten kan du bygge af dem. 3 ottendedele er tre gange {b:0,125}. 4 femtedele er fire gange {b:0,2}."@da ]
+    [ f:figure "same-choose" ;
+      f:text "Hvilket navn skal du vælge? {a:Brøken} er præcis, også for en tredjedel. {b:Decimaltallet} passer til målebånd og lommeregnere. Procenten er god, når to grupper ikke er lige store."@da ]
+    [ f:figure "same-year" ;
+      f:text "Kalenderen er lavet af sådan et skift. Et år er lidt under 365 og en fjerdedel døgn. Hvert fjerde år får en dag mere, og det er 100 på 400 år. Det er 3 for mange, så 3 bliver sprunget over. Nu er der {a:97 over 400}, altså {b:0,2425} døgn ekstra om året."@da ;
+      f:sources (
+        [ f:claim "Hvert fjerde år er skudår, men ikke de år, der er delelige med 100, bortset fra dem, der er delelige med 400. Et år i kalenderen er derfor 365,2425 døgn."@da ; f:title "Skudår" ; f:url <https://da.wikipedia.org/wiki/Skud%C3%A5r> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:broek-decimal-procent-ni-tyvendedele
+    f:broek-decimal-procent-seks-tiendedele
+    f:broek-decimal-procent-fem-ottendedele
+    f:broek-decimal-procent-fire-navne
+    f:broek-decimal-procent-en-ottendedel
+    f:broek-decimal-procent-fire-en-halv
+    f:broek-decimal-procent-under-en-procent
+    f:broek-decimal-procent-mellem-elleve-og-femogtyve
+    f:broek-decimal-procent-uden-ende
+    f:broek-decimal-procent-forkort-foerst
+    f:broek-decimal-procent-fire-navne-mere
+    f:broek-decimal-procent-ciffer-nummer-hundrede
+    f:broek-decimal-procent-syvogtyve-fyrretyvendedele
+    f:broek-decimal-procent-rester-ved-13
+    f:broek-decimal-procent-naeste-der-stopper
+    f:broek-decimal-procent-toogtredivtedel
+    f:broek-decimal-procent-lige-ved-to-tredjedele
+  ) .
+
+f:broek-decimal-procent-ni-tyvendedele a f:NumberTask ; f:exercises f:broek-decimal-procent ;
+  f:prompt "Hvor mange procent er 9 tyvendedele?"@da ;
+  f:answer 45 ;
+  f:hint "Hvor mange hundrededele er én tyvendedel?"@da ;
+  f:because "En tyvendedel er 5 hundrededele, og 9 gange 5 er 45."@da .
+
+f:broek-decimal-procent-seks-tiendedele a f:NumberTask ; f:exercises f:broek-decimal-procent ;
+  f:prompt "Skriv 0,6 som en brøk, og forkort den så meget, du kan."@da ;
+  f:answer "3/5" ; f:exact true ;
+  f:hint "Læs tallet højt, så har du en brøk. Går noget tal op i både tæller og nævner?"@da ;
+  f:because "6 tiendedele kan deles med 2 foroven og forneden."@da .
+
+f:broek-decimal-procent-fem-ottendedele a f:NumberTask ; f:exercises f:broek-decimal-procent ;
+  f:prompt "Skriv 5 ottendedele med komma."@da ;
+  f:answer 0.625 ; f:exact true ;
+  f:hint "Hvor meget er en ottendedel?"@da ;
+  f:because "En ottendedel er 0,125, og 5 af dem er 0,625."@da .
+
+f:broek-decimal-procent-fire-navne a f:OrderTask ; f:exercises f:broek-decimal-procent ;
+  f:prompt "Læg det mindste tal først."@da ;
+  f:order ( "0,3"@da "1/3"@da "35 procent"@da "3/8"@da ) ;
+  f:hint "Skriv dem alle med komma."@da ;
+  f:because "De er 0,3, så 0,333 uden ende, så 0,35 og 0,375."@da .
+
+f:broek-decimal-procent-en-ottendedel a f:NumberTask ; f:exercises f:broek-decimal-procent ;
+  f:prompt "Skriv 12,5 procent som en brøk, og forkort den så meget, du kan."@da ;
+  f:answer "1/8" ; f:exact true ;
+  f:hint "Hvor mange gange går 12,5 op i 100?"@da ;
+  f:because "12,5 procent er 125 tusindedele. 1000 delt med 125 er 8."@da .
+
+f:broek-decimal-procent-fire-en-halv a f:NumberTask ; f:exercises f:broek-decimal-procent ;
+  f:prompt "Hvor mange procent er 0,045?"@da ;
+  f:answer 4.5 ;
+  f:hint "Hvor mange pladser rykker cifrene?"@da ;
+  f:because "To pladser til venstre giver 4,5."@da .
+
+f:broek-decimal-procent-under-en-procent a f:NumberTask ; f:exercises f:broek-decimal-procent ;
+  f:prompt "Skriv 0,8 procent som et decimaltal uden procent."@da ;
+  f:answer 0.008 ;
+  f:hint "Det er mindre end 1 procent. Hvad er 1 procent med komma?"@da ;
+  f:because "1 procent er 0,01. 0,8 procent er lidt mindre, nemlig 0,008."@da .
+
+f:broek-decimal-procent-mellem-elleve-og-femogtyve a f:NumberTask ; f:exercises f:broek-decimal-procent ;
+  f:prompt "Tag en ellevtedel, en tolvtedel og så videre til en femogtyvendedel. Hvor mange af dem stopper, når du skriver dem med komma?"@da ;
+  f:answer 3 ;
+  f:hint "Hvilke af nævnerne er kun toere og femmere ganget sammen?"@da ;
+  f:because "16 er kun toere. 20 er to toere og en femmer. 25 er to femmere."@da .
+
+f:broek-decimal-procent-uden-ende a f:NumberTask ; f:exercises f:broek-decimal-procent ;
+  f:prompt "Hvilken brøk er 0,222 uden ende? Forkort den så meget, du kan."@da ;
+  f:answer "2/9" ; f:exact true ;
+  f:hint "Hvad er 1 niendedel med komma?"@da ;
+  f:because "1 niendedel er 0,111 uden ende, så to af dem er 0,222 uden ende."@da .
+
+f:broek-decimal-procent-forkort-foerst a f:NumberTask ; f:exercises f:broek-decimal-procent ;
+  f:prompt "Skriv 3 femtendedele med komma."@da ;
+  f:answer 0.2 ; f:exact true ;
+  f:hint "Kan brøken forkortes? Skriv den så som tiendedele."@da ;
+  f:because "Det er en femtedel, og den er 0,2."@da .
+
+f:broek-decimal-procent-fire-navne-mere a f:OrderTask ; f:exercises f:broek-decimal-procent ;
+  f:prompt "Læg det mindste tal først."@da ;
+  f:order ( "1/20"@da "6 procent"@da "0,6"@da "2/3"@da ) ;
+  f:hint "Pas på: 6 procent er ikke 0,6."@da ;
+  f:because "De er 0,05, så 0,06, så 0,6 og 0,666 uden ende."@da .
+
+f:broek-decimal-procent-ciffer-nummer-hundrede a f:NumberTask ; f:exercises f:broek-decimal-procent ;
+  f:prompt "1 delt med 7 er 0,142857 og så de samme seks cifre igen og igen. Hvilket ciffer står på plads nummer 100 efter kommaet?"@da ;
+  f:answer 8 ;
+  f:hint "Hvor mange hele grupper på 6 er der i 100? Hvor mange pladser er der så tilbage?"@da ;
+  f:because "16 grupper er 96 cifre. Så er det ciffer nummer 4 i gruppen."@da .
+
+f:broek-decimal-procent-syvogtyve-fyrretyvendedele a f:NumberTask ; f:exercises f:broek-decimal-procent ;
+  f:prompt "Hvor mange procent er 27 fyrretyvendedele?"@da ;
+  f:answer 67.5 ;
+  f:hint "En fyrretyvendedel er halvdelen af en tyvendedel."@da ;
+  f:because "En fyrretyvendedel er 2,5 procent, og 27 gange 2,5 er 67,5."@da .
+
+f:broek-decimal-procent-rester-ved-13 a f:NumberTask ; f:exercises f:broek-decimal-procent ;
+  f:prompt "Du deler et helt tal med 13, og det går ikke op. Hvor mange forskellige tal kan resten være?"@da ;
+  f:answer 12 ;
+  f:hint "Hvad er den største rest, når man deler med 13?"@da ;
+  f:because "Resten kan være 1 til 12. Derfor må en rest komme igen senest efter 12 gange. Ved 1 delt med 13 sker det allerede efter 6."@da .
+
+f:broek-decimal-procent-naeste-der-stopper a f:NumberTask ; f:exercises f:broek-decimal-procent ;
+  f:prompt "Hvad er det mindste hele tal over 10, som 1 kan deles med, så decimaltallet stopper?"@da ;
+  f:answer 16 ;
+  f:hint "Tallet må kun være toere og femmere ganget sammen. Prøv 11, 12, 13 og videre."@da ;
+  f:because "11, 12, 13, 14 og 15 har alle andet end toere og femmere i sig. 16 er kun toere."@da .
+
+f:broek-decimal-procent-toogtredivtedel a f:NumberTask ; f:exercises f:broek-decimal-procent ;
+  f:prompt "En halv er 0,5. En fjerdedel er 0,25. En ottendedel er 0,125. Hvor mange cifre efter kommaet har en toogtredivtedel?"@da ;
+  f:answer 5 ;
+  f:hint "Hvor mange gange skal du halvere 1 for at nå dertil?"@da ;
+  f:because "32 er fem toere ganget sammen, og hver halvering giver ét ciffer mere. Det er 0,03125."@da .
+
+f:broek-decimal-procent-lige-ved-to-tredjedele a f:OrderTask ; f:exercises f:broek-decimal-procent ;
+  f:prompt "Læg det mindste tal først."@da ;
+  f:order ( "0,66"@da "2/3"@da "0,67"@da "7/10"@da ) ;
+  f:hint "Hvad står der efter 0,66, når du skriver 2 tredjedele med komma?"@da ;
+  f:because "2 tredjedele er 0,666 uden ende. Det er mere end 0,66 og mindre end 0,67."@da .
