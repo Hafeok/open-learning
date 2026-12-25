@@ -1,16 +1,9 @@
 @inject AppState State
 
 <span class="f-pic" aria-hidden="true">
-    @if (State.FigureMarkup(Module.Steps[0].Figure) is { } figure)
-    {
-        @((MarkupString)figure)
-    }
-    else
-    {
-        <Icon Name="@State.Graph[Module.ConceptId].Subject.Id" />
-    }
+    <Figure Name="@Module.Figure"><Icon Name="@State.Graph[Module.ConceptId].Subject.Id" /></Figure>
 </span>
 
 @code {
-    [Parameter, EditorRequired] public Module Module { get; set; } = null!;
+    [Parameter, EditorRequired] public ModuleSummary Module { get; set; } = null!;
 }

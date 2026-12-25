@@ -5,7 +5,15 @@ const url = key => new URL(`content-cache/${key}`, document.baseURI).href;
 
 const find = async key => await (await open())?.match(url(key));
 
-export const has = async key => await find(key) !== undefined;
+// One question for all of them: there are thousands, and asking for each takes seconds.
+export async function findMissing(keys) {
+    const cache = await open();
+    if (!cache) {
+        return []; // Nothing can be kept, so nothing is worth fetching before it is needed.
+    }
+    const here = new Set((await cache.keys()).map(request => request.url));
+    return keys.filter(key => !here.has(url(key)));
+}
 
 export const readBlob = async key => await (await find(key))?.blob() ?? null;
 
