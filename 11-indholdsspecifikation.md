@@ -304,8 +304,8 @@ flowchart TD
 
 | Form | Barnet | Egne felter | Grænser (Test) | Svar i loggen |
 |---|---|---|---|---|
-| `NumberTask` | Skriver et tal | `answer`, evt. `build`: byg det i klodser først | Hele tal med højst 9 cifre, også under nul. Er ét svar i modulet under nul, får alle modulets talopgaver en minustast | `12` |
-| `LineTask` | Sætter et tal på en tallinje | `answer`, `from`, `to`, `step` mellem stregerne, `marks`: tallene under linjen | 9 til 21 streger. Svaret har en streg, men står der ikke | `70` |
+| `NumberTask` | Skriver et tal | `answer`, evt. `build`: byg det i klodser først, og `exact`: brøken skal skrives præcis sådan | Højst 9 cifre: et helt tal, `0.7` eller en brøk som tekst, `"3/4"`. Er ét svar i modulet under nul, med komma eller en brøk, får alle modulets talopgaver den tast | `12`, `0,7`, `3/4` |
+| `LineTask` | Sætter et tal på en tallinje | `answer`, `from`, `to`, `step` mellem stregerne, `marks`: tallene under linjen | 9 til 21 streger. Svaret har en streg, men står der ikke. Tallene kan skrives som i `NumberTask`, og er `step` en brøk, er stregerne brøker | `70`, `3/8` |
 | `OrderTask` | Lægger brikker i rækkefølge | `order`: den rigtige rækkefølge. App'en blander | 4 til 6 forskellige brikker | `8, 19, 80, 91` |
 | `SortTask` | Lægger billedkort i grupper | `groups` med `label` og `cards` | 2 eller 3 grupper, mindst 4 kort i alt | `Fugle: and, ugle; …` |
 | `MatchWordsTask` | Læser og lægger teksten ved en tegning | `pictures` med `word` og `figure`, `distractors` | Mindst 4 par og 1 for meget | `sol: sol, mus: hus, …` |
@@ -322,6 +322,15 @@ flowchart TD
 | `CalculationTemplate` | Skriver et tal, nyt hver gang | `calculation`, evt. `numbers` | Se nedenfor | `12` |
 
 Alle former undtagen `CalculationTemplate` kan også have en `figure` ved siden af. Et modul kan blande former, og alle tæller med i de 5 rigtige. Har det både tal- og figuropgaver, vælger barnet selv.
+
+Et svar i `NumberTask` bliver bedømt på sin værdi: `6/8`, `3/4` og `0,75` er lige rigtige, og det er `0,7` og `0,70` også. Skal brøken være forkortet, eller skal nævneren være en bestemt, så siger `prompt` det, og opgaven får `exact true`. Et vink til sådan en opgave skal også hjælpe den, der har fundet den rigtige værdi, men skrevet den på en anden måde.
+
+```turtle
+f:ligevaerdige-broeker-forkort-18 a f:NumberTask ; f:exercises f:ligevaerdige-broeker ;
+  f:prompt "Forkort 12 attendedele så meget, du kan."@da ; f:answer "2/3" ; f:exact true ;
+  f:hint "Kan du dele både tæller og nævner med det samme tal? Se efter, om du kan gøre det en gang til."@da ;
+  f:because "12 delt med 6 er 2, og 18 delt med 6 er 3."@da .
+```
 
 I `PunctuateTask` får ordet efter et punktum selv stort begyndelsesbogstav, når barnet sætter det. Lad derfor aldrig et navn eller ordet *I* stå først efter et punktum i teksten, for så viser app'en det med lille. Teksten må kun kunne deles på én måde. Oplæsningen læser teksten uden de tegn, der mangler, for ellers røber pauserne svaret.
 
