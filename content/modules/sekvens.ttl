@@ -1,14 +1,15 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver En opskrift i trin. Gentagelser og valg kommer senere (f:loekke, f:betingelse).
 #
 # Kontrol af facit: et særskilt script kører hvert program på gitteret. Felterne er nummereret fra øverst til venstre, og robotten drejer på stedet.
 # - Rækkefølgerne: alle 120 måder at lægge de fem brikker på er prøvet. Kun én går til målet uden at ramme en sten.
 # - Færrest kommandoer: alle programmer med op til 8 kommandoer er prøvet.
-# Om to trin kan byttes, er prøvet ved at gøre dem i begge rækkefølger: https://en.wikipedia.org/wiki/Commutative_property
+# Om to trin kan byttes, er prøvet ved at gøre dem i begge rækkefølger.
 #
-# Et signal er cirka 3 til 22 minutter om at nå Mars. Afstanden er 55 til 401 millioner kilometer, og lyset når 18 millioner kilometer på et minut. Bilerne får en hel dags kommandoer ad gangen: https://www.universetoday.com/22689/how-to-drive-a-mars-rover-part-2
-# Ada Lovelace 1843: https://en.wikipedia.org/wiki/Note_G. Om det var det allerførste program, er der uenighed om: https://en.wikipedia.org/wiki/Ada_Lovelace
+# Et signal er cirka 3 til 22 minutter om at nå Mars. Det er regnet ud. Lyset når 18 millioner kilometer på et minut. Mars er 56 millioner kilometer væk, når den er tættest på.
+# Længst væk er den 1,5237 · 1,0934 + 1,017 = 2,68 gange Jordens afstand til Solen. Det er 401 millioner kilometer.
 
 f:modul-sekvens a f:Module ;
   f:teaches f:sekvens ;
@@ -19,7 +20,9 @@ f:modul-sekvens a f:Module ;
     [ f:figure "seq-turn" ;
       f:text "Frem 1 betyder ét felt i den retning, {a:næsen} peger. Når robotten drejer, bliver den stående på sit felt. Den drejer næsen et kvart af vejen rundt. Fire af den slags drej er en hel omgang."@da ]
     [ f:figure "seq-order" ;
-      f:text "Kommandoer i rækkefølge er et program. Selve rækkefølgen hedder en sekvens. Her er to programmer. Det ene går 2 frem først, og det andet går 1 frem først. De ender på hvert sit felt."@da ]
+      f:text "Kommandoer i rækkefølge er et program. Selve rækkefølgen hedder en sekvens. Her er to programmer. Det ene går 2 frem først, og det andet går 1 frem først. De ender på hvert sit felt."@da ;
+      f:sources (
+        [ f:claim "Et program er en række ordrer, der får en computer til at løse en opgave."@da ; f:title "Computerprogram" ; f:url <https://lex.dk/computerprogram> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "seq-state" ;
       f:text "Hvorfor betyder rækkefølgen noget? Fordi hver kommando begynder dér, hvor den sidste sluttede. {a:Felt og næse} er robottens tilstand. En kommando laver tilstanden om, og den næste kommando må tage den, som den er."@da ]
     [ f:figure "seq-swap" ;
@@ -37,13 +40,25 @@ f:modul-sekvens a f:Module ;
     [ f:figure "seq-order" ;
       f:text "Læs programmet, før du kører det. Sæt fingeren på robotten, og gør én kommando ad gangen. Så kan du sige, hvor den ender, uden at den har rørt sig. Det kan alle programmører."@da ]
     [ f:figure "seq-mars" ;
-      f:text "Nu til Mars. {a:En kommando} går med lysets fart og er alligevel 3 til 22 minutter om vejen. {b:Svaret} er lige så længe om at komme tilbage. Ser du en kløft på skærmen, kan robotten allerede være kørt i den."@da ]
+      f:text "Nu til Mars. {a:En kommando} går med lysets fart og er alligevel 3 til 22 minutter om vejen. {b:Svaret} er lige så længe om at komme tilbage. Ser du en kløft på skærmen, kan robotten allerede være kørt i den."@da ;
+      f:sources (
+        [ f:claim "Når Mars er tættest på, er den 56 millioner kilometer væk."@da ; f:title "Mars" ; f:url <https://lex.dk/Mars> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Mars er i gennemsnit cirka halvanden gang så langt fra Solen som Jorden, og banen er lidt skæv. Derfor skifter afstanden."@da ; f:title "Mars" ; f:url <https://lex.dk/Mars> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Lyset når cirka 300.000 kilometer på et sekund."@da ; f:title "Lysets hastighed" ; f:url <https://lex.dk/lysets_hastighed> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "seq-mars" ;
-      f:text "Kan man ikke sende hurtigere? Nej. Intet kan gå hurtigere end lyset. Tiden skifter, fordi Jorden og Mars kører rundt om Solen hver for sig. Nogle gange er de tæt på hinanden, og andre gange er de på hver sin side af Solen."@da ]
+      f:text "Kan man ikke sende hurtigere? Nej. Intet kan gå hurtigere end lyset. Tiden skifter, fordi Jorden og Mars kører rundt om Solen hver for sig. Nogle gange er de tæt på hinanden, og andre gange er de på hver sin side af Solen."@da ;
+      f:sources (
+        [ f:claim "Intet signal kan gå hurtigere end lyset."@da ; f:title "Lysets hastighed" ; f:url <https://lex.dk/lysets_hastighed> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "seq-mars" ;
-      f:text "Derfor skriver man hele dagens program på Jorden og sender det på én gang. Robotten kører det alene. Den kigger også selv efter farlige sten og stopper, hvis noget ser galt ud."@da ]
+      f:text "Derfor skriver man hele dagens program på Jorden og sender det på én gang. Robotten kører det alene. Den kigger også selv efter farlige sten og stopper, hvis noget ser galt ud."@da ;
+      f:sources (
+        [ f:claim "Bilerne på Mars får en hel dags ordrer på én gang."@da ; f:title "How to Drive a Mars Rover, part 2 (Universe Today)" ; f:url <https://www.universetoday.com/22689/how-to-drive-a-mars-rover-part-2> ] ) ]
     [ f:figure "seq-ada" ;
-      f:text "Man skrev programmer, før der var computere. I 1843 udgav Ada Lovelace en sekvens af trin til en regnemaskine. Maskinen blev aldrig bygget. Mange kalder det verdens første program, men det er folk uenige om."@da ]
+      f:text "Man skrev programmer, før der var computere. I 1843 udgav Ada Lovelace en sekvens af trin til en regnemaskine. Maskinen blev aldrig bygget færdig. Mange kalder det verdens første program. Men folk er uenige om, hvor meget hun lavede selv."@da ;
+      f:sources (
+        [ f:claim "I 1843 skrev Ada Lovelace et program til Babbages maskine. Det regnes for det første."@da ; f:title "Ada Lovelace" ; f:url <https://lex.dk/Ada_Lovelace> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Babbage fik aldrig nogen af sine maskiner færdige."@da ; f:title "Charles Babbage" ; f:url <https://lex.dk/Charles_Babbage> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Folk er uenige om, hvor meget af arbejdet Ada Lovelace selv lavede."@da ; f:title "Charles Babbage (dansk Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Charles_Babbage> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "seq-commands" ;
       f:text "Prøv selv! Læg papir på gulvet som felter. Én er robot, og én giver kommandoer. Skriv hele programmet, før robotten går. Det er meget sværere end at sige det undervejs."@da ]
   ) ;
@@ -145,9 +160,9 @@ f:sekvens-mars-kloeften a f:NumberTask ; f:exercises f:sekvens ;
   f:hint "Billedet skal også rejse. Hvor gammelt er det, når du ser det?"@da ;
   f:because "Billedet var 10 minutter om at komme, og dit stop er 10 minutter om at nå frem. Det er 20. Derfor må robotten selv kunne stoppe."@da .
 
-f:sek-sokker a f:Card ; f:label "venstre sok og så højre"@da ; f:figure "seq-c-socks" ; f:source <https://en.wikipedia.org/wiki/Commutative_property> .
-f:sek-salt a f:Card ; f:label "salt i suppen og så peber"@da ; f:figure "seq-c-salt" ; f:source <https://en.wikipedia.org/wiki/Commutative_property> .
-f:sek-frem-frem a f:Card ; f:label "frem 1 og så frem 2"@da ; f:figure "seq-c-ff" ; f:source <https://en.wikipedia.org/wiki/Commutative_property> .
-f:sek-sko a f:Card ; f:label "sok på og så sko på"@da ; f:figure "seq-c-sock-shoe" ; f:source <https://en.wikipedia.org/wiki/Commutative_property> .
-f:sek-doer a f:Card ; f:label "åbn døren og gå ind"@da ; f:figure "seq-c-open" ; f:source <https://en.wikipedia.org/wiki/Commutative_property> .
-f:sek-frem-drej a f:Card ; f:label "frem 1 og så til højre"@da ; f:figure "seq-c-fr" ; f:source <https://en.wikipedia.org/wiki/Commutative_property> .
+f:sek-sokker a f:Card ; f:label "venstre sok og så højre"@da ; f:figure "seq-c-socks" ; f:source <https://lex.dk/kommutativ> .
+f:sek-salt a f:Card ; f:label "salt i suppen og så peber"@da ; f:figure "seq-c-salt" ; f:source <https://lex.dk/kommutativ> .
+f:sek-frem-frem a f:Card ; f:label "frem 1 og så frem 2"@da ; f:figure "seq-c-ff" ; f:source <https://lex.dk/kommutativ> .
+f:sek-sko a f:Card ; f:label "sok på og så sko på"@da ; f:figure "seq-c-sock-shoe" ; f:source <https://lex.dk/kommutativ> .
+f:sek-doer a f:Card ; f:label "åbn døren og gå ind"@da ; f:figure "seq-c-open" ; f:source <https://lex.dk/kommutativ> .
+f:sek-frem-drej a f:Card ; f:label "frem 1 og så til højre"@da ; f:figure "seq-c-fr" ; f:source <https://lex.dk/kommutativ> .

@@ -1,18 +1,9 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Emnet kræver også Måle temperatur, for det bruger grader.
 #
 # Kontrol af facit:
-# - Gravide skal have kød stegt igennem på grund af toxoplasma: https://www.sundhed.dk (kun set som søgeresultat)
-# - Hakket kød skal nå 75 grader i midten. Lavere går også, hvis det holdes længe nok, fx 65 grader i 11 minutter:
-#   https://www.teknologisk.dk/_/media/82225_15405_produktark-sikker-tilberedning_web.pdf
-# - Højst 5 grader i køleskabet, og råt og færdigt holdes adskilt: https://bornemenuen.kk.dk/sites/default/files/2023-10/K%C3%B8kkenhygiejne%2C%20opdateret%20sept%202023.pdf
-# - Hos kylling kan bakterier også sidde inde i kødet: https://pubmed.ncbi.nlm.nih.gov/17241335/
-# - Børn under 1 år må ikke få honning, listeria på køl, og rester fra 56 til 10 grader på højst fire timer: Fødevarestyrelsens sider om
-#   honning, listeria og nedkøling (kun set som søgeresultater)
-# - Giften i ris, cereulid, er en ring, der tåler kogning: https://en.wikipedia.org/wiki/Cereulide
-# - Skyl ikke rå kylling: https://www.foodengineeringmag.com/articles/92443-fsa-urges-public-not-to-wash-raw-chicken
-# - Farezonen og hurtigst vækst ved cirka 37 grader, og ris med sporer og gift: https://www.sfa.gov.sg/food-information/risk-at-a-glance/b.cereus-in-rice-based-food
 # - Kortene med termometer er tegnet af et script ud fra temperaturen
 
 f:modul-koekkenhygiejne a f:Module ;
@@ -20,63 +11,119 @@ f:modul-koekkenhygiejne a f:Module ;
   f:question "Hvorfor må en bøf gerne være rød indeni, når en hakkebøf ikke må?"@da ;
   f:steps (
     [ f:figure "kitchen-steak-mince" ;
-      f:text "Hvorfor er et stykke kød næsten rent indeni? Da dyret levede, holdt huden og kroppens forsvar bakterier ude. De boede på skindet og i tarmen. Når dyret bliver slagtet, kan {b:bakterierne} komme ud på kødets yderside."@da ]
+      f:text "Hvorfor er et stykke kød næsten rent indeni? Da dyret levede, holdt huden og kroppens forsvar bakterier ude. De boede på skindet og i tarmen. Når dyret bliver slagtet, kan {b:bakterierne} komme ud på kødets yderside."@da ;
+      f:sources (
+        [ f:claim "Alle slagtedyr kan have bakterier i tarmen, der gør mennesker syge, uden at dyret selv er sygt."@da ; f:title "Kød - kødkontrol, Lex" ; f:url <https://lex.dk/k%C3%B8d_-_k%C3%B8dkontrol> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Huden er en barriere, der beskytter kroppen mod mikrober."@da ; f:title "Huden, Lex" ; f:url <https://lex.dk/huden> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "kitchen-steak-mince" ;
-      f:text "Når kødet bliver hakket, bliver ydersiden blandet ind over det hele. Så er der {b:bakterier} i midten også. Derfor er en hakkebøf ikke som en hel bøf."@da ]
+      f:text "Når kødet bliver hakket, bliver ydersiden blandet ind over det hele. Så er der {b:bakterier} i midten også. Derfor er en hakkebøf ikke som en hel bøf."@da ;
+      f:sources (
+        [ f:claim "Hakket oksekød bør altid gennemsteges på grund af en særlig gruppe bakterier."@da ; f:title "Bøf, Lex" ; f:url <https://lex.dk/b%C3%B8f> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "kitchen-pan" ;
-      f:text "Brun en hel oksebøf på alle sider. Ydersiden bliver over 75 grader, og bakterierne dør. {a:Midten} er stadig rød, men dér var der næsten ingen."@da ]
+      f:text "Brun en hel oksebøf på alle sider. Ydersiden bliver langt over 70 grader, og bakterierne dør. {a:Midten} er stadig rød, men dér var der næsten ingen."@da ;
+      f:sources (
+        [ f:claim "Salmonella dør, når maden bliver varmet op til mindst 70 grader."@da ; f:title "Salmonellose, Lex" ; f:url <https://lex.dk/salmonellose> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En bøf på 55 grader i midten er stadig rød."@da ; f:title "Bøf, Lex" ; f:url <https://lex.dk/b%C3%B8f> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "kitchen-pan" ;
-      f:text "En hakkebøf skal være 75 grader helt inde i {a:midten}. Farven er ikke nok, for kød kan blive brunt, før det er varmt nok. Mål med et termometer."@da ]
+      f:text "En hakkebøf skal over 70 grader helt inde i {a:midten}. Går du efter 75, har du lidt at løbe på. Farven er ikke nok, for kødet begynder at blive brunt allerede ved 60 grader. Mål med et termometer."@da ;
+      f:sources (
+        [ f:claim "Hakket oksekød skal være over 70 grader overalt, og kød skifter farve allerede ved 60 til 65 grader."@da ; f:title "Bøf, Lex" ; f:url <https://lex.dk/b%C3%B8f> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Hakket kød skal nå 75 grader i midten, eller holdes længe nok ved en lavere temperatur."@da ; f:title "Sikker tilberedning, Teknologisk Institut" ; f:url <https://www.teknologisk.dk/_/media/82225_15405_produktark-sikker-tilberedning_web.pdf> ] ) ]
     [ f:figure "kitchen-chicken" ;
-      f:text "Kylling skal altid steges helt igennem. Mange kyllinger har {b:bakterier} som campylobacter og salmonella. De bor i kyllingens tarm, ligesom andre bakterier bor i din. Kyllingen er tit vant til dem, men det er du ikke. De kan også sidde inde i kødet."@da ]
+      f:text "Kylling skal altid steges helt igennem. Mange kyllinger har {b:bakterier} som campylobacter og salmonella. De bor i kyllingens tarm, ligesom andre bakterier bor i din. Kyllingen er tit vant til dem, men det er du ikke. De kan også sidde inde i kødet."@da ;
+      f:sources (
+        [ f:claim "Campylobacter findes i tarmen hos fjerkræ, og bakterierne dør, når kødet bliver stegt igennem."@da ; f:title "Campylobacter, Lex" ; f:url <https://lex.dk/Campylobacter> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Salmonella giver en infektion i tarmen, og bakterien dør ved mindst 70 grader."@da ; f:title "Salmonellose, Lex" ; f:url <https://lex.dk/salmonellose> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Campylobacter kan også sidde inde i kyllingekød."@da ; f:title "PubMed 17241335" ; f:url <https://pubmed.ncbi.nlm.nih.gov/17241335/> ] ) ]
     [ f:figure "kitchen-protein" ;
-      f:text "Hvorfor dør bakterier af varme? De er bygget af proteiner. Et protein er en lang kæde, der er {b:foldet} på en bestemt måde. Formen er som en nøgle: den passer kun til sit arbejde. {a:Varmen} ryster kæden ud af form, og så passer nøglen ikke."@da ]
+      f:text "Hvorfor dør bakterier af varme? De er bygget af proteiner. Et protein er en lang kæde, der er {b:foldet} på en bestemt måde. Formen er som en nøgle: den passer kun til sit arbejde. {a:Varmen} ryster kæden ud af form, og så passer nøglen ikke."@da ;
+      f:sources (
+        [ f:claim "Når et protein bliver ødelagt af fx varme, mister det sin foldning, og så virker det ikke mere."@da ; f:title "Denaturering – biokemisk proces, Lex" ; f:url <https://lex.dk/denaturering_-_biokemisk_proces> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "kitchen-protein" ;
-      f:text "Du kan se det på et æg. Når hviden bliver varm, filtrer {b:kæderne} sig sammen, og den bliver hvid. Køler du den ned, sidder de stadig fast. Derfor bliver den ikke klar igen i et køkken."@da ]
+      f:text "Du kan se det på et æg. Når hviden bliver varm, filtrer {b:kæderne} sig sammen, og den bliver hvid. Køler du den ned, sidder de stadig fast. Derfor bliver den ikke klar igen i et køkken."@da ;
+      f:sources (
+        [ f:claim "Et protein, der har mistet sin foldning, kan normalt ikke opløses igen."@da ; f:title "Denaturering – biokemisk proces, Lex" ; f:url <https://lex.dk/denaturering_-_biokemisk_proces> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "kitchen-protein" ;
-      f:text "75 er ikke et magisk tal. Jo {a:varmere} det er, jo hurtigere falder kæderne ud af form. Ved 75 grader sker det næsten straks. Ved 65 skal selve midten holde varmen i cirka 11 minutter. Det er svært at styre på en pande, så gå efter 75."@da ]
+      f:text "70 er ikke et magisk tal. Jo {a:varmere} det er, jo hurtigere falder kæderne ud af form. Et mejeri kan varme mælk til 63 grader i 30 minutter. Det kan også gå op på 72 grader, og så er 40 sekunder nok. På en pande er en halv time ved 63 grader svær at styre."@da ;
+      f:sources (
+        [ f:claim "Mælk kan varmes til 63 grader i 30 minutter eller til 70 til 74 grader i 40 sekunder."@da ; f:title "Pasteurisering, Lex" ; f:url <https://lex.dk/pasteurisering> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "kitchen-zone" ;
-      f:text "Mange bakterier, der gør folk syge, vokser bedst ved cirka 37 grader. De er vant til at leve i varme kroppe. {b:Mellem cirka 5 og 60 grader} kan de vokse, men langsomt nær enderne. Længere oppe begynder de at dø. {a:Over 75} går det hurtigt."@da ]
+      f:text "Mange bakterier, der gør folk syge, vokser godt ved cirka 37 grader. De er vant til at leve i varme kroppe. {b:Mellem cirka 5 og 60 grader} kan de vokse, men langsomt nær enderne. Længere oppe begynder de at dø. {a:Over 70} går det hurtigt."@da ;
+      f:sources (
+        [ f:claim "Tarmbakterien E. coli vokser ved 37 grader."@da ; f:title "Escherichia coli, Lex" ; f:url <https://lex.dk/Escherichia_coli> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Bakterier kan formere sig hurtigt i mad, der køler af, fra cirka 50 grader og nedefter."@da ; f:title "Levnedsmiddelmikrobiologi, Lex" ; f:url <https://lex.dk/levnedsmiddelmikrobiologi> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Mellem cirka 5 og 60 grader kan bakterier vokse i mad."@da ; f:title "Bacillus cereus in rice-based food, Singapore Food Agency" ; f:url <https://www.sfa.gov.sg/food-information/risk-at-a-glance/b.cereus-in-rice-based-food> ] ) ]
     [ f:figure "kitchen-zone" ;
-      f:text "Hvorfor hjælper kulde? I noget koldt bevæger alle små dele sig langsommere. Så kan bakterien næsten ikke spise og dele sig. Derfor skal køleskabet være højst 5 grader."@da ]
+      f:text "Hvorfor hjælper kulde? I noget koldt bevæger alle små dele sig langsommere. Så kan bakterien næsten ikke spise og dele sig. Derfor skal køleskabet være højst 5 grader."@da ;
+      f:sources (
+        [ f:claim "Køling under 5 grader bremser mikrobernes vækst."@da ; f:title "Fødevarekonservering, Lex" ; f:url <https://lex.dk/f%C3%B8devarekonservering> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "kitchen-hours" ;
-      f:text "Men køleskabet stopper ikke alle. {b:Bakterien} listeria kan vokse helt ned til cirka 0 grader. Derfor holder mad sig ikke for evigt på køl. Spis rester inden for to til tre dage, eller frys dem."@da ]
+      f:text "Men køleskabet stopper ikke alle. {b:Bakterien} listeria kan vokse helt ned til 3 grader. Derfor holder mad sig ikke for evigt på køl. Bakterierne er ikke stoppet, kun bremset."@da ;
+      f:sources (
+        [ f:claim "Listeria kan vokse i køleskabet, helt ned til 3 grader."@da ; f:title "Listeria, Lex" ; f:url <https://lex.dk/listeria> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "kitchen-hours" ;
-      f:text "Slår kulde dem ihjel? Kun nogle af dem. I fryseren holder {b:resten} pause, for vandet er blevet til is. Når maden tør op, begynder de igen. Tør derfor kød op i køleskabet, i et fad, så saften ikke drypper."@da ]
+      f:text "Slår kulde dem ihjel? Kun nogle af dem. I fryseren holder {b:resten} pause, for vandet er blevet til is. Når maden tør op, begynder de igen. Tør derfor kød op i køleskabet, i et fad, så saften ikke drypper."@da ;
+      f:sources (
+        [ f:claim "Bakterier kan ikke vokse under minus 10 grader, og frossen mad bør helst tø op i køleskab."@da ; f:title "Dybfrost, Lex" ; f:url <https://lex.dk/dybfrost> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "kitchen-hours" ;
       f:text "Hvorfor ikke på bordet? Ydersiden bliver varm længe før midten. Så vokser {b:bakterierne} udenpå, mens midten stadig er is."@da ]
     [ f:figure "kitchen-cross" ;
-      f:text "Nu til det, mange glemmer. Salaten bliver ikke stegt. Kommer der {b:bakterier} fra rå kylling på den, spiser du dem levende. De rejser med kniven, brættet, kluden og dine hænder. Det hedder krydssmitte."@da ]
+      f:text "Nu til det, mange glemmer. Salaten bliver ikke stegt. Kommer der {b:bakterier} fra rå kylling på den, spiser du dem levende. De rejser med kniven, brættet, kluden og dine hænder. Det hedder krydssmitte."@da ;
+      f:sources (
+        [ f:claim "Man kan blive smittet, når rå fjerkræ og grøntsager ikke holdes adskilt i køkkenet."@da ; f:title "Campylobacterinfektion, Lex" ; f:url <https://lex.dk/campylobacterinfektion> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "kitchen-cross" ;
-      f:text "Krydssmitte kan også ske i køleskabet. Få dråber saft fra {a:råt kød} kan være nok. Læg kødet i et fad eller en lukket boks, så intet drypper."@da ]
+      f:text "Krydssmitte kan også ske i køleskabet. En dråbe saft fra {a:råt kød} kan være nok. Ti campylobacter kan gøre et menneske sygt. Derfor ligger kødet i et fad eller en lukket boks, så intet drypper."@da ;
+      f:sources (
+        [ f:claim "Helt ned til 10 campylobacter kan være nok til at give en infektion."@da ; f:title "Campylobacter, Lex" ; f:url <https://lex.dk/Campylobacter> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "kitchen-one-board" ;
-      f:text "Har du kun ét bræt, så skær {b:salaten} først, og sæt den væk. Skær så {a:kødet}. Vask til sidst bræt, kniv og hænder med sæbe. Til brættet er varmt vand bedst, for fedt fra kød bliver blødt af varme."@da ]
+      f:text "Har du kun ét bræt, så skær {b:salaten} først, og sæt den væk. Skær så {a:kødet}. Vask til sidst bræt, kniv og hænder med sæbe. Til brættet er varmt vand bedst, for fedt fra kød bliver blødt af varme."@da ;
+      f:sources (
+        [ f:claim "Et skærebræt fra rå kylling kan føre bakterier videre til mad, der er stegt."@da ; f:title "Campylobacter, Lex" ; f:url <https://lex.dk/Campylobacter> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "kitchen-rinse" ;
-      f:text "Skal man skylle {a:kyllingen} først? Nej. Bakterierne sidder fast i skind og folder, og du kan ikke bruge sæbe på mad. Vandet sprøjter dem ud på bordet i {b:små dråber}. Stegningen dræber dem alligevel."@da ]
+      f:text "Skal man skylle {a:kyllingen} først? Nej. Bakterierne sidder fast i skind og folder, og du kan ikke bruge sæbe på mad. Vandet sprøjter dem ud på bordet i {b:små dråber}. Stegningen dræber dem alligevel."@da ;
+      f:sources (
+        [ f:claim "Når man skyller rå kylling, sprøjter bakterierne ud i køkkenet."@da ; f:title "FSA urges public not to wash raw chicken" ; f:url <https://www.foodengineeringmag.com/articles/92443-fsa-urges-public-not-to-wash-raw-chicken> ] ) ]
     [ f:figure "kitchen-one-board" ;
       f:text "{b:Salat} skal du gerne skylle. Den bliver ikke stegt, og der kan sidde jord på den. Skyllet tager noget af det, men ikke alt. Gør det, før det rå kød kommer frem."@da ]
     [ f:figure "kitchen-spore" ;
-      f:text "Kan man altid redde mad ved at koge den igen? Ikke altid, for nogle bakterier laver {a:gift}. Giften i gamle ris er en lille, stærk ring. Den har ingen løs foldning, som varmen kan ryste ud. Derfor tåler den kogning."@da ]
+      f:text "Kan man altid redde mad ved at koge den igen? Ikke altid, for nogle bakterier laver {a:gift}. Giften i gamle ris er en lille, stærk ring. Den har ingen løs foldning, som varmen kan ryste ud. Derfor tåler den kogning."@da ;
+      f:sources (
+        [ f:claim "Gift fra stafylokokker og fra Bacillus cereus kan tåle kraftig opvarmning."@da ; f:title "Levnedsmiddelmikrobiologi, Lex" ; f:url <https://lex.dk/levnedsmiddelmikrobiologi> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Giften i gamle ris er en ring, der tåler kogning."@da ; f:title "Cereulide, Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Cereulide> ] ) ]
     [ f:figure "kitchen-spore" ;
-      f:text "Nogle {b:bakterier} kan også lave sporer. Det er bakterier i dvale med en hård skal og næsten intet vand indeni. Så kan varmen ikke så let ryste dem i stykker. De overlever kogningen og vågner, når maden bliver lun. Det sker tit i kogte ris."@da ]
+      f:text "Nogle {b:bakterier} kan også lave sporer. Det er bakterier i dvale med en hård skal og næsten intet vand indeni. Så kan varmen ikke så let ryste dem i stykker. De overlever kogningen og vågner, når maden bliver lun. Det kan ske i kogte ris."@da ;
+      f:sources (
+        [ f:claim "Bakteriers sporer er en form til at overleve i, og de kan overleve kogning."@da ; f:title "Spore – biologisk begreb, Lex" ; f:url <https://lex.dk/spore_-_biologisk_begreb> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Sporer, der overlever kogning, bliver til bakterier igen, når maden står uafkølet længe."@da ; f:title "Madforgiftning, Lex" ; f:url <https://lex.dk/madforgiftning> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "kitchen-boxes" ;
-      f:text "Derfor skal rester hurtigt i køleskabet. I en stor gryde er der langt fra {a:midten} ud til kanten. Den holder på varmen i timevis, og det er godt for bakterier. Del maden i små, {b:flade bokse}. Lad den kun dampe af, og sæt den så på køl."@da ]
+      f:text "Derfor skal rester hurtigt i køleskabet. I en stor gryde er der langt fra {a:midten} ud til kanten. Den holder på varmen i timevis, og det er godt for bakterier. Del maden i små, {b:flade bokse}. Lad den kun dampe af, og sæt den så på køl."@da ;
+      f:sources (
+        [ f:claim "Kogt mad, der står uafkølet længe, kan give madforgiftning."@da ; f:title "Madforgiftning, Lex" ; f:url <https://lex.dk/madforgiftning> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "kitchen-boxes" ;
-      f:text "Køkkener, der laver mad til mange, har en regel. Maden skal fra 56 ned til 10 grader på højst fire timer. Når du spiser {b:rester}, skal de op på 75 grader igen. Lunt er ikke nok, for det er dér, bakterier vokser."@da ]
+      f:text "Under 60 grader kan bakterierne så småt begynde. Fra cirka 50 grader og ned vokser de hurtigt, så dér skal maden hurtigt forbi. Når du spiser {b:rester}, skal de helt op over 70 grader igen. Lunt er ikke nok, for det er dér, bakterier vokser."@da ;
+      f:sources (
+        [ f:claim "Bakterier kan formere sig meget hurtigt, når mad køler langsomt af fra cirka 50 grader."@da ; f:title "Levnedsmiddelmikrobiologi, Lex" ; f:url <https://lex.dk/levnedsmiddelmikrobiologi> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "kitchen-smell" ;
-      f:text "Kan man lugte, om maden er farlig? Ikke altid. Lugten er affald fra bakterier, og der skal mange til, før du mærker den. Af {b:nogle farlige slags} er få nok til at gøre dig syg. Lugter maden godt, er det altså ikke et bevis."@da ]
+      f:text "Kan man lugte, om maden er farlig? Ikke altid. Lugten er affald fra bakterier, og der skal mange til, før du mærker den. Af {b:nogle farlige slags} er få nok til at gøre dig syg. Lugter maden godt, er det altså ikke et bevis."@da ;
+      f:sources (
+        [ f:claim "Af campylobacter er ganske få nok til at give en infektion."@da ; f:title "Campylobacter, Lex" ; f:url <https://lex.dk/Campylobacter> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "kitchen-dry" ;
-      f:text "Før køleskabet brugte man andre tricks. Bakterier skal have vand. Vand kan sive gennem {b:bakteriens} yderside, men det kan saltet næsten ikke. Vandet siver derhen, hvor der er mest salt eller sukker. Så løber det ud, og bakterien går i stå."@da ]
+      f:text "Før køleskabet brugte man andre tricks. Bakterier skal have vand. Vand kan sive gennem {b:bakteriens} yderside, men det kan saltet næsten ikke. Vandet siver derhen, hvor der er mest salt eller sukker. Så løber det ud, og bakterien går i stå."@da ;
+      f:sources (
+        [ f:claim "Osmose er vand, der siver gennem en hinde, som det opløste stof ikke kan komme igennem."@da ; f:title "Osmose, Lex" ; f:url <https://lex.dk/osmose> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Salt gør, at mikrober ikke kan trives i kødets vand."@da ; f:title "Saltning – af fødevarer, Lex" ; f:url <https://lex.dk/saltning_-_af_f%C3%B8devarer> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "kitchen-dry" ;
-      f:text "Tørring fjerner næsten alt {b:vandet}. Derfor kan knækbrød og tørre ris stå i skabet længe. Honning er våd, men fuld af sukker. Sukkeret holder så godt fast på vandet, at bakterier ikke kan bruge det."@da ]
-    [ f:figure "kitchen-dry" ;
-      f:text "Men sporer kan overleve i honning. I en babys tarm kan de vågne og lave gift. Derfor må børn under 1 år ikke få honning."@da ]
+      f:text "Tørring fjerner næsten alt {b:vandet}. Derfor kan knækbrød og tørre ris stå i skabet længe. Honning er våd, men fuld af sukker. Sukkeret holder så godt fast på vandet, at bakterier ikke kan bruge det."@da ;
+      f:sources (
+        [ f:claim "Tørring, salt og sukker gør mad mere holdbar, fordi der bliver mindre vand, mikrober kan bruge."@da ; f:title "Vandaktivitet, Lex" ; f:url <https://lex.dk/vandaktivitet> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "kitchen-dose" ;
-      f:text "Ikke alle bliver syge af det samme. Kroppen har et forsvar mod {b:bakterier}. Hos små børn er det ikke færdigt, og hos gamle er det svagere. Hos gravide kan listeria smitte barnet i maven. Man kan ikke se, hvor mange der er, så følg reglerne hver gang."@da ]
-    [ f:figure "kitchen-dose" ;
-      f:text "Er den røde bøf så i orden for alle? Nej, gravide skal have kødet stegt helt igennem. Inde i kød kan der en sjælden gang sidde en parasit. Det er noget levende, der bor i et dyr og lever af det. Den kan skade barnet i maven."@da ]
+      f:text "Ikke alle bliver syge af det samme. Kroppen har et forsvar mod {b:bakterier}. Hos nogle er det svagere, fx hos gamle og syge. Det betyder også noget, hvor mange bakterier der er i maden, og det kan du ikke se. Derfor kan den samme mad gøre én syg og ikke en anden."@da ;
+      f:sources (
+        [ f:claim "Listeria rammer især gamle og mennesker med svækket forsvar."@da ; f:title "Listeriose, Lex" ; f:url <https://lex.dk/listeriose> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "kitchen-swab" ;
-      f:text "Hvordan ved man, hvor bakterierne er? Man gnider en vatpind på et bræt og stryger den ud i en skål med føde. Skålen står lunt et døgn eller to. Hver bakterie, der kan gro dér, bliver til {b:en lille plet}, man kan se. Så tæller man pletterne."@da ]
+      f:text "Hvordan ved man, hvor bakterierne er? Man gnider en vatpind på et bræt og stryger den ud i en skål med føde. Skålen står lunt i cirka et døgn. Hver bakterie, der kan gro dér, bliver til {b:en lille plet}, man kan se. Så tæller man pletterne."@da ;
+      f:sources (
+        [ f:claim "Bakterier, der bliver spredt på en plade med føde, danner pletter, man kan se, ofte på 24 timer."@da ; f:title "Bakterier, Lex" ; f:url <https://lex.dk/bakterier> ; f:read "2026-12-25"^^xsd:date ] ) ]
   ) ;
   f:tasks (
     f:koekkenhygiejne-maa-den-vaere-roed
@@ -94,19 +141,19 @@ f:modul-koekkenhygiejne a f:Module ;
   ) .
 
 f:koekkenhygiejne-maa-den-vaere-roed a f:SortTask ; f:exercises f:koekkenhygiejne ;
-  f:prompt "Her er frikadeller, en hakkebøf, en hel oksebøf, en hel oksesteg og kylling. Hvad må gerne være rødt indeni, når man ikke er gravid?"@da ;
+  f:prompt "Her er frikadeller, en hakkebøf, en hel oksebøf, en hel oksesteg og kylling. Hvor er midten næsten fri for bakterier, også når den er rød?"@da ;
   f:groups (
-    [ f:label "Må være rød"@da ; f:cards ( f:koekken-boef f:koekken-steg ) ]
-    [ f:label "Skal steges igennem"@da ; f:cards ( f:koekken-frikadelle f:koekken-hakke f:koekken-kylling ) ]
+    [ f:label "Næsten fri"@da ; f:cards ( f:koekken-boef f:koekken-steg ) ]
+    [ f:label "Kan have bakterier"@da ; f:cards ( f:koekken-frikadelle f:koekken-hakke f:koekken-kylling ) ]
   ) ;
   f:hint "Hvor sidder bakterierne, før kødet kommer på panden?"@da ;
-  f:because "På hele stykker oksekød sidder bakterierne udenpå. I hakket kød er de blandet ind. Kylling skal altid steges igennem. Reglen om rødt kød gælder okse."@da .
+  f:because "På hele stykker oksekød sidder bakterierne udenpå. I hakket kød er de blandet ind. Kylling kan også have bakterier inde i kødet."@da .
 
 f:koekkenhygiejne-hakkeboeffen a f:LineTask ; f:exercises f:koekkenhygiejne ;
-  f:prompt "Hvor varm skal hakkebøffen mindst være i midten, så bakterierne dør næsten med det samme? Sæt det på tallinjen."@da ;
-  f:answer 75 ; f:from 0 ; f:to 100 ; f:step 5 ; f:marks ( 0 50 100 ) ;
+  f:prompt "Fra hvilken temperatur begynder bakterierne at dø hurtigt? Sæt den på tallinjen."@da ;
+  f:answer 70 ; f:from 0 ; f:to 100 ; f:step 5 ; f:marks ( 0 50 100 ) ;
   f:hint "Det er mere end halvvejs op til kogende vand. Kig på trinnet med panden."@da ;
-  f:because "Ved 75 grader dør bakterierne næsten med det samme, også inde i midten."@da .
+  f:because "Over 70 grader dør bakterierne hurtigt, også inde i en hakkebøf. Går du efter 75, har du lidt at løbe på."@da .
 
 f:koekkenhygiejne-koeleskabet a f:LineTask ; f:exercises f:koekkenhygiejne ;
   f:prompt "Hvor varmt må der højst være i køleskabet? Sæt det på tallinjen."@da ;
@@ -122,7 +169,7 @@ f:koekkenhygiejne-termometrene a f:SortTask ; f:exercises f:koekkenhygiejne ;
     [ f:label "Dør"@da ; f:cards ( f:koekken-t-80 ) ]
   ) ;
   f:hint "Hvad er temperaturen i fryser, køleskab, stue og krop?"@da ;
-  f:because "Kulde sætter dem på pause. Stuen og kroppen er gode steder for dem. Over 75 grader dør de fleste."@da .
+  f:because "Kulde sætter dem på pause. Stuen og kroppen er gode steder for dem. Over 70 grader dør de fleste."@da .
 
 f:koekkenhygiejne-kun-et-braet a f:OrderTask ; f:exercises f:koekkenhygiejne ;
   f:prompt "Du skal lave salat og rå kylling. Du har kun ét bræt og én kniv. Læg arbejdet i den sikreste rækkefølge."@da ;
@@ -184,28 +231,28 @@ f:koekkenhygiejne-hvor-er-bakterierne a f:SortTask ; f:exercises f:koekkenhygiej
   f:hint "Hvor er ydersiden af kødet kommet hen?"@da ;
   f:because "Nålene skubber bakterier ind i kødet. Når kødet bliver rullet, ender en del af ydersiden i midten. Så skal det steges som en hakkebøf."@da .
 
-f:koekken-boef a f:Card ; f:label "hel oksebøf"@da ; f:figure "food-card-steak" ; f:source <https://en.wikipedia.org/wiki/Beefsteak> .
-f:koekken-hakke a f:Card ; f:label "hakkebøf"@da ; f:figure "food-card-mince" ; f:source <https://en.wikipedia.org/wiki/Ground_beef> .
-f:koekken-kylling a f:Card ; f:label "kylling"@da ; f:figure "food-card-chicken" ; f:source <https://en.wikipedia.org/wiki/Chicken_as_food> .
-f:koekken-steg a f:Card ; f:label "hel oksesteg"@da ; f:figure "food-card-roast" ; f:source <https://en.wikipedia.org/wiki/Roast_beef> .
-f:koekken-frikadelle a f:Card ; f:label "frikadeller"@da ; f:figure "food-card-meatball" ; f:source <https://en.wikipedia.org/wiki/Ground_meat> .
+f:koekken-boef a f:Card ; f:label "hel oksebøf"@da ; f:figure "food-card-steak" ; f:source <https://lex.dk/b%C3%B8f> .
+f:koekken-hakke a f:Card ; f:label "hakkebøf"@da ; f:figure "food-card-mince" ; f:source <https://lex.dk/b%C3%B8f> .
+f:koekken-kylling a f:Card ; f:label "kylling"@da ; f:figure "food-card-chicken" ; f:source <https://lex.dk/Campylobacter> .
+f:koekken-steg a f:Card ; f:label "hel oksesteg"@da ; f:figure "food-card-roast" ; f:source <https://lex.dk/roastbeef> .
+f:koekken-frikadelle a f:Card ; f:label "frikadeller"@da ; f:figure "food-card-meatball" ; f:source <https://lex.dk/frikadelle> .
 f:koekken-prikket a f:Card ; f:label "prikket bøf"@da ; f:figure "food-card-needled" ; f:source <https://en.wikipedia.org/wiki/Meat_tenderness> .
 f:koekken-rullet a f:Card ; f:label "rullet kød"@da ; f:figure "food-card-rolled" ; f:source <https://en.wikipedia.org/wiki/Roulade> .
-f:koekken-kniv a f:Card ; f:label "kniven"@da ; f:figure "food-card-knife" ; f:source <https://en.wikipedia.org/wiki/Cross-contamination> .
-f:koekken-hane a f:Card ; f:label "vandhanen"@da ; f:figure "food-card-tap" ; f:source <https://en.wikipedia.org/wiki/Cross-contamination> .
-f:koekken-salt a f:Card ; f:label "saltbøssen"@da ; f:figure "food-card-saltbox" ; f:source <https://en.wikipedia.org/wiki/Cross-contamination> .
-f:koekken-gaffel a f:Card ; f:label "en gaffel i skuffen"@da ; f:figure "food-card-fork" ; f:source <https://en.wikipedia.org/wiki/Cross-contamination> .
-f:koekken-salat a f:Card ; f:label "salat i køleskabet"@da ; f:figure "food-card-salad" ; f:source <https://en.wikipedia.org/wiki/Cross-contamination> .
-f:koekken-burger a f:Card ; f:label "hakkebøf med rød midte"@da ; f:figure "food-card-mince" ; f:source <https://en.wikipedia.org/wiki/Ground_beef> .
-f:koekken-steg-brun a f:Card ; f:label "hel brunet oksesteg"@da ; f:figure "food-card-roast" ; f:source <https://en.wikipedia.org/wiki/Roast_beef> .
+f:koekken-kniv a f:Card ; f:label "kniven"@da ; f:figure "food-card-knife" ; f:source <https://lex.dk/campylobacterinfektion> .
+f:koekken-hane a f:Card ; f:label "vandhanen"@da ; f:figure "food-card-tap" ; f:source <https://lex.dk/campylobacterinfektion> .
+f:koekken-salt a f:Card ; f:label "saltbøssen"@da ; f:figure "food-card-saltbox" ; f:source <https://lex.dk/campylobacterinfektion> .
+f:koekken-gaffel a f:Card ; f:label "en gaffel i skuffen"@da ; f:figure "food-card-fork" ; f:source <https://lex.dk/campylobacterinfektion> .
+f:koekken-salat a f:Card ; f:label "salat i køleskabet"@da ; f:figure "food-card-salad" ; f:source <https://lex.dk/campylobacterinfektion> .
+f:koekken-burger a f:Card ; f:label "hakkebøf med rød midte"@da ; f:figure "food-card-mince" ; f:source <https://lex.dk/b%C3%B8f> .
+f:koekken-steg-brun a f:Card ; f:label "hel brunet oksesteg"@da ; f:figure "food-card-roast" ; f:source <https://lex.dk/roastbeef> .
 f:koekken-suppe-varm a f:Card ; f:label "suppe på 80 grader"@da ; f:figure "food-card-soup" ; f:source <https://en.wikipedia.org/wiki/Leftovers> .
 f:koekken-suppe-lun a f:Card ; f:label "suppe på 40 grader"@da ; f:figure "food-card-soup" ; f:source <https://en.wikipedia.org/wiki/Leftovers> .
-f:koekken-ris-igen a f:Card ; f:label "ris kogt igen"@da ; f:figure "food-card-rice" ; f:source <https://en.wikipedia.org/wiki/Bacillus_cereus> .
-f:koekken-kogte-ris a f:Card ; f:label "kogte ris"@da ; f:figure "food-card-rice" ; f:source <https://en.wikipedia.org/wiki/Bacillus_cereus> .
-f:koekken-ris a f:Card ; f:label "tørre ris"@da ; f:figure "food-card-dryrice" ; f:source <https://en.wikipedia.org/wiki/Food_preservation> .
-f:koekken-knaek a f:Card ; f:label "knækbrød"@da ; f:figure "food-card-crisp" ; f:source <https://en.wikipedia.org/wiki/Food_preservation> .
-f:koekken-honning a f:Card ; f:label "honning"@da ; f:figure "thing-honey" ; f:source <https://en.wikipedia.org/wiki/Honey> .
-f:koekken-maelk a f:Card ; f:label "mælk"@da ; f:figure "food-card-milk" ; f:source <https://en.wikipedia.org/wiki/Milk> .
+f:koekken-ris-igen a f:Card ; f:label "ris kogt igen"@da ; f:figure "food-card-rice" ; f:source <https://lex.dk/levnedsmiddelmikrobiologi> .
+f:koekken-kogte-ris a f:Card ; f:label "kogte ris"@da ; f:figure "food-card-rice" ; f:source <https://lex.dk/levnedsmiddelmikrobiologi> .
+f:koekken-ris a f:Card ; f:label "tørre ris"@da ; f:figure "food-card-dryrice" ; f:source <https://lex.dk/f%C3%B8devarekonservering> .
+f:koekken-knaek a f:Card ; f:label "knækbrød"@da ; f:figure "food-card-crisp" ; f:source <https://lex.dk/f%C3%B8devarekonservering> .
+f:koekken-honning a f:Card ; f:label "honning"@da ; f:figure "thing-honey" ; f:source <https://lex.dk/honning> .
+f:koekken-maelk a f:Card ; f:label "mælk"@da ; f:figure "food-card-milk" ; f:source <https://lex.dk/m%C3%A6lk> .
 f:koekken-t-minus18 a f:Card ; f:label "minus 18 grader"@da ; f:figure "food-thermo-minus18" ; f:source <https://en.wikipedia.org/wiki/Danger_zone_(food_safety)> .
 f:koekken-t-4 a f:Card ; f:label "4 grader"@da ; f:figure "food-thermo-4" ; f:source <https://en.wikipedia.org/wiki/Danger_zone_(food_safety)> .
 f:koekken-t-20 a f:Card ; f:label "20 grader"@da ; f:figure "food-thermo-20" ; f:source <https://en.wikipedia.org/wiki/Danger_zone_(food_safety)> .
