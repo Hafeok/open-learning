@@ -1,0 +1,183 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hver brik er prøvet på hver plads, og hvert svar efter hvert spørgsmål. Et script regner klokken efter.
+
+f:modul-en-spoerge a f:Module ;
+  f:teaches f:en-spoerge ;
+  f:question "Hvordan finder du rundt i en by, hvor du kun kan få ord af sproget?"@da ;
+  f:steps (
+    [ f:figure "en-ask-six" ;
+      f:text "Seks små ord åbner næsten alle døre: {en:what, who, where, when, why, how}. Hvad, hvem, hvor, hvornår, hvorfor og hvordan. Kan du dem, kan du spørge om alt det, du mangler at vide. Du behøver ikke kunne hele sproget først."@da ]
+    [ f:figure "en-ask-hv" ;
+      f:text "Læg dem ved siden af de danske. {en:What} og hvad. {en:When} og hvornår. På dansk begynder de med {a:hv}, og på engelsk med {b:wh}. Det er de samme to bogstaver i omvendt orden! Kun {en:how} er anderledes. Det mistede sin w-lyd for længe siden. Det samme mønster findes i andre ord: hvid er {en:white}, hval er {en:whale}, og hvede er {en:wheat}."@da ]
+    [ f:figure "en-ask-silent-h" ;
+      f:text "Hvorfor har begge et h, som næsten ingen siger? Fordi man sagde det engang. Først kom et pust og så en w-lyd. Nogle i Skotland og Irland gør det endnu: Dér lyder {en:which} og {en:witch} forskelligt. Stavemåden er som et fodspor. Dyret er gået, men man kan se, hvor det var. {en:Who} er omvendt: Dér siger man h'et, og w'et er stumt."@da ;
+      f:sources (
+        [ f:claim "Wh blev engang sagt med et pust. Nogle i Skotland og Irland gør det stadig, så which og witch lyder forskelligt."@da ; f:title "Pronunciation of English ⟨wh⟩, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Pronunciation_of_English_⟨wh⟩> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "en-ask-trap" ;
+      f:text "To af ordene er fælder. {en:Who} lyder næsten som hu, men det betyder hvem. {en:Where} er hvor. Så {en:Who is he?} er: Hvem er han? Og {en:Where is he?} er: Hvor er han? Blander du dem sammen, får du et navn, når du ville have et sted."@da ]
+    [ f:figure "en-ask-flip" ;
+      f:text "Sådan laver man et spørgsmål. Tag en sætning: {en:The cat is here.} Byt om på {a:katten} og {b:er}: {en:Is the cat here?} Er katten her? Det er samme trick som på dansk. {en:Where} tager pladsen fra {en:here} og stiller sig forrest: {en:Where is the cat?} Det virker med {en:am, are, is} og {en:can}. De fleste andre ord skal have hjælp. Det kommer senere."@da ;
+      f:sources (
+        [ f:claim "I engelske spørgsmål bytter grundleddet og et ord som is, can eller have plads."@da ; f:title "Subject–auxiliary inversion, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Subject–auxiliary_inversion> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "en-ask-place" ;
+      f:text "Svaret er tit ét lille ord og en ting: {en:in the box, on the box, under the box, behind the box, next to the box}. I, på, under, bag ved og ved siden af. {en:Under} er endda helt det samme ord som på dansk. Læg en ting hvert sted, og sig ordet, mens du gør det."@da ]
+    [ f:figure "en-ask-time" ;
+      f:text "{en:When} spørger om tid. Tre små ord hører til svaret. {en:At seven o'clock}: et punkt på uret. {en:On Monday}: en dag. {en:In July}: en måned. Tænk på en prik, en plade og en kasse. Billedet passer ikke altid: {en:in the morning, at night}. Dem lærer man, som de er."@da ]
+    [ f:figure "en-ask-clock" ;
+      f:text "{en:What time is it?} Hvad er klokken? {en:It's seven o'clock.} Den er syv. Pas nu på: {en:Half past seven} er halv otte! Briterne siger, at der er gået en halv time {a:efter syv}. Vi siger, at vi er halvvejs {b:til otte}. Det er det samme tidspunkt set fra hver sin side."@da ;
+      f:sources (
+        [ f:claim "Briter siger half past ten eller bare half ten, når klokken er 10.30."@da ; f:title "Date and time notation in the United Kingdom, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Date_and_time_notation_in_the_United_Kingdom> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "en-ask-half" ;
+      f:text "Nogle briter siger bare {en:half seven}. Det lyder som halv syv, men det betyder halv otte. En dansker, der får det at vide, kommer en hel time for tidligt. Er du i tvivl, så spørg: {en:Seven thirty?} Syv tredive. Så er der ikke noget halv at tage fejl af."@da ;
+      f:sources (
+        [ f:claim "Half ten betyder 10.30 på britisk engelsk."@da ; f:title "Date and time notation in the United Kingdom, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Date_and_time_notation_in_the_United_Kingdom> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "en-ask-how" ;
+      f:text "{en:How} er hvordan, men det kan også hægtes på andre ord. {en:How old} er hvor gammel. {en:How many} er hvor mange, og {en:how much} er hvor meget. Dansk bruger hvor, og engelsk bruger {en:how}. Det er lige rimeligt. {en:How much is it?} betyder: Hvad koster det?"@da ]
+    [ f:figure "en-ask-many-much" ;
+      f:text "Hvorfor to ord, {en:many} og {en:much}? Fordi der er to slags ting. Æbler kan du tælle, så det er {en:how many apples}. Vand kan du ikke tælle, så det er {en:how much water}. Mange og meget gør næsten det samme på dansk. Men pas på penge. Vi siger hvor mange penge. Englænderne siger {en:how much money}. For dem er {en:money} en mængde, ligesom vand."@da ]
+    [ f:figure "en-ask-why" ;
+      f:text "{en:Why?} Hvorfor? {en:Because ...} Fordi ... Det er det længste spørgsmål af dem alle, for man kan altid spørge igen. {en:Why is the sky blue?} Hvorfor er himlen blå? De fem andre ord vil have en oplysning. {en:Why} vil have en grund."@da ]
+    [ f:figure "en-ask-point" ;
+      f:text "Kender du ikke navnet på tingen, så peg: {en:What is this?} Hvad er det her? {en:What is that?} Hvad er det dér? {en:This} er tæt på, og {en:that} er længere væk. Nu kan du bruge sproget til at lære sproget. Hver ting i verden kan blive til et nyt ord."@da ]
+    [ f:figure "en-ask-answer" ;
+      f:text "Hvad nu, hvis du får et langt svar og intet forstår? Lyt efter stedet: {en:next to the church}. Resten kan du spørge om bagefter. Du kan også sige {en:Can you show me?} Kan du vise mig det? Et spørgsmål er ikke en prøve i engelsk. Det er lykkedes, når du har fundet stationen."@da ]
+  ) ;
+  f:tasks (
+    f:en-spoerge-min-hat
+    f:en-spoerge-hval
+    f:en-spoerge-spoergeord
+    f:en-spoerge-hvor-er-musen
+    f:en-spoerge-musen-paa
+    f:en-spoerge-halv
+    f:en-spoerge-er-hun-her
+    f:en-spoerge-hvilket-spoergeord
+    f:en-spoerge-tid
+    f:en-spoerge-maengder
+    f:en-spoerge-find-stationen
+  ) .
+
+f:en-spoerge-min-hat a f:OrderTask ; f:exercises f:en-spoerge ;
+  f:prompt "Byg spørgsmålet: Hvor er min hat?"@da ;
+  f:order (
+    "Where"@da
+    "is"@da
+    "my"@da
+    "hat?"@da
+  ) ;
+  f:hint "Hvilket spørgeord handler om steder?"@da ;
+  f:because "{en:Where is my hat?} Ordene står i samme orden som på dansk."@da .
+
+f:en-spoerge-hval a f:BuildWordTask ; f:exercises f:en-spoerge ;
+  f:prompt "Hvid er {en:white}, og hvad er {en:what}. Byg det engelske ord for hval."@da ;
+  f:word "whale"@da ;
+  f:parts ( "wh"@da "ale"@da ) ;
+  f:distractors ( "hv"@da "al"@da "ite"@da ) ;
+  f:hint "Hvad bliver de to første bogstaver til, når ordet er engelsk?"@da ;
+  f:because "{en:Whale}. Hv blev til wh igen."@da .
+
+f:en-spoerge-spoergeord a f:SortTask ; f:exercises f:en-spoerge ;
+  f:prompt "Her er seks svar. Hvilket spørgeord passer de til?"@da ;
+  f:groups (
+    [ f:label "Where?"@da ; f:cards ( f:en-spoerge-box f:en-spoerge-table ) ]
+    [ f:label "When?"@da ; f:cards ( f:en-spoerge-monday f:en-spoerge-seven ) ]
+    [ f:label "Who?"@da ; f:cards ( f:en-spoerge-ea f:en-spoerge-friend ) ]
+  ) ;
+  f:hint "{en:Who} er hvem, og {en:where} er hvor. Er svaret et sted, en tid eller en person?"@da ;
+  f:because "{en:Where} vil have et sted, {en:when} en tid og {en:who} en person."@da .
+
+f:en-spoerge-hvor-er-musen a f:EvidenceTask ; f:exercises f:en-spoerge ;
+  f:figure "en-ask-task-next" ;
+  f:prompt "{en:Where is the mouse?} Lyt, og peg på den linje, der passer til tegningen."@da ;
+  f:passage f:tekst-musens-sted ;
+  f:evidence ( "{en:The mouse is next to the box.}"@da ) ;
+  f:hint "Er musen inde i noget, oven på noget eller ved siden af noget?"@da ;
+  f:because "{en:Next to the box.} Ved siden af kassen."@da .
+
+f:tekst-musens-sted a f:Passage ; f:lines (
+    "{en:The mouse is in the box.}"@da
+    "{en:The mouse is on the box.}"@da
+    "{en:The mouse is under the table.}"@da
+    "{en:The mouse is behind the box.}"@da
+    "{en:The mouse is next to the box.}"@da
+    "{en:The mouse is in the hat.}"@da
+  ) .
+
+f:en-spoerge-musen-paa a f:EvidenceTask ; f:exercises f:en-spoerge ;
+  f:figure "en-ask-task-on" ;
+  f:prompt "{en:Where is the mouse now?} Peg på linjen."@da ;
+  f:passage f:tekst-musens-sted ;
+  f:evidence ( "{en:The mouse is on the box.}"@da ) ;
+  f:hint "Hvilket lille ord betyder på?"@da ;
+  f:because "{en:On the box.} Musen er kravlet op på kassen."@da .
+
+f:en-spoerge-halv a f:NumberTask ; f:exercises f:en-spoerge ;
+  f:figure "en-ask-task-clock" ;
+  f:prompt "{en:It is half past three.} Hvad siger man på dansk? Halv hvad? Skriv tallet."@da ;
+  f:answer 4 ;
+  f:hint "{en:Half past three} er en halv time efter tre. Hvad er vi halvvejs til?"@da ;
+  f:because "Halv fire. Englænderne kigger tilbage på tre, og vi kigger frem mod fire."@da .
+
+f:en-spoerge-er-hun-her a f:OrderTask ; f:exercises f:en-spoerge ;
+  f:prompt "Byg spørgsmålet: Er din søster i parken?"@da ;
+  f:order (
+    "Is"@da
+    "your"@da
+    "sister"@da
+    "in"@da
+    "the park?"@da
+  ) ;
+  f:hint "Den sætning, der fortæller, er {en:Your sister is in the park}. Hvad skal bytte plads?"@da ;
+  f:because "{en:Is your sister in the park?} {en:Is} hoppede forrest."@da .
+
+f:en-spoerge-hvilket-spoergeord a f:FillSentencesTask ; f:exercises f:en-spoerge ;
+  f:prompt "Lyt, og læg spørgeordet i hullet."@da ;
+  f:sentences (
+    [ f:text "{en:_ is that? - It is my dad.}"@da ; f:word "Who"@da ; f:figure "en-ask-task-dad" ]
+    [ f:text "{en:_ is the bus? - It is next to the school.}"@da ; f:word "Where"@da ; f:figure "word-bus" ]
+    [ f:text "{en:_ are you sad? - Because my dog is lost.}"@da ; f:word "Why"@da ; f:figure "en-ask-task-sad" ]
+  ) ;
+  f:distractors ( "How"@da "When"@da ) ;
+  f:hint "Kig på svaret. Fortæller det om en person, en ting, et sted eller en grund?"@da ;
+  f:because "Svaret afslører spørgsmålet. {en:Because} giver en grund, og {en:why} spørger efter den."@da .
+
+f:en-spoerge-tid a f:FillSentencesTask ; f:exercises f:en-spoerge ;
+  f:prompt "Lyt, og læg det lille ord på plads."@da ;
+  f:sentences (
+    [ f:text "{en:The bus comes _ seven o'clock.}"@da ; f:word "at"@da ; f:figure "en-ask-card-seven" ]
+    [ f:text "{en:We play football _ Monday.}"@da ; f:word "on"@da ; f:figure "en-ask-card-monday" ]
+    [ f:text "{en:It is hot _ July.}"@da ; f:word "in"@da ; f:figure "en-ask-task-july" ]
+  ) ;
+  f:distractors ( "under"@da "to"@da ) ;
+  f:hint "Er det et punkt på uret, en dag eller en hel måned?"@da ;
+  f:because "{en:At} et klokkeslæt, {en:on} en dag og {en:in} en måned."@da .
+
+f:en-spoerge-maengder a f:MarkWordsTask ; f:exercises f:en-spoerge ;
+  f:prompt "To steder er {en:many} og {en:much} byttet om. Tryk på dem."@da ;
+  f:text "{en:How [much] apples and how [many] water can you see?}"@da ;
+  f:hint "Kan man tælle det, der står lige efter?"@da ;
+  f:because "{en:How many apples} og {en:how much water}. Æbler tæller man, og vand måler man."@da .
+
+f:en-spoerge-find-stationen a f:OrderTask ; f:exercises f:en-spoerge ;
+  f:prompt "Læg samtalen i rækkefølge."@da ;
+  f:order (
+    "Excuse me. Where is the station?"@da
+    "It is next to the school."@da
+    "And where is the school?"@da
+    "It is behind the church."@da
+    "Now I can find it. Thank you!"@da
+  ) ;
+  f:hint "Svaret på det første spørgsmål giver et nyt spørgsmål. Hvilket sted bliver nævnt først?"@da ;
+  f:because "Stationen er ved siden af skolen, og skolen er bag kirken. Så skal du bare finde kirken."@da .
+
+f:en-spoerge-box a f:Card ; f:label "in the box"@da ; f:figure "en-ask-card-box" ; f:source <https://en.wikipedia.org/wiki/Interrogative_word> .
+f:en-spoerge-table a f:Card ; f:label "under the table"@da ; f:figure "en-ask-card-table" ; f:source <https://en.wikipedia.org/wiki/Interrogative_word> .
+f:en-spoerge-monday a f:Card ; f:label "on Monday"@da ; f:figure "en-ask-card-monday" ; f:source <https://en.wikipedia.org/wiki/Interrogative_word> .
+f:en-spoerge-seven a f:Card ; f:label "at seven o'clock"@da ; f:figure "en-ask-card-seven" ; f:source <https://en.wikipedia.org/wiki/Interrogative_word> .
+f:en-spoerge-ea a f:Card ; f:label "Ea"@da ; f:figure "en-ask-card-ea" ; f:source <https://en.wikipedia.org/wiki/Interrogative_word> .
+f:en-spoerge-friend a f:Card ; f:label "my friend"@da ; f:figure "en-ask-card-friend" ; f:source <https://en.wikipedia.org/wiki/Interrogative_word> .
