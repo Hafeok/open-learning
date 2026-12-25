@@ -64,6 +64,7 @@ flowchart TD
 | D3 | En forenkling er sand. Er den kun næsten sand, siger teksten det | Læs |
 | D4 | Dybden ligger i flere trin og flere opgaver, ikke i lange sætninger eller tætte skærme | Læs |
 | D5 | Opgaverne prøver også dybden, ikke kun den første idé | Læs |
+| D6 | Hvert *hvorfor*, et nysgerrigt barn vil stille til forklaringen, har et svar i modulet eller i fundamentet under det. Har det ikke, mangler der et trin, et krav eller et emne. Er svaret en aftale, ukendt eller høj matematik, siger teksten det | Læs, med læreren |
 
 Matematik på et højt niveau er matematik, der selv kræver en lang vej i grafen, fx ligninger med flere ubekendte eller differentialregning i et emne om fart. Plus, gange og et forhold er det ikke. Mindstealderen på tunge emner (E8) gælder stadig.
 
@@ -387,7 +388,7 @@ dotnet run --project src/Fundament.App                  # løs hver opgave, ogs�
 **Tjeklisten.** Alt, der er mærket *Læs*, samlet i den rækkefølge, det er lettest at se:
 
 0. Hvad vil man bruge emnet til i et af målene? Mangler linjen, så skriv den. (R3-R5, R9)
-1. Hvad ville et barn, der vil vide alt, spørge om bagefter? Kan det besvares uden høj matematik, mangler det i modulet. (D1-D3, D5)
+1. Hvad ville et barn, der vil vide alt, spørge om bagefter? Kan det besvares uden høj matematik, mangler det i modulet. (D1-D3, D5, D6)
 2. Læs forklaringen højt. Svarer den på spørgsmålet, og bruger den noget, der hverken er forklaret eller i fundamentet? (M2, M5, T2-T5)
 3. Løs alle opgaver i app'en. Findes der et svar til, som også er rigtigt? (O6)
 4. Svar forkert på dem alle. Hjælper vinket uden at give svaret? (O3)
@@ -401,7 +402,8 @@ dotnet run --project src/Fundament.App                  # løs hver opgave, ogs�
 | Læreren finder | Så gør du |
 |---|---|
 | En fejl | Efterprøv den, og ret den. Kan kilden ikke åbnes, så ret ikke, men skriv det i PR'en |
-| En mangel efter D1 til D5 eller M9 | Udfyld den, eller skriv i PR'en, hvorfor den venter |
+| Et *hvorfor* uden svar (D6) | Svar i modulet eller i fundamentet. Er svaret en hel evne for sig, så foreslå et nyt emne eller krav |
+| En anden mangel efter D1 til D5 eller M9 | Udfyld den, eller skriv i PR'en, hvorfor den venter |
 | Et nyt forslag | Skriv det i PR'en. Redaktøren vælger |
 
 Læreren erstatter ikke tjeklisten: den, der skriver, løser stadig opgaverne i app'en. Den erstatter heller ikke redaktørens ja.
