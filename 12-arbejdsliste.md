@@ -7,13 +7,13 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 | | Emner |
 |---|---|
 | På kortet | 1208 |
-| Har et modul | 284 |
-| Mangler til 1.0 | 71 |
+| Har et modul | 290 |
+| Mangler til 1.0 | 65 |
 | Venter til efter 1.0 | 853 |
 
 ```mermaid
 flowchart LR
-  A["Bølge 1: alle krav er bygget<br/>15 emner"]
+  A["Bølge 1: alle krav er bygget<br/>9 emner"]
   B["Bølge 2: står på bølge 1<br/>20 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 53 |
-| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 32 |
-| Mindst én af dem | | 71 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 50 |
+| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 28 |
+| Mindst én af dem | | 65 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -39,14 +39,14 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 
 | Mål | Emner på vejen | Mangler |
 |---|---|---|
-| Astronaut | 96 | 0 |
-| Opfinder | 100 | 0 |
+| Astronaut | 97 | 0 |
+| Opfinder | 101 | 0 |
 | Racerkører | 68 | 0 |
-| Brandmand | 90 | 2 |
+| Brandmand | 91 | 2 |
 | Skiskytte | 52 | 2 |
+| Jægersoldat | 78 | 4 |
 | Dyrlæge | 89 | 6 |
-| Jægersoldat | 78 | 7 |
-| Spiludvikler | 107 | 9 |
+| Spiludvikler | 108 | 9 |
 | Pilot | 78 | 12 |
 | Forfatter | 66 | 30 |
 
@@ -76,7 +76,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **A10 Programmer og opfindelser** (0) | ~~En opskrift i trin~~, ~~Et spørgsmål, man kan undersøge~~, ~~Hvad er teknologi?~~, ~~Et problem, der er værd at løse~~, ~~Ind og ud~~, ~~Rækkefølgen betyder noget~~, ~~Åbne, lukke, dreje~~, ~~Finde fejlen~~, ~~Hvis, så~~, ~~Prototyper~~ | - |
 | **A11 Ord og deres betydning** (9) | Først, så, til sidst, Hvad ord betyder, Rim °, Stavelser °, Alfabetisk orden, Ord med to betydninger °, Overbegreber, Synonymer og modsætninger °, Slå op i ordbogen | - |
 | **A12 Sætninger og tegn** (0) | ~~Hvad er en sætning?~~, ~~Bindeord~~, ~~Navneord~~, ~~Punktum og stort bogstav~~, ~~Udsagnsord~~, ~~Grundled og udsagnsled~~, ~~Stedord~~, ~~Tillægsord~~, ~~Udsagnsleddets faste plads~~, ~~Hovedsætning og ledsætning~~, ~~Komma~~ | - |
-| **A13 Kort og steder** (6) | By og land °, Hvor kommer det fra? °, Set oppefra, Kortets tegn, Sten og jord °, Højdekurver | - |
+| **A13 Kort og steder** (0) | ~~Hvor kommer det fra?~~, ~~Set oppefra~~, ~~By og land~~, ~~Kortets tegn~~, ~~Sten og jord~~, ~~Højdekurver~~ | - |
 | **A14 Før i tiden og store fortællinger** (0) | ~~Fortællinger om Jesus~~, ~~Før og nu~~, ~~Hellige steder~~, ~~Hvordan begyndte verden?~~, ~~Hvorfor fejrer vi det?~~, ~~Odin, Thor og Loke~~, ~~At være barn før~~, ~~Hvad fortæller en ting?~~, ~~Min families historie~~ | - |
 
 ### Bølge 2: står på bølge 1
@@ -117,7 +117,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Filosofi | 36 | 5 | 0 | 31 |
 | Fransk | 30 | 0 | 3 | 27 |
 | Fysik | 129 | 48 | 0 | 81 |
-| Geografi | 72 | 4 | 7 | 61 |
+| Geografi | 72 | 10 | 1 | 61 |
 | Historie | 73 | 4 | 0 | 69 |
 | Hjernen og sindet | 27 | 8 | 0 | 19 |
 | Håndværk og design | 30 | 4 | 0 | 26 |
@@ -190,9 +190,8 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Geografi
 
-- *Stedet, hvor jeg er:* **By og land**, **Hvor kommer det fra?**, **Set oppefra**, **Sten og jord**
-- *Kort og vejr:* **Kortets tegn**, Verdenshjørnerne, Danmarkskortet, Skyer og regn, Globus og fladt kort, Vand former landet, Vandets kredsløb, Tegn din egen verden, Verdensdele og have
-- *Jordens mønstre:* Derfor ligger byen der, **Højdekurver**, Istiden formede Danmark, Jorden under os, Jordens indre, Kort, der viser data, Grundvand, Huler, grotter og havgrave, Hvor mange bor hvor?, Lande og hovedstæder, Længde og bredde, Vejr er ikke klima, Klimazoner, Plantebælter, Verdens yderste steder, **Afstande på kort**
+- *Kort og vejr:* Skyer og regn, Verdenshjørnerne, Danmarkskortet, Globus og fladt kort, Vand former landet, Vandets kredsløb, Tegn din egen verden, Verdensdele og have
+- *Jordens mønstre:* Derfor ligger byen der, Istiden formede Danmark, Jorden under os, Jordens indre, Kort, der viser data, Grundvand, Huler, grotter og havgrave, Hvor mange bor hvor?, Lande og hovedstæder, Længde og bredde, Vejr er ikke klima, Klimazoner, Plantebælter, Verdens yderste steder, **Afstande på kort**
 - *Kræfter og processer:* Jordens lange tid, Danske landskaber, Jordens plader, Alle verdenskort lyver, Bjerge, Drivhuseffekten, Folk flytter, Havstrømme, Jordskælv og tsunamier, Orkaner og tornadoer, Vulkaner, Befolkningspyramider, Jordens store vinde, Klimadiagrammer, Stenenes kredsløb, Hvad lever folk af?
 - *Mennesker og ressourcer:* Råstoffer, Grænser, Klimaet før mennesker, Kul, olie og gas, Byer, der vokser, Hvorfor ligger magten der?, Klimaforandringer, Mad til verden, Vulkaner på andre planeter, For lidt og for meget vand, Levevilkår, Digitale kort, Når et land skifter fart
 - *Verden hænger sammen:* Bæredygtighed, Den grønne omstilling, Klimaets fremtid, Leve med et nyt klima, En T-shirts rejse, Kamp om ressourcer, Hvem laver hvad i verden?, Rige og fattige lande, Hjælp mellem lande, Virksomheder i mange lande
@@ -221,7 +220,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 ### Idræt
 
 - *Sammensatte bevægelser:* Trin til rytmen, Vinde og tabe, Ruller og hovedstand, Tage imod hinanden
-- *Spille og skabe:* Finde vej i skoven, Varme op, Kæmpe med respekt, Lave en dans, Håndstand og vejrmølle
+- *Spille og skabe:* Varme op, Finde vej i skoven, Kæmpe med respekt, Lave en dans, Håndstand og vejrmølle
 - *Forstå:* Fairplay, Tyngdepunkt, Redde en anden, Spring, Sådan bliver man bedre, Parkour
 - *Undersøge og skabe:* Dans i verden, Hvem får lov at være med?, Hvorfor drejer man hurtigere?, Kroppen som maskine, Opfind et spil, Styrke og restitution, Kropsidealer
 
