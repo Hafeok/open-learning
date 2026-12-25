@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Emnet kræver kun Skubbe og trække. Derfor er der ingen tal, man skal regne med. Antallet i de tre talopgaver kan tælles i teksten.
 #
@@ -9,9 +10,6 @@
 # - Ved ækvator går 0,034 af 9,8 til at holde os med rundt. Det er 1 del af 289, og 17 gange 17 er 289.
 # - Hullet gennem Jorden: uden luft svinger bolden frem og tilbage og når lige op til kanten. Hullet går fra pol til pol, så Jordens drejning ikke flytter den ind i væggen.
 #
-# Kilder: hammeren og fjeren på Månen i 1971: https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html
-# Tyngdekraft og Einsteins forklaring: https://lex.dk/tyngdekraft og https://lex.dk/almen_relativitetsteori
-# Siderne er fundet med søgning eller kendt i forvejen. De kunne ikke åbnes, da modulet blev skrevet.
 
 f:modul-tyngde a f:Module ;
   f:teaches f:tyngde ;
@@ -46,7 +44,11 @@ f:modul-tyngde a f:Module ;
     [ f:figure "fall-balloon" ;
       f:text "Hvorfor stiger en ballon med helium så? Jorden {a:trækker} også i den. Men helium er meget lettere end lige så meget luft. Jorden trækker derfor mere i luften ved siden af, og den synker ind under ballonen. Så {b:skubber luften ballonen op}."@da ]
     [ f:figure "fall-moon" ;
-      f:text "På Månen er der næsten ingen luft. Månen trækker for svagt til at holde på den. I 1971 slap en astronaut {a:en hammer} og en fjer på samme tid deroppe. De ramte Månens støv samtidig. Det kan du finde en film af."@da ]
+      f:text "På Månen er der næsten ingen luft. Månen trækker for svagt til at holde på den. I 1971 slap en astronaut {a:en hammer} og en fjer på samme tid deroppe. De ramte Månens støv samtidig. Det kan du finde en film af."@da ;
+      f:sources (
+        [ f:claim "I 1971 ramte en falkefjer og en hammer Månen samtidig."@da ; f:title "Apollo 15" ; f:url <https://lex.dk/Apollo_15> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Månen er for lille til at holde på en atmosfære."@da ; f:title "Månen" ; f:url <https://lex.dk/Månen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "fall-diver" ;
       f:text "Falder man hurtigere og hurtigere for evigt? Jo hurtigere du falder, jo hårdere {b:skubber luften} imod. Til sidst skubber den lige så hårdt, som {a:Jorden trækker}. Så vokser farten ikke mere. En faldskærm er bred, så dér sker det ved en lille fart."@da ]
     [ f:figure "fall-sideways" ;
@@ -56,7 +58,10 @@ f:modul-tyngde a f:Module ;
     [ f:figure "fall-sun" ;
       f:text "Jo mere stof der er i en ting, jo hårdere trækker den. {b:Solen} har meget mere stof end Jorden, så hvorfor falder du ikke op i den? Fordi den er langt væk, og træk bliver svagere med afstanden. {a:Jorden} trækker over 1000 gange hårdere i dig, end Solen gør. Men Solen trækker også i selve Jorden, og derfor kører Jorden rundt om den."@da ]
     [ f:figure "fall-bend" ;
-      f:text "Hvorfor trækker ting overhovedet i hinanden? Albert Einstein fandt en forklaring for over 100 år siden. {b:Noget tungt} bøjer rummet og tiden omkring sig, og {a:andre ting} følger buen."@da ]
+      f:text "Hvorfor trækker ting overhovedet i hinanden? Albert Einstein fandt en forklaring for over 100 år siden. {b:Noget tungt} bøjer rummet og tiden omkring sig, og {a:andre ting} følger buen."@da ;
+      f:sources (
+        [ f:claim "Masse krummer rummet og tiden, og andre ting følger krumningen."@da ; f:title "Relativitetsteori" ; f:url <https://lex.dk/relativitetsteori> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "fall-bend" ;
       f:text "Buen er den samme for alle ting. Derfor falder en tung og en let sten lige hurtigt. Tegningen er kun et billede, for den kan ikke vise, at tiden også bliver bøjet. At regne på det kræver svær matematik, og den kommer meget senere. Hvorfor noget tungt bøjer rummet, ved ingen endnu."@da ]
   ) ;
