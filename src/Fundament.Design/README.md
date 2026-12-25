@@ -193,7 +193,7 @@ card("thing-magnet", magnet(80, 52, 120, 40))
 
 | Fil | Indhold |
 |---|---|
-| `figures.py` | Farver og former, pile, etiketter, tallinje, hop, tabel og trin. `figure` og `card` kontrollerer og skriver filen. `reuse` henter en tegning, der findes |
+| `figures.py` | Farver og former, pile, etiketter, tallinje, koordinatsystem, hop, tabel og trin. `figure` og `card` kontrollerer og skriver filen. `reuse` henter en tegning, der findes |
 | `parts.py` | Ting, der går igen: person, sol, flamme, glas, tandhjul, batteri, magnet, ur og flere |
 | `sheet.py` | Viser figurer side om side i app'ens farver og skrift |
 

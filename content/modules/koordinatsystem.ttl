@@ -1,0 +1,205 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hvert punkt er regnet af et script ud fra opgavens egne tal. Punkterne på figurerne er tegnet ud fra de samme tal.
+
+f:modul-koordinatsystem a f:Module ;
+  f:teaches f:koordinatsystem ;
+  f:question "Hvordan kan to tal pege på ét helt bestemt sted?"@da ;
+  f:steps (
+    [ f:figure "coord-ant-cell" ;
+      f:text "En myre sidder på et stort stykke papir. Du kan sige, at den er i felt B3. Men feltet er stort, og {a:myren} er lille. Hvor i feltet er den?"@da ]
+    [ f:figure "coord-axes" ;
+      f:text "Læg en tallinje hen ad papiret. Læg en til, som går op og ned. De krydser hinanden, hvor de begge er {a:0}. Nu kan du måle begge veje. De to linjer hedder akser, og det hele hedder et koordinatsystem."@da ;
+      f:sources (
+        [ f:claim "Et koordinatsystem i planen har en x-akse og en y-akse, der står vinkelret på hinanden."@da ; f:title "koordinatsystem (Lex)" ; f:url <https://lex.dk/koordinatsystem> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "coord-three-two" ;
+      f:text "Begynd i 0. Gå {a:3 hen} og {b:2 op}. Dér sidder myren. Man skriver de to tal i en parentes med et komma imellem. Tallet for hen står først."@da ]
+    [ f:figure "coord-swap" ;
+      f:text "Man må ikke bytte om. {a:3 hen og 2 op} er ét sted. {b:2 hen og 3 op} er et andet. Tallene siger ikke selv, hvad der er hvad. Derfor har alle aftalt, at hen kommer først."@da ]
+    [ f:figure "coord-three-two" ;
+      f:text "Tallet for hen kalder man {a:x}, og tallet for op kalder man {b:y}. Derfor hedder linjerne x-aksen og y-aksen. Stedet, hvor de krydser, hedder origo. Det er latin og betyder oprindelse eller begyndelse."@da ;
+      f:sources (
+        [ f:claim "Origo er begyndelsespunktet i et koordinatsystem. Ordet er latin og betyder oprindelse, begyndelse."@da ; f:title "origo (Lex)" ; f:url <https://lex.dk/origo> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "coord-negative" ;
+      f:text "Hvad med resten af papiret? Tallinjerne går videre under nul. Er x {a:minus 3}, går du 3 til venstre. Er y {b:minus 2}, går du 2 ned. Så når du også alt det, der ligger til venstre og nedenunder."@da ]
+    [ f:figure "coord-quadrants" ;
+      f:text "Akserne deler papiret i fire dele. De hedder kvadranter. {a:Nummer 1} er oppe til højre. Så tæller man mod uret. Det er en gammel vane og ikke noget, man kan regne ud."@da ;
+      f:sources (
+        [ f:claim "Kvadranterne nummereres efter traditionen mod uret og begynder øverst til højre."@da ; f:title "Kvadrant (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Kvadrant> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "coord-signs" ;
+      f:text "Du behøver ikke tegne for at vide, hvor et punkt er. {a:Fortegnet på x} siger højre eller venstre. {b:Fortegnet på y} siger op eller ned. Der er to muligheder for x og to for y. Derfor er der netop fire dele."@da ]
+    [ f:figure "coord-on-axis" ;
+      f:text "Et punkt på en akse er ikke i nogen kvadrant. {a:4 hen og 0 op} ligger på x-aksen. {b:0 hen og 3 op} ligger på y-aksen. Et 0 betyder: gå slet ikke den vej. Origo er 0 og 0."@da ]
+    [ f:figure "coord-between" ;
+      f:text "Et punkt behøver ikke ligge, hvor to streger krydser. Myren sidder midt mellem 2 og 3. Så er {a:x} 2 og en halv, og {b:y} er 1. Der er altid tal imellem. Så har hvert eneste sted sine to tal."@da ]
+    [ f:figure "coord-between" ;
+      f:text "Skriver du 2 og en halv med komma, bliver det svært at se, hvor det første tal slutter. Så sætter man et semikolon mellem de to tal i stedet. Det er et komma med en prik over."@da ]
+    [ f:figure "coord-crossing" ;
+      f:text "Kan to steder have de samme to tal? Nej. Er x 3, er du et sted på {a:den lodrette linje}. Er y minus 1, er du et sted på {b:den vandrette linje}. De to linjer krydser kun hinanden ét sted."@da ]
+    [ f:figure "coord-crossing" ;
+      f:text "Kig på {a:den lodrette linje} igen. Hvad har alle dens punkter til fælles? x er 3 hele vejen, og kun y skifter. Så ét tal alene giver en hel linje. Først det andet tal peger på ét sted."@da ]
+    [ f:figure "coord-skew" ;
+      f:text "Akserne behøver ikke stå vinkelret. To skæve akser giver også hvert sted sine to tal. Men så går du også lidt til siden, når du går {b:op}. Står de vinkelret, ændrer op slet ikke på hen. Det er meget nemmere at regne med."@da ;
+      f:sources (
+        [ f:claim "Akserne står normalt vinkelret på hinanden, men der findes også skævvinklede koordinatsystemer."@da ; f:title "koordinatsystem (Lex)" ; f:url <https://lex.dk/koordinatsystem> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "coord-move" ;
+      f:text "Nu kan du flytte en figur ved at regne. Læg 5 til hvert x i {a:den første trekant}, så får du {b:den anden}. Hvorfor holder den formen? Fordi alle punkter går lige langt og samme vej."@da ]
+    [ f:figure "coord-mirror" ;
+      f:text "Skift fortegn på alle x, og lad y være. {a:Minus 4} bliver til {b:4}. Så bliver figuren spejlet i y-aksen. Hvert punkt ender lige så langt fra aksen, bare på den anden side."@da ]
+    [ f:figure "coord-half-turn" ;
+      f:text "Hvad sker der, hvis du skifter fortegn på både x og y? Så bliver figuren spejlet to gange, først i den ene akse og så i den anden. {b:Resultatet} er {a:figuren} drejet en halv omgang om origo."@da ]
+    [ f:figure "coord-half-turn" ;
+      f:text "Hvorfor bliver to spejlinger til en drejning? Tag ét punkt, og træk en ret linje gennem origo. Gå lige så langt ud på den anden side. Så er både hen og op vendt om. En halv omgang gør netop det med alle punkter."@da ]
+    [ f:figure "coord-distance" ;
+      f:text "Hvor langt er der fra minus 2 til 3? Gå {a:2} hen til nul og så {b:3} videre, altså 5. Det virker kun lige hen ad eller lige op. På skrå er der kortere end begge stykker lagt sammen. Hvor langt præcis kan man regne ud med noget, der hedder Pythagoras."@da ]
+    [ f:figure "coord-origin-moved" ;
+      f:text "Du bestemmer selv, hvor origo er. Flytter du akserne, får myren nye tal. {a:4 hen og 3 op} bliver til {b:1 hen og 2 op}. Men myren har ikke flyttet sig. Tallene hører til akserne og ikke til myren."@da ]
+    [ f:figure "coord-screen" ;
+      f:text "Også retningen er en aftale. I mange computerprogrammer ligger 0 i hjørnet øverst til venstre, og {b:y} vokser nedad. Så hopper en figur opad, når dens y bliver mindre. Se altid efter, hvor 0 er, og hvilken vej tallene vokser."@da ;
+      f:sources (
+        [ f:claim "I noget computergrafik peger y-aksen nedad."@da ; f:title "Cartesian coordinate system (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Cartesian_coordinate_system> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "coord-screen" ;
+      f:text "Hvorfor nedad? Et billede på en skærm er delt i rækker. Skærmen tegnede den øverste række først og så den næste nedenunder. Derfor var det nemt at tælle rækkerne oppefra. Det begyndte i 1960’erne eller før."@da ;
+      f:sources (
+        [ f:claim "At y-aksen peger nedad på en skærm, stammer fra 1960’erne eller før og kommer af måden, billeder blev gemt på."@da ; f:title "Cartesian coordinate system (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Cartesian_coordinate_system> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Et billede på en skærm bliver tegnet linje for linje, oppefra og ned."@da ; f:title "Raster scan (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Raster_scan> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "coord-fly" ;
+      f:text "To tal er nok på et fladt papir. {a:En flue} i luften skal have et tal mere: hvor højt er den? Vil du møde fluen, skal du også vide hvornår. Så er det fire tal: tre for stedet og ét for tiden."@da ]
+    [ f:figure "coord-shape-numbers" ;
+      f:text "Franskmanden Descartes skrev om det i 1637. En anden, Fermat, fik den samme idé, men udgav den ikke. De brugte kun én akse. Den anden akse kom til senere. Nu kunne {a:en figur} skrives som tal, og så kunne man regne på den."@da ;
+      f:sources (
+        [ f:claim "Descartes udgav ideen i 1637. Pierre de Fermat fandt på den uafhængigt, men udgav den ikke. Begge brugte kun én akse."@da ; f:title "Cartesian coordinate system (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Cartesian_coordinate_system> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Koordinatsystemet blev indført af Descartes i 1600-tallet."@da ; f:title "koordinatsystem (Lex)" ; f:url <https://lex.dk/koordinatsystem> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "coord-shape-numbers" ;
+      f:text "Det går også den anden vej. Har du en masse tal, kan du sætte dem som punkter og se dem på én gang. To tal, der hører sammen, bliver til ét punkt. Mange af den slags par bliver til en graf. Den har sit eget emne."@da ]
+  ) ;
+  f:tasks (
+    f:koordinatsystem-to-hen-tre-op
+    f:koordinatsystem-venstre-op
+    f:koordinatsystem-fjerde-kvadrant
+    f:koordinatsystem-aflaes-x
+    f:koordinatsystem-paa-y-aksen
+    f:koordinatsystem-skattejagt
+    f:koordinatsystem-afstand-hen-ad
+    f:koordinatsystem-rektanglets-hjoerne
+    f:koordinatsystem-spejl-i-x-aksen
+    f:koordinatsystem-flyt-trekanten
+    f:koordinatsystem-hoejest-oppe
+    f:koordinatsystem-tredje-kvadrant
+    f:koordinatsystem-hop-paa-skaermen
+    f:koordinatsystem-midten
+    f:koordinatsystem-alle-paa-linjen
+    f:koordinatsystem-flyt-origo
+    f:koordinatsystem-halv-omgang
+  ) .
+
+f:koordinatsystem-to-hen-tre-op a f:PointTask ; f:exercises f:koordinatsystem ;
+  f:prompt "Sæt punktet, der er 2 hen og 3 op."@da ;
+  f:points ( "2 3" ) ; f:across ( -5 5 1 ) ; f:up ( -4 4 1 ) ;
+  f:hint "Begynd i 0. Hvilken vej er hen?"@da ;
+  f:because "Først 2 til højre og så 3 op."@da .
+
+f:koordinatsystem-venstre-op a f:PointTask ; f:exercises f:koordinatsystem ;
+  f:prompt "x er minus 4, og y er 1. Sæt punktet."@da ;
+  f:points ( "-4 1" ) ; f:across ( -5 5 1 ) ; f:up ( -4 4 1 ) ;
+  f:hint "Minus foran x. Skal du til højre eller venstre for 0?"@da ;
+  f:because "4 til venstre og 1 op. Punktet ligger i anden kvadrant."@da .
+
+f:koordinatsystem-fjerde-kvadrant a f:PointTask ; f:exercises f:koordinatsystem ;
+  f:prompt "Et punkt ligger i fjerde kvadrant. Der er 5 hen til y-aksen og 2 til x-aksen. Sæt punktet."@da ;
+  f:points ( "5 -2" ) ; f:across ( -5 5 1 ) ; f:up ( -4 4 1 ) ;
+  f:hint "Fjerde kvadrant er nederst til højre. Hvilket af de to tal er under nul?"@da ;
+  f:because "Punktet er 5 til højre og 2 ned. Så x er 5, og y er minus 2."@da .
+
+f:koordinatsystem-aflaes-x a f:NumberTask ; f:exercises f:koordinatsystem ;
+  f:figure "coord-task-read" ;
+  f:prompt "Se på punktet. Hvad er x?"@da ;
+  f:answer -4 ;
+  f:hint "Gå lige ned fra punktet til tallene nederst. Hvilket tal rammer du?"@da ;
+  f:because "Punktet ligger 4 til venstre for y-aksen, så x er minus 4. y er minus 3."@da .
+
+f:koordinatsystem-paa-y-aksen a f:PointTask ; f:exercises f:koordinatsystem ;
+  f:prompt "Punktet ligger på y-aksen, 3 under origo. Sæt det."@da ;
+  f:points ( "0 -3" ) ; f:across ( -5 5 1 ) ; f:up ( -4 4 1 ) ;
+  f:hint "Hvor langt hen er et punkt, der ligger på y-aksen?"@da ;
+  f:because "På y-aksen er x altid 0. y er minus 3."@da .
+
+f:koordinatsystem-skattejagt a f:PointTask ; f:exercises f:koordinatsystem ;
+  f:prompt "Begynd i origo. Gå 4 til venstre, 3 op, 6 til højre og 5 ned. Sæt punktet, hvor du ender."@da ;
+  f:points ( "2 -2" ) ; f:across ( -5 5 1 ) ; f:up ( -4 4 1 ) ;
+  f:hint "Hold hen og op hver for sig. Hvor langt er du i alt gået til siden?"@da ;
+  f:because "4 til venstre og 6 til højre ender 2 til højre. 3 op og 5 ned ender 2 nede."@da .
+
+f:koordinatsystem-afstand-hen-ad a f:NumberTask ; f:exercises f:koordinatsystem ;
+  f:prompt "To punkter ligger lige højt. Det ene har x lig med minus 4, og det andet har x lig med 3. Hvor langt er der mellem dem?"@da ;
+  f:answer 7 ;
+  f:hint "Gå hen til nul først, og gå så videre."@da ;
+  f:because "Der er 4 hen til nul og 3 videre. 4 plus 3 er 7."@da .
+
+f:koordinatsystem-rektanglets-hjoerne a f:PointTask ; f:exercises f:koordinatsystem ;
+  f:prompt "De tre punkter er hjørner i et rektangel. Sæt det fjerde."@da ;
+  f:points ( "-3 3" ) ; f:across ( -5 5 1 ) ; f:up ( -4 4 1 ) ; f:given ( "-3 -2" "4 -2" "4 3" ) ;
+  f:hint "Hjørnet skal ligge lige over et af punkterne og lige ud for et andet."@da ;
+  f:because "Det har samme x som punktet under det og samme y som punktet ud for det."@da .
+
+f:koordinatsystem-spejl-i-x-aksen a f:PointTask ; f:exercises f:koordinatsystem ;
+  f:prompt "Spejl de to punkter i x-aksen. Sæt de to nye punkter."@da ;
+  f:points ( "-4 -3" "1 -2" ) ; f:across ( -5 5 1 ) ; f:up ( -4 4 1 ) ; f:given ( "-4 3" "1 2" ) ;
+  f:hint "x-aksen er den vandrette. Hvilket tal skifter, når du går lige ned gennem den?"@da ;
+  f:because "x er den samme, og y skifter fortegn. 3 bliver minus 3, og 2 bliver minus 2."@da .
+
+f:koordinatsystem-flyt-trekanten a f:PointTask ; f:exercises f:koordinatsystem ;
+  f:prompt "Flyt hele trekanten 6 hen og 3 ned. Sæt de tre nye hjørner."@da ;
+  f:points ( "1 1" "4 1" "1 -1" ) ; f:across ( -5 5 1 ) ; f:up ( -4 4 1 ) ; f:given ( "-5 4" "-2 4" "-5 2" ) ;
+  f:hint "Flyt ét hjørne ad gangen. Læg 6 til x, og træk 3 fra y."@da ;
+  f:because "Hvert hjørne går lige langt og samme vej. Derfor er det den samme trekant."@da .
+
+f:koordinatsystem-hoejest-oppe a f:OrderTask ; f:exercises f:koordinatsystem ;
+  f:prompt "Hvilket punkt ligger lavest? Læg det laveste først."@da ;
+  f:order ( "x er 9 og y er −7" "x er −2 og y er −4" "x er 5 og y er 0" "x er −8 og y er 3" ) ;
+  f:hint "Hvilket af de to tal siger, hvor højt punktet ligger?"@da ;
+  f:because "Kun y tæller her. Minus 7 er lavest, så minus 4, 0 og 3."@da .
+
+f:koordinatsystem-tredje-kvadrant a f:NumberTask ; f:exercises f:koordinatsystem ;
+  f:prompt "x og y er hele tal, og ingen af dem er mindre end minus 3. Hvor mange af de punkter ligger inde i tredje kvadrant?"@da ;
+  f:answer 9 ;
+  f:hint "I tredje kvadrant er både x og y under nul. Hvilke tal kan x være? Tegn punkterne, og tæl."@da ;
+  f:because "x kan være minus 1, minus 2 eller minus 3, og y kan være de samme tre. 3 og 3 og 3 punkter er 9."@da .
+
+f:koordinatsystem-hop-paa-skaermen a f:NumberTask ; f:exercises f:koordinatsystem ;
+  f:prompt "På en skærm vokser y nedad. En figur står, hvor y er 120. Den hopper 45 op. Hvad er y så?"@da ;
+  f:answer 75 ;
+  f:hint "Bliver y større eller mindre, når figuren kommer højere op på skærmen?"@da ;
+  f:because "Op er mod mindre tal her. 120 minus 45 er 75."@da .
+
+f:koordinatsystem-midten a f:NumberTask ; f:exercises f:koordinatsystem ;
+  f:prompt "To punkter ligger lige højt. Det ene har x lig med minus 7, og det andet har x lig med 3. Et tredje punkt ligger præcis midt imellem dem. Hvad er x for det?"@da ;
+  f:answer -2 ;
+  f:hint "Hvor langt er der mellem dem? Gå lige mange skridt ind fra hver side."@da ;
+  f:because "Der er 10 mellem dem. Fra minus 7 går du 5 hen til minus 2, og fra 3 går du 5 tilbage til minus 2."@da .
+
+f:koordinatsystem-alle-paa-linjen a f:PointTask ; f:exercises f:koordinatsystem ;
+  f:prompt "Alle punkter på en linje har x lig med minus 2. Sæt dem, hvor y er minus 2, minus 1, 0, 1 og 2."@da ;
+  f:points ( "-2 -2" "-2 -1" "-2 0" "-2 1" "-2 2" ) ; f:across ( -5 5 1 ) ; f:up ( -4 4 1 ) ;
+  f:hint "x er den samme for dem alle. Hvad slags linje bliver det?"@da ;
+  f:because "De ligger lige over hinanden. Når kun x er fast, får man en lodret linje."@da .
+
+f:koordinatsystem-flyt-origo a f:NumberTask ; f:exercises f:koordinatsystem ;
+  f:prompt "En myre sidder 4 hen og 3 op. Du flytter origo 6 til højre. Myren bliver siddende. Hvad er x for myren nu?"@da ;
+  f:answer -2 ;
+  f:hint "Sidder myren til højre eller venstre for det nye origo?"@da ;
+  f:because "4 minus 6 er minus 2. Myren er ikke flyttet, men tallene hører til akserne."@da .
+
+f:koordinatsystem-halv-omgang a f:PointTask ; f:exercises f:koordinatsystem ;
+  f:prompt "Drej de to punkter en halv omgang om origo. Sæt de to nye punkter."@da ;
+  f:points ( "-5 -2" "2 -4" ) ; f:across ( -5 5 1 ) ; f:up ( -4 4 1 ) ; f:given ( "5 2" "-2 4" ) ;
+  f:hint "En halv omgang er det samme som at spejle i begge akser."@da ;
+  f:because "Hvert punkt ender lige så langt fra origo på den modsatte side. Derfor skifter både x og y fortegn."@da .
