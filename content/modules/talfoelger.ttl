@@ -7,7 +7,7 @@ f:modul-talfoelger a f:Module ;
   f:question "Hvorfor bliver 1, 2, 4, 8 så hurtigt kæmpestort?"@da ;
   f:steps (
     [ f:figure "seq-rule" ;
-      f:text "En talfølge er tal på række med en regel. Her er 3, 6, 9, 12. Reglen er: {a:læg 3 til}. Så er det næste tal 15."@da ]
+      f:text "En talfølge er tal i en bestemt rækkefølge. Tit er der en regel. Her er 3, 6, 9, 12. Reglen er: {a:læg 3 til}. Så er det næste tal 15."@da ]
     [ f:figure "seq-line" ;
       f:text "Hvordan finder man reglen? Se på {a:springene} mellem tallene. Fra 3 til 6 er der 3. Fra 6 til 9 er der også 3. Er alle spring lige store, har du reglen."@da ]
     [ f:figure "seq-start" ;
@@ -15,7 +15,9 @@ f:modul-talfoelger a f:Module ;
     [ f:figure "seq-tenth" ;
       f:text "Hvad er tal {a:nummer 10}? Der er kun 9 spring fra nummer 1 til nummer 10. Det er, fordi det første tal er der, før du springer. Så læg 3 til 9 gange, ikke 10."@da ]
     [ f:figure "seq-down" ;
-      f:text "En følge kan også gå nedad. Her bliver der taget {b:3 væk} hver gang. Læser du den bagfra, er reglen: læg 3 til. Hver følge kan læses begge veje."@da ]
+      f:text "En følge kan også gå nedad. Her bliver der taget {b:3 væk} hver gang. Læser du den bagfra, er reglen: læg 3 til. Hvert stykke af en følge kan læses begge veje."@da ]
+    [ f:figure "seq-down" ;
+      f:text "Følgen kan gå videre: 8, 5, 2. Og hvad så? Så kommer der tal under nul. Dem kan du møde i emnet Negative tal."@da ]
     [ f:figure "seq-growing" ;
       f:text "Springene må gerne ændre sig. 1, 2, 4, 7, 11 har springene {a:1, 2, 3, 4}. Springene er selv en talfølge. Kan du ikke se reglen, så skriv springene op, og led dér."@da ]
     [ f:figure "seq-double" ;
@@ -23,13 +25,19 @@ f:modul-talfoelger a f:Module ;
     [ f:figure "seq-race" ;
       f:text "Læg 10 til hver gang, eller fordobl hver gang. Fordobling er langt bagud i starten. Ved nummer 8 er den foran. Springet på 10 bliver aldrig større. Men når man fordobler, vokser springet sammen med tallet."@da ]
     [ f:figure "seq-double" ;
-      f:text "Derfor bliver fordobling altid størst til sidst, uanset hvor meget den anden lægger til. Fra 1 skal du kun fordoble 20 gange, så er du over 1 million. Rygter og sygdomme kan vokse på den måde, når hver ny fører til flere nye."@da ]
+      f:text "Derfor bliver fordobling altid størst til sidst, når du begynder med mere end 0. Fra 1 skal du kun fordoble 20 gange, så er du over 1 million. Rygter og sygdomme kan vokse på den måde, når hver ny fører til flere nye."@da ]
+    [ f:figure "seq-double" ;
+      f:text "Læg 1, 2, 4 og 8 sammen. Det er 15, altså 1 mindre end 16. Er det et tilfælde? Lån 1 mere, og se."@da ]
+    [ f:figure "seq-double" ;
+      f:text "Den lånte 1 og den første 1 bliver til 2. 2 og 2 bliver til 4, 4 og 4 til 8, og 8 og 8 til 16. Giv den lånte tilbage, så er der 15. Derfor er alle tallene før altid 1 mindre end det næste."@da ]
     [ f:figure "seq-sum-two" ;
       f:text "En regel kan bruge mere end ét tal. Her er det næste tal {b:de to sidste} lagt sammen: 1, 1, 2, 3, 5, 8, 13. Så skal du kende to tal for at komme i gang."@da ]
     [ f:figure "seq-two-rules" ;
-      f:text "Er der kun én regel til hver følge? Nej. 1, 2, 3 kan fortsætte med {a:4}. Den kan også fortsætte med {b:5}, hvis man lægger de to sidste sammen. Derfor siger en god opgave reglen eller viser nok tal."@da ]
+      f:text "Er der kun én regel til hver følge? Nej. 1, 2, 3 kan fortsætte med {a:4}. Den kan også fortsætte med {b:5}, hvis man lægger de to sidste sammen."@da ]
+    [ f:figure "seq-two-rules" ;
+      f:text "Hvad gør man så? Flere tal gør dit gæt bedre, men aldrig helt sikkert. Står reglen der ikke, leder man efter {a:den enkleste}."@da ]
     [ f:figure "seq-dice" ;
-      f:text "Har alle rækker af tal en regel? Nej. Slå med en terning, og skriv tallene ned. De gamle slag siger ingenting om det næste. Man kan sagtens tro, man ser en regel, men terningen husker ikke noget."@da ]
+      f:text "Har alle rækker af tal en regel? Slå med en terning, og skriv tallene ned. Du kan altid finde på en regel bagefter. Men den kan ikke fortælle dig det næste slag. Terningen husker ikke noget."@da ]
   ) ;
   f:tasks (
     f:talfoelger-naeste-fire
@@ -46,7 +54,8 @@ f:modul-talfoelger a f:Module ;
     f:talfoelger-moedes
     f:talfoelger-fold-papir
     f:talfoelger-hvilken-dag
-    f:talfoelger-sum-af-spring
+    f:talfoelger-uden-at-vokse
+    f:talfoelger-sum-af-syv
   ) .
 
 f:talfoelger-naeste-fire a f:NumberTask ; f:exercises f:talfoelger ;
@@ -136,8 +145,14 @@ f:talfoelger-hvilken-dag a f:NumberTask ; f:exercises f:talfoelger ;
   f:hint "Skriv dagene op med beløbet ved siden af."@da ;
   f:because "Dag 7 giver 64 kroner. Dag 8 giver 128."@da .
 
-f:talfoelger-sum-af-spring a f:NumberTask ; f:exercises f:talfoelger ;
-  f:prompt "Du får 1 krone den første dag, 2 den anden og 4 den tredje, og sådan fordobles det. Hvor mange kroner har du fået i alt efter 5 dage?"@da ;
-  f:answer 31 ;
-  f:hint "Skriv de fem beløb op, og læg dem sammen."@da ;
-  f:because "1 plus 2 plus 4 plus 8 plus 16 er 31. Dag 6 giver 32, altså 1 mere end alle dagene før tilsammen."@da .
+f:talfoelger-uden-at-vokse a f:NumberTask ; f:exercises f:talfoelger ;
+  f:prompt "Du fordobler et tal igen og igen. Det bliver aldrig større. Hvilket tal begyndte du med?"@da ;
+  f:answer 0 ;
+  f:hint "Et tal bliver større, når der bliver lagt noget til. Hvad bliver der lagt til, når du fordobler?"@da ;
+  f:because "Der bliver lagt lige så meget til, som der var. Var der 0, kommer der ikke noget."@da .
+
+f:talfoelger-sum-af-syv a f:NumberTask ; f:exercises f:talfoelger ;
+  f:prompt "Du får 1 krone den første dag, 2 den anden og 4 den tredje, og sådan fordobles det. Hvor mange kroner har du fået i alt efter 7 dage?"@da ;
+  f:answer 127 ;
+  f:hint "Du kan lægge syv tal sammen. Eller du kan låne 1 krone først."@da ;
+  f:because "Dag 7 giver 64, og dag 8 ville give 128. Alle dagene før er 1 mindre, altså 127."@da .

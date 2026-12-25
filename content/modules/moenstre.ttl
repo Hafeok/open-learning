@@ -1,7 +1,7 @@
 @prefix f: <https://example.org/fundament#> .
 
 # Kontrol af facit: hvert mønster er skrevet som en kerne og talt efter med et særskilt script. Figurerne er tegnet ud fra den samme kerne.
-# Cirklen med prikker: antallet af stykker er 1 + antal streger + antal krydsninger. For 6 prikker er det 1 + 15 + 15 = 31. Scriptet har kontrolleret, at ingen tre streger på figuren går gennem samme punkt. Uden den betingelse kan der være færre.
+# Cirklen med prikker: antallet af stykker er 1 + antal streger + antal krydsninger. For 6 prikker er det 1 + 15 + 15 = 31, og med helt jævn afstand er det 30. Scriptet har kontrolleret, at ingen tre streger på figuren går gennem samme punkt. Uden den betingelse kan der være færre.
 
 f:modul-moenstre a f:Module ;
   f:teaches f:moenstre ;
@@ -24,15 +24,25 @@ f:modul-moenstre a f:Module ;
     [ f:figure "pattern-grow" ;
       f:text "Et mønster kan også vokse. Her er der 1, 3, 5 og 7 klodser. Der er ingen kerne, der kommer igen. Men der er en regel: der kommer {a:2 klodser mere} hver gang."@da ]
     [ f:figure "pattern-day-night" ;
-      f:text "Hvorfor er der mønstre overalt? Fordi det samme sker igen. Jorden drejer rundt, og derfor kommer {a:dag}, {b:nat}, {a:dag}, {b:nat}. Kender du årsagen, tør du stole på mønstret."@da ]
+      f:text "Hvorfor er der mønstre overalt? Fordi den samme årsag giver det samme hver gang. Jorden drejer rundt, og derfor kommer {a:dag}, {b:nat}, {a:dag}, {b:nat}. Kender du årsagen, tør du stole på mønstret."@da ]
+    [ f:figure "pattern-day-night" ;
+      f:text "Årsagen fortæller også, hvornår mønstret holder pause. Tæt på Nordpolen går solen slet ikke ned midt om sommeren. Jorden drejer stadig, men den hælder, så der er {a:dag} hele døgnet. {b:Natten} mangler."@da ]
     [ f:figure "pattern-two-rules" ;
-      f:text "Hvad kommer efter 1, 2, 4? Måske {a:7}, for først kom der 1 mere, så 2 mere og så 3 mere. Måske {b:8}, for der kommer lige så mange til, som der var. Begge regler passer. Man ved det først, når man ser næste tal eller får reglen."@da ]
+      f:text "Hvad kommer efter 1, 2, 4? Måske {a:7}, for først kom der 1 mere, så 2 mere og så 3 mere. Måske {b:8}, for der kommer lige så mange til, som der var. Begge regler passer."@da ]
+    [ f:figure "pattern-two-rules" ;
+      f:text "Hvordan finder du ud af det? Næste tal kan vise, at en regel ikke holder. Men det kan ikke vise, at den holder for altid. Kun reglen selv gør dig helt sikker."@da ]
     [ f:figure "pattern-circle-small" ;
       f:text "Her er et mønster, der snyder. Sæt prikker på en cirkel. Tegn en streg mellem alle prikker. Tæl stykkerne. Med 2, 3 og 4 prikker er der {a:2, 4 og 8} stykker."@da ]
     [ f:figure "pattern-circle" ;
-      f:text "Med 5 prikker er der 16. Så må 6 prikker vel give 32? Nej. Tæl efter: der er 31. Du kan flytte prikkerne, som du vil. Der kommer aldrig 32."@da ]
+      f:text "Med 5 prikker er der 16. Så må 6 vel give 32? Nej, tæl efter: der er 31. Flyt prikkerne, som du vil. Der kommer aldrig mere end 31."@da ]
+    [ f:figure "pattern-circle-why" ;
+      f:text "Hvorfor lige 31? En tom cirkel er 1 stykke. En ny streg deler et stykke i to, så der kommer 1 til. Hver gang den {a:krydser} en anden streg, deler den et stykke mere."@da ]
+    [ f:figure "pattern-circle-why" ;
+      f:text "Prøv med 4 prikker. Begynd med 1. Tæl 1 videre for hver af de 6 streger og 1 for {a:krydset}. Så er du på 8, og det passer."@da ]
     [ f:figure "pattern-circle" ;
-      f:text "Hvorfor holdt det op? Der var aldrig nogen grund til, at tallet skulle blive dobbelt så stort. Det så bare sådan ud. Derfor spørger man altid: hvorfor passer reglen? Ellers er den et gæt."@da ]
+      f:text "Med 6 prikker er der 15 streger og 15 kryds. Begynd med 1, og tæl 15 videre to gange. Så er du på 31. Sidder prikkerne helt jævnt, mødes tre streger i midten. Så forsvinder et lille stykke, og der er 30."@da ]
+    [ f:figure "pattern-circle" ;
+      f:text "Der var altså aldrig nogen grund til, at tallet skulle blive dobbelt så stort. Det så bare sådan ud. Derfor spørger man altid: hvorfor passer reglen? Ellers er den et gæt."@da ]
   ) ;
   f:tasks (
     f:moenstre-hjoerner
@@ -48,26 +58,26 @@ f:modul-moenstre a f:Module ;
     f:moenstre-tre-mere
     f:moenstre-to-lamper
     f:moenstre-prikker-paa-cirkel
-    f:moenstre-klap
+    f:moenstre-streger-og-kryds
   ) .
 
 f:moenstre-hjoerner a f:NumberTask ; f:exercises f:moenstre ;
   f:figure "pattern-task-corners" ;
-  f:prompt "Hvor mange hjørner har den figur, der mangler?"@da ;
+  f:prompt "Rækken har en kerne, der kommer igen. Hvor mange hjørner har den figur, der mangler?"@da ;
   f:answer 4 ;
   f:hint "Find kernen. Hvilken figur kommer altid lige efter en trekant?"@da ;
   f:because "Kernen er trekant, firkant, femkant. Efter trekanten kommer firkanten."@da .
 
 f:moenstre-kernens-laengde a f:NumberTask ; f:exercises f:moenstre ;
   f:figure "pattern-task-core" ;
-  f:prompt "Hvor mange figurer er der i kernen?"@da ;
+  f:prompt "Rækken har en kerne, der kommer igen. Hvor mange figurer er der i den korteste kerne?"@da ;
   f:answer 4 ;
-  f:hint "Hvor begynder det hele forfra?"@da ;
+  f:hint "Læg din kerne efter sig selv. Får du så hele rækken?"@da ;
   f:because "Kernen er cirkel, cirkel, stjerne, firkant. Så begynder den igen."@da .
 
 f:moenstre-daekket-til a f:NumberTask ; f:exercises f:moenstre ;
   f:figure "pattern-task-covered" ;
-  f:prompt "Én figur er dækket til. Hvor mange hjørner har den?"@da ;
+  f:prompt "Rækken har en kerne, der kommer igen. Én figur er dækket til. Hvor mange hjørner har den?"@da ;
   f:answer 6 ;
   f:hint "Se på de figurer, der ligger omkring den. Hvor er der ellers sådan et sted?"@da ;
   f:because "Kernen er firkant, firkant, trekant, sekskant. Efter en trekant kommer altid en sekskant."@da .
@@ -97,7 +107,7 @@ f:moenstre-perler a f:NumberTask ; f:exercises f:moenstre ;
   f:prompt "En perlekæde går rød, blå, blå og så forfra. Den har 12 perler. Hvor mange er blå?"@da ;
   f:answer 8 ;
   f:hint "Tegn kæden, eller tæl, hvor mange kerner der er i 12 perler."@da ;
-  f:because "Der er 4 kerner. Hver kerne har 2 blå perler. Det er 8."@da .
+  f:because "Der er 4 kerner. Hver kerne har 2 blå perler. 2, 4, 6, 8."@da .
 
 f:moenstre-plads-tyve a f:NumberTask ; f:exercises f:moenstre ;
   f:prompt "En række går trekant, firkant, femkant og så forfra. Hvor mange hjørner har figur nummer 20?"@da ;
@@ -135,8 +145,8 @@ f:moenstre-prikker-paa-cirkel a f:NumberTask ; f:exercises f:moenstre ;
   f:hint "Tegn det stort. Tæl først stykkerne inde i trekanten, og så dem udenfor."@da ;
   f:because "Trekanten er delt i 3, og der er 3 stykker udenfor. Du talte i stedet for at gætte."@da .
 
-f:moenstre-klap a f:NumberTask ; f:exercises f:moenstre ;
-  f:prompt "Du klapper, klapper og tramper og begynder så forfra. Du stopper lige efter dit 4. tramp. Hvor mange gange har du klappet?"@da ;
-  f:answer 8 ;
-  f:hint "Hvor mange klap hører der til hvert tramp?"@da ;
-  f:because "Der er 2 klap før hvert tramp. 2, 4, 6, 8."@da .
+f:moenstre-streger-og-kryds a f:NumberTask ; f:exercises f:moenstre ;
+  f:prompt "Du tegner 4 lige streger tværs over en cirkel. De krydser hinanden 5 steder. Der er aldrig tre streger i samme kryds. Hvor mange stykker er cirklen delt i?"@da ;
+  f:answer 10 ;
+  f:hint "Hvor mange stykker er der, før du tegner noget? Hvad gør en streg, og hvad gør et kryds?"@da ;
+  f:because "Begynd med 1. Tæl 4 videre for stregerne og 5 for krydsene. Du ender på 10."@da .

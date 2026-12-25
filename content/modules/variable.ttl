@@ -15,7 +15,7 @@ f:modul-variable a f:Module ;
     [ f:figure "var-box" ;
       f:text "Et bogstav, der står for et tal, som kan ændre sig, hedder en variabel. Tænk på en kasse med et navn på. Navnet er det samme, men {a:tallet i kassen} kan skiftes ud."@da ]
     [ f:figure "var-same" ;
-      f:text "Der er én vigtig regel. Det samme bogstav er det samme tal hele vejen gennem et stykke. Er {a:a} lig med 5, så er a plus a lig med 10. Du må ikke sætte 5 ind det ene sted og {b:9} det andet."@da ]
+      f:text "Det samme bogstav er det samme tal hele vejen gennem et stykke. Er {a:a} lig med 5, så er a plus a lig med 10. Du må ikke sætte 5 ind det ene sted og {b:9} det andet. Ellers kunne ingen vide, hvad a plus a er. Skal det være to tal, bruger man to bogstaver."@da ]
     [ f:figure "var-any" ;
       f:text "To forskellige bogstaver må gerne være forskellige tal. De må også gerne være det samme tal. {a:a} plus {b:b} er lig med {b:b} plus {a:a}. Én linje siger noget om uendeligt mange stykker."@da ]
     [ f:figure "var-letter" ;
@@ -23,7 +23,7 @@ f:modul-variable a f:Module ;
     [ f:figure "var-three-n" ;
       f:text "Nu kan du gøre noget nyt med en talfølge. 3, 6, 9, 12. Tal nummer 4 er 3 gange 4. Tal nummer {a:n} er {b:3 gange n}. Så er tal nummer 100 lig med 300. Du skal ikke skrive de første 99."@da ]
     [ f:figure "var-write" ;
-      f:text "3 gange n skriver man kort: {a:3n}. Gangetegnet er udeladt. Det gør man kun ved bogstaver. Er n lig med 5, er 3n lig med 15. Det er ikke {b:35}, for 3 og 5 står ikke ved siden af hinanden som cifre."@da ]
+      f:text "3 gange n skriver man kort: {a:3n}. Gangetegnet er udeladt. Mellem to tal må man ikke udelade det, for 3 gange 5 ville ligne {b:35}. Ved et bogstav kan man ikke tage fejl. Er n lig med 5, er 3n lig med 15."@da ]
     [ f:figure "var-matches" ;
       f:text "Læg firkanter af tændstikker. {b:Én tændstik} står først. Hver firkant bruger 3 mere. Med n firkanter er det 3 gange n, og så 1 til. For 100 firkanter er det 301. Du fandt reglen ved at se, hvordan figuren er bygget."@da ]
     [ f:figure "var-box" ;
@@ -31,7 +31,7 @@ f:modul-variable a f:Module ;
     [ f:figure "var-counter" ;
       f:text "n plus n er altid større end n. Passer det? Det passer for 1, 2 og 3. Men med {a:0} er det 0 plus 0, og det er ikke større. Ét tal, der ikke passer, er nok. Så er reglen ikke sand for alle tal."@da ]
     [ f:figure "var-history" ;
-      f:text "Før skrev man det hele med ord. I 1591 begyndte franskmanden Viète at bruge bogstaver både for tal, man kender, og tal, man leder efter. Så kunne en hel side blive til én linje."@da ]
+      f:text "Før skrev man det meste med ord, og kun nogle få brugte bogstaver. I 1591 gjorde franskmanden Viète det til et system. Han brugte bogstaver både for tal, man kender, og tal, man leder efter. Han skrev ikke helt som os, men idéen er den samme."@da ]
     [ f:figure "var-any" ;
       f:text "Er et bogstav altid et tal, der ændrer sig? Nej. Nogle gange gemmer det ét bestemt tal, som du skal finde. Så kalder man det en ubekendt. Her står {a:a} og {b:b} for alle tal på én gang. Se efter, hvad bogstavet bliver brugt til."@da ]
   ) ;
@@ -50,6 +50,7 @@ f:modul-variable a f:Module ;
     f:variable-samme-tal
     f:variable-modeksempler
     f:variable-stoerst
+    f:variable-altid-samme-raekke
     f:variable-hold-to
   ) .
 
@@ -140,6 +141,12 @@ f:variable-stoerst a f:NumberTask ; f:exercises f:variable ;
   f:answer 7 ;
   f:hint "Prøv med n lig med 10. Prøv så et andet tal."@da ;
   f:because "Der er altid 7 fra n til n plus 7. Du behøver ikke vide, hvad n er."@da .
+
+f:variable-altid-samme-raekke a f:OrderTask ; f:exercises f:variable ;
+  f:prompt "n er et helt tal, der er større end 5. Du ved ikke mere. Læg det mindste først."@da ;
+  f:order ( "n plus 1"@da "n plus 5"@da "2n"@da "3n"@da "5n"@da ) ;
+  f:hint "2n er n plus n. Sammenlign det med de andre, der har n plus noget."@da ;
+  f:because "n er større end 5. Derfor er n plus n mere end n plus 5. Rækkefølgen er den samme for alle de tal."@da .
 
 f:variable-hold-to a f:NumberTask ; f:exercises f:variable ;
   f:prompt "To følger begynder ens: 5, 10, 15 og 5, 10, 20. I den ene er tal nummer n lig med 5n. Hvad er tal nummer 5 i den anden, når hvert tal bliver fordoblet?"@da ;
