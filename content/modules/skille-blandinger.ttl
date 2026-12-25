@@ -1,15 +1,9 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver Blandinger og Fast, flydende og gas.
 #
 # Kontrol af facit: tal er regnet efter af et særskilt script. Pletterne på strimlerne er læst ud af svg-filen af et script. Sorteringer er fakta med kilde på kortet.
-# - Læsø: saltholdigt grundvand bliver varmet i store jernpander: https://lex.dk/L%C3%A6s%C3%B8_Saltsyderi
-# - Rumstationen genbruger cirka 98 procent af vandet, også fra urin, som bliver destilleret: https://phys.org/news/2023-06-nasa-recovery-milestone-international-space.pdf
-# - Sprit koger ved 78 grader. Den første damp er stadig en blanding: https://en.wikipedia.org/wiki/Fractional_distillation
-# - Tårnet til råolie: https://en.wikipedia.org/wiki/Petroleum_refining_processes
-# - Blod i en centrifuge: https://en.wikipedia.org/wiki/Blood_fractionation. Farver på papir: https://en.wikipedia.org/wiki/Paper_chromatography
-# - Blandet er lettere end sorteret, fordi der er langt flere måder at ligge blandet på: https://en.wikipedia.org/wiki/Entropy_of_mixing
-# - Havvand har cirka 35 gram salt i 1000 gram.
 
 f:modul-skille-blandinger a f:Module ;
   f:teaches f:skille-blandinger ;
@@ -18,17 +12,30 @@ f:modul-skille-blandinger a f:Module ;
     [ f:figure "sep-difference" ;
       f:text "I en blanding er stofferne stadig sig selv. Derfor kan de skilles ad igen. Tricket er at {a:finde en forskel}: noget, det ene stof kan, og det andet ikke kan. Hver metode bruger sin egen forskel."@da ]
     [ f:figure "sep-sieve" ;
-      f:text "Er kornene forskellige i størrelse, så brug en sigte. {b:Ærterne} er større end hullerne og bliver oppe. Melet falder igennem."@da ]
+      f:text "Er kornene forskellige i størrelse, så brug en sigte. {b:Ærterne} er større end hullerne og bliver oppe. Melet falder igennem."@da ;
+      f:sources (
+        [ f:claim "En sigte skiller korn efter størrelse, for eksempel mel."@da ; f:title "Sigte" ; f:url <https://lex.dk/sigte> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "sep-magnet" ;
-      f:text "Er et af stofferne jern, så brug {a:en magnet}. Den trækker i jernet og ikke i sandet. En magnet trækker kun i få stoffer. På en genbrugsplads løfter kæmpemagneter jern ud af affaldet."@da ]
+      f:text "Er et af stofferne jern, så brug {a:en magnet}. Den trækker i jernet og ikke i sandet. En magnet trækker kun mærkbart i få stoffer. På en genbrugsplads løfter kæmpemagneter jern ud af affaldet."@da ;
+      f:sources (
+        [ f:claim "Alle stoffer bliver påvirket af en magnet, men de fleste kun meget svagt. Jern bliver trukket kraftigt."@da ; f:title "Magnetisme" ; f:url <https://lex.dk/magnetisme> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "På genbrugspladser bruger man store magneter til at tage jern ud af affaldet."@da ; f:title "Magnetic separation" ; f:url <https://en.wikipedia.org/wiki/Magnetic_separation> ]
+      ) ]
     [ f:figure "sep-settle" ;
       f:text "En skefuld sand vejer mere end en skefuld vand. Derfor kan du bare vente. Sand synker til bunds i vand. Så kan du forsigtigt hælde {b:vandet} af."@da ]
     [ f:figure "sep-settle" ;
       f:text "Olie gør det omvendte. Den lægger sig øverst og kan skummes af."@da ]
     [ f:figure "sep-filter" ;
-      f:text "Et {a:filter} er en sigte med bittesmå huller. {b:Vandets dele} er meget mindre end hullerne, så de løber igennem. Sandkorn er for store. Men opløst salt går også igennem. Det er delt i stykker, der er næsten lige så små som vandets dele."@da ]
+      f:text "Et {a:filter} er en sigte med bittesmå huller. {b:Vandets dele} er meget mindre end hullerne, så de løber igennem. Sandkorn er for store. Men opløst salt går også igennem. Det er delt i stykker, der er næsten lige så små som vandets dele."@da ;
+      f:sources (
+        [ f:claim "Filterpapir har små huller, så væsken løber igennem, og faste korn bliver tilbage."@da ; f:title "Papir" ; f:url <https://da.wikipedia.org/wiki/Papir> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "sep-filter" ;
-      f:text "Kan hullerne blive så små, at saltet ikke kan komme med? Ja. Men så skal {b:vandet} presses igennem med meget stor kraft. Sådan laver man drikkevand af havvand nogle steder."@da ]
+      f:text "Kan hullerne blive så små, at saltet ikke kan komme med? Ja. Men så skal {b:vandet} presses igennem med meget stor kraft. Sådan laver man drikkevand af havvand nogle steder."@da ;
+      f:sources (
+        [ f:claim "Man kan lave drikkevand af havvand ved at presse det gennem en hinde."@da ; f:title "Afsaltning" ; f:url <https://lex.dk/afsaltning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "sep-why-water" ;
       f:text "Tørt salt og tørt sand er næsten umuligt at skille ad. Kornene er næsten lige store og næsten lige tunge. Så må du selv lave en forskel."@da ]
     [ f:figure "sep-why-water" ;
@@ -36,31 +43,64 @@ f:modul-skille-blandinger a f:Module ;
     [ f:figure "sep-salt-sand" ;
       f:text "Her er hele vejen. Rør blandingen i vand. Hæld det gennem et filter, så sandet bliver tilbage. Stil det klare vand i solen, eller få en voksen til at varme det. Når vandet er dampet væk, ligger {a:saltet} i skålen."@da ]
     [ f:figure "sep-pond" ;
-      f:text "At lade vandet dampe væk er også svaret på spørgsmålet om havet. I varme lande leder man {b:havvand} ind i flade bassiner. Solen og vinden tager vandet, og {a:saltet} ligger tilbage. På Læsø er solen for svag. Dér varmer man salt vand fra jorden op i store pander af jern."@da ]
+      f:text "At lade vandet dampe væk er også svaret på spørgsmålet om havet. I varme lande leder man {b:havvand} ind i flade bassiner. Solen og vinden tager vandet, og {a:saltet} ligger tilbage. På Læsø er solen for svag. Dér varmer man salt vand fra jorden op i store pander af jern."@da ;
+      f:sources (
+        [ f:claim "I varme lande laver man salt ved at lade sol og vind tørre havvand i bassiner."@da ; f:title "Natriumklorid" ; f:url <https://da.wikipedia.org/wiki/Natriumklorid> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Læsøs salt laver man af salt vand fra jorden, som bliver varmet i store pander af jern."@da ; f:title "Havsalt" ; f:url <https://lex.dk/havsalt> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "sep-distil" ;
-      f:text "Hvad nu, hvis det er vandet, du vil have? Så skal du fange {b:dampen}. Led den gennem et {b:koldt} rør. Dér fortætter den til {b:rent vand}, og {a:saltet} er stadig i kolben."@da ]
+      f:text "Hvad nu, hvis det er vandet, du vil have? Så skal du fange {b:dampen}. Led den gennem et {b:koldt} rør. Dér fortætter den til {b:rent vand}, og {a:saltet} er stadig i kolben."@da ;
+      f:sources (
+        [ f:claim "Man kan skille en væske fra det, der er opløst, ved at fange dampen og køle den."@da ; f:title "Destillation" ; f:url <https://lex.dk/destillation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "sep-distil" ;
-      f:text "Det hedder at destillere. På rumstationen laver man drikkevand af tis på den måde."@da ]
+      f:text "Det hedder at destillere. På rumstationen laver man drikkevand af tis på den måde."@da ;
+      f:sources (
+        [ f:claim "Planen var, at tis på rumstationen skulle destilleres, så vandet kunne bruges igen."@da ; f:title "Rumtoilet" ; f:url <https://lex.dk/rumtoilet> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "På rumstationen bliver tis til drikkevand."@da ; f:title "NASA achieves water recovery milestone on International Space Station" ; f:url <https://phys.org/news/2023-06-nasa-recovery-milestone-international-space.pdf> ]
+      ) ]
     [ f:figure "sep-tower" ;
-      f:text "Man kan også skille to væsker ad. Sprittens dele holder løsere fast i hinanden end vandets. Derfor slipper de lettere, og spritten kommer først op som damp. Helt ren bliver den ikke, for lidt vand følger med."@da ]
+      f:text "Man kan også skille to væsker ad. Sprittens dele holder løsere fast i hinanden end vandets. Derfor koger sprit allerede ved 78 grader, og spritten kommer først op som damp. Helt ren bliver den ikke, for lidt vand følger med."@da ;
+      f:sources (
+        [ f:claim "Dampen fra en blanding af sprit og vand har mere sprit i, men den er stadig en blanding."@da ; f:title "Destillation" ; f:url <https://lex.dk/destillation> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Sprit koger ved 78 grader."@da ; f:title "Alkohol" ; f:url <https://lex.dk/alkohol> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "sep-tower" ;
-      f:text "Råolie er en blanding af mange stoffer. Man varmer den, til det meste er damp. Dampen stiger op i et højt tårn og bliver koldere. {a:Benzinens} dele holder løst sammen. Derfor bliver den først flydende højt oppe, hvor der er koldest."@da ]
+      f:text "Råolie er en blanding af mange stoffer. Man varmer den, til det meste er damp. Dampen stiger op i et højt tårn og bliver koldere. {a:Benzinens} dele holder løst sammen. Derfor bliver den først flydende højt oppe, hvor der er koldest."@da ;
+      f:sources (
+        [ f:claim "Råolie bliver varmet op, og dampen stiger op i et tårn, der er koldest øverst. Benzin samler sig højt oppe."@da ; f:title "Olieraffinaderi" ; f:url <https://da.wikipedia.org/wiki/Olieraffinaderi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "sep-spin" ;
-      f:text "Nogle korn er så små, at de er alt for længe om at synke. Så kan man hjælpe dem ved at dreje dem hurtigt rundt. Maskinen hedder en centrifuge. Alt, der bevæger sig, vil fortsætte ligeud. Røret tvinger det rundt, og de tungeste korn ender yderst, ved bunden."@da ]
+      f:text "Nogle korn er så små, at de er alt for længe om at synke. Så kan man hjælpe dem ved at dreje dem hurtigt rundt. Maskinen hedder en centrifuge. Alt, der bevæger sig, vil fortsætte ligeud. Røret tvinger det rundt, og de tungeste korn ender yderst, ved bunden."@da ;
+      f:sources (
+        [ f:claim "En centrifuge skiller stoffer ved at dreje dem hurtigt rundt. De tungeste samler sig yderst."@da ; f:title "Centrifuge" ; f:url <https://lex.dk/centrifuge> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "sep-spin" ;
-      f:text "Sådan deler man blod. {a:Røde celler} er bittesmå poser, der gør blodet rødt. De er tungest og ender i bunden. Den gule {b:væske} ligger øverst."@da ]
+      f:text "Sådan deler man blod. {a:Røde celler} er bittesmå poser, der gør blodet rødt. De er tungest og ender i bunden. Den gule {b:væske} ligger øverst."@da ;
+      f:sources (
+        [ f:claim "I en centrifuge deler blod sig i tre: den gullige væske, de hvide celler og de røde celler."@da ; f:title "Blod" ; f:url <https://lex.dk/blod> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "sep-paper" ;
-      f:text "En sort tusch er tit en blanding af farver. Brug en, der ikke er vandfast. Sæt en prik på et kaffefilter, og lad kanten røre ved vandet. {b:Vandet} kryber op, for papirets tråde trækker i det, og vandets dele trækker hinanden med."@da ]
+      f:text "Farven i en sort tuschpen er tit en blanding. Brug en, der ikke er vandfast. Sæt en prik på et kaffefilter, og lad kanten røre ved vandet. {b:Vandet} kryber op, for papirets tråde trækker i det, og vandets dele trækker hinanden med."@da ]
     [ f:figure "sep-paper" ;
-      f:text "Vandet tager farverne med op. Nogle farver holder bedre fast i papiret. De bliver bagud, og så ligger farverne hver for sig."@da ]
+      f:text "Vandet tager farverne med op. Nogle farver holder bedre fast i papiret. De bliver bagud, og så ligger farverne hver for sig."@da ;
+      f:sources (
+        [ f:claim "Væsken trænger op gennem papiret, og de stoffer, der bliver holdt fast af papiret, kommer bagud."@da ; f:title "Kromatografi" ; f:url <https://lex.dk/kromatografi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "sep-mess" ;
-      f:text "Det er let at blande og svært at skille ad. Hvorfor? Der er kun få måder, prikkerne kan ligge i orden på. Der er ufatteligt mange måder, de kan ligge blandet på. Ryster du, ender du næsten altid i en af de blandede."@da ]
+      f:text "Det er let at blande og svært at skille ad. Hvorfor? Der er kun få måder, prikkerne kan ligge i orden på. Der er ufatteligt mange måder, de kan ligge blandet på. Ryster du, ender du næsten altid i en af de blandede."@da ;
+      f:sources (
+        [ f:claim "En blandet tilstand kan laves på langt flere måder end en ordnet."@da ; f:title "Entropi" ; f:url <https://lex.dk/entropi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "sep-mess" ;
       f:text "Men olie og vand skiller da af sig selv? Ja. Vandets dele holder hårdt fast i hinanden, og olien er lettest. Opløst salt har ingen sådan hjælp. Dér skal der varme eller arbejde til."@da ]
     [ f:figure "sep-mess" ;
       f:text "Kan alt skilles ad igen? En blanding kan, men det kan være meget svært."@da ]
     [ f:figure "sep-mess" ;
-      f:text "En bagt kage kan ikke. I ovnen er noget af den blevet til nye stoffer, for eksempel i den brune skorpe. De gamle stoffer er der ikke mere. Det kan du læse mere om, når du kommer til nye stoffer."@da ]
+      f:text "En bagt kage kan ikke. I ovnen er noget af den blevet til nye stoffer, for eksempel i den brune skorpe. De gamle stoffer er der ikke mere. Det kan du læse mere om, når du kommer til nye stoffer."@da ;
+      f:sources (
+        [ f:claim "Når mad bliver brun af varme, bliver der dannet nye stoffer."@da ; f:title "Maillard-reaktion" ; f:url <https://lex.dk/Maillard-reaktion> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:skille-blandinger-vaelg-metode
@@ -144,7 +184,10 @@ f:skille-blandinger-salt-af-havet a f:NumberTask ; f:exercises f:skille-blanding
   f:prompt "I 1000 gram havvand er der cirka 35 gram salt. Du skal bruge 100 gram salt. Du kan kun hente havvand i spande med 1000 gram. Hvor mange spande skal du mindst hente?"@da ;
   f:answer 3 ;
   f:hint "Læg 35 gram til for hver spand. Hvornår er der nok?"@da ;
-  f:because "35, 70, 105. To spande er for lidt, og tre er lige nok."@da .
+  f:because "35, 70, 105. To spande er for lidt, og tre er lige nok."@da ;
+  f:sources (
+    [ f:claim "Havvand har cirka 35 gram salt i hvert kilo."@da ; f:title "Salinitet" ; f:url <https://da.wikipedia.org/wiki/Salinitet> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
 
 f:skil-aerter a f:Card ; f:label "ærter i mel"@da ; f:figure "card-peas-flour" ; f:source <https://en.wikipedia.org/wiki/Sieve> .
 f:skil-sten a f:Card ; f:label "store sten i jord"@da ; f:figure "card-stones-soil" ; f:source <https://en.wikipedia.org/wiki/Sieve> .

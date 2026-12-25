@@ -1,16 +1,11 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver Hvad er det lavet af?, Vægt og Minus. Vægten er beviset for, at sukkeret er der endnu.
 #
 # Kontrol af facit: tallene er regnet efter af et særskilt script. Sorteringerne er fakta med kilde på kortet.
-# - Salt i 100 gram vand: 36 gram ved 20 grader og 39 ved 100 (https://pmc.ncbi.nlm.nih.gov/articles/PMC11079913/table/tbl1).
-# - Sukker i 100 gram vand: kilderne siger 204 til 231 gram ved 20 grader, og 487 ved 100. Teksten siger cirka 200 og næsten 490.
-# - Rumfanget af sukker og vand er mindre end de to hver for sig: https://van.physics.illinois.edu/ask/listing/43344
-# - Regn er lidt sur og nedbryder klipper: https://www.usgs.gov/faqs/why-ocean-salty. Balancen i havet er kun set i søgeresultater, derfor siger teksten sandsynligvis.
-# - Havvand har cirka 35 gram salt i en liter, Det Døde Hav 340: https://brilliantmaps.com/ocean-salinity-map/
-# - Gas opløses bedst i koldt vand: https://en.wikipedia.org/wiki/Solubility
-# - Olie og vand: vandets dele holder stærkere fast i hinanden end i olien (https://en.wikipedia.org/wiki/Hydrophobic_effect).
-# Saltopgaven med 50 gram gælder ved 20 grader. Det står i teksten.
+# - Kilderne til sukker siger 204 til 231 gram ved 20 grader og 487 ved 100. Teksten siger cirka 200 og næsten 490.
+# - Saltopgaven med 50 gram gælder ved 20 grader. Det står i teksten.
 
 f:modul-oploese a f:Module ;
   f:teaches f:oploese ;
@@ -19,7 +14,10 @@ f:modul-oploese a f:Module ;
     [ f:figure "dis-tea" ;
       f:text "Kom {a:sukker} i en kop te, og rør. Lidt efter kan du ikke se sukkeret. Er det væk? Smag på teen: den er sød. Så sukkeret må være der endnu."@da ]
     [ f:figure "dis-pull" ;
-      f:text "Et sukkerkorn er bygget af rigtig mange bittesmå {a:sukkerdele}. {b:Vandets dele} trækker i dem. De river dem løs, én efter én, yderst først. Til sidst er kornet skilt helt ad. Det hedder, at sukkeret er opløst."@da ]
+      f:text "Et sukkerkorn er bygget af rigtig mange bittesmå {a:sukkerdele}. {b:Vandets dele} trækker i dem. De river dem løs, én efter én, yderst først. Til sidst er kornet skilt helt ad. Det hedder, at sukkeret er opløst."@da ;
+      f:sources (
+        [ f:claim "I en opløsning er stofferne blandet helt ned til de mindste dele."@da ; f:title "Opløsning" ; f:url <https://lex.dk/opl%C3%B8sning_-_kemisk_begreb> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "dis-spread" ;
       f:text "Nu ligger {a:sukkerdelene} hver for sig mellem {b:vandets dele}. Hver af dem er så lille, at lyset går næsten uforstyrret forbi. Derfor er vandet klart, og derfor kan du ikke se dem. Et helt korn kan du se, fordi det kaster lyset tilbage."@da ]
     [ f:figure "dis-weigh" ;
@@ -27,47 +25,99 @@ f:modul-oploese a f:Module ;
     [ f:figure "dis-level" ;
       f:text "Vejer det mere med sukker i? Ja, præcis så meget, som sukkeret vejer. Fylder det også mere? Ja, men mindre, end du skulle tro."@da ]
     [ f:figure "dis-level" ;
-      f:text "I en bunke korn er der {a:luft} imellem. I vandet er luften væk. Derfor stiger vandet kun cirka halvt så meget, som bunken fyldte."@da ]
+      f:text "I en bunke korn er der {a:luft} imellem. I vandet er luften væk. Derfor stiger vandet kun cirka halvt så meget, som bunken fyldte."@da ;
+      f:sources (
+        [ f:claim "Sukker og vand fylder mindre, når de er rørt sammen, end de gør hver for sig."@da ; f:title "Volume of sugar in water, Ask the Van, University of Illinois" ; f:url <https://van.physics.illinois.edu/ask/listing/43344> ]
+      ) ]
     [ f:figure "dis-dry" ;
-      f:text "Du kan også få det igen. Rør salt i vand, hæld lidt på en tallerken, og stil den i solen. Efter nogle dage er {b:vandet} tørret væk. Så ligger {a:saltet} der. Sukker gør det samme, men det bliver tit klistret først."@da ]
+      f:text "Du kan også få det igen. Rør salt i vand, hæld lidt på en tallerken, og stil den i solen. Efter nogle dage er {b:vandet} tørret væk. Så ligger {a:saltet} der. Sukker gør det samme, men det bliver tit klistret først."@da ;
+      f:sources (
+        [ f:claim "Når saltvand tørrer i solen, ligger saltet tilbage."@da ; f:title "Havsalt" ; f:url <https://lex.dk/havsalt> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "dis-stay" ;
       f:text "Hvorfor flyver saltet ikke med op i luften? {a:Saltets dele} holder meget hårdt fast i hinanden. {b:Vandets dele} holder løsere fast. De slipper én efter én og flyver væk. Saltet bliver."@da ]
     [ f:figure "dis-pull" ;
-      f:text "Hvis saltet holder så hårdt sammen, hvordan kan vandet så rive det løs? Én vanddel kan ikke. Men mange trækker på én gang, og de lægger sig hele vejen rundt om hver lille saltdel."@da ]
+      f:text "Hvis saltet holder så hårdt sammen, hvordan kan vandet så rive det løs? Én vanddel kan ikke. Men mange trækker på én gang, og de lægger sig hele vejen rundt om hver lille saltdel."@da ;
+      f:sources (
+        [ f:claim "Når salt bliver opløst, bliver hver lille saltdel omgivet af mange dele vand."@da ; f:title "Vand" ; f:url <https://da.wikipedia.org/wiki/Vand> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "dis-pull" ;
       f:text "I luften er der ingen til at trække. Derfor bliver saltet, når vandet flyver væk. Hvorfor vand er så god til at trække, hører til Vand er mærkeligt."@da ]
     [ f:figure "dis-not-melt" ;
       f:text "At blive opløst er ikke det samme som at smelte. Is {a:smelter} helt alene, når den bliver varm. Sukker bliver {b:opløst}, fordi noget andet trækker i det. Der skal altid være to: det, der bliver opløst, og det, der opløser."@da ]
     [ f:figure "dis-faster" ;
-      f:text "Hvad får det til at gå hurtigere? {a:Varme} hjælper, for så bevæger delene sig hurtigere og støder hårdere til sukkeret. Det hjælper også at røre. Så kommer der hele tiden nyt vand hen til kornene."@da ]
+      f:text "Hvad får det til at gå hurtigere? {a:Varme} hjælper, for så bevæger delene sig hurtigere og støder hårdere til sukkeret. Det hjælper også at røre. Så kommer der hele tiden nyt vand hen til kornene."@da ;
+      f:sources (
+        [ f:claim "Dele bevæger sig hurtigere, når væsken er varm, og når man rører, bliver stofferne hurtigere blandet."@da ; f:title "Diffusion" ; f:url <https://lex.dk/diffusion> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "dis-surface" ;
-      f:text "Små korn bliver opløst hurtigere end en stor klump. Vandet kan nemlig kun tage fat i ydersiden. Del klumpen i mange små stykker. Så er der meget {a:mere yderside} at tage fat i. Derfor går flormelis hurtigere end en sukkerknald."@da ]
+      f:text "Små korn bliver opløst hurtigere end en stor klump. Vandet kan nemlig kun tage fat i ydersiden. Del klumpen i mange små stykker. Så er der meget {a:mere yderside} at tage fat i. Derfor går flormelis hurtigere end en sukkerknald."@da ;
+      f:sources (
+        [ f:claim "Jo mindre stykkerne er, jo hurtigere bliver de opløst."@da ; f:title "Opløselighed" ; f:url <https://da.wikipedia.org/wiki/Opl%C3%B8selighed> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "dis-saturated" ;
       f:text "Kan man blive ved med at komme mere i? Nej, der er en grænse. Den afhænger af, hvor varmt vandet er. En stue er cirka 20 grader varm, og vand koger ved 100."@da ]
     [ f:figure "dis-saturated" ;
-      f:text "I 100 gram vand ved 20 grader kan der højst være cirka 36 gram salt. Så er vandet {a:mættet}. Kommer du 50 gram i, bliver resten liggende på bunden."@da ]
+      f:text "I 100 gram vand ved 20 grader kan der højst være cirka 36 gram salt. Så er vandet {a:mættet}. Kommer du 50 gram i, bliver resten liggende på bunden."@da ;
+      f:sources (
+        [ f:claim "Der kan være cirka 36 gram salt i 100 gram vand i en stue og cirka 39 gram, når vandet koger."@da ; f:title "Natriumklorid" ; f:url <https://da.wikipedia.org/wiki/Natriumklorid> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Når der ikke kan opløses mere, er opløsningen mættet."@da ; f:title "Opløsning" ; f:url <https://lex.dk/opl%C3%B8sning_-_kemisk_begreb> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "dis-balance" ;
       f:text "Hvorfor er der en grænse? Saltdele river sig hele tiden løs. Det er vejen {a:ud}. Andre støder ind i saltet og sætter sig fast igen. Det er vejen {b:hjem}."@da ]
     [ f:figure "dis-balance" ;
       f:text "Jo mere salt der er i vandet, jo flere støder ind i bunken. Til sidst er der lige så mange på vej {b:hjem} som {a:ud}. Når der går lige mange hver vej, kommer der ikke mere salt i vandet."@da ]
     [ f:figure "dis-warm" ;
-      f:text "Varmt vand kan opløse meget mere {a:sukker}. Cirka 200 gram i 100 gram vand ved 20 grader, og næsten 490 ved 100 grader. Med {b:salt} hjælper varmen næsten ikke. Hvorfor stofferne er så forskellige, handler om, hvor hårdt delene trækker. Det kræver svær matematik at regne ud."@da ]
+      f:text "Varmt vand kan opløse meget mere {a:sukker}. Cirka 200 gram i 100 gram vand ved 20 grader, og næsten 490 ved 100 grader. Med {b:salt} hjælper varmen næsten ikke. Hvorfor stofferne er så forskellige, handler om, hvor hårdt delene trækker. Det kræver svær matematik at regne ud."@da ;
+      f:sources (
+        [ f:claim "Der kan være cirka 200 gram sukker i 100 gram vand ved 20 grader og næsten 490 ved 100."@da ; f:title "Sucrose" ; f:url <https://en.wikipedia.org/wiki/Sucrose> ]
+        [ f:claim "Der kan opløses næsten lige meget salt i koldt og varmt vand."@da ; f:title "Natriumklorid" ; f:url <https://da.wikipedia.org/wiki/Natriumklorid> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "dis-warm" ;
-      f:text "Hvad sker der, når varmt sukkervand bliver koldt? Så er der for meget sukker i. Det ekstra {a:sukker} må ud igen. Det sætter sig langsomt sammen til krystaller. Sådan laver man kandis på en snor."@da ]
+      f:text "Hvad sker der, når varmt sukkervand bliver koldt? Så er der for meget sukker i. Det ekstra {a:sukker} må ud igen. Det sætter sig langsomt sammen til krystaller. Sådan laver man kandis på en snor."@da ;
+      f:sources (
+        [ f:claim "Kandis er sukker, der er krystalliseret på snore."@da ; f:title "Kandis" ; f:url <https://lex.dk/kandis> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "dis-not" ;
-      f:text "Ikke alt kan opløses i vand. {a:Olie} kan ikke. Vandets dele holder hårdt fast i hinanden og kun svagt i olien. Så olien bliver holdt udenfor."@da ]
+      f:text "Ikke alt kan opløses i vand. {a:Olie} kan ikke. Vandets dele holder hårdt fast i hinanden og kun svagt i olien. Så olien bliver holdt udenfor."@da ;
+      f:sources (
+        [ f:claim "Olie kan ikke blandes med vand."@da ; f:title "Olie" ; f:url <https://lex.dk/olie> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Vandets dele binder sig hellere til hinanden end til olien."@da ; f:title "Vand" ; f:url <https://da.wikipedia.org/wiki/Vand> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "dis-not" ;
-      f:text "Sand kan heller ikke opløses i vand. Dets dele holder for hårdt sammen. Men {a:fedt} kan opløses i benzin. Det kommer altså an på både stoffet og væsken."@da ]
+      f:text "Sand kan heller ikke opløses i vand. Dets dele holder for hårdt sammen. Men {a:fedt} kan opløses i benzin. Det kommer altså an på både stoffet og væsken."@da ;
+      f:sources (
+        [ f:claim "Benzin kan trække olie ud af frø."@da ; f:title "Benzin" ; f:url <https://lex.dk/benzin> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "dis-gas" ;
-      f:text "Gas er stof, der breder sig ud, ligesom luft. Gas kan også opløses i vand. En fisk bruger den {a:ilt}, der er opløst. Ilt er en del af luften."@da ]
+      f:text "Gas er stof, der breder sig ud, ligesom luft. Gas kan også opløses i vand. En fisk bruger den {a:ilt}, der er opløst. Ilt er en del af luften."@da ;
+      f:sources (
+        [ f:claim "Der er ilt opløst i vand."@da ; f:title "Ilt" ; f:url <https://lex.dk/ilt> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Større dyr, der lever i vand, får ilt gennem gæller."@da ; f:title "Respiration" ; f:url <https://lex.dk/respiration> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "dis-gas" ;
-      f:text "Varmt vand kan opløse mere sukker. Med gas er det omvendt: koldt vand kan holde på mest. Gassens dele er lige ved at flyve, og varme hjælper dem ud. Derfor bobler en varm sodavand mest over."@da ]
+      f:text "Varmt vand kan opløse mere sukker. Med gas er det omvendt: koldt vand kan holde på mest. Gassens dele er lige ved at flyve, og varme hjælper dem ud. Derfor bobler en varm sodavand mest over."@da ;
+      f:sources (
+        [ f:claim "Koldt vand kan holde på mere ilt end varmt vand."@da ; f:title "Ilt" ; f:url <https://lex.dk/ilt> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "dis-gas" ;
-      f:text "Hvorfor bobler den først, når du åbner den? På fabrikken bliver gas presset ned i sodavanden. Låget holder på trykket. Når du åbner, slipper trykket. Så kan vandet ikke holde på al gassen, og den bobler ud."@da ]
+      f:text "Hvorfor bobler den først, når du åbner den? På fabrikken bliver gas presset ned i sodavanden. Låget holder på trykket. Når du åbner, slipper trykket. Så kan vandet ikke holde på al gassen, og den bobler ud."@da ;
+      f:sources (
+        [ f:claim "Hvor meget gas der kan være opløst i en væske, afhænger af trykket."@da ; f:title "Opløselighed" ; f:url <https://lex.dk/opl%C3%B8selighed> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "dis-sea" ;
-      f:text "Hvorfor er havet salt? Regn er en lille smule sur. Den nedbryder klipper meget langsomt. Noget af det bliver til {a:salt}, som åerne tager med ud i havet."@da ]
+      f:text "Hvorfor er havet salt? Regn er en lille smule sur. Den nedbryder klipper meget langsomt. Noget af det bliver til {a:salt}, som åerne tager med ud i havet."@da ;
+      f:sources (
+        [ f:claim "Regn er en lille smule sur af sig selv."@da ; f:title "Forsuring" ; f:url <https://lex.dk/forsuring> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Vand med opløst kuldioxid nedbryder klipper langsomt."@da ; f:title "Forvitring" ; f:url <https://lex.dk/forvitring> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Regnen nedbryder klipper, og åerne tager saltet med ud i havet."@da ; f:title "Why is the ocean salty?" ; f:url <https://www.usgs.gov/faqs/why-ocean-salty> ]
+      ) ]
     [ f:figure "dis-sea" ;
-      f:text "Fra havet stiger {b:vandet} op som damp, men saltet bliver. Det er sket i mange millioner år. Nu er der cirka 35 gram salt i 1 liter havvand. Bliver havet så saltere og saltere? Sandsynligvis ikke, for noget salt lægger sig på bunden, cirka lige så meget som der kommer til."@da ]
+      f:text "Fra havet stiger {b:vandet} op som damp, men saltet bliver. Det er sket i mange millioner år. Nu er der cirka 35 gram salt i 1 kilo havvand. Bliver havet så saltere og saltere? Sandsynligvis ikke, for noget salt lægger sig på bunden, cirka lige så meget som der kommer til."@da ;
+      f:sources (
+        [ f:claim "Havvand har cirka 35 gram salt i hvert kilo."@da ; f:title "Salinitet" ; f:url <https://da.wikipedia.org/wiki/Salinitet> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Havet bliver sandsynligvis ikke mere salt, fordi noget af saltet lægger sig på bunden."@da ; f:title "Why is the ocean salty?" ; f:url <https://www.usgs.gov/faqs/why-ocean-salty> ]
+      ) ]
   ) ;
   f:tasks (
     f:oploese-vej-sukkervand
