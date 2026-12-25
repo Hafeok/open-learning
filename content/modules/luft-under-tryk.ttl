@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
 # - Tryk og plads: tryk gange rumfang er det samme før og efter, når temperaturen er den samme (Boyles lov).
@@ -9,7 +10,7 @@
 # - Cykeldæk 3-4 bar, racercykel 5-8 bar. Bildæk lidt over 2 bar er et almindeligt tal. Det rigtige står i bilen.
 # - Propan er flydende ved cirka 8 bar og 20 grader (Linde, datablad for propan).
 #
-# Halvkuglerne fra Magdeburg blev vist i 1654 og med heste i 1657 (https://en.wikipedia.org/wiki/Magdeburg_hemispheres). 1 bar svarer til cirka 1 kilo på hver kvadratcentimeter (https://lex.dk/lufttryk).
+# Halvkuglerne fra Magdeburg blev vist i 1654 og med heste i 1657. 1 bar svarer til cirka 1 kilo på hver kvadratcentimeter.
 # En fodbold er pumpet cirka 0,6 til 1,1 bar op over luften udenfor, altså cirka 2 bar i alt.
 
 f:modul-luft-under-tryk a f:Module ;
@@ -23,11 +24,17 @@ f:modul-luft-under-tryk a f:Module ;
     [ f:figure "air-around-us" ;
       f:text "Luften omkring os trykker også. Det tryk er cirka 1 bar. Du mærker det ikke, for det trykker lige meget fra alle sider, og din krop trykker igen."@da ]
     [ f:figure "press-column" ;
-      f:text "Hvor kommer den ene bar fra? Fra {a:luften over dig}. Den når mange kilometer op, og den vejer noget. Over en firkant så stor som en fingernegl står der cirka 1 kilo luft."@da ]
+      f:text "Hvor kommer den ene bar fra? Fra {a:luften over dig}. Den når mange kilometer op, og den vejer noget. Over en firkant så stor som en fingernegl står der cirka 1 kilo luft."@da ;
+      f:sources (
+        [ f:claim "Lufttrykket kommer af vægten af al luften ovenover."@da ; f:title "Lufttryk" ; f:url <https://lex.dk/lufttryk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "press-straw" ;
       f:text "Når du drikker med sugerør, suger du faktisk ikke saften op. Du tager luften ud af røret. Så trykker {a:luften udenfor} på saften i glasset, og {b:saften} bliver skubbet op til dig."@da ]
     [ f:figure "press-magdeburg" ;
-      f:text "I 1657 satte Otto von Guericke to halvkugler sammen og pumpede luften ud. {b:16 heste} kunne ikke trække dem fra hinanden. Der var ingen lim. Det var kun {a:luften udenfor}, der trykkede dem sammen."@da ]
+      f:text "I 1657 satte Otto von Guericke to halvkugler sammen og pumpede luften ud. {b:16 heste} kunne ikke trække dem fra hinanden. Der var ingen lim. Det var kun {a:luften udenfor}, der trykkede dem sammen."@da ;
+      f:sources (
+        [ f:claim "Otto von Guericke viste halvkuglerne med heste i 1657."@da ; f:title "Magdeburg hemispheres" ; f:url <https://en.wikipedia.org/wiki/Magdeburg_hemispheres> ]
+      ) ]
     [ f:figure "gauges" ;
       f:text "En måler på et dæk viser, hvor meget højere trykket er inde i dækket end udenfor. Et bildæk har lidt over 2 bar. En racercykel har cirka 7. Dens dæk er smalt, så der er kun lidt gummi til at bære."@da ]
     [ f:figure "half-space" ;

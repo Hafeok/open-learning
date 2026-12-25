@@ -1,9 +1,10 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: hvert antal på en figur er talt op i selve SVG-filen med et særskilt script.
 # Skjulte klodser og snore er regnet efter ud fra stablernes højder og alle par af børn.
 #
-# Ishangoknoglen fra Congo er cirka 20.000 år gammel (https://en.wikipedia.org/wiki/Ishango_bone). Hvad ridserne betyder, er der uenighed om.
+# Ishangoknoglen fra Congo er cirka 20.000 år gammel. Hvad ridserne betyder, er der uenighed om.
 
 f:modul-taelle a f:Module ;
   f:teaches f:taelle ;
@@ -30,7 +31,10 @@ f:modul-taelle a f:Module ;
     [ f:figure "count-field" ;
       f:text "Hvad nu, hvis der er alt for mange? Del himlen i ti ens felter. Tæl {a:ét felt}. Her er der 8. Så er der cirka 8 bunker med 10 i alt, altså 80. Det hedder et skøn. Det er ikke helt præcist, men det er tæt på."@da ]
     [ f:figure "count-bone" ;
-      f:text "Folk har talt i meget lang tid. Man har fundet en knogle i Afrika med {a:ridser} i grupper. Den er cirka 20.000 år gammel. Ingen ved med sikkerhed, hvad nogen talte."@da ]
+      f:text "Folk har talt i meget lang tid. Man har fundet en knogle i Afrika med {a:ridser} i grupper. Den er cirka 20.000 år gammel. Ingen ved med sikkerhed, hvad nogen talte."@da ;
+      f:sources (
+        [ f:claim "En knogle fra Ishango i Afrika er cirka 20.000 år gammel og har ridser i grupper."@da ; f:title "Ishango bone" ; f:url <https://en.wikipedia.org/wiki/Ishango_bone> ]
+      ) ]
     [ f:figure "count-no-owls" ;
       f:text "Hvad er tallet, når der ingen er? Det er nul. I tusinder af år havde mange ikke noget tegn for det. Men nul er et rigtigt svar på spørgsmålet: Hvor mange?"@da ]
   ) ;

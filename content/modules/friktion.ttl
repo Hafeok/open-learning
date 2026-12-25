@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Emnet kræver kun Skubbe og trække. Derfor er der ingen tal, man skal regne med.
 #
@@ -7,15 +8,9 @@
 # - Næsten samme gnidning på en smal side er Amontons' lov. Den passer dårligt for bløde stoffer, og det siger teksten.
 # - Rækkefølgen af underlag er valgt, så der er langt imellem dem.
 #
-# Kilder: friktion og Amontons' love (https://lex.dk/friktion).
-# Forskerne er enige om, at der er et løst lag yderst på isen, men ikke om, hvor meget det betyder for, at isen er glat: https://physicstoday.aip.org/features/why-is-ice-slippery
-# og https://www.quantamagazine.org/why-is-ice-slippery-a-new-hypothesis-slides-into-the-chat-20251208/
+# Forskerne er enige om, at der er et løst lag yderst på isen, men ikke om, hvor meget det betyder for, at isen er glat.
 # - Den fulde kasse: både trækket ned ad bakken og den største gnidning vokser lige meget med vægten, så hældningen er den samme.
-# Meget glatte, rene metalflader gnider mere: https://hyperphysics.gsu.edu/hbase/frict.html
-# De to bøger: https://arxiv.org/abs/1508.03290
 # Ikke slået op: bremser, der slipper igen og igen (ABS).
-# Et hjul bremses, fordi det bliver trykket fladt: https://en.wikipedia.org/wiki/Rolling_resistance
-# Siderne er fundet med søgning. De kunne ikke åbnes, da modulet blev skrevet.
 
 f:modul-friktion a f:Module ;
   f:teaches f:friktion ;
@@ -36,19 +31,32 @@ f:modul-friktion a f:Module ;
     [ f:figure "friction-heavier" ;
       f:text "Læg {a:en sten} i kassen. Nu bliver den trykket hårdere mod gulvet. Flere toppe rører hinanden, og de sidder bedre fast. Derfor giver en tung kasse mere {b:gnidning}."@da ]
     [ f:figure "friction-side" ;
-      f:text "Hvad nu, hvis {a:kassen} står på den smalle side? Så bliver {b:gnidningen} næsten den samme. Der er mindre plads til at røre, men hvert sted bliver trykket hårdere. De to ting går lige op. For bløde ting som gummi passer det ikke helt."@da ]
+      f:text "Hvad nu, hvis {a:kassen} står på den smalle side? Så bliver {b:gnidningen} næsten den samme. Der er mindre plads til at røre, men hvert sted bliver trykket hårdere. De to ting går lige op. For bløde ting som gummi passer det ikke helt."@da ;
+      f:sources (
+        [ f:claim "Gnidningen afhænger ikke af, hvor stor den gnidende flade er."@da ; f:title "Friktion" ; f:url <https://lex.dk/friktion> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "friction-rubber" ;
       f:text "Stoffet betyder meget. {a:Gummi} er blødt og synker ned i {b:vejens} små huller. Så griber det godt fat. {a:Stål} er hårdt og bliver liggende oven på {b:isen}."@da ]
     [ f:figure "friction-stick" ;
-      f:text "Kan man så slibe gnidningen væk? Det hjælper kun et stykke af vejen. Er to stykker metal helt glatte og rene, rører de hinanden mange flere steder. Så klæber {a:den ene} bedre til {b:den anden}. To helt glatte ting kan derfor gnide mere og ikke mindre."@da ]
+      f:text "Kan man så slibe gnidningen væk? Det hjælper kun et stykke af vejen. Er to stykker metal helt glatte og rene, rører de hinanden mange flere steder. Så klæber {a:den ene} bedre til {b:den anden}. To helt glatte ting kan derfor gnide mere og ikke mindre."@da ;
+      f:sources (
+        [ f:claim "Meget glatte og rene metalflader kan gnide mere mod hinanden."@da ; f:title "Friction" ; f:url <https://hyperphysics.gsu.edu/hbase/frict.html> ]
+      ) ]
     [ f:figure "friction-ice" ;
-      f:text "Hvorfor er is så glat? Inde i {b:isen} holder de små dele fast i hinanden til alle sider. De yderste har ingen naboer udenpå, så de sidder løst, næsten som vand. Det løse lag hjælper {a:skøjten} med at glide. Hvor meget laget betyder, og hvad der ellers spiller ind, er forskere stadig uenige om."@da ]
+      f:text "Hvorfor er is så glat? Inde i {b:isen} holder de små dele fast i hinanden til alle sider. De yderste har ingen naboer udenpå, så de sidder løst, næsten som vand. Det løse lag hjælper {a:skøjten} med at glide. Hvor meget laget betyder, og hvad der ellers spiller ind, er forskere stadig uenige om."@da ;
+      f:sources (
+        [ f:claim "Forskere er uenige om, hvorfor is er glat."@da ; f:title "Why is ice slippery?" ; f:url <https://physicstoday.aip.org/features/why-is-ice-slippery> ]
+        [ f:claim "En ny forklaring på, hvorfor is er glat, er kommet til for nylig."@da ; f:title "Why Is Ice Slippery? A New Hypothesis Slides Into the Chat." ; f:url <https://www.quantamagazine.org/why-is-ice-slippery-a-new-hypothesis-slides-into-the-chat-20251208/> ]
+      ) ]
     [ f:figure "friction-oil" ;
       f:text "Man kan få mindre gnidning. Kom olie imellem. Så rører toppene på {a:den ene ting} næsten ikke toppene på {b:den anden}. Vand og sæbe kan gøre det samme. Derfor er et vådt gulv glat."@da ]
     [ f:figure "friction-wheel" ;
       f:text "En kasse, der bliver slæbt, glider {b:hen over gulvet}. Så skal klæbestederne hele tiden rives op. Et hjul {a:ruller}. Dét sted, der rører vejen, står stille et øjeblik og bliver så løftet af igen. Kun inde ved akslen glider noget, og dér kan man komme olie."@da ]
     [ f:figure "friction-flat" ;
-      f:text "Hvorfor stopper en vogn så alligevel? {a:Hjulet} bliver trykket en smule fladt, dér hvor det står. Gummiet retter sig ud igen, men det skubber svagere, end det blev trykket. Resten bliver til varme. Et hårdt pumpet dæk bliver mindre fladt, så det ruller længere."@da ]
+      f:text "Hvorfor stopper en vogn så alligevel? {a:Hjulet} bliver trykket en smule fladt, dér hvor det står. Gummiet retter sig ud igen, men det skubber svagere, end det blev trykket. Resten bliver til varme. Et hårdt pumpet dæk bliver mindre fladt, så det ruller længere."@da ;
+      f:sources (
+        [ f:claim "Et dæk mister energi, fordi det ændrer form dér, hvor det rører vejen."@da ; f:title "Rullemodstand" ; f:url <https://lex.dk/rullemodstand> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "friction-lock" ;
       f:text "Hvad sker der, hvis man bremser så hårdt, at hjulet slet ikke drejer? Så ruller {a:dækket} ikke mere. Det {b:glider} hen over vejen, og ting, der glider, griber ofte dårligere fast. Derfor slipper mange bilers bremser selv en lille smule, igen og igen. Så ruller hjulet stadig, og man kan styre."@da ]
     [ f:figure "friction-more" ;
@@ -150,7 +158,10 @@ f:friktion-to-boeger a f:OrderTask ; f:exercises f:friktion ;
   f:prompt "Du lægger siderne fra to bøger ind mellem hinanden som spillekort. Så trækker du i ryggene. Læg den først, der er lettest at trække fra hinanden."@da ;
   f:order ( "kun omslagene er flettet"@da "nogle få sider er flettet"@da "halvdelen af siderne er flettet"@da "alle siderne er flettet"@da ) ;
   f:hint "Hver side gnider mod den næste. Hvor er der flest, der gnider?"@da ;
-  f:because "Hver side giver lidt gnidning. Når du trækker, bliver siderne også klemt hårdere sammen. Så jo hårdere du trækker, jo bedre holder de fast. Prøv selv."@da .
+  f:because "Hver side giver lidt gnidning. Når du trækker, bliver siderne også klemt hårdere sammen. Så jo hårdere du trækker, jo bedre holder de fast. Prøv selv."@da ;
+  f:sources (
+    [ f:claim "To bøger med flettede sider er meget svære at trække fra hinanden."@da ; f:title "Self-Amplification of Solid Friction in Interleaved Assemblies" ; f:url <https://arxiv.org/abs/1508.03290> ]
+  ) .
 
 f:friktion-bakken a f:OrderTask ; f:exercises f:friktion ;
   f:prompt "På en bakke af træ ligger fire klodser. Du løfter langsomt den ene ende. Læg den først, der skrider først."@da ;

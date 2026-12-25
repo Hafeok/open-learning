@@ -1,16 +1,18 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Kilder:
-# Flyet, der løb tør for brændstof i 1983: https://en.wikipedia.org/wiki/Gimli_Glider
-# Trykket i kabinen svarer til cirka 2 kilometers højde: https://en.wikipedia.org/wiki/Cabin_pressurization
-# Vægt og balance i fly: https://www.faa.gov/regulations_policies/handbooks_manuals/aviation
-# Baners numre er retningen i grader delt med 10: https://en.wikipedia.org/wiki/Runway
 # Regnet: 270 delt med 10 er 27. 900 delt med 60 er 15
-# Vand synker til bunds i flyets tank: https://www.aopa.org/training-and-safety/students/presolo/skills/checking-fuel-samples
 
 f:droem-pilot a f:Dream ; f:label "Pilot"@da ; f:order 6 ; f:figure "dream-pilot" ;
   f:question "Hvordan lander man et fly, når man ikke kan se jorden?"@da ;
   f:text "En pilot flyver mennesker og ting sikkert frem. Det meste af arbejdet sker, før flyet letter: Hvor meget vejer vi? Hvor meget brændstof? Hvordan bliver vejret? I tåge kan man ikke stole på sine øjne eller sin mave. Så flyver man efter tallene på instrumenterne og lander alligevel."@da ;
+  f:sources (
+    [ f:claim "I 1983 løb et passagerfly tør for brændstof i luften, fordi vægten var regnet i en forkert enhed."@da ; f:title "Gimli Glider" ; f:url <https://en.wikipedia.org/wiki/Gimli_Glider> ]
+    [ f:claim "Trykket i kabinen svarer til cirka 2 kilometers højde."@da ; f:title "Cabin pressurization" ; f:url <https://en.wikipedia.org/wiki/Cabin_pressurization> ]
+    [ f:claim "Piloten regner vægt og balance ud, før flyet letter."@da ; f:title "Aviation Handbooks & Manuals" ; f:url <https://www.faa.gov/regulations_policies/handbooks_manuals/aviation> ]
+    [ f:claim "En landingsbanes nummer er dens retning i grader delt med 10."@da ; f:title "Runway" ; f:url <https://en.wikipedia.org/wiki/Runway> ]
+    [ f:claim "Vand synker til bunds i flyets tank."@da ; f:title "Checking Fuel Samples" ; f:url <https://www.aopa.org/training-and-safety/students/presolo/skills/checking-fuel-samples> ]
+  ) ;
   f:parts (
     [ f:label "Før man letter"@da ; f:uses (
       [ f:concept f:si-enheder ; f:text "I 1983 løb et stort fly tør for brændstof midt i luften. Nogen havde regnet i pund, hvor de skulle bruge kilo. Der var under halvdelen af det, der skulle være. Piloten svævede flyet ned, og alle overlevede."@da ]

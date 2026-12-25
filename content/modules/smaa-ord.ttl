@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: hvert af de fem ord er prøvet i hvert hul og gennemgået af Claude. I hver opgave er
 # der kun én måde at lægge dem på, så alle tre sætninger er rigtige og passer til tegningen. Ordene står i den danske
@@ -6,7 +7,6 @@
 # lydskrift i espeak-ng, som skriver nogle af ordene, som de lyder, når de siges alene og tydeligt.
 # Hele sætningen må læses højt, for opgaven er at kende det skrevne ord. Brikkerne må ikke.
 #
-# Urnordisk ek findes i runer, for eksempel på guldhornet fra Gallehus fra omkring år 400: https://en.wikipedia.org/wiki/Golden_Horns_of_Gallehus
 
 f:modul-smaa-ord a f:Module ;
   f:teaches f:smaa-ord ;
@@ -17,7 +17,11 @@ f:modul-smaa-ord a f:Module ;
     [ f:figure "sound-lost-over-time" ;
       f:text "Engang lød mange ord næsten, som de skrives. Så ændrede folk langsomt den måde, de talte på. Bogstaverne blev stående."@da ]
     [ f:figure "small-family" ;
-      f:text "De små ord er meget gamle. {a:Jeg} har slægtninge i andre lande. For 1500 år siden sagde man ek her i Norden. Prøv at sige alle fem højt. Kan du høre, at de er i familie?"@da ]
+      f:text "De små ord er meget gamle. {a:Jeg} har slægtninge i andre lande. For 1500 år siden sagde man ek her i Norden. Prøv at sige alle fem højt. Kan du høre, at de er i familie?"@da ;
+      f:sources (
+        [ f:claim "Guldhornene er fra omkring år 400."@da ; f:title "Guldhornene" ; f:url <https://lex.dk/Guldhornene> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "På guldhornet fra Gallehus står ordet ek, som betyder jeg."@da ; f:title "Golden Horns of Gallehus" ; f:url <https://en.wikipedia.org/wiki/Golden_Horns_of_Gallehus> ]
+      ) ]
     [ f:figure "word-sounds-otherwise" ;
       f:text "Hvorfor er det netop de små ord, der er skæve? Fordi man siger dem hele tiden og hurtigt. Det, man bruger meget, bliver slidt, ligesom en sten i en bæk. Lange ord siger man mere tydeligt."@da ]
     [ f:figure "small-words-everywhere" ;

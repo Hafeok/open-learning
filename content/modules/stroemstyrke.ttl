@@ -1,11 +1,12 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Kontrol af facit: tallene på hver tegning er lagt sammen af et script. Det, der løber ind i et knudepunkt, løber også ud (https://lex.dk/ampere).
+# Kontrol af facit: tallene på hver tegning er lagt sammen af et script. Det, der løber ind i et knudepunkt, løber også ud.
 # Strømmen til apparaterne: under 0,5 ampere til en oplader og en LED-pære, cirka 9 til en elkedel på 2000 watt ved 230 volt.
 # Kilde til apparaterne er engelsk (Electrical Safety First). Spændingen er den samme som i Danmark, 230 volt.
 # En rigtig sikring kan holde til lidt for meget strøm i kort tid. Det er udeladt.
 #
-# 1 ampere er 6,24 gange 10 i attende elementarladninger i sekundet (https://lex.dk/ampere). Et fejlstrømsrelæ i en dansk bolig slår fra ved højst 30 milliampere (https://www.sik.dk).
+# 1 ampere er 6,24 gange 10 i attende elementarladninger i sekundet. Et fejlstrømsrelæ i en dansk bolig slår fra ved højst 30 milliampere.
 
 f:modul-stroemstyrke a f:Module ;
   f:teaches f:stroemstyrke ;
@@ -14,7 +15,11 @@ f:modul-stroemstyrke a f:Module ;
     [ f:figure "ampere-moving" ;
       f:text "Strøm er {b:små ladninger}, der bevæger sig rundt i ledningen. De er der hele tiden. Batteriet sætter dem i gang."@da ]
     [ f:figure "ampere-people" ;
-      f:text "Enheden er opkaldt efter franskmanden André-Marie Ampère. Omkring 1820 fandt han ud af, hvordan strøm og magneter hænger sammen. Ved {a:1 ampere} løber der over 6 millioner millioner millioner ladninger forbi hvert sekund."@da ]
+      f:text "Enheden er opkaldt efter franskmanden André-Marie Ampère. Omkring 1820 fandt han ud af, hvordan strøm og magneter hænger sammen. Ved {a:1 ampere} løber der over 6 millioner millioner millioner ladninger forbi hvert sekund."@da ;
+      f:sources (
+        [ f:claim "Ampère undersøgte sammenhængen mellem strøm og magneter fra 1820."@da ; f:title "André Marie Ampère" ; f:url <https://lex.dk/André_Marie_Ampère> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Én elektron har en ladning på 1,602 gange 10 i minus nittende coulomb, så 1 ampere er over 6 millioner millioner millioner elektroner i sekundet."@da ; f:title "Elementarladning" ; f:url <https://lex.dk/elementarladning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "ampere-direction" ;
       f:text "Her er noget underligt. Man siger, at {a:strømmen} går fra plus til minus. Men i en ledning går {b:ladningerne}, der hedder elektroner, den anden vej. Man valgte retningen, før nogen kendte elektronerne. Så blev det ved det."@da ]
     [ f:figure "ampere-same" ;

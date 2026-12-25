@@ -1,12 +1,13 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
-# - Metan er et tetraeder med 4 hjørner og 4 sider (https://lex.dk/metan). Diamant og grafit: https://lex.dk/carbon
+# - Metan er et tetraeder med 4 hjørner og 4 sider.
 # - Kromosom 1 har cirka 249 millioner basepar med omkring 64 atomer i hvert, altså cirka 16 milliarder atomer.
 # - Tegningerne er lavet af et script. Kugler og streger er talt efter i svg-filerne.
 # - Armene er atomernes bindinger: brint 1, ilt 2, kvælstof 3, kulstof 4. Tallene for brint i molekylerne følger af dem og
-#   passer med metan CH4, ammoniak NH3, etan C2H6 og propan C3H8 (https://lex.dk/kemisk_binding, https://lex.dk/metan).
-# - Brint og ilt bliver til vand: 2 H2 + O2 -> 2 H2O (https://lex.dk/kemisk_reaktion).
+#   passer med metan CH4, ammoniak NH3, etan C2H6 og propan C3H8.
+# - Brint og ilt bliver til vand: 2 H2 + O2 -> 2 H2O.
 # - "Arm" er et billede. Der findes molekyler, hvor reglen ikke passer, fx kulilte. Derfor står der "næsten altid".
 # Armene er de tomme pladser fra Elektronskaller. Selve elektronparrene hører til i Atomer, der deler elektroner.
 
@@ -29,11 +30,17 @@ f:modul-molekyler a f:Module ;
     [ f:figure "mol-double" ;
       f:text "To atomer kan også holde i hinanden med to arme hver. Det gør de to {b:iltatomer} i den ilt, du trækker vejret med. Det sker også i kuldioxid, som du puster ud."@da ]
     [ f:figure "mol-burn" ;
-      f:text "Brint er en gas, der kan brænde. Så slipper atomerne hinanden og tager fat på en ny måde. {a:Brint} og {b:ilt} bliver til vand. Atomerne er de samme, men molekylerne er nye."@da ]
+      f:text "Brint er en gas, der kan brænde. Så slipper atomerne hinanden og tager fat på en ny måde. {a:Brint} og {b:ilt} bliver til vand. Atomerne er de samme, men molekylerne er nye."@da ;
+      f:sources (
+        [ f:claim "To brintmolekyler og ét iltmolekyle bliver til to vandmolekyler."@da ; f:title "Kemisk reaktion" ; f:url <https://lex.dk/kemisk_reaktion> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mol-iron" ;
       f:text "Ikke alle atomer sidder i små molekyler. I et søm af jern sidder jernatomerne på rækker, lag på lag, gennem hele sømmet."@da ]
     [ f:figure "mol-diamond" ;
-      f:text "Det betyder meget, hvordan atomerne sidder. En diamant og stregen fra en blyant er begge kun kulstof. I diamanten holder alle fast i alle retninger. I blyanten ligger de i løse lag, der glider af på papiret."@da ]
+      f:text "Det betyder meget, hvordan atomerne sidder. En diamant og stregen fra en blyant er begge kun kulstof. I diamanten holder alle fast i alle retninger. I blyanten ligger de i løse lag, der glider af på papiret."@da ;
+      f:sources (
+        [ f:claim "Diamant og grafit er begge rent kulstof."@da ; f:title "Carbon" ; f:url <https://lex.dk/carbon> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mol-dna" ;
       f:text "Nogle molekyler er meget store. I dine celler er der et langt molekyle, der hedder DNA. Det er opskriften på dig. Det længste har flere milliarder atomer."@da ]
     [ f:figure "mol-clay" ;

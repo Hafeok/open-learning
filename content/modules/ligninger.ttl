@@ -1,9 +1,9 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: hver opgave er skrevet om til et regnestykke og prøvet med alle hele tal fra 0 til 1000. Præcis ét tal passer.
 # Teksterne siger regnestykket med ord, så de også virker læst højt. Figuren viser det med tegn.
 #
-# al-Khwarizmi og ordet algebra: https://en.wikipedia.org/wiki/Al-Khwarizmi. Descartes og x: https://en.wikipedia.org/wiki/La_G%C3%A9om%C3%A9trie
 
 f:modul-ligninger a f:Module ;
   f:teaches f:ligninger ;
@@ -30,9 +30,15 @@ f:modul-ligninger a f:Module ;
     [ f:figure "equation-zero" ;
       f:text "Må man gøre alt på begge sider? Næsten. Man må ikke dele med nul. Man skal heller ikke {a:gange med nul}. Så bliver 5 lig med 3 til 0 lig med 0. Det er sandt, men alt det, du vidste, er væk."@da ]
     [ f:figure "equation-line-by-line" ;
-      f:text "Ordet for den slags regning er algebra. Det kommer fra al-jabr, og det er arabisk. Det betyder noget med at sætte sammen igen. Al-Khwarizmi skrev en bog om det i Bagdad for 1200 år siden. Der var ingen tegn i den, kun ord."@da ]
+      f:text "Ordet for den slags regning er algebra. Det kommer fra al-jabr, og det er arabisk. Det betyder noget med at sætte sammen igen. Al-Khwarizmi skrev en bog om det i Bagdad for 1200 år siden. Der var ingen tegn i den, kun ord."@da ;
+      f:sources (
+        [ f:claim "Al-Khwarizmi skrev den første bog om algebra, der er bevaret."@da ; f:title "Al-Khwarizmi" ; f:url <https://lex.dk/al-Khwarizmi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "equation-two-bags" ;
-      f:text "Hvorfor netop {a:x}? En franskmand, der hed Descartes, brugte de sidste bogstaver i alfabetet til det, han ikke kendte. Du må godt bruge et andet bogstav. Ligningen er den samme."@da ]
+      f:text "Hvorfor netop {a:x}? En franskmand, der hed Descartes, brugte de sidste bogstaver i alfabetet til det, han ikke kendte. Du må godt bruge et andet bogstav. Ligningen er den samme."@da ;
+      f:sources (
+        [ f:claim "Descartes brugte de sidste bogstaver i alfabetet til det, man ikke kender."@da ; f:title "La Géométrie" ; f:url <https://en.wikipedia.org/wiki/La_G%C3%A9om%C3%A9trie> ]
+      ) ]
   ) ;
   f:tasks (
     f:ligninger-to-poser-og-en

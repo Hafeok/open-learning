@@ -1,10 +1,11 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver ingenting. Derfor er der ingen tal i opgaverne.
 # Kontrol af facit: et script bygger hver kreds som en graf ud fra tegningens data og prøver, om der er en vej fra plus til minus gennem pæren.
 # Pærerne er små glødepærer, der lyser begge veje. En lysdiode gør ikke. Kun små batterier må bruges til forsøg.
 #
-# Ladningerne driver under 1 millimeter i sekundet i en almindelig ledning (https://en.wikipedia.org/wiki/Drift_velocity). Glødetråden er 2000 til 3000 grader (https://lex.dk/farvetemperatur).
+# Ladningerne driver under 1 millimeter i sekundet i en almindelig ledning. Glødetråden er 2000 til 3000 grader.
 # Pilen fra plus til minus er en aftale. Elektronerne løber den anden vej. Det kommer i Strømstyrke.
 
 f:modul-kredsloeb a f:Module ;
@@ -18,7 +19,10 @@ f:modul-kredsloeb a f:Module ;
     [ f:figure "circuit-train" ;
       f:text "Hvad er det, der løber? Det er bittesmå ladninger. {b:De} er i hele ledningen hele tiden, tæt som perler på en snor. Batteriet skubber, og så går {a:alle i gang på én gang}. Derfor lyser pæren med det samme."@da ]
     [ f:figure "circuit-train" ;
-      f:text "Hver ladning kryber faktisk langsommere end en snegl. Det er skubbet, der er hurtigt. Tænk på en kø, der går i takt: når den første går, går den sidste også."@da ]
+      f:text "Hver ladning kryber faktisk langsommere end en snegl. Det er skubbet, der er hurtigt. Tænk på en kø, der går i takt: når den første går, går den sidste også."@da ;
+      f:sources (
+        [ f:claim "Ladningerne driver under 1 millimeter i sekundet i en almindelig ledning."@da ; f:title "Drift velocity" ; f:url <https://en.wikipedia.org/wiki/Drift_velocity> ]
+      ) ]
     [ f:figure "circuit-inside" ;
       f:text "Hvor kommer skubbet fra? Inde i batteriet er der to stoffer, der gerne vil ændre sig til nye stoffer. Det kan de kun, når ladninger løber hele vejen rundt. Når stofferne er brugt, er batteriet fladt."@da ]
     [ f:figure "circuit-broken" ;
@@ -28,7 +32,10 @@ f:modul-kredsloeb a f:Module ;
     [ f:figure "circuit-switch" ;
       f:text "{a:En kontakt} er et hul, man kan åbne og lukke. Er den åben, er ringen brudt. Er den lukket, er ringen hel."@da ]
     [ f:figure "circuit-filament" ;
-      f:text "Hvorfor lyser en glødepære? {a:Tråden} indeni er meget tynd. Når strømmen presser sig igennem, bliver den over 2000 grader varm og gløder. En LED lyser på en anden måde og bliver meget mindre varm."@da ]
+      f:text "Hvorfor lyser en glødepære? {a:Tråden} indeni er meget tynd. Når strømmen presser sig igennem, bliver den over 2000 grader varm og gløder. En LED lyser på en anden måde og bliver meget mindre varm."@da ;
+      f:sources (
+        [ f:claim "Tråden i en glødepære er 2700 kelvin, altså over 2000 grader."@da ; f:title "Farvetemperatur" ; f:url <https://lex.dk/farvetemperatur> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "circuit-short" ;
       f:text "Strømmen tager mest den lette vej. Går der {a:en ledning} direkte fra plus til minus, løber næsten al strømmen dér. Det hedder en kortslutning. Pæren går ud, og ledning og batteri kan blive så varme, at du brænder dig."@da ]
     [ f:figure "circuit-danger" ;

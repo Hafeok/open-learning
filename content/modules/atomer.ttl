@@ -1,11 +1,11 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
-# - Guldforsøget: https://en.wikipedia.org/wiki/Rutherford_scattering_experiments. Nålen: https://www.ibm.com/history/scanning-tunneling-microscope
 # - At skyen ikke falder sammen, følger af kvantemekanikken (ubestemthed). Teksten siger, at regnestykket kommer senere.
 # - Protoner, neutroner, elektroner og kugler på figurerne er tegnet af et script og talt efter i svg-filerne.
-# - Vand er 1 ilt og 2 brint (https://lex.dk/vand). Numrene er de samme som i content/elements/elements.table.
-# - 118 kendte slags atomer. Kilderne siger mellem 90 og 94 i naturen, derfor "cirka 90" (https://lex.dk/grundstof).
+# - Vand er 1 ilt og 2 brint. Numrene er de samme som i content/elements/elements.table.
+# - 118 kendte slags atomer. Kilderne siger mellem 90 og 94 i naturen, derfor "cirka 90".
 # - Et hår er cirka 0,05 til 0,1 mm, og et kulstofatom er 0,15 til 0,3 nm. Det giver 170.000 til 670.000 på række.
 # - Kernen er cirka 20.000 gange mindre end atomet (guld: 14 fm og 0,29 nm). En bane på 100 meter giver cirka 5 mm, en ært.
 # - Helium af 10 protoner, 12 neutroner og 9 elektroner: der er til 5, 6 og 4 atomer, så svaret er 4.
@@ -15,6 +15,9 @@
 f:modul-atomer a f:Module ;
   f:teaches f:atomer ;
   f:question "Hvordan kan hele verden være bygget af cirka 90 slags klodser?"@da ;
+  f:sources (
+    [ f:claim "Vand er lavet af to brintatomer og ét iltatom."@da ; f:title "Vand" ; f:url <https://lex.dk/vand> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
   f:steps (
     [ f:figure "atom-water-inside" ;
       f:text "Vand består af små partikler. Kunne du se helt tæt på én af dem, ville du se tre atomer, der sidder sammen. Der er to små {a:brintatomer} og ét større {b:iltatom}."@da ]
@@ -27,15 +30,26 @@ f:modul-atomer a f:Module ;
     [ f:figure "inside-neutral" ;
       f:text "Et atom har normalt lige mange {a:protoner} og {b:elektroner}. Så er det neutralt. Mister det en elektron, bliver det plus. Får det en ekstra, bliver det minus."@da ]
     [ f:figure "inside-number" ;
-      f:text "Antallet af {a:protoner} bestemmer, hvilken slags atom det er. Med 6 er det kulstof, og med 8 er det ilt. Det tal er atomets nummer. Vi kender 118 slags, og cirka 90 af dem findes i naturen."@da ]
+      f:text "Antallet af {a:protoner} bestemmer, hvilken slags atom det er. Med 6 er det kulstof, og med 8 er det ilt. Det tal er atomets nummer. Vi kender 118 slags, og cirka 90 af dem findes i naturen."@da ;
+      f:sources (
+        [ f:claim "Det tungeste grundstof, man kender, har nummer 118."@da ; f:title "Transuraner" ; f:url <https://lex.dk/transuraner> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Cirka 90 af grundstofferne findes i naturen."@da ; f:title "Chemical element" ; f:url <https://en.wikipedia.org/wiki/Chemical_element> ]
+      ) ]
     [ f:figure "atom-letters" ;
       f:text "Hvordan kan så få slags blive til så meget? Det er ligesom med bogstaver. L, A og T kan blive til både tal og alt. Atomer kan også sættes sammen på mange måder. Sten, luft, dyr og du selv er bygget af dem."@da ]
     [ f:figure "inside-stadium" ;
       f:text "På tværs af et hår er der plads til flere hundrede tusinde atomer. Kernen er endnu mindre. Var et atom så stort som en fodboldbane, ville kernen være på størrelse med {a:en ært}. Næsten hele atomet er tomt."@da ]
     [ f:figure "atom-foil" ;
-      f:text "Hvordan ved vi det? For over 100 år siden skød forskere meget små partikler mod tyndt guld. Næsten alle fløj lige igennem. Men nogle få slog tilbage. De havde ramt {a:en kerne}, og den er lille og tung."@da ]
+      f:text "Hvordan ved vi det? For over 100 år siden skød forskere meget små partikler mod tyndt guld. Næsten alle fløj lige igennem. Men nogle få slog tilbage. De havde ramt {a:en kerne}, og den er lille og tung."@da ;
+      f:sources (
+        [ f:claim "Små partikler blev bøjet af, da de fløj gennem tynd metalfolie. Derfor mente Rutherford i 1911, at atomet har en kerne."@da ; f:title "Ernest Rutherford" ; f:url <https://lex.dk/Ernest_Rutherford> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "atom-needle" ;
-      f:text "Kan man se et atom? Ikke med øjnene, for atomer er mindre end lysets bølger. Men en meget spids nål kan mærke dem ét for ét. Det lykkedes første gang i 1981. Så tegner en computer {a:nålens vej} som et billede."@da ]
+      f:text "Kan man se et atom? Ikke med øjnene, for atomer er mindre end lysets bølger. Men en meget spids nål kan mærke dem ét for ét. Det lykkedes første gang i 1981. Så tegner en computer {a:nålens vej} som et billede."@da ;
+      f:sources (
+        [ f:claim "Et scanning-tunnelmikroskop kan vise de enkelte atomer med spidsen af en metaltråd."@da ; f:title "Scanning-tunnelmikroskop" ; f:url <https://lex.dk/scanning-tunnelmikroskop> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "De første billeder blev lavet i 1981."@da ; f:title "Scanning tunneling microscope" ; f:url <https://www.ibm.com/history/scanning-tunneling-microscope> ]
+      ) ]
     [ f:figure "inside-cloud" ;
       f:text "Vi tegner tit {b:elektroner} på en ring. Men de kører ikke rundt som planeter. De er mere som en sky. Man kan kun sige, hvor de oftest er. Farverne på tegningen har vi også selv valgt."@da ]
     [ f:figure "atom-no-fall" ;

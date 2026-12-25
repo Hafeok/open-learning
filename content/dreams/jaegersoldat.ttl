@@ -1,13 +1,16 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Kilder:
-# Springe med iltmaske fra op til 10 kilometer: https://lex.dk/faldskærmstropper
-# Marchprøven på 30 kilometer med 20 kilo på seks timer og svømmeprøven på 1000 meter: https://sofrep.com/news/danish-special-forces-the-jaeger-corps-aka-the-huntsmen-corps. Kravene kan være ændret siden
+# Kravene kan være ændret siden.
 # Regnet: 30 km delt med 6 timer er 5 km/t. 130 gange 10 er 1300. Luften bliver cirka 6,5 grader koldere for hver kilometer, så fra 15 grader til cirka minus 50 på 10 kilometer
 
 f:droem-jaegersoldat a f:Dream ; f:label "Jægersoldat"@da ; f:order 3 ; f:figure "dream-ranger" ;
   f:question "Hvordan finder man vej om natten uden at tænde en lygte?"@da ;
   f:text "En jægersoldat er en soldat, der arbejder i en lille gruppe, langt væk fra alle andre. Mange opgaver går ud på at komme frem uden at blive set, kigge og komme hjem med det, man ved. En jægersoldat kan også blive sendt i krig, og det er farligt. Derfor øver de sig i årevis. Den, der kan finde vej, regne og holde hovedet koldt, klarer sig bedst."@da ;
+  f:sources (
+    [ f:claim "Jægerkorpset springer med iltmaske fra op til 10 kilometers højde."@da ; f:title "Faldskærmstropper" ; f:url <https://lex.dk/faldsk%C3%A6rmstropper> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "En prøve er at gå 30 kilometer med 20 kilo på seks timer, og en anden er at svømme 1000 meter."@da ; f:title "The Jaeger Corps" ; f:url <https://sofrep.com/news/danish-special-forces-the-jaeger-corps-aka-the-huntsmen-corps> ]
+  ) ;
   f:parts (
     [ f:label "Finde vej"@da ; f:uses (
       [ f:concept f:kompas ; f:text "I mørke ser alle retninger ens ud. Kompasnålen peger næsten mod nord, fordi hele Jorden er en magnet. Så kan man gå den rigtige vej uden at tænde en lygte, som andre kan se."@da ]

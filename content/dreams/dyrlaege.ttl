@@ -1,14 +1,16 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Kilder:
-# Hvilepuls hos kat, hund og hest: https://www.merckvetmanual.com/multimedia/table/resting-heart-rates
-# Normal temperatur hos hund, 37,5 til 39,2 grader: https://resources.reed.co.uk/courses/coursemedia/76596/d4a7b882-6df6-4ddf-b482-097b7a7128af.pdf
 # Regnet: 9 gange 4 er 36. 5 gange 20 er 100. Medicinen er et opdigtet eksempel
-# Saltvand til drop, 9 gram i en liter: https://en.wikipedia.org/wiki/Saline_(medicine)
 
 f:droem-dyrlaege a f:Dream ; f:label "Dyrlæge"@da ; f:order 5 ; f:figure "dream-vet" ;
   f:question "Hvordan finder man ud af, hvor det gør ondt på en, der ikke kan tale?"@da ;
   f:text "En dyrlæge hjælper dyr, fra marsvin til køer. Dyret kan ikke sige, hvad der er galt, og nogle dyr skjuler endda, at de er syge. Så dyrlægen må være detektiv: kigge, føle, lytte, måle og spørge ejeren. Bagefter skal man vide præcis, hvor meget medicin der er nok, og hvor meget der er for meget."@da ;
+  f:sources (
+    [ f:claim "Hvor hurtigt hjertet slår i hvile hos kat, hund og hest."@da ; f:title "Resting Heart Rates" ; f:url <https://www.merckvetmanual.com/multimedia/table/resting-heart-rates> ]
+    [ f:claim "En rask hund er 37,5 til 39,2 grader varm."@da ; f:title "Kursusmateriale om dyrepleje" ; f:url <https://resources.reed.co.uk/courses/coursemedia/76596/d4a7b882-6df6-4ddf-b482-097b7a7128af.pdf> ]
+    [ f:claim "Saltvand til drop har 9 gram salt i en liter."@da ; f:title "Saline (medicine)" ; f:url <https://en.wikipedia.org/wiki/Saline_(medicine)> ]
+  ) ;
   f:parts (
     [ f:label "Undersøge dyret"@da ; f:uses (
       [ f:concept f:dyregrupper ; f:text "Er det et pattedyr, en fugl eller et krybdyr? Det bestemmer næsten alt andet. En fugl har luftsække, og en slange får sin varme udefra. Det, der hjælper en hund, kan skade en papegøje."@da ]

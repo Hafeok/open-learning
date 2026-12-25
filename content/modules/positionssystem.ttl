@@ -1,9 +1,10 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: klodserne på figurerne er talt op i SVG-filen, og tallene er regnet efter med et særskilt script.
 # Modulet kræver kun Tælle, så der er hverken plus eller gange i det.
 #
-# Halvtreds er af halvtredje sinde tyve (https://ordnet.dk/ddo/ordbog?query=halvtreds). Cifrene kom fra Indien over den arabiske verden (https://lex.dk/talsystemer).
+# Halvtreds er af halvtredje sinde tyve. Cifrene kom fra Indien over den arabiske verden.
 
 f:modul-positionssystem a f:Module ;
   f:teaches f:positionssystem ;
@@ -22,11 +23,17 @@ f:modul-positionssystem a f:Module ;
     [ f:figure "pos-roman" ;
       f:text "Romerne havde ikke pladser. De skrev {a:C for hundrede}, X for ti og V for fem. Så bliver 327 til {a:CCCXXVII}. Prøv at regne med det! De havde heller ikke noget tegn for nul."@da ]
     [ f:figure "pos-digits" ;
-      f:text "Vores cifre kommer fra Indien. Dér fandt man på at bruge nul som et tegn, der holder en plads. Arabiske forskere bragte dem videre til Europa. Derfor kalder man dem arabiske tal."@da ]
+      f:text "Vores cifre kommer fra Indien. Dér fandt man på at bruge nul som et tegn, der holder en plads. Arabiske forskere bragte dem videre til Europa. Derfor kalder man dem arabiske tal."@da ;
+      f:sources (
+        [ f:claim "Vores talsystem opstod i Indien og kom til Europa gennem araberne."@da ; f:title "Talsystemer" ; f:url <https://lex.dk/talsystemer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "pos-spoken" ;
       f:text "På dansk siger vi {b:enerne} før {a:tierne}. Vi siger syv og fyrre, men vi skriver 4 først og så 7."@da ]
     [ f:figure "pos-halvtreds" ;
-      f:text "Hvorfor hedder det halvtreds? Engang talte man i {b:tyvere}. Tre tyvere er tres. Halvtreds er den tredje tyver, men kun {a:den halve}. To hele tyvere og en halv er 50. Halvfjerds og halvfems er lavet på samme måde."@da ]
+      f:text "Hvorfor hedder det halvtreds? Engang talte man i {b:tyvere}. Tre tyvere er tres. Halvtreds er den tredje tyver, men kun {a:den halve}. To hele tyvere og en halv er 50. Halvfjerds og halvfems er lavet på samme måde."@da ;
+      f:sources (
+        [ f:claim "Halvtreds er to en halv gange tyve."@da ; f:title "Talsystemer" ; f:url <https://lex.dk/talsystemer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "pos-digits" ;
       f:text "Der er kun ti cifre. Alligevel slipper vi aldrig op for tal, for vi kan altid bruge en plads mere."@da ]
     [ f:figure "pos-base-two" ;

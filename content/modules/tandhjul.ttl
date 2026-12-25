@@ -1,14 +1,15 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver Omdrejning og Maskinord. Det kræver ikke gange eller dele. Derfor handler det om retning,
 # og om at tænderne følges ad én for én. Hvor mange omgange det bliver til, kommer i Udveksling.
 #
 # Kontrol af facit: et særskilt script finder på tegningerne, hvilke tandhjul der rører hinanden, og farver dem skiftevis.
-# Kan det ikke lade sig gøre, sidder de fast. To tandhjul, der griber ind i hinanden, drejer hver sin vej (https://lex.dk/tandhjul).
+# Kan det ikke lade sig gøre, sidder de fast. To tandhjul, der griber ind i hinanden, drejer hver sin vej.
 #
-# Mekanismen fra Antikythera: fundet 1901, 30 bevarede tandhjul, i et vrag fra cirka 60 før vor tidsregning (https://pmc.ncbi.nlm.nih.gov/articles/PMC7955085).
-# Insektet Issus coleoptratus: Burrows og Sutton 2013 (https://www.cam.ac.uk/research/news/functioning-mechanical-gears-seen-in-nature-for-the-first-time).
-# Et hjul i en ring med tænder indvendigt drejer samme vej som ringen (https://en.wikipedia.org/wiki/Internal_gear). En snekke er tit selvspærrende, men ikke altid. Derfor står der tit.
+# Mekanismen fra Antikythera: fundet 1901, 30 bevarede tandhjul, i et vrag fra cirka 60 før vor tidsregning.
+# Insektet er Issus coleoptratus (Burrows og Sutton 2013).
+# Et hjul i en ring med tænder indvendigt drejer samme vej som ringen. En snekke er tit selvspærrende, men ikke altid. Derfor står der tit.
 
 f:modul-tandhjul a f:Module ;
   f:teaches f:tandhjul ;
@@ -31,7 +32,10 @@ f:modul-tandhjul a f:Module ;
     [ f:figure "gears-three" ;
       f:text "Et hjul imellem kan altså bruges til noget. Skal {a:det første og det sidste} dreje samme vej, sætter man {b:ét hjul} imellem. Det hedder et mellemhjul."@da ]
     [ f:figure "gears-inner" ;
-      f:text "Der er en undtagelse. Her har {b:ringen} tænderne på indersiden. {a:Hjulet} kører indeni, og så drejer de to samme vej. Dér, hvor de mødes, skal tænderne stadig samme vej."@da ]
+      f:text "Der er en undtagelse. Her har {b:ringen} tænderne på indersiden. {a:Hjulet} kører indeni, og så drejer de to samme vej. Dér, hvor de mødes, skal tænderne stadig samme vej."@da ;
+      f:sources (
+        [ f:claim "Sidder tænderne på indersiden af ringen, drejer de to hjul samme vej."@da ; f:title "Tandhjul" ; f:url <https://lex.dk/tandhjul> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "gears-rack" ;
       f:text "{b:En lige stang} med tænder hedder en tandstang. Når {a:hjulet} drejer, flytter stangen sig lige ud. Sådan bliver rundt til lige. Det sidder i mange biler, når man drejer på rattet."@da ]
     [ f:figure "gears-bevel" ;
@@ -39,9 +43,15 @@ f:modul-tandhjul a f:Module ;
     [ f:figure "gears-worm" ;
       f:text "{b:En skrue} kan også drive et tandhjul. Hver gang skruen drejer 1 omgang, flytter {a:hjulet} sig 1 tand. Tit kan hjulet slet ikke drive skruen tilbage. Derfor bliver en guitarstreng ved med at være stram."@da ]
     [ f:figure "gears-antikythera" ;
-      f:text "Tandhjul er gamle. I 1901 fandt dykkere en klump bronze i et skibsvrag ved Grækenland. Den er cirka 2000 år gammel og har mindst 30 tandhjul. Med den kunne man regne ud, hvor Solen og Månen ville stå."@da ]
+      f:text "Tandhjul er gamle. I 1901 fandt dykkere en klump bronze i et skibsvrag ved Grækenland. Den er cirka 2000 år gammel og har mindst 30 tandhjul. Med den kunne man regne ud, hvor Solen og Månen ville stå."@da ;
+      f:sources (
+        [ f:claim "Bronzeklumpen fra vraget ved Grækenland blev fundet i 1901 og har 30 bevarede tandhjul."@da ; f:title "Forskningsartikel om Antikytheramekanismen" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC7955085> ]
+      ) ]
     [ f:figure "gears-insect" ;
-      f:text "Naturen fandt på det før os. Et lille insekt, der hedder Issus, har {a:tænder} på {b:bagbenene}, mens det er ungt. De griber ind i hinanden, så benene sparker på præcis samme tid. Når det bliver voksent, forsvinder tænderne."@da ]
+      f:text "Naturen fandt på det før os. Et lille insekt, der hedder Issus, har {a:tænder} på {b:bagbenene}, mens det er ungt. De griber ind i hinanden, så benene sparker på præcis samme tid. Når det bliver voksent, forsvinder tænderne."@da ;
+      f:sources (
+        [ f:claim "Unge Issus har tandhjul på bagbenene."@da ; f:title "Functioning \"mechanical gears\" seen in nature for the first time" ; f:url <https://www.cam.ac.uk/research/news/functioning-mechanical-gears-seen-in-nature-for-the-first-time> ]
+      ) ]
   ) ;
   f:tasks (
     f:tandhjul-raekke-5

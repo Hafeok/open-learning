@@ -1,16 +1,19 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kobling: potenser sammen med gange, plus og minus.
 # Kontrol af facit: alle stykker er regnet efter i et særskilt script, som også prøver alle måder at bygge tallene af 1, 2, 4, 8 og så videre.
-# Metoden og Ahmes' papyrus, cirka 1550 f.Kr., nu på British Museum:
-# https://mathshistory.st-andrews.ac.uk/HistTopics/Egyptian_papyri/ og https://en.wikipedia.org/wiki/Rhind_Mathematical_Papyrus
 
 f:modul-gange-ved-fordobling a f:Module ;
   f:teaches f:gange-ved-fordobling ;
   f:question "Hvordan kan man gange 13 med 24, hvis man kun kan fordoble og lægge sammen?"@da ;
   f:steps (
     [ f:figure "egypt-scroll" ;
-      f:text "For mere end 3500 år siden skrev Ahmes regnestykker på en papyrusrulle i Egypten. Den ligger i dag på et museum i London. Man behøvede ingen gangetabeller. Man fordoblede og lagde sammen. Hans cifre så anderledes ud end dem, du ser her."@da ]
+      f:text "For mere end 3500 år siden skrev Ahmes regnestykker på en papyrusrulle i Egypten. Den ligger i dag på et museum i London. Man behøvede ingen gangetabeller. Man fordoblede og lagde sammen. Hans cifre så anderledes ud end dem, du ser her."@da ;
+      f:sources (
+        [ f:claim "Ahmes skrev regnestykkerne på papyrus omkring 1550 før vor tidsregning, og papyrusrullen er på British Museum."@da ; f:title "Rhind Mathematical Papyrus" ; f:url <https://en.wikipedia.org/wiki/Rhind_Mathematical_Papyrus> ]
+        [ f:claim "De gamle egyptere gangede ved at fordoble og lægge sammen."@da ; f:title "Mathematics in Egyptian Papyri" ; f:url <https://mathshistory.st-andrews.ac.uk/HistTopics/Egyptian_papyri/> ]
+      ) ]
     [ f:figure "egypt-table" ;
       f:text "Skriv {a:1} og {b:24} ved siden af hinanden. Fordobl begge tal, igen og igen. Så ved du, hvad 2, 4 og 8 gange 24 er."@da ]
     [ f:figure "egypt-powers" ;

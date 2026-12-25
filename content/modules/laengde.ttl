@@ -1,11 +1,12 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: længder på figurerne er målt i SVG-filen med et særskilt script.
-# A4 er 21,0 gange 29,7 centimeter (ISO 216, https://www.iso.org/standard/36631.html). 1 meter er 100 centimeter.
+# A4 er 21,0 gange 29,7 centimeter. 1 meter er 100 centimeter.
 # Dyrekortene ligger i dyregrupper.ttl. Der er valgt dyr, der er langt fra 1 meter som udvoksne.
 # Figurerne er tegnet i det rigtige forhold, men ikke i rigtig størrelse på skærmen.
 #
-# Meteren blev målt op af Delambre og Méchain 1792-1799 (https://lex.dk/meter). En dansk alen var 62,77 centimeter (https://lex.dk/alen).
+# Meteren blev målt op i 1790'erne. En dansk alen var 62,77 centimeter.
 
 f:modul-laengde a f:Module ;
   f:teaches f:laengde ;
@@ -28,11 +29,17 @@ f:modul-laengde a f:Module ;
     [ f:figure "length-small-big" ;
       f:text "Der er også mål til det helt små og det helt store. En millimeter er de små streger på linealen, og der går 10 på en centimeter. En kilometer er 1000 meter. Den går du på cirka 12 minutter."@da ]
     [ f:figure "length-earth-metre" ;
-      f:text "Hvem bestemte, hvor lang en meter er? I 1790'erne målte to franskmænd et stykke af Jorden. En meter skulle være sådan, at der var {a:10 millioner} af dem fra Nordpolen til ækvator. De ramte næsten rigtigt."@da ]
+      f:text "Hvem bestemte, hvor lang en meter er? I 1790'erne målte to franskmænd et stykke af Jorden. En meter skulle være sådan, at der var {a:10 millioner} af dem fra Nordpolen til ækvator. De ramte næsten rigtigt."@da ;
+      f:sources (
+        [ f:claim "I 1790'erne blev et stykke af Jorden målt op, så man kunne bestemme meterens længde."@da ; f:title "Meter" ; f:url <https://lex.dk/meter> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "length-exact" ;
       f:text "Kan man måle helt præcist? Nej. Kigger du {a:tættere på}, er der altid et lille stykke mere. Med en lineal kan du se en halv millimeter. Forskere kan måle meget finere, men der er altid lidt, de ikke ved."@da ]
     [ f:figure "length-feet" ;
-      f:text "Før meteren havde næsten hver by sine egne mål. I Danmark brugte man alen, og en alen var cirka 63 centimeter. I USA måler de stadig i {a:fod} og tommer. Derfor skal man altid sige, hvad man måler i."@da ]
+      f:text "Før meteren havde næsten hver by sine egne mål. I Danmark brugte man alen, og en alen var cirka 63 centimeter. I USA måler de stadig i {a:fod} og tommer. Derfor skal man altid sige, hvad man måler i."@da ;
+      f:sources (
+        [ f:claim "En dansk alen var 62,77 centimeter."@da ; f:title "Alen" ; f:url <https://lex.dk/alen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:laengde-blyant
@@ -105,7 +112,10 @@ f:laengde-papir a f:NumberTask ; f:exercises f:laengde ;
   f:prompt "Find et almindeligt ark printerpapir og en lineal. Mål den korteste side. Hvor mange centimeter er den?"@da ;
   f:answer 21 ;
   f:hint "Læg nul lige ud for papirets kant. Er linealen for kort, så sæt et mærke, og mål videre derfra."@da ;
-  f:because "Et ark, der hedder A4, er 21 centimeter på den korte side."@da .
+  f:because "Et ark, der hedder A4, er 21 centimeter på den korte side."@da ;
+  f:sources (
+    [ f:claim "Et A4-ark er 210 gange 297 millimeter."@da ; f:title "A1-A8" ; f:url <https://lex.dk/A1-A8> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
 
 f:laengde-skridt a f:OrderTask ; f:exercises f:laengde ;
   f:prompt "En mus, en kat, en ko og en elefant går hver for sig over den samme mark. De tæller deres skridt. Læg den, der tæller til flest, først."@da ;

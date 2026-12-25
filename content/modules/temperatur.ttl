@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
 # - Aflæsning: søjlen på hver figur er tegnet ud fra facit, så figur og svar ikke kan være uenige.
@@ -7,8 +8,7 @@
 # - Sortering: et fakta. Kilden står på hvert kort som f:source.
 # Det absolutte nulpunkt er minus 273,15 grader. Vands frysepunkt og kogepunkt gælder ved almindeligt lufttryk.
 #
-# Rekorder: Vostok minus 89,2 og Death Valley 56,7, som nogle forskere tvivler på (https://en.wikipedia.org/wiki/List_of_weather_records). Danmark minus 31,2 i Hørsted 8. januar 1982 (https://en.wikipedia.org/wiki/1982_in_Denmark) og 37,0 den 27. juni 2026 (https://via.ritzau.dk/pressemeddelelse/15017689/varme-og-uvejr-ny-dansk-varmerekord-sat-i-bade-odum-og-beldringe).
-# Solen: https://lex.dk/Solen
+# Rekorder: Vostok minus 89,2 og Death Valley 56,7, som nogle forskere tvivler på. Danmark minus 31,2 i Hørsted 8. januar 1982 og 37,0 den 27. juni 2026.
 
 f:modul-temperatur a f:Module ;
   f:teaches f:temperatur ;
@@ -27,11 +27,19 @@ f:modul-temperatur a f:Module ;
     [ f:figure "thermometer-things" ;
       f:text "En fryser er cirka minus 18 grader. Et køleskab er cirka 5 grader. Din krop er cirka 37."@da ]
     [ f:figure "thermo-records" ;
-      f:text "I Antarktis har man målt {b:minus 89 grader}. I en ørken i Amerika har man målt {a:57}. Danmark har haft {b:minus 31} i Thy i 1982 og {a:37} i 2026. Den slags rekorder kan blive slået."@da ]
+      f:text "I Antarktis har man målt {b:minus 89 grader}. I en ørken i Amerika har man målt {a:57}. Danmark har haft {b:minus 31} i Thy i 1982 og {a:37} i 2026. Den slags rekorder kan blive slået."@da ;
+      f:sources (
+        [ f:claim "De koldeste og varmeste målinger på Jorden er minus 89,2 grader i Antarktis og 56,7 i Death Valley."@da ; f:title "List of weather records" ; f:url <https://en.wikipedia.org/wiki/List_of_weather_records> ]
+        [ f:claim "Det var minus 31,2 grader i Hørsted i Thy i 1982."@da ; f:title "1982 in Denmark" ; f:url <https://en.wikipedia.org/wiki/1982_in_Denmark> ]
+        [ f:claim "Den danske varmerekord er 37,0 grader fra 2026."@da ; f:title "Varme og uvejr: Ny dansk varmerekord sat i både Ødum og Beldringe" ; f:url <https://via.ritzau.dk/pressemeddelelse/15017689/varme-og-uvejr-ny-dansk-varmerekord-sat-i-bade-odum-og-beldringe> ]
+      ) ]
     [ f:figure "thermo-inside" ;
       f:text "Hvad er temperatur egentlig? Alt er bygget af bittesmå dele, der bevæger sig. I noget {b:koldt} går det langsomt. I noget {a:varmt} går det hurtigt. Termometeret viser, hvor hurtigt."@da ]
     [ f:figure "thermometer-coldest" ;
-      f:text "Der er en bund. Intet kan blive koldere end cirka {b:minus 273 grader}. Det kaldes det absolutte nulpunkt."@da ]
+      f:text "Der er en bund. Intet kan blive koldere end cirka {b:minus 273 grader}. Det kaldes det absolutte nulpunkt."@da ;
+      f:sources (
+        [ f:claim "Det absolutte nulpunkt er minus 273,15 grader."@da ; f:title "Det absolutte nulpunkt" ; f:url <https://lex.dk/det_absolutte_nulpunkt> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "thermo-inside" ;
       f:text "Derfor er der en bund. Ved det absolutte nulpunkt er delene så stille, som de overhovedet kan blive. Der er ikke mere varme at tage væk. Ingen har nogensinde nået helt derned."@da ]
     [ f:figure "thermo-hot" ;

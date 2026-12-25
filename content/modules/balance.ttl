@@ -1,17 +1,21 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver Skubbe og trække, Større og mindre og dermed Tælle. Det kræver ikke plus og minus.
 # Derfor kan alle talopgaver løses ved at tælle på figuren eller sammenligne to tal.
 #
 # Kontrol af facit: et særskilt script læser tal, pladser og hældning på tegningerne og regner facit ud med
-# vægtstangsprincippet (https://lex.dk/vægtstangsprincippet). Vippens egen vægt er lige stor på begge sider.
+# vægtstangsprincippet. Vippens egen vægt er lige stor på begge sider.
 # Her bliver længere ude kun sammenlignet for klodser, der er lige tunge. Reglen med gange kommer i Vægtstangsreglen.
 #
-# Tyngdepunkt: https://lex.dk/tyngdepunkt. En ting vælter, når tyngdepunktet ikke længere er over det, den står på.
+# En ting vælter, når tyngdepunktet ikke længere er over det, den står på.
 
 f:modul-balance a f:Module ;
   f:teaches f:balance ;
   f:question "Hvordan får man en vippe til at stå helt lige?"@da ;
+  f:sources (
+    [ f:claim "En vippe er i ligevægt, når kraft gange afstand er ens på begge sider."@da ; f:title "Vægtstangsprincippet" ; f:url <https://lex.dk/vægtstangsprincippet> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
   f:steps (
     [ f:figure "balance-tips" ;
       f:text "Klodserne er lige tunge. Her ligger {a:5 klodser} på den ene side og {b:3 klodser} på den anden. Siden med flest går ned."@da ]

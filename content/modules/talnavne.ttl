@@ -1,13 +1,10 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Danske navne på store tal: https://lex.dk/store_tal og https://en.wikipedia.org/wiki/Long_and_short_scales
-# Verdens befolkning, lidt over 8 milliarder: https://www.worldometers.info/world-population/
 # Kontrol af facit: navnene er slået op som potenser af ti og regnet efter med et særskilt script.
 # Sekunder: 1.000.000 : 86.400 = 11,6 dage. 1.000.000.000 sekunder = 31,7 år med 365,25 dage.
 #
-# Lang og kort skala: https://en.wikipedia.org/wiki/Long_and_short_scales
 # Sandkorn: cirka 7,5 · 10^18 er et skøn, der bliver gentaget mange steder, uden at kilden er helt klar. Andre skøn er højere. Derfor siger teksten, at det kan være meget forkert
-# Myrer: cirka 20 · 10^15 (Schultheiss m.fl. 2022), https://www.pnas.org/doi/10.1073/pnas.2201550119
 
 f:modul-talnavne a f:Module ;
   f:teaches f:talnavne ;
@@ -18,7 +15,10 @@ f:modul-talnavne a f:Module ;
     [ f:figure "names-steps" ;
       f:text "Hvert trin op er 1000 gange så stort. Derfor kommer der 3 nuller til hver gang. Tusind har 3, en million har 6, en milliard har 9, og en billion har 12."@da ]
     [ f:figure "names-pattern" ;
-      f:text "Navnene skifter mellem {a:to slags}. Først en, der ender på -ion, og så {b:en, der ender på -iard}. Million, milliard. Billion, billiard. Trillion, trilliard."@da ]
+      f:text "Navnene skifter mellem {a:to slags}. Først en, der ender på -ion, og så {b:en, der ender på -iard}. Million, milliard. Billion, billiard. Trillion, trilliard."@da ;
+      f:sources (
+        [ f:claim "Danske navne på store tal ender skiftevis på -ion og -iard."@da ; f:title "Store tal" ; f:url <https://lex.dk/store_tal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "names-prefix" ;
       f:text "Bi betyder to, og tri betyder tre. {a:En billion} har 2 gange 6 nuller, og {b:en trillion} har 3 gange 6 nuller."@da ]
     [ f:figure "names-prefix" ;
@@ -26,7 +26,10 @@ f:modul-talnavne a f:Module ;
     [ f:figure "names-english" ;
       f:text "Pas på med engelsk. {a:En milliard} hedder {b:one billion} på engelsk. Så når du hører billion i en engelsk film, er det en milliard."@da ]
     [ f:figure "names-two-scales" ;
-      f:text "Hvorfor er de uenige? Franskmænd fandt på to måder at tælle på. {a:Den ene} går 6 nuller op for hver ny forstavelse, og {b:den anden} går 3. Danmark tog den ene, og USA tog den anden. England skiftede til den korte i 1974."@da ]
+      f:text "Hvorfor er de uenige? Franskmænd fandt på to måder at tælle på. {a:Den ene} går 6 nuller op for hver ny forstavelse, og {b:den anden} går 3. Danmark tog den ene, og USA tog den anden. England skiftede til den korte i 1974."@da ;
+      f:sources (
+        [ f:claim "Der findes en lang og en kort måde at navngive store tal på, og England skiftede i 1974."@da ; f:title "Long and short scales" ; f:url <https://en.wikipedia.org/wiki/Long_and_short_scales> ]
+      ) ]
     [ f:figure "names-sand" ;
       f:text "Hvor stort er en trillion? Nogle forskere har prøvet at regne ud, hvor mange {a:sandkorn} der er på alle strande på Jorden. De fik omkring 7 trillioner. Ingen har talt dem. Det er et skøn, og det kan være meget forkert."@da ]
     [ f:figure "names-steps" ;
@@ -91,7 +94,10 @@ f:talnavne-verden a f:NumberTask ; f:exercises f:talnavne ;
   f:prompt "Der er lidt over 8 milliarder mennesker i verden. Hvor mange millioner er 8 milliarder?"@da ;
   f:answer 8000 ;
   f:hint "Én milliard er 1000 millioner."@da ;
-  f:because "8 gange 1000 er 8000. Det er 8000 millioner."@da .
+  f:because "8 gange 1000 er 8000. Det er 8000 millioner."@da ;
+  f:sources (
+    [ f:claim "Der er lidt over 8 milliarder mennesker på Jorden."@da ; f:title "World Population Clock" ; f:url <https://www.worldometers.info/world-population/> ]
+  ) .
 
 f:talnavne-orden-blandet a f:OrderTask ; f:exercises f:talnavne ;
   f:prompt "Læg tallene i rækkefølge. Det største skal ligge først."@da ;

@@ -1,18 +1,20 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Kilder:
-# Røg er den hyppigste dødsårsag ved brand: https://en.wikipedia.org/wiki/Smoke_inhalation
-# Vand fylder cirka 1700 gange mere som damp: https://van.physics.illinois.edu/ask/listing/31550
-# Vand slukker mest ved at køle: https://community.fireengineering.com/profiles/blog/show?id=1219672%3ABlogPost%3A624426
-# Flaske med 6 liter ved 300 bar, 1800 liter luft: https://www.holmatro.com/de/rettung/luftflasche-300-bar/
-# Drejestige på 30 meter, styret hydraulisk, og tank på 1200 til 2400 liter: https://lex.dk/brandkøretøjer
 # Regnet: 6 gange 300 er 1800. 1800 delt med 40 er 45.
-# Stål mister cirka halvdelen af styrken ved 600 grader: https://en.wikipedia.org/wiki/Structural_fire_engineering
-# Røg fra skumplast er giftig: https://en.wikipedia.org/wiki/Smoke_inhalation
 
 f:droem-brandmand a f:Dream ; f:label "Brandmand"@da ; f:order 2 ; f:figure "dream-fire" ;
   f:question "Hvorfor kravler brandfolk på gulvet i et brændende hus?"@da ;
   f:text "Brandfolk går ind, når alle andre går ud. De slukker ild, redder mennesker og dyr, klipper biler op og stopper farlige stoffer. Det er farligt, og derfor gætter de ikke. De ved, hvad ilden gør om lidt. Varm røg stiger op, så luften er bedst og køligst nede ved gulvet. Det er derfor, de kravler."@da ;
+  f:sources (
+    [ f:claim "Røg er den hyppigste dødsårsag ved brand."@da ; f:title "Smoke inhalation" ; f:url <https://en.wikipedia.org/wiki/Smoke_inhalation> ]
+    [ f:claim "Vand fylder cirka 1700 gange mere som damp."@da ; f:title "Ask the Van" ; f:url <https://van.physics.illinois.edu/ask/listing/31550> ]
+    [ f:claim "Vand slukker mest ved at køle."@da ; f:title "Fire Engineering" ; f:url <https://community.fireengineering.com/profiles/blog/show?id=1219672%3ABlogPost%3A624426> ]
+    [ f:claim "En flaske med 6 liter ved 300 bar rummer 1800 liter luft."@da ; f:title "Luftflasche 300 bar" ; f:url <https://www.holmatro.com/de/rettung/luftflasche-300-bar/> ]
+    [ f:claim "En drejestige når 30 meter op, og en brandbil har vand med i en tank."@da ; f:title "Brandkøretøjer" ; f:url <https://lex.dk/brandk%C3%B8ret%C3%B8jer> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Stål mister cirka halvdelen af styrken ved 600 grader."@da ; f:title "Structural fire engineering" ; f:url <https://en.wikipedia.org/wiki/Structural_fire_engineering> ]
+    [ f:claim "Røg fra skumplast er giftig."@da ; f:title "Smoke inhalation" ; f:url <https://en.wikipedia.org/wiki/Smoke_inhalation> ]
+  ) ;
   f:parts (
     [ f:label "Ilden"@da ; f:uses (
       [ f:concept f:ild ; f:text "Ild skal bruge tre ting: noget at brænde, luft og varme. Tager man én af dem væk, går den ud. Brandfolk vælger hver gang, hvilken af de tre der er lettest at fjerne."@da ]

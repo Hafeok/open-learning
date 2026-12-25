@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver ingenting. Derfor er der ingen grader og ingen tal. De kommer i Måle temperatur.
 #
@@ -6,13 +7,12 @@
 # - Hver opgave er kontrolleret mod en særskilt tabel over cirkatemperaturer: is og sne 0 grader eller koldere,
 #   køleskab 5, vand fra den kolde hane 10, stue 20, hud cirka 33, badevand 38, varm te 60, sauna 80-100,
 #   kogende vand 100, bageovn 200, bål over 600.
-# - Træ føles varmere end metal, selv om begge har stået i samme rum: https://lex.dk/varme
-# - De tre skåle er et kendt forsøg (John Locke 1690): https://fi.edu/node/3214
-# - Pattedyr og fugle holder selv varmen (https://lex.dk/homotermi). De fleste fisk og krebsdyr har næsten samme
-#   temperatur som vandet (https://lex.dk/poikiloterm). Tun og sværdfisk er undtagelser og er ikke med.
+# - Træ føles varmere end metal, selv om begge har stået i samme rum.
+# - De tre skåle er et kendt forsøg (John Locke 1690).
+# - Pattedyr og fugle holder selv varmen. De fleste fisk og krebsdyr har næsten samme
+#   temperatur som vandet. Tun og sværdfisk er undtagelser og er ikke med.
 #
-# Varme går af sig selv fra varmt til koldt: https://lex.dk/varme
-# Chili og mynte virker på de samme følere som varme og kulde (Nobelprisen i medicin 2021): https://www.nobelprize.org/prizes/medicine/2021/press-release/
+# Chili og mynte virker på de samme følere som varme og kulde.
 
 f:modul-varm-og-kold a f:Module ;
   f:teaches f:varm-og-kold ;
@@ -29,15 +29,28 @@ f:modul-varm-og-kold a f:Module ;
     [ f:figure "three-bowls" ;
       f:text "Prøv det her. Hold den ene hånd i {b:koldt vand} og den anden i {a:varmt vand}, mens en voksen langsomt tæller til tres. Vandet må ikke brænde. Put så begge hænder i det lunkne vand."@da ]
     [ f:figure "three-bowls" ;
-      f:text "Det lunkne vand føles varmt for den hånd, der var kold, og koldt for den hånd, der var varm. Det er det samme vand! Så ja, din hånd kan tage fejl."@da ]
+      f:text "Det lunkne vand føles varmt for den hånd, der var kold, og koldt for den hånd, der var varm. Det er det samme vand! Så ja, din hånd kan tage fejl."@da ;
+      f:sources (
+        [ f:claim "Lunkent vand føles både varmt og koldt, når hænderne kommer fra koldt og varmt vand."@da ; f:title "The Franklin Institute" ; f:url <https://fi.edu/node/3214> ]
+      ) ]
     [ f:figure "spoon-and-wood" ;
-      f:text "En ske af {b:metal} og en klods af {a:træ} har ligget i den samme stue. De er lige varme. Men metal tager hurtigt varmen fra din hånd, så metallet føles koldest."@da ]
+      f:text "En ske af {b:metal} og en klods af {a:træ} har ligget i den samme stue. De er lige varme. Men metal tager hurtigt varmen fra din hånd, så metallet føles koldest."@da ;
+      f:sources (
+        [ f:claim "Træ føles varmere end metal, selv om de har stået i samme rum."@da ; f:title "Varme" ; f:url <https://lex.dk/varme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "warm-inside" ;
-      f:text "Nogle dyr {a:laver selv varme}. En hval er varm indeni, også i iskoldt vand. En torsk er næsten lige så kold som {b:vandet}."@da ]
+      f:text "Nogle dyr {a:laver selv varme}. En hval er varm indeni, også i iskoldt vand. En torsk er næsten lige så kold som {b:vandet}."@da ;
+      f:sources (
+        [ f:claim "Pattedyr og fugle holder selv varmen, og fisk gør som regel ikke."@da ; f:title "Homotermi" ; f:url <https://lex.dk/homotermi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "hand-feels" ;
       f:text "Hvordan mærker huden det? Der sidder bittesmå følere i den. Nogle melder {a:varmere}, og andre melder {b:koldere}. De melder mest, når noget ændrer sig. Derfor føles badevandet kun rigtig varmt i begyndelsen."@da ]
     [ f:figure "heat-chili" ;
-      f:text "Din tunge kan også blive snydt. {a:Chili} føles brændende, og {b:mynte} føles kold. Men de er lige så varme som stuen. De har stoffer i sig, der tænder de samme følere, som varme og kulde gør."@da ]
+      f:text "Din tunge kan også blive snydt. {a:Chili} føles brændende, og {b:mynte} føles kold. Men de er lige så varme som stuen. De har stoffer i sig, der tænder de samme følere, som varme og kulde gør."@da ;
+      f:sources (
+        [ f:claim "Mentol fra mynte virker på de følere i huden, der mærker kulde."@da ; f:title "Mentol" ; f:url <https://lex.dk/mentol> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Chili tænder den føler, der mærker varme."@da ; f:title "The Nobel Prize in Physiology or Medicine 2021" ; f:url <https://www.nobelprize.org/prizes/medicine/2021/press-release/> ]
+      ) ]
     [ f:figure "hat-keeps-warm" ;
       f:text "Din krop laver også selv varme. En hue laver ingen varme. Den holder på {a:varmen fra kroppen}, så den ikke slipper væk."@da ]
     [ f:figure "heat-rub" ;

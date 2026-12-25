@@ -1,15 +1,20 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: hver opgave er skrevet om til et regnestykke og prøvet med alle hele tal fra 0 til 1000. Præcis ét tal passer.
 # Teksterne siger regnestykket med ord, så de også virker læst højt. Figuren viser det med tegn.
 # Reglen, kraft gange afstand til omdrejningspunktet, er vægtstangsprincippet. Vippens egen vægt er lige stor på begge sider og går ud.
 # I stenen og bismeren står støtten ikke midt på. Derfor siger opgaven, at stangens egen vægt ikke regnes med.
 #
-# De nye opgaver er regnet efter i et script med kraft gange afstand. At to klodser kan flyttes lige langt hver sin vej, er Arkimedes egen begrundelse for reglen (https://lex.dk/vægtstangsprincippet).
+# De nye opgaver er regnet efter i et script med kraft gange afstand. At to klodser kan flyttes lige langt hver sin vej, er Arkimedes egen begrundelse for reglen.
 
 f:modul-vaegtstangsreglen a f:Module ;
   f:teaches f:vaegtstangsreglen ;
   f:question "Hvordan kan et barn løfte en voksen på en vippe?"@da ;
+  f:sources (
+    [ f:claim "Der er ligevægt, når kraft gange afstand er ens på begge sider."@da ; f:title "Vægtstangsprincippet" ; f:url <https://lex.dk/vægtstangsprincippet> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Arkimedes gav et bevis for vægtstangsreglen."@da ; f:title "Archimedes" ; f:url <https://lex.dk/Archimedes> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
   f:steps (
     [ f:figure "seesaw-equal" ;
       f:text "Her er en vippe med pladser fra 1 til 6 på hver side. Der ligger {a:1 klods} på plads 3 og {b:1 klods} på plads 3. Vippen er i balance."@da ]
