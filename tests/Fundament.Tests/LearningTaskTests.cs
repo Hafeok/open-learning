@@ -279,7 +279,7 @@ public class LearningTaskTests
     /// <summary>The child can go back to an answer, so every form must be able to lay out what the log keeps.</summary>
     [Fact]
     public void Every_answer_in_the_content_can_be_shown_again() =>
-        Assert.All(ContentFiles.Package.Modules.SelectMany(m => m.Tasks), task =>
+        Assert.All(ContentFiles.Package.Modules.SelectMany(m => m.Tasks).Where(t => t is not TryTask), task => // A TryTask is only finished, so no answer is kept.
         {
             string answer = task switch
             {
@@ -296,7 +296,7 @@ public class LearningTaskTests
                 FillSentencesTask t => t.Format(t.Sentences.Select(s => s.Word)),
                 EvidenceTask t => t.Format(t.Evidence),
                 SentenceTask t => t.Format(t.Chosen),
-                TryTask => "", // The child only says when it is finished.
+                TryTask => "", // It has no answer. The log only keeps that the child is done.
                 _ => throw new InvalidOperationException($"No answer for {task.GetType().Name}"),
             };
             Assert.True(task.CanShow(answer), $"{task.Id}: {answer}");
