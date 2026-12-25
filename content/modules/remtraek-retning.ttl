@@ -1,0 +1,275 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: omgange og tænder er talt i et script, tand for tand. Retningerne følger af, at tænder, der rører hinanden, bevæger sig samme vej.
+# Et lille ekstra trin: remme med og uden kryds. De hører til retning, og de gav emnet dets navn.
+# Regnet: 480 promille er 48 meter op for hver 100 meter hen.
+# Modulet bruger kun at tælle og lægge sammen, for gange og dele er ikke i fundamentet.
+
+f:modul-remtraek-retning a f:Module ;
+  f:teaches f:remtraek-retning ;
+  f:question "Hvordan får man en motor, der ligger ned, til at dreje noget, der står op?"@da ;
+  f:steps (
+    [ f:figure "dir-motor" ;
+      f:text "Forestil dig en lille helikopter. {b:Motoren} ligger ned. Men {a:rotoren} oven på skal dreje om en stang, der står op. Du kan ikke bare forlænge akslen. Du skal have bevægelsen rundt om et hjørne. Hvordan?"@da ]
+    [ f:figure "dir-axles" ;
+      f:text "Se først på akslerne. De kan være parallelle. De kan mødes i et punkt. Eller de kan gå forbi hinanden, som en bro og vejen under den. Hver måde har sin slags tandhjul. Ligger de på samme linje, kan man bare sætte dem sammen."@da ;
+      f:sources (
+        [ f:claim "Tandhjul deles op efter, om akslerne er parallelle, skærer hinanden eller ikke skærer hinanden."@da ; f:title "Tandhjul, Lex" ; f:url <https://lex.dk/tandhjul> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dir-flat-corner" ;
+      f:text "Kan man ikke bare sætte to almindelige tandhjul i et hjørne? Tænderne på et fladt hjul er lige hele vejen. I hjørnet rører {a:det ene} kun {b:det andet} i et lille punkt. Hele kraften skal gennem det lille punkt. Det kan tænderne ikke holde til ret længe."@da ]
+    [ f:figure "dir-cones" ;
+      f:text "Løsningen er kegler. Læg {a:én kegle} op ad {b:en anden}, så spidserne mødes. Nu rører de hinanden langs en hel linje. Tæt på spidsen er begge smalle, og langt fra spidsen er begge brede. Så passer farten sammen hele vejen, og intet glider."@da ;
+      f:sources (
+        [ f:claim "Kegletandhjul er formet som en del af en kegle og bruges, hvor akslerne mødes."@da ; f:title "Bevel gear, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Bevel_gear> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dir-mitre" ;
+      f:text "Skær spidsen af keglerne, og giv dem tænder. Så har du kegletandhjul. Er de lige store, drejer {a:den ene} præcis lige så hurtigt som {b:den anden}. Kun retningen er ny."@da ;
+      f:sources (
+        [ f:claim "Kegletandhjul overfører kraft mellem aksler, der skærer hinanden, oftest i en ret vinkel."@da ; f:title "Tandhjul, Lex" ; f:url <https://lex.dk/tandhjul> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dir-bevel-sizes" ;
+      f:text "De behøver ikke være lige store. Tænderne følges stadig ad, én for én. {b:Det lille} har 10 tænder, og {a:det store} har 20. Når det lille har drejet 2 omgange, har det store drejet 1. Så får du både en ny retning og en ny fart på én gang."@da ]
+    [ f:figure "dir-angles" ;
+      f:text "Skal hjørnet være helt ret? Nej. Er keglerne spidsere eller fladere, passer {a:det ene hjul} med {b:det andet} i en anden vinkel. Bare spidserne af de to kegler stadig ligger i samme punkt."@da ;
+      f:sources (
+        [ f:claim "Kegletandhjul står oftest i 90 grader, men kan laves til andre vinkler."@da ; f:title "Bevel gear, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Bevel_gear> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dir-follow" ;
+      f:text "Hvilken vej drejer det? Kig dér, hvor de to hjul rører hinanden. Dér skal tænderne samme vej, for ellers ville de knække. Går {a:den ene tand} væk fra dig, går {b:den anden} også væk fra dig. Så kan du følge bevægelsen gennem hele maskinen."@da ]
+    [ f:figure "dir-three" ;
+      f:text "Sæt nu et hjul på hver side af det nederste. De rører det på hver sin side. Når dets højre side går væk fra dig, kommer dets venstre side mod dig. Så drejer {a:det ene hjul} og {b:det andet} hver sin vej. Husk det, for det er halvdelen af hemmeligheden i et differentiale."@da ]
+    [ f:figure "dir-mixer" ;
+      f:text "Det bruger man i en håndpisker. Et stort hjul står op. Det driver {a:et lille hjul} på den ene side og {b:et lille hjul} på den anden. Så drejer de to piskeris hver sin vej. Dér, hvor de mødes, går trådene samme vej og trækker dejen ind mellem sig."@da ;
+      f:sources (
+        [ f:claim "En håndmikser har et sæt piskeris, som tandhjul drejer."@da ; f:title "Mixer (appliance), Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Mixer_(appliance)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dir-helical" ;
+      f:text "Hvorfor er tænderne tit skrå? En {a:lige tand} rammer med hele sin længde på én gang. Det giver et lille slag for hver tand. En {b:skrå tand} griber fat lidt efter lidt, og flere tænder deler arbejdet. Så kører det mere stille."@da ;
+      f:sources (
+        [ f:claim "Skrå tænder giver en roligere og mere støjfri gang, fordi flere tænder er i indgreb på samme tid."@da ; f:title "Tandhjul, Lex" ; f:url <https://lex.dk/tandhjul> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dir-worm" ;
+      f:text "Nu til aksler, der går forbi hinanden. {b:En snekke} er en skrue, der griber i {a:et tandhjul}. Drej snekken 1 omgang, og hjulet flytter sig 1 tand. Med 20 tænder skal snekken altså dreje 20 omgange, før hjulet har drejet 1."@da ;
+      f:sources (
+        [ f:claim "En snekke med ét gevind flytter hjulet 1 tand for hver omgang."@da ; f:title "Snekkegear, Lex" ; f:url <https://lex.dk/snekkegear> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dir-worm-slide" ;
+      f:text "Hvordan kan noget, der bare drejer rundt, skubbe til siden? Hold øje med {a:prikken}. Den viser det sted på gevindet, der vender mod dig. {b:Gevindet} går rundt om snekken som en vindeltrappe. Når den drejer, ser trappen ud til at vandre. Hjulets tand sidder på trappen og bliver båret med."@da ]
+    [ f:figure "dir-worm-two" ;
+      f:text "Man kan sno to gevind om den samme snekke. Hvert af dem når dobbelt så langt frem på én omgang, så de ligger mere skråt. Hjulet flytter sig 2 tænder for hver omgang. Ordet snekke kommer af det tyske ord for snegl. Gevindet snor sig jo som et sneglehus."@da ;
+      f:sources (
+        [ f:claim "En dobbeltløbet snekke flytter hjulet to tænder. Ordet kommer af det tyske ord for snegl."@da ; f:title "Snekkegear, Lex" ; f:url <https://lex.dk/snekkegear> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dir-worm-lock" ;
+      f:text "Hvorfor kan hjulet tit ikke drive snekken? {a:Tanden} skubber mod {b:gevindet}, og det skub går næsten lige langs med snekken. Kun en lille smule går på tværs, og kun det kan dreje. Gnidningen er større end den smule. Så sidder det fast."@da ;
+      f:sources (
+        [ f:claim "Snekken kan ofte ikke drives baglæns på grund af gnidningen, især med ét gevind."@da ; f:title "Worm drive, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Worm_drive> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dir-worm-slide" ;
+      f:text "Men gnidningen er der jo også, når snekken driver hjulet. Hvorfor går det så? Nu skubber du på tværs, og dér bliver hele dit skub brugt til at dreje. {b:Gevindet} er som en lang, flad kile. Den presser {a:tanden} til side med et stort skub, så gnidningen taber."@da ]
+    [ f:figure "dir-worm-steep" ;
+      f:text "Stil snekken op som et tårn, så gevindet er en vej op. Er vejen {a:stejl}, går mere af skubbet på tværs. Så kan hjulet godt drive snekken. Man gør den stejl ved at sno flere gevind på. Den, der bygger, skal regne efter, for rystelser kan også få en snekke til at løbe."@da ;
+      f:sources (
+        [ f:claim "Rystelser kan få en selvlåsende skrue til at løbe."@da ; f:title "Leadscrew, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Leadscrew> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Med en stejl snekke, typisk 45 grader, kan hjulet drive den."@da ; f:title "Snekkegear, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Snekkegear> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dir-worm-lock" ;
+      f:text "Snekken har en pris. {a:Tanden} glider hele tiden hen ad {b:gevindet}, og gnidning giver varme. Derfor får den olie. Hjulet laves tit af bronze, som glider let mod stål. Flade tandhjul glider mindre mod hinanden, så de bliver ikke så varme."@da ;
+      f:sources (
+        [ f:claim "Hjulet laves af bronze med lav gnidning, og snekken er af stål."@da ; f:title "Snekkegear, Lex" ; f:url <https://lex.dk/snekkegear> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dir-rack-big" ;
+      f:text "Tænk på {a:et tandhjul}, der bliver større og større. Et lille stykke af kanten bliver fladere og fladere. Til sidst er det helt lige. Så en tandstang er et tandhjul, der er uendelig stort!"@da ;
+      f:sources (
+        [ f:claim "En tandstang er en stang med tænder, der passer til et tandhjul."@da ; f:title "Tandstang, Lex" ; f:url <https://lex.dk/tandstang> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dir-rack" ;
+      f:text "{a:Hjulet} har 10 tænder. Hver gang det drejer 1 omgang, flytter {b:stangen} sig 10 tænder. Det virker også omvendt: Skub til stangen, så drejer hjulet. Men stangen har en ende. Derfor skal hjulet vende, før den når derud."@da ;
+      f:sources (
+        [ f:claim "Et drejende tandhjul flytter stangen, og en stang, der flyttes, drejer hjulet."@da ; f:title "Rack and pinion, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Rack_and_pinion> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dir-steering" ;
+      f:text "Når du drejer på rattet i en bil, drejer {a:et lille tandhjul}. Det skubber {b:tandstangen} til siden, og den drejer forhjulene. Nogle biler har en snekke i stedet for."@da ;
+      f:sources (
+        [ f:claim "Styretøjet laver rattets drejning om til en bevægelse frem og tilbage med et snekkegear eller en tandstang."@da ; f:title "Styretøj, Lex" ; f:url <https://lex.dk/styret%C3%B8j> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dir-railway" ;
+      f:text "Hjul og skinner er glat stål, og de griber ikke godt fat. På en stejl bane glider hjulene. Så lægger man {b:en tandstang} mellem skinnerne og sætter {a:et tandhjul} under toget."@da ;
+      f:sources (
+        [ f:claim "Tandhjulsbaner har en tandstang mellem skinnerne og tandhjul under toget."@da ; f:title "Tandhjulsbane, Lex" ; f:url <https://lex.dk/tandhjulsbane> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dir-locher" ;
+      f:text "Den stejleste af den slags baner går op ad bjerget Pilatus i Schweiz. Det stejleste sted går det 48 meter op, for hver 100 meter det går hen. Dér kunne et tandhjul oven på stangen hoppe af. Derfor ligger {a:to tandhjul} ned og griber fat i {b:stangen} fra hver sin side."@da ;
+      f:sources (
+        [ f:claim "Pilatusbanen er verdens stejleste tandhjulsbane med op til 48 procent og 35 procent i gennemsnit."@da ; f:title "Rack railway, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Rack_railway> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Pilatusbanen har stigninger på op til 480 promille."@da ; f:title "Tandhjulsbane, Lex" ; f:url <https://lex.dk/tandhjulsbane> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dir-screw" ;
+      f:text "{b:En skrue} laver også rundt om til lige. For hver omgang flytter {a:møtrikken} sig kun ét gevind. Det er langsomt, men skubbet bliver meget stort. En donkraft til en bil kan være lavet sådan. Du kan løfte bilen med hånden, og skruen holder selv."@da ;
+      f:sources (
+        [ f:claim "En skrue kan lave drejning om til en lige bevægelse og bruges i donkrafte."@da ; f:title "Leadscrew, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Leadscrew> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dir-screw" ;
+      f:text "Hvorfor bliver skubbet så stort? Din hånd går en lang vej rundt. {a:Møtrikken} går kun et lille stykke op. Du bytter altså en lang, let vej for en kort, tung vej. Gnidningen tager en del af skubbet, men der er stadig meget tilbage."@da ;
+      f:sources (
+        [ f:claim "Jo kortere der er mellem gevindene, jo større bliver kraften."@da ; f:title "Screw (simple machine), Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Screw_(simple_machine)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dir-belt" ;
+      f:text "Med en rem kan du også vælge retning. Er remmen åben, drejer {a:begge hjul} samme vej. Er den krydset, vender {b:det andet hjul} om. Se på remmen: I krydset bytter oversiden og undersiden plads."@da ]
+    [ f:figure "dir-hypoid" ;
+      f:text "I mange biler går den lange aksel ikke ind i midten af det store tandhjul. Den er sat {a:lavere}, så {b:den} går forbi uden at mødes med den anden aksel. Så kan gulvet i bilen være lavere. Tænderne er bøjede og glider lidt, som i en snekke."@da ;
+      f:sources (
+        [ f:claim "Hypoide tandhjul har aksler, der ikke mødes, og de gør, at akslen i en bil kan ligge lavere."@da ; f:title "Hypoid gear, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Hypoid_gear> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dir-table" ;
+      f:text "Nu kan du vælge. Er akslerne parallelle, så brug flade tandhjul. Mødes de, så brug kegler. Går de forbi, og skal det gå langsomt og holde fast, så brug en snekke. Skal rundt blive til lige, så brug en tandstang."@da ]
+    [ f:figure "dir-chain" ;
+      f:text "Sæt dem sammen, og du kan bygge det meste. Her åbner en motor en port. {b:Snekken} gør motoren langsom og holder porten fast. {a:To hjul} sidder på den samme aksel, det ene bag det andet. Her er de trukket fra hinanden, så du kan se dem. Det sidste skubber {b:tandstangen} og porten til side."@da ]
+    [ f:figure "dir-motor" ;
+      f:text "Tilbage til {b:motoren} og {a:rotoren}. Akslerne mødes i et hjørne, så to kegletandhjul løser det. En snekke ville også vende retningen, men så gik rotoren alt for langsomt. Der er tit flere svar, og så vælger man efter, hvad der betyder mest."@da ]
+  ) ;
+  f:tasks (
+    f:remtraek-retning-aksler
+    f:remtraek-retning-snekke-24
+    f:remtraek-retning-snekke-to
+    f:remtraek-retning-tandstang
+    f:remtraek-retning-kegler
+    f:remtraek-retning-baglaens
+    f:remtraek-retning-vaelg
+    f:remtraek-retning-remme
+    f:remtraek-retning-port
+    f:remtraek-retning-pilatus
+    f:remtraek-retning-kaede
+    f:remtraek-retning-stoerre
+    f:remtraek-retning-maskinen
+  ) .
+
+f:remtraek-retning-aksler a f:SortTask ; f:exercises f:remtraek-retning ;
+  f:prompt "Se på akslerne. Hvor hører hvert par til?"@da ;
+  f:groups (
+    [ f:label "Parallelle"@da ; f:cards ( f:remtraek-retning-aksler-flade f:remtraek-retning-aksler-ring ) ]
+    [ f:label "Mødes"@da ; f:cards ( f:remtraek-retning-aksler-kegler f:remtraek-retning-aksler-pisker ) ]
+    [ f:label "Går forbi"@da ; f:cards ( f:remtraek-retning-aksler-snekke f:remtraek-retning-aksler-bil ) ]
+  ) ;
+  f:hint "Gør akslerne længere i tankerne. Hvad sker der så?"@da ;
+  f:because "Akslerne bestemmer, hvilke tandhjul der kan bruges. Derfor ser man altid på dem først."@da .
+
+f:remtraek-retning-snekke-24 a f:NumberTask ; f:exercises f:remtraek-retning ;
+  f:figure "dir-worm-task" ;
+  f:prompt "Snekken har ét gevind. Hvor mange omgange skal den dreje, for at hjulet kommer 1 gang rundt?"@da ;
+  f:answer 24 ;
+  f:hint "Hvor mange tænder flytter hjulet sig, når snekken drejer 1 omgang?"@da ;
+  f:because "Hver omgang flytter hjulet 1 tand. Der er 24 tænder, så det tager 24 omgange."@da .
+
+f:remtraek-retning-snekke-to a f:NumberTask ; f:exercises f:remtraek-retning ;
+  f:figure "dir-worm2-task" ;
+  f:prompt "Nu har snekken to gevind. Hvor mange omgange skal den dreje, for at hjulet kommer 1 gang rundt?"@da ;
+  f:answer 12 ;
+  f:hint "Tæl til 24, og tag 2 tænder ad gangen."@da ;
+  f:because "2 tænder for hver omgang giver 24 tænder efter 12 omgange. Hjulet går dobbelt så hurtigt som med ét gevind."@da .
+
+f:remtraek-retning-tandstang a f:NumberTask ; f:exercises f:remtraek-retning ;
+  f:prompt "Et tandhjul med 12 tænder drejer 3 omgange på en tandstang. Hvor mange tænder flytter stangen sig?"@da ;
+  f:answer 36 ;
+  f:hint "Hvor langt flytter den sig på 1 omgang?"@da ;
+  f:because "12 plus 12 plus 12 er 36. Tænderne på hjulet og på stangen følges ad, én for én."@da .
+
+f:remtraek-retning-kegler a f:NumberTask ; f:exercises f:remtraek-retning ;
+  f:figure "dir-bevel-sizes" ;
+  f:prompt "Det store hjul drejer 3 omgange. Hvor mange omgange drejer det lille?"@da ;
+  f:answer 6 ;
+  f:hint "Hvor mange tænder flytter det store hjul på 3 omgange?"@da ;
+  f:because "20 plus 20 plus 20 er 60 tænder. De 60 tænder skal også forbi det lille hjul. Det har 10, så det når 6 omgange."@da .
+
+f:remtraek-retning-baglaens a f:SortTask ; f:exercises f:remtraek-retning ;
+  f:prompt "Kan du drive maskinen baglæns ved at skubbe til den del, der ellers bliver flyttet?"@da ;
+  f:groups (
+    [ f:label "Ja"@da ; f:cards ( f:remtraek-retning-baglaens-flade f:remtraek-retning-baglaens-tandstang f:remtraek-retning-baglaens-stejl ) ]
+    [ f:label "Nej, den låser tit"@da ; f:cards ( f:remtraek-retning-baglaens-fin f:remtraek-retning-baglaens-donkraft ) ]
+  ) ;
+  f:hint "Stil skruen op i tankerne. Er gevindet en flad vej eller en stejl bakke?"@da ;
+  f:because "Er gevindet næsten fladt, vinder gnidningen. Så bliver tingene, hvor de er, også når du slipper."@da .
+
+f:remtraek-retning-vaelg a f:SortTask ; f:exercises f:remtraek-retning ;
+  f:prompt "Hvilken del passer bedst til opgaven?"@da ;
+  f:groups (
+    [ f:label "Snekke"@da ; f:cards ( f:remtraek-retning-vaelg-hejs f:remtraek-retning-vaelg-guitar ) ]
+    [ f:label "Kegler"@da ; f:cards ( f:remtraek-retning-vaelg-bor f:remtraek-retning-vaelg-pisker ) ]
+    [ f:label "Tandstang"@da ; f:cards ( f:remtraek-retning-vaelg-port f:remtraek-retning-vaelg-rat f:remtraek-retning-vaelg-bjerg ) ]
+  ) ;
+  f:hint "Skal det låse, rundt om et hjørne eller gå lige ud?"@da ;
+  f:because "Snekken er langsom og holder fast. Keglerne vender retningen. Tandstangen laver rundt om til lige."@da .
+
+f:remtraek-retning-remme a f:NumberTask ; f:exercises f:remtraek-retning ;
+  f:figure "dir-belt-task" ;
+  f:prompt "Det første hjul drejer med uret. Hvor mange af de fire andre drejer også med uret?"@da ;
+  f:answer 2 ;
+  f:hint "Følg remmen fra hjul til hjul. Kun de krydsede vender retningen."@da ;
+  f:because "Hjul 2 følger det første. Hjul 3 og 4 drejer modsat. Den sidste krydsede rem vender det igen, så hjul 5 drejer med uret."@da .
+
+f:remtraek-retning-port a f:NumberTask ; f:exercises f:remtraek-retning ;
+  f:figure "dir-chain-task" ;
+  f:prompt "Snekken har ét gevind. Motoren drejer 20 omgange. Hvor mange tænder flytter tandstangen sig?"@da ;
+  f:answer 16 ;
+  f:hint "Find først, hvor mange omgange hjulet med 10 tænder har drejet."@da ;
+  f:because "20 omgange giver 20 tænder, og det er 2 omgange på hjulet med 10. De to hjul sidder på samme aksel. Så det lille drejer også 2 omgange, og 8 plus 8 er 16."@da .
+
+f:remtraek-retning-pilatus a f:NumberTask ; f:exercises f:remtraek-retning ;
+  f:figure "dir-railway-task" ;
+  f:prompt "Toget på Pilatus kører så langt op, at det er kommet 200 meter hen. Hvor mange meter er det kommet op, hvis det er lige stejlt hele vejen?"@da ;
+  f:answer 96 ;
+  f:hint "Hvor mange stykker på 100 meter er der i 200?"@da ;
+  f:because "48 plus 48 er 96. Et almindeligt tog ville glide længe før."@da ;
+  f:sources (
+    [ f:claim "Pilatusbanen har stigninger på op til 480 promille, og det er 48 meter for hver 100."@da ; f:title "Tandhjulsbane, Lex" ; f:url <https://lex.dk/tandhjulsbane> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:remtraek-retning-kaede a f:OrderTask ; f:exercises f:remtraek-retning ;
+  f:figure "dir-chain" ;
+  f:prompt "Følg bevægelsen fra motoren til porten."@da ;
+  f:order ( "Motoren drejer"@da "Snekken drejer"@da "Hjulet drejer langsomt"@da "Tandstangen flytter sig"@da "Porten glider til side"@da ) ;
+  f:hint "Hvad rører motoren ved først?"@da ;
+  f:because "Hver del driver den næste. Går porten i stå, kan du lede baglæns i den samme kæde."@da .
+
+f:remtraek-retning-stoerre a f:OrderTask ; f:exercises f:remtraek-retning ;
+  f:prompt "Tandhjulet vokser. Læg fra det mest krumme til det mest lige."@da ;
+  f:order ( "Et hjul med 8 tænder"@da "Et hjul med 20 tænder"@da "Et hjul med 100 tænder"@da "En tandstang"@da ) ;
+  f:hint "Hvad sker der med kanten, når hjulet bliver større?"@da ;
+  f:because "Tænderne er lige store på dem alle. Jo flere der er, jo større er hjulet og jo fladere er kanten. En tandstang er der, hvor det ender, hvis man bliver ved."@da .
+
+f:remtraek-retning-maskinen a f:EvidenceTask ; f:exercises f:remtraek-retning ;
+  f:prompt "Hvilken del sidder der i maskinen: kegler, snekke eller tandstang? Peg på de to linjer, der viser det."@da ;
+  f:passage f:tekst-remtraek-retning-maskinen ;
+  f:evidence ( "Motoren drejede mange omgange, før krogen løftede sig lidt."@da "Da motoren blev slukket, blev lasten hængende."@da ) ;
+  f:hint "Hvilken del er langsom og holder fast?"@da ;
+  f:because "Det er en snekke. Den gør mange omgange til lidt bevægelse, og lasten kan ikke drive den baglæns."@da .
+
+f:remtraek-retning-aksler-flade a f:Card ; f:label "to flade tandhjul"@da ; f:figure "dir-c-flat" ; f:source <https://lex.dk/tandhjul> .
+f:remtraek-retning-aksler-ring a f:Card ; f:label "hjul i en ring"@da ; f:figure "dir-c-ring" ; f:source <https://lex.dk/tandhjul> .
+f:remtraek-retning-aksler-kegler a f:Card ; f:label "to kegler"@da ; f:figure "dir-c-bevel" ; f:source <https://lex.dk/tandhjul> .
+f:remtraek-retning-aksler-pisker a f:Card ; f:label "håndsving og piskeris"@da ; f:figure "dir-c-mixer" ; f:source <https://en.wikipedia.org/wiki/Mixer_(appliance)> .
+f:remtraek-retning-aksler-snekke a f:Card ; f:label "snekke og hjul"@da ; f:figure "dir-c-worm" ; f:source <https://lex.dk/snekkegear> .
+f:remtraek-retning-aksler-bil a f:Card ; f:label "bilens skæve kegle"@da ; f:figure "dir-c-hypoid" ; f:source <https://en.wikipedia.org/wiki/Hypoid_gear> .
+f:remtraek-retning-baglaens-flade a f:Card ; f:label "to flade tandhjul"@da ; f:figure "dir-c-flat" ; f:source <https://lex.dk/tandhjul> .
+f:remtraek-retning-baglaens-tandstang a f:Card ; f:label "tandstang"@da ; f:figure "dir-c-rack" ; f:source <https://en.wikipedia.org/wiki/Rack_and_pinion> .
+f:remtraek-retning-baglaens-stejl a f:Card ; f:label "stejl snekke"@da ; f:figure "dir-c-worm-steep" ; f:source <https://da.wikipedia.org/wiki/Snekkegear> .
+f:remtraek-retning-baglaens-fin a f:Card ; f:label "snekke med fint gevind"@da ; f:figure "dir-c-worm" ; f:source <https://en.wikipedia.org/wiki/Worm_drive> .
+f:remtraek-retning-baglaens-donkraft a f:Card ; f:label "donkraft med skrue"@da ; f:figure "dir-c-jack" ; f:source <https://en.wikipedia.org/wiki/Leadscrew> .
+f:remtraek-retning-vaelg-hejs a f:Card ; f:label "løfte tungt og holde fast"@da ; f:figure "dir-c-lift" ; f:source <https://en.wikipedia.org/wiki/Worm_drive> .
+f:remtraek-retning-vaelg-guitar a f:Card ; f:label "stramme en guitarstreng"@da ; f:figure "dir-c-guitar" ; f:source <https://en.wikipedia.org/wiki/Worm_drive> .
+f:remtraek-retning-vaelg-bor a f:Card ; f:label "håndbor med sving på siden"@da ; f:figure "dir-c-drill" ; f:source <https://en.wikipedia.org/wiki/Bevel_gear> .
+f:remtraek-retning-vaelg-pisker a f:Card ; f:label "to piskeris hver sin vej"@da ; f:figure "dir-c-mixer" ; f:source <https://en.wikipedia.org/wiki/Mixer_(appliance)> .
+f:remtraek-retning-vaelg-port a f:Card ; f:label "skubbe en port til side"@da ; f:figure "dir-c-gate" ; f:source <https://en.wikipedia.org/wiki/Rack_and_pinion> .
+f:remtraek-retning-vaelg-rat a f:Card ; f:label "dreje rat til hjul"@da ; f:figure "dir-c-steer" ; f:source <https://lex.dk/styret%C3%B8j> .
+f:remtraek-retning-vaelg-bjerg a f:Card ; f:label "trække et tog op"@da ; f:figure "dir-c-train" ; f:source <https://lex.dk/tandhjulsbane> .
+
+f:tekst-remtraek-retning-maskinen a f:Passage ; f:lines (
+    "Maskinen stod bagerst i værkstedet."@da
+    "Motoren drejede mange omgange, før krogen løftede sig lidt."@da
+    "Den var malet grøn for længe siden."@da
+    "Da motoren blev slukket, blev lasten hængende."@da
+    "Der stod en spand ved siden af den."@da
+    "Lasten var en kasse med søm."@da
+  ) .
