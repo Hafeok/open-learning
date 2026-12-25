@@ -10,7 +10,11 @@
 # - Banefart: Merkur 47, Venus 35, Jorden 30, Mars 24, Jupiter 13, Neptun 5 kilometer i sekundet: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
 # - Talopgaverne er regnet efter i et særskilt script.
 #
-# Kilder: Newtons kanon: https://en.wikipedia.org/wiki/Newton%27s_cannonball
+# - Omløbstider regnet med Newtons tyngdelov: 1,5 timer, 12 timer, 23,9 timer og 27 døgn.
+# - Æblet og Månen: 4,9 meter delt med 3600 er 1,36 millimeter, og banen giver også 1,36.
+#
+# Kilder: Newtons prøve med Månen: https://pwg.gsfc.nasa.gov/stargaze/Sgravity.htm
+# Newtons kanon: https://en.wikipedia.org/wiki/Newton%27s_cannonball
 # Månen kommer 3,8 centimeter længere væk om året: https://en.wikipedia.org/wiki/Lunar_laser_ranging
 # Keplers love: https://lex.dk/Keplers_love
 # Siderne er fundet med søgning eller kendt i forvejen. De kunne ikke åbnes, da modulet blev skrevet.
@@ -27,10 +31,18 @@ f:modul-tyngdekraft-i-rummet a f:Module ;
       f:text "Hvordan? Jorden er rund, så {b:jorden} runder væk under dig. Flyver du {a:helt lige ud} i 8 kilometer, er jorden blevet 5 meter lavere."@da ]
     [ f:figure "orbit-second" ;
       f:text "I det første sekund falder en ting cirka 5 meter. Lad {a:kuglen} flyve 8 kilometer på det sekund. Den er faldet 5 meter, men {b:jorden} er også 5 meter lavere. Kuglen er lige så højt oppe som før, og sådan bliver det ved hele vejen rundt. Vejen hedder en bane."@da ]
+    [ f:figure "orbit-turning" ;
+      f:text "Det, der falder, får jo mere og mere fart. Hvorfor rammer kuglen så ikke lidt senere? Ned drejer også med rundt. {b:Trækket} peger ind mod midten, lige på tværs af {a:farten}. Et træk på tværs gør ikke farten større, det drejer den bare."@da ]
     [ f:figure "orbit-moon-falls" ;
-      f:text "En bane er et fald, der aldrig rammer. Månen gør det samme. På ét sekund flyver den 1 kilometer {a:til siden}. Imens falder den godt 1 millimeter {b:ind mod Jorden}. Det passer præcis med, at banen er rund."@da ]
+      f:text "En bane er et fald, der aldrig rammer. Månen gør det samme. På ét sekund flyver den 1 kilometer {a:til siden}. Imens falder den godt 1 millimeter {b:ind mod Jorden}. Det passer med, at banen er næsten rund."@da ]
+    [ f:figure "orbit-apple" ;
+      f:text "Er det samme træk, der får {a:et æble} til at falde? {b:Månen} er 60 gange så langt fra Jordens midte som æblet. Dobbelt så langt væk er trækket 2 gange 2 gange svagere. Så ved Månen må det være 60 gange 60, altså 3600 gange svagere."@da ]
+    [ f:figure "orbit-apple" ;
+      f:text "{a:Æblet} falder cirka 5 meter i det første sekund. 5 meter delt med 3600 er godt 1 millimeter. Og så meget falder {b:Månen} på et sekund. Det passer! Sådan prøvede Newton, om reglen gælder både på Jorden og i rummet."@da ]
     [ f:figure "orbit-string" ;
-      f:text "Prøv med en blød bold i en snor. Sving den rundt. Snoren {b:trækker} ind mod din hånd hele tiden. Slip snoren, og {a:bolden} flyver lige ud. Den flyver ikke væk fra midten, og den fortsætter heller ikke i en bue."@da ]
+      f:text "Prøv med en blød bold i en snor. Sving den rundt. Snoren {b:trækker} ind mod din hånd hele tiden. Slip snoren, og {a:bolden} flyver lige ud ad den vej, den var på vej. Den fortsætter ikke i en bue, og den flyver ikke lige væk fra hånden."@da ]
+    [ f:figure "orbit-string" ;
+      f:text "Du mærker et træk udad i hånden. Er der så noget, der trækker {a:bolden} udad? Nej. Du trækker bolden ind med snoren, og så trækker snoren lige så hårdt i dig. På bolden er der kun {b:et træk indad}."@da ]
     [ f:figure "orbit-no-pull" ;
       f:text "Solen er hånden, og tyngdekraften er snoren. Holdt Solen op med at trække, ville Jorden {a:flyve lige ud}. Mistede Jorden sin fart, ville den {b:falde ind} i Solen. Der skal både træk og fart til."@da ]
     [ f:figure "orbit-air" ;
@@ -41,16 +53,24 @@ f:modul-tyngdekraft-i-rummet a f:Module ;
       f:text "Lav et hul i siden af en flaske med vand. Holder du den, løber {b:vandet} ud. Slip den så udenfor. Mens den falder, løber der intet ud. Flasken og vandet falder lige hurtigt, præcis som astronauten og rumstationen."@da ]
     [ f:figure "orbit-far-slow" ;
       f:text "Længere ude trækker Solen svagere. Så skal der mindre {a:fart} til for at blive i banen. Merkur flyver 47 kilometer i sekundet, Jorden 30 og Neptun kun 5. Kørte Neptun lige så hurtigt som Merkur, ville den flyve væk."@da ]
+    [ f:figure "orbit-no-pull" ;
+      f:text "Hvor har planeterne deres {a:fart} fra? Fra den sky af støv og gas, de blev til af. Den drejede rundt. Det, der var alt for langsomt, faldt ind i Solen. Det, vi ser i dag, er det, der blev tilbage."@da ]
     [ f:figure "orbit-oval" ;
-      f:text "De fleste baner er en smule aflange. Når {b:planeten} kommer tættere på Solen, falder den indad og får mere {a:fart}. På vej ud igen mister den fart. Johannes Kepler opdagede det for over 400 år siden, før nogen vidste hvorfor."@da ]
+      f:text "Skal farten så passe helt præcist? Nej. Er den lidt for lille eller lidt for stor, falder {b:planeten} ikke ned. Banen bliver bare aflang. Derfor er ingen bane helt rund."@da ]
+    [ f:figure "orbit-oval" ;
+      f:text "I en aflang bane skifter {a:farten}. På vej ind mod Solen trækker den også {b:planeten} lidt fremad, så farten vokser. På vej ud trækker den lidt bagud, og farten falder. Johannes Kepler opdagede det for over 400 år siden, før nogen vidste hvorfor."@da ]
     [ f:figure "orbit-escape" ;
-      f:text "Hvad nu, hvis farten er endnu større? Fra Jordens overflade skal man op på {b:11 kilometer i sekundet}, hvis intet bremser. Så bliver man langsommere og langsommere, men vender aldrig om. Rumsonden Voyager 1 har så meget fart, at den aldrig kommer tilbage til Solen."@da ]
+      f:text "Hvad nu, hvis farten er endnu større? Så bliver banen aflang. Ved {b:11 kilometer i sekundet} kommer kuglen aldrig tilbage. Det gælder noget, der bliver skudt af sted uden motor og uden luft. En raket kan nøjes med mindre fart, så længe motoren skubber."@da ]
+    [ f:figure "orbit-escape" ;
+      f:text "Jorden trækker jo stadig. Hvorfor vender kuglen så ikke? Trækket bremser den hele tiden, men det bliver svagere, jo længere ud den kommer. Så når det aldrig at tage hele farten. Rumsonden Voyager 1 har så meget fart, at den heller ikke kommer tilbage til Solen."@da ]
     [ f:figure "orbit-wobble" ;
       f:text "Alt trækker i alt. {b:Planeten} trækker lige så hårdt i {a:stjernen}, som stjernen trækker i planeten. Stjernen er bare meget tungere, så den rokker kun lidt. Det kan man se med store kikkerter. Sådan har man fundet planeter ved andre stjerner."@da ]
     [ f:figure "orbit-dish" ;
-      f:text "En satellit 36.000 kilometer oppe er et døgn om en omgang. Det er Jorden også om at dreje. Så står {a:satellitten} hele tiden over det samme sted. Derfor kan en parabol på et hus pege fast på den."@da ]
+      f:text "Tæt på Jorden er en satellit hurtigt rundt. Langt ude er den længe om det. 36.000 kilometer oppe passer det med ét døgn. Kører {a:satellitten} dér over ækvator, følger den med Jorden rundt. Så kan en parabol på et hus pege fast på den."@da ]
     [ f:figure "orbit-moon-falls" ;
-      f:text "Bliver Månen ved for evigt? Den kommer cirka 4 centimeter længere væk hvert år. Astronauter har stillet spejle deroppe, så man kan måle det med laser. Det er havets tidevand, der giver den {a:lidt mere fart}. Tidevand har sit eget emne."@da ]
+      f:text "Falder Månen en dag ned? Nej, den kommer cirka 4 centimeter længere væk hvert år. Astronauter har stillet spejle deroppe. Man sender laserlys op og måler, hvor længe det er om at komme tilbage. Det er havets tidevand, der flytter Månen."@da ]
+    [ f:figure "orbit-moon-falls" ;
+      f:text "Månen laver buler i havet, og Jorden drejer bulerne lidt foran Månen. Bulerne trækker så Månen en lille smule {a:fremad}. Derfor når den længere ud, ligesom kuglen med mere fart. Men derude trækker Jorden svagere. Så ender Månen med at flyve lidt langsommere end før."@da ]
     [ f:figure "orbit-three" ;
       f:text "To kloder, der trækker i hinanden, kan man regne præcist på. Med tre bliver det meget sværere. {a:Den ene} trækker i {b:den anden}, og den tredje forstyrrer dem begge. Der findes ingen enkel formel, der altid virker. Så lader man en computer regne ét lille skridt ad gangen."@da ]
   ) ;
@@ -67,6 +87,7 @@ f:modul-tyngdekraft-i-rummet a f:Module ;
     f:tyngdekraft-i-rummet-omgange
     f:tyngdekraft-i-rummet-jordens-tur
     f:tyngdekraft-i-rummet-parabol
+    f:tyngdekraft-i-rummet-foerst-rundt
   ) .
 
 f:tyngdekraft-i-rummet-kanonen a f:OrderTask ; f:exercises f:tyngdekraft-i-rummet ;
@@ -82,7 +103,7 @@ f:tyngdekraft-i-rummet-slip-snoren a f:SortTask ; f:exercises f:tyngdekraft-i-ru
     [ f:label "Kan ikke passe"@da ; f:cards ( f:bane-slip-2 f:bane-slip-3 f:bane-slip-4 ) ]
   ) ;
   f:hint "Når intet trækker, flyver bolden lige ud. Hvilken vej var den på vej i det øjeblik?"@da ;
-  f:because "Bolden fortsætter lige ud ad den vej, den allerede var på vej. Den bliver ikke ved i en bue, og den flyver ikke væk fra midten."@da .
+  f:because "Bolden fortsætter lige ud ad den vej, den allerede var på vej. Den bliver ikke ved i en bue, og den flyver ikke lige væk fra midten."@da .
 
 f:tyngdekraft-i-rummet-otte-km a f:NumberTask ; f:exercises f:tyngdekraft-i-rummet ;
   f:prompt "En rumsonde i en rund bane flyver 8 kilometer hvert sekund. Hvor mange kilometer når den på 1 minut?"@da ;
@@ -91,7 +112,7 @@ f:tyngdekraft-i-rummet-otte-km a f:NumberTask ; f:exercises f:tyngdekraft-i-rumm
   f:because "8 gange 60 er 480 kilometer. Det er længere end hele Danmark på ét minut."@da .
 
 f:tyngdekraft-i-rummet-hoejden a f:NumberTask ; f:exercises f:tyngdekraft-i-rummet ;
-  f:prompt "En satellit kører i en rund bane 500 kilometer oppe, hvor der ikke er noget luft. Hvor mange kilometer oppe er den, når den er faldet i en hel time?"@da ;
+  f:prompt "Tænk dig, at der slet ingen luft er 500 kilometer oppe. En satellit kører dér i en rund bane. Hvor mange kilometer oppe er den, når den er faldet i en hel time?"@da ;
   f:answer 500 ;
   f:hint "Den falder hele tiden. Hvad gør jorden under den imens?"@da ;
   f:because "Jorden runder væk lige så hurtigt, som satellitten falder. Den er stadig 500 kilometer oppe."@da .
@@ -120,9 +141,9 @@ f:tyngdekraft-i-rummet-hurtigst-om-solen a f:OrderTask ; f:exercises f:tyngdekra
 f:tyngdekraft-i-rummet-aflang-bane a f:OrderTask ; f:exercises f:tyngdekraft-i-rummet ;
   f:figure "orbit-task-oval" ;
   f:prompt "Planeten kører i en aflang bane. Læg det sted først, hvor den har størst fart."@da ;
-  f:order ( "A"@da "B"@da "C"@da "D"@da ) ;
+  f:order ( "C"@da "A"@da "D"@da "B"@da ) ;
   f:hint "Hvor er planeten faldet længst ind mod Solen?"@da ;
-  f:because "Ved A er den tættest på Solen og har mest fart. På vej ud mister den farten igen, og ved D er den langsomst."@da .
+  f:because "Ved C er den tættest på Solen og har mest fart. På vej ud mister den farten igen, og ved B er den langsomst."@da .
 
 f:tyngdekraft-i-rummet-hvad-sker-der a f:SortTask ; f:exercises f:tyngdekraft-i-rummet ;
   f:prompt "Noget bliver ændret for den orange måne eller for Jorden. Hvad sker der?"@da ;
@@ -150,6 +171,12 @@ f:tyngdekraft-i-rummet-parabol a f:NumberTask ; f:exercises f:tyngdekraft-i-rumm
   f:answer 7 ;
   f:hint "Den følger med Jorden rundt."@da ;
   f:because "Jorden drejer én omgang i døgnet, og satellitten følger med. Det er 7 omgange."@da .
+
+f:tyngdekraft-i-rummet-foerst-rundt a f:OrderTask ; f:exercises f:tyngdekraft-i-rummet ;
+  f:prompt "Hvem er hurtigst hele vejen rundt om Jorden? Læg den først."@da ;
+  f:order ( "rumstationen, 400 kilometer oppe"@da "en GPS-satellit, 20.000 kilometer oppe"@da "en tv-satellit, 36.000 kilometer oppe"@da "Månen, 380.000 kilometer væk"@da ) ;
+  f:hint "Hvem har den korteste vej? Hvor trækker Jorden hårdest?"@da ;
+  f:because "Længere ude er vejen længere og farten mindre. Rumstationen er halvanden time om en tur, GPS-satellitten et halvt døgn, tv-satellitten et døgn og Månen cirka 27 døgn."@da .
 
 f:bane-slip-1 a f:Card ; f:label "tegning 1"@da ; f:figure "orbit-release-a" ; f:source <https://lex.dk/tyngdekraft> .
 f:bane-slip-5 a f:Card ; f:label "tegning 5"@da ; f:figure "orbit-release-e" ; f:source <https://lex.dk/tyngdekraft> .
