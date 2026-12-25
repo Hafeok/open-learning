@@ -314,7 +314,7 @@ public class ContentTests
         Assert.All(ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<SentenceTask>(), t =>
         {
             Assert.True(t.IsPossible, t.Id);
-            Assert.Equal(t is PunctuateTask ? t.Whole : t.Text, t.Format(t.Chosen));
+            Assert.Equal(t is PunctuateTask p ? p.Text.Replace($"({p.Mark})", "") : t.Text, t.Format(t.Chosen));
         });
 
     [Fact]
