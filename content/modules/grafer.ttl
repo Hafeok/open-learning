@@ -1,0 +1,193 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hvert tal er regnet af et script ud fra de samme lister, som graferne er tegnet af.
+
+f:modul-grafer a f:Module ;
+  f:teaches f:grafer ;
+  f:question "Hvordan kan en streg fortælle, hvad der skete en hel dag?"@da ;
+  f:steps (
+    [ f:figure "graph-table" ;
+      f:text "Her er temperaturen et døgn, målt hver fjerde time. Alle tallene er der. Men hvornår blev det varmere? Hvor længe var det frost? Det er svært at se i en bunke tal."@da ]
+    [ f:figure "graph-point" ;
+      f:text "Hver linje i tabellen er to tal, der hører sammen. Så er den et punkt. Lad {a:tiden} gå hen ad og {b:temperaturen} gå op. Klokken 12 var der 6 grader. Altså 12 hen og 6 op."@da ]
+    [ f:figure "graph-point" ;
+      f:text "Kunne tiden gå op i stedet? Ja, det er en aftale. Det, man selv vælger, går hen ad. Det, man vil vide noget om, går op. Bytter du om, er tallene de samme, men tegningen ser anderledes ud."@da ]
+    [ f:figure "graph-day" ;
+      f:text "Sæt alle punkterne, og forbind dem. Nu har du {a:en graf}. Du kan se hele døgnet på én gang: koldest klokken 4 og varmest klokken 12."@da ]
+    [ f:figure "graph-between" ;
+      f:text "Må man bare trække en streg mellem {a:to punkter}? Ingen målte klokken 10. Men der var jo en temperatur. Stregen er et gæt på den. Måler man oftere, får man {b:en mere rigtig graf}."@da ]
+    [ f:figure "graph-dots" ;
+      f:text "Nogle gange er der ikke noget imellem. Her er prisen på is. 2 is koster 24 kroner. Men 2 og en halv is kan du ikke købe. Så lad {a:prikkerne} stå alene, eller husk, at stregen kun er til øjet."@da ]
+    [ f:figure "graph-read" ;
+      f:text "Sådan læser du en graf. Hvad var temperaturen klokken 14? Gå lige op fra 14, til du rammer {a:grafen}. Gå så {b:lige hen} til den anden akse. Dér står cirka 5 og en halv."@da ]
+    [ f:figure "graph-read-back" ;
+      f:text "Du kan også læse baglæns. Hvornår var der 1 grad? Gå hen ad fra 1, og se, hvor du rammer {a:grafen}. Det gør du {b:to steder}: klokken 8 og klokken 20. Så der er to svar."@da ]
+    [ f:figure "graph-read-back" ;
+      f:text "Hvor længe var det så frost? Se, hvor {a:grafen} ligger under 0. Det gør den fra klokken 0 til lidt over 7 og igen fra klokken 22. Det er cirka 9 timer. I tabellen kunne du ikke se, hvornår den gik gennem nul."@da ]
+    [ f:figure "graph-no-names" ;
+      f:text "Hvad fortæller den her graf? Noget vokser, står stille og vokser igen. Men er det vand i en spand eller penge i en sparebøsse? {b:Akserne} skal have et navn, tal og en enhed. Ellers ved du ikke, hvad {a:grafen} handler om."@da ]
+    [ f:figure "graph-slopes" ;
+      f:text "Går grafen op mod højre, vokser tallet. Går den ned, falder det. Er den flad, står tallet stille. {a:Stejl} betyder, at det går hurtigt. {b:Næsten flad} betyder, at det går langsomt."@da ]
+    [ f:figure "graph-slopes" ;
+      f:text "Hvorfor er stejl det samme som hurtig? Gå 1 minut hen ad {a:det stejle stykke}. Det går 4 liter op. Gå 1 minut hen ad {b:det sidste stykke}. Det går mindre end 1 liter ned."@da ]
+    [ f:figure "graph-bath" ;
+      f:text "Et badekar har en historie. Ved {b:A} løber vandet i, og ved {b:B} er hanen lukket. Ved {b:C} sætter nogen sig, og vandet stiger med et ryk. Ved {b:D} er der ro igen. Ved {b:E} står de op, og ved {b:F} er proppen trukket."@da ]
+    [ f:figure "graph-not-picture" ;
+      f:text "En graf er ikke et billede af stedet. En cyklist kører over en bakke. Grafen over {a:højden} ligner bakken. Men {b:farten} bliver mindre, mens cyklisten kører opad. Den bliver større, mens cyklisten kører nedad."@da ]
+    [ f:figure "graph-day" ;
+      f:text "Hvilke tal skal stå på aksen? Find det mindste og det største, der skal være plads til. Vælg så et skridt, der passer. Her er det 4 timer ad gangen. Skridtene skal være lige store, ellers betyder stejl ikke hurtig mere."@da ]
+    [ f:figure "graph-scale" ;
+      f:text "De samme fem tal, to grafer. {a:Den ene} ser rolig ud, og {b:den anden} ser voldsom ud. Ingen af dem lyver. Der er kun lavet om på aksen. Læs altid tallene på aksen, før du tror på, hvad øjet siger."@da ]
+    [ f:figure "graph-rule" ;
+      f:text "En regel kan også tegnes. Tag reglen: y er 2 gange x, minus 1. Vælg selv nogle {a:x}, og regn {b:y} ud. Sæt punkterne. De ligger på en helt ret linje, for y vokser med 2 hver gang."@da ]
+    [ f:figure "graph-rule" ;
+      f:text "Her er stregen ikke et gæt. Du kan prøve ethvert x, også dem imellem. Er x 1 og en halv, er y 3 minus 1, altså 2. En regel har et svar alle steder. En måling har det kun dér, hvor nogen målte."@da ]
+    [ f:figure "graph-square" ;
+      f:text "Prøv så x gange x. Punkterne ligger ikke på en ret linje. {a:Grafen} krummer opad, fordi {b:trinene} vokser: 1, 3, 5, 7. Det er ulige tal. Sådan kan en graf vise dig et mønster, du ikke ledte efter."@da ]
+    [ f:figure "graph-odd-square" ;
+      f:text "Hvorfor lige de ulige tal? Tænk på et kvadrat med 3 felter på hver led. Skal det være 4 på hver led, lægger du 3 på den ene side, 3 på den anden og 1 i hjørnet. Det er {b:7}. To ens sider giver altid et lige tal, og hjørnet gør det ulige."@da ]
+    [ f:figure "graph-two-guesses" ;
+      f:text "Hvor mange punkter skal der til? Med x lig med 0 og 1 ser du ingen forskel. De to punkter ligger også på {a:en ret linje}. Regner du også 2 ud, ser du {b:krummen}. Helt sikker bliver du kun af selve reglen."@da ]
+    [ f:figure "graph-forecast" ;
+      f:text "Klokken 12 var det blevet varmere {a:hele formiddagen}. Kan grafen se ind i fremtiden? Fortsatte {b:linjen}, blev det over 16 grader klokken 21, og det blev det ikke. Et gæt mellem to målinger, der ligger tæt, er ret sikkert. Uden for dem er det farligt."@da ]
+    [ f:figure "graph-crossing" ;
+      f:text "To grafer kan stå i det samme koordinatsystem. Sparebøsse {a:A} har 2 kroner og får 3 til hver uge. Sparebøsse {b:B} har 8 og får 1 til. Hvor graferne krydser hinanden, er der lige meget. Det er efter 3 uger, og de har begge 11."@da ]
+    [ f:figure "graph-oresme" ;
+      f:text "For over 600 år siden fik franskmanden Nicole Oresme en idé. Når noget ændrer sig, kan man tegne det som en figur. {a:Højden} viser, hvor meget der er, og {b:toppen} viser, hvordan det går. Det var længe før Descartes og hans koordinatsystem."@da ;
+      f:sources (
+        [ f:claim "Nicole Oresme levede fra 1323 til 1382 og foreslog at tegne en størrelse, der ændrer sig med en anden, som en graf. Det var før Descartes."@da ; f:title "Nicole Oresme (MacTutor)" ; f:url <https://mathshistory.st-andrews.ac.uk/Biographies/Oresme/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "graph-heart" ;
+      f:text "Nogle grafer bliver tegnet af en maskine. Når hjertet arbejder, løber der svag strøm i det. Den kan man måle med små plader på huden. Maskinen tegner strømmen over tid, og {a:takkerne} viser slagene. En læge kan se på formen, om noget er galt."@da ;
+      f:sources (
+        [ f:claim "Et elektrokardiogram viser de elektriske spændingsforskelle, der opstår i hjertet, når det arbejder. De bliver målt med elektroder på huden og bruges til at finde hjertesygdomme."@da ; f:title "elektrokardiografi (Lex)" ; f:url <https://lex.dk/elektrokardiografi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:grafer-varmest
+    f:grafer-baglaens-seks
+    f:grafer-stejleste-fald
+    f:grafer-tegn-regel
+    f:grafer-frosten-kommer
+    f:grafer-lige-eller-krum
+    f:grafer-hvor-moedes-de
+    f:grafer-badekarrets-historie
+    f:grafer-gyngens-fart
+    f:grafer-naeste-punkt
+    f:grafer-gange-graf
+    f:grafer-to-gange
+    f:grafer-spand
+    f:grafer-vandret-linje
+    f:grafer-snyd-med-aksen
+  ) .
+
+f:grafer-varmest a f:NumberTask ; f:exercises f:grafer ;
+  f:figure "graph-task-hours" ;
+  f:prompt "Hvor mange grader var der, da det var varmest?"@da ;
+  f:answer 9 ;
+  f:hint "Find det højeste sted på grafen. Gå så lige hen til aksen med grader."@da ;
+  f:because "Det højeste sted ligger ud for 9 grader."@da .
+
+f:grafer-baglaens-seks a f:NumberTask ; f:exercises f:grafer ;
+  f:figure "graph-task-hours" ;
+  f:prompt "Temperaturen er 6 grader to gange. Efter hvor mange timer er det anden gang?"@da ;
+  f:answer 4 ;
+  f:hint "Begynd ved 6 på aksen med grader, og gå lige hen ad. Hvor rammer du grafen?"@da ;
+  f:because "Grafen går forbi 6 på vej op og igen på vej ned. Anden gang er efter 4 timer."@da .
+
+f:grafer-stejleste-fald a f:NumberTask ; f:exercises f:grafer ;
+  f:figure "graph-task-hours" ;
+  f:prompt "Mellem to af prikkerne falder temperaturen mest. Efter hvor mange timer slutter det fald?"@da ;
+  f:answer 5 ;
+  f:hint "Led efter det stejleste stykke, der går ned. Hvornår slutter det?"@da ;
+  f:because "Fra time 4 til time 5 falder den fra 6 til 1. Det er 5 grader på én time."@da .
+
+f:grafer-tegn-regel a f:PointTask ; f:exercises f:grafer ;
+  f:prompt "Reglen er: y er x plus 3. Sæt punkterne for x lig med 0, 2 og 5."@da ;
+  f:points ( "0 3" "2 5" "5 8" ) ; f:across ( 0 6 1 ) ; f:up ( 0 10 1 ) ;
+  f:acrossName "x"@da ; f:upName "y"@da ;
+  f:hint "Regn y ud for hvert x. Det første er 0 plus 3."@da ;
+  f:because "0 giver 3, 2 giver 5, og 5 giver 8. De ligger på en ret linje."@da .
+
+f:grafer-frosten-kommer a f:PointTask ; f:exercises f:grafer ;
+  f:prompt "Klokken 2 er der 3 grader. Hver time bliver det 2 grader koldere. Sæt de fire punkter for klokken 2, 3, 4 og 5."@da ;
+  f:points ( "2 3" "3 1" "4 -1" "5 -3" ) ; f:across ( 0 6 1 ) ; f:up ( -4 4 1 ) ;
+  f:acrossName "klokken"@da ; f:upName "grader"@da ;
+  f:hint "Hvor mange grader er der klokken 3? Og klokken 4?"@da ;
+  f:because "Temperaturen er 3, 1, minus 1 og minus 3. Punkterne går 2 ned for hver 1 hen."@da .
+
+f:grafer-lige-eller-krum a f:SortTask ; f:exercises f:grafer ;
+  f:prompt "Se på hver graf. Hvordan vokser tallet?"@da ;
+  f:groups (
+    [ f:label "Lige hurtigt hele tiden"@da ; f:cards ( f:kort-graf-a f:kort-graf-d ) ]
+    [ f:label "Hurtigere og hurtigere"@da ; f:cards ( f:kort-graf-b f:kort-graf-f ) ]
+    [ f:label "Langsommere og langsommere"@da ; f:cards ( f:kort-graf-c f:kort-graf-e ) ]
+  ) ;
+  f:hint "Bliver grafen stejlere eller fladere, når du går mod højre?"@da ;
+  f:because "En ret linje er lige stejl overalt. Bliver grafen stejlere, går det hurtigere. Bliver den fladere, går det langsommere."@da .
+
+f:grafer-hvor-moedes-de a f:NumberTask ; f:exercises f:grafer ;
+  f:figure "graph-task-crossing" ;
+  f:prompt "Efter hvor mange uger har A og B lige mange penge?"@da ;
+  f:answer 6 ;
+  f:hint "Hvor er de to grafer på det samme sted?"@da ;
+  f:because "Efter 6 uger har de begge 8 kroner. Dér krydser graferne hinanden."@da .
+
+f:grafer-badekarrets-historie a f:OrderTask ; f:exercises f:grafer ;
+  f:prompt "Grafen viser vandets højde i et badekar. Først går den jævnt op. Så er den flad. Så springer den op. Så går den ned til nul. Læg det, der skete, i rækkefølge."@da ;
+  f:order ( "hanen er åben" "hanen er lukket" "en stor hund hopper i" "proppen er trukket" ) ;
+  f:hint "Hvad får vandet til at stige jævnt? Hvad giver et ryk?"@da ;
+  f:because "Hanen fylder jævnt. Lukket hane giver en flad graf. Hunden skubber vandet op med det samme, og til sidst løber det ud."@da .
+
+f:grafer-gyngens-fart a f:OrderTask ; f:exercises f:grafer ;
+  f:prompt "En gynge begynder højt oppe. Den svinger ned og næsten helt op på den anden side. Du tegner en graf over farten. Læg det, grafen viser, i rækkefølge."@da ;
+  f:order ( "farten er nul" "farten vokser" "farten er størst" "farten bliver mindre" ) ;
+  f:hint "Hvor på turen går det hurtigst? Og hvor står gyngen stille et øjeblik?"@da ;
+  f:because "Højt oppe står den stille. Nederst går det hurtigst. Så grafen er høj, hvor gyngen er lav."@da .
+
+f:grafer-naeste-punkt a f:PointTask ; f:exercises f:grafer ;
+  f:prompt "Fra punkt til punkt stiger y først med 1 og så med 2. Hver gang bliver trinet 1 større. Sæt det næste punkt, hvor x er 4."@da ;
+  f:points ( "4 9" ) ; f:across ( 0 6 1 ) ; f:up ( 0 10 1 ) ; f:given ( "1 3" "2 4" "3 6" ) ;
+  f:acrossName "x"@da ; f:upName "y"@da ;
+  f:hint "Hvor stort var det sidste trin? Hvor stort bliver det næste?"@da ;
+  f:because "y er 3, 4 og 6, og trinene er 1 og 2. Det næste trin er 3, så y er 9."@da .
+
+f:grafer-gange-graf a f:PointTask ; f:exercises f:grafer ;
+  f:prompt "Reglen er: y er x gange x, minus 4. Sæt punkterne for x lig med 0, 1, 2 og 3."@da ;
+  f:points ( "0 -4" "1 -3" "2 0" "3 5" ) ; f:across ( 0 5 1 ) ; f:up ( -5 5 1 ) ;
+  f:acrossName "x"@da ; f:upName "y"@da ;
+  f:hint "Gang x med sig selv, og træk så 4 fra. Hvad er 0 gange 0, minus 4?"@da ;
+  f:because "y er minus 4, minus 3, 0 og 5. Trinene er 1, 3 og 5, så grafen krummer opad."@da .
+
+f:grafer-to-gange a f:NumberTask ; f:exercises f:grafer ;
+  f:prompt "Reglen er: y er 10 minus x. En anden regel er: y er x plus 4. Tegn dem begge, eller regn. Hvad er x, hvor graferne krydser hinanden?"@da ;
+  f:answer 3 ;
+  f:hint "Prøv dig frem. For hvilket x giver de to regler det samme?"@da ;
+  f:because "Når x er 3, giver begge regler 7."@da .
+
+f:grafer-spand a f:PointTask ; f:exercises f:grafer ;
+  f:prompt "En spand har 12 liter vand. Den taber 2 liter i minuttet. Sæt punkterne, når der er gået 0, 3 og 6 minutter."@da ;
+  f:points ( "0 12" "3 6" "6 0" ) ; f:across ( 0 8 1 ) ; f:up ( 0 12 2 ) ;
+  f:acrossName "minutter"@da ; f:upName "liter"@da ;
+  f:hint "Hvor meget er der tabt efter 3 minutter?"@da ;
+  f:because "Efter 3 minutter er 6 liter væk, og efter 6 minutter er spanden tom."@da .
+
+f:grafer-vandret-linje a f:NumberTask ; f:exercises f:grafer ;
+  f:prompt "En graf er flad fra klokken 9 til klokken 13. Klokken 9 viser den 17 grader. Hvor mange grader varmere er der klokken 13 end klokken 9?"@da ;
+  f:answer 0 ;
+  f:hint "Hvad betyder det, at grafen er flad?"@da ;
+  f:because "Når grafen er flad, ændrer tallet sig ikke. Der er stadig 17 grader, så forskellen er 0."@da .
+
+f:grafer-snyd-med-aksen a f:NumberTask ; f:exercises f:grafer ;
+  f:prompt "En graf over prisen på en is ser meget stejl ud. Men aksen går kun fra 20 til 26. Grafen begynder ved 21 og slutter ved 25. Hvor mange kroner er isen steget?"@da ;
+  f:answer 4 ;
+  f:hint "Glem, hvor stejl den ser ud. Brug tallene."@da ;
+  f:because "Fra 21 til 25 er 4 kroner. Den ser stejl ud, fordi aksen kun viser et lille stykke."@da .
+
+f:kort-graf-a a f:Card ; f:label "A"@da ; f:figure "graph-card-even" ; f:source <https://lex.dk/h%C3%A6ldningskoefficient> .
+f:kort-graf-d a f:Card ; f:label "D"@da ; f:figure "graph-card-even-steep" ; f:source <https://lex.dk/h%C3%A6ldningskoefficient> .
+f:kort-graf-b a f:Card ; f:label "B"@da ; f:figure "graph-card-faster" ; f:source <https://lex.dk/h%C3%A6ldningskoefficient> .
+f:kort-graf-f a f:Card ; f:label "F"@da ; f:figure "graph-card-faster-late" ; f:source <https://lex.dk/h%C3%A6ldningskoefficient> .
+f:kort-graf-c a f:Card ; f:label "C"@da ; f:figure "graph-card-slower" ; f:source <https://lex.dk/h%C3%A6ldningskoefficient> .
+f:kort-graf-e a f:Card ; f:label "E"@da ; f:figure "graph-card-slower-soon" ; f:source <https://lex.dk/h%C3%A6ldningskoefficient> .
