@@ -8,6 +8,12 @@ on:
 permissions:
   contents: read
 
+# One run at a time for main and for each pull request, and only the newest waits. A run of main that has begun is
+# never stopped, so many merges in a row still get published.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     runs-on: ubuntu-24.04
