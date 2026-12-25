@@ -112,13 +112,15 @@ public sealed record NumberTask(
     public override AnswerForm? Form => AnswerForm.Number;
 
     public override bool IsCorrect(string answer) =>
-        int.TryParse(answer, NumberStyles.None, CultureInfo.InvariantCulture, out int number) && number == Answer;
+        int.TryParse(answer, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int number) && number == Answer;
 
     /// <summary>
     /// The digits as the child reads them: from five digits on, a point stands between the groups of three, as in
-    /// "25.000". The log keeps the digits alone.
+    /// "25.000", and a number below zero has a real minus sign. The log keeps the digits, and a hyphen for the minus.
     /// </summary>
-    public static string Show(string digits) => digits.Length < 5
+    public static string Show(string number) => number.StartsWith('-') ? $"−{ShowDigits(number[1..])}" : ShowDigits(number);
+
+    private static string ShowDigits(string digits) => digits.Length < 5
         ? digits
         : string.Concat(digits.Select((digit, i) => i > 0 && (digits.Length - i) % 3 == 0 ? $".{digit}" : $"{digit}"));
 }
