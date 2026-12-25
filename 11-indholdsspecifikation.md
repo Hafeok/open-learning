@@ -164,7 +164,7 @@ stateDiagram-v2
   Emne --> Klar: alt under det har modul (E7)
   Klar --> Udkast: forklaring, opgaver, figurer, facit
   Udkast --> Grøn: dotnet test
-  Grøn --> Læst: tjeklisten nederst
+  Grøn --> Læst: læreren og tjeklisten nederst
   Læst --> PR: kun indhold
   PR --> Main: redaktøren merger, og det er godkendelsen
   Grøn --> Udkast: noget skal rettes
@@ -396,7 +396,17 @@ dotnet run --project src/Fundament.App                  # løs hver opgave, ogs�
 7. Er målet det, opgaverne faktisk prøver? (E2, M6)
 8. Hvad kan barnet nu, som barnet ikke kunne med delene hver for sig? Findes der en kobling, der viser det? (M9, K2-K6)
 
-Skriv i PR'en, hvad modulet lærer fra sig, hvad det står på, hvordan facit er kontrolleret, og hvad der ikke er prøvet.
+**Læreren.** Kør altid agenten `laerer` på hvert nyt eller ændret modul, før PR'en vises til redaktøren (beslutning 69).
+
+| Læreren finder | Så gør du |
+|---|---|
+| En fejl | Efterprøv den, og ret den. Kan kilden ikke åbnes, så ret ikke, men skriv det i PR'en |
+| En mangel efter D1 til D5 eller M9 | Udfyld den, eller skriv i PR'en, hvorfor den venter |
+| Et nyt forslag | Skriv det i PR'en. Redaktøren vælger |
+
+Læreren erstatter ikke tjeklisten: den, der skriver, løser stadig opgaverne i app'en. Den erstatter heller ikke redaktørens ja.
+
+Skriv i PR'en, hvad læreren fandt, hvad modulet lærer fra sig, hvad det står på, hvordan facit er kontrolleret, og hvad der ikke er prøvet.
 
 ## Det kan specifikationen ikke endnu
 
