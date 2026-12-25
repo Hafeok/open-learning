@@ -40,13 +40,27 @@ os.environ.setdefault("TQDM_DISABLE", "1")
 # Latin names, with the spelling that makes the voice say them as they are said in Danish.
 NAMES = dict(line.split("\t") for line in Path(__file__).with_name("speech-names.tsv").read_text("utf-8").splitlines())
 SHORT = {"m/s": "meter i sekundet", "km/t": "kilometer i timen", "=": "er lig med",
-         "USA": "u es a", "SI": "es i", "LED": "el e de", "DNA": "de en a"}
+         "USA": "u es a", "SI": "es i", "LED": "el e de", "DNA": "de en a", "RNA": "er en a",
+         "m/s²": "meter i sekundet i sekundet", "N/cm²": "newton per kvadratcentimeter",
+         "mm²": "kvadratmillimeter", "cm²": "kvadratcentimeter", "m²": "kvadratmeter", "km²": "kvadratkilometer",
+         "cm³": "kubikcentimeter", "dm³": "kubikdecimeter", "m³": "kubikmeter",
+         "mm": "millimeter", "cm": "centimeter", "dm": "decimeter", "km": "kilometer", "kg": "kilo", "hPa": "hektopascal",
+         "f.eks.": "for eksempel", "bl.a.": "blandt andet", "osv.": "og så videre", "dvs.": "det vil sige",
+         "ca.": "cirka", "kl.": "klokken", "pr.": "per", "nr.": "nummer", "+": "plus"}
+LETTERS = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ",
+                   "a be ce de e æf ge hå i jåd kå æl æm æn o pe ku ær æs te u ve dobbeltve eks y sæt æ ø å".split()))
+SPELT = r"\b(?:[ACGTU]{3}|AB|AC|AA|BC|CO|OH|HO|FN|VM|EM|UV|GPS|HB|HCl|KBr|NaCl|KCl)\b"  # the genetic code, and abbreviations
 ROMAN = {"C": "ce", "X": "eks", "V": "ve", "I": "i"}
 NOT_COUNTED = "og|er|plus|minus|gange|delt|med|i|til|fra|mere|mindre|større|under|over|uden|på|af|ad|for|eller|lig|giver|bliver|blev|tilbage|hver"
 NEUTER = "ton|kiloton|megaton|mol|gram|kilogram|kilo|milligram|riskorn|felt|tal|sekund|minut|lag|træk|år|glas"
 MEASURED = "gange|gram|kilogram|milligram|meter|kilometer|liter|kroner|elektroner|punkter|korn|år|ton|sekunder|omgange"
 DECADES = ["tyverne", "trediverne", "fyrrerne", "halvtredserne", "tresserne", "halvfjerdserne", "firserne", "halvfemserne"]
 CACHE = Path.home() / ".cache" / "fundament-speech"
+
+
+def spelt(text: str) -> str:
+    digits = text.translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789", "()"))
+    return " ".join(LETTERS.get(part.upper(), part) for part in re.findall(r"\d+|\w", digits))
 
 
 def spoken(text: str) -> str:
@@ -58,8 +72,13 @@ def spoken(text: str) -> str:
         return f"{name[0].upper()}{name[1:]}."  # the full stop keeps the voice from trailing off
     for name, said in NAMES.items():
         text = re.sub(rf"\b{name}\b", said, text)
+    text = text.replace("’", "'").replace("…", ",").replace("−", "minus ")
+    # CO₂ is "ce o to", and so is CO2. PAX6 is a word with a number.
+    text = re.sub(r"\b(?:\(?[A-Z][a-z]?\)?[₀-₉]*)*[₀-₉](?:[A-Z][a-z]?[₀-₉]*)*|\bCO2\b", lambda m: spelt(m[0]), text)
+    text = re.sub(SPELT, lambda m: spelt(m[0]), text)
+    text = re.sub(r"(?<=[A-Z])(?=\d)", " ", text)
     for short, said in SHORT.items():
-        text = re.sub(rf"(?<!\w){short}(?!\w)", said, text)
+        text = re.sub(rf"(?<!\w){re.escape(short)}(?!\w)", said, text)
     text = re.sub(r"\b[CXVI]{3,}\b", lambda m: " ".join(ROMAN[letter] for letter in m[0]), text)
     text = re.sub(r"\b\d{1,3}(?:\.\d{3})+\b", lambda m: m[0].replace(".", ""), text)  # 98.999 is one number
     # 14.40 is a time: "fjorten fyrre". 10.00 is just "ti".
@@ -231,7 +250,7 @@ def join(parts: list[tuple[Path, float]], target: Path, voices_differ: bool) -> 
     target.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
         ["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "-",
-         "-af", "loudnorm=I=-18:TP=-2", "-ar", "24000", "-b:a", "48k", "-map_metadata", "-1", str(target)],
+         "-af", "loudnorm=I=-18:TP=-2", "-ar", "24000", "-b:a", "32k", "-map_metadata", "-1", str(target)],
         input=numpy.concatenate(joined).tobytes(), check=True)
 
 
