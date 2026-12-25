@@ -19,7 +19,7 @@
 }
 else if (showMastery)
 {
-    string? onward = State.Graph.Onward(opened, c => State.ModuleFor(c) is not null).FirstOrDefault();
+    string? onward = State.Graph.Onward(opened, State.HasModule).FirstOrDefault();
     <main class="is-single">
         <div class="f-stack f-done" role="status" @ref="done">
             <div class="f-raise">
@@ -35,7 +35,7 @@ else if (showMastery)
             <div class="f-row label">
                 @if (onward is not null)
                 {
-                    <ActionButton Icon="up" Name="@ButtonNames.Onward(State.Graph[onward].Label)" IsMain Href="@(State.ModuleFor(onward) is null ? $"koncept/{onward}" : $"modul/{onward}")" />
+                    <ActionButton Icon="up" Name="@ButtonNames.Onward(State.Graph[onward].Label)" IsMain Href="@(State.HasModule(onward) ? $"modul/{onward}" : $"koncept/{onward}")" />
                 }
                 <ActionButton Icon="die" Name="En opgave til" OnClick="Next" />
             </div>
@@ -44,11 +44,11 @@ else if (showMastery)
 }
 else
 {
-    string? figure = State.FigureMarkup(task.Figure);
+    string? figure = State.HasFigure(task.Figure) ? task.Figure : null;
     <main class="@(task is GridTask or MirrorTask ? "is-grid" : task is EvidenceTask ? "is-passage" : figure is null ? "is-single" : "is-step")" @key="(task.Id, attempt)">
         @if (figure is not null)
         {
-            <div class="app-figure">@((MarkupString)figure)</div>
+            <div class="app-figure"><Figure Name="@figure" /></div>
         }
         @if (TaskAnswer.StandsAlone(task))
         {

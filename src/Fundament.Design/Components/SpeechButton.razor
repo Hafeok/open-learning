@@ -17,6 +17,8 @@
     /// <summary>The index of the word being said, and -1 at the end. A recording does not tell.</summary>
     [Parameter] public EventCallback<int> Word { get; set; }
 
+    protected override void OnInitialized() => Voice.Found += StateHasChanged;
+
     [JSInvokable]
     public Task OnWord(int index) => Word.InvokeAsync(index);
 
@@ -28,6 +30,7 @@
 
     public async ValueTask DisposeAsync()
     {
+        Voice.Found -= StateHasChanged;
         if (self is not null)
         {
             await Voice.StopAsync();
