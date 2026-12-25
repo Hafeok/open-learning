@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: potenser og nuller er regnet efter med hele tal af vilkårlig længde i et særskilt script.
 #
@@ -21,7 +22,10 @@ f:modul-potenser-af-ti a f:Module ;
     [ f:figure "ten-four-million" ;
       f:text "Andre store tal kan også skrives kort. 4 millioner er 4 gange {a:10} i {b:sjette}."@da ]
     [ f:figure "ten-sun" ;
-      f:text "Hvad kan det bruges til? Der er {a:150 millioner} kilometer til Solen. Det er 15 gange 10 i syvende. Forskere skriver sådan hele tiden. Så slipper de for at tælle nuller, og de laver færre fejl."@da ]
+      f:text "Hvad kan det bruges til? Der er {a:150 millioner} kilometer til Solen. Det er 15 gange 10 i syvende. Forskere skriver sådan hele tiden. Så slipper de for at tælle nuller, og de laver færre fejl."@da ;
+      f:sources (
+        [ f:claim "Der er cirka 150 millioner kilometer fra Jorden til Solen."@da ; f:title "Astronomisk enhed" ; f:url <https://lex.dk/astronomisk_enhed> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "ten-compare" ;
       f:text "Det er også let at se, hvad der er størst. Kig på {a:det lille tal} først. 2 gange 10 i ottende er meget mere end 9 gange 10 i sjette. Det store 9-tal hjælper ikke, når der mangler to nuller."@da ]
     [ f:figure "ten-million" ;

@@ -1,0 +1,129 @@
+@* Every crossing of two lines is a button. The drawing lies behind them. The four arrows move the last point one step, for a
+   finger that hit the crossing beside. A crossing never says its numbers, because they are what the child has to find. *@
+@using System.Globalization
+<div class="app-plane" style="@Css($"--cols:{Across.Count};--rows:{Up.Count};--ask:{Task.Prompt.Length / LettersOnALine + 1}")">
+    <div class="app-board" role="group" aria-label="Koordinatsystem">
+        <svg viewBox="@Css($"0 0 {Across.Count + 1} {Up.Count + 1}")" aria-hidden="true">
+            @for (int i = 0; i < Across.Count; i++)
+            {
+                <path class="@(i == AxisX ? "is-axis" : "")" d="@Css($"M{X(i)} {Top}V{Bottom}")" />
+            }
+            @for (int i = 0; i < Up.Count; i++)
+            {
+                <path class="@(i == AxisY ? "is-axis" : "")" d="@Css($"M{X(0)} {Y(i)}H{X(Across.Count - 1)}")" />
+            }
+            @foreach (PlanePoint point in Task.Given)
+            {
+                <circle class="is-given" cx="@Css($"{X(Across.IndexOf(point.X))}")" cy="@Css($"{Y(Up.IndexOf(point.Y))}")" r=".2" />
+            }
+        </svg>
+        @for (int i = 0; i < Across.Count; i++)
+        {
+            <span class="is-across" style="@Css($"grid-area:{Up.Count + 1}/{i + 2}")">@NumberTask.Show(Across[i].ToString())</span>
+        }
+        @for (int i = 0; i < Up.Count; i++)
+        {
+            <span style="@Css($"grid-area:{Up.Count - i}/1")">@NumberTask.Show(Up[i].ToString())</span>
+        }
+        @for (int r = Up.Count - 1; r >= 0; r--)
+        {
+            @for (int c = 0; c < Across.Count; c++)
+            {
+                (int column, int row) = (c, r);
+                bool isPlaced = placed.Contains((column, row));
+                <button class="@(isPlaced && placed[^1] == (column, row) ? "is-last" : "")" aria-pressed="@(isPlaced ? "true" : "false")" disabled="@(Disabled || IsGiven((column, row)))"
+                        style="@Css($"grid-area:{Up.Count - row}/{column + 2}")" aria-label="@($"Kryds: linje {column + 1} fra venstre, linje {row + 1} nedefra")"
+                        @onclick="() => TapAsync((column, row))"></button>
+            }
+        }
+    </div>
+    @if (Task.Up.Name is { } upName)
+    {
+        <b class="app-up-name label">@upName</b>
+    }
+    @if (Task.Across.Name is { } acrossName)
+    {
+        <b class="app-across-name label">@acrossName</b>
+    }
+    <div class="f-row" hidden="@Disabled">
+        @foreach ((string name, string css, int dx, int dy) in Moves)
+        {
+            <button @key="name" class="f-btn f-btn--round @css" aria-label="@name" disabled="@(!CanMove(dx, dy))" @onclick="() => MoveAsync(dx, dy)"><Icon Name="back" /></button>
+        }
+    </div>
+</div>
+
+@code {
+    // About so many letters of the question fit on one line below the board. The lines take their height from the board.
+    private const int LettersOnALine = 42;
+
+    private static readonly (string Name, string Css, int X, int Y)[] Moves =
+    [
+        ("Et skridt til venstre", "", -1, 0), ("Et skridt ned", "is-down", 0, -1),
+        ("Et skridt op", "is-up", 0, 1), ("Et skridt til højre", "app-ahead", 1, 0),
+    ];
+
+    // Each point as the number of its lines, from the lower left corner. The last one is the one the arrows move.
+    private readonly List<(int Column, int Row)> placed = [];
+
+    [Parameter, EditorRequired] public PointTask Task { get; set; } = null!;
+
+    /// <summary>The wrong answer from the last attempt, to be put right.</summary>
+    [Parameter] public string? Initial { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>The points when all are placed, otherwise null.</summary>
+    [Parameter] public EventCallback<string?> AnswerChanged { get; set; }
+
+    private List<Numeral> Across => [.. Task.Across.Ticks];
+    private List<Numeral> Up => [.. Task.Up.Ticks];
+
+    // The line through 0 is drawn thick, or the first line when 0 is not there.
+    private int AxisX => Math.Max(0, Across.IndexOf(0));
+    private int AxisY => Math.Max(0, Up.IndexOf(0));
+
+    private const decimal Top = .5m;
+    private decimal Bottom => Up.Count - .5m;
+    private static decimal X(int column) => column + 1.5m;
+    private decimal Y(int row) => Up.Count - row - .5m;
+
+    protected override void OnInitialized() =>
+        placed.AddRange((Task.Read(Initial) ?? []).Select(p => (Across.IndexOf(p.X), Up.IndexOf(p.Y))));
+
+    private bool IsGiven((int Column, int Row) place) => Task.Given.Contains(PointAt(place));
+
+    private PlanePoint PointAt((int Column, int Row) place) => new(Across[place.Column], Up[place.Row]);
+
+    private Task TapAsync((int Column, int Row) place)
+    {
+        bool wasThere = placed.Remove(place);
+        if (!wasThere || Task.Points.Count == 1)
+        {
+            // All are placed already: then the child is moving the last one.
+            if (placed.Count == Task.Points.Count)
+            {
+                placed.RemoveAt(placed.Count - 1);
+            }
+
+            placed.Add(place);
+        }
+
+        return ChangedAsync();
+    }
+
+    private bool CanMove(int x, int y) => placed.Count > 0 && Moved(x, y) is var (column, row)
+        && column >= 0 && column < Across.Count && row >= 0 && row < Up.Count && !placed.Contains((column, row)) && !IsGiven((column, row));
+
+    private (int Column, int Row) Moved(int x, int y) => (placed[^1].Column + x, placed[^1].Row + y);
+
+    private Task MoveAsync(int x, int y)
+    {
+        placed[^1] = Moved(x, y);
+        return ChangedAsync();
+    }
+
+    private Task ChangedAsync() =>
+        AnswerChanged.InvokeAsync(placed.Count == Task.Points.Count ? PointTask.Format(placed.Select(PointAt)) : null);
+
+    private static string Css(FormattableString text) => text.ToString(CultureInfo.InvariantCulture);
+}

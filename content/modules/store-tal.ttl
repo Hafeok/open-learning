@@ -1,7 +1,7 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: tallene er regnet efter, og rækkefølgerne er sorteret med et særskilt script.
-# Danmarks befolkning er cirka 6 millioner: https://www.worldometers.info/da/verdensbefolkning/danmark-befolkning/
 #
 # En kubikmeter er 100 gange 100 gange 100 kubikcentimeter, altså en million. En million sekunder er 11,6 døgn.
 
@@ -10,7 +10,10 @@ f:modul-store-tal a f:Module ;
   f:question "Hvordan kan man læse et tal med syv cifre?"@da ;
   f:steps (
     [ f:figure "big-million" ;
-      f:text "Det her tal er en million. Der bor cirka 6 millioner mennesker i Danmark. Om lidt kan du læse alle tal op til en million."@da ]
+      f:text "Det her tal er en million. Der bor cirka 6 millioner mennesker i Danmark. Om lidt kan du læse alle tal op til en million."@da ;
+      f:sources (
+        [ f:claim "Der bor cirka 6 millioner mennesker i Danmark."@da ; f:title "Danmarks befolkning" ; f:url <https://lex.dk/Danmarks_befolkning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "big-thousand" ;
       f:text "10 hundreder er ét tusind. Det skriver man 1000."@da ]
     [ f:figure "big-groups" ;
