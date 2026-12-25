@@ -35,6 +35,13 @@ LARGE = [(18, "trillion"), (15, "billiard"), (12, "billion"), (9, "milliard"), (
 os.environ.setdefault("TQDM_DISABLE", "1")
 # Latin names, with the spelling that makes the voice say them as they are said in Danish.
 NAMES = dict(line.split("\t") for line in Path(__file__).with_name("speech-names.tsv").read_text("utf-8").splitlines())
+SHORT = {"m/s": "meter i sekundet", "km/t": "kilometer i timen", "=": "er lig med",
+         "USA": "u es a", "SI": "es i", "LED": "el e de", "DNA": "de en a"}
+ROMAN = {"C": "ce", "X": "eks", "V": "ve", "I": "i"}
+NOT_COUNTED = "og|er|plus|minus|gange|delt|med|i|til|fra|mere|mindre|større|under|over|uden|på|af|ad|for|eller|lig|giver|bliver|blev|tilbage|hver"
+NEUTER = "ton|kiloton|megaton|mol|gram|kilogram|kilo|milligram|riskorn|felt|tal|sekund|minut|lag|træk|år|glas"
+MEASURED = "gange|gram|kilogram|milligram|meter|kilometer|liter|kroner|elektroner|punkter|korn|år|ton|sekunder|omgange"
+DECADES = ["tyverne", "trediverne", "fyrrerne", "halvtredserne", "tresserne", "halvfjerdserne", "firserne", "halvfemserne"]
 CACHE = Path.home() / ".cache" / "fundament-speech"
 
 
@@ -47,6 +54,9 @@ def spoken(text: str) -> str:
         return f"{name[0].upper()}{name[1:]}."  # the full stop keeps the voice from trailing off
     for name, said in NAMES.items():
         text = re.sub(rf"\b{name}\b", said, text)
+    for short, said in SHORT.items():
+        text = re.sub(rf"(?<!\w){short}(?!\w)", said, text)
+    text = re.sub(r"\b[CXVI]{3,}\b", lambda m: " ".join(ROMAN[letter] for letter in m[0]), text)
     text = re.sub(r"\b\d{1,3}(?:\.\d{3})+\b", lambda m: m[0].replace(".", ""), text)  # 98.999 is one number
     # 14.40 is a time: "fjorten fyrre". 10.00 is just "ti".
     text = re.sub(r"\b(\d{1,2})\.([0-5])(\d)\b(?![\d.]*\d)",
@@ -54,8 +64,16 @@ def spoken(text: str) -> str:
     text = re.sub(r"\bkr\.(?=\s+[A-ZÆØÅ]|$)", "kroner.", text)
     text = re.sub(r"\b1 kr\.", "en krone", text)
     text = re.sub(r"\bkr\.", "kroner", text)
-    # "1 bolle" is "en bolle", but "rest 1" and "1 plus 2" are "et". A noun with "et" needs its own rule.
-    text = re.sub(r"\b1 (?!(?:og|er|plus|minus|gange|delt|med|i|til|fra|mere)\b)(?=[a-zæøå])", "en ", text)
+    def ordinal(n: int) -> str:
+        return re.sub(r"(?<=[sr])ende$", "indstyvende", num2words(n, lang="da", to="ordinal")) if n >= 50 else num2words(n, lang="da", to="ordinal")
+
+    text = re.sub(r"[»«]", "", text)
+    text = re.sub(r"\b(\d*)x\b", lambda m: f"{m[1]} eks".strip(), text)  # 2x is "to eks"
+    # "1 bolle" is "en bolle", but "rest 1" and "1 plus 2" are "et", and so is "1 gram".
+    text = re.sub(rf"\b1 (?!(?:{NOT_COUNTED}|{NEUTER})\b)(?=[a-zæøå])", "en ", text)
+
+    def year(n: str) -> str:
+        return f"{number(int(n[:2]))} hundrede" + (f" og {number(int(n[2:]))}" if n[2:] != "00" else "")
 
     def number(n: int) -> str:
         """Large numbers in separate words: the voice stumbles over "ettusindeogfemhundrede"."""
@@ -69,6 +87,14 @@ def spoken(text: str) -> str:
             head = f"en {name}" if count == 1 else f"{number(count)} {name}er"
         return head if not rest else f"{head} {'og ' if rest < 100 else ''}{number(rest)}"
 
+    # "i 1982" is "nitten hundrede og toogfirs", and "1790'erne" is "sytten hundrede og halvfemserne".
+    text = re.sub(r"\b(1[1-9])([2-9])0'erne\b",
+                  lambda m: f"{number(int(m[1]))} hundrede og {DECADES[int(m[2]) - 2]}", text)
+    text = re.sub(rf"\b((?:i|omkring|siden) )((?:1[1-9]\d\d(?:, | og )?)+)(?! ?(?:{MEASURED}))(?!\d)",
+                  lambda m: m[1] + re.sub(r"\d{4}", lambda y: year(y[0]), m[2]), text, flags=re.IGNORECASE)
+    text = re.sub(r"(\d+)'ere\b", lambda m: f"{number(int(m[1]))}re", text)
+    # "den 29. februar" and "den 3., 10. og 17."
+    text = re.sub(r"\b(\d{1,2})\.(?=,| og \d| (?!eks\b)[a-zæøå])", lambda m: ordinal(int(m[1])), text)
     text = re.sub(r"(\d+),(\d+)", lambda m: f"{m[1]} komma {' '.join(m[2])}", text)
     return re.sub(r"\d+", lambda m: number(int(m.group())), text)
 
