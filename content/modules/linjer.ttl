@@ -1,0 +1,202 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: linjerne på kortene er givet ved punkter på tern. Et script regner ud, om de er parallelle, vinkelrette eller ingen af delene. Det samme gælder firkanternes sider.
+# Antallet af kryds er talt af et script, der tager to linjer ad gangen.
+
+f:modul-linjer a f:Module ;
+  f:teaches f:linjer ;
+  f:question "Mødes to togskinner et sted langt ude?"@da ;
+  f:steps (
+    [ f:figure "par-rails" ;
+      f:text "Står du på et spor, ser {a:skinnerne} ud til at mødes langt ude. Men to af togets hjul sidder fast på den samme stang. Så er der lige langt mellem hjulene hele vejen. Det må der også være mellem skinnerne. De mødes aldrig."@da ;
+      f:sources (
+        [ f:claim "To hjul på et tog sidder fast på den samme aksel."@da ; f:title "jernbanemateriel" ; f:url <https://lex.dk/jernbanemateriel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "par-rails" ;
+      f:text "Hvorfor ser det så sådan ud? Alt ser mindre ud, jo længere væk det er. Det gælder også afstanden mellem {a:skinnerne}. Til sidst er den så lille, at dit øje ikke kan se den."@da ]
+    [ f:figure "par-eye" ;
+      f:text "Hvorfor ser noget mindre ud langt væk? Tænk på en streg fra dit øje til hver skinne. De to streger laver en vinkel. {a:Tæt på} er vinklen stor, og {b:langt væk} er den lille. Øjet ser vinklen og ikke meterne."@da ]
+    [ f:figure "par-same-distance" ;
+      f:text "To {a:linjer}, der aldrig mødes, uanset hvor lange de bliver, hedder parallelle. De ligger på den samme flade, og {b:afstanden} er ens hele vejen. De behøver ikke være vandrette. De skal bare gå samme vej."@da ]
+    [ f:figure "par-almost" ;
+      f:text "Er to linjer parallelle, fordi de ikke mødes på papiret? Nej. En linje er tænkt uendelig lang. {a:De her} nærmer sig hinanden lidt efter lidt. Gør dem længere, så mødes de uden for papiret."@da ]
+    [ f:figure "par-perp" ;
+      f:text "Linjer kan også krydse. {a:Den ene} og {b:den anden} laver her en ret vinkel. Så siger man, at de står vinkelret på hinanden. Se: alle fire hjørner i krydset er rette."@da ;
+      f:sources (
+        [ f:claim "To linjer er vinkelrette, når de danner en vinkel på 90 grader."@da ; f:title "vinkelret" ; f:url <https://lex.dk/vinkelret> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "par-perp-why" ;
+      f:text "Hvorfor bliver alle fire rette, når ét er det? En lige linje er en halv omgang. Tag {a:en kvart omgang} væk, og der er {b:en kvart} tilbage. Sådan går det hele vejen rundt om krydset."@da ]
+    [ f:figure "par-shortest" ;
+      f:text "Hvad er den korteste vej fra et punkt til en linje? Det er {a:den vinkelrette}. {b:En skrå vej} skal både hen til linjen og til siden. Derfor måler man altid en afstand vinkelret. Og derfor går man lige over vejen."@da ]
+    [ f:figure "par-tilted" ;
+      f:text "Vinkelret er ikke det samme som lodret. Lodret er lige ned mod Jorden, som {b:et lod} i en snor. Vandret er som overfladen på stille vand. Et skråt kryds kan godt være vinkelret, for det handler kun om vinklen."@da ]
+    [ f:figure "par-two-perp" ;
+      f:text "Nu mødes de to idéer. {a:To linjer} står begge vinkelret på {b:den samme linje}. Så er de parallelle. Hvis de mødtes, blev det til en trekant med to rette vinkler. Sådan en findes ikke."@da ]
+    [ f:figure "par-draw" ;
+      f:text "Det kan du bruge til at tegne med. Læg et ark papir op ad en lineal, og tegn langs {a:kanten}. Skub arket lidt, og tegn igen. Begge streger er vinkelrette på linealen. Så er de parallelle."@da ]
+    [ f:figure "par-grid" ;
+      f:text "På ternet papir kan du se det på trinnene. Begge {a:linjer} går {b:3 hen, hver gang de går 1 op}. De har samme trin, så de går samme vej. Derfor er de parallelle."@da ]
+    [ f:figure "par-grid-perp" ;
+      f:text "Vinkelret kan også ses. {a:Den ene linje} går 3 hen og 1 op. {b:Den anden} går 1 tilbage og 3 op. De to tal har byttet plads, og den ene retning er vendt om."@da ]
+    [ f:figure "par-grid-perp" ;
+      f:text "Hvorfor virker det? Drej hele tegningen en kvart omgang mod uret. Det, der gik hen, går nu op, og det, der gik op, går nu tilbage. {a:Den første linje} bliver til {b:den anden}. Og en kvart omgang er en ret vinkel."@da ]
+    [ f:figure "par-shapes" ;
+      f:text "Et rektangel har to par parallelle sider: {a:et par} og {b:et par til}. Det har et parallelogram også, og det er derfra, det har sit navn. Et trapez har {a:ét par}."@da ;
+      f:sources (
+        [ f:claim "Et trapez har netop ét par parallelle sider."@da ; f:title "trapez (firkant)" ; f:url <https://lex.dk/trapez_-_firkant> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Et parallelogram har to par parallelle sider, og navnet kommer af parallel og linje."@da ; f:title "parallelogram" ; f:url <https://lex.dk/parallelogram> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "par-skew" ;
+      f:text "I rummet kan to linjer undgå at mødes uden at være parallelle. {a:Vejen over broen} og {b:vejen under} mødes ikke, men de går heller ikke samme vej. Sådan to hedder vindskæve. Derfor skal parallelle linjer ligge på den samme flade."@da ;
+      f:sources (
+        [ f:claim "Vindskæve linjer ligger ikke i samme plan. De er ikke parallelle og skærer ikke hinanden."@da ; f:title "vindskæve linjer" ; f:url <https://lex.dk/vindsk%C3%A6ve_linjer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "par-globe" ;
+      f:text "På en kugle er det helt anderledes. {a:To linjer} går begge vinkelret op fra {b:ækvator} og drejer aldrig til siden. På papir ville de være parallelle. På Jorden mødes de i Nordpolen. Trekanten har to rette vinkler, for fladen er krum."@da ;
+      f:sources (
+        [ f:claim "På en kugle krydser to rette linjer altid hinanden."@da ; f:title "Ikke-euklidisk geometri" ; f:url <https://da.wikipedia.org/wiki/Ikke-euklidisk_geometri> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "par-euclid" ;
+      f:text "For over 2000 år siden skrev grækeren Euklid, hvordan geometri hænger sammen. Han måtte antage noget. Gennem et punkt ved siden af en linje går der kun {a:én parallel}. Han brugte andre ord, men det betyder det samme. I 2000 år prøvede folk at bevise det, men det lykkedes aldrig."@da ;
+      f:sources (
+        [ f:claim "Euklid levede cirka 300 år før vores tidsregning."@da ; f:title "Euklid (fra Alexandria)" ; f:url <https://lex.dk/Euklid_-_fra_Alexandria> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Parallelaksiomet siger, at der højst går én parallel linje gennem et punkt uden for linjen."@da ; f:title "parallelaksiomet" ; f:url <https://lex.dk/parallelaksiomet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "par-euclid" ;
+      f:text "For cirka 200 år siden fandt man andre geometrier, hvor det ikke passer. Senere viste man, at de hænger lige så godt sammen. Det er altså en regel, man vælger. På fladt papir passer den. Til rummet omkring stjerner bruger man en krum geometri."@da ;
+      f:sources (
+        [ f:claim "Lobatjevskij i 1829 og Bolyai i 1832 beskrev en geometri, hvor parallelaksiomet ikke gælder."@da ; f:title "geometri" ; f:url <https://lex.dk/geometri> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Parallelaksiomet kan ikke bevises ud fra de andre aksiomer."@da ; f:title "Ikke-euklidisk geometri" ; f:url <https://da.wikipedia.org/wiki/Ikke-euklidisk_geometri> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Masse får rummet til at krumme."@da ; f:title "relativitetsteori" ; f:url <https://lex.dk/relativitetsteori> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "par-illusion" ;
+      f:text "Er {a:de lange linjer} parallelle? De ser skæve ud, men mål afstanden begge steder. Den er ens, for de små streger snyder øjet. Forskere diskuterer stadig, hvordan den slags synsbedrag virker. Derfor måler man, når det skal være rigtigt."@da ;
+      f:sources (
+        [ f:claim "Man diskuterer stadig, hvorfor øjet bliver snydt af den slags synsbedrag."@da ; f:title "illusioner" ; f:url <https://lex.dk/illusioner> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Skrå småstreger får parallelle linjer til at se skæve ud. Det hedder Zöllners synsbedrag."@da ; f:title "Zöllner illusion" ; f:url <https://en.wikipedia.org/wiki/Z%C3%B6llner_illusion> ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:linjer-sorter
+    f:linjer-sekskant
+    f:linjer-rette-i-kryds
+    f:linjer-stort-h
+    f:linjer-trin-parallel
+    f:linjer-trin-vinkelret
+    f:linjer-firkanter
+    f:linjer-korteste-vej
+    f:linjer-veje
+    f:linjer-kryds
+    f:linjer-fire-linjer
+    f:linjer-fire-linjer-to
+    f:linjer-paa-globen
+  ) .
+
+f:linjer-sorter a f:SortTask ; f:exercises f:linjer ;
+  f:prompt "Er linjerne parallelle, vinkelrette eller ingen af delene? Tænk på dem som uendelig lange, og tæl trinnene på ternene."@da ;
+  f:groups (
+    [ f:label "Parallelle"@da ; f:cards ( f:linjepar-a f:linjepar-d f:linjepar-g ) ]
+    [ f:label "Vinkelrette"@da ; f:cards ( f:linjepar-b f:linjepar-e ) ]
+    [ f:label "Ingen af delene"@da ; f:cards ( f:linjepar-c f:linjepar-f ) ]
+  ) ;
+  f:hint "Hvor mange tern går hver linje hen, og hvor mange op? Er trinnene ens, eller er de byttet om?"@da ;
+  f:because "Par 3 ser næsten parallelle ud, men den ene stiger hurtigere. Par 6 krydser næsten vinkelret, men ikke helt."@da .
+
+f:linjer-sekskant a f:NumberTask ; f:exercises f:linjer ;
+  f:figure "par-task-hexagon" ;
+  f:prompt "Hvor mange par parallelle sider har sekskanten?"@da ;
+  f:answer 3 ;
+  f:hint "Vælg en side. Hvilken side ligger lige overfor?"@da ;
+  f:because "Hver side er parallel med den lige overfor. 6 sider er 3 par."@da .
+
+f:linjer-rette-i-kryds a f:NumberTask ; f:exercises f:linjer ;
+  f:prompt "To linjer krydser hinanden, og den ene vinkel er ret. Hvor mange rette vinkler er der i alt i krydset?"@da ;
+  f:answer 4 ;
+  f:hint "På hver side af en lige linje er der en halv omgang."@da ;
+  f:because "Halvdelen af en halv omgang er en kvart. Så bliver de tre andre også rette."@da .
+
+f:linjer-stort-h a f:NumberTask ; f:exercises f:linjer ;
+  f:figure "par-task-h" ;
+  f:prompt "Hvor mange af figurens 12 sider er lodrette?"@da ;
+  f:answer 6 ;
+  f:hint "Gå rundt langs kanten. Hver gang du drejer i et hjørne, skifter du mellem lodret og vandret."@da ;
+  f:because "Siderne skiftes: lodret, vandret, lodret, vandret. Så er 6 af de 12 lodrette, og de er alle parallelle."@da .
+
+f:linjer-trin-parallel a f:NumberTask ; f:exercises f:linjer ;
+  f:figure "par-task-grid1" ;
+  f:prompt "Linjen går 3 hen for hvert 1 op. Du tegner en parallel linje fra A. Hvor mange tern er du gået op, når du er gået 9 hen?"@da ;
+  f:answer 3 ;
+  f:hint "Den nye linje skal have de samme trin. Hvor mange trin tager du, når du går 9 hen?"@da ;
+  f:because "3, 6, 9 er tre trin, og hvert trin går 1 op."@da .
+
+f:linjer-trin-vinkelret a f:NumberTask ; f:exercises f:linjer ;
+  f:figure "par-task-grid2" ;
+  f:prompt "Linjen går 4 hen og 1 op. Du tegner en vinkelret linje fra punktet. Hvor mange tern skal du gå op, når du går 1 tilbage?"@da ;
+  f:answer 4 ;
+  f:hint "Drej trinnet en kvart omgang mod uret i hovedet. Hvor peger de 4 hen nu?"@da ;
+  f:because "De to tal bytter plads. 4 hen bliver til 4 op, og 1 op bliver til 1 tilbage."@da .
+
+f:linjer-firkanter a f:SortTask ; f:exercises f:linjer ;
+  f:prompt "Hvor mange par parallelle sider har hver firkant?"@da ;
+  f:groups (
+    [ f:label "To par"@da ; f:cards ( f:parsider-kvad f:parsider-para f:parsider-rom ) ]
+    [ f:label "Ét par"@da ; f:cards ( f:parsider-trap f:parsider-trap2 ) ]
+    [ f:label "Ingen par"@da ; f:cards ( f:parsider-skaev f:parsider-drage ) ]
+  ) ;
+  f:hint "Tag to sider, der ligger over for hinanden. Gør dem længere i tankerne. Mødes de?"@da ;
+  f:because "De parallelle sider kan også stå op, som i figur 5. I figur 7 mødes siderne over for hinanden, hvis du gør dem længere."@da .
+
+f:linjer-korteste-vej a f:OrderTask ; f:exercises f:linjer ;
+  f:figure "par-task-points" ;
+  f:prompt "Du skal fra P til et sted på linjen. Læg stederne i orden. Den korteste vej skal ligge først."@da ;
+  f:order ( "C"@da "D"@da "B"@da "A"@da "E"@da ) ;
+  f:hint "Lige ned er kortest. Hvor langt til siden skal du for at nå de andre?"@da ;
+  f:because "C ligger lige under P. Jo længere til siden, jo længere bliver den skrå vej."@da .
+
+f:linjer-veje a f:NumberTask ; f:exercises f:linjer ;
+  f:prompt "Vej 2 er vinkelret på vej 1. Vej 3 er vinkelret på vej 2, og sådan bliver det ved til vej 7. Alle veje er helt lige. Hvor mange af de andre veje er parallelle med vej 1?"@da ;
+  f:answer 3 ;
+  f:hint "Tegn de første tre veje. Hvordan ligger vej 3 i forhold til vej 1?"@da ;
+  f:because "Vej 3, 5 og 7 er parallelle med vej 1. Hver anden vej går samme vej."@da .
+
+f:linjer-kryds a f:NumberTask ; f:exercises f:linjer ;
+  f:figure "par-task-roads" ;
+  f:prompt "Hvor mange kryds er der, hvor en vej møder en anden?"@da ;
+  f:answer 12 ;
+  f:hint "Følg én af de tre veje. Hvor mange kryds kommer du igennem?"@da ;
+  f:because "Hver af de 3 veje krydser 4 andre. 4, 8, 12. De parallelle krydser aldrig hinanden."@da .
+
+f:linjer-fire-linjer a f:NumberTask ; f:exercises f:linjer ;
+  f:prompt "Fire uendelig lange linjer ligger på et bord. Ingen er parallelle, og der er aldrig tre gennem samme punkt. Hvor mange kryds er der?"@da ;
+  f:answer 6 ;
+  f:hint "Tegn to linjer. Tegn så den tredje. Hvor mange nye kryds giver den, og hvor mange giver den fjerde?"@da ;
+  f:because "Linje 2 giver 1 kryds, linje 3 giver 2 nye, og linje 4 giver 3 nye. Det er 6."@da .
+
+f:linjer-fire-linjer-to a f:NumberTask ; f:exercises f:linjer ;
+  f:prompt "Fire uendelig lange linjer ligger på et bord. Præcis to af dem er parallelle, og der er aldrig tre gennem samme punkt. Hvor mange kryds er der?"@da ;
+  f:answer 5 ;
+  f:hint "Hvilket kryds forsvinder, når to linjer går samme vej?"@da ;
+  f:because "De to parallelle mødes ikke mere. Ét kryds er væk, så der er 5."@da .
+
+f:linjer-paa-globen a f:NumberTask ; f:exercises f:linjer ;
+  f:prompt "To fly er 100 kilometer fra hinanden på ækvator. De flyver begge lige mod nord. De bliver ved ligeud, til de har været hele vejen rundt om Jorden. Hvor mange steder krydser deres veje hinanden?"@da ;
+  f:answer 2 ;
+  f:hint "Hvor mødes vejene første gang? Hvad er der på den anden side af kuglen?"@da ;
+  f:because "Vejene krydser ved Nordpolen og ved Sydpolen. På en flad Jord ville de være parallelle."@da .
+
+f:linjepar-a a f:Card ; f:label "par 1"@da ; f:figure "par-card-a" ; f:source <https://lex.dk/vinkelret> .
+f:linjepar-d a f:Card ; f:label "par 4"@da ; f:figure "par-card-d" ; f:source <https://lex.dk/vinkelret> .
+f:linjepar-g a f:Card ; f:label "par 7"@da ; f:figure "par-card-g" ; f:source <https://lex.dk/vinkelret> .
+f:linjepar-b a f:Card ; f:label "par 2"@da ; f:figure "par-card-b" ; f:source <https://lex.dk/vinkelret> .
+f:linjepar-e a f:Card ; f:label "par 5"@da ; f:figure "par-card-e" ; f:source <https://lex.dk/vinkelret> .
+f:linjepar-c a f:Card ; f:label "par 3"@da ; f:figure "par-card-c" ; f:source <https://lex.dk/vinkelret> .
+f:linjepar-f a f:Card ; f:label "par 6"@da ; f:figure "par-card-f" ; f:source <https://lex.dk/vinkelret> .
+f:parsider-kvad a f:Card ; f:label "figur 1"@da ; f:figure "par-card-q-kvad" ; f:source <https://lex.dk/firkant> .
+f:parsider-para a f:Card ; f:label "figur 4"@da ; f:figure "par-card-q-para" ; f:source <https://lex.dk/firkant> .
+f:parsider-rom a f:Card ; f:label "figur 6"@da ; f:figure "par-card-q-rom" ; f:source <https://lex.dk/firkant> .
+f:parsider-trap a f:Card ; f:label "figur 2"@da ; f:figure "par-card-q-trap" ; f:source <https://lex.dk/firkant> .
+f:parsider-trap2 a f:Card ; f:label "figur 5"@da ; f:figure "par-card-q-trap2" ; f:source <https://lex.dk/firkant> .
+f:parsider-skaev a f:Card ; f:label "figur 3"@da ; f:figure "par-card-q-skaev" ; f:source <https://lex.dk/firkant> .
+f:parsider-drage a f:Card ; f:label "figur 7"@da ; f:figure "par-card-q-drage" ; f:source <https://lex.dk/firkant> .
