@@ -77,7 +77,8 @@ else
                     <SplitWordAnswer Task="split" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
                     break;
                 case NumberTask:
-                    <NumberAnswer HasMinus="@(State.ModuleFor(ConceptId)?.HasNegativeAnswers == true)" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" Submitted="AnswerAsync" />
+                    Module? module = State.ModuleFor(ConceptId);
+                    <NumberAnswer HasMinus="@(module?.HasNegativeAnswers == true)" HasComma="@(module?.HasDecimalAnswers == true)" HasBar="@(module?.HasFractionAnswers == true)" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" Submitted="AnswerAsync" />
                     break;
                 case GearTask gears:
                     <GearAnswer Task="gears" Initial="@previous" Disabled="@(correct is not null)" IsTurning="@(correct == true)" AnswerChanged="a => answer = a" />

@@ -160,6 +160,9 @@ public sealed class ContentPackage
 
     private static int Number(string text) => int.Parse(text, CultureInfo.InvariantCulture);
 
+    private static Numeral ReadNumeral(string text) =>
+        Numeral.Parse(text) ?? throw new FormatException($"\"{text}\" is not a number");
+
     private static LearningTask ReadTask(RdfGraph graph, RdfTerm task)
     {
         string id = task.LocalName()!;
@@ -177,12 +180,14 @@ public sealed class ContentPackage
             "SplitWordTask" => new SplitWordTask(
                 id, concept, prompt, hint, because, graph.RequiredText(task, "word"), Texts("parts")),
             "NumberTask" => new NumberTask(
-                id, concept, prompt, hint, because, Number(graph.RequiredText(task, "answer")), graph.Text(task, "build")),
+                id, concept, prompt, hint, because, Written("answer"), graph.Text(task, "build"))
+            {
+                IsExact = graph.Text(task, "exact") == "true",
+            },
             "GridTask" => new GridTask(id, concept, prompt, hint, because, Number(graph.RequiredText(task, "cells"))),
             "LineTask" => new LineTask(
-                id, concept, prompt, hint, because, Number(graph.RequiredText(task, "answer")),
-                Number(graph.RequiredText(task, "from")), Number(graph.RequiredText(task, "to")),
-                Number(graph.RequiredText(task, "step")), Texts("marks").Select(Number).ToList()),
+                id, concept, prompt, hint, because, Written("answer"), Written("from"), Written("to"), Written("step"),
+                Texts("marks").Select(ReadNumeral).ToList()),
             "OrderTask" => new OrderTask(id, concept, prompt, hint, because, Texts("order")),
             "GearTask" => new GearTask(id, concept, prompt, hint, because, Texts("teeth").Select(Number).ToList()),
             "MirrorTask" => new MirrorTask(id, concept, prompt, hint, because, ReadMirror(graph, task)),
@@ -209,6 +214,8 @@ public sealed class ContentPackage
             _ => throw new FormatException($"Unknown task type {type}"),
         };
         return read with { Figure = graph.Text(task, "figure"), Sources = ReadSources(graph, task) };
+
+        Numeral Written(string localName) => ReadNumeral(graph.RequiredText(task, localName));
 
         List<string> Texts(string localName) => graph.List(task, localName).Select(t => t.Value()).ToList();
 
