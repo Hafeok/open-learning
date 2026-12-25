@@ -1,13 +1,11 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver Rækkefølgen betyder noget og Ind og ud. Gentagelser kommer senere (f:loekke). Derfor står der gør dette 8 gange i almindelige ord.
 # Og, eller og ikke får deres eget koncept (f:sande-udsagn). Her står kun ordet og, som man bruger det til daglig.
 #
 # Kontrol af facit: et særskilt script kører reglen på gitteret og viser hvert skridt. Reglerne for tal er kørt med tallene i opgaven, også dem på grænsen.
-# Kortene med katten er Wasons opgave: https://en.wikipedia.org/wiki/Wason_selection_task. Alle fire kort er prøvet med begge slags bagsider.
-#
-# Hvis a, så b betyder ikke hvis b, så a: https://en.wikipedia.org/wiki/Affirming_the_consequent
-# To grænser, så varmen ikke tænder og slukker hele tiden: https://en.wikipedia.org/wiki/Hysteresis
+# Kortene med katten ligner Wasons opgave. Alle fire kort er prøvet med begge slags bagsider.
 
 f:modul-betingelse a f:Module ;
   f:teaches f:betingelse ;
@@ -18,11 +16,15 @@ f:modul-betingelse a f:Module ;
     [ f:figure "if-words" ;
       f:text "Et program siger det med to ord: hvis og så. Efter hvis står {a:betingelsen}. Den er enten sand eller falsk, aldrig midt imellem. Efter så står {b:handlingen}. Den sker kun, når betingelsen er sand."@da ]
     [ f:figure "if-words" ;
-      f:text "Hvordan kan programmet vide, om det regner? Det får det ind fra en føler. Føleren giver et tal eller et signal, og programmet sammenligner. Det tænker ikke. Du har tænkt på forhånd, og programmet følger det."@da ]
+      f:text "Hvordan kan programmet vide, om det regner? Det får det ind fra en føler. Føleren giver et tal eller et signal, og programmet sammenligner. Det tænker ikke. Du har tænkt på forhånd, og programmet følger det."@da ;
+      f:sources (
+        [ f:claim "En sensor giver et signal, og en styring bestemmer, hvad der skal ske."@da ; f:title "Sensor" ; f:url <https://lex.dk/sensor> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "if-tip" ;
       f:text "Hvordan kan en ting sammenligne uden at tænke? Husk Herons automat. I den ene ende hænger proppen og holder imod. Er mønten tung nok, går vippen. Er den for let, sker der ingenting. Så er det vægten, der vælger."@da ]
     [ f:figure "if-tip" ;
-      f:text "Inde i en computer er der ingen vipper. Dér er det små kontakter, der er åbne eller lukkede. Men tanken er den samme. Nogen har bygget dem, så det, der kommer ind, afgør, hvad der sker."@da ]
+      f:text "Inde i en computer er der ingen vipper. Dér er det små kontakter, der er åbne eller lukkede. Men tanken er den samme. Nogen har bygget dem, så det, der kommer ind, afgør, hvad der sker."@da ;
+      f:sources (
+        [ f:claim "Transistorer i en computer virker mest som kontakter, der er tændt eller slukket."@da ; f:title "Transistor (dansk Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Transistor> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "if-words" ;
       f:text "Er støvregn så regn? Det må du bestemme, før programmet kører. Du vælger en grænse, fx mere end 5 dråber på føleren. Så er svaret altid sandt eller falsk. Verden er ikke altid så skarp, men betingelsen er."@da ]
     [ f:figure "if-else" ;
@@ -40,19 +42,28 @@ f:modul-betingelse a f:Module ;
     [ f:figure "if-edge" ;
       f:text "Pas på grænsen. {a:Over 20} er ikke det samme som {b:20 eller mere}. Forskellen er kun ét tal: 20 selv. Mange fejl i programmer ligger lige dér. Prøv altid tallet på grænsen."@da ]
     [ f:figure "if-back" ;
-      f:text "Hvis det regner, bliver græsset vådt. Græsset er vådt. Har det så regnet? Ikke sikkert. Det kan være en vandslange. En hvis-regel går kun den ene vej, og den må ikke bare vendes om."@da ]
+      f:text "Hvis det regner, bliver græsset vådt. Græsset er vådt. Har det så regnet? Ikke sikkert. Det kan være en vandslange. En hvis-regel går kun den ene vej, og den må ikke bare vendes om."@da ;
+      f:sources (
+        [ f:claim "Gaden kan være våd, selv om det ikke regner."@da ; f:title "Fejlslutning" ; f:url <https://lex.dk/fejlslutning> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "if-back" ;
-      f:text "Men én ting kan du regne ud baglæns. Er græsset helt tørt, så har det ikke lige regnet. For havde det regnet, var græsset vådt. Falsk i enden betyder falsk i begyndelsen."@da ]
+      f:text "Men én ting kan du regne ud baglæns. Er græsset helt tørt, så har det ikke lige regnet. For havde det regnet, var græsset vådt. Falsk i enden betyder falsk i begyndelsen."@da ;
+      f:sources (
+        [ f:claim "Hvis a giver b, og b ikke er sket, så er a heller ikke sket."@da ; f:title "Logik" ; f:url <https://lex.dk/logik> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "if-nested" ;
       f:text "Man kan sætte et spørgsmål inden i et andet. {a:Regner det?} Og bagefter: {b:Er det koldt?} To spørgsmål giver fire ender. Hver ende har sin egen handling."@da ]
     [ f:figure "if-two-limits" ;
       f:text "En varmeovn har to grænser. {a:Under 18 tænder den. Over 22 slukker den.} Imellem gør den ingenting og bliver, som den er. "@da ]
     [ f:figure "if-two-limits" ;
-      f:text "Hvorfor ikke bare én grænse? Er den 20, slukker ovnen ved 20. Lidt efter er der 19, og så tænder den igen. Den ville tænde og slukke hele tiden og blive slidt."@da ]
+      f:text "Hvorfor ikke bare én grænse? Er den 20, slukker ovnen ved 20. Lidt efter er der 19, og så tænder den igen. Den ville tænde og slukke hele tiden og blive slidt."@da ;
+      f:sources (
+        [ f:claim "Der skal være afstand mellem tænd og sluk. Ellers skifter det hele tiden."@da ; f:title "Sensor" ; f:url <https://lex.dk/sensor> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En termostat tænder ved én temperatur og slukker ved en anden."@da ; f:title "Hysterese (dansk Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Hysterese> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "if-many" ;
       f:text "Ét spørgsmål er dumt. Mange er noget andet. For hvert spørgsmål kan der blive dobbelt så mange veje. Et stort spil har tusindvis af hvis og så. Udefra ligner det, at spillet tænker."@da ]
     [ f:figure "if-many" ;
-      f:text "Nogle opgaver er for svære at skrive som regler. Hvordan ser en kat ud? Så lader man maskinen øve sig på millioner af billeder. Når den gætter forkert, bliver nogle tal inde i den ændret lidt. Til sidst gætter den for det meste rigtigt. Men tallene ligner ikke en regel, et menneske kan læse."@da ]
+      f:text "Nogle opgaver er for svære at skrive som regler. Hvordan ser en kat ud? Så lader man maskinen øve sig på millioner af billeder. Når den gætter forkert, bliver nogle tal inde i den ændret lidt. Til sidst gætter den for det meste rigtigt. Men tallene ligner ikke en regel, et menneske kan læse."@da ;
+      f:sources (
+        [ f:claim "Et neuralt netværk øver sig på mange eksempler. Dets tal bliver ændret lidt, når det tager fejl."@da ; f:title "Neurale netværk (maskinlæring)" ; f:url <https://lex.dk/neurale_netværk_-_maskinlæring> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "if-else" ;
       f:text "Prøv selv! Aftal en regel med en anden: Hvis jeg klapper, så hop. Ellers stå stille. Lav så én regel mere. Hvad sker der, når to regler passer på samme tid?"@da ]
   ) ;
@@ -160,19 +171,21 @@ f:betingelse-hvilke-kort-vendes a f:SortTask ; f:exercises f:betingelse ;
     [ f:label "Kan blive liggende"@da ; f:cards ( f:vend-hund f:vend-cirkel ) ]
   ) ;
   f:hint "Hvad kunne du finde på bagsiden, som ville bryde reglen? Prøv det for hvert kort."@da ;
-  f:because "Bag katten skal der være en cirkel. Bag firkanten må der ikke være en kat. Bag cirklen må der gerne være en hund, for reglen siger ikke, at kun katte har cirkler."@da .
+  f:because "Bag katten skal der være en cirkel. Bag firkanten må der ikke være en kat. Bag cirklen må der gerne være en hund, for reglen siger ikke, at kun katte har cirkler."@da ;
+  f:sources (
+    [ f:claim "Opgaven ligner en, som psykologen Wason fandt på. Meget få i forsøgene vendte de rigtige kort."@da ; f:title "Tænkning" ; f:url <https://lex.dk/tænkning> ; f:read "2026-12-25"^^xsd:date ] ) .
 
-f:lampe-kat a f:Card ; f:label "en kat går forbi om natten"@da ; f:figure "if-c-night-cat" ; f:source <https://en.wikipedia.org/wiki/Conditional_(computer_programming)> .
-f:lampe-person a f:Card ; f:label "en person går forbi om natten"@da ; f:figure "if-c-night-person" ; f:source <https://en.wikipedia.org/wiki/Conditional_(computer_programming)> .
-f:lampe-stol a f:Card ; f:label "en stol står der om natten"@da ; f:figure "if-c-night-chair" ; f:source <https://en.wikipedia.org/wiki/Conditional_(computer_programming)> .
-f:lampe-dag-person a f:Card ; f:label "en person går forbi om dagen"@da ; f:figure "if-c-day-person" ; f:source <https://en.wikipedia.org/wiki/Conditional_(computer_programming)> .
-f:lampe-dag-kat a f:Card ; f:label "en kat går forbi om dagen"@da ; f:figure "if-c-day-cat" ; f:source <https://en.wikipedia.org/wiki/Conditional_(computer_programming)> .
-f:vaad-regn a f:Card ; f:label "regn"@da ; f:figure "thing-rain" ; f:source <https://en.wikipedia.org/wiki/Affirming_the_consequent> .
-f:vaad-slange a f:Card ; f:label "en vandslange"@da ; f:figure "if-c-hose" ; f:source <https://en.wikipedia.org/wiki/Affirming_the_consequent> .
-f:vaad-dug a f:Card ; f:label "dug"@da ; f:figure "thing-dew" ; f:source <https://en.wikipedia.org/wiki/Affirming_the_consequent> .
-f:vaad-lygte a f:Card ; f:label "en lommelygte"@da ; f:figure "light-torch" ; f:source <https://en.wikipedia.org/wiki/Affirming_the_consequent> .
-f:vaad-sten a f:Card ; f:label "en tør sten"@da ; f:figure "thing-stone" ; f:source <https://en.wikipedia.org/wiki/Affirming_the_consequent> .
-f:vend-kat a f:Card ; f:label "kat"@da ; f:figure "if-c-cat" ; f:source <https://en.wikipedia.org/wiki/Wason_selection_task> .
-f:vend-firkant a f:Card ; f:label "firkant"@da ; f:figure "if-c-square" ; f:source <https://en.wikipedia.org/wiki/Wason_selection_task> .
-f:vend-hund a f:Card ; f:label "hund"@da ; f:figure "if-c-dog" ; f:source <https://en.wikipedia.org/wiki/Wason_selection_task> .
-f:vend-cirkel a f:Card ; f:label "cirkel"@da ; f:figure "if-c-circle" ; f:source <https://en.wikipedia.org/wiki/Wason_selection_task> .
+f:lampe-kat a f:Card ; f:label "en kat går forbi om natten"@da ; f:figure "if-c-night-cat" ; f:source <https://lex.dk/infrarød_stråling> .
+f:lampe-person a f:Card ; f:label "en person går forbi om natten"@da ; f:figure "if-c-night-person" ; f:source <https://lex.dk/infrarød_stråling> .
+f:lampe-stol a f:Card ; f:label "en stol står der om natten"@da ; f:figure "if-c-night-chair" ; f:source <https://lex.dk/infrarød_stråling> .
+f:lampe-dag-person a f:Card ; f:label "en person går forbi om dagen"@da ; f:figure "if-c-day-person" ; f:source <https://lex.dk/infrarød_stråling> .
+f:lampe-dag-kat a f:Card ; f:label "en kat går forbi om dagen"@da ; f:figure "if-c-day-cat" ; f:source <https://lex.dk/infrarød_stråling> .
+f:vaad-regn a f:Card ; f:label "regn"@da ; f:figure "thing-rain" ; f:source <https://lex.dk/fejlslutning> .
+f:vaad-slange a f:Card ; f:label "en vandslange"@da ; f:figure "if-c-hose" ; f:source <https://lex.dk/fejlslutning> .
+f:vaad-dug a f:Card ; f:label "dug"@da ; f:figure "thing-dew" ; f:source <https://lex.dk/fejlslutning> .
+f:vaad-lygte a f:Card ; f:label "en lommelygte"@da ; f:figure "light-torch" ; f:source <https://lex.dk/fejlslutning> .
+f:vaad-sten a f:Card ; f:label "en tør sten"@da ; f:figure "thing-stone" ; f:source <https://lex.dk/fejlslutning> .
+f:vend-kat a f:Card ; f:label "kat"@da ; f:figure "if-c-cat" ; f:source <https://lex.dk/tænkning> .
+f:vend-firkant a f:Card ; f:label "firkant"@da ; f:figure "if-c-square" ; f:source <https://lex.dk/tænkning> .
+f:vend-hund a f:Card ; f:label "hund"@da ; f:figure "if-c-dog" ; f:source <https://lex.dk/tænkning> .
+f:vend-cirkel a f:Card ; f:label "cirkel"@da ; f:figure "if-c-circle" ; f:source <https://lex.dk/tænkning> .
