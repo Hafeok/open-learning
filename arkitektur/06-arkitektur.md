@@ -199,7 +199,7 @@ Valideringen hører til i CI. Så skal SHACL ikke med i app'en, og ugyldigt indh
 | Certifikat | Serverens eget, begrænset til den ene adresse, godkendt én gang pr. enhed |
 | Udgivelse | CI lægger den færdige side i branchen `published`, når alle tests på `main` er grønne. Serveren henter den hvert 10. minut og skifter samlet |
 
-Installation står i `README.md`, og alt ligger i `server/fundament.sh`.
+Installation står i `docs/drift.md`, og alt ligger i `server/fundament.sh`.
 
 ## Risici
 
