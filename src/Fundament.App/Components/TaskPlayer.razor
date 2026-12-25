@@ -50,17 +50,9 @@ else
         {
             <div class="app-figure"><Figure Name="@figure" /></div>
         }
-        @if (task is GridTask)
+        @if (TaskAnswer.StandsAlone(task))
         {
-            <GridAnswer Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
-        }
-        @if (task is MirrorTask mirror)
-        {
-            <MirrorAnswer Board="mirror.Board" Initial="@previous" Disabled="@(correct is not null)" IsSolved="@(correct == true)" AnswerChanged="a => answer = a" />
-        }
-        @if (task is EvidenceTask evidence)
-        {
-            <EvidenceAnswer Task="evidence" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
+            @Answer
         }
         <div class="f-stack">
             <ReadAloud Text="@task.Prompt" />
@@ -68,39 +60,9 @@ else
             {
                 <div class="app-build"><Icon Name="Matematik" /><p class="read-medium"><b>Byg det med klodser først.</b> @instruction</p></div>
             }
-            @switch (task)
+            @if (!TaskAnswer.StandsAlone(task))
             {
-                case BuildWordTask build:
-                    <BuildWordAnswer Task="build" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
-                    break;
-                case SplitWordTask split:
-                    <SplitWordAnswer Task="split" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
-                    break;
-                case NumberTask:
-                    Module? module = State.ModuleFor(ConceptId);
-                    <NumberAnswer HasMinus="@(module?.HasNegativeAnswers == true)" HasComma="@(module?.HasDecimalAnswers == true)" HasBar="@(module?.HasFractionAnswers == true)" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" Submitted="AnswerAsync" />
-                    break;
-                case GearTask gears:
-                    <GearAnswer Task="gears" Initial="@previous" Disabled="@(correct is not null)" IsTurning="@(correct == true)" AnswerChanged="a => answer = a" />
-                    break;
-                case MatchWordsTask match:
-                    <MatchWordsAnswer Task="match" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
-                    break;
-                case FillSentencesTask fill:
-                    <FillSentencesAnswer Task="fill" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
-                    break;
-                case SentenceTask sentence:
-                    <SentenceAnswer Task="sentence" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
-                    break;
-                case LineTask line:
-                    <LineAnswer Task="line" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
-                    break;
-                case OrderTask order:
-                    <OrderAnswer Task="order" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
-                    break;
-                case SortTask sort:
-                    <SortAnswer Task="sort" Initial="@previous" Disabled="@(correct is not null)" AnswerChanged="a => answer = a" />
-                    break;
+                @Answer
             }
 
             @if (task is TryTask && showHint && correct is null)
@@ -172,6 +134,10 @@ else
 }
 
 @code {
+    private RenderFragment Answer =>
+        @<TaskAnswer Task="task!" Module="@State.ModuleFor(ConceptId)" Initial="@previous" Correct="@correct"
+                     AnswerChanged="a => answer = a" Submitted="AnswerAsync" />;
+
     private LearningTask? task;
     private string? answer;
     private string? previous;

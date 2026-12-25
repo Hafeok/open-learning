@@ -1,6 +1,6 @@
 @implements IDisposable
-@inject AppState State
 @inject Device Device
+@inject IVoice Voice
 
 @* A drawing can be a riddle. A finger or a mouse that rests on a button hears its name, and the button is not pressed. *@
 
@@ -17,18 +17,7 @@
     }
 
     [JSInvokable]
-    public async Task Say(string name)
-    {
-        if (State.RecordingOf(name) is { } recording && await Device.PlayAsync(recording))
-        {
-            return;
-        }
-
-        if (Device.Voice is not null)
-        {
-            await Device.SpeakAsync(name, self!);
-        }
-    }
+    public Task Say(string name) => Voice.SayAsync(name, self!);
 
     [JSInvokable]
     public Task OnWord(int index) => Task.CompletedTask;

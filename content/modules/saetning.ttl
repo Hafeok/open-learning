@@ -1,0 +1,137 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hver grænse er prøvet ved at læse begge sider alene, og alle andre grænser er prøvet på samme måde
+# af Claude. I en opgave uden tegn må en anden deling ikke give hele sætninger, heller ikke et spørgsmål. Undtagelsen er
+# saetning-hunden-i-haven, hvor det netop er de to delinger, opgaven handler om. Ordene er talt af et script.
+# Ordene står i den danske Hunspell-ordbog (Ubuntu-pakken hunspell-da).
+
+f:modul-saetning a f:Module ;
+  f:teaches f:saetning ;
+  f:question "Hvorfor kan to ord være en sætning, når ti ord ikke altid er det?"@da ;
+  f:steps (
+    [ f:figure "sent-ten-words" ;
+      f:text "Læs de to linjer. {a:Den lange} har ti ord, og {b:den korte} har kun to. Alligevel er det kun den korte, der fortæller noget. Den lange lader dig vente på resten."@da ]
+    [ f:figure "sent-two-parts" ;
+      f:text "En sætning har næsten altid to dele. {a:Den ene} siger, hvem eller hvad det handler om. {b:Den anden} siger, hvad der sker. Katten er den første del. Sover er den anden."@da ;
+      f:sources (
+        [ f:claim "En sætning består normalt af mindst et grundled og et udsagnsled."@da ; f:title "sætning – sprogvidenskabeligt begreb, Lex" ; f:url <https://lex.dk/sætning_-_sprogvidenskabeligt_begreb> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sent-can-answer" ;
+      f:text "Hvorfor er katten alene ikke nok? Prøv at svare ja eller nej til det. Det kan du ikke, for der bliver ikke påstået noget. Men katten sover kan være sandt, og det kan være løgn. En sætning, der fortæller, siger noget om verden, som kan passe eller ikke passe."@da ]
+    [ f:figure "sent-is-blue" ;
+      f:text "Der behøver ikke ske noget vildt. {a:Himlen} {b:er} blå. Blå siger, hvordan himlen er. Ordet er binder de to sammen og påstår, at det passer. Tag det væk, så står der bare himlen blå."@da ]
+    [ f:figure "sent-grows" ;
+      f:text "En sætning kan vokse. Du kan sætte ord på foran, i midten og bagefter. Her er det stadig én sætning, for der er stadig {a:én kat}, og den gør {b:én ting}. Der findes ingen længste sætning. Du kan altid lægge et stykke til."@da ;
+      f:sources (
+        [ f:claim "Der er ingen grænse for, hvor lang en sætning kan være."@da ; f:title "generativ grammatik, Lex" ; f:url <https://lex.dk/generativ_grammatik> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sent-same-cat" ;
+      f:text "Hvad nu, hvis der sker to ting? {a:Katten} {b:gaber} og {b:strækker sig}. Tag det sidste stykke alene: strækker sig. Hvem? Det kan ikke stå alene, for det låner katten fra begyndelsen. Så er det hele stadig én sætning."@da ]
+    [ f:figure "sent-no-border" ;
+      f:text "Her står to sætninger uden noget imellem. Hvor holder den første op? Led efter {b:det, der sker}. Sover er det ene, og leger er det andet. To forskellige dyr gør hver sin ting. Altså er der to sætninger."@da ]
+    [ f:figure "sent-try-cut" ;
+      f:text "Er du i tvivl, så prøv en grænse, og læs hver side for sig. Sætter du grænsen efter musen, står leger helt alene, og ingen ved, hvem der leger. Sætter du den efter sover, kan begge sider stå alene. Så er den rigtig."@da ]
+    [ f:figure "sent-two-borders" ;
+      f:text "Nogle gange kan grænsen ligge to steder. Vi spiser i haven leger hunden. Er det os, der er i haven, eller er det hunden? Den ene måde giver to sætninger, der fortæller. Den anden giver et spørgsmål til sidst. Begge kan stå alene. Derfor har man brug for tegn, når man skriver."@da ]
+    [ f:figure "sent-short-answer" ;
+      f:text "Når vi taler, siger vi tit noget, der ikke er en hel sætning. Hvor er katten? {b:På stolen.} Du forstår det, fordi resten lige er blevet sagt. Hele svaret er, at katten er på stolen. Det er ikke dårligt sprog. Man springer bare det over, den anden ved i forvejen."@da ]
+    [ f:figure "sent-one-word" ;
+      f:text "Kan ét ord være en sætning? Ja, når det er en ordre. {b:Løb!} Der står ikke, hvem der skal løbe. Det ved du godt, for det er dig, der bliver råbt ad. Den ene del er der altså stadig, men kun i dit hoved."@da ;
+      f:sources (
+        [ f:claim "En sætning i bydemåde kan være et enkelt ord, og den, der skal gøre noget, er den, der bliver talt til."@da ; f:title "imperativ, Lex" ; f:url <https://lex.dk/imperativ> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sent-ask" ;
+      f:text "Er et spørgsmål også en sætning? Ja. {b:Sover} {a:katten}? Det påstår ikke noget, men det beder dig om at gøre det. Hvad så med av og ja? De kan stå alene, men de har ikke de to dele. Om de tæller med, afhænger af, hvordan man vil bruge ordet sætning."@da ]
+    [ f:figure "sent-new-every-day" ;
+      f:text "Grisen glemte sin hat på månen. Har du hørt den sætning før? Sikkert ikke, og du forstod den alligevel. Du har ikke lært alle sætninger udenad. Du har lært, hvordan de er bygget, og så kan du bygge nye og forstå andres."@da ;
+      f:sources (
+        [ f:claim "Et sprog har uendelig mange sætninger, og de kan dannes ud fra sprogets grammatik."@da ; f:title "generativ grammatik, Lex" ; f:url <https://lex.dk/generativ_grammatik> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:saetning-sidste-ord-to
+    f:saetning-seks-linjer
+    f:saetning-hvad-sker-der
+    f:saetning-byg-en-katten
+    f:saetning-sidste-ord-tre
+    f:saetning-foerste-ord
+    f:saetning-hvor-mange
+    f:saetning-sneen-er
+    f:saetning-faerrest-ord
+    f:saetning-hunden-i-haven
+    f:saetning-svaret-alene
+    f:saetning-uden-mellemrum
+  ) .
+
+f:saetning-sidste-ord-to a f:MarkWordsTask ; f:exercises f:saetning ;
+  f:prompt "Her er to sætninger uden tegn imellem. Tryk på det sidste ord i hver af dem."@da ;
+  f:text "hunden gør ad [posten] katten sover på [stolen]"@da ;
+  f:hint "Find de to dyr. Hvad gør hvert af dem? Hvor er det første dyr færdigt med sin del?"@da ;
+  f:because "Hunden gør ad posten. Katten sover på stolen. Begge stykker kan stå alene."@da .
+
+f:saetning-seks-linjer a f:NumberTask ; f:exercises f:saetning ; f:figure "sent-six-lines" ;
+  f:prompt "Her er seks linjer. En stor rød bil. En bil holder. Under den gamle bro. Fuglene synger hver morgen. Mange små mus i en sko. Det regner. Hvor mange af de 6 linjer kan stå alene som en sætning?"@da ;
+  f:answer 3 ;
+  f:hint "Spørg ved hver linje: Hvad sker der? Kan du ikke svare, er det ikke en hel sætning."@da ;
+  f:because "En bil holder, fuglene synger, og det regner. I de tre andre linjer sker der ikke noget."@da .
+
+f:saetning-hvad-sker-der a f:MarkWordsTask ; f:exercises f:saetning ;
+  f:prompt "Tryk på det ene ord, der siger, hvad der sker."@da ;
+  f:text "Den gamle hund med de lange ører [gaber]."@da ;
+  f:hint "De fleste af ordene fortæller, hvilken hund det er. Hvad laver den?"@da ;
+  f:because "Hunden gaber. Alle de andre ord fortæller, hvem der gør det."@da .
+
+f:saetning-byg-en-katten a f:OrderTask ; f:exercises f:saetning ;
+  f:prompt "Byg én sætning af brikkerne."@da ;
+  f:order ( "Den grå kat" "ser" "en mus" "i haven." ) ;
+  f:hint "Det store bogstav står først, og punktummet står sidst. Hvem ser hvem?"@da ;
+  f:because "Den grå kat ser en mus i haven. Først den, det handler om, og så det, der sker."@da .
+
+f:saetning-sidste-ord-tre a f:MarkWordsTask ; f:exercises f:saetning ;
+  f:prompt "Her er tre sætninger uden tegn. Tryk på det sidste ord i hver af dem."@da ;
+  f:text "vinden blæser hele [natten] båden gynger i [havnen] kaptajnen snorker i sin [køje]"@da ;
+  f:hint "Tre ting sker her: noget blæser, noget gynger, og nogen snorker. Hvor begynder hver af dem?"@da ;
+  f:because "Vinden, båden og kaptajnen har hver sin sætning. Lige før en ny begynder, slutter den gamle."@da .
+
+f:saetning-foerste-ord a f:MarkWordsTask ; f:exercises f:saetning ;
+  f:prompt "Tryk på det første ord i hver sætning. Der er tre."@da ;
+  f:text "[musen] finder en ost [den] spiser det hele [katten] kigger på"@da ;
+  f:hint "Læs, til der er sket én ting. Hvem gør den næste?"@da ;
+  f:because "Musen finder en ost. Den spiser det hele. Katten kigger på."@da .
+
+f:saetning-hvor-mange a f:NumberTask ; f:exercises f:saetning ;
+  f:prompt "Regnen falder gaden bliver våd bilerne kører langsomt børnene hopper i vandet. Hvor mange sætninger er det, når de bliver delt rigtigt?"@da ;
+  f:answer 4 ;
+  f:hint "Tæl det, der sker. Regnen falder er den første ting."@da ;
+  f:because "Noget falder, noget bliver vådt, nogle kører, og nogle hopper. Det er fire ting med hver sin, der gør dem."@da .
+
+f:saetning-sneen-er a f:MarkWordsTask ; f:exercises f:saetning ;
+  f:prompt "Katten sover er en sætning, fordi ordet sover er med. Hvilket ord gør det samme her?"@da ;
+  f:text "Sneen på det høje tag [er] hvid og tung."@da ;
+  f:hint "Tag ét ord væk ad gangen. Hvornår er der kun et navn tilbage og nogle ord om det?"@da ;
+  f:because "Uden er står der sneen på det høje tag hvid og tung. Så er der ikke noget, der bliver påstået."@da .
+
+f:saetning-faerrest-ord a f:NumberTask ; f:exercises f:saetning ;
+  f:prompt "Kaptajnen synger højt i badet hver morgen. Tag så mange ord væk, som du kan. Resten skal stadig være en sætning om kaptajnen, og den skal stadig være sand. Hvor mange ord er der tilbage?"@da ;
+  f:answer 2 ;
+  f:hint "Hvem er det, og hvad sker der? Alt andet kan undværes."@da ;
+  f:because "Kaptajnen synger. Højt, i badet og hver morgen gør sætningen rigere, men den kan stå uden."@da .
+
+f:saetning-hunden-i-haven a f:NumberTask ; f:exercises f:saetning ;
+  f:prompt "Vi spiser i haven leger hunden. Hunden skal være i haven, men vi skal ikke. Hvor mange ord er der så i den første sætning?"@da ;
+  f:answer 2 ;
+  f:hint "Ordene i haven skal høre til hunden. Hvor må grænsen så ligge?"@da ;
+  f:because "Vi spiser. I haven leger hunden. Sætter du grænsen efter haven, er det os, der sidder derude."@da .
+
+f:saetning-svaret-alene a f:MarkWordsTask ; f:exercises f:saetning ;
+  f:prompt "Læs samtalen. Tryk på de to ord, som svaret låner fra spørgsmålet, uden at sige dem."@da ;
+  f:text "Hvor [er] [bolden]? Under den store seng."@da ;
+  f:hint "Lav svaret om til en hel sætning, der begynder med det, det handler om."@da ;
+  f:because "Bolden er under den store seng. Den, der svarer, springer to ord over, for de er lige blevet sagt."@da .
+
+f:saetning-uden-mellemrum a f:NumberTask ; f:exercises f:saetning ; f:figure "sent-no-spaces" ;
+  f:prompt "Her mangler både tegn og mellemrum. Hvor mange sætninger gemmer der sig?"@da ;
+  f:answer 3 ;
+  f:hint "Find ordene først, ligesom når du læser et nyt ord. Led så efter det, der sker."@da ;
+  f:because "Solen skinner. Fuglen synger. Jeg danser. Seks ord, og de hører sammen to og to."@da .
