@@ -1,0 +1,95 @@
+@implements IDisposable
+@inject Gestures Gestures
+
+<div class="f-stack app-sort" @ref="root">
+    <div class="app-boxes">
+        @for (int i = 0; i < Task.Groups.Count; i++)
+        {
+            int group = i;
+            string label = Task.Groups[group].Label;
+            <div class="app-box" role="group" aria-label="@label" data-slot="@group" @onclick="() => TapBoxAsync(group)">
+                <button class="label" disabled="@Disabled" aria-label="@($"Læg i {label}")">@label</button>
+                <div class="app-cards">@Cards(group)</div>
+            </div>
+        }
+    </div>
+    @* An empty tray only takes up room from the boxes and the reply. *@
+    <div class="app-cards is-tray" hidden="@places.All(p => p is not null)">@Cards(null)</div>
+</div>
+
+@code {
+    private int?[] places = [];
+    private int? picked;
+    private ElementReference root;
+    private DotNetObjectReference<SortAnswer>? self;
+
+    [Parameter, EditorRequired] public SortTask Task { get; set; } = null!;
+
+    /// <summary>An answer the child gave before, to be put right.</summary>
+    [Parameter] public string? Initial { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>The answer when every card lies in a box, otherwise null.</summary>
+    [Parameter] public EventCallback<string?> AnswerChanged { get; set; }
+
+    private RenderFragment Cards(int? place) =>
+        @<text>
+            @for (int i = 0; i < Task.Cards.Count; i++)
+            {
+                int card = i;
+                if (places[card] == place)
+                {
+                    <button @key="card" class="f-tile app-card label @(picked == card ? "is-picked" : "")" data-tile="@card"
+                            disabled="@Disabled" aria-label="@Task.Cards[card].Label" aria-pressed="@(picked == card ? "true" : "false")"
+                            @onclick="() => TapCardAsync(card)" @onclick:stopPropagation="true">
+                        <Figure Name="@Task.Cards[card].Figure" />
+                        <span>@Task.Cards[card].Label</span>
+                    </button>
+                }
+            }
+        </text>;
+
+    protected override void OnInitialized() => places =
+        Task.Read(Initial) is { } before ? [.. before.Select(g => (int?)g)] : new int?[Task.Cards.Count];
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            self = DotNetObjectReference.Create(this);
+            await Gestures.EnableDragAsync(root, self);
+        }
+    }
+
+    [JSInvokable]
+    public async Task OnDropped(int card, int group)
+    {
+        await PlaceAsync(card, group);
+        StateHasChanged();
+    }
+
+    private Task TapBoxAsync(int group) =>
+        picked is { } card && !Disabled ? PlaceAsync(card, group) : System.Threading.Tasks.Task.CompletedTask;
+
+    /// <summary>With a card in hand, a card that lies in a box is a part of that box.</summary>
+    private Task TapCardAsync(int card)
+    {
+        if (picked is not null && picked != card && places[card] is { } group)
+        {
+            return TapBoxAsync(group);
+        }
+
+        picked = picked == card ? null : card;
+        return System.Threading.Tasks.Task.CompletedTask;
+    }
+
+    private Task PlaceAsync(int card, int group)
+    {
+        places[card] = group;
+        picked = null;
+        return AnswerChanged.InvokeAsync(
+            places.All(p => p is not null) ? Task.Format(c => places[Task.Cards.Index().First(x => x.Item == c).Index]!.Value) : null);
+    }
+
+    public void Dispose() => self?.Dispose();
+}

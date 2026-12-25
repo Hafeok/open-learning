@@ -12,6 +12,7 @@ public sealed class Device(IJSRuntime js)
 {
     private const string IdKey = "fundament.device";
     private const string LastExportKey = "fundament.last-export";
+    private const string SilentKey = "fundament.no-speech";
     private const string ProfilesKey = "fundament.profiles";
 
     private IJSObjectReference? module;
@@ -53,6 +54,12 @@ public sealed class Device(IJSRuntime js)
     public async Task<IReadOnlyList<string>?> ReadProfilesAsync() => (await ReadAsync(ProfilesKey))?.Split(';');
 
     public Task WriteProfilesAsync(IEnumerable<string> profiles) => WriteAsync(ProfilesKey, string.Join(';', profiles));
+
+    /// <summary>The subjects this device fetches no recordings for.</summary>
+    public async Task<IReadOnlyList<string>> ReadSilentSubjectsAsync() =>
+        (await ReadAsync(SilentKey))?.Split(';', StringSplitOptions.RemoveEmptyEntries) ?? [];
+
+    public Task WriteSilentSubjectsAsync(IEnumerable<string> subjects) => WriteAsync(SilentKey, string.Join(';', subjects));
 
     /// <summary>The settings of a profile that have a value, by the name they are kept under.</summary>
     public async Task<Dictionary<string, string>> ReadSettingsAsync(string profile, IEnumerable<string> names)
@@ -137,14 +144,6 @@ public sealed class Device(IJSRuntime js)
     public ValueTask ShowInTreeAsync(ElementReference canvas, string? id) => Module.InvokeVoidAsync("showInTree", canvas, id);
 
     public ValueTask JumpAsync(string id) => Module.InvokeVoidAsync("jump", id);
-
-    public ValueTask EnableDragAsync<T>(
-        Microsoft.AspNetCore.Components.ElementReference root, DotNetObjectReference<T> listener) where T : class =>
-        Module.InvokeVoidAsync("enableDrag", root, listener);
-
-    public ValueTask EnableDrawAsync<T>(
-        Microsoft.AspNetCore.Components.ElementReference root, DotNetObjectReference<T> listener) where T : class =>
-        Module.InvokeVoidAsync("enableDraw", root, listener);
 
     private IJSObjectReference Module => module ?? throw new InvalidOperationException("The device is not started");
 

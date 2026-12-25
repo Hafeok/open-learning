@@ -1,0 +1,548 @@
+/* Fundament components. Plain CSS so Blazor components can use the class names directly.
+   Animate transform and opacity only: the target is a Raspberry Pi. */
+@media(pointer:coarse){:root{--target:var(--target-touch)}}
+@media(pointer:coarse) and (max-height:700px){:root{--target:88px}}
+*{box-sizing:border-box}
+/* The height to fill. An app that zooms the page divides it by the zoom. */
+:root{--screen:100dvh}
+body{margin:0;background:var(--surface);color:var(--ink);font-family:var(--font-read)}
+.f-demo{padding:var(--space-3)}
+.f-row{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center}
+.f-stack{display:grid;gap:var(--space-3);justify-items:start}
+.f-measure{max-width:var(--measure);margin:0}
+.f-note{color:var(--ink-soft);margin:0}
+.a{color:var(--part-a);font-weight:700}
+.b{color:var(--part-b);font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+
+/* Button */
+.f-btn{min-height:var(--target);min-width:var(--target);padding:0 var(--space-3);display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);border:3px solid var(--ink);border-radius:var(--radius-soft);background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.f-btn svg{width:32px;height:32px;flex:none}
+.f-btn:active{transform:translateY(3px)}
+.f-btn--main{background:var(--bedrock);border-color:var(--bedrock);color:var(--on-bedrock)}
+.f-btn--round{border-radius:var(--radius-round);padding:0}
+/* A drawing instead of a word. The main one is wider, so it is found first. */
+.f-btn--icon{padding:0}
+.f-btn--icon svg{width:44px;height:44px}
+.f-btn--icon.f-btn--main{min-width:calc(var(--target)*1.6)}
+
+/* ConceptNode */
+.f-node{--r:var(--radius-block);
+  min-height:var(--target);padding:8px 16px 8px 12px;display:inline-flex;align-items:center;gap:10px;text-align:left;border:3px solid var(--e);border-radius:var(--r);background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation}
+/* The family gives the shape, and the subject gives the colours: .theme-* in tokens.css. */
+.shape-family-matematik{--r:var(--radius-block)}
+.shape-family-sprog{--r:var(--radius-round)}
+.shape-family-natur{--r:var(--radius-soft) var(--radius-block) var(--radius-soft) var(--radius-block)}
+.shape-family-mennesker{--r:var(--radius-soft) var(--radius-soft) var(--radius-block) var(--radius-block)}
+.shape-family-haender{--r:var(--radius-block) var(--radius-block) var(--radius-soft) var(--radius-soft)}
+.f-node svg{width:30px;height:30px;flex:none;color:var(--e)}
+.f-node.is-known{background:var(--t);border-color:var(--t)}
+.f-node.is-mastered{background:var(--c);border-color:var(--c);color:var(--on)}
+.f-node.is-mastered svg{color:var(--on)}
+.f-node.is-open{border-width:6px;padding:5px 13px 5px 9px}
+.f-node.is-later{border-style:dashed;border-color:var(--ink-soft)}
+.f-node.is-later svg{color:var(--ink-soft)}
+.f-node.is-unbuilt{border-color:transparent;background:var(--ground);color:var(--ink-soft)}
+.f-node.is-unbuilt svg{color:var(--ink-soft)}
+.f-node.is-place{border-width:0;background:var(--c);color:var(--on)}
+.f-node.is-place svg{color:var(--on)}
+.f-node.is-goal{outline:4px solid var(--ink);outline-offset:4px}
+.f-node.is-goal:focus-visible{outline-width:7px}
+
+/* ConceptMap */
+.f-map{position:relative;background:var(--ground);border-radius:var(--radius-soft) var(--radius-soft) 0 0}
+.f-map>svg{position:absolute;inset:0;width:100%;height:100%}
+.f-map .edge{fill:none;stroke:var(--ink-soft);stroke-width:3;stroke-dasharray:3 9;stroke-linecap:round}
+.f-map .edge.on-path{stroke:var(--ink);stroke-width:6;stroke-dasharray:none}
+.f-map .f-node{position:absolute;transform:translate(-50%,-50%);width:min(204px,22.5%);line-height:22px}
+/* Rows follow the target size, so the map stays readable on touch. Edges run centre to centre behind the nodes. */
+.f-map{--row:calc(var(--target) + 40px);height:calc(var(--rows)*var(--row) + 34px)}
+.f-map>.f-node{left:calc(var(--x)*1%);bottom:calc(37px + var(--d)*var(--row));transform:translateX(-50%)}
+.f-map>svg{inset:calc(37px + var(--target)/2) 0 auto;height:calc((var(--rows) - 1)*var(--row));overflow:visible}
+.f-map{container-type:inline-size}
+@container(max-width:900px){.f-map>.f-node{gap:6px;padding-inline:8px}.f-map>.f-node svg{width:24px;height:24px}}
+.f-map .edge{vector-effect:non-scaling-stroke}
+
+/* Atlas: WorldMap > SubjectMap > ConceptNeighbours */
+.f-world{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));align-items:end;gap:var(--space-3) var(--space-2);padding:var(--space-3);background:var(--surface)}
+.f-world section{display:grid;gap:var(--space-2)}
+.f-world h3,.f-near h3{margin:0}
+.f-world .f-node{width:100%}
+.f-subject{padding:var(--space-3)}
+.f-strata{display:grid;grid-template-columns:150px repeat(var(--cols),minmax(0,1fr));gap:6px;margin-top:var(--space-2);align-items:center}
+.f-strata>.label{text-align:center}
+.f-strata>.f-stage{text-align:left}
+.f-area{min-height:var(--target);padding:8px;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:4px;border:0;border-radius:var(--radius-block);background:var(--ground);cursor:pointer}
+.f-area.is-empty{background:none;cursor:auto}
+.f-area.is-here{outline:4px solid var(--ink)}
+.f-area i{width:22px;height:15px;border-radius:3px;border:2px solid var(--ink-soft)}
+.f-area .is-mastered{background:var(--c);border-color:var(--c)}
+.f-area .is-known{background:var(--t);border-color:var(--e)}
+.f-area .is-open{background:var(--surface);border:4px solid var(--e)}
+.f-area .is-later{background:var(--surface)}
+.f-near>*{padding:var(--space-2) var(--space-3)}
+.f-near section{display:grid;gap:var(--space-2)}
+.f-here{background:var(--ground)}
+.f-here>div{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-3);align-items:center}
+.f-draft{margin:0;min-height:var(--target);display:inline-flex;align-items:center;gap:var(--space-1);color:var(--ink-soft)}
+.f-draft svg{width:30px;height:30px}
+.f-under{background:var(--bedrock);color:var(--on-bedrock)}
+.f-under :focus-visible{outline-color:var(--on-bedrock)}
+
+/* ReadAloud */
+.f-read{display:grid;grid-template-columns:var(--target) minmax(0,1fr);gap:var(--space-3);align-items:start}
+.f-read p{margin:0;max-width:var(--measure)}
+.f-read .w{border-radius:var(--radius-block)}
+.f-read .w.is-spoken{background:var(--spoken);box-shadow:0 0 0 4px var(--spoken)}
+
+/* StepFigure */
+.f-step{display:grid;grid-template-columns:minmax(var(--figure-min),1.2fr) minmax(0,1fr);gap:var(--space-4);align-items:center}
+.f-step svg.fig{width:100%;height:auto;display:block}
+.f-step .turn{transition:transform 1.6s linear;transform-box:view-box}
+@media(max-width:760px){.f-step{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.f-step .turn{transition:none}}
+
+/* FormLadder */
+.f-ladder .a,.f-ladder .b{white-space:nowrap}
+.f-ladder{display:grid;grid-template-columns:1.1fr 1.1fr .8fr;gap:var(--space-2);align-items:stretch}
+.f-ladder figure{margin:0;display:grid;grid-template-rows:200px auto;gap:var(--space-2);justify-items:center;align-items:center;padding:var(--space-2);border:3px solid var(--ground);border-radius:var(--radius-soft)}
+.f-ladder svg{max-width:100%;height:200px}
+.f-ladder figcaption{text-align:center}
+
+/* Answers */
+.f-answer{min-width:150px;min-height:var(--target);padding:4px var(--space-3);display:inline-grid;place-items:center;border:4px solid var(--ink);border-radius:var(--radius-block);background:var(--surface)}
+.f-pad{display:grid;grid-template-columns:repeat(5,var(--target));gap:var(--space-2)}
+.f-pad .f-btn{padding:0}
+.f-slots,.f-tiles{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center}
+.f-slot{min-width:150px;height:calc(var(--target) + 8px);display:grid;place-items:center;border:4px dashed var(--ink-soft);border-radius:var(--radius-block);background:var(--surface);padding:0;cursor:pointer}
+.f-slot.is-full{border-style:solid;border-color:var(--ink)}
+.f-slot.is-near{background:var(--ground);border-color:var(--ink)}
+.f-tile{min-width:130px;height:var(--target);padding:0 var(--space-3);border:3px solid var(--ink);border-radius:var(--radius-block);background:var(--ground);cursor:grab;touch-action:none;user-select:none}
+.f-tile.is-picked{background:var(--bedrock);color:var(--on-bedrock)}
+.f-tile.is-used{visibility:hidden}
+
+/* Spatial answers */
+.f-chain{width:100%;max-width:820px;height:auto;display:block}
+.f-gear path{stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.f-gear--a .turn path{fill:var(--part-a-tint);stroke:var(--part-a)}
+.f-gear--b .turn path{fill:var(--part-b-tint);stroke:var(--part-b)}
+.f-gear--b{cursor:pointer;touch-action:manipulation}
+.f-gear .cw path,.f-gear .ccw path{fill:none;stroke:var(--ink);stroke-width:6}
+.f-gear .cw,.f-gear .ccw{display:none}
+.f-gear[data-dir=cw] .cw,.f-gear[data-dir=ccw] .ccw{display:inline}
+.f-gear text{font-size:30px;font-weight:700;fill:var(--ink)}
+.f-gear:not([data-dir=""]) text{display:none}
+.f-gear .turn{transition:transform 1.6s linear}
+@media(prefers-reduced-motion:reduce){.f-gear .turn{transition:none}}
+.f-grid{display:grid;grid-template-columns:repeat(6,var(--target));gap:4px;touch-action:none;user-select:none}
+.f-cell{height:var(--target);padding:0;display:grid;place-items:center;border:3px solid var(--ink-soft);border-radius:var(--radius-block);background:var(--surface);cursor:pointer}
+.f-cell.is-on{background:var(--part-a-tint);border-color:var(--part-a)}
+.f-cell.is-on i{width:26px;height:26px;border-radius:50%;background:var(--part-b)}
+.f-switch{display:inline-flex}
+.f-switch .f-btn{min-width:var(--target);border-radius:var(--radius-soft) 0 0 var(--radius-soft)}
+.f-switch .f-btn+.f-btn{border-radius:0 var(--radius-soft) var(--radius-soft) 0;border-left:0}
+.f-switch [aria-pressed=true]{background:var(--ink);color:var(--surface)}
+
+/* Feedback */
+.f-feedback{display:grid;grid-template-columns:56px minmax(0,1fr);gap:var(--space-2) var(--space-3);padding:var(--space-3);border-radius:var(--radius-soft);background:var(--ground);align-items:start}
+.f-feedback>svg{width:56px;height:56px}
+.f-feedback p{margin:0;max-width:var(--measure)}
+.f-feedback .f-row{grid-column:2}
+.f-feedback--correct{background:var(--correct-tint)}
+.f-feedback--correct>svg{color:var(--correct)}
+
+/* MasteryTrack */
+.f-track{display:inline-flex;align-items:center;gap:var(--space-2)}
+.f-track ol{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.f-track li{width:44px;height:30px;border:3px solid var(--ink-soft);border-radius:var(--radius-block)}
+.f-track li.is-laid{background:var(--bedrock);border-color:var(--bedrock)}
+.f-track.is-complete ol{gap:0}
+.f-track.is-complete li{border-radius:0}
+
+/* FoundationBar */
+.f-base{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3);padding:var(--space-2) var(--space-3);background:var(--bedrock);color:var(--on-bedrock)}
+.f-base :focus-visible{outline-color:var(--on-bedrock)}
+.f-base .f-node{box-shadow:0 0 0 3px var(--on-bedrock)}
+
+/* HandsOn */
+.f-hands{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--space-4);align-items:center;padding:var(--space-3);border:4px solid var(--ink);border-radius:var(--radius-soft)}
+.f-hands svg{width:100%}
+.f-hands p{margin:0 0 var(--space-2)}
+
+/* TaskScreen: figure beside the answer on a wide screen, above it on an upright iPad */
+/* Safari 17 and older holds a grid row of minmax(0,1fr) inside min-height to the window. What did not fit then lay under the
+   header and the footer. In a column with margins around main, main keeps its own height and the page grows. */
+.f-screen{container-type:inline-size;min-height:var(--screen);display:flex;flex-direction:column;background:var(--surface)}
+.f-screen header{display:flex;justify-content:space-between;align-items:center;padding:var(--space-2) var(--space-3)}
+.f-screen main{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:var(--space-4);flex:none;align-items:center;justify-content:center;width:100%;max-width:1440px;margin:auto;padding:0 var(--space-4) var(--space-2)}
+.f-screen main>.f-stack{max-width:calc(5*var(--target) + 4*var(--space-2))}
+.f-screen svg.fig{display:block;width:100%;max-height:640px}
+.f-screen h1{margin:0}
+@container(max-width:900px){.f-screen main{grid-template-columns:minmax(0,1fr);justify-items:center;gap:var(--space-3)}.f-screen svg.fig{height:clamp(180px,var(--screen) - 830px,360px);width:auto;max-width:100%}}
+@media(max-height:820px){.f-screen header,.f-screen .f-base{padding-block:var(--space-1)}.f-screen .f-stack{gap:var(--space-2)}.f-screen main{padding-bottom:var(--space-1)}}
+
+/* Screens: 1080x810 frames built from the components above */
+.f-app{--target:var(--target-touch);width:1080px;height:810px;display:flex;flex-direction:column;overflow:hidden;background:var(--surface);color:var(--ink);font-size:16px;line-height:1.5}
+.f-app>main,.f-app>.f-fill{flex:1;min-height:0}
+.f-app>footer{flex:none}
+.f-top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);padding:12px var(--space-3)}
+.f-top h1{margin:0}
+.f-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,584px);gap:var(--space-3);align-items:center;padding:0 var(--space-3)}
+.f-two>.f-stack{gap:var(--space-2)}
+.f-two svg.fig,.f-big svg{width:100%;height:auto;max-height:480px;display:block}
+.f-two .turn{transition:transform 1.6s linear;transform-box:view-box}
+.f-mid{display:grid;align-content:center;padding:var(--space-2) var(--space-4)}
+.f-mid h1{margin:0}
+.f-mid.f-ladder{grid-template-columns:1.1fr 1.1fr .8fr;align-content:center}
+.f-whos{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);margin-top:var(--space-4)}
+.f-who{height:300px;display:grid;align-content:end;padding:var(--space-3);border:0;text-align:left;cursor:pointer;color:var(--on-subject)}
+.f-who--math{background:var(--math);border-radius:var(--radius-block)}
+.f-who--language{background:var(--language);border-radius:150px 150px var(--radius-soft) var(--radius-soft)}
+.f-who--physics{background:var(--physics);color:var(--ink);border-radius:120px var(--radius-block) 120px var(--radius-block);padding-left:60px;padding-bottom:40px}
+.f-home{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr;gap:var(--space-2);padding:0 var(--space-3) var(--space-3)}
+.f-door{display:grid;align-content:space-between;gap:var(--space-2);padding:var(--space-3);border:3px solid var(--ink);border-radius:var(--radius-soft);background:var(--surface);text-align:left;cursor:pointer}
+.f-door--main{grid-row:span 2;background:var(--physics);border-color:var(--physics)}
+.f-door--main .f-pic svg{height:250px}
+.f-parentmain .f-node.is-goal{margin:8px}
+.f-door--main .question{font-size:44px;line-height:54px}
+.f-pic{display:grid;place-items:center;min-height:0;overflow:hidden}
+.f-pic svg{height:110px;max-width:100%}
+.f-word{padding:16px 20px;border:4px solid currentColor;border-radius:var(--radius-block);text-decoration:none}
+.f-goals{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr;gap:var(--space-3);padding:0 var(--space-3) var(--space-3)}
+.f-goals h1{grid-column:1/-1;margin:0}
+.f-goal{display:grid;grid-template-rows:1fr 190px;gap:var(--space-2);padding:var(--space-3);border:3px solid var(--ink);border-radius:var(--radius-soft);background:var(--surface);text-align:left;cursor:pointer}
+.f-goal .f-pic svg{height:auto;width:100%;max-height:220px}
+.f-app .f-map{border-radius:0;flex:1}
+.f-app .f-near{display:flex;flex-direction:column;height:100%}
+.f-app .f-near>section{padding-block:10px;gap:8px}
+.f-app .f-near>section:first-of-type{flex:1;align-content:start}
+.f-app .f-near .f-row{gap:12px}
+.f-app .f-subject{padding-top:0}
+.f-app .f-strata{gap:5px;margin-top:0}
+.f-app .f-world{height:100%;align-content:end;grid-template-columns:repeat(5,1fr);gap:12px;padding:12px}
+.f-app .f-world section{gap:10px}
+.f-app .f-world .f-node{padding-inline:12px 6px}
+.f-gridside{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-4);align-items:center;padding:0 var(--space-3)}
+.f-app .f-mid .f-chain{max-width:780px}
+.f-raise{display:grid;justify-items:start;gap:0}
+.f-raise .f-node{width:320px}
+.f-done{gap:var(--space-2);justify-items:start}
+.f-done .f-track ol{width:320px}.f-done .f-track li{flex:1}
+.f-parent{background:var(--ground)}
+.f-parent [aria-current]{background:var(--ink);color:var(--surface)}
+.f-parent,.f-parentmain{--target:64px}
+.f-parentmain{display:grid;align-content:start;gap:var(--space-3);padding:var(--space-3) var(--space-4);overflow:auto}
+.f-parentmain section{display:grid;gap:12px;justify-items:start}
+.f-parentmain h2,.f-parentmain p{margin:0}
+.f-parentmain [aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.f-stuck{padding:var(--space-2);border:3px solid var(--ink);border-radius:var(--radius-soft)}
+.f-stuck .f-row{flex-wrap:nowrap}
+.f-measure2{max-width:38em}
+@media(prefers-reduced-motion:reduce){.f-two .turn{transition:none}}
+
+/* A task or an explanation without a figure beside it */
+.f-screen main.is-single{grid-template-columns:minmax(0,auto)}
+.f-screen main.is-single>.f-stack{max-width:900px;width:100%}
+.f-screen .app-figure{width:100%;max-width:680px}
+.f-screen .app-figure svg{display:block;width:100%;max-height:480px}
+.f-screen main.is-step{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+/* The pad keeps its width, so all ten keys stay on the screen. The figure takes what is left. */
+.f-screen main.is-step:has(.f-pad){grid-template-columns:minmax(0,1fr) calc(5*var(--target) + 4*var(--space-2))}
+@container(max-width:900px){.f-screen main.is-step,.f-screen main.is-step:has(.f-pad){grid-template-columns:minmax(0,1fr)}}
+.f-read:not(:has(.f-btn)){grid-template-columns:minmax(0,1fr)}
+.f-btn[aria-disabled=true]{border-color:var(--ink-soft);background:var(--surface);color:var(--ink-soft);cursor:default}
+a.f-btn,a.f-node{text-decoration:none}
+.f-feedback{width:100%}
+.f-tile{touch-action:none}
+
+/* SplitWord: letters shrink together, so a word never breaks over two lines */
+.app-letters{display:flex;width:100%;max-width:760px}
+.app-letters .letter{flex:1 1 0;min-width:0;max-width:var(--target);height:calc(var(--target) + 8px);padding:0;display:grid;place-items:center;border:3px solid var(--ink-soft);margin-left:-3px;background:var(--surface)}
+.app-letters button.letter{cursor:pointer;touch-action:manipulation}
+.app-letters .letter:focus-visible{position:relative;z-index:1}
+.app-letters .is-a{background:var(--part-a-tint);border-color:var(--part-a);color:var(--part-a)}
+.app-letters .is-b{background:var(--part-b-tint);border-color:var(--part-b);color:var(--part-b)}
+.app-letters .is-cut{margin-right:var(--space-3)}
+
+/* Numbers, cells and gears */
+.f-screen main.is-grid{grid-template-columns:max-content minmax(0,560px)}
+.f-screen .f-grid{--target:88px}
+.f-screen main.is-single:has(.f-chain){grid-template-columns:minmax(0,1000px)}
+.f-screen main:has(.f-chain)>.f-stack{max-width:none}
+.f-chain{max-width:none}
+.f-gear:focus:not(:focus-visible){outline:none}
+input.f-answer{width:320px;text-align:center;color:var(--ink)}
+/* With keys beside it, the field gives way, so the row stays one row. */
+.f-row:has(>input.f-answer~.f-btn~.f-btn){flex-wrap:nowrap}
+.f-row>input.f-answer:has(~.f-btn~.f-btn){flex:0 1 320px;min-width:150px}
+.app-build{display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--space-2);align-items:center;padding:var(--space-2);border:3px solid var(--ink);border-radius:var(--radius-soft)}
+.app-build p{margin:0}
+@container(max-width:900px){.f-screen main.is-grid{grid-template-columns:minmax(0,1fr)}.f-screen main:has(.f-pad) .app-figure svg{max-height:260px}}
+
+/* A sentence where the words are tapped, or the place just after them */
+.app-sentence{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-2);align-items:center;width:100%}
+.app-sentence:not(:has(.f-btn)){grid-template-columns:minmax(0,1fr)}
+.app-sentence p{display:flex;flex-wrap:wrap;gap:var(--space-1);margin:0}
+.app-sentence button{min-width:calc(.75*var(--target));min-height:calc(.75*var(--target));padding:0 var(--space-1);border:3px solid var(--ink-soft);border-radius:var(--radius-soft);background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.app-sentence button:disabled{cursor:default}
+.app-sentence .is-place{border-color:transparent;border-right-color:var(--ink-soft);border-radius:0}
+.app-sentence button[aria-pressed=true]{background:var(--part-b-tint);border-color:var(--part-b)}
+.app-sentence .is-place[aria-pressed=true]{border-color:transparent;border-right:6px solid var(--part-b)}
+.app-sentence .is-word[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.app-sentence span{align-self:center;padding:0 var(--space-1)}
+
+/* Sort: picture cards go into boxes. A box grows with what lies in it. */
+.app-sort{width:100%}
+.f-screen main.is-single:has(.app-sort){grid-template-columns:minmax(0,900px)}
+.app-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--space-2);width:100%}
+.app-box{min-height:calc(2*var(--target) + var(--space-3));padding:var(--space-1);display:grid;grid-template-rows:auto 1fr;gap:var(--space-1);border:4px dashed var(--ink-soft);border-radius:var(--radius-block);background:var(--surface);cursor:pointer}
+.app-box.is-near{background:var(--ground);border-color:var(--ink)}
+.app-box>button{min-height:44px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
+.app-cards{display:flex;flex-wrap:wrap;gap:var(--space-1);align-content:start;justify-content:center;width:100%}
+.app-cards.is-tray{gap:var(--space-2);justify-content:start;min-height:calc(var(--target) + 40px)}
+/* With a figure beside it, three boxes still stand side by side on a sideways iPad. */
+.f-screen main.is-step:has(.app-sort){grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
+@container(max-width:900px){.f-screen main.is-step:has(.app-sort){grid-template-columns:minmax(0,1fr)}.f-screen main.is-step>.f-stack:has(.app-sort){width:100%}.f-screen main:has(.app-sort) .app-figure svg{max-height:300px}}
+.app-card{width:130px;min-width:0;height:auto;min-height:calc(var(--target) + 40px);padding:6px;display:grid;grid-template-rows:72px auto;justify-items:center;align-items:center;color:var(--ink)}
+.app-card svg{display:block;width:112px;height:72px}
+.app-card.is-picked svg{background:var(--surface);border-radius:var(--radius-block)}
+
+/* An animal: a silhouette in ink. The drawings lie in the page once. */
+.app-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.app-animal{display:block;width:100%;height:100%;color:var(--ink)}
+
+/* Trail: home in the same corner everywhere */
+.app-trail{display:flex;gap:var(--space-2);align-items:center}
+.app-trail .f-btn--main svg{width:40px;height:40px}
+.app-trail .f-node{text-decoration:none}
+/* With the size of the numbers in the header too, icons are enough. One row leaves room for the pad below. */
+@container(max-width:1200px){.f-screen header:has(.app-size) :is(.app-trail .f-node span,.f-track .label){display:none}.f-screen header:has(.app-size) .f-track li{width:36px}.f-screen header:has(.app-size) .app-trail .f-node{width:var(--target);justify-content:center;padding:0}}
+
+/* Spelling: one letter on each tile, so a word stands on one line */
+.app-spell,.app-spell .f-slots{width:100%}
+.app-spell .f-slots{flex-wrap:nowrap;gap:var(--space-1)}
+.app-spell .app-slot{flex:0 1 72px;min-width:0}
+.app-spell .f-slot{width:100%;min-width:0}
+.app-spell .f-tiles{gap:var(--space-1)}
+.app-spell .f-tile{width:72px;min-width:0;padding:0}
+.app-spell .f-tile,.app-spell .f-slot{font-size:36px;line-height:44px}
+
+/* Match: each picture stands on the slot for its word */
+.app-slot{display:grid;gap:var(--space-1)}
+.app-match{width:100%}
+.f-screen main.is-single:has(.app-match){grid-template-columns:minmax(0,900px)}
+.app-match .f-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));width:100%}
+.app-match .app-slot svg{display:block;width:100%;height:150px}
+.app-match .f-slot{width:100%;min-width:0}
+.app-match .f-tile,.app-match .f-slot{font-size:36px;line-height:44px}
+
+/* A whole sentence on each tile: smaller text on more lines, and the whole width, so it all stays on the screen */
+.f-screen main.is-single:has(.is-sentences){grid-template-columns:minmax(0,1100px)}
+.f-screen main:has(.is-sentences)>.f-stack{max-width:none}
+.f-screen main:has(.is-sentences)>.f-stack>.f-read p{max-width:none}
+.is-sentences .f-slots{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:var(--space-1)}
+.app-match.is-sentences .app-slot svg{height:130px}
+.app-match.is-sentences .f-slot{height:auto;min-height:88px;padding:4px;font-size:22px;line-height:27px}
+.is-sentences .f-tiles{gap:var(--space-1)}
+.app-match.is-sentences .f-tile{padding-inline:14px;font-size:24px;line-height:32px}
+@media(max-height:820px){.is-sentences .f-tile{min-height:56px;height:56px}}
+
+/* Fill: each sentence is a line with its picture first and a slot for the word that is missing */
+.app-fill{width:100%}
+.f-screen main.is-single:has(.app-fill){grid-template-columns:minmax(0,900px)}
+.f-screen main:has(.app-fill)>.f-stack>.f-read p{max-width:none}
+.app-fill .f-slots{display:grid;gap:var(--space-1);width:100%}
+.app-fill .app-slot{display:flex;align-items:center;gap:12px;font-size:32px;line-height:44px}
+.app-fill .app-slot>svg{flex:none;width:104px;height:88px}
+.app-fill .f-slot{flex:none;width:120px;min-width:0}
+.app-fill .f-tile{min-width:96px}
+.app-fill .f-tile,.app-fill .f-slot{font-size:32px;line-height:44px}
+
+/* Evidence: the text to point in stands beside the question. A line that is pointed at gets a bar and an edge, not only a colour. */
+.f-screen main.is-passage{grid-template-columns:minmax(0,1fr)}
+.f-screen main.is-passage>.f-stack{max-width:none;width:100%}
+.f-screen main.is-passage>.app-figure svg{max-height:240px}
+@container(min-width:901px){
+  .f-screen main.is-passage{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  .f-screen main.is-passage>.app-figure{grid-column:2}
+  .f-screen main.is-passage>.app-figure~.app-passage{grid-area:1/1/3/2}
+  .f-screen main.is-passage>.app-figure~.f-stack{grid-area:2/2}
+}
+.app-passage{--target:48px;display:grid;gap:6px;width:100%}
+.app-passage p{margin:0}
+.app-passageline{display:flex;gap:var(--space-1);align-items:center}
+.app-passageline>.f-btn{flex:none}
+.app-passageline>.f-btn svg{width:26px;height:26px}
+.app-passageline>.read-medium{flex:1;min-width:0;min-height:var(--target);padding:4px 12px 4px 18px;border:3px solid transparent;border-radius:var(--radius-block);background:var(--ground);color:var(--ink);line-height:30px;text-align:left;cursor:pointer;touch-action:manipulation}
+.app-passageline>.read-medium[aria-pressed=true]{border-color:var(--part-a);background:var(--part-a-tint);box-shadow:inset 8px 0 var(--part-a)}
+.app-passageline>.read-medium:disabled{cursor:default}
+
+/* The size of the numbers. The text keeps its width, so the buttons stay under the finger. */
+.app-size{flex-wrap:nowrap;gap:var(--space-1)}
+.app-size span{min-width:5.2em;text-align:center}
+.app-size b{display:block;font-size:28px;line-height:32px}
+.app-size .f-btn:disabled{border-color:var(--ink-soft);color:var(--ink-soft);opacity:.45;cursor:default}
+.f-screen header:has(.app-size){flex-wrap:wrap;gap:var(--space-1) var(--space-2)}
+.f-screen header:has(.app-size)>.f-row{flex:none}
+
+/* Mirror: two halves of glass tiles on a dark board. The mirror stands between them, or lies under the upper one. */
+.app-mirror{--cell:64px;--gap:4px;--night:#170d26;display:flex;align-items:stretch;justify-self:center;gap:6px;padding:18px;border-radius:var(--radius-soft);background:radial-gradient(circle at 50% 45%,#46305f,var(--night) 78%);box-shadow:0 14px 34px #241a2e59;user-select:none}
+.app-mirror.is-lying{flex-direction:column}
+.app-half{display:grid;grid-template-columns:repeat(var(--cols),var(--cell));gap:var(--gap)}
+.is-figure{--lit:#ffc38a;--full:#ff7a1f;--deep:#b84700}
+.is-image{--lit:#a5fff4;--full:#1ccfc9;--deep:#00777d}
+.app-glass{position:relative;overflow:hidden;border-radius:var(--radius-round);background:linear-gradient(100deg,#8fa3bb,#f7fbff 38%,#c3d2e4 55%,#fff 70%,#8597b0);box-shadow:0 0 18px #bfe0ffb3}
+.is-upright>.app-glass{width:12px;margin-block:-8px}
+.is-lying>.app-glass{height:12px;margin-inline:-8px}
+.app-pixel{display:block;width:var(--cell);height:var(--cell);padding:0;border:2px solid #ffffff1f;border-radius:10px;background:#ffffff0d}
+button.app-pixel{border-color:#a99bc0;cursor:pointer;touch-action:manipulation}
+button.app-pixel:not(:disabled):hover{background:#ffffff26}
+.app-pixel>i{display:none;position:relative;width:calc(100% + 4px);height:calc(100% + 4px);margin:-2px;border-radius:10px;pointer-events:none;
+  background:linear-gradient(135deg,#ffffffb8,#fff0 34%),radial-gradient(circle at 35% 30%,var(--lit),var(--full) 48%,var(--deep));
+  box-shadow:inset 0 0 0 2px #ffffff59,inset -4px -5px 9px #0000004d,0 0 16px color-mix(in srgb,var(--full) 60%,transparent)}
+.app-pixel.is-on>i{display:block}
+@media(max-height:820px){.is-lying{--cell:56px;padding:12px 18px}}
+
+/* A tile is folded over the mirror like paper: it turns round the middle of the glass, and lands on its partner's place. */
+.app-pixel{--reach:calc(var(--away)*(var(--cell) + var(--gap)) + 14px)}
+.is-upright>.is-after i{transform-origin:calc(-1*var(--reach)) 50%;--from:rotateY(-180deg)}
+.is-upright>.is-before i{transform-origin:calc(100% + var(--reach)) 50%;--from:rotateY(180deg)}
+.is-lying>.is-after i{transform-origin:50% calc(-1*var(--reach));--from:rotateX(180deg)}
+.is-lying>.is-before i{transform-origin:50% calc(100% + var(--reach));--from:rotateX(-180deg)}
+@media(prefers-reduced-motion:no-preference){
+  .app-pixel.is-following>i{z-index:1;animation:app-fold .55s cubic-bezier(.35,0,.25,1) both}
+  .is-solved>.is-image .is-on>i{z-index:1;animation:app-fold 1s calc(.15s + var(--away)*.12s) cubic-bezier(.35,0,.25,1) both}
+  .app-glass::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#fff0 30%,#fff 50%,#fff0 70%);animation:app-gleam 5s ease-in-out infinite}
+  .is-lying>.app-glass::after{animation-name:app-gleam-lying}
+}
+@keyframes app-fold{from{transform:perspective(1100px) var(--from)}to{transform:perspective(1100px) rotateY(0) rotateX(0)}}
+@keyframes app-gleam{0%,55%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+@keyframes app-gleam-lying{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* The kaleidoscope. The room is dark, so the glass shines. */
+.app-kaleidoscope{--target:60px;display:flex;flex-direction:column;width:100%;height:clamp(420px,calc(var(--screen) - 290px),760px);border-radius:var(--radius-soft);overflow:hidden;background:#0d0716;color:#fff}
+@container(max-width:900px){.app-kaleidoscope{height:clamp(420px,calc(var(--screen) - 640px),760px)}}
+.app-kaleidoscope>canvas{flex:1;min-height:0;width:100%;display:block;cursor:crosshair;touch-action:none}
+.app-kaleidoscope>p{margin:auto;padding:var(--space-3)}
+.app-kaleidoscope-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-1) var(--space-3);padding:12px;background:#1a1029}
+.app-kaleidoscope-bar .f-row{flex-wrap:nowrap;gap:var(--space-1)}
+.app-kaleidoscope-bar .f-btn{border-color:#a99bc0;background:#2c1d42;color:#fff}
+.app-kaleidoscope-bar .f-btn svg{width:36px;height:36px}
+.app-kaleidoscope-bar .f-btn[aria-pressed=true]{border-color:var(--spoken);background:var(--spoken);color:var(--ink)}
+.app-kaleidoscope-bar .f-btn:disabled{opacity:.4;cursor:default}
+.app-angle{display:flex;align-items:center;gap:var(--space-1);min-width:190px}
+.app-angle svg{width:80px;height:44px;flex:none}
+.app-angle .is-real{fill:#ffb347}
+.app-angle .is-mirror{fill:none;stroke:#e9f1ff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.app-angle>span{display:grid;line-height:1.25}
+.app-angle b{font-size:26px}
+
+/* A word before a mirror. All lengths are in em, so the room keeps its proportions on every screen. */
+.app-wordmirror{--target:60px;container-type:inline-size;width:100%;border-radius:var(--radius-soft);overflow:hidden;background:#0d0716;color:#fff}
+.app-wordscene{--depth:9em;--slot:min(3.3em,calc(15em/var(--count)));--turning:.9s cubic-bezier(.45,0,.55,1);font-size:min(3.6cqw,calc((var(--screen) - 400px)/23),20px);height:23em;display:grid;place-items:center;perspective:52em;perspective-origin:50% 40%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#4a3468,#0d0716 75%)}
+.app-room{position:relative;width:24em;height:9em;margin-top:3em;transform-style:preserve-3d;transform:rotateX(-27deg)}
+.app-room>*{position:absolute}
+.app-wordglass{inset:-6.5em 0 -1em;border:.35em solid #dfe9f5;border-radius:.5em;background:linear-gradient(115deg,#9cc4ee38 20%,#ffffff57 34%,#9cc4ee2b 46%,#9cc4ee38 70%,#ffffff40 78%,#9cc4ee2b);box-shadow:0 0 2.5em #9cc4ee73,inset 0 0 2em #cfe6ff4d}
+.app-sheet{inset:1.6em 4em;display:grid;place-items:center;border-radius:.4em;background:#fffaf0;box-shadow:0 0 1.2em #0006;transition:transform var(--turning),background-color .3s}
+.app-sheet.is-sheet{transform:translateZ(var(--depth))}
+.is-turned .app-sheet.is-sheet{transform:translateZ(var(--depth)) rotateY(180deg)}
+.app-sheet.is-image{filter:brightness(.88);transform:translateZ(calc(-1*var(--depth)))}
+.is-turned .app-sheet.is-image{transform:translateZ(calc(-1*var(--depth))) rotateY(-180deg)}
+.is-clear .app-sheet{background:#bfe9ff3d;box-shadow:inset 0 0 0 .12em #e6f7ffb3}
+/* Paper shows its word on one side only. It comes and goes when the sheet is seen from the edge. */
+.app-inkletters{display:flex;opacity:1;transition:opacity 0s .45s}
+.app-inkletters b{text-align:center;font:700 calc(var(--slot)*1.2)/1 var(--font-read);width:calc(1em/1.2);color:hsl(var(--hue) 85% 36%)}
+.is-clear .app-inkletters b{color:hsl(var(--hue) 95% 72%);text-shadow:0 0 .2em #0008}
+.is-image .app-inkletters,.is-turned .is-sheet .app-inkletters{opacity:0}
+.is-turned .is-image .app-inkletters,.is-clear .app-sheet .app-inkletters{opacity:1}
+.app-beam{left:calc(50% + (var(--at) - (var(--count) - 1)/2)*var(--slot) - .09em);bottom:calc(1.6em - var(--depth));width:.18em;height:calc(2*var(--depth));transform:rotateX(90deg);background:repeating-linear-gradient(hsl(var(--hue) 95% 68%) 0 .55em,#fff0 .55em 1em)}
+.app-wordmirror input{width:9.5em;min-width:0;height:var(--target);padding:0 var(--space-2);border:3px solid #a99bc0;border-radius:var(--radius-soft);background:#fffaf0;color:var(--ink);font-weight:700}
+@media(prefers-reduced-motion:no-preference){.app-beam{animation:app-beam .4s .85s both}}
+@keyframes app-beam{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.app-sheet,.app-inkletters{transition:none}}
+
+/* ElementCell: a phase is a shape before it is a colour: a full block, liquid at the bottom, loose dots */
+.app-element{display:grid;place-items:center;width:100%;height:100%;border:2px solid var(--ink);border-radius:var(--radius-block);background:var(--surface);color:var(--ink);font-weight:700}
+.app-element.is-solid{background:var(--bedrock);color:var(--on-bedrock)}
+.app-element.is-liquid{border-color:var(--math);background:linear-gradient(var(--math-tint) 72%,var(--math) 72%);padding-bottom:18%}
+.app-element.is-gas{border:2px dotted var(--physics-edge);border-radius:14px;background:radial-gradient(var(--physics) 1.5px,transparent 2px) 0 0/9px 9px var(--surface)}
+.app-element.is-unknown{border:2px dashed var(--ink-soft);background:var(--ground);color:var(--ink-soft)}
+
+/* The number line. The number the child places stands on a flag above the tick. */
+.f-screen main:has(.app-line){grid-template-columns:minmax(0,1100px)}
+.f-screen main:has(.app-line)>.f-stack{max-width:none;width:100%}
+.app-line{width:100%}
+.app-ticks{display:flex;width:100%;border-radius:var(--radius-block);background:linear-gradient(var(--ink),var(--ink)) 0 104px/100% 5px no-repeat}
+.app-tick{position:relative;flex:1 1 0;min-width:0;height:176px;padding:0;border:0;border-radius:var(--radius-block);background:none;color:var(--ink);font:inherit;cursor:pointer;touch-action:manipulation}
+.app-tick:disabled{cursor:default}
+.app-tick::before{content:"";position:absolute;left:calc(50% - 2px);top:92px;width:4px;height:29px;background:var(--ink)}
+.app-tick.is-marked::before{top:84px;height:45px}
+.app-tick>span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.app-under{top:134px;font-size:28px;line-height:36px}
+.app-flag:not(:empty){top:6px;padding:0 10px;border:3px solid var(--part-a);border-radius:var(--radius-block);background:var(--part-a-tint);color:var(--part-a);font-size:30px;line-height:44px;z-index:1}
+.app-flag:not(:empty)::after{content:"";position:absolute;left:calc(50% - 2.5px);top:100%;width:5px;height:50px;background:var(--part-a)}
+.app-ahead svg{transform:scaleX(-1)}
+.app-line .f-btn:disabled{border-color:var(--ink-soft);color:var(--ink-soft);opacity:.45;cursor:default}
+
+/* The coordinate system. One unit is the way from one line to the next, and there is one unit more for the numbers. */
+.app-plane{display:grid;grid-template-columns:max-content;gap:var(--space-1);justify-items:center;justify-self:center;--rest:350px;--unit:min(64px,(100cqw - 40px)/(var(--cols) + 1),(100dvh - var(--rest))/(var(--rows) + 1))}
+@container(max-width:900px){.app-plane{--rest:calc(590px + 46px*var(--ask))}.f-screen main:has(.app-plane) :is(.f-stack,.f-read,.read-large){max-width:640px}}
+.app-board{position:relative;display:grid;grid-template:repeat(calc(var(--rows) + 1),var(--unit))/repeat(calc(var(--cols) + 1),var(--unit));grid-row:2}
+.app-board svg{position:absolute;pointer-events:none;inset:0;width:100%;height:100%}
+.app-board path{stroke:var(--ink-soft);stroke-width:.025;opacity:.55}
+.app-board path.is-axis{stroke:var(--ink);stroke-width:.08;opacity:1}
+.app-board span{align-self:center;justify-self:end;padding-right:6px;font-size:clamp(16px,calc(var(--unit)*.42),24px);font-weight:700;line-height:1;white-space:nowrap}
+.app-board .is-across{align-self:start;justify-self:center;padding:4px 0 0}
+.app-board .is-given{fill:var(--part-b)}
+.app-board button{position:relative;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.app-board button:disabled{cursor:default}
+.app-board button::after{content:"";position:absolute;inset:27%;border-radius:50%}
+.app-board button:not(:disabled,[aria-pressed=true]):hover::after{background:var(--part-a-tint)}
+.app-board button[aria-pressed=true]::after{inset:22%;background:var(--part-a)}
+.app-board button.is-last:not(:disabled)::after{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--part-a)}
+.app-up-name{grid-row:1;justify-self:start}
+.app-across-name{grid-row:3;justify-self:end}
+.app-plane>.f-row{grid-row:4;flex-wrap:nowrap}
+.app-plane .is-up svg{transform:rotate(90deg)}
+.app-plane .is-down svg{transform:rotate(-90deg)}
+.app-plane .f-btn:disabled{border-color:var(--ink-soft);color:var(--ink-soft);opacity:.45;cursor:default}
+
+/* Order: the slots stand on one line, like the numbers do */
+.f-screen main:has(.app-order){grid-template-columns:minmax(0,1000px)}
+.f-screen main:has(.app-order)>.f-stack{max-width:none}
+.app-order,.app-order .f-slots{width:100%}
+.app-order .f-slots{flex-wrap:nowrap;align-items:stretch}
+.app-order .app-slot{flex:0 1 185px;min-width:0}
+/* A long text takes more lines, and then the whole row grows. */
+.app-order .f-slot{width:100%;min-width:0;height:auto;min-height:calc(var(--target) + 8px);padding:4px}
+.app-order .f-tile{min-width:110px}
+.app-order .f-tile,.app-order .f-slot{font-size:34px;line-height:44px}
+@container(max-width:900px){.app-order .f-slot{font-size:27px;line-height:36px}}
+/* Tiles with whole sentences take two rows, not four. */
+.app-order.is-long :is(.f-tile,.f-slot){font-size:23px;line-height:28px}
+.is-long .f-tile{padding-inline:12px}
+/* A sideways iPad is low. There the figure stands beside the question, and the tiles have the whole width below them. */
+@media(min-width:901px) and (max-height:800px){
+  .f-screen main.is-step:has(.app-order .f-slots){grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1180px;gap:12px var(--space-3)}
+  .f-screen main.is-step:has(.app-order .f-slots) .app-figure svg{max-height:min(230px,33vh)}
+  .f-screen main.is-step:has(.app-order .f-slots)>.f-stack{display:contents}
+  .f-screen main.is-step:has(.app-order .f-slots)>.f-stack>:not(.f-read){grid-column:1/-1}
+  .app-order .f-tiles{gap:var(--space-1)}
+  .app-order:not(.is-long) :is(.f-tile,.f-slot){font-size:28px;line-height:34px}
+  .is-long .f-slots{gap:var(--space-1)}
+  .is-long .f-tile{min-height:56px;height:56px}
+  .f-screen main.is-step:is(:has(.is-long),:has(.app-order):has(.f-feedback)) .app-figure svg{max-height:166px}
+}
+
+/* The digits are what the child reads on the pad. */
+.f-pad .f-btn{font-size:30px}
+/* Another task stands apart from the answer, so a finger that misses does not skip the task. */
+.f-row>[data-aside]{margin-left:auto}
+
+/* SourceList: how do we know? */
+.app-sources{display:grid;gap:var(--space-2);margin:0;padding:0;list-style:none}
+.app-sources li{display:grid;justify-items:start;overflow-wrap:anywhere}
+.app-sources-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.app-sources a{color:inherit;display:inline-flex;align-items:center;min-height:var(--target)}
+.app-source-read{color:var(--ink-soft)}

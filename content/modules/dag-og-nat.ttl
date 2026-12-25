@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
 # - Et script læser, hvor Solen og prikken sidder på hver tegning, og regner ud, om prikken er i lyset, og hvad klokken er dér.
@@ -6,11 +7,8 @@
 # - Danmark ligger cirka 56 grader nord. En omgang dér er 40.075 km gange cosinus til 56 grader, altså 22.410 km på 24 timer: 934 km/t.
 # - Dagens længde midt i december: Sydpolen 24 timer, New Zealand cirka 15, ækvator 12, Danmark 7 og Nordpolen 0.
 #
-# Kilder: dagens længde i København, 17 timer 32 minutter og 7 timer 1 minut: https://www.skagenonline.dk/faq/hvor-lang-er-danmarks-korteste-dag
-# Døgnet var cirka 23 timer for 200 millioner år siden, og det bliver 1,8 millisekund længere på 100 år: https://www.earthdate.org/the-days-getting-longer
-# Helt mørkt ved Nordpolen fra midt i november til sidst i januar: https://www.sciencing.com/what-is-polar-night-13724297
-# Foucaults pendul i Paris 1851: https://lex.dk/Foucaults_pendul
-# Siderne er fundet med søgning eller kendt i forvejen. De kunne ikke åbnes, da modulet blev skrevet.
+# Teksten siger over 17 og kun 7 timer. København har 17 timer 27 minutter og 6 timer 56 minutter.
+# Døgnet bliver cirka 1,8 millisekund længere på 100 år.
 
 f:modul-dag-og-nat a f:Module ;
   f:teaches f:dag-og-nat ;
@@ -47,23 +45,45 @@ f:modul-dag-og-nat a f:Module ;
     [ f:figure "day-stars" ;
       f:text "Hvor er stjernerne om dagen? De er der hele tiden. Men luften spreder Solens lys, så hele himlen lyser. {a:Den lyse himmel} er meget stærkere end de små prikker. På {b:nattens} side kan man se dem."@da ]
     [ f:figure "day-tilt" ;
-      f:text "Hvorfor er dagen lang om sommeren? Jordens akse står skævt. Ringen viser Danmarks tur på et døgn. Om sommeren ligger det meste af ringen i {a:lyset}. Om vinteren ligger det meste i {b:mørket}."@da ]
+      f:text "Hvorfor er dagen lang om sommeren? Jordens akse står skævt. Ringen viser Danmarks tur på et døgn. Om sommeren ligger det meste af ringen i {a:lyset}. Om vinteren ligger det meste i {b:mørket}."@da ;
+      f:sources (
+        [ f:claim "Årstiderne kommer af, at Jordens akse hælder."@da ; f:title "Årstider" ; f:url <https://lex.dk/årstider> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "day-tilt" ;
       f:text "Hvorfor vender det om til vinter? Jorden kører også rundt om {a:Solen}, og det tager et år. Aksen peger den samme vej på hele turen. Om sommeren hælder Nordpolen ind mod Solen. Et halvt år senere er vi på den anden side, og så hælder den væk."@da ]
     [ f:figure "day-tilt" ;
-      f:text "Midt om sommeren er dagen i Danmark over 17 timer. Lige før jul er den kun 7. Hvorfor står Jorden skævt? Forskerne mener, at noget kæmpestort ramte Jorden, da den var helt ny."@da ]
+      f:text "Midt om sommeren er dagen i Danmark over 17 timer. Lige før jul er den kun 7. Hvorfor står Jorden skævt? Forskerne mener, at noget kæmpestort ramte Jorden, da den var helt ny."@da ;
+      f:sources (
+        [ f:claim "I København varer dagen 17 timer og 27 minutter ved sommersolhverv og 6 timer og 56 minutter ved vintersolhverv."@da ; f:title "Dag" ; f:url <https://lex.dk/dag> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "day-pole" ;
-      f:text "Ved Nordpolen er det helt vildt. Om sommeren vender den mod Solen, uanset hvor meget Jorden drejer. Så går Solen ikke ned i omkring et halvt år."@da ]
+      f:text "Ved Nordpolen er det helt vildt. Om sommeren vender den mod Solen, uanset hvor meget Jorden drejer. Så går Solen ikke ned i omkring et halvt år."@da ;
+      f:sources (
+        [ f:claim "Ved Nordpolen er Solen oppe fra forårsjævndøgn til efterårsjævndøgn."@da ; f:title "Midnatssol" ; f:url <https://lex.dk/midnatssol> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "day-pole" ;
-      f:text "Om vinteren er Solen væk ved Nordpolen næsten lige så længe. Men i lang tid er der skumring. Helt mørkt er det kun i cirka 11 uger."@da ]
+      f:text "Om vinteren er Solen væk ved Nordpolen næsten lige så længe. Men i lang tid er der skumring. Helt mørkt er det kun i cirka 11 uger."@da ;
+      f:sources (
+        [ f:claim "Ved Nordpolen er det helt mørkt fra midt i november til sidst i januar."@da ; f:title "Polar night" ; f:url <https://en.wikipedia.org/wiki/Polar_night> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "day-skater" ;
-      f:text "Hvem har sat Jorden i gang? Den blev til af {a:en kæmpestor sky af støv og gas}. Alt i skyen bevægede sig lidt hid og did, og det gik ikke helt lige op. Derfor drejede skyen ganske langsomt. Siden faldt den sammen, og så drejede den hurtigere."@da ]
+      f:text "Hvem har sat Jorden i gang? Den blev til af {a:en kæmpestor sky af støv og gas}. Alt i skyen bevægede sig lidt hid og did, og det gik ikke helt lige op. Derfor drejede skyen ganske langsomt. Siden faldt den sammen, og så drejede den hurtigere."@da ;
+      f:sources (
+        [ f:claim "Jorden blev til af en sky af støv og gas."@da ; f:title "Jorden" ; f:url <https://lex.dk/Jorden> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "day-skater" ;
       f:text "Hvorfor hurtigere, når den bliver mindre? Sæt dig på en stol, der kan dreje, med armene ud. Træk dem ind, mens du drejer. Hænderne har allerede fart, og nu er deres ring kortere. Så når de rundt på kortere tid, og du drejer med, ligesom en skøjteløber."@da ]
     [ f:figure "day-moon-brake" ;
-      f:text "Siden er Jorden kun blevet bremset ganske lidt. {a:Månen} trækker i {b:havet}, så det får to buler. Jorden drejer hurtigere end bulerne og gnider mod vandet. Det bremser. Da de tidlige dinosaurer levede, varede et døgn cirka 23 timer."@da ]
+      f:text "Siden er Jorden kun blevet bremset ganske lidt. {a:Månen} trækker i {b:havet}, så det får to buler. Jorden drejer hurtigere end bulerne og gnider mod vandet. Det bremser. Da de sidste store dinosaurer levede, var et døgn cirka en halv time kortere end nu."@da ;
+      f:sources (
+        [ f:claim "Tidevandet bremser Jordens rotation."@da ; f:title "Månen" ; f:url <https://lex.dk/Månen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "For 70 millioner år siden varede et døgn cirka 23 en halv time."@da ; f:title "Tidal acceleration" ; f:url <https://en.wikipedia.org/wiki/Tidal_acceleration> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "day-foucault" ;
-      f:text "Hvordan ved vi, at det er Jorden, der drejer? I 1851 hængte Léon Foucault {a:en tung kugle} op i en meget lang wire i Paris. Intet skubbede den til siden, så den blev ved at svinge den samme vej. Alligevel flyttede svinget sig langsomt hen over {b:gulvet}. Det var gulvet, der drejede sammen med Jorden."@da ]
+      f:text "Hvordan ved vi, at det er Jorden, der drejer? I 1851 hængte Léon Foucault {a:en tung kugle} op i en meget lang wire i Paris. Intet skubbede den til siden, så den blev ved at svinge den samme vej. Alligevel flyttede svinget sig langsomt hen over {b:gulvet}. Det var gulvet, der drejede sammen med Jorden."@da ;
+      f:sources (
+        [ f:claim "Foucault viste i 1851 med et pendul, at Jorden drejer."@da ; f:title "Foucaults pendul" ; f:url <https://lex.dk/Foucaults_pendul> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:dag-og-nat-dag-eller-nat

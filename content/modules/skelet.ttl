@@ -1,18 +1,7 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
-# - En voksen myre vokser ikke og skifter ikke skal: https://askabiologist.asu.edu (kun set som søgeresultat)
-# - Hvor en knogle sidder, og hvilke dyr der har skelet indeni, er fakta. Kilden står på hvert kort.
-# - 206 knogler hos en voksen og cirka 300 hos en nyfødt, der vokser sammen: https://www.popsci.com/story/health/bones-human-skeleton/
-# - 2 millioner røde blodceller i sekundet fra marven: https://medlineplus.gov/ency/anatomyvideos/000104.htm
-# - Syv halshvirvler hos giraf og menneske: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4632521/. Dovendyr og søkøer er undtagelser:
-#   https://en.wikipedia.org/wiki/Cervical_vertebrae
-# - Et brud heler med størknet blod, blød brusk og ny knogle: https://en.wikipedia.org/wiki/Bone_healing
-# - Længder: stigbøjlen cirka 3 mm, lillefingerens yderste knogle cirka 2 cm, kravebenet cirka 15 cm, overarmsbenet over 30 cm
-#   og lårbenet over 40 cm hos en voksen: https://en.wikipedia.org/wiki/Clavicle, https://en.wikipedia.org/wiki/Femur
-# - Marven hos voksne: https://en.wikipedia.org/wiki/Bone_marrow. Flagermusens underarm:
-#   https://animaldiversity.org/collections/mammal_anatomy/bat_wings
-# - Østrogen og slutningen på væksten: https://pmc.ncbi.nlm.nih.gov/articles/PMC4098010/
 # - Røntgenkortene er tegnet af et script: der er vækstzoner, eller der er ikke
 
 f:modul-skelet a f:Module ;
@@ -20,75 +9,144 @@ f:modul-skelet a f:Module ;
   f:question "Hvad ville der ske, hvis du ingen knogler havde?"@da ;
   f:steps (
     [ f:figure "bone-without" ;
-      f:text "Et telt uden stænger falder sammen til en bunke. Det samme ville du gøre. {a:Kroppens bløde dele} kan ikke selv stå op. Skelettet er dine stænger. En vandmand har ingen, så den bliver flad, når den skyller op på stranden."@da ]
+      f:text "Et telt uden stænger falder sammen til en bunke. Det samme ville du gøre. {a:Kroppens bløde dele} kan ikke selv stå op. Skelettet er dine stænger. En vandmand har ingen, så den bliver flad, når den skyller op på stranden."@da ;
+      f:sources (
+        [ f:claim "Skelettet er kroppens bærende ramme og gør, at man kan stå op."@da ; f:title "Skelet, Lex" ; f:url <https://lex.dk/skelet> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-without" ;
-      f:text "Kan stænger stå alene? Nej, et telt har også snore. Dine snore er muskler og bånd. De holder knoglerne på plads. Derfor synker du sammen, hvis du falder i søvn på en stol."@da ]
+      f:text "Kan stænger stå alene? Nej, et telt har også snore. Dine snore er muskler og bånd. De holder knoglerne på plads. Derfor synker du sammen, hvis du falder i søvn på en stol."@da ;
+      f:sources (
+        [ f:claim "Ledbånd holder knogler sammen."@da ; f:title "Ledbånd, Lex" ; f:url <https://lex.dk/ledb%C3%A5nd> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-names" ;
-      f:text "Her er de store knogler. Kraniet er i hovedet. Rygraden går ned gennem ryggen, og ribbenene sidder på den. Bækkenet er skålen mellem hofterne. Lårbenet er den længste knogle i kroppen."@da ]
+      f:text "Her er de store knogler. Kraniet er i hovedet. Rygraden går ned gennem ryggen, og ribbenene sidder på den. Bækkenet er skålen mellem hofterne. Lårbenet er den længste knogle i kroppen."@da ;
+      f:sources (
+        [ f:claim "Lårbenet er kroppens største lange knogle og ofte over 50 centimeter langt."@da ; f:title "Lårben, Lex" ; f:url <https://lex.dk/l%C3%A5rben> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-names" ;
       f:text "Overarmsbenet sidder i armen. Hvorfor hedder det så noget med ben? Ordet ben betyder to ting på dansk. Det er det, du går på, og det er et andet ord for knogle. Derfor siger man også kyllingeben."@da ]
     [ f:figure "bone-pattern" ;
-      f:text "Se på arm og ben. Begge begynder med {a:én lang knogle}. Så kommer {b:to ved siden af hinanden}. Så kommer mange små i håndled og hånd, eller i fod og tæer."@da ]
+      f:text "Se på arm og ben. Begge begynder med {a:én lang knogle}. Så kommer {b:to ved siden af hinanden}. Så kommer mange små i håndled og hånd, eller i fod og tæer."@da ;
+      f:sources (
+        [ f:claim "Underbenet har to knogler, og hånd- og fodrod har mange korte."@da ; f:title "Skelet, Lex" ; f:url <https://lex.dk/skelet> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-pattern" ;
       f:text "{b:De to} i underarmen kan dreje om hinanden. Derfor kan du vende håndfladen op og ned. I underbenet sidder de to næsten fast på hinanden. Foden skal stå sikkert, når den bærer dig. Hånden skal kunne gribe fra alle sider."@da ]
     [ f:figure "bone-spine" ;
-      f:text "Rygraden er ikke én knogle. Den er bygget af mange små, der hedder hvirvler. Imellem dem ligger {a:bløde skiver}. Derfor kan ryggen både bære dig og bøje. Den er formet som et S, så den fjedrer, når du går."@da ]
+      f:text "Rygraden er ikke én knogle. Den er bygget af mange små, der hedder hvirvler. Imellem dem ligger {a:bløde skiver}. Derfor kan ryggen både bære dig og bøje. Den er formet som et S, så den fjedrer, når du går."@da ;
+      f:sources (
+        [ f:claim "Mellem hvirvlerne ligger der elastiske skiver, som gør, at ryggen kan bøje."@da ; f:title "Diskus, Lex" ; f:url <https://lex.dk/diskus> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Krumningerne gør ryggen mere fjedrende."@da ; f:title "Rygsøjlen, Lex" ; f:url <https://lex.dk/rygs%C3%B8jlen> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-spine" ;
       f:text "{a:Skiverne} bliver klemt lidt flade i løbet af dagen. Om natten suger de vand og bliver tykkere igen. Derfor er du højest om morgenen. Forskellen er cirka en centimeter. Prøv at måle det selv."@da ]
     [ f:figure "bone-protects" ;
-      f:text "Skelettet beskytter også. {b:Kraniet} er en hjelm om {a:hjernen}. {b:Ribbenene} er et bur om hjerte og lunger. Buret kan udvide sig lidt, når du trækker vejret. Hvirvlerne har et hul, og gennem dem løber rygmarven."@da ]
+      f:text "Skelettet beskytter også. {b:Kraniet} er en hjelm om {a:hjernen}. {b:Ribbenene} er et bur om hjerte og lunger. Buret kan udvide sig lidt, når du trækker vejret. Hvirvlerne har et hul, og gennem dem løber rygmarven."@da ;
+      f:sources (
+        [ f:claim "Skelettet beskytter hjernen og rygmarven."@da ; f:title "Skelet, Lex" ; f:url <https://lex.dk/skelet> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-inside" ;
-      f:text "Knogler er ikke massive. Yderst er der en hård, tæt skal. I enderne er der {b:et net af tynde knoglestykker}. Lange knogler er hule i midten, med {a:marv} i. Et rør er næsten lige så stærkt som en massiv stang, men meget lettere."@da ]
+      f:text "Knogler er ikke massive. Yderst er der en hård, tæt skal. I enderne er der {b:et net af tynde knoglestykker}. Lange knogler er hule i midten, med {a:marv} i. Et rør er næsten lige så stærkt som en massiv stang, men meget lettere."@da ;
+      f:sources (
+        [ f:claim "Inde i knoglen er der et net af tynde bjælker med marv imellem."@da ; f:title "Knoglevæv, Lex" ; f:url <https://lex.dk/knoglev%C3%A6v> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-bend" ;
       f:text "Hvorfor gør hullet næsten ingenting? Bøj en gulerod. {a:Den ene side} bliver strakt, og {b:den anden} bliver klemt. Lige i midten sker der næsten intet. Derfor skal det stærke sidde yderst, og midten kan være hul."@da ]
     [ f:figure "bone-paper" ;
       f:text "Prøv det med papir. Læg et ark fladt mellem to bøger, og sæt en kop på. Det bøjer. Rul så et ark til {a:et rør}, og sæt det med tape. Røret er lavet af lige så meget papir, men det holder meget mere."@da ]
     [ f:figure "bone-vinegar" ;
-      f:text "En knogle er lavet af to slags stof. Kalk gør den {b:hård}. Lange tråde af kollagen gør den {a:sej}. Er de der begge to, kan den holde til både stød og vægt. Uden kollagen ville den {b:smuldre}."@da ]
+      f:text "En knogle er lavet af to slags stof. Kalk gør den {b:hård}. Lange tråde af kollagen gør den {a:sej}. Er de der begge to, kan den holde til både stød og vægt. Uden kollagen ville den {b:smuldre}."@da ;
+      f:sources (
+        [ f:claim "Knogle er både kalkholdigt mineral og stærke tråde af kollagen."@da ; f:title "Knoglevæv, Lex" ; f:url <https://lex.dk/knoglev%C3%A6v> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-vinegar" ;
-      f:text "Læg et rent, kogt kyllingeben i eddike i en uge. Eddike er en syre, og syre opløser kalk. Trådene af kollagen bliver tilbage, så {a:benet kan bøjes}."@da ]
+      f:text "Læg et rent, kogt kyllingeben i eddike i en uge. Eddike er en syre, og syre opløser kalk. Trådene af kollagen bliver tilbage, så {a:benet kan bøjes}."@da ;
+      f:sources (
+        [ f:claim "Kollagen er trådformet og stærkt, når man trækker i det."@da ; f:title "Knoglevæv, Lex" ; f:url <https://lex.dk/knoglev%C3%A6v> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Syrer, fx eddikesyre, kan tage kalken ud af en knogle, så den bliver blød."@da ; f:title "Bone decalcification, Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Bone_decalcification> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-vinegar" ;
       f:text "Tager dine egne knogler skade af eddike i maden? Nej, eddiken når aldrig hen til dem. Kalken i knogler er heller ikke helt som på en vandhane. Begge har calcium i, men i knogler sidder det sammen med fosfat."@da ]
     [ f:figure "bone-marrow" ;
-      f:text "En knogle i dig er levende. Den har celler, blodårer og nerver. I {a:marven} bliver blodets celler lavet. Hos voksne sker det mest i ribben, hvirvler og bækken. Der kommer cirka 2 millioner nye røde blodceller hvert sekund."@da ]
+      f:text "En knogle i dig er levende. Den har celler, blodårer og nerver. I {a:marven} bliver blodets celler lavet. Hos voksne sker det mest i ribben, hvirvler og bækken. Der kommer cirka 2 millioner nye røde blodceller hvert sekund."@da ;
+      f:sources (
+        [ f:claim "Blodets celler bliver dannet i den røde marv."@da ; f:title "Knoglemarven, Lex" ; f:url <https://lex.dk/knoglemarven> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Der dannes cirka to millioner røde blodlegemer i sekundet."@da ; f:title "Røde blodlegemer, Lex" ; f:url <https://lex.dk/r%C3%B8de_blodlegemer> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-marrow" ;
-      f:text "Hvorfor lige inde i knogler? Det er forskerne ikke sikre på. Mange fisk laver blod i nyrerne, så det kan godt gøres andre steder. En idé er, at knoglen skærmer {a:cellerne} mod farlige stråler. I lange knogler hos voksne er marven mest fedt."@da ]
+      f:text "Hvorfor lige inde i knogler? Det er forskerne ikke sikre på. Mange fisk laver blod i nyrerne, så det kan godt gøres andre steder. En idé er, at knoglen skærmer {a:cellerne} mod farlige stråler. I lange knogler hos voksne er marven mest fedt."@da ;
+      f:sources (
+        [ f:claim "I de lange knoglers midte bliver marven med alderen til fedt."@da ; f:title "Knoglemarven, Lex" ; f:url <https://lex.dk/knoglemarven> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-grows" ;
-      f:text "Hvordan bliver en knogle længere? Hård knogle kan ikke vokse indefra, for cellerne sidder fast i det hårde. Men nær enderne sidder der en stribe {a:brusk}, som er blødere. Brusken vokser og bliver til hård knogle bagefter. Uden på kan knoglen få nye lag, så den bliver tykkere."@da ]
+      f:text "Hvordan bliver en knogle længere? Hård knogle kan ikke vokse indefra, for cellerne sidder fast i det hårde. Men nær enderne sidder der en stribe {a:brusk}, som er blødere. Brusken vokser og bliver til hård knogle bagefter. Uden på kan knoglen få nye lag, så den bliver tykkere."@da ;
+      f:sources (
+        [ f:claim "Knoglen vokser i længden fra en skive af brusk nær enden."@da ; f:title "Knogler, Lex" ; f:url <https://lex.dk/knogler> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-grows" ;
-      f:text "Hvorfor holder det op? I puberteten er kroppen ved at blive voksen. Så laver både piger og drenge mere af stoffet østrogen. Det får {a:brusken} til at blive hurtigere færdig. Når striben er helt væk, bliver knoglen ikke længere."@da ]
+      f:text "Hvorfor holder det op? I puberteten er kroppen ved at blive voksen. Så laver både piger og drenge mere af stoffet østrogen. Det får {a:brusken} til at blive hurtigere færdig. Når striben er helt væk, tit mellem 16 og 20 år, bliver knoglen ikke længere."@da ;
+      f:sources (
+        [ f:claim "Væksten stopper, når vækstzonerne i knoglerne lukker."@da ; f:title "Børns vækst, Lex" ; f:url <https://lex.dk/b%C3%B8rns_v%C3%A6kst> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Skiven af brusk bliver til knogle i 16 til 20-årsalderen."@da ; f:title "Epifyse, Lex" ; f:url <https://lex.dk/epifyse> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I puberteten får mere østrogen brusken til at forsvinde, både hos piger og drenge."@da ; f:title "Epiphyseal plate, Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Epiphyseal_plate> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I et forsøg med kaniner fik østrogen vækstzonerne til at lukke hurtigere."@da ; f:title "Evidence That Estrogen Hastens Epiphyseal Fusion, PMC" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC4098010/> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-baby" ;
-      f:text "En nyfødt har cirka 300 knogler og stykker af brusk. De fleste voksne har 206. De er ikke blevet væk, de er vokset sammen. Hos babyen er der {a:bløde mellemrum} i kraniet. Så kan hovedet blive klemt lidt under fødslen, og hjernen har plads til at vokse."@da ]
+      f:text "En nyfødt har cirka 270 knogler. De fleste voksne har 206. De er ikke blevet væk, de er vokset sammen. Hos babyen er der {a:bløde mellemrum} i kraniet. Så kan hovedet blive klemt lidt under fødslen, og hjernen har plads til at vokse."@da ;
+      f:sources (
+        [ f:claim "Et voksent menneske har 206 knogler."@da ; f:title "Skelet, Lex" ; f:url <https://lex.dk/skelet> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Hos spædbørn er der bløde mellemrum mellem kraniets knogler."@da ; f:title "Fontaneller, Lex" ; f:url <https://lex.dk/fontaneller> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En nyfødt har cirka 270 knogler, og en voksen har cirka 206, fordi nogle vokser sammen."@da ; f:title "Human skeleton, Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Human_skeleton> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-heals" ;
-      f:text "En brækket knogle gror sammen igen. Først størkner {a:blodet} omkring bruddet. Så kommer der blød brusk, og den bliver til ny knogle. Til sidst bliver klumpen slebet til. Efter lang tid kan det være svært at se, hvor bruddet var."@da ]
+      f:text "En brækket knogle gror sammen igen. Først størkner {a:blodet} omkring bruddet. Så kommer der blød brusk, og den bliver til ny knogle. Til sidst bliver klumpen slebet til. Efter lang tid kan det være svært at se, hvor bruddet var."@da ;
+      f:sources (
+        [ f:claim "I et brud dannes der først væv, der minder om brusk. Det optager kalk og bliver til knogle."@da ; f:title "Knoglebrud, Lex" ; f:url <https://lex.dk/knoglebrud> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-heals" ;
       f:text "Hvorfor kommer det bløde først? Stykkerne bevæger sig lidt, og blodårerne er revet over. Ny knogle kan ikke tåle at blive vrikket. {a:Brusk} kan, og den klarer sig med mindre blod. Når den holder stille på det hele, kan den hårde knogle komme."@da ]
     [ f:figure "bone-heals" ;
-      f:text "Det tager ofte 6 til 8 uger. Gipsen heler ingenting. Den holder bare stykkerne stille, så {a:den bløde klump} ikke går i stykker."@da ]
+      f:text "Klumpen om bruddet tager 2 til 16 uger at bygge. Der går endnu længere, før knoglen er lige så stærk som før. Gipsen heler ingenting. Den holder bare stykkerne stille, så {a:den bløde klump} ikke går i stykker."@da ;
+      f:sources (
+        [ f:claim "Klumpen er 2 til 16 uger om at blive dannet, og der går længere, før knoglen er lige så stærk som før."@da ; f:title "Knoglebrud, Lex" ; f:url <https://lex.dk/knoglebrud> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-load" ;
-      f:text "Knogler bliver bygget om hele livet. Nogle celler spiser gammel knogle, og andre laver ny. Knogler får nemlig bittesmå revner, og de skal skiftes ud. Knoglen er også et lager. Muskler og hjerte bruger calcium, og det kan hentes her."@da ]
+      f:text "Knogler bliver bygget om hele livet. Nogle celler spiser gammel knogle, og andre laver ny. Knogler får nemlig bittesmå revner, og de skal skiftes ud. Knoglen er også et lager. Muskler og hjerte bruger calcium, og det kan hentes her."@da ;
+      f:sources (
+        [ f:claim "Nogle celler nedbryder knogle og hjælper med at holde calcium i blodet."@da ; f:title "Osteoklaster, Lex" ; f:url <https://lex.dk/osteoklaster> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Knogle bliver nedbrudt og bygget op hele livet."@da ; f:title "Knoglevæv, Lex" ; f:url <https://lex.dk/knoglev%C3%A6v> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-load" ;
-      f:text "Hvordan mærker en knogle, at den bliver brugt? Når du hopper, bøjer den en lille smule. Så presses væske forbi celler inde i den. De sender besked om at bygge mere. Astronauter, der svæver længe, får for få beskeder, så deres knogler bliver tyndere."@da ]
+      f:text "Hvordan mærker en knogle, at den bliver brugt? Når du hopper, bøjer den en lille smule. Så presses væske forbi celler inde i den. De sender besked om at bygge mere. Astronauter, der svæver længe, får for få beskeder, så deres knogler bliver tyndere."@da ;
+      f:sources (
+        [ f:claim "Uden vægt bliver knoglerne belastet mindre, og så mister de kalk og bliver svagere."@da ; f:title "Vægtløshed, Lex" ; f:url <https://lex.dk/v%C3%A6gtl%C3%B8shed> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-smallest" ;
-      f:text "{a:Den mindste knogle} sidder dybt inde i øret og hedder stigbøjlen. Den er cirka 3 millimeter, altså kortere end et riskorn. Den sender lyd videre. Det yderste af øret er kun brusk."@da ]
+      f:text "{a:Den mindste knogle} sidder dybt inde i øret og hedder stigbøjlen. Den er cirka 3 millimeter, altså kortere end et riskorn. Den sender lyd videre. Det yderste af øret er kun brusk."@da ;
+      f:sources (
+        [ f:claim "Stigbøjlen sender svingninger fra trommehinden videre til det indre øre."@da ; f:title "Stigbøjlen – øreknogle, Lex" ; f:url <https://lex.dk/stigb%C3%B8jlen_-_%C3%B8reknogle> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Det ydre øre er af brusk."@da ; f:title "Ørebrusken, Lex" ; f:url <https://lex.dk/%C3%B8rebrusken> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-hyoid" ;
-      f:text "I halsen sidder {a:tungebenet}. Det rører ingen andre knogler. Det hænger i muskler og bånd, og tungen sidder fast på det. Læg en finger let på halsen, og synk en gang. Så mærker du, at det hele løfter sig."@da ]
+      f:text "I halsen sidder {a:tungebenet}. Det rører ingen andre knogler. Det hænger i muskler og bånd, og tungen sidder fast på det. Læg en finger let på halsen, og synk en gang. Så mærker du, at det hele løfter sig."@da ;
+      f:sources (
+        [ f:claim "Tungebenet er ikke i led med andre knogler."@da ; f:title "Tungebenet, Lex" ; f:url <https://lex.dk/tungebenet> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Tungebenet bliver løftet, når man synker."@da ; f:title "Synkning, Lex" ; f:url <https://lex.dk/synkning> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-tooth" ;
-      f:text "Tænder er hårde, men de er ikke knogler. Yderst er der {b:emalje}, og den har ingen levende celler. De celler, der lavede den, forsvandt, før tanden kom frem. Derfor er der ingen til at lukke {a:et hul}. Spyt kan kun reparere bittesmå skader i overfladen."@da ]
+      f:text "Tænder er hårde, men de er ikke knogler. Yderst er der {b:emalje}, og den har ingen levende celler. De celler, der lavede den, forsvandt, før tanden kom frem. Derfor er der ingen til at lukke {a:et hul}. Spyt kan kun reparere bittesmå skader i overfladen."@da ;
+      f:sources (
+        [ f:claim "Kroppen kan ikke lave ny emalje, når den først er dannet."@da ; f:title "Tandemalje, Lex" ; f:url <https://lex.dk/tandemalje> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-giraffe" ;
-      f:text "En giraf har en meget længere hals end dig. Har den så flere halshvirvler? Nej. I har {a:syv} begge to. Girafens er bare lange."@da ]
+      f:text "En giraf har en meget længere hals end dig. Har den så flere halshvirvler? Nej. I har {a:syv} begge to. Girafens er bare lange."@da ;
+      f:sources (
+        [ f:claim "Giraffen har syv halshvirvler ligesom de fleste andre pattedyr."@da ; f:title "Giraf, Lex" ; f:url <https://lex.dk/giraf> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Girafens hals er blevet lang, fordi hvirvlerne i halsen er blevet længere."@da ; f:title "Fossil evidence and stages of elongation of the giraffe neck, PMC" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC4632521/> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-giraffe" ;
-      f:text "Næsten alle pattedyr har {a:syv}, også musen og hvalen. Kun dovendyr og søkøer har et andet antal. Hvorfor lige syv? En idé er, at opskriften på halsen også styrer andre ting i kroppen. Bliver den ændret, går noget andet tit galt, men forskerne er ikke enige."@da ]
+      f:text "Næsten alle pattedyr har {a:syv}, også musen og hvalen. Kun dovendyr og søkøer har et andet antal. Hvorfor lige syv? En idé er, at opskriften på halsen også styrer andre ting i kroppen. Bliver den ændret, går noget andet tit galt, men forskerne er ikke enige."@da ;
+      f:sources (
+        [ f:claim "Dovendyr og søkøer er de eneste pattedyr, der ikke altid har syv."@da ; f:title "Dovendyr, Lex" ; f:url <https://lex.dk/dovendyr> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-bat" ;
-      f:text "En flagermus har også {a:én}, {b:to} og mange små knogler i vingen. Den ene af de to er blevet meget tynd. Vingen er en arm med meget lange fingre. Det er, fordi vi og flagermusen har de samme forfædre langt tilbage."@da ]
+      f:text "En flagermus har også {a:én}, {b:to} og mange små knogler i vingen. Den ene af de to er blevet meget tynd. Vingen er en arm med meget lange fingre. Det er, fordi vi og flagermusen har de samme forfædre langt tilbage."@da ;
+      f:sources (
+        [ f:claim "En flagermus' vinge er spændt ud mellem meget lange fingre."@da ; f:title "Flagermus, Lex" ; f:url <https://lex.dk/flagermus> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-bat" ;
-      f:text "Hvordan kan man vide, at vi er i familie? En arm, en vinge og en hvals luffe bruges til helt forskellige ting. Alligevel har de samme slags knogler i samme rækkefølge. Det passer med, at de er arvet og så lavet om. Gamle knogler i jorden viser også nogle af trinnene."@da ]
+      f:text "Hvordan kan man vide, at vi er i familie? En arm, en vinge og en hvals luffe bruges til helt forskellige ting. Alligevel har de samme slags knogler i samme rækkefølge. Det passer med, at de er arvet og så lavet om. Gamle knogler i jorden viser også nogle af trinnene."@da ;
+      f:sources (
+        [ f:claim "Forlemmet hos muldvarp, hval og flagermus ser forskelligt ud, men knoglerne sidder på samme måde."@da ; f:title "Homologe organer, Lex" ; f:url <https://lex.dk/homologe_organer> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "outer-skeleton" ;
-      f:text "{a:Myren} har sit skelet udenpå, som en rustning. Det har krabben også. Rustningen beskytter godt, men den kan ikke vokse med. Når krabben vokser, smider den sin og laver en ny, og imens er den blød. En voksen myre vokser ikke mere, så den beholder sin."@da ]
+      f:text "{a:Myren} har sit skelet udenpå, som en rustning. Det har krabben også. Rustningen beskytter godt, men den kan ikke vokse med. Når krabben vokser, smider den sin og laver en ny, og imens er den blød. En voksen myre vokser ikke mere, så den beholder sin."@da ;
+      f:sources (
+        [ f:claim "Leddyr har skelettet udenpå, og det bliver skiftet, når dyret vokser."@da ; f:title "Skelet – hos dyr, Lex" ; f:url <https://lex.dk/skelet_-_hos_dyr> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En voksen myre vokser ikke og skifter ikke skal."@da ; f:title "Ask A Biologist, Arizona State University" ; f:url <https://askabiologist.asu.edu> ] ) ]
     [ f:figure "bone-worm" ;
-      f:text "Dit skelet sidder indeni og vokser sammen med dig. Fisk og fugle har også deres indeni. {a:En regnorm} har slet ingen knogler eller skal. Den er spændt ud af væske, ligesom {b:en vandballon}."@da ]
+      f:text "Dit skelet sidder indeni og vokser sammen med dig. Fisk og fugle har også deres indeni. {a:En regnorm} har slet ingen knogler eller skal. Den er spændt ud af væske, ligesom {b:en vandballon}."@da ;
+      f:sources (
+        [ f:claim "Nogle dyr, som orme, bliver holdt udspændt af væske."@da ; f:title "Skelet – hos dyr, Lex" ; f:url <https://lex.dk/skelet_-_hos_dyr> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "bone-without" ;
-      f:text "Så uden knogler ville du falde sammen til {a:en bunke}. Dine muskler ville ikke have noget at trække i. Så du kunne hverken gå eller trække vejret ordentligt. Hjernen ville mangle sin hjelm. Og ingen marv ville lave nye blodceller."@da ]
+      f:text "Så uden knogler ville du falde sammen til {a:en bunke}. Dine muskler ville ikke have noget at trække i. Så du kunne hverken gå eller trække vejret ordentligt. Hjernen ville mangle sin hjelm. Og ingen marv ville lave nye blodceller."@da ;
+      f:sources (
+        [ f:claim "Blodets celler bliver dannet i den røde marv."@da ; f:title "Knoglemarven, Lex" ; f:url <https://lex.dk/knoglemarven> ; f:read "2026-12-25"^^xsd:date ] ) ]
   ) ;
   f:tasks (
     f:skelet-arm-eller-ben
@@ -180,24 +238,24 @@ f:skelet-flagermusen a f:OrderTask ; f:exercises f:skelet ;
   f:because "Mønstret er det samme. Det er fingrene, der er blevet lange og holder vingen spændt ud."@da .
 
 f:knogle-overarm a f:Card ; f:label "overarms-benet"@da ; f:figure "bone-card-upper-arm" ; f:source <https://en.wikipedia.org/wiki/Humerus> .
-f:knogle-underarm a f:Card ; f:label "under-armen"@da ; f:figure "bone-card-forearm" ; f:source <https://en.wikipedia.org/wiki/Forearm> .
-f:knogle-laar a f:Card ; f:label "lårbenet"@da ; f:figure "bone-card-thigh" ; f:source <https://en.wikipedia.org/wiki/Femur> .
+f:knogle-underarm a f:Card ; f:label "under-armen"@da ; f:figure "bone-card-forearm" ; f:source <https://lex.dk/underarmen> .
+f:knogle-laar a f:Card ; f:label "lårbenet"@da ; f:figure "bone-card-thigh" ; f:source <https://lex.dk/l%C3%A5rben> .
 f:knogle-underben a f:Card ; f:label "under-benet"@da ; f:figure "bone-card-shin" ; f:source <https://en.wikipedia.org/wiki/Human_leg> .
-f:knogle-haand a f:Card ; f:label "håndens knogler"@da ; f:figure "bone-card-hand" ; f:source <https://en.wikipedia.org/wiki/Hand> .
+f:knogle-haand a f:Card ; f:label "håndens knogler"@da ; f:figure "bone-card-hand" ; f:source <https://lex.dk/h%C3%A5nden> .
 f:knogle-fod a f:Card ; f:label "fodens knogler"@da ; f:figure "bone-card-foot" ; f:source <https://en.wikipedia.org/wiki/Foot> .
-f:knogle-hund a f:Card ; f:label "hund"@da ; f:figure "animal-dog" ; f:source <https://en.wikipedia.org/wiki/Skeleton> .
+f:knogle-hund a f:Card ; f:label "hund"@da ; f:figure "animal-dog" ; f:source <https://lex.dk/skelet> .
 f:knogle-torsk a f:Card ; f:label "torsk"@da ; f:figure "animal-cod" ; f:source <https://en.wikipedia.org/wiki/Fish_anatomy> .
 f:knogle-slange a f:Card ; f:label "slange"@da ; f:figure "animal-snake" ; f:source <https://en.wikipedia.org/wiki/Snake_skeleton> .
-f:knogle-myre a f:Card ; f:label "myre"@da ; f:figure "animal-ant" ; f:source <https://en.wikipedia.org/wiki/Exoskeleton> .
-f:knogle-krabbe a f:Card ; f:label "krabbe"@da ; f:figure "animal-crab" ; f:source <https://en.wikipedia.org/wiki/Exoskeleton> .
-f:knogle-regnorm a f:Card ; f:label "regnorm"@da ; f:figure "animal-earthworm" ; f:source <https://en.wikipedia.org/wiki/Hydrostatic_skeleton> .
-f:knogle-oere a f:Card ; f:label "det yderste af øret"@da ; f:figure "body-part-ear" ; f:source <https://en.wikipedia.org/wiki/Auricle_(anatomy)> .
-f:knogle-naese a f:Card ; f:label "næse-tippen"@da ; f:figure "body-part-nose" ; f:source <https://en.wikipedia.org/wiki/Human_nose> .
-f:knogle-tunge a f:Card ; f:label "tungen"@da ; f:figure "body-part-tongue" ; f:source <https://en.wikipedia.org/wiki/Tongue> .
-f:knogle-pande a f:Card ; f:label "panden"@da ; f:figure "body-part-forehead" ; f:source <https://en.wikipedia.org/wiki/Frontal_bone> .
-f:knogle-finger a f:Card ; f:label "fingeren"@da ; f:figure "body-part-finger" ; f:source <https://en.wikipedia.org/wiki/Phalanx_bone> .
-f:knogle-billede-a a f:Card ; f:label "billede a"@da ; f:figure "bone-xray-a" ; f:source <https://en.wikipedia.org/wiki/Epiphyseal_plate> .
-f:knogle-billede-b a f:Card ; f:label "billede b"@da ; f:figure "bone-xray-b" ; f:source <https://en.wikipedia.org/wiki/Epiphyseal_plate> .
-f:knogle-billede-c a f:Card ; f:label "billede c"@da ; f:figure "bone-xray-c" ; f:source <https://en.wikipedia.org/wiki/Epiphyseal_plate> .
-f:knogle-billede-d a f:Card ; f:label "billede d"@da ; f:figure "bone-xray-d" ; f:source <https://en.wikipedia.org/wiki/Epiphyseal_plate> .
-f:knogle-billede-e a f:Card ; f:label "billede e"@da ; f:figure "bone-xray-e" ; f:source <https://en.wikipedia.org/wiki/Epiphyseal_plate> .
+f:knogle-myre a f:Card ; f:label "myre"@da ; f:figure "animal-ant" ; f:source <https://lex.dk/skelet_-_hos_dyr> .
+f:knogle-krabbe a f:Card ; f:label "krabbe"@da ; f:figure "animal-crab" ; f:source <https://lex.dk/skelet_-_hos_dyr> .
+f:knogle-regnorm a f:Card ; f:label "regnorm"@da ; f:figure "animal-earthworm" ; f:source <https://lex.dk/skelet_-_hos_dyr> .
+f:knogle-oere a f:Card ; f:label "det yderste af øret"@da ; f:figure "body-part-ear" ; f:source <https://lex.dk/%C3%B8rebrusken> .
+f:knogle-naese a f:Card ; f:label "næse-tippen"@da ; f:figure "body-part-nose" ; f:source <https://lex.dk/n%C3%A6se> .
+f:knogle-tunge a f:Card ; f:label "tungen"@da ; f:figure "body-part-tongue" ; f:source <https://lex.dk/tungen_-_hos_mennesker> .
+f:knogle-pande a f:Card ; f:label "panden"@da ; f:figure "body-part-forehead" ; f:source <https://lex.dk/pandeben> .
+f:knogle-finger a f:Card ; f:label "fingeren"@da ; f:figure "body-part-finger" ; f:source <https://lex.dk/fingrene> .
+f:knogle-billede-a a f:Card ; f:label "billede a"@da ; f:figure "bone-xray-a" ; f:source <https://lex.dk/epifyse> .
+f:knogle-billede-b a f:Card ; f:label "billede b"@da ; f:figure "bone-xray-b" ; f:source <https://lex.dk/epifyse> .
+f:knogle-billede-c a f:Card ; f:label "billede c"@da ; f:figure "bone-xray-c" ; f:source <https://lex.dk/epifyse> .
+f:knogle-billede-d a f:Card ; f:label "billede d"@da ; f:figure "bone-xray-d" ; f:source <https://lex.dk/epifyse> .
+f:knogle-billede-e a f:Card ; f:label "billede e"@da ; f:figure "bone-xray-e" ; f:source <https://lex.dk/epifyse> .

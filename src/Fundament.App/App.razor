@@ -1,6 +1,7 @@
 @using Varve.Store
 @implements IDisposable
 @inject AppState State
+@inject Gestures Gestures
 @inject NavigationManager Navigation
 @inject ILogger<App> Logger
 
@@ -54,6 +55,7 @@
         status = Status.Starting;
         try
         {
+            await Gestures.StartAsync();
             await State.StartAsync();
             status = Status.Ready;
         }
