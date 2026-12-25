@@ -1,17 +1,21 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: omregningerne er regnet efter i et script, og ormens længde er læst i svg-filen.
-# Kilo er 1000, centi er en hundrededel, milli er en tusindedel og mega er en million (https://lex.dk/SI-systemet).
+# Kilo er 1000, centi er en hundrededel, milli er en tusindedel og mega er en million.
 # Alle svar er hele tal, fordi decimaltal ikke er et krav. Kilosekund findes, men bruges næsten aldrig.
 #
-# Præfikserne: https://lex.dk/SI-systemet. Et hår er 50.000 til 100.000 nanometer tykt.
+# Et hår er 50.000 til 100.000 nanometer tykt.
 
 f:modul-praefikser a f:Module ;
   f:teaches f:praefikser ;
   f:question "Hvad har en kilometer og et kilogram til fælles?"@da ;
   f:steps (
     [ f:figure "prefix-kilo" ;
-      f:text "Der står {a:kilo} foran i begge ord. Kilo betyder tusind. En kilometer er 1000 meter, og et kilogram er 1000 gram."@da ]
+      f:text "Der står {a:kilo} foran i begge ord. Kilo betyder tusind. En kilometer er 1000 meter, og et kilogram er 1000 gram."@da ;
+      f:sources (
+        [ f:claim "Kilo betyder tusind."@da ; f:title "Kilo" ; f:url <https://lex.dk/kilo> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "prefix-milli" ;
       f:text "Man kan også gå den anden vej. Der går 100 {a:centimeter} på en meter. Der går 1000 {b:millimeter} på en meter. Derfor er der 10 millimeter i hver centimeter."@da ]
     [ f:figure "prefix-ladder" ;
@@ -19,9 +23,15 @@ f:modul-praefikser a f:Module ;
     [ f:figure "prefix-any" ;
       f:text "De samme ord virker foran næsten alle enheder. {a:Milli} foran sekund er et millisekund. Der går 1000 af dem på et sekund."@da ]
     [ f:figure "prefix-stairs" ;
-      f:text "Der er mange flere. Op fra {a:kilo} kommer {a:mega}, en million, og {a:giga}, tusind millioner. Ned fra {b:milli} kommer {b:mikro}, en milliontedel, og {b:nano}. Hvert trin på trappen er 1000 gange."@da ]
+      f:text "Der er mange flere. Op fra {a:kilo} kommer {a:mega}, en million, og {a:giga}, tusind millioner. Ned fra {b:milli} kommer {b:mikro}, en milliontedel, og {b:nano}. Hvert trin på trappen er 1000 gange."@da ;
+      f:sources (
+        [ f:claim "Præfikserne fra nano til giga, og at stort og lille M betyder noget forskelligt."@da ; f:title "SI prefixes" ; f:url <https://www.bipm.org/en/measurement-units/si-prefixes> ]
+      ) ]
     [ f:figure "prefix-nano" ;
-      f:text "Hvor lille er nano? En nanometer er en milliontedel af en millimeter. {a:Et hår} er cirka 80.000 nanometer tykt. De mindste dele i en computer er kun nogle få nanometer brede."@da ]
+      f:text "Hvor lille er nano? En nanometer er en milliontedel af en millimeter. {a:Et hår} er cirka 80.000 nanometer tykt. De mindste dele i en computer er kun nogle få nanometer brede."@da ;
+      f:sources (
+        [ f:claim "Et hår er cirka 80.000 til 100.000 nanometer tykt."@da ; f:title "Size of the Nanoscale" ; f:url <https://www.nano.gov/nanotech-101/what/nano-size> ]
+      ) ]
     [ f:figure "prefix-letters" ;
       f:text "Pas på bogstaverne. Et {b:lille m} foran er milli, og et {a:stort M} er mega. Det er 1000 millioner gange til forskel. Skriver man forkert på en medicin, kan det være livsfarligt."@da ]
     [ f:figure "prefix-milli" ;

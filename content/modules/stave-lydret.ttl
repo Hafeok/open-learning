@@ -1,11 +1,12 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: ordet står i den danske Hunspell-ordbog (Ubuntu-pakken hunspell-da), har lige så
 # mange lyde som bogstaver i den danske lydskrift i espeak-ng, og bogstaverne samlet skal give ordet;
 # det kontrolleres af testene. Ingen anden rækkefølge af brikkerne giver det, tegningen viser.
 # Saks er ikke med, for to ens brikker kan ikke kendes fra hinanden.
 #
-# Fisk og ost: 4 og 3 lyde i espeak-ng, og begge står i den danske Hunspell-ordbog. P, t og k mister pustet efter s: https://en.wikipedia.org/wiki/Danish_phonology
+# Fisk og ost: 4 og 3 lyde i espeak-ng, og begge står i den danske Hunspell-ordbog. P, t og k mister pustet efter s
 
 f:modul-stave-lydret a f:Module ;
   f:teaches f:stave-lydret ;
@@ -18,7 +19,10 @@ f:modul-stave-lydret a f:Module ;
     [ f:figure "k-after-s" ;
       f:text "Lyt til sko. Efter s lyder det næsten som et g, men man skriver k. Det samme sker med t, som lyder næsten som et d."@da ]
     [ f:figure "spell-breath" ;
-      f:text "Du kan mærke hvorfor. Hold {a:hånden} foran munden, og sig ko. Der kommer et {b:pust}. Sig så sko. Pustet er næsten væk. Når k mister sit pust, lyder det som g. Det sker altid lige efter s, og derfor er det en regel."@da ]
+      f:text "Du kan mærke hvorfor. Hold {a:hånden} foran munden, og sig ko. Der kommer et {b:pust}. Sig så sko. Pustet er næsten væk. Når k mister sit pust, lyder det som g. Det sker altid lige efter s, og derfor er det en regel."@da ;
+      f:sources (
+        [ f:claim "P, t og k mister deres pust lige efter s."@da ; f:title "Danish phonology" ; f:url <https://en.wikipedia.org/wiki/Danish_phonology> ]
+      ) ]
     [ f:figure "read-it-back" ;
       f:text "Læs til sidst det, du har skrevet. Så kan du selv høre, om det passer."@da ]
     [ f:figure "spell-double" ;

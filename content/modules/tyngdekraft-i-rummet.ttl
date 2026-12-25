@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Nyt krav i grafen: Fart. En bane er et fald med fart til siden, og farten bliver regnet i kilometer på et sekund.
 #
@@ -6,18 +7,13 @@
 # - Jorden runder 5 meter på 8 kilometer: 8 gange 8 kilometer delt med 2 gange 6371 er 0,00502 kilometer.
 # - En ting falder 4,9 meter i det første sekund. Månen falder 1,4 millimeter mod Jorden på et sekund og flyver 1 kilometer.
 # - Banerne i orbit-cannon er regnet med Newtons tyngdelov fra det samme bjerg med fire farter.
-# - Rumstationen: 400 kilometer oppe er trækket 89 procent af trækket ved jorden, altså næsten 9 newton i hvert kilogram: https://orbitalradar.com/glossary/microgravity
-# - Banefart: Merkur 47, Venus 35, Jorden 30, Mars 24, Jupiter 13, Neptun 5 kilometer i sekundet: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
+# - Rumstationen: 400 kilometer oppe er trækket 89 procent af trækket ved jorden, altså næsten 9 newton i hvert kilogram.
+# - Banefart: Merkur 47, Venus 35, Jorden 30, Mars 24, Jupiter 13, Neptun 5 kilometer i sekundet.
 # - Talopgaverne er regnet efter i et særskilt script.
 #
 # - Omløbstider regnet med Newtons tyngdelov: 1,5 timer, 12 timer, 23,9 timer og 27 døgn.
 # - Æblet og Månen: 4,9 meter delt med 3600 er 1,36 millimeter, og banen giver også 1,36.
 #
-# Kilder: Newtons prøve med Månen: https://pwg.gsfc.nasa.gov/stargaze/Sgravity.htm
-# Newtons kanon: https://en.wikipedia.org/wiki/Newton%27s_cannonball
-# Månen kommer 3,8 centimeter længere væk om året: https://en.wikipedia.org/wiki/Lunar_laser_ranging
-# Keplers love: https://lex.dk/Keplers_love
-# Siderne er fundet med søgning eller kendt i forvejen. De kunne ikke åbnes, da modulet blev skrevet.
 
 f:modul-tyngdekraft-i-rummet a f:Module ;
   f:teaches f:tyngdekraft-i-rummet ;
@@ -26,7 +22,10 @@ f:modul-tyngdekraft-i-rummet a f:Module ;
     [ f:figure "orbit-moon-falls" ;
       f:text "Månen falder faktisk. {b:Jorden trækker} i den lige nu, og den falder hele tiden. Men den har også {a:fart til siden}. Hvordan kan man falde uden at ramme?"@da ]
     [ f:figure "orbit-cannon" ;
-      f:text "Isaac Newton fandt svaret i hovedet. Tænk dig en kanon på et meget højt bjerg og ingen luft. {a:Kuglen} flyver frem og falder samtidig. Jo mere fart, jo længere væk lander den. Med nok fart når den hele vejen rundt."@da ]
+      f:text "Isaac Newton fandt svaret i hovedet. Tænk dig en kanon på et meget højt bjerg og ingen luft. {a:Kuglen} flyver frem og falder samtidig. Jo mere fart, jo længere væk lander den. Med nok fart når den hele vejen rundt."@da ;
+      f:sources (
+        [ f:claim "Newton tænkte sig en kanon på et højt bjerg."@da ; f:title "Newton's cannonball" ; f:url <https://en.wikipedia.org/wiki/Newton%27s_cannonball> ]
+      ) ]
     [ f:figure "orbit-curve" ;
       f:text "Hvordan? Jorden er rund, så {b:jorden} runder væk under dig. Flyver du {a:helt lige ud} i 8 kilometer, er jorden blevet 5 meter lavere."@da ]
     [ f:figure "orbit-second" ;
@@ -38,7 +37,10 @@ f:modul-tyngdekraft-i-rummet a f:Module ;
     [ f:figure "orbit-apple" ;
       f:text "Er det samme træk, der får {a:et æble} til at falde? {b:Månen} er 60 gange så langt fra Jordens midte som æblet. Dobbelt så langt væk er trækket 2 gange 2 gange svagere. Så ved Månen må det være 60 gange 60, altså 3600 gange svagere."@da ]
     [ f:figure "orbit-apple" ;
-      f:text "{a:Æblet} falder cirka 5 meter i det første sekund. 5 meter delt med 3600 er godt 1 millimeter. Og så meget falder {b:Månen} på et sekund. Det passer! Sådan prøvede Newton, om reglen gælder både på Jorden og i rummet."@da ]
+      f:text "{a:Æblet} falder cirka 5 meter i det første sekund. 5 meter delt med 3600 er godt 1 millimeter. Og så meget falder {b:Månen} på et sekund. Det passer! Sådan prøvede Newton, om reglen gælder både på Jorden og i rummet."@da ;
+      f:sources (
+        [ f:claim "Newton sammenlignede Månens fald med et æbles."@da ; f:title "Universal Gravitation" ; f:url <https://pwg.gsfc.nasa.gov/stargaze/Sgravity.htm> ]
+      ) ]
     [ f:figure "orbit-string" ;
       f:text "Prøv med en blød bold i en snor. Sving den rundt. Snoren {b:trækker} ind mod din hånd hele tiden. Slip snoren, og {a:bolden} flyver lige ud ad den vej, den var på vej. Den fortsætter ikke i en bue, og den flyver ikke lige væk fra hånden."@da ]
     [ f:figure "orbit-string" ;
@@ -48,19 +50,31 @@ f:modul-tyngdekraft-i-rummet a f:Module ;
     [ f:figure "orbit-air" ;
       f:text "Hvorfor løber farten ikke ud? Fordi der næsten ingenting er i rummet til at bremse. Lavt over Jorden er der en lille smule luft. Dér bliver {a:satellitter} bremset, så de langsomt kommer længere ned. Derfor må rumstationen skubbes op igen med jævne mellemrum."@da ]
     [ f:figure "orbit-station" ;
-      f:text "Astronauter svæver. Er tyngdekraften så væk? Nej, 400 kilometer oppe {b:trækker Jorden} med næsten 9 newton i hvert kilogram. Men astronauten og rumstationen falder sammen. Intet gulv skubber op, og derfor føles det, som om man intet vejer."@da ]
+      f:text "Astronauter svæver. Er tyngdekraften så væk? Nej, 400 kilometer oppe {b:trækker Jorden} med næsten 9 newton i hvert kilogram. Men astronauten og rumstationen falder sammen. Intet gulv skubber op, og derfor føles det, som om man intet vejer."@da ;
+      f:sources (
+        [ f:claim "400 kilometer oppe er tyngdekraften stadig cirka 89 procent af den ved jorden."@da ; f:title "Microgravity" ; f:url <https://orbitalradar.com/glossary/microgravity> ]
+      ) ]
     [ f:figure "orbit-bottle" ;
       f:text "Lav et hul i siden af en flaske med vand. Holder du den, løber {b:vandet} ud. Slip den så udenfor. Mens den falder, løber der intet ud. Flasken og vandet falder lige hurtigt, præcis som astronauten og rumstationen."@da ]
     [ f:figure "orbit-far-slow" ;
-      f:text "Længere ude trækker Solen svagere. Så skal der mindre {a:fart} til for at blive i banen. Merkur flyver 47 kilometer i sekundet, Jorden 30 og Neptun kun 5. Kørte Neptun lige så hurtigt som Merkur, ville den flyve væk."@da ]
+      f:text "Længere ude trækker Solen svagere. Så skal der mindre {a:fart} til for at blive i banen. Merkur flyver 47 kilometer i sekundet, Jorden 30 og Neptun kun 5. Kørte Neptun lige så hurtigt som Merkur, ville den flyve væk."@da ;
+      f:sources (
+        [ f:claim "Merkur flyver 47 kilometer i sekundet, Jorden 30 og Neptun 5."@da ; f:title "Planetary Fact Sheet" ; f:url <https://nssdc.gsfc.nasa.gov/planetary/factsheet/> ]
+      ) ]
     [ f:figure "orbit-no-pull" ;
       f:text "Hvor har planeterne deres {a:fart} fra? Fra den sky af støv og gas, de blev til af. Den drejede rundt. Det, der var alt for langsomt, faldt ind i Solen. Det, vi ser i dag, er det, der blev tilbage."@da ]
     [ f:figure "orbit-oval" ;
       f:text "Skal farten så passe helt præcist? Nej. Er den lidt for lille eller lidt for stor, falder {b:planeten} ikke ned. Banen bliver bare aflang. Derfor er ingen bane helt rund."@da ]
     [ f:figure "orbit-oval" ;
-      f:text "I en aflang bane skifter {a:farten}. På vej ind mod Solen trækker den også {b:planeten} lidt fremad, så farten vokser. På vej ud trækker den lidt bagud, og farten falder. Johannes Kepler opdagede det for over 400 år siden, før nogen vidste hvorfor."@da ]
+      f:text "I en aflang bane skifter {a:farten}. På vej ind mod Solen trækker den også {b:planeten} lidt fremad, så farten vokser. På vej ud trækker den lidt bagud, og farten falder. Johannes Kepler opdagede det for over 400 år siden, før nogen vidste hvorfor."@da ;
+      f:sources (
+        [ f:claim "En planet bevæger sig, så linjen til Solen dækker lige store arealer på lige lang tid. Derfor skifter farten."@da ; f:title "Keplers love" ; f:url <https://lex.dk/Keplers_love> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "orbit-escape" ;
-      f:text "Hvad nu, hvis farten er endnu større? Så bliver banen aflang. Ved {b:11 kilometer i sekundet} kommer kuglen aldrig tilbage. Det gælder noget, der bliver skudt af sted uden motor og uden luft. En raket kan nøjes med mindre fart, så længe motoren skubber."@da ]
+      f:text "Hvad nu, hvis farten er endnu større? Så bliver banen aflang. Ved {b:11 kilometer i sekundet} kommer kuglen aldrig tilbage. Det gælder noget, der bliver skudt af sted uden motor og uden luft. En raket kan nøjes med mindre fart, så længe motoren skubber."@da ;
+      f:sources (
+        [ f:claim "Med 11,2 kilometer i sekundet slipper man fri af Jorden, når man ser bort fra luften."@da ; f:title "Undvigelseshastighed" ; f:url <https://lex.dk/undvigelseshastighed> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "orbit-escape" ;
       f:text "Jorden trækker jo stadig. Hvorfor vender kuglen så ikke? Trækket bremser den hele tiden, men det bliver svagere, jo længere ud den kommer. Så når det aldrig at tage hele farten. Rumsonden Voyager 1 har så meget fart, at den heller ikke kommer tilbage til Solen."@da ]
     [ f:figure "orbit-wobble" ;
@@ -68,7 +82,10 @@ f:modul-tyngdekraft-i-rummet a f:Module ;
     [ f:figure "orbit-dish" ;
       f:text "Tæt på Jorden er en satellit hurtigt rundt. Langt ude er den længe om det. 36.000 kilometer oppe passer det med ét døgn. Kører {a:satellitten} dér over ækvator, følger den med Jorden rundt. Så kan en parabol på et hus pege fast på den."@da ]
     [ f:figure "orbit-moon-falls" ;
-      f:text "Falder Månen en dag ned? Nej, den kommer cirka 4 centimeter længere væk hvert år. Astronauter har stillet spejle deroppe. Man sender laserlys op og måler, hvor længe det er om at komme tilbage. Det er havets tidevand, der flytter Månen."@da ]
+      f:text "Falder Månen en dag ned? Nej, den kommer cirka 4 centimeter længere væk hvert år. Astronauter har stillet spejle deroppe. Man sender laserlys op og måler, hvor længe det er om at komme tilbage. Det er havets tidevand, der flytter Månen."@da ;
+      f:sources (
+        [ f:claim "Månen kommer 3,8 centimeter længere væk om året på grund af tidevandet."@da ; f:title "Månen" ; f:url <https://lex.dk/Månen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "orbit-moon-falls" ;
       f:text "Månen laver buler i havet, og Jorden drejer bulerne lidt foran Månen. Bulerne trækker så Månen en lille smule {a:fremad}. Derfor når den længere ud, ligesom kuglen med mere fart. Men derude trækker Jorden svagere. Så ender Månen med at flyve lidt langsommere end før."@da ]
     [ f:figure "orbit-three" ;

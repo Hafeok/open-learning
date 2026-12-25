@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: hvert bogstav er det første i tegningens ord, og ordet begynder med den lyd,
 # bogstavet plejer at have, i den danske lydskrift i espeak-ng. Hver tegning er set igennem, så den
@@ -9,7 +10,6 @@
 # Brikkerne er store bogstaver, for et stort i og et lille l kan ligne hinanden (ønsket af redaktøren).
 # Bogstaverne i brikkerne må ikke læses højt, for så er opgaven løst.
 #
-# Bogstavernes historie: https://en.wikipedia.org/wiki/A og https://en.wikipedia.org/wiki/Aleph. Å blev indført med retskrivningsreformen i 1948: https://da.wikipedia.org/wiki/%C3%85
 # Hat, lampe, ø og saks begynder i espeak-ng med den lyd, bogstavet plejer at have. M passer ikke til nogen af tegningerne.
 
 f:modul-lyd-og-bogstav a f:Module ;
@@ -39,9 +39,15 @@ f:modul-lyd-og-bogstav a f:Module ;
     [ f:figure "one-letter-two-sounds" ;
       f:text "Hvorfor har hver lyd ikke bare sit eget bogstav? Vi har lånt bogstaverne af romerne. De talte latin og havde brug for færre. Dansk har mange flere vokallyde end vokaler. Så må bogstaverne arbejde på skift."@da ]
     [ f:figure "letter-ox" ;
-      f:text "Bogstaverne begyndte som tegninger. For mere end 3000 år siden var {a:A} et hoved af en okse med horn. Folk skrev det hurtigere og hurtigere og drejede det. Vend et A på hovedet. Kan du se hornene?"@da ]
+      f:text "Bogstaverne begyndte som tegninger. For mere end 3000 år siden var {a:A} et hoved af en okse med horn. Folk skrev det hurtigere og hurtigere og drejede det. Vend et A på hovedet. Kan du se hornene?"@da ;
+      f:sources (
+        [ f:claim "Bogstavet A begyndte som en tegning af et oksehoved."@da ; f:title "A" ; f:url <https://en.wikipedia.org/wiki/A> ]
+      ) ]
     [ f:figure "letter-vowels" ;
-      f:text "Bogstavet {a:å} er ungt. Det kom med i 1948. Før skrev man to a-er i stedet for. Det kan du stadig se i nogle navne på byer, for eksempel Aarhus. Et alfabet er ikke færdigt. Folk har lavet det om mange gange."@da ]
+      f:text "Bogstavet {a:å} er ungt. Det kom med i 1948. Før skrev man to a-er i stedet for. Det kan du stadig se i nogle navne på byer, for eksempel Aarhus. Et alfabet er ikke færdigt. Folk har lavet det om mange gange."@da ;
+      f:sources (
+        [ f:claim "Bogstavet å blev indført i 1948 i stedet for aa."@da ; f:title "Det danske alfabet" ; f:url <https://lex.dk/det_danske_alfabet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:lyd-og-bogstav-sol-mus-fisk-lampe

@@ -1,11 +1,12 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver Større og mindre og dermed Tælle, ikke plus og gange. Alt kan løses ved at tælle eller sammenligne.
 # Kontrol af facit: viserens vinkel og antallet af lodder er læst i svg-filerne af et script. 1 kilogram er 1000 gram.
 # 1 liter mælk vejer 1,03 kilogram, derfor "cirka". En almindelig papirclips vejer mellem et halvt og halvandet gram.
 # Dyrekortene ligger i dyregrupper.ttl. Der er valgt dyr, der er langt fra 1 kilogram som udvoksne.
 #
-# Tyngdekraften på Månen er cirka en sjettedel af Jordens (https://lex.dk/M%C3%A5nen). Masse og vægt: https://denstoredanske.lex.dk/masse
+# Tyngdekraften på Månen er cirka en sjettedel af Jordens.
 
 f:modul-vaegt a f:Module ;
   f:teaches f:vaegt ;
@@ -28,9 +29,15 @@ f:modul-vaegt a f:Module ;
     [ f:figure "weight-choose" ;
       f:text "Vælg et mål, der passer til tingen. {a:Et brev} vejer man i gram og {b:en cykel} i kilogram."@da ]
     [ f:figure "weight-moon" ;
-      f:text "Hvad er det, der trykker? Det er Jorden, der trækker i dig. Månen trækker meget mindre. Står der 60 på vægten her, står der kun 10 på Månen. Men du er ikke blevet mindre. Der er lige så meget af dig."@da ]
+      f:text "Hvad er det, der trykker? Det er Jorden, der trækker i dig. Månen trækker meget mindre. Står der 60 på vægten her, står der kun 10 på Månen. Men du er ikke blevet mindre. Der er lige så meget af dig."@da ;
+      f:sources (
+        [ f:claim "Månen trækker cirka 6 gange mindre end Jorden."@da ; f:title "Månen" ; f:url <https://lex.dk/Månen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "weight-balance" ;
-      f:text "Hvor meget der er af dig, hedder din masse. Den er ens overalt, og det er den, man måler i kilogram. En vippe med lodder snyder ikke på Månen, for Månen trækker lige lidt i begge sider."@da ]
+      f:text "Hvor meget der er af dig, hedder din masse. Den er ens overalt, og det er den, man måler i kilogram. En vippe med lodder snyder ikke på Månen, for Månen trækker lige lidt i begge sider."@da ;
+      f:sources (
+        [ f:claim "Massen kan findes ved at sammenligne tyngdekraften på to ting på en balancevægt."@da ; f:title "Masse" ; f:url <https://lex.dk/masse> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:vaegt-aflaes-7

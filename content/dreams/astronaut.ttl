@@ -1,21 +1,24 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Kilder:
-# Reglerne for ren mad blev til sammen med NASA: https://spinoff.nasa.gov/node/9571
-# Fart, højde og 15 til 16 omgange i døgnet: https://eol.jsc.nasa.gov/Tools/orbitTutorial.htm
-# Ilt ud af vand på rumstationen: https://ntrs.nasa.gov/citations/19990087366
-# Rumsonden, der gik tabt på grund af et forkert mål: https://physicstoday.aip.org/news/mars-climate-orbiter-lost
-# James Webb-teleskopets spejle, koldere end 55 kelvin: https://science.nasa.gov/blogs/webb/2022/02/10/webb-is-chilling-out
-# Varmt i solen og koldt i skyggen. Kilderne er uenige om, hvor koldt, så teksten siger minus 100 eller koldere: https://orbitalradar.com/spacesuits/how-spacesuits-work
-# Træning to timer om dagen: https://www.nasa.gov/blogs/spacestation/2025/07/16/muscle-and-exercise-studies-to-maintain-crew-health-in-space/
-# Månens støv er ladet og skarpt: https://phys.org/news/2024-04-nasa-technology-lunar.pdf
-# Arbejdet med robotarmen bliver planlagt og øvet på jorden: https://www.asc-csa.gc.ca/eng/iss/robotics/robotics-training-centre.asp
+# Kilderne er uenige om, hvor koldt, så teksten siger minus 100 eller koldere.
 # Regnet: 28.000 km/t er cirka 7,8 km på et sekund
-# 98 procent af vandet bliver brugt igen: https://phys.org/news/2023-06-nasa-recovery-milestone-international-space.pdf
 
 f:droem-astronaut a f:Dream ; f:label "Astronaut"@da ; f:order 4 ; f:figure "dream-space" ;
   f:question "Hvorfor falder rumstationen ikke ned?"@da ;
   f:text "En astronaut bor og arbejder i rummet. Rumstationen flyver cirka 400 kilometer over os. Den falder faktisk hele tiden, men den flyver så hurtigt til siden, at Jorden runder væk under den. Derfor rammer den aldrig. Ude i rummet er der ingen luft og ingen hjælp i nærheden. En astronaut skal selv kunne forstå og reparere næsten alt."@da ;
+  f:sources (
+    [ f:claim "Reglerne for at holde mad fri for bakterier blev til sammen med NASA."@da ; f:title "NASA Spinoff" ; f:url <https://spinoff.nasa.gov/node/9571> ]
+    [ f:claim "Rumstationen flyver 15 til 16 omgange om Jorden i døgnet."@da ; f:title "Orbit Tutorial" ; f:url <https://eol.jsc.nasa.gov/Tools/orbitTutorial.htm> ]
+    [ f:claim "På rumstationen laver man ilt af vand."@da ; f:title "NASA Technical Reports" ; f:url <https://ntrs.nasa.gov/citations/19990087366> ]
+    [ f:claim "En rumsonde gik tabt, fordi to hold brugte hver sin enhed."@da ; f:title "Mars Climate Orbiter lost" ; f:url <https://physicstoday.aip.org/news/mars-climate-orbiter-lost> ]
+    [ f:claim "James Webb-teleskopets spejle er koldere end 55 kelvin."@da ; f:title "Webb is chilling out" ; f:url <https://science.nasa.gov/blogs/webb/2022/02/10/webb-is-chilling-out> ]
+    [ f:claim "I rummet er der varmt i solen og meget koldt i skyggen."@da ; f:title "How spacesuits work" ; f:url <https://orbitalradar.com/spacesuits/how-spacesuits-work> ]
+    [ f:claim "Astronauter på rumstationen træner cirka to timer om dagen."@da ; f:title "Muscle and exercise studies" ; f:url <https://www.nasa.gov/blogs/spacestation/2025/07/16/muscle-and-exercise-studies-to-maintain-crew-health-in-space/> ]
+    [ f:claim "Månens støv er elektrisk ladet og skarpt."@da ; f:title "NASA og månestøvet" ; f:url <https://phys.org/news/2024-04-nasa-technology-lunar.pdf> ]
+    [ f:claim "Arbejdet med robotarmen bliver planlagt og øvet på Jorden."@da ; f:title "Robotics Training Centre" ; f:url <https://www.asc-csa.gc.ca/eng/iss/robotics/robotics-training-centre.asp> ]
+    [ f:claim "98 procent af vandet på rumstationen bliver brugt igen."@da ; f:title "NASA og vandet på rumstationen" ; f:url <https://phys.org/news/2023-06-nasa-recovery-milestone-international-space.pdf> ]
+  ) ;
   f:parts (
     [ f:label "Turen op"@da ; f:uses (
       [ f:concept f:fart ; f:text "For at blive deroppe skal man flyve cirka 28.000 kilometer i timen. Det er næsten 8 kilometer på ét sekund. Flyver man langsommere, falder man ned."@da ]

@@ -1,14 +1,15 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
 # - Boksene med partikler er tegnet af samme script som figurerne: gitter er fast, tæt uden orden er flydende,
 #   spredt er gas. Antallet er talt efter i svg-filerne.
 # - Partikler forsvinder ikke, når noget smelter, presses sammen eller opløses. Tallene følger af det.
-# - Sortering: et fakta. Kilden står på hvert kort som f:source. Definitioner: https://lex.dk/tilstandsformer.
+# - Sortering: et fakta. Kilden står på hvert kort som f:source.
 # "Partikel" er her et fælles ord for atomer og molekyler. De får deres egne navne i kemi.
 #
-# Browns bevægelser 1827 og Einsteins forklaring 1905: https://denstoredanske.lex.dk/brownske_bev%C3%A6gelser_-_fremmedord_fra_engelsk. Et vandmolekyle er knap 0,3 nanometer bredt, så der er 3 til 4 millioner på 1 millimeter.
-# Luftens molekyler bevæger sig med cirka 500 meter i sekundet ved stuetemperatur (https://en.wikipedia.org/wiki/Root-mean-square_speed).
+# Et vandmolekyle er knap 0,3 nanometer bredt, så der er 3 til 4 millioner på 1 millimeter.
+# Luftens molekyler bevæger sig med cirka 500 meter i sekundet ved stuetemperatur.
 
 f:modul-partikelmodel a f:Module ;
   f:teaches f:partikelmodel ;
@@ -31,11 +32,18 @@ f:modul-partikelmodel a f:Module ;
     [ f:figure "particles-cold-hot" ;
       f:text "Når noget bliver {a:varmere}, bevæger partiklerne sig hurtigere. Når det bliver {b:koldere}, bevæger de sig langsommere."@da ]
     [ f:figure "particles-fast" ;
-      f:text "I luften omkring dig farer partiklerne af sted med cirka 500 meter i sekundet. Men {a:en partikel} støder ind i en ny hele tiden. Derfor kommer den kun langsomt frem. Du kan lugte maden, men først lidt efter."@da ]
+      f:text "I luften omkring dig farer partiklerne af sted med cirka 500 meter i sekundet. Men {a:en partikel} støder ind i en ny hele tiden. Derfor kommer den kun langsomt frem. Du kan lugte maden, men først lidt efter."@da ;
+      f:sources (
+        [ f:claim "Luftens molekyler bevæger sig med cirka 500 meter i sekundet."@da ; f:title "Root-mean-square speed" ; f:url <https://en.wikipedia.org/wiki/Root-mean-square_speed> ]
+      ) ]
     [ f:figure "syringe-air-water" ;
       f:text "Tag en sprøjte uden nål. Hold en finger for hullet, og tryk. {a:Luften} kan presses sammen, for der er plads mellem partiklerne. {b:Vandet} giver næsten ikke efter."@da ]
     [ f:figure "particles-brown" ;
-      f:text "Hvordan ved man det, når ingen kan se dem? I 1827 så Robert Brown {b:små korn} i vand gennem et mikroskop. De hoppede rundt af sig selv. I 1905 viste Albert Einstein hvorfor: {a:usynlige partikler} skubber til dem hele tiden."@da ]
+      f:text "Hvordan ved man det, når ingen kan se dem? I 1827 så Robert Brown {b:små korn} i vand gennem et mikroskop. De hoppede rundt af sig selv. I 1905 viste Albert Einstein hvorfor: {a:usynlige partikler} skubber til dem hele tiden."@da ;
+      f:sources (
+        [ f:claim "Robert Brown så i 1827 små korn bevæge sig af sig selv i et mikroskop."@da ; f:title "Brownske bevægelser" ; f:url <https://lex.dk/brownske_bevægelser> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Einstein forklarede bevægelserne i 1905."@da ; f:title "Brownske bevægelser" ; f:url <https://lex.dk/brownske_bevægelser> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "model-and-real" ;
       f:text "Rigtige partikler er ikke farvede kugler. Tegningen er en model. Den viser afstand og bevægelse rigtigt, men ikke, hvordan partikler ser ud."@da ]
   ) ;

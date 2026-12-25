@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Nyt krav i grafen: Minus. Kræfter, der peger hver sin vej, trækkes fra hinanden.
 #
@@ -7,9 +8,6 @@
 # - Talopgaverne er regnet efter i et særskilt script.
 # - Den skrå snor: lampens pil er 90 lang. Hver skrå snor er 72, og den lodrette del af hver er 45. De lodrette snore er 45.
 #
-# Kilder: Galileis ramper: https://www.tau.ac.il/education/muse/museum/galileo/the_law_of_inertia.html
-# Newtons love https://lex.dk/Newtons_love og https://lex.dk/inertiens_lov
-# Siderne kunne ikke åbnes, da modulet blev skrevet.
 
 f:modul-kraefter-i-balance a f:Module ;
   f:teaches f:kraefter-i-balance ;
@@ -24,9 +22,15 @@ f:modul-kraefter-i-balance a f:Module ;
     [ f:figure "level-rule" ;
       f:text "Nu kommer den vigtigste regel. Er den samlede kraft nul, bliver både farten og retningen ved med at være den samme. Er den ikke nul, ændrer mindst én af dem sig. Så kommer tingen i gang, kører hurtigere, bremser eller drejer."@da ]
     [ f:figure "level-voyager" ;
-      f:text "Læg mærke til ordet samme. Kræfter i ligevægt betyder ikke, at tingen står stille. Er den i fart, fortsætter den lige ud med samme fart. {b:Rumsonden} Voyager 1 har fløjet i årtier uden motor, næsten uden træk fra Solen. Den sorte pil viser, hvor den er på vej hen, og er ikke et skub."@da ]
+      f:text "Læg mærke til ordet samme. Kræfter i ligevægt betyder ikke, at tingen står stille. Er den i fart, fortsætter den lige ud med samme fart. {b:Rumsonden} Voyager 1 har fløjet i årtier uden motor, næsten uden træk fra Solen. Den sorte pil viser, hvor den er på vej hen, og er ikke et skub."@da ;
+      f:sources (
+        [ f:claim "En ting bliver ved med samme fart i en ret linje, når ingen ydre kraft virker på den."@da ; f:title "Inertiens lov" ; f:url <https://lex.dk/inertiens_lov> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "level-galilei" ;
-      f:text "Hvordan ved man det, når alt stopper her på Jorden? Galileo Galilei lod {a:en kugle} trille ned ad en rampe og op ad en anden. Den nåede næsten lige så højt op igen. Jo fladere den anden rampe var, jo længere måtte kuglen trille."@da ]
+      f:text "Hvordan ved man det, når alt stopper her på Jorden? Galileo Galilei lod {a:en kugle} trille ned ad en rampe og op ad en anden. Den nåede næsten lige så højt op igen. Jo fladere den anden rampe var, jo længere måtte kuglen trille."@da ;
+      f:sources (
+        [ f:claim "Galilei lod kugler trille ned ad en rampe og op ad en anden."@da ; f:title "The Law of Inertia" ; f:url <https://www.tau.ac.il/education/muse/museum/galileo/the_law_of_inertia.html> ]
+      ) ]
     [ f:figure "level-galilei" ;
       f:text "Hvad nu, hvis den anden rampe er {b:helt flad}? Så når kuglen aldrig op i højden, og uden gnidning triller den for evigt. En ting skal altså ikke bruge en kraft for at blive ved. Hvorfor verden er indrettet sådan, har ingen en dybere forklaring på, som alle er enige om."@da ]
     [ f:figure "level-bike" ;

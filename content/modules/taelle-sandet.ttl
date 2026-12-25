@@ -1,9 +1,10 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kobling: en googol, store tal i hovedet og kilo og milli.
 # Kontrol af facit: alle svar er regnet efter i et særskilt script.
-# Arkimedes' Sandregneren, 8 gange 10 i 63.: https://en.wikipedia.org/wiki/The_Sand_Reckoner
-# Det synlige univers er cirka 8,8 gange 10 i 26. meter på tværs: https://en.wikipedia.org/wiki/Observable_universe . Teksten runder op til 10 i 27.
+# Arkimedes' Sandregneren når 8 gange 10 i 63.
+# Det synlige univers er cirka 8,8 gange 10 i 26. meter på tværs. Teksten runder op til 10 i 27.
 # Jordens rumfang er cirka 1,08 gange 10 i 12. kubikkilometer. En kasse på 10.000 km er 10 i 12.
 
 f:modul-taelle-sandet a f:Module ;
@@ -25,9 +26,15 @@ f:modul-taelle-sandet a f:Module ;
     [ f:figure "sand-earth" ;
       f:text "En kasse på 10.000 kilometer er næsten lige så stor som Jorden. Fra 1 meter er det 7 gange 10 gange så langt. 7 gange 3 er 21, og 9 plus 21 er {b:30}. Så er der plads til 10 i tredivte korn."@da ]
     [ f:figure "sand-archimedes" ;
-      f:text "Det her er en gammel leg. For over 2200 år siden regnede Arkimedes ud, hvor mange sandkorn der kunne være i universet. Han måtte selv finde på navne til tallene. Med vores tal blev det {a:8} gange 10 med eksponenten {b:63}."@da ]
+      f:text "Det her er en gammel leg. For over 2200 år siden regnede Arkimedes ud, hvor mange sandkorn der kunne være i universet. Han måtte selv finde på navne til tallene. Med vores tal blev det {a:8} gange 10 med eksponenten {b:63}."@da ;
+      f:sources (
+        [ f:claim "Arkimedes regnede ud, hvor mange sandkorn der kunne være i universet."@da ; f:title "The Sand Reckoner" ; f:url <https://en.wikipedia.org/wiki/The_Sand_Reckoner> ]
+      ) ]
     [ f:figure "sand-universe" ;
-      f:text "I dag ved vi, at universet er meget større. Den del, vi kan se, er lidt under 10 i syvogtyvende meter på tværs. 27 gange 3 er 81, og 9 plus 81 er {b:90}. Så mange nuller får tallet højst."@da ]
+      f:text "I dag ved vi, at universet er meget større. Den del, vi kan se, er lidt under 10 i syvogtyvende meter på tværs. 27 gange 3 er 81, og 9 plus 81 er {b:90}. Så mange nuller får tallet højst."@da ;
+      f:sources (
+        [ f:claim "Den del af universet, vi kan se, er cirka 8,8 gange 10 i seksogtyvende meter på tværs."@da ; f:title "Observable universe" ; f:url <https://en.wikipedia.org/wiki/Observable_universe> ]
+      ) ]
     [ f:figure "sand-googol" ;
       f:text "En googol har {b:100} nuller. Selv et univers fyldt med sand har ikke en googol korn. Der mangler 10 nuller. Du skulle bruge 10 milliarder universer."@da ]
   ) ;

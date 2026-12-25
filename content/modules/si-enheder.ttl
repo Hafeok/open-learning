@@ -1,21 +1,28 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Kontrol af facit: de syv grundenheder og det, de måler, følger https://lex.dk/SI-systemet. Regnestykkerne er regnet efter i et script.
-# Mars Climate Orbiter gik tabt 23. september 1999. Et program regnede i pound-force og et andet i newton
-# (https://spark.iop.org/why-getting-your-units-right-matters). Enhederne nævnes ikke ved navn, fordi kraft ikke er et krav her.
+# Kontrol af facit: de syv grundenheder og det, de måler, følger SI. Regnestykkerne er regnet efter i et script.
+# Mars Climate Orbiter gik tabt 23. september 1999. Et program regnede i pound-force og et andet i newton.
+# Enhederne nævnes ikke ved navn, fordi kraft ikke er et krav her.
 # Kilogram er enheden for masse. I daglig tale siger man vægt. En fod har haft forskellig længde; her er den sat til 30 centimeter i opgaven.
-# Siden 20. maj 2019 er alle syv bestemt af naturkonstanter (https://www.bipm.org/en/measurement-units/si-base-units).
+# Siden 20. maj 2019 er alle syv bestemt af naturkonstanter.
 #
-# Det gamle kilogram drev cirka 50 mikrogram i forhold til kopierne (https://en.wikipedia.org/wiki/International_Prototype_of_the_Kilogram). De nye definitioner gælder fra 20. maj 2019 (https://lex.dk/SI-systemet).
+# Det gamle kilogram drev cirka 50 mikrogram i forhold til kopierne. De nye definitioner gælder fra 20. maj 2019.
 
 f:modul-si-enheder a f:Module ;
   f:teaches f:si-enheder ;
   f:question "Hvordan kan et forkert mål få en rumsonde til at forsvinde?"@da ;
   f:steps (
     [ f:figure "si-orbiter" ;
-      f:text "I 1999 fløj en rumsonde mod Mars. Ét hold regnede i én slags mål, og et andet hold troede, det var en anden slags. Sonden {a:kom for tæt på}, og den gik tabt."@da ]
+      f:text "I 1999 fløj en rumsonde mod Mars. Ét hold regnede i én slags mål, og et andet hold troede, det var en anden slags. Sonden {a:kom for tæt på}, og den gik tabt."@da ;
+      f:sources (
+        [ f:claim "Rumsonden Mars Climate Orbiter gik tabt, fordi to hold brugte hver sin enhed."@da ; f:title "Why getting your units right matters" ; f:url <https://spark.iop.org/why-getting-your-units-right-matters> ]
+      ) ]
     [ f:figure "si-seven" ;
-      f:text "Derfor har verden aftalt et fælles sæt mål. Det hedder SI. Det begynder med kun {a:syv enheder}."@da ]
+      f:text "Derfor har verden aftalt et fælles sæt mål. Det hedder SI. Det begynder med kun {a:syv enheder}."@da ;
+      f:sources (
+        [ f:claim "SI har syv grundenheder: meter, kilogram, sekund, ampere, kelvin, candela og mol."@da ; f:title "SI-systemet" ; f:url <https://lex.dk/SI-systemet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "si-table" ;
       f:text "Hver enhed har sin egen ting at måle. {a:Meter} måler længde, {a:sekund} måler tid og {a:kelvin} måler temperatur. Forskere siger masse, hvor vi til daglig siger vægt."@da ]
     [ f:figure "si-letters" ;
@@ -23,11 +30,17 @@ f:modul-si-enheder a f:Module ;
     [ f:figure "si-built" ;
       f:text "Andre enheder er bygget af de syv. Tag {a:meter} og {b:sekund}, og del dem. Så får du meter i sekundet, som måler fart."@da ]
     [ f:figure "si-nature" ;
-      f:text "Engang var et kilogram {b:en bestemt klods af metal} i Paris. Nu er alle syv bestemt af tal fra naturen. De er ens overalt, også på Mars."@da ]
+      f:text "Engang var et kilogram {b:en bestemt klods af metal} i Paris. Nu er alle syv bestemt af tal fra naturen. De er ens overalt, også på Mars."@da ;
+      f:sources (
+        [ f:claim "Siden 2019 er alle syv grundenheder bestemt af tal fra naturen."@da ; f:title "SI base units" ; f:url <https://www.bipm.org/en/measurement-units/si-base-units> ]
+      ) ]
     [ f:figure "si-kilo-lost" ;
       f:text "Hvorfor droppede man {a:klodsen}? I 1988 målte man den mod dens {b:kopier}. Den var blevet cirka 50 mikrogram lettere end dem på 100 år. Ingen ved hvorfor. Et mål, der ændrer sig, kan man ikke stole på."@da ]
     [ f:figure "si-second-metre" ;
-      f:text "Nu begynder man med {a:sekundet}. Det tæller man med et atom. Meteren er så langt, som lys når på en bestemt, lille del af et sekund. Kilogram er bygget på et andet fast tal fra naturen. Det har man brugt siden 2019."@da ]
+      f:text "Nu begynder man med {a:sekundet}. Det tæller man med et atom. Meteren er så langt, som lys når på en bestemt, lille del af et sekund. Kilogram er bygget på et andet fast tal fra naturen. Det har man brugt siden 2019."@da ;
+      f:sources (
+        [ f:claim "Kilogram har siden 20. maj 2019 været bestemt ud fra Plancks konstant."@da ; f:title "Kilogram" ; f:url <https://lex.dk/kilogram> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "si-built" ;
       f:text "Med de syv kan man bygge alle de andre. Kraft måles i newton, og den er bygget af kilogram, meter og sekund. Man regner med enhederne, ligesom man regner med tal. Passer enhederne ikke, er stykket forkert."@da ]
     [ f:figure "si-countries" ;

@@ -1,11 +1,12 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: ordet står i den danske Hunspell-ordbog (Ubuntu-pakken hunspell-da), og hver
 # tegning er set igennem, så den kun passer til ét af ordene i sin opgave.
 # Ordene skrives, som de lyder. Hjul og ring er ikke med, for h i hjul er stumt, og ng er én lyd.
 # Ordene i brikkerne må ikke læses højt, for så er opgaven løst.
 #
-# Tekst uden mellemrum: https://en.wikipedia.org/wiki/Scriptio_continua. Det arabiske ord på figuren er shams, sol: https://en.wiktionary.org/wiki/%D8%B4%D9%85%D8%B3
+# Det arabiske ord på figuren er shams, sol.
 # Fisk, telt, lampe, hat og lam står i den danske Hunspell-ordbog. Dulp, sulk og brøv står ikke i den.
 
 f:modul-laese-ord a f:Module ;
@@ -27,9 +28,15 @@ f:modul-laese-ord a f:Module ;
     [ f:figure "word-made-up" ;
       f:text "Du kan læse ord, der slet ikke findes. Prøv med dem her. De betyder ingenting, men du kan sige dem alligevel. Det viser, at du virkelig læser. Du husker ikke bare, hvordan ordene ser ud."@da ]
     [ f:figure "word-no-spaces" ;
-      f:text "Engang skrev man uden mellemrum. Så måtte læseren selv finde ud af, hvor {b:ordene} begyndte. De fleste læste højt for at kunne høre det. Mellemrummet er en opfindelse. Den gjorde det muligt at læse hurtigt og stille."@da ]
+      f:text "Engang skrev man uden mellemrum. Så måtte læseren selv finde ud af, hvor {b:ordene} begyndte. De fleste læste højt for at kunne høre det. Mellemrummet er en opfindelse. Den gjorde det muligt at læse hurtigt og stille."@da ;
+      f:sources (
+        [ f:claim "Engang skrev man uden mellemrum mellem ordene."@da ; f:title "Scriptio continua" ; f:url <https://en.wikipedia.org/wiki/Scriptio_continua> ]
+      ) ]
     [ f:figure "word-arabic" ;
-      f:text "Hvorfor læser man fra venstre mod højre? Det er bare en aftale. På {b:arabisk} læser man den anden vej, og det går lige så godt. Her står der sol på begge sprog. Bare alle er enige om vejen."@da ]
+      f:text "Hvorfor læser man fra venstre mod højre? Det er bare en aftale. På {b:arabisk} læser man den anden vej, og det går lige så godt. Her står der sol på begge sprog. Bare alle er enige om vejen."@da ;
+      f:sources (
+        [ f:claim "Det arabiske ord på tegningen betyder sol."@da ; f:title "شمس" ; f:url <https://en.wiktionary.org/wiki/%D8%B4%D9%85%D8%B3> ]
+      ) ]
     [ f:figure "letters-together" ;
       f:text "Når du har læst et ord mange gange, behøver du ikke lydene mere. Så kender hjernen det på et øjeblik. Men møder du et nyt ord, går du tilbage til lydene. Det gør alle, også voksne."@da ]
   ) ;

@@ -1,21 +1,27 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Kontrol af facit: hvert stykke er regnet efter i et script med 273. Den nøjagtige forskel er 273,15 (https://lex.dk/kelvin).
+# Kontrol af facit: hvert stykke er regnet efter i et script med 273. Den nøjagtige forskel er 273,15.
 # Børnene bruger 273, og det siges i forklaringen. Svarene er de samme, når man runder af.
 # Flydende kvælstof koger ved 77 kelvin. Rummet langt fra stjerner er 2,7 kelvin, her "cirka 3".
 #
-# Boomerangtågen, cirka 1 kelvin: https://www.guinnessworldrecords.com/world-records/coldest-place-in-the-milky-way. Thomson foreslog skalaen i 1848: https://lex.dk/kelvin
 
 f:modul-kelvin a f:Module ;
   f:teaches f:kelvin ;
   f:question "Findes der en temperaturskala helt uden minus?"@da ;
   f:steps (
     [ f:figure "kelvin-zero-where" ;
-      f:text "I {b:celsius} er nul der, hvor vand fryser. Men det kan blive meget koldere. Den koldeste temperatur, der findes, er cirka minus 273 grader."@da ]
+      f:text "I {b:celsius} er nul der, hvor vand fryser. Men det kan blive meget koldere. Den koldeste temperatur, der findes, er cirka minus 273 grader."@da ;
+      f:sources (
+        [ f:claim "Den laveste temperatur, der findes, er minus 273,15 grader celsius."@da ; f:title "Det absolutte nulpunkt" ; f:url <https://lex.dk/det_absolutte_nulpunkt> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "kelvin-two-scales" ;
       f:text "{a:Kelvin} begynder ved det koldeste. Der er nul. Derfor er der ingen minus i kelvin."@da ]
     [ f:figure "kelvin-thomson" ;
-      f:text "Navnet kommer fra en forsker, William Thomson. I 1848 foreslog han en skala, der begynder ved det koldeste. Senere fik han titlen lord Kelvin. {a:Kelvin} er navnet på en lille flod ved hans universitet."@da ]
+      f:text "Navnet kommer fra en forsker, William Thomson. I 1848 foreslog han en skala, der begynder ved det koldeste. Senere fik han titlen lord Kelvin. {a:Kelvin} er navnet på en lille flod ved hans universitet."@da ;
+      f:sources (
+        [ f:claim "William Thomson foreslog kelvinskalaen i 1848."@da ; f:title "Kelvin" ; f:url <https://lex.dk/kelvin> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "kelvin-same-step" ;
       f:text "Trinnene er lige store. Bliver det 10 grader varmere i {b:celsius}, bliver det også 10 varmere i {a:kelvin}. Kun begyndelsen er flyttet."@da ]
     [ f:figure "kelvin-plus-273" ;
@@ -27,7 +33,10 @@ f:modul-kelvin a f:Module ;
     [ f:figure "kelvin-record" ;
       f:text "Kan man nå helt ned til nul? Nej. Hver gang man kommer {b:tættere på}, bliver det næste skridt sværere. Forskere har været mindre end en milliardtedel af en kelvin fra nul, men aldrig dér."@da ]
     [ f:figure "kelvin-cold-space" ;
-      f:text "Det koldeste sted, man kender i naturen, er Boomerangtågen. Det er gas fra en døende stjerne, og den er cirka 1 kelvin. Det er koldere end det tomme rum omkring den. Helt præcist er nulpunktet minus 273,15 grader celsius."@da ]
+      f:text "Det koldeste sted, man kender i naturen, er Boomerangtågen. Det er gas fra en døende stjerne, og den er cirka 1 kelvin. Det er koldere end det tomme rum omkring den. Helt præcist er nulpunktet minus 273,15 grader celsius."@da ;
+      f:sources (
+        [ f:claim "Boomerangtågen er cirka 1 kelvin og det koldeste sted, man kender i naturen."@da ; f:title "Coldest place in the Milky Way" ; f:url <https://www.guinnessworldrecords.com/world-records/coldest-place-in-the-milky-way> ]
+      ) ]
   ) ;
   f:tasks (
     f:kelvin-is
@@ -102,7 +111,10 @@ f:kelvin-kvaelstof a f:NumberTask ; f:exercises f:kelvin ;
   f:prompt "Flydende kvælstof er 77 kelvin. Hvor mange grader under nul er det i celsius?"@da ;
   f:answer 196 ;
   f:hint "Hvor langt er der fra 77 op til 273?"@da ;
-  f:because "273 minus 77 er 196. Det er minus 196 grader celsius."@da .
+  f:because "273 minus 77 er 196. Det er minus 196 grader celsius."@da ;
+  f:sources (
+    [ f:claim "Flydende kvælstof koger ved cirka 77 kelvin."@da ; f:title "Kryostat" ; f:url <https://lex.dk/kryostat> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
 
 f:kelvin-dobbelt-saa-varmt a f:NumberTask ; f:exercises f:kelvin ;
   f:prompt "Luften i en ballon er 27 grader celsius. Det er 300 kelvin. Den bliver varmet op, til den er dobbelt så varm i kelvin. Hvor mange grader celsius er den så?"@da ;

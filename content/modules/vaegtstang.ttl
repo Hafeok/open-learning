@@ -1,21 +1,25 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver Balance og Måle længde. Det kræver ikke gange. Derfor bliver afstande kun målt og sammenlignet.
 # Reglen med tal kommer i Vægtstangsreglen.
 #
 # Kontrol af facit: et særskilt script læser, hvor sten, støtte og hånd er på tegningerne, og regner efter med
-# vægtstangsprincippet (https://lex.dk/vægtstangsprincippet). Stangens egen vægt er ikke regnet med.
+# vægtstangsprincippet. Stangens egen vægt er ikke regnet med.
 # - Løftet sten: stenen er 1 fjerdedel så langt fra støtten som hånden, så 60 centimeter ned giver 15 centimeter op.
-# - Hvor støtten sidder på redskaberne: koben https://lex.dk/vægtstang, resten er de to klasser af vægtstænger
-#   https://www.yourdictionary.com/articles/daily-levers-examples, og oplukkerens kilde står på kortet. Trillebøren er kortet fra Skubbe og trække.
+# - Hvor støtten sidder på redskaberne, følger de to klasser af vægtstænger. Kilden
+# står på hvert kort. Trillebøren er kortet fra Skubbe og trække.
 #
-# De tre slags vægtstænger: https://lex.dk/vægtstang. Underarmen er den tredje slags: støtten er albuen, og biceps sidder få centimeter fra den.
-# Arkimedes levede fra cirka 287 til 212 før vor tidsregning (https://lex.dk/Archimedes). Citatet er gengivet af Pappos og er ikke bevaret fra Arkimedes selv.
+# Underarmen er den tredje slags: støtten er albuen, og biceps sidder få centimeter fra den.
+# Arkimedes levede fra cirka 287 til 212 før vor tidsregning. Citatet er gengivet af Pappos og er ikke bevaret fra Arkimedes selv.
 # Lige meget arbejde på begge sider gælder uden gnidning.
 
 f:modul-vaegtstang a f:Module ;
   f:teaches f:vaegtstang ;
   f:question "Hvordan kan du løfte en sten, der er tungere end dig?"@da ;
+  f:sources (
+    [ f:claim "Et koben er en vægtstang, hvor støtten ikke er på midten."@da ; f:title "Vægtstang" ; f:url <https://lex.dk/vægtstang> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
   f:steps (
     [ f:figure "lever-lifts" ;
       f:text "En vægtstang er en lang stang, der hviler på en støtte. Den virker som en vippe. Når {b:du trykker} den ene ende ned, går {a:stenen} op."@da ]
@@ -30,7 +34,10 @@ f:modul-vaegtstang a f:Module ;
     [ f:figure "lever-tools" ;
       f:text "Der er vægtstænger mange steder. I en saks sidder støtten i midten, hvor de to dele er samlet. På en trillebør er hjulet støtten, og det sidder for enden."@da ]
     [ f:figure "lever-three-kinds" ;
-      f:text "{b:Pilen} er din hånd, og {a:kuglen} er det tunge. I en saks er støtten i midten. På en trillebør ligger det tunge i midten. Der er også en tredje slags, hvor hånden er i midten."@da ]
+      f:text "{b:Pilen} er din hånd, og {a:kuglen} er det tunge. I en saks er støtten i midten. På en trillebør ligger det tunge i midten. Der er også en tredje slags, hvor hånden er i midten."@da ;
+      f:sources (
+        [ f:claim "En saks, en trillebør og en pincet er tre slags vægtstænger."@da ; f:title "Daily Levers Examples" ; f:url <https://www.yourdictionary.com/articles/daily-levers-examples> ]
+      ) ]
     [ f:figure "lever-arm" ;
       f:text "Den tredje slags sidder på dig selv. Albuen er støtten. {b:Musklen} trækker lige ved albuen, og {a:kuglen} er langt ude. Så skal musklen trække meget hårdere, end kuglen er tung. Til gengæld flytter hånden sig langt og hurtigt."@da ]
     [ f:figure "lever-door" ;
@@ -38,7 +45,10 @@ f:modul-vaegtstang a f:Module ;
     [ f:figure "lever-measure" ;
       f:text "Afstanden bliver målt fra støtten. Sæt nul på målebåndet ud for støtten, og se, hvor langt der er ud til {a:hånden}."@da ]
     [ f:figure "lever-archimedes" ;
-      f:text "For over 2200 år siden sagde Arkimedes: Giv mig et sted at stå, så kan jeg flytte {b:Jorden}. Ideen passer. Men hans hånd skulle flytte sig helt umuligt langt for at løfte Jorden et hår."@da ]
+      f:text "For over 2200 år siden sagde Arkimedes: Giv mig et sted at stå, så kan jeg flytte {b:Jorden}. Ideen passer. Men hans hånd skulle flytte sig helt umuligt langt for at løfte Jorden et hår."@da ;
+      f:sources (
+        [ f:claim "Arkimedes levede fra cirka 287 til 212 før vor tidsregning."@da ; f:title "Archimedes" ; f:url <https://lex.dk/Archimedes> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:vaegtstang-let-eller-tungt
