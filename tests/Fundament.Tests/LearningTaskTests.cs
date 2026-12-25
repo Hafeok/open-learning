@@ -47,6 +47,7 @@ public class LearningTaskTests
     [Theory]
     [InlineData("0", "2", "1/4", "3/2", "0 1/4 1/2 3/4 1 5/4 3/2 7/4 2")]
     [InlineData("-0.4", "0.4", "0.1", "0.3", "-0,4 -0,3 -0,2 -0,1 0 0,1 0,2 0,3 0,4")]
+    [InlineData("0", "2", "1/6", "3/2", "0 1/6 1/3 1/2 2/3 5/6 1 7/6 4/3 3/2 5/3 11/6 2")]
     public void The_ticks_are_written_like_the_step(string from, string to, string step, string answer, string ticks)
     {
         LineTask task = new("t", "broeker", "", "", "", Read(answer), Read(from), Read(to), Read(step), [Read(from), Read(to)]);
