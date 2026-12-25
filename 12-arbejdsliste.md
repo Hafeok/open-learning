@@ -7,13 +7,13 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 | | Emner |
 |---|---|
 | På kortet | 1206 |
-| Har et modul | 237 |
-| Mangler til 1.0 | 115 |
+| Har et modul | 246 |
+| Mangler til 1.0 | 106 |
 | Venter til efter 1.0 | 854 |
 
 ```mermaid
 flowchart LR
-  A["Bølge 1: alle krav er bygget<br/>32 emner"]
+  A["Bølge 1: alle krav er bygget<br/>23 emner"]
   B["Bølge 2: står på bølge 1<br/>47 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
@@ -30,8 +30,8 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 | Regel | Hvorfor | Mangler |
 |---|---|---|
 | Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 72 |
-| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 58 |
-| Mindst én af dem | | 115 |
+| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 49 |
+| Mindst én af dem | | 106 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -39,16 +39,16 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 
 | Mål | Emner på vejen | Mangler |
 |---|---|---|
-| Astronaut | 86 | 0 |
+| Astronaut | 87 | 0 |
 | Opfinder | 96 | 0 |
 | Brandmand | 90 | 2 |
 | Racerkører | 68 | 2 |
 | Skiskytte | 50 | 7 |
-| Spiludvikler | 84 | 11 |
+| Spiludvikler | 87 | 11 |
 | Jægersoldat | 73 | 13 |
 | Pilot | 78 | 13 |
 | Dyrlæge | 78 | 15 |
-| Forfatter | 61 | 30 |
+| Forfatter | 66 | 30 |
 
 ## Platformen først
 
@@ -77,7 +77,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **A11 Ord og deres betydning** (9) | Først, så, til sidst, Hvad ord betyder, Rim °, Stavelser °, Alfabetisk orden, Ord med to betydninger °, Overbegreber, Synonymer og modsætninger °, Slå op i ordbogen | - |
 | **A12 Sætninger og tegn** (0) | ~~Hvad er en sætning?~~, ~~Bindeord~~, ~~Navneord~~, ~~Punktum og stort bogstav~~, ~~Udsagnsord~~, ~~Grundled og udsagnsled~~, ~~Stedord~~, ~~Tillægsord~~, ~~Udsagnsleddets faste plads~~, ~~Hovedsætning og ledsætning~~, ~~Komma~~ | - |
 | **A13 Kort og steder** (6) | By og land °, Hvor kommer det fra? °, Set oppefra, Kortets tegn, Sten og jord °, Højdekurver | - |
-| **A14 Før i tiden og store fortællinger** (9) | Fortællinger om Jesus °, Før og nu °, Hellige steder °, Hvordan begyndte verden? °, Hvorfor fejrer vi det? °, Odin, Thor og Loke °, At være barn før °, Hvad fortæller en ting? °, Min families historie ° | - |
+| **A14 Før i tiden og store fortællinger** (0) | ~~Fortællinger om Jesus~~, ~~Før og nu~~, ~~Hellige steder~~, ~~Hvordan begyndte verden?~~, ~~Hvorfor fejrer vi det?~~, ~~Odin, Thor og Loke~~, ~~At være barn før~~, ~~Hvad fortæller en ting?~~, ~~Min families historie~~ | - |
 
 ### Bølge 2: står på bølge 1
 
@@ -118,7 +118,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Fransk | 30 | 0 | 3 | 27 |
 | Fysik | 129 | 47 | 1 | 81 |
 | Geografi | 72 | 4 | 7 | 61 |
-| Historie | 73 | 0 | 4 | 69 |
+| Historie | 73 | 4 | 0 | 69 |
 | Hjernen og sindet | 27 | 8 | 0 | 19 |
 | Håndværk og design | 30 | 0 | 4 | 26 |
 | Idræt | 35 | 13 | 0 | 22 |
@@ -126,7 +126,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Madkundskab | 29 | 2 | 2 | 25 |
 | Matematik | 184 | 77 | 13 | 94 |
 | Musik | 35 | 0 | 5 | 30 |
-| Religion | 33 | 0 | 5 | 28 |
+| Religion | 33 | 5 | 0 | 28 |
 | Samfund | 52 | 5 | 1 | 46 |
 | Teknologi | 60 | 9 | 3 | 48 |
 | Tysk | 33 | 0 | 3 | 30 |
@@ -201,7 +201,6 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Historie
 
-- *Før og nu:* **Før og nu**, **At være barn før**, **Hvad fortæller en ting?**, **Min families historie**
 - *Spor og tidslinje:* Jægere og samlere, Spor bliver til kilder, De første billeder, Ertebøllefolket, Grave som en arkæolog, Årstal og århundreder
 - *De første riger:* Runer, Da mennesker blev bønder, Demokratiet i Athen, Kejser Augustus og Rom, Kina og Indien i oldtiden, Skriften bliver opfundet, Solvognen og bronzealderen, Tutankhamon og Egypten, Vikingerne, Jellingstenen, Romernes byggeri, Silkevejen og andre ruter
 - *Middelalder og nye verdener:* Aztekere og inkaer, Bagdads visdomshus, Columbus, Livet i middelalderen, Mongolerne, Reformationen, Renæssancen, Riger i Afrika, Absalon og byerne, Bogtrykket, Borge og belejring, Den sorte død, Kalmarunionen
@@ -265,7 +264,6 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Religion
 
-- *Fortællinger og fester:* **Fortællinger om Jesus**, **Hellige steder**, **Hvordan begyndte verden?**, **Hvorfor fejrer vi det?**, **Odin, Thor og Loke**
 - *Mennesker, der fortæller:* Fødsel, voksen, bryllup, død, Jul og påske, Kors, stjerne og halvmåne, Noa, Abraham og Moses, Zeus og de andre, Det, kristne tror på
 - *Religioner:* Livssyn uden gud, Ånder i naturen, Helligt og almindeligt, Hinduisme, Hvordan Bibelen blev til, Jødedom, Buddhisme, Islam, Fra Jerusalem til Danmark, Luther og den danske kirke
 - *Sammenligne:* Kan man bevise Gud?, Tre religioner, samme stamfar, Hvad er målet?, Hvorfor findes lidelse?, Folkekirken i Danmark, Katolsk, ortodoks og protestantisk, Bibelen i kunsten
