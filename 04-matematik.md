@@ -1,8 +1,8 @@
 # Matematik til og med 9. klasse
 
-178 koncepter og 332 afhængigheder. Kilden er `matematik.ttl`. Denne fil er et kort over den.
+181 koncepter og 345 afhængigheder. Kilden er `matematik.ttl`. Denne fil er et kort over den.
 
-Tal og figurer herunder dækker de 122 koncepter fra skolens mål. De 56 koncepter uden for dem står i [Ud over skolens mål](#ud-over-skolens-mål).
+Tal og figurer herunder dækker de 122 koncepter fra skolens mål. De 59 koncepter uden for dem står i [Ud over skolens mål](#ud-over-skolens-mål).
 
 ## Helheden
 
@@ -596,6 +596,7 @@ flowchart BT
   n_broeker(["Brøker"]):::ext
   n_cirkel(["Cirklen"]):::ext
   n_dele(["Dele"]):::ext
+  n_dele(["Dele"]):::ext
   n_gange(["Gange"]):::ext
   n_gange_broeker(["Gange og dele med brøker"]):::ext
   n_koordinatsystem(["Koordinatsystemet"]):::ext
@@ -605,10 +606,14 @@ flowchart BT
   n_procent(["Procent"]):::ext
   n_sammenligne_tal(["Større og mindre"]):::ext
   n_taelle(["Tælle"]):::ext
+  n_tallinje(["Tallinjen"]):::ext
   n_taelle --> n_sortere_data
   n_sortere_data --> n_tabel_diagram
-  n_sammenligne_tal --> n_tabel_diagram
+  n_tallinje --> n_tabel_diagram
+  n_sammenligne_tal --> n_chance
   n_chance --> n_chance_forsoeg
+  n_minus --> n_chance_forsoeg
+  n_dele --> n_chance_forsoeg
   n_tabel_diagram --> n_chance_forsoeg
   n_tabel_diagram --> n_undersoegelse
   n_tabel_diagram --> n_median
@@ -638,6 +643,7 @@ flowchart BT
   n_chance_forsoeg --> n_udfaldsrum
   n_broeker --> n_udfaldsrum
   n_gange --> n_kombinatorik
+  n_minus --> n_kombinatorik
   n_udfaldsrum --> n_teori_og_forsoeg
   n_simulering --> n_teori_og_forsoeg
   n_udfaldsrum --> n_sammensat_chance
@@ -651,9 +657,9 @@ flowchart BT
 | Trin | Koncept | Jeg kan … | Kræver | Kl. |
 |---|---|---|---|---|
 | 0 | Sortere og tælle data | sortere ting i grupper og tælle dem | Tælle | 3 |
-| 0 | Tabeller og søjlediagrammer | vise data og aflæse dem igen | Sortere og tælle data, Større og mindre | 3 |
-| 0 | Chance | sige, hvad der er mest og mindst sandsynligt | - | 3 |
-| 1 | Chanceforsøg | slå med en terning og notere resultatet | Chance, Tabeller og søjlediagrammer | 3 |
+| 0 | Tabeller og søjlediagrammer | vise data og aflæse dem igen | Sortere og tælle data, Tallinjen | 3 |
+| 0 | Chance | sige, hvad der er mest og mindst sandsynligt | Større og mindre | 3 |
+| 1 | Chanceforsøg | slå med en terning og notere resultatet | Chance, Tabeller og søjlediagrammer, Minus, Dele | 3 |
 | 1 | Egen undersøgelse | stille et spørgsmål og samle data om det | Tabeller og søjlediagrammer | 6 |
 | 1 | Median, typetal og variationsbredde | beskrive et datasæt med få tal | Tabeller og søjlediagrammer, Minus | 6 |
 | 1 | Gennemsnit | forklare gennemsnit som at dele lige | Tabeller og søjlediagrammer, Dele | 6 |
@@ -665,7 +671,7 @@ flowchart BT
 | 2 | Sumkurver | aflæse kvartiler på en sumkurve | Grupperede data, Koordinatsystemet | 9 |
 | 2 | Stikprøver | vurdere, om en stikprøve er repræsentativ | Egen undersøgelse, Simulere chance | 9 |
 | 2 | Udfald og sandsynlighed | beregne gunstige ud af mulige | Chanceforsøg, Brøker | 9 |
-| 2 | Tælle kombinationer | bruge tælletræ og gangeprincip | Gange | 9 |
+| 2 | Tælle kombinationer | bruge tælletræ og gangeprincip | Gange, Minus | 9 |
 | 2 | Teori mod forsøg | sammenligne beregnet og målt sandsynlighed | Udfald og sandsynlighed, Simulere chance | 9 |
 | 4 | Sammenhæng mellem datasæt | tegne punkter og vurdere en tendens | Lineære funktioner, Gennemsnit | 9 |
 | 4 | Kritisk blik på statistik | afsløre misvisende grafer og skelne sammenhæng fra årsag | Stikprøver, Sammenhæng mellem datasæt, Kvartiler og boksplot, Cirkeldiagram | 9 |
@@ -721,6 +727,13 @@ flowchart BT
   fm[Formler] --> te([To termometre])
   ne --> te
   mt[Måle temperatur] --> te
+  lb[Labyrinter] --> ta([Tårnet i hjørnet])
+  st[Tænke flere træk frem] --> ta
+  cf[Chanceforsøg] --> op([Det opdigtede møntkast])
+  ko[Tælle kombinationer] --> op
+  rl[Riddere og løgnere] --> ka([Kryds mulighederne af])
+  td[Tabeller og søjlediagrammer] --> ka
+  ko --> ka
 ```
 
 | Kobling | Nemmere bliver | Eksempel |
@@ -737,6 +750,9 @@ flowchart BT
 | Hvorfor virker tricket? | at vide, at noget passer for alle tal, uden at prøve dem | Tænk på et tal … nu har du 1 |
 | To termometre | at regne om med det samme i stedet for trin for trin | −40 celsius = −40 fahrenheit |
 | To terninger | at se, hvad der sker oftest, før man kaster | 7 på 6 af 36 måder |
+| Tårnet i hjørnet | at vide, hvem der vinder, uden at tænke mange træk frem | Fra F4 går tårnet til D4 |
+| Det opdigtede møntkast | at kende forskel på ægte og opdigtede tal | 40 kast uden 3 i træk: 3 ud af 10.000 rækker |
+| Kryds mulighederne af | at løse gåder uden at få en god idé først | 2 folk giver 4 rækker, og 1 er tilbage |
 
 Alle koncepter i matematik, som har et modul, indgår nu i mindst én kobling. Testen `Maths_with_a_module_is_put_together_with_the_rest` fejler, når et nyt modul ikke gør.
 
@@ -746,9 +762,9 @@ Nyt spor: *Logik og strategi*. Nyt trin øverst: *Beviser og uendelighed*. Mange
 
 | Trin | Koncept | Står på |
 |---|---|---|
-| 0 · Tal og former | Vind hver gang | Tælle |
-| 0 · Tal og former | Labyrinter | Placering i gitter |
-| 0 · Tal og former | Riddere og løgnere | – |
+| 0 · Tal og former | Vind hver gang | Større og mindre |
+| 0 · Tal og former | Labyrinter | Placering i gitter, Større og mindre |
+| 0 · Tal og former | Riddere og løgnere | Større og mindre |
 | 0 · Tal og former | Samle former | Plane figurer |
 | 1 · Regnearter | Magiske kvadrater | Talfølger |
 | 1 · Regnearter | Trekanttal og kvadrattal | Talfølger, Gange |
