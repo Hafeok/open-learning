@@ -1,4 +1,4 @@
-@inject AppState State
+@inject IFigures Figures
 
 @* A drawing from the content. It is read when it is shown, because there are thousands of them. *@
 @if (markup is not null)
@@ -28,11 +28,11 @@ else if (isMissing)
         }
 
         string? name = shown = Name;
-        markup = State.FigureInMemory(name);
-        isMissing = !State.HasFigure(name);
+        markup = Figures.FigureInMemory(name);
+        isMissing = !Figures.HasFigure(name);
         if (markup is null && !isMissing)
         {
-            string? read = await State.ReadFigureAsync(name);
+            string? read = await Figures.ReadFigureAsync(name);
             if (name == Name)
             {
                 (markup, isMissing) = (read, read is null);

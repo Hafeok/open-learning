@@ -1335,3 +1335,13 @@ test('five finished attempts at something without a right answer open the way @t
     await expect(page.getByRole('heading', { name: 'Prøvet' })).toBeVisible();
     await expect(page.getByRole('img', { name: 'Testtegning, prøvet' })).toBeVisible();
 });
+
+test('the design system shows every form of answer, and they can be used', async ({ page }) => {
+    await page.goto('/design');
+    await expect(page.locator('[data-form]')).toHaveCount(14);
+    const order = page.locator('[data-form=OrderTask]');
+    for (const [i, tile] of ['1', '3', '8', '20'].entries()) {
+        await order.locator('.f-tile').getByText(tile, { exact: true }).dragTo(order.locator('[data-slot]').nth(i));
+    }
+    await expect(order).toContainText('Svar: 1, 3, 8, 20');
+});
