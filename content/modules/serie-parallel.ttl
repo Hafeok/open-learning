@@ -1,22 +1,27 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: et script beskriver hver kreds som serie og parallel, skruer de nævnte pærer ud og finder de pærer, der stadig har en vej fra plus til minus. Tegningerne er lavet af den samme beskrivelse.
 # Det mindste antal pærer i serie-parallel-alt-moerkt er fundet ved at prøve alle kombinationer.
 # Pærerne er ens, og batteriet er godt. Et slidt batteri kan ikke følge med mange pærer på én gang, og så bliver de alle lidt svagere. Det siger teksten.
 # serie-parallel-de-andre er regnet med ens, fast modstand: A og E går fra 0,375 til 0,25, og C og D fra 0,125 til 0,25. En glødetråds modstand ændrer sig med varmen, men retningen er den samme.
-# Laget i genvejen inde i pæren: https://webarchive.library.unt.edu/web/20170108153145/https://www.energy.gov/articles/how-do-holiday-lights-work
-# Gamle lyskæder og genvejen inde i pæren: https://people.howstuffworks.com/culture-traditions/holidays-christmas/christmas-lights1.htm
+# At skubbet over hullet sætter genvejen i gang, følger af, at hele spændingen ligger over hullet. Kilden siger kun, at genvejen virker, når tråden knækker.
+# Kilderne til engelsk Wikipedia er læst i Wikimedias egen udgave af artiklerne fra 1. november 2023.
 
 f:modul-serie-parallel a f:Module ;
   f:teaches f:serie-parallel ;
   f:question "Hvorfor går hele den gamle lyskæde ud, når kun én pære går i stykker?"@da ;
   f:steps (
     [ f:figure "series-three" ;
-      f:text "Tre pærer sidder efter hinanden i den samme ring. Det hedder {a:serie}. Strømmen skal gennem dem alle sammen for at komme rundt. Der er kun én vej."@da ]
+      f:text "Tre pærer sidder efter hinanden i den samme ring. Det hedder {a:serie}. Strømmen skal gennem dem alle sammen for at komme rundt. Der er kun én vej."@da ;
+      f:sources (
+        [ f:claim "Når lamper sidder efter hinanden, hedder det serie."@da ; f:title "Serieforbindelse, Lex" ; f:url <https://lex.dk/serieforbindelse> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "series-broken" ;
       f:text "Skru én pære ud. Nu er der et hul i ringen, og alle går ud. Det er lige meget, hvilken pære du tager. Sådan er gamle lyskæder bygget. Ville man finde den, der var i stykker, måtte man bytte én pære ad gangen med en, der virkede."@da ]
     [ f:figure "parallel-three" ;
-      f:text "Her sidder de {a:parallelt}. Ledningen deler sig, så hver pære får sin egen vej. En prik viser, at ledningerne er samlet. Følg den øverste pære med fingeren fra plus til minus. Du kommer ikke forbi de andre pærer."@da ]
+      f:text "Her sidder de {a:parallelt}. Ledningen deler sig, så hver pære får sin egen vej. En prik viser, at ledningerne er samlet. Følg den øverste pære med fingeren fra plus til minus. Du kommer ikke forbi de andre pærer."@da ;
+      f:sources (
+        [ f:claim "Når lamper sidder mellem de samme to ledninger, hedder det parallelt."@da ; f:title "Parallelforbindelse, Lex" ; f:url <https://lex.dk/parallelforbindelse> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "parallel-broken" ;
       f:text "Skru én ud her, og kun den går ud. De andre har stadig en hel ring. Der er et hul, men det sidder på en vej, de ikke bruger."@da ]
     [ f:figure "series-dimmer" ;
@@ -24,15 +29,21 @@ f:modul-serie-parallel a f:Module ;
     [ f:figure "series-three" ;
       f:text "Lyser den første pære så kraftigst, fordi strømmen kommer til den først? Nej. Ladningerne går i takt i hele ringen, så der løber lige meget gennem alle pærer. Strømmen bliver ikke brugt op. Det gør energien i batteriet, og den bliver til lys og varme. Er {a:pærerne} ens, lyser de ens."@da ]
     [ f:figure "parallel-same" ;
-      f:text "To pærer parallelt lyser hver lige så kraftigt som én alene. Hver af dem får hele batteriets skub på sin egen vej. Er batteriet slidt, kan det ikke følge med, og så bliver begge lidt svagere."@da ]
+      f:text "To pærer parallelt lyser hver lige så kraftigt som én alene. Hver af dem får hele batteriets skub på sin egen vej. Er batteriet slidt, kan det ikke følge med, og så bliver begge lidt svagere."@da ;
+      f:sources (
+        [ f:claim "Pærer parallelt får hver hele batteriets spænding."@da ; f:title "Series and parallel circuits, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "parallel-battery" ;
       f:text "Er parallel så altid bedst? Nej, for tre ens pærer på tre veje henter tre gange så meget strøm. Så bliver {a:batteriet} hurtigt tomt. I serie løber der lidt strøm, så {b:batteriet} holder længe, men lyset er svagt. Man vælger efter, hvad man har brug for."@da ]
     [ f:figure "parallel-house" ;
       f:text "I dit hus sidder lamper og stikkontakter parallelt. Derfor kan du slukke i stuen, uden at køleskabet går ud. Men {a:kontakten} til en lampe sidder i serie med netop den lampe."@da ]
     [ f:figure "parallel-house" ;
-      f:text "En sikring åbner selv, når der løber for meget strøm. Så når ledningerne ikke at blive for varme. {a:Den} sidder i serie med mange ting på én gang. Derfor kan den stoppe dem alle."@da ]
+      f:text "En sikring åbner selv, når der løber for meget strøm. Så når ledningerne ikke at blive for varme. {a:Den} sidder i serie med mange ting på én gang. Derfor kan den stoppe dem alle."@da ;
+      f:sources (
+        [ f:claim "En sikring afbryder strømmen, før ledningen bliver for varm."@da ; f:title "Sikring, Lex" ; f:url <https://lex.dk/sikring> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "switches-and-or" ;
-      f:text "Kontakter kan også sidde på de to måder. I serie skal {a:begge} være lukket, før pæren lyser. Parallelt er det nok med den ene. En computer er bygget af milliarder af sådan nogle kontakter. Dér hedder det OG og ELLER."@da ]
+      f:text "Kontakter kan også sidde på de to måder. I serie skal {a:begge} være lukket, før pæren lyser. Parallelt er det nok med den ene. En computer er bygget af milliarder af sådan nogle kontakter. Dér hedder det OG og ELLER."@da ;
+      f:sources (
+        [ f:claim "En computer regner med og, eller og ikke."@da ; f:title "Computer, Lex" ; f:url <https://lex.dk/computer> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "mixed-circuit" ;
       f:text "Man kan blande. Her er tre ens pærer. A sidder på den fælles vej, og B og C sidder på hver sin. A lyser kraftigst, for den får al strømmen. B og C må dele den."@da ]
     [ f:figure "mixed-circuit" ;
@@ -40,9 +51,13 @@ f:modul-serie-parallel a f:Module ;
     [ f:figure "parallel-same" ;
       f:text "Hvorfor går nye lyskæder så ikke helt ud? Nogle er bygget af mange små dele, der sidder parallelt. Så bliver kun én del mørk."@da ]
     [ f:figure "string-shunt" ;
-      f:text "Andre har {b:en genvej} inde i hver pære. Det er en tråd med et tyndt lag isolator på. Mens kæden lyser, får hver pære kun lidt af skubbet, og laget holder."@da ]
+      f:text "Andre har {b:en genvej} inde i hver pære. Mens pæren lyser, får den kun lidt af skubbet, og genvejen er lukket."@da ;
+      f:sources (
+        [ f:claim "Små pærer har en genvej, der virker, når glødetråden knækker."@da ; f:title "Holiday lighting technology, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Holiday_lighting_technology> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "string-shunt" ;
-      f:text "Knækker {a:glødetråden}, løber der intet, og så ligger hele skubbet over hullet. Laget går i stykker, og {b:genvejen} leder. Så lyser resten videre, lidt kraftigere end før."@da ]
+      f:text "Knækker {a:glødetråden}, løber der intet, og så ligger hele skubbet over hullet. Det åbner {b:genvejen}. Så lyser resten videre. Men svigter genvejen, går hele kæden alligevel ud."@da ;
+      f:sources (
+        [ f:claim "Virker én genvej ikke, bliver hele kæden mørk."@da ; f:title "Holiday lighting technology, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Holiday_lighting_technology> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "string-shunt" ;
       f:text "Hvad så, hvis du skruer hele pæren ud? Så følger {b:genvejen} med, og ringen er brudt. Derfor går den slags kæde stadig ud, når en pære mangler, men ikke når en tråd knækker."@da ]
     [ f:figure "parallel-three" ;
@@ -172,20 +187,20 @@ f:serie-parallel-leder-paa-vejen a f:NumberTask ; f:exercises f:serie-parallel ;
   f:hint "Kan strømmen komme gennem alt på vejen?"@da ;
   f:because "På vejen med søm og nøgle leder begge. På vejen med folie er der kun folie. Træ og gummi lukker de to andre veje, for tingene på en vej er i serie."@da .
 
-f:serie-parallel-hvem-slukker-alt-a a f:Card ; f:label "A"@da ; f:figure "sp-c-bulb-a" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
-f:serie-parallel-hvem-slukker-alt-e a f:Card ; f:label "E"@da ; f:figure "sp-c-bulb-e" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
-f:serie-parallel-hvem-slukker-alt-b a f:Card ; f:label "B"@da ; f:figure "sp-c-bulb-b" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
-f:serie-parallel-hvem-slukker-alt-c a f:Card ; f:label "C"@da ; f:figure "sp-c-bulb-c" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
-f:serie-parallel-hvem-slukker-alt-d a f:Card ; f:label "D"@da ; f:figure "sp-c-bulb-d" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
-f:serie-parallel-de-andre-c a f:Card ; f:label "C"@da ; f:figure "sp-c-bulb-c" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
-f:serie-parallel-de-andre-d a f:Card ; f:label "D"@da ; f:figure "sp-c-bulb-d" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
-f:serie-parallel-de-andre-a a f:Card ; f:label "A"@da ; f:figure "sp-c-bulb-a" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
-f:serie-parallel-de-andre-e a f:Card ; f:label "E"@da ; f:figure "sp-c-bulb-e" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
-f:serie-parallel-hvor-kraftigt-2p a f:Card ; f:label "2 parallelt"@da ; f:figure "sp-c-2p" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
-f:serie-parallel-hvor-kraftigt-3p a f:Card ; f:label "3 parallelt"@da ; f:figure "sp-c-3p" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
-f:serie-parallel-hvor-kraftigt-2s a f:Card ; f:label "2 i serie"@da ; f:figure "sp-c-2s" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
-f:serie-parallel-hvor-kraftigt-3s a f:Card ; f:label "3 i serie"@da ; f:figure "sp-c-3s" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
-f:serie-parallel-to-kontakter-presse a f:Card ; f:label "presse"@da ; f:figure "sp-c-press" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
-f:serie-parallel-to-kontakter-mikro a f:Card ; f:label "mikroovn"@da ; f:figure "sp-c-micro" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
-f:serie-parallel-to-kontakter-klokke a f:Card ; f:label "klokke ved to døre"@da ; f:figure "sp-c-door" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
-f:serie-parallel-to-kontakter-bil a f:Card ; f:label "lys i bil"@da ; f:figure "sp-c-car" ; f:source <https://lex.dk/elektrisk_kredsl%C3%B8b> .
+f:serie-parallel-hvem-slukker-alt-a a f:Card ; f:label "A"@da ; f:figure "sp-c-bulb-a" ; f:source <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> .
+f:serie-parallel-hvem-slukker-alt-e a f:Card ; f:label "E"@da ; f:figure "sp-c-bulb-e" ; f:source <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> .
+f:serie-parallel-hvem-slukker-alt-b a f:Card ; f:label "B"@da ; f:figure "sp-c-bulb-b" ; f:source <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> .
+f:serie-parallel-hvem-slukker-alt-c a f:Card ; f:label "C"@da ; f:figure "sp-c-bulb-c" ; f:source <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> .
+f:serie-parallel-hvem-slukker-alt-d a f:Card ; f:label "D"@da ; f:figure "sp-c-bulb-d" ; f:source <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> .
+f:serie-parallel-de-andre-c a f:Card ; f:label "C"@da ; f:figure "sp-c-bulb-c" ; f:source <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> .
+f:serie-parallel-de-andre-d a f:Card ; f:label "D"@da ; f:figure "sp-c-bulb-d" ; f:source <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> .
+f:serie-parallel-de-andre-a a f:Card ; f:label "A"@da ; f:figure "sp-c-bulb-a" ; f:source <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> .
+f:serie-parallel-de-andre-e a f:Card ; f:label "E"@da ; f:figure "sp-c-bulb-e" ; f:source <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> .
+f:serie-parallel-hvor-kraftigt-2p a f:Card ; f:label "2 parallelt"@da ; f:figure "sp-c-2p" ; f:source <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> .
+f:serie-parallel-hvor-kraftigt-3p a f:Card ; f:label "3 parallelt"@da ; f:figure "sp-c-3p" ; f:source <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> .
+f:serie-parallel-hvor-kraftigt-2s a f:Card ; f:label "2 i serie"@da ; f:figure "sp-c-2s" ; f:source <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> .
+f:serie-parallel-hvor-kraftigt-3s a f:Card ; f:label "3 i serie"@da ; f:figure "sp-c-3s" ; f:source <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> .
+f:serie-parallel-to-kontakter-presse a f:Card ; f:label "presse"@da ; f:figure "sp-c-press" ; f:source <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> .
+f:serie-parallel-to-kontakter-mikro a f:Card ; f:label "mikroovn"@da ; f:figure "sp-c-micro" ; f:source <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> .
+f:serie-parallel-to-kontakter-klokke a f:Card ; f:label "klokke ved to døre"@da ; f:figure "sp-c-door" ; f:source <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> .
+f:serie-parallel-to-kontakter-bil a f:Card ; f:label "lys i bil"@da ; f:figure "sp-c-car" ; f:source <https://en.wikipedia.org/wiki/Series_and_parallel_circuits> .
