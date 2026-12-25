@@ -27,7 +27,7 @@ f:modul-taarnet-i-hjoernet a f:Module ;
     [ f:figure "rook-piles" ;
       f:text "Tæl skridtene til venstre og skridtene ned. F4 er {a:5 hen} og {b:3 ned}. Det er to bunker med 5 og 3 tændstikker. Et træk tager så mange, man vil, fra én bunke. Den skrå linje er to lige store bunker."@da ]
     [ f:figure "rook-piles" ;
-      f:text "De to spil ser helt forskellige ud, men de er det samme spil. Alt, du ved om det ene, ved du nu om det andet. Matematikere leder altid efter den slags."@da ]
+      f:text "De to spil ser helt forskellige ud, men de er det samme spil. Alt, du ved om det ene, ved du nu om det andet. Så når du møder et nyt spil, kan du spørge: Kender jeg det allerede i en anden form?"@da ]
     [ f:figure "rook-king" ;
       f:text "Skift brikken ud. En konge går kun ét felt: til venstre, ned eller på skrå ned mod venstre. Nu er de farlige felter {b:A1, C1, E1, A3, C3} og så videre. Metoden er den samme, men mønstret er et andet."@da ]
     [ f:figure "rook-king" ;
@@ -36,6 +36,8 @@ f:modul-taarnet-i-hjoernet a f:Module ;
       f:text "En dronning må gå til venstre, ned eller på skrå ned mod venstre, så langt den vil. Nu er de farlige felter {b:A1, B3, C2, D6 og F4}. B2 er godt, for derfra går den på skrå lige til A1. Ser du et mønster? Tæl skridtene fra A1."@da ]
     [ f:figure "rook-queen" ;
       f:text "{b:B3} er 1 hen og 2 op. {b:D6} er 3 hen og 5 op. Først er der 1 imellem tallene, så 2, så 3. Det første tal er altid det mindste, der ikke er brugt endnu. C2 og F4 er de samme par, bare byttet om."@da ]
+    [ f:figure "rook-queen" ;
+      f:text "Hvorfor bliver mønstret sådan? Fra et farligt felt må man aldrig kunne nå et andet farligt felt. To felter med et ens tal ligger på samme række eller kolonne. To felter med lige langt mellem tallene ligger på samme skrå linje. Så hvert nyt par må have nye tal og en ny afstand."@da ]
     [ f:figure "rook-why" ;
       f:text "Hvorfor kan man altid farve hele brættet? Tallene viser, hvor mange skridt der er til A1. Hvert træk gør tallet mindre. Så farv de små tal først. Når du når til et felt, er alt, brikken kan flytte til, allerede farvet."@da ]
     [ f:figure "rook-limit" ;
@@ -128,7 +130,7 @@ f:taarnet-i-hjoernet-kort-taarn a f:BuildWordTask ; f:exercises f:taarnet-i-hjoe
   f:prompt "Nu må tårnet kun gå 1 eller 2 felter, til venstre eller ned. Den, der når A1, vinder. Tårnet står i F2. Hvor skal du flytte det hen for at kunne vinde hver gang?"@da ;
   f:word "E2" ; f:parts ( "E" "2" ) ; f:distractors ( "A" "B" "C" "D" "F" "1" "3" "4" "5" "6" ) ;
   f:hint "Du kan ikke nå den skrå linje. Farv række 1 først. Hvilke felter er farlige dér?"@da ;
-  f:because "I række 1 er A og D farlige, og i række 2 er B og E. Der er 3 imellem, ligesom med tændstikkerne."@da .
+  f:because "I række 1 er A og D farlige, og i række 2 er B og E. Der er 3 skridt fra det ene til det næste, ligesom med tændstikkerne."@da .
 
 f:taarnet-i-hjoernet-lille-brik a f:NumberTask ; f:exercises f:taarnet-i-hjoernet ;
   f:prompt "En brik går kun ét felt til venstre eller ét ned. Den, der når A1, vinder. Brættet har 4 kolonner og 4 rækker. Hvor mange felter er farlige, når A1 tæller med?"@da ;

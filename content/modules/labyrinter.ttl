@@ -24,13 +24,13 @@ f:modul-labyrinter a f:Module ;
     [ f:figure "maze-hand" ;
       f:text "Nu står du inde i labyrinten og kan ikke se den ovenfra. Læg {a:højre hånd} på væggen, og gå. Slip aldrig væggen. Du kan komme ind i en blindgyde, men så følger du væggen ud af den igen."@da ;
       f:sources (
-        [ f:claim "I mange labyrinter kommer man ud ved at holde den ene hånd på væggen."@da ; f:title "Labyrint" ; f:url <https://da.wikipedia.org/wiki/Labyrint> ; f:read "2026-12-25"^^xsd:date ] ) ]
+        [ f:claim "Holder man den ene hånd på væggen uden at slippe, finder man altid ud af en klassisk labyrint."@da ; f:title "Labyrint" ; f:url <https://da.wikipedia.org/wiki/Labyrint> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "maze-string" ;
       f:text "Hvorfor virker det? Indgangen og udgangen deler væggene i to. Tænk på dem til højre som én lang {a:snor}, der er lagt i bugter. Den begynder ved indgangen og slutter ved udgangen. Følger du den, kommer du ud."@da ]
     [ f:figure "maze-hand" ;
       f:text "Kan du bruge venstre hånd? Ja. Så følger du den anden snor og kommer ind i andre blindgyder. Den ene tur kan være meget længere end den anden. Men skift aldrig hånd undervejs, for så kan du komme til at gå i ring."@da ]
     [ f:figure "maze-island" ;
-      f:text "Hvornår virker det ikke? Når målet ligger midt inde, og væggene derinde ikke hænger sammen med {a:ydervæggen}. Du følger den yderste hele vejen rundt og kommer aldrig ind til {b:målet}."@da ]
+      f:text "Hvornår virker det ikke? Når målet ligger midt inde, og væggene derinde ikke hænger sammen med {a:ydervæggen}. Du følger den yderste hele vejen rundt og kommer aldrig ind til {b:målet}. Det går også galt, hvis du begynder midt inde og rører en væg, der står for sig selv. Så går du rundt om den igen og igen."@da ]
     [ f:figure "maze-chalk" ;
       f:text "Der findes en metode, der virker i alle labyrinter. Tag et stykke kridt med. Sæt en {a:streg} på gulvet, hver gang du går ind i en gang, og hver gang du går ud af en."@da ]
     [ f:figure "maze-chalk" ;
@@ -60,11 +60,12 @@ f:modul-labyrinter a f:Module ;
     [ f:figure "maze-old" ;
       f:text "Hvorfor skulle Theseus så have en tråd? I sagnet er labyrinten så fuld af gange, at man farer vild. Men på et gammelt romersk billede af den er der ingen blindgyder. Sagnet og billedet passer altså ikke sammen. I dag bruger vi ordet om begge slags."@da ;
       f:sources (
-        [ f:claim "Et romersk gulvbillede viser Theseus i en labyrint uden blindgyder."@da ; f:title "labyrint" ; f:url <https://lex.dk/labyrint> ; f:read "2026-12-25"^^xsd:date ] ) ]
+        [ f:claim "Et romersk gulvbillede viser Theseus i en labyrint uden blindgyder."@da ; f:title "labyrint" ; f:url <https://lex.dk/labyrint> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Mange labyrinter er et uoverskueligt system af gange, som man let kan fare vild i. I sagnet finder Theseus ud ved at følge garnet."@da ; f:title "labyrint" ; f:url <https://lex.dk/labyrint> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "maze-map" ;
       f:text "Et kort er også en labyrint. Vejene er gange, og vejkrydsene er kryds. En computer kan finde vej for dig med en metode, der ligner den med tallene. Den tæller bare minutter i stedet for skridt."@da ;
       f:sources (
-        [ f:claim "Dijkstras algoritme finder den korteste vej mellem punkter, der er forbundet med veje af forskellig længde."@da ; f:title "Dijkstras algoritme" ; f:url <https://da.wikipedia.org/wiki/Dijkstras_algoritme> ; f:read "2026-12-25"^^xsd:date ] ) ]
+        [ f:claim "Dijkstras algoritme er en metode til at finde den korteste vej i et net."@da ; f:title "Dijkstras algoritme" ; f:url <https://da.wikipedia.org/wiki/Dijkstras_algoritme> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "maze-map" ;
       f:text "Med minutter må et tal gerne blive rettet. Her tager vejen foroven 16 minutter. Vejen forneden har flere kryds, men den tager kun 14. Hvordan computeren gør det, kommer i emnet Den korteste vej."@da ]
   ) ;
@@ -111,7 +112,7 @@ f:labyrinter-hoejre-haand a f:OrderTask ; f:exercises f:labyrinter ;
   f:prompt "Du går ind i A1 med højre hånd på væggen og slipper den aldrig. Hvilke ting kommer du til først? Læg dem i rækkefølge."@da ;
   f:order ( "kop"@da "sko"@da "hat"@da "bold"@da "nøgle"@da ) ;
   f:hint "Gå med en finger på figuren. Den skal følge væggen på højre side, også ind i blindgyderne."@da ;
-  f:because "Højre hånd fører dig ind i blindgyderne på vejen og ud af dem igen."@da .
+  f:because "Højre hånd fører dig ind i nogle af blindgyderne og ud af dem igen. Andre går du lige forbi."@da .
 
 f:labyrinter-hoejre-haand-skridt a f:NumberTask ; f:exercises f:labyrinter ;
   f:figure "maze-task-hand" ;

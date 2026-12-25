@@ -26,7 +26,9 @@ f:modul-opdigtede-kast a f:Module ;
     [ f:figure "fake-pattern" ;
       f:text "Hvordan tæller man 40 kast? Der er mere end 1000 milliarder rækker. Tæl i stedet dem, der aldrig har 3 i træk. Med 1, 2, 3, 4, 5 og 6 kast er der {a:2, 4, 6, 10, 16 og 26}. Kan du se mønstret?"@da ]
     [ f:figure "fake-pattern" ;
-      f:text "Hvert tal er de to før lagt sammen. Hvorfor? Er det sidste kast et skift, står der foran en god række, som er 1 kast kortere. Er de to sidste ens, står der foran dem en god række, som er 2 kast kortere. Andre slutninger er der ikke."@da ]
+      f:text "Fra 6 og frem er hvert tal de to før lagt sammen. Hvorfor? Er det sidste kast et skift, står der foran en god række, som er 1 kast kortere. Er de to sidste ens, står der foran dem en god række, som er 2 kast kortere. Andre slutninger er der ikke."@da ]
+    [ f:figure "fake-pattern" ;
+      f:text "Hvorfor bliver det præcis summen? Hver kort række kan gøres færdig på én måde. Mangler der 1 kast, må det være den anden side. Mangler der 2, må de begge være den anden side. Så ingen bliver talt to gange, og ingen mangler."@da ]
     [ f:figure "fake-forty" ;
       f:text "Bliv ved til 40. Så er der cirka 331 millioner rækker uden 3 i træk. Men der er over 3000 gange så mange i alt. Derfor er det kun {b:3 ud af 10.000}. Række 2 har ingen 3 i træk, så den er næsten sikkert opdigtet."@da ]
     [ f:figure "fake-runs" ;
@@ -36,11 +38,11 @@ f:modul-opdigtede-kast a f:Module ;
       f:sources (
         [ f:claim "Folk, der selv finder på en række kast, skifter for tit mellem krone og plat."@da ; f:title "The perception of randomness" ; f:url <https://cris.huji.ac.il/en/publications/the-perception-of-randomness/> ] ) ]
     [ f:figure "fake-switch" ;
-      f:text "Hvorfor føles det sådan? Man ved, at der skal komme cirka lige mange af hver. Så prøver man at få det til at passe med det samme. Men det passer først efter mange kast, og ingen retter op på det undervejs."@da ]
+      f:text "Hvorfor føles det sådan? En forklaring er, at man ved, at der skal komme cirka lige mange af hver. Så prøver man at få det til at passe med det samme. Men det passer først efter mange kast, og ingen retter op på det undervejs."@da ]
     [ f:figure "fake-switch" ;
       f:text "Så kan du også tælle skift. I 40 kast er der 39 steder, hvor den kan skifte, så du venter cirka 20 skift. {a:Række 1} har 17. {b:Række 2} har 30. Den skifter alt for tit."@da ]
     [ f:figure "fake-switch" ;
-      f:text "Er 17 for langt fra 20? Nej. Cirka 95 ud af 100 ærlige rækker har mellem 14 og 25 skift. {a:17} ligger midt i det. 30 eller flere sker kun i 5 ud af 10.000."@da ]
+      f:text "Er 17 for langt fra 20? Nej. Cirka 95 ud af 100 ærlige rækker har mellem 14 og 25 skift. {a:17} er godt inden for. 30 eller flere sker kun i 5 ud af 10.000."@da ]
     [ f:figure "fake-table" ;
       f:text "Læg det i en tabel. Antallet af kroner afslører ingen. Længste serie og antal skift afslører {b:række 2}. Den, der snyder, passer på det, alle tæller. Tæl noget andet."@da ]
     [ f:figure "fake-proof" ;
@@ -117,7 +119,7 @@ f:opdigtede-kast-faerrest-skift a f:NumberTask ; f:exercises f:opdigtede-kast ;
   f:prompt "Du finder på 10 kast. Der må aldrig være 3 ens i træk. Hvad er det mindste antal skift, rækken kan have?"@da ;
   f:answer 4 ;
   f:hint "Gør serierne så lange, som du må. Hvor mange serier bliver det?"@da ;
-  f:because "KKPPKKPPKK har 5 serier og 4 skift. Den, der undgår lange serier, må altså skifte tit."@da .
+  f:because "KKPPKKPPKK har 5 serier og 4 skift. En ærlig række har også cirka 4 eller 5 skift. Alle andre rækker uden 3 i træk skifter mere. Derfor bliver der let for mange."@da .
 
 f:opdigtede-kast-ventede-skift a f:NumberTask ; f:exercises f:opdigtede-kast ;
   f:prompt "Du kaster en mønt 101 gange. Cirka hvor mange skift venter du?"@da ;
@@ -144,10 +146,10 @@ f:opdigtede-kast-hvem-kastede a f:SortTask ; f:exercises f:opdigtede-kast ;
     [ f:label "Opdigtet"@da ; f:cards ( f:hold-2 f:hold-3 ) ]
   ) ;
   f:hint "Tallet for kroner afslører ikke noget. Se på den længste serie og antallet af skift."@da ;
-  f:because "Hold 2 skifter 30 gange og har aldrig 3 i træk. Hold 3 skifter 33 gange. Man venter cirka 20 skift. Hold 4 har 7 i træk, men det har hver fjerde ærlige række på 40 kast."@da .
+  f:because "Hold 2 skifter 30 gange og har aldrig 3 i træk. Hold 3 skifter 33 gange. Man venter cirka 20 skift. Hold 4 har 7 i træk. Men hver fjerde ærlige række på 40 kast har en serie på mindst 7."@da .
 
 f:opdigtede-kast-terning-serie a f:NumberTask ; f:exercises f:opdigtede-kast ;
-  f:prompt "Du slår 2 gange med en terning. Hvor mange af de 36 slag viser det samme tal begge gange?"@da ;
+  f:prompt "Du slår 2 gange med en terning. Det kan falde på 36 måder. Hvor mange af dem viser det samme tal begge gange?"@da ;
   f:answer 6 ;
   f:hint "Det kan være to enere. Hvad kan det ellers være?"@da ;
   f:because "Ét for hvert tal. Så med en terning er 2 i træk sjældnere end med en mønt."@da .
@@ -156,7 +158,7 @@ f:opdigtede-kast-terning-skift a f:NumberTask ; f:exercises f:opdigtede-kast ;
   f:prompt "Du slår 61 gange med en terning og skriver tallene på række. Cirka hvor mange gange er et tal det samme som det lige før?"@da ;
   f:answer 10 ;
   f:hint "Hvor mange steder er der to ved siden af hinanden? Hvor mange af 6 gange er de ens?"@da ;
-  f:because "Der er 60 steder. 1 af 6 gange er de ens, og 6 gange 10 er 60. Folk, der finder på en række, laver tit for få."@da .
+  f:because "Der er 60 steder. 1 af 6 gange er de ens, og 6 gange 10 er 60. Finder du selv på en række, så tæl, om du har nok."@da .
 
 f:hold-1 a f:Card ; f:label "hold 1"@da ; f:figure "fake-card-1" ; f:source <https://lex.dk/sandsynlighed> .
 f:hold-2 a f:Card ; f:label "hold 2"@da ; f:figure "fake-card-2" ; f:source <https://lex.dk/sandsynlighed> .
