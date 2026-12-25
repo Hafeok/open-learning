@@ -1,0 +1,278 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: tabellens tidspunkter og forskelle er talt og regnet efter i et script. Flagene og stederne er talt i det script, der tegner dem.
+# Temperaturerne i figurerne er opdigtede, men følger mønstret i kilderne.
+# Tryk er ikke i fundamentet. Derfor siger ét trin kun, at kold luft er tungere og presser hårdest. Lufttryk forklarer resten, også hvorfor vinden drejer.
+
+f:modul-vind a f:Module ;
+  f:teaches f:vind ;
+  f:question "Hvorfor blæser det fra havet en varm dag ved stranden?"@da ;
+  f:steps (
+    [ f:figure "wind-beach" ;
+      f:text "Det er en varm dag ved stranden. Om morgenen var der stille. Nu blæser det {b:ind fra havet}. Luft har ingen motor, så noget må have sat den i gang. Hvad?"@da ]
+    [ f:figure "wind-bonfire" ;
+      f:text "Begynd med et bål. {a:Røgen} stiger lige op. Hæng en strimmel papir op på hver side af det. {b:Strimlerne} læner sig ind mod bålet fra begge sider. Forneden blæser det altså ind mod varmen."@da ]
+    [ f:figure "wind-why-in" ;
+      f:text "{a:Varm luft} er let og stiger op. Men der bliver ikke et hul efter den. {b:Koldere luft} presser sig ind fra siden og tager pladsen. Luft, der flytter sig hen over jorden, er vind. Så bålet laver sin egen lille vind."@da ]
+    [ f:figure "wind-columns" ;
+      f:text "Hvorfor presser den kolde luft på? I {b:kold luft} ligger de små dele tættere, så der er mere at bære på. Den er tungest og skubber hårdest forneden. {a:Varm luft} kan ikke skubbe lige så hårdt igen. Så glider den kolde luft ind under den varme."@da ;
+      f:sources (
+        [ f:claim "Vind kommer af forskelle i temperatur, som giver forskelle i luftens tryk."@da ; f:title "Vind, Store norske leksikon" ; f:url <https://snl.no/vind> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-sun-ground" ;
+      f:text "Solen er det store bål. Men det meste af lyset går lige igennem luften og varmer jorden i stedet. Så varmer {a:jorden} den luft, der ligger lige over den. Derfor er det vigtigt, hvad der er under luften."@da ;
+      f:sources (
+        [ f:claim "Det er jordoverfladen, der varmer den nederste luft."@da ; f:title "Diurnal temperature variation, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Diurnal_temperature_variation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-heating" ;
+      f:text "Mål i luften over {b:havet} og over landet. Om morgenen er der næsten ingen forskel. Om eftermiddagen er landet blevet meget varmt, men havet er næsten det samme."@da ;
+      f:sources (
+        [ f:claim "Havet bliver varmet langsomt op og landjorden hurtigt."@da ; f:title "Søbrise, Lex" ; f:url <https://lex.dk/s%C3%B8brise> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-why-slow" ;
+      f:text "Hvorfor er havet så langsomt? {a:Lyset} når langt ned i {b:vandet}, og bølgerne blander det. Vand er også svært at varme op. Et kilo vand skal have cirka 5 gange så meget varme som et kilo sten. I sand bliver varmen i det øverste."@da ;
+      f:sources (
+        [ f:claim "1 kilogram vand skal have 4184 joule for at blive 1 grad varmere, granit kun 790."@da ; f:title "Specific heat capacity, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Specific_heat_capacity> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-loop" ;
+      f:text "Nu er landet bålet. {a:Varm luft} stiger op over land. Oppe højere løber den ud over havet. Dér synker den og bliver til den {b:kølige vind}, der blæser ind mod dig. Luften går altså i ring, og vinden hedder søbrise. Sø er her et gammelt ord for hav."@da ;
+      f:sources (
+        [ f:claim "Søbrise er en vind fra havet, der kommer, fordi luften over land bliver varm."@da ; f:title "Søbrise, Lex" ; f:url <https://lex.dk/s%C3%B8brise> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Højere oppe går luften den modsatte vej."@da ; f:title "Sea breeze, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Sea_breeze> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-tall" ;
+      f:text "Hvorfor vender luften om deroppe? {a:Varm luft} fylder mere, så søjlen over land bliver højere. Højt oppe er der nu mest luft over land, og den skubber ud mod havet. Så er der mindre luft tilbage over land og mere over havet. Derfor skubber den {b:kolde luft} endnu hårdere ind forneden."@da ;
+      f:sources (
+        [ f:claim "Højt oppe er trykket størst over kysten, så luften går ud mod havet, og det giver den modsatte vind forneden."@da ; f:title "Sea breeze, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Sea_breeze> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-loop" ;
+      f:text "Så her er reglen, når ingen anden vind blander sig. Nede ved jorden blæser det fra det kolde mod det varme. Højere oppe går det den anden vej. Du mærker kun {b:den nederste del} af ringen. Ringen er ofte 1 til 2 kilometer høj."@da ;
+      f:sources (
+        [ f:claim "Søbrisen er som regel 1 til 2 kilometer høj og når 10 til 100 kilometer ind."@da ; f:title "Sea breeze, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Sea_breeze> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-night" ;
+      f:text "Om natten skinner solen ikke. Alt sender varme ud mod himlen. Sandet har kun varme i det øverste, så den er hurtigt brugt. Havet har varme dybt nede. Så nu er havet varmest, hele ringen vender, og {b:vinden} blæser ud. Det hedder landbrise."@da ;
+      f:sources (
+        [ f:claim "Om natten kan der komme en landbrise den modsatte vej."@da ; f:title "Søbrise, Lex" ; f:url <https://lex.dk/s%C3%B8brise> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Landet bliver koldere end havet, fordi det køler hurtigere af."@da ; f:title "Sea breeze, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Sea_breeze> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-crossing" ;
+      f:text "Tallene forneden er klokken. {b:Havets} linje er næsten flad, men {a:landets} går op og ned. Når landets linje ligger øverst, blæser det fra havet. Hvor linjerne krydser, er der ingen forskel. Så dør vinden, før den vender."@da ]
+    [ f:figure "wind-spring" ;
+      f:text "Jo større forskel, jo mere vind. Derfor er søbrisen stærkest om foråret. {b:Havet} er stadig koldt efter vinteren, men solen er allerede stærk nok til at varme {a:landet}. Sidst på sommeren er havet blevet lunt."@da ;
+      f:sources (
+        [ f:claim "Søbrisen er stærkest om foråret, hvor forskellen er størst."@da ; f:title "Søbrise, Lex" ; f:url <https://lex.dk/s%C3%B8brise> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-equal" ;
+      f:text "Er der altid søbrise ved stranden? Nej. På en grå dag bliver landet ikke meget varmere end havet. Så er der ingen forskel og ingen søbrise. Og er der en stærk vind i forvejen, drukner søbrisen i den."@da ;
+      f:sources (
+        [ f:claim "Blæser der en stærk vind den anden vej, kommer søbrisen sandsynligvis ikke."@da ; f:title "Sea breeze, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Sea_breeze> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-door" ;
+      f:text "Du kan prøve det indenfor om vinteren. Åbn en dør lidt mellem {a:et varmt} og {b:et koldt} rum. Hold en tynd strimmel papir forneden og så foroven. Forneden peger den mod det varme rum. Hvad gør den foroven? Så har du fundet hele ringen."@da ]
+    [ f:figure "wind-mountain" ;
+      f:text "Det samme sker ved bjerge. Om dagen varmer solen bjergets sider, og siderne varmer {a:luften} lige ved. Den bliver varmere end luften ude i samme højde. Derfor glider den op, selv om toppen er kold. Om natten løber {b:den tunge, kolde luft} ned i dalen."@da ;
+      f:sources (
+        [ f:claim "Om dagen blæser det op mod fjeldet, om natten ned mod dalen, fordi fjeldsiderne bliver varmet og kølet mest."@da ; f:title "Berg- og dalvind, Store norske leksikon" ; f:url <https://snl.no/berg-_og_dalvind> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-monsoon" ;
+      f:text "Tænk nu stort. Om sommeren bliver hele Asien {a:varmt}. Så blæser {b:fugtig luft} ind fra havet i flere måneder og giver kraftig regn. Om vinteren er landet koldt, og vinden vender. Det hedder monsun. Den ligner en kæmpe søbrise, men andre vinde på Jorden er med til at styre den."@da ;
+      f:sources (
+        [ f:claim "Sommermonsunen blæser fra havet ind over det varme Asien, og om vinteren vender vinden."@da ; f:title "Monsun, Lex" ; f:url <https://lex.dk/monsun> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-globe" ;
+      f:text "Den største forskel af alle er mellem {a:midten af Jorden} og {b:polerne}. Ved midten rammer solens lys næsten lige ned. Ved polerne kommer det skråt, så det samme lys skal varme et meget større stykke jord. Den forskel holder luften i gang over hele kloden."@da ;
+      f:sources (
+        [ f:claim "Når lyset kommer skråt ind, dækker den samme stråle et større område."@da ; f:title "Effect of Sun angle on climate, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Effect_of_Sun_angle_on_climate> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Forskellen mellem ækvator og polerne er størst om vinteren, og så blæser det mest."@da ; f:title "Vind, Store norske leksikon" ; f:url <https://snl.no/vind> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-globe" ;
+      f:text "Hvorfor blæser det så på en grå vinterdag, hvor solen knap skinner på dig? Vinden er ikke lavet hos dig. Den begyndte langt væk, hvor {a:varm} og {b:kold} luft mødtes. Om vinteren er der mørkt ved polen i lang tid, mens midten stadig er varm. Så er forskellen størst, og derfor blæser det mest."@da ;
+      f:sources (
+        [ f:claim "Det blæser mest om vinteren."@da ; f:title "Vind, Store norske leksikon" ; f:url <https://snl.no/vind> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-bend" ;
+      f:text "Er det koldest mod nord, burde vinden så ikke altid komme derfra? Hos os kommer den mest fra vest. Jorden drejer nemlig, mens {b:luften} er på vej. På en kort strand mærkes det kun lidt, men på lange ture bliver vinden bøjet meget. Hvordan, fortæller Lufttryk og fronter."@da ;
+      f:sources (
+        [ f:claim "Jordens drejning bøjer vinden mod højre på den nordlige halvkugle."@da ; f:title "Vind, Lex" ; f:url <https://lex.dk/vind> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Danmark ligger i vestenvindsbæltet."@da ; f:title "Vind, Lex" ; f:url <https://lex.dk/vind> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-from" ;
+      f:text "En vind har navn efter det sted, den kommer fra. {b:Vestenvind} kommer fra vest og blæser mod øst. Det gør det let at gætte vejret: Kommer luften fra havet, er den fugtig. Kommer den fra et koldt sted, er den kold."@da ;
+      f:sources (
+        [ f:claim "Vindretningen er den retning, det blæser fra."@da ; f:title "Vind, Store norske leksikon" ; f:url <https://snl.no/vind> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-drift" ;
+      f:text "Hvor hurtig er vinden? Slip en ballon, der hverken stiger eller falder. {b:Kommer den} 10 meter på hvert sekund, er vinden 10 meter i sekundet. Så er det frisk vind. Bliver den ved en hel time, når ballonen 36 kilometer."@da ;
+      f:sources (
+        [ f:claim "10 meter i sekundet er 36 kilometer i timen."@da ; f:title "Vind, Store norske leksikon" ; f:url <https://snl.no/vind> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Frisk vind er 8,0 til 10,7 meter i sekundet."@da ; f:title "Beauforts vindskala, Lex" ; f:url <https://lex.dk/Beauforts_vindskala> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-height" ;
+      f:text "Nede ved græsset er der næsten stille. Græs, træer og huse holder igen på luften. Højere oppe er der mindre i vejen, så {b:vinden} er stærkere. Derfor bygger man vindmøller høje."@da ;
+      f:sources (
+        [ f:claim "Vinden er næsten nul ved selve jorden og stiger med højden."@da ; f:title "Vind, Store norske leksikon" ; f:url <https://snl.no/vind> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-gust" ;
+      f:text "Hvorfor kommer vinden i stød? Luften støder ind i huse og træer og ruller rundt bagved. Nogle gange kommer {b:hvirvlerne} med vinden, og nogle gange imod den. Derfor føles det skiftevis hårdt og blødt. Over byer kan et vindstød være dobbelt så hårdt som vinden ellers er."@da ;
+      f:sources (
+        [ f:claim "Over skov og byer kan vindstød være cirka 100 procent stærkere end middelvinden."@da ; f:title "Vind, Store norske leksikon" ; f:url <https://snl.no/vind> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-lee" ;
+      f:text "Bag en hæk er der {a:læ}. {b:Vinden} må op og over, og lige bag hækken er luften langsom. Landmænd planter rækker af træer, så jorden ikke blæser væk."@da ;
+      f:sources (
+        [ f:claim "Læhegn af træer giver læ og beskytter jorden mod at blæse væk."@da ; f:title "Windbreak, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Windbreak> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-trees" ;
+      f:text "Når træerne svajer, blæser det. Er det så træerne, der laver vinden? Nej, for det blæser også ude på havet. To ting kan ske samtidig, uden at du kan se, hvem der er årsagen. Prøv altid at tage den ene væk."@da ]
+    [ f:figure "wind-record" ;
+      f:text "Hvor hårdt kan det blæse? Den hårdeste vind, der er målt i Danmark, var stormen Allan i 2013. Et vindstød nåede 193 kilometer i timen. Verdens hårdeste var 408, på en ø ved Australien i 1996. Så har man ikke talt tornadoer med."@da ;
+      f:sources (
+        [ f:claim "Under stormen Allan i 2013 blev der målt vindstød på 53,5 meter i sekundet."@da ; f:title "Decemberorkanen 1999, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Decemberorkanen_1999> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Barrow Island i Australien målte 408 kilometer i timen i 1996."@da ; f:title "Wind speed, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Wind_speed> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "wind-mill" ;
+      f:text "En vindmølle bruger altså {a:solens} varme. Solen varmer skævt, forskellen skubber til {b:luften}, og luften skubber til vingerne. Kun cirka 2 ud af 100 dele af det, Jorden får fra solen, bliver til vind. Det er stadig enormt meget."@da ;
+      f:sources (
+        [ f:claim "Cirka to procent af energien fra solen bliver til bevægelse i luften."@da ; f:title "Vindenergi, Lex" ; f:url <https://lex.dk/vindenergi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:vind-fra-havet
+    f:vind-forskel
+    f:vind-soebrise
+    f:vind-landbrise
+    f:vind-par
+    f:vind-aarsag
+    f:vind-vender
+    f:vind-flag
+    f:vind-ballon
+    f:vind-hoejde
+    f:vind-fiskeren
+    f:vind-drage
+  ) .
+
+f:vind-fra-havet a f:NumberTask ; f:exercises f:vind ;
+  f:figure "wind-table-task" ;
+  f:prompt "Se i tabellen. Der er ingen anden vind. Hvor mange af de seks gange blæser det ind fra havet?"@da ;
+  f:answer 4 ;
+  f:hint "Hvor mange gange er landet varmest?"@da ;
+  f:because "Klokken 9, 12, 15 og 18 er landet varmest. Så stiger luften over land, og luften fra havet kommer ind."@da .
+
+f:vind-forskel a f:NumberTask ; f:exercises f:vind ;
+  f:figure "wind-table-task" ;
+  f:prompt "Søbrisen er stærkest, når forskellen er størst. Hvor mange grader er den største forskel, når landet er varmest?"@da ;
+  f:answer 11 ;
+  f:hint "Prøv klokken 12 og klokken 15. Tæl op fra havets tal til landets."@da ;
+  f:because "Klokken 15 er der 16 grader over havet og 27 over land. Fra 16 op til 27 er der 11."@da .
+
+f:vind-soebrise a f:OrderTask ; f:exercises f:vind ;
+  f:prompt "Sådan bliver en søbrise til. Læg i rækkefølge."@da ;
+  f:order ( "Solen skinner på land"@da "Landet bliver varmt"@da "Luften over land bliver let"@da "Havluft skubber sig ind"@da ) ;
+  f:hint "Hvad skal ske, før havets luft kan vinde?"@da ;
+  f:because "Hvert trin er grunden til det næste. Mangler solen, sker intet af resten."@da ;
+  f:sources (
+    [ f:claim "Søbrisen kommer, fordi landjorden bliver hurtigere varm end havet."@da ; f:title "Søbrise, Lex" ; f:url <https://lex.dk/s%C3%B8brise> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:vind-landbrise a f:OrderTask ; f:exercises f:vind ;
+  f:prompt "Nu er det aften ved stranden. Læg i rækkefølge."@da ;
+  f:order ( "Solen går ned"@da "Landet bliver koldere end havet"@da "Luften over land bliver tungest"@da "Vinden blæser ud"@da ) ;
+  f:hint "Hvem bliver hurtigst kold?"@da ;
+  f:because "Det er den samme ring som om dagen. Den vender kun, fordi det nu er havet, der er varmest."@da .
+
+f:vind-par a f:SortTask ; f:exercises f:vind ;
+  f:prompt "Tallene er grader over hav og land. Der er ingen anden vind. Hvilken vej blæser det?"@da ;
+  f:groups (
+    [ f:label "Ind mod land"@da ; f:cards ( f:vind-par-a f:vind-par-b f:vind-par-c ) ]
+    [ f:label "Ud mod havet"@da ; f:cards ( f:vind-par-d f:vind-par-e f:vind-par-f ) ]
+  ) ;
+  f:hint "Hvor er det varmest? Dér stiger luften."@da ;
+  f:because "Er der ingen anden vind, blæser det nede ved jorden mod det varmeste sted. Det er lige meget, om det hele er koldt. Kun forskellen tæller."@da .
+
+f:vind-aarsag a f:SortTask ; f:exercises f:vind ;
+  f:prompt "Hvad sætter luften i gang?"@da ;
+  f:groups (
+    [ f:label "Varme"@da ; f:cards ( f:vind-aarsag-soebrise f:vind-aarsag-skorsten f:vind-aarsag-lys ) ]
+    [ f:label "Noget, der bevæger sig"@da ; f:cards ( f:vind-aarsag-ventilator f:vind-aarsag-pust f:vind-aarsag-vifte ) ]
+  ) ;
+  f:hint "Er der noget, der drejer eller bevæger sig først?"@da ;
+  f:because "En vifte skubber til luften. Varme gør luften let, og så skubber den kolde luft selv."@da .
+
+f:vind-vender a f:NumberTask ; f:exercises f:vind ;
+  f:prompt "Havet er 16 grader hele tiden. Klokken 18 er landet 19 grader, og klokken 20 er det 13. Det falder lige meget hele tiden. Hvad er klokken, når vinden vender?"@da ;
+  f:answer 19 ;
+  f:hint "Hvor varmt skal landet være, når der ingen forskel er?"@da ;
+  f:because "Vinden vender, når land og hav er lige varme, altså ved 16 grader. Det er lige midt mellem 19 og 13. Så klokken er midt mellem 18 og 20."@da .
+
+f:vind-flag a f:NumberTask ; f:exercises f:vind ;
+  f:figure "wind-flags-task" ;
+  f:prompt "Vest er til venstre. Hvor mange flag viser vestenvind?"@da ;
+  f:answer 4 ;
+  f:hint "Flaget blæser væk fra det sted, vinden kommer fra."@da ;
+  f:because "Vestenvind kommer fra vest og skubber flaget mod øst. Fire flag peger mod øst."@da ;
+  f:sources (
+    [ f:claim "Vindens retning er den retning, den kommer fra."@da ; f:title "Vind, Store norske leksikon" ; f:url <https://snl.no/vind> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:vind-ballon a f:NumberTask ; f:exercises f:vind ;
+  f:prompt "En ballon driver med vinden. Den kommer 10 meter på hvert sekund. Hvor mange meter er den kommet efter 4 sekunder?"@da ;
+  f:answer 40 ;
+  f:hint "Læg 10 meter til for hvert sekund."@da ;
+  f:because "10 plus 10 plus 10 plus 10 er 40. Vinden og ballonen har samme fart. Sad du i ballonen, ville der være helt stille."@da .
+
+f:vind-hoejde a f:OrderTask ; f:exercises f:vind ;
+  f:prompt "Læg stederne fra mindst vind til mest vind."@da ;
+  f:order ( "Nede mellem græsset"@da "I højde med dit ansigt"@da "Lige over et hustag"@da "Øverst på en vindmølle"@da ) ;
+  f:hint "Hvor er der flest ting, der holder igen på luften?"@da ;
+  f:because "Jo længere væk fra jorden, jo mindre bremser den. Derfor er tårnene høje."@da ;
+  f:sources (
+    [ f:claim "Vindens fart stiger med højden."@da ; f:title "Vind, Store norske leksikon" ; f:url <https://snl.no/vind> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:vind-fiskeren a f:EvidenceTask ; f:exercises f:vind ;
+  f:prompt "En fisker vil sejle ud med vinden i ryggen. Peg på de to linjer, der viser, at det kan lykkes nu."@da ;
+  f:passage f:tekst-vind-fiskeren ;
+  f:evidence ( "Sandet var iskoldt under fødderne."@da "Vandet føltes lunt."@da ) ;
+  f:hint "Du skal bruge to temperaturer. Hvilke?"@da ;
+  f:because "Landet er koldt, og havet er lunt. Så stiger luften over havet, og vinden blæser ud. Fiskeren skal bare nå af sted, før solen varmer landet."@da .
+
+f:vind-drage a f:EvidenceTask ; f:exercises f:vind ;
+  f:prompt "Mia fløj med drage på en grå vinterdag. Hvilken linje viser, at vinden ikke var lavet på stranden?"@da ;
+  f:passage f:tekst-vind-drage ;
+  f:evidence ( "Der var tre grader både i vandet og i sandet."@da ) ;
+  f:hint "Hvad skal der til, for at stranden kan lave sin egen vind?"@da ;
+  f:because "Uden forskel mellem hav og land kan der ikke komme en søbrise. Vinden må være lavet et andet sted, hvor varm og kold luft mødtes."@da .
+
+f:vind-par-a a f:Card ; f:label "kort A"@da ; f:figure "wind-c-pair-1" ; f:source <https://lex.dk/s%C3%B8brise> .
+f:vind-par-b a f:Card ; f:label "kort B"@da ; f:figure "wind-c-pair-2" ; f:source <https://lex.dk/s%C3%B8brise> .
+f:vind-par-c a f:Card ; f:label "kort C"@da ; f:figure "wind-c-pair-3" ; f:source <https://lex.dk/s%C3%B8brise> .
+f:vind-par-d a f:Card ; f:label "kort D"@da ; f:figure "wind-c-pair-4" ; f:source <https://lex.dk/s%C3%B8brise> .
+f:vind-par-e a f:Card ; f:label "kort E"@da ; f:figure "wind-c-pair-5" ; f:source <https://lex.dk/s%C3%B8brise> .
+f:vind-par-f a f:Card ; f:label "kort F"@da ; f:figure "wind-c-pair-6" ; f:source <https://lex.dk/s%C3%B8brise> .
+f:vind-aarsag-soebrise a f:Card ; f:label "søbrise"@da ; f:figure "wind-c-seabreeze" ; f:source <https://lex.dk/s%C3%B8brise> .
+f:vind-aarsag-skorsten a f:Card ; f:label "luft op i en skorsten"@da ; f:figure "wind-c-chimney" ; f:source <https://en.wikipedia.org/wiki/Stack_effect> .
+f:vind-aarsag-lys a f:Card ; f:label "engleklokker over lys"@da ; f:figure "wind-c-candle" ; f:source <https://en.wikipedia.org/wiki/Angel_chimes> .
+f:vind-aarsag-ventilator a f:Card ; f:label "ventilator"@da ; f:figure "wind-c-fan" ; f:source <https://en.wikipedia.org/wiki/Fan_(machine)> .
+f:vind-aarsag-pust a f:Card ; f:label "du puster"@da ; f:figure "wind-c-blow" ; f:source <https://en.wikipedia.org/wiki/Exhalation> .
+f:vind-aarsag-vifte a f:Card ; f:label "en vifte"@da ; f:figure "wind-c-handfan" ; f:source <https://en.wikipedia.org/wiki/Hand_fan> .
+
+f:tekst-vind-fiskeren a f:Passage ; f:lines (
+    "Det havde været en klar og varm dag."@da
+    "Fiskeren stod på stranden før solopgang."@da
+    "Sandet var iskoldt under fødderne."@da
+    "Vandet føltes lunt."@da
+    "Der lå tre både på stranden."@da
+    "En hund gøede inde i byen."@da
+    "Nettet var tørt og rullet sammen."@da
+  ) .
+
+f:tekst-vind-drage a f:Passage ; f:lines (
+    "Dragen var rød med en lang hale."@da
+    "Mia holdt fast med begge hænder."@da
+    "Der var tre grader både i vandet og i sandet."@da
+    "Der lå en bold i klitterne."@da
+    "Mia havde to par vanter på."@da
+    "Klokken var halv tolv."@da
+  ) .

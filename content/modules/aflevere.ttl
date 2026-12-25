@@ -1,0 +1,160 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit:
+# - Et script regner tid og vej ud igen: vej delt med fart giver tid, og fart gange tid giver vej.
+# - Kortene med modspillere er regnet ud: afstanden fra modspilleren til boldens linje afgør, om vejen er fri.
+# - Fart står på Fart, buer på Kaste og gribe, og retninger på Sparke og ramme.
+# - Et trin uden kilde siger noget, man selv kan se, prøve eller tænke sig til.
+
+f:modul-aflevere a f:Module ;
+  f:teaches f:aflevere ;
+  f:question "Hvor skal du sende bolden hen, når din medspiller løber?"@da ;
+  f:steps (
+    [ f:figure "pass-lead" ;
+      f:text "Din medspiller løber hen over banen. Du sender bolden præcis derhen, hvor medspilleren er. Når bolden når frem, er der tomt, og bolden kommer {b:for sent}. Du sigtede jo rigtigt. Men du sigtede på fortiden."@da ]
+    [ f:figure "pass-timeline" ;
+      f:text "Du skal finde det sted, hvor bolden og medspilleren er på samme tid. Tallene viser sekunder. Kun ét sted har bolden og løberen det samme tal. Det er {b:mødestedet}."@da ]
+    [ f:figure "pass-meters" ;
+      f:text "Bolden er 2 sekunder undervejs. Medspilleren løber {a:5 meter i sekundet}. På 2 sekunder når medspilleren 10 meter. Så skal bolden lande 10 meter foran. Forspringet er farten gange tiden."@da ]
+    [ f:figure "pass-meters" ;
+      f:text "Du finder boldens tid ved at dele vejen med farten. Skal bolden 20 meter med 10 meter i sekundet, tager det {a:2 sekunder}. To regnestykker altså. Først boldens tid. Så løberens vej på den tid."@da ]
+    [ f:figure "pass-timeline" ;
+      f:text "Når du sigter længere frem, får bolden også længere vej. Så tager den mere tid, og medspilleren når endnu længere. Prøv dig frem: Gæt et sted, regn tiden, og ret stedet. Hvert gæt kommer tættere på {b:mødestedet}. Er bolden meget hurtigere end løberen, er to gæt nok."@da ]
+    [ f:figure "pass-hard-soft" ;
+      f:text "{b:En hård bold} er hurtigt fremme. Så når medspilleren ikke ret langt, og forspringet bliver kort. {b:En blød bold} er længe om det, så forspringet må være langt. En lille fejl i dit gæt betyder også mest ved den bløde, for tiden er længere."@da ]
+    [ f:figure "pass-hard-soft" ;
+      f:text "Hvorfor sender man så ikke altid bolden så hårdt som muligt? Den skal også modtages. Du kender det fra at gribe: {b:En hård bold} skal stoppes over et langt stykke. Med foden i fuld fart er det svært. Det bedste er hårdt nok, men ikke hårdere."@da ]
+    [ f:figure "pass-timeline" ;
+      f:text "Ingen regner det ud midt i en kamp. Du gætter, og du bliver bedre for hver aflevering. Hjernen husker, om bolden kom for langt eller for kort, og retter det næste gæt. Derfor rammer man oftest med dem, man har øvet med."@da ;
+      f:sources (
+        [ f:claim "Når man gentager en bevægelse mange gange, bliver den mere automatisk."@da ; f:title "Motor learning, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Motor_learning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pass-steady-line" ;
+      f:text "Løberen har et trick. Hold øje med {b:linjen} fra dig til bolden, mens du løber. Peger den samme vej hele tiden og bliver kortere, så mødes I. Drejer den, kommer bolden enten foran dig eller bagved."@da ;
+      f:sources (
+        [ f:claim "Ser man noget i samme retning hele tiden, mens afstanden bliver mindre, så er man på vej til at støde sammen."@da ; f:title "Constant bearing, decreasing range, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Constant_bearing,_decreasing_range> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pass-steady-line" ;
+      f:text "Skibskaptajner bruger {b:den samme regel} omvendt. Kommer et skib nærmere i samme retning hele tiden, støder de sammen, hvis ingen drejer. Du vil gerne have, at bolden støder ind i din ven. De vil helst undgå det."@da ;
+      f:sources (
+        [ f:claim "Et skib, der hele tiden ses i samme retning og kommer nærmere, er på vej til at støde sammen med én."@da ; f:title "Constant bearing, decreasing range, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Constant_bearing,_decreasing_range> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pass-own-speed" ;
+      f:text "Nu løber du selv. Du skubber bolden lige til siden mod en ven, der står stille. Den ryger for langt frem. Bolden havde nemlig {a:din fart}, og den beholder den. Så når du løber, skal du sigte lidt bagved."@da ]
+    [ f:figure "pass-directions" ;
+      f:text "Hvor meget forspring? Det kommer an på retningen. Løber medspilleren på tværs, skal du sigte langt foran. Løber medspilleren lige mod dig eller lige væk, er retningen den samme. Så er det kun, hvor hårdt du sender {a:bolden}, der ændrer sig."@da ]
+    [ f:figure "pass-lane" ;
+      f:text "Der er også modspillere. Tænk på et kapløb mellem {a:bolden} og {b:forsvareren}. De to forsvarere her har lige langt ind til linjen. Forsvareren langt fremme når bolden, for den er længe undervejs dertil. Forsvareren tæt på dig når den ikke, for bolden er forbi med det samme."@da ]
+    [ f:figure "pass-draw" ;
+      f:text "Aflever ikke for tidligt, for så kan {b:forsvareren} nå at vende om. Løb lige mod forsvareren. Går forsvareren ikke hen til dig, løber du bare selv forbi. Går forsvareren hen til dig, er {a:din ven} fri. Send bolden, før den bliver taget fra dig."@da ]
+    [ f:figure "pass-over" ;
+      f:text "Er der en modspiller i vejen, kan bolden gå {a:over}. Den bliver ikke stoppet, men den skal både op og ned igen, og det tager tid. Den tid får både din ven og alle de andre. Derfor bruger man buen til de lange afleveringer og jorden til de korte."@da ]
+    [ f:figure "pass-look" ;
+      f:text "Den, der modtager, arbejder også. Gode spillere {b:kigger} sig over skulderen, mens {a:bolden} er på vej. Når den kommer, har de valgt. Den, der først kigger bagefter, står stille imens. Forskere har set, at de, der kigger først, oftere kan sende bolden fremad."@da ;
+      f:sources (
+        [ f:claim "Spillere, der så sig omkring, før de fik bolden, afleverede oftere fremad."@da ; f:title "Don’t Turn Blind! The Relationship Between Exploration Before Ball Possession and On-Ball Performance" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC6295565/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pass-look" ;
+      f:text "Hvordan ved du, hvor din ven vil løbe hen? I kan tale uden ord. Et blik, en hånd der peger, eller et ryk med kroppen. Spillere, der har øvet meget sammen, sender {a:bolden}, før vennen er begyndt at løbe. De har aftalt fremtiden."@da ]
+    [ f:figure "pass-one-two" ;
+      f:text "Sådan er et bandespil: {a:1} er bolden til din ven. {a:2} er dit løb forbi modspilleren. {a:3} er bolden tilbage til dig. Modspilleren skal vælge mellem bolden og dig. Vennen virker som en væg, bolden preller af på."@da ;
+      f:sources (
+        [ f:claim "I et bandespil afleverer spilleren, løber forbi en modspiller og får bolden tilbage med det samme."@da ; f:title "Give-and-go, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Give-and-go> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pass-rugby" ;
+      f:text "I rugby må man kun kaste {b:bolden bagud}. Lyder det umuligt? {a:Spillerne} løber jo fremad med bolden, så holdet kommer alligevel frem. Medspilleren skal bare komme bagfra med fart på. Reglen er en anden, men tanken er den samme: Mødes på samme tid."@da ;
+      f:sources (
+        [ f:claim "I rugby må bolden kun kastes bagud."@da ; f:title "Rugby, Lex" ; f:url <https://lex.dk/rugby> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pass-mars" ;
+      f:text "Rejsen til Mars tager cirka 9 måneder, og imens flytter Mars sig langt. Raketten sigter på {a:det sted, hvor Mars er senere}. Man må endda vente på, at det passer. Det sker cirka hver 26. måned."@da ;
+      f:sources (
+        [ f:claim "En rejse til Mars ad den billigste bane tager cirka 9 måneder, og chancen kommer cirka hver 26. måned."@da ; f:title "Hohmann transfer orbit, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Hohmann_transfer_orbit> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pass-mars" ;
+      f:text "Hvorfor netop 26 måneder? {b:Jorden} er hurtigere rundt om Solen end Mars. De er som to løbere på hver sin bane. Når de har stået rigtigt én gang, skal Jorden hele vejen rundt og indhente Mars igen. Mars er selv kommet langt imens, så det tager mere end to af Jordens omgange."@da ;
+      f:sources (
+        [ f:claim "Jorden og Mars står kun rigtigt til rejsen cirka hver 26. måned."@da ; f:title "Hohmann transfer orbit, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Hohmann_transfer_orbit> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pass-lead" ;
+      f:text "Så hvor skal du sende bolden hen? Derhen, hvor medspilleren er, når bolden når frem. Så {a:rammer} den. Jo længere bolden er undervejs, og jo hurtigere medspilleren er, jo længere foran. Du sender bolden til fremtiden."@da ]
+  ) ;
+  f:tasks (
+    f:aflevere-forspring
+    f:aflevere-to-trin
+    f:aflevere-felterne
+    f:aflevere-boldens-fart
+    f:aflevere-sigte
+    f:aflevere-linjen
+    f:aflevere-forspringet
+    f:aflevere-bandespil
+  ) .
+
+f:aflevere-forspring a f:NumberTask ; f:exercises f:aflevere ;
+  f:figure "pass-task-lead" ;
+  f:prompt "Medspilleren løber 4 meter i sekundet. Bolden er 3 sekunder undervejs. Hvor mange meter foran skal den lande?"@da ;
+  f:answer 12 ;
+  f:hint "Hvor langt når medspilleren på ét sekund? Og på tre?"@da ;
+  f:because "4 meter hvert sekund i 3 sekunder er 12 meter."@da .
+
+f:aflevere-to-trin a f:NumberTask ; f:exercises f:aflevere ;
+  f:prompt "Bolden skal 24 meter og flyver 8 meter i sekundet. Medspilleren løber 5 meter i sekundet på tværs. Hvor mange meter når medspilleren imens?"@da ;
+  f:answer 15 ;
+  f:hint "Find først ud af, hvor mange sekunder bolden er undervejs."@da ;
+  f:because "24 delt med 8 er 3 sekunder. 5 gange 3 er 15 meter."@da .
+
+f:aflevere-felterne a f:NumberTask ; f:exercises f:aflevere ;
+  f:figure "pass-task-fields" ;
+  f:prompt "Løberen står i felt 1 og rykker 2 felter for hvert slag. Bolden er 4 slag undervejs. Til hvilket felt skal du sende den?"@da ;
+  f:answer 9 ;
+  f:hint "Hvor mange felter rykker løberen på 4 slag? Husk, hvor løberen begyndte."@da ;
+  f:because "4 gange 2 er 8 felter. Fra felt 1 og 8 frem er felt 9."@da .
+
+f:aflevere-boldens-fart a f:NumberTask ; f:exercises f:aflevere ;
+  f:figure "pass-task-two-legs" ;
+  f:prompt "Løberen har 18 meter til mødestedet og løber 6 meter i sekundet. Bolden har 30 meter. Hvor mange meter i sekundet skal bolden have på?"@da ;
+  f:answer 10 ;
+  f:hint "Hvor lang tid er løberen om sin vej? Så lang tid har bolden også."@da ;
+  f:because "18 delt med 6 er 3 sekunder. 30 delt med 3 er 10 meter i sekundet."@da .
+
+f:aflevere-sigte a f:SortTask ; f:exercises f:aflevere ;
+  f:prompt "Du er ved bolden. Pilen viser, hvor medspilleren løber hen. Skal du dreje sigtet, så det peger foran medspilleren?"@da ;
+  f:groups (
+    [ f:label "Foran"@da ; f:cards ( f:aflevere-tvaers f:aflevere-skraa ) ]
+    [ f:label "Lige på"@da ; f:cards ( f:aflevere-vaek f:aflevere-mod f:aflevere-staar ) ]
+  ) ;
+  f:hint "Bliver retningen til medspilleren en anden, mens bolden er på vej?"@da ;
+  f:because "Kun når medspilleren flytter sig til siden, ændrer retningen sig. Løber medspilleren væk, skal du sende bolden hårdere, men samme vej."@da .
+
+f:aflevere-linjen a f:SortTask ; f:exercises f:aflevere ;
+  f:prompt "Bolden skal langs den stiplede linje. Når forsvareren den let, eller er vejen fri?"@da ;
+  f:groups (
+    [ f:label "Når den"@da ; f:cards ( f:aflevere-l1 f:aflevere-l3 f:aflevere-l5 ) ]
+    [ f:label "Vejen er fri"@da ; f:cards ( f:aflevere-l2 f:aflevere-l4 ) ]
+  ) ;
+  f:hint "Hvor langt er der fra firkanten ind til linjen?"@da ;
+  f:because "Står forsvareren på linjen eller lige ved den, er et enkelt skridt nok. De to andre har langt ind."@da .
+
+f:aflevere-forspringet a f:OrderTask ; f:exercises f:aflevere ;
+  f:prompt "Din medspiller løber lige hurtigt hver gang. Hvornår skal du sigte kortest foran? Læg det først."@da ;
+  f:order ( "hård bold, 5 meter væk"@da "hård bold, 20 meter væk"@da "blød bold, 20 meter væk"@da "blød bold i en høj bue, 20 meter væk"@da ) ;
+  f:hint "Hvor længe er bolden undervejs?"@da ;
+  f:because "Forspringet vokser med tiden. Kort vej og høj fart giver kort tid. En høj bue er længst i luften."@da .
+
+f:aflevere-bandespil a f:OrderTask ; f:exercises f:aflevere ;
+  f:prompt "Du vil forbi en modspiller med et bandespil. Hvad er rækkefølgen?"@da ;
+  f:order ( "løb mod modspilleren med bolden"@da "send bolden til din ven"@da "løb forbi modspilleren uden bold"@da "få bolden igen på den anden side"@da ) ;
+  f:hint "Hvornår er modspilleren lokket tættest på dig?"@da ;
+  f:because "Modspilleren skal først lokkes hen til dig. Så går bolden den ene vej og du den anden."@da .
+
+f:aflevere-tvaers a f:Card ; f:label "løber på tværs"@da ; f:figure "pass-card-across" ; f:source <https://en.wikipedia.org/wiki/Constant_bearing,_decreasing_range> .
+f:aflevere-skraa a f:Card ; f:label "løber skråt"@da ; f:figure "pass-card-slant" ; f:source <https://en.wikipedia.org/wiki/Constant_bearing,_decreasing_range> .
+f:aflevere-vaek a f:Card ; f:label "løber lige væk"@da ; f:figure "pass-card-away" ; f:source <https://en.wikipedia.org/wiki/Constant_bearing,_decreasing_range> .
+f:aflevere-mod a f:Card ; f:label "løber mod dig"@da ; f:figure "pass-card-towards" ; f:source <https://en.wikipedia.org/wiki/Constant_bearing,_decreasing_range> .
+f:aflevere-staar a f:Card ; f:label "står stille"@da ; f:figure "pass-card-stand" ; f:source <https://en.wikipedia.org/wiki/Constant_bearing,_decreasing_range> .
+f:aflevere-l1 a f:Card ; f:label "aflevering B"@da ; f:figure "pass-card-lane-1" ; f:source <https://en.wikipedia.org/wiki/Constant_bearing,_decreasing_range> .
+f:aflevere-l3 a f:Card ; f:label "aflevering D"@da ; f:figure "pass-card-lane-3" ; f:source <https://en.wikipedia.org/wiki/Constant_bearing,_decreasing_range> .
+f:aflevere-l5 a f:Card ; f:label "aflevering E"@da ; f:figure "pass-card-lane-5" ; f:source <https://en.wikipedia.org/wiki/Constant_bearing,_decreasing_range> .
+f:aflevere-l2 a f:Card ; f:label "aflevering A"@da ; f:figure "pass-card-lane-2" ; f:source <https://en.wikipedia.org/wiki/Constant_bearing,_decreasing_range> .
+f:aflevere-l4 a f:Card ; f:label "aflevering C"@da ; f:figure "pass-card-lane-4" ; f:source <https://en.wikipedia.org/wiki/Constant_bearing,_decreasing_range> .

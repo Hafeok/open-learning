@@ -1,0 +1,208 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hver ladning er regnet som protoner minus elektroner af et særskilt script, og elektronerne på figurerne er talt i svg-filerne.
+# Numrene er fra content/elements/elements.table: ilt 8, fluor 9, natrium 11, magnesium 12, aluminium 13, svovl 16, klor 17, kalium 19, calcium 20, jern 26.
+# Energien for natriums første og anden elektron er 5,14 og 47,29 elektronvolt i PyPI-pakken mendeleev. Det er cirka 9 gange så meget.
+# Kilderne er åbnet og læst på siderne selv den 25. december 2026.
+
+f:modul-ioner a f:Module ;
+  f:teaches f:ioner ;
+  f:question "Hvorfor er der et metal i en banan, som brænder, når det rammer vand?"@da ;
+  f:steps (
+    [ f:figure "ion-banana" ;
+      f:text "Kalium er et blødt metal. Smider man det i vand, går det i brand. Men en banan er fuld af kalium! Du kan spise den, og du er selv mest vand. Der sker ingenting. Hvordan kan det være det samme grundstof?"@da ;
+      f:sources (
+        [ f:claim "Kalium er et meget blødt metal, der reagerer voldsomt med luft og vand."@da ; f:title "Kalium, Lex" ; f:url <https://lex.dk/kalium> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "100 gram banan har 353 milligram kalium."@da ; f:title "Banan, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Banan> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "ion-neutral-sodium" ;
+      f:text "Svaret handler om ladning. Her er et atom natrium, som ligner kalium. Det har 11 {a:protoner} og 11 {b:elektroner}. Der er lige meget plus og minus. Atomet er neutralt."@da ]
+    [ f:figure "ion-sodium" ;
+      f:text "Nu mister natrium sin yderste {b:elektron}. Så er der 11 {a:plus} og kun 10 minus. Atomet er blevet plus. Et atom med ladning hedder en ion. Natrium er blevet til en natriumion med ladningen plus 1."@da ]
+    [ f:figure "ion-chloride" ;
+      f:text "Et atom kan også få en {b:elektron} for meget. Klor har 17 protoner. Får det 1 ekstra elektron, har det 18. Så er der mest minus. Ladningen er protoner minus elektroner: 17 minus 18 er minus 1."@da ]
+    [ f:figure "ion-write" ;
+      f:text "Man skriver ladningen oppe i hjørnet. Na er det korte navn for natrium. Med et lille {a:plus} er det en natriumion. Magnesium mister 2 elektroner, så dér står der 2 plus. Klor med et lille {b:minus} har fået 1 for meget. Et ettal skriver man ikke."@da ]
+    [ f:figure "ion-write" ;
+      f:text "Det lyder omvendt: man mister noget og bliver plus! Det er, fordi elektroner er minus. Mister du noget minus, er der mere plus tilbage. Det er ligesom med gæld. Slipper du af med en gæld på 1 krone, står du bedre end før."@da ]
+    [ f:figure "ion-peel" ;
+      f:text "Hvorfor mister natrium kun 1 og ikke 2? Den yderste sidder langt ude, og de andre elektroner skubber til den. Den er let at tage. Men så er skallen væk, og den næste sidder tættere på kernen. Den koster 9 gange så meget energi. Derfor stopper det ved 1."@da ;
+      f:sources (
+        [ f:claim "Natriums anden elektron sidder i en indre skal og kræver langt mere energi end den første."@da ; f:title "Chemistry 2e, 6.5 Periodic Variations in Element Properties, OpenStax" ; f:url <https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Det koster energi at fjerne en elektron fra et atom, og mere for hver ny, der skal fjernes."@da ; f:title "Ionization energy, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Ionization_energy> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "ion-calcium-stairs" ;
+      f:text "Calcium har 2 {a:elektroner} yderst og mister dem begge. Nummer to koster cirka dobbelt så meget som den første. Atomet er jo blevet plus, så kernen har lettere ved at holde på resten. Men {b:den tredje} sidder i skallen indenfor. Den koster cirka 8 gange så meget som den første. Dér stopper calcium."@da ;
+      f:sources (
+        [ f:claim "Calciums tre første elektroner koster 589,8, 1145,4 og 4912,4 kilojoule pr. mol."@da ; f:title "Chemistry 2e, 6.5 Periodic Variations in Element Properties, OpenStax" ; f:url <https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "ion-fill" ;
+      f:text "Hvorfor tager klor en ekstra? Der er en tom plads i den yderste skal, og 17 protoner trækker hårdt i den. En {b:elektron}, der falder på plads dér, giver energi fra sig. Den næste ville skulle bo helt ude på en ny skal. Dér er der næsten intet, der trækker. Så klor stopper også ved 1."@da ;
+      f:sources (
+        [ f:claim "Af alle atomer giver klor mest energi fra sig, når det får en ekstra elektron."@da ; f:title "Elektronaffinitet, Lex" ; f:url <https://lex.dk/elektronaffinitet> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "ion-fill" ;
+      f:text "Man siger tit, at atomer gerne vil have en fuld skal. Men et atom vil ingenting. Det er bare en huskeregel. Er skallen fuld, er den næste elektron meget dyr at tage. Og en ekstra får ingen god plads. Derfor stopper det dér."@da ]
+    [ f:figure "ion-price" ;
+      f:text "Giver natrium så sin elektron væk helt gratis? Nej! Det koster mere at tage den, end klor giver igen. Resten bliver betalt, når plus og minus falder ind mod hinanden. De trækker hårdt og giver meget {b:energi}. Derfor bliver der mest ioner, når der er nogen at være sammen med."@da ;
+      f:sources (
+        [ f:claim "Kloratomet giver energi fra sig, når det optager en elektron, men mindre, end det koster at tage natriums."@da ; f:title "Elektronaffinitet, Lex" ; f:url <https://lex.dk/elektronaffinitet> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "At fjerne en elektron kræver energi."@da ; f:title "Ioniseringsenergi, Lex" ; f:url <https://lex.dk/ioniseringsenergi> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "ion-price" ;
+      f:text "Ilt tager 2 elektroner. Den første giver energi. Men så er atomet minus, og det skubber til den næste. Så nummer to koster energi at få ind! Den bliver også betalt, når plus-ionerne lægger sig tæt omkring. En ion med 2 minus trækker nemlig ekstra hårdt i dem."@da ;
+      f:sources (
+        [ f:claim "At få den anden elektron ind i ilt koster energi, fordi den første skubber den væk."@da ; f:title "Electron affinity, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Electron_affinity> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "ion-rule" ;
+      f:text "Så kan du tit gætte ladningen ud fra den yderste skal. Har et metal 1, 2 eller 3 elektroner dér, ryger de {a:af}. Mangler et atom 1 eller 2, kan de blive {b:fyldt på}. Så går regnskabet let op."@da ]
+    [ f:figure "ion-rule-exceptions" ;
+      f:text "Reglen har undtagelser. Helium har 2 yderst, men skallen er fuld, så det gør ingenting. Brint har kun 1, og det kan både miste den og få én til. Kulstof har 4, og der er lige langt begge veje. Så kulstof deler i stedet. Kvælstof med 5 yderst deler også oftest, men kan tage 3."@da ]
+    [ f:figure "ion-size" ;
+      f:text "Ioner har en anden størrelse end atomer. {a:Natrium} mister hele sin yderste skal, så ionen er meget mindre. {b:Klor} får en elektron mere, og elektronerne skubber til hinanden. Så breder de sig, og ionen er større."@da ;
+      f:sources (
+        [ f:claim "En ion bliver mindre, når den mister en elektron, og større, når den får en."@da ; f:title "Ionic radius, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Ionic_radius> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "ion-calm" ;
+      f:text "Nu kan du løse gåden med bananen. Metallet kalium har en løs {b:elektron}, og vand tager den. Så kommer der brint ud af vandet, og varmen sætter ild til brinten. Det er dén flamme, du ser. I bananen er elektronen givet væk for længe siden. Dér er kalium en rolig ion, som ikke har mere at give."@da ;
+      f:sources (
+        [ f:claim "Kalium giver så meget varme i vand, at brinten bryder i brand."@da ; f:title "Potassium, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Potassium> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I naturen findes kalium kun som plus-ion i forbindelser."@da ; f:title "Kalium, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Kalium> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "ion-calm" ;
+      f:text "Kernen er den samme, og derfor er grundstoffet det samme. Men det er elektronerne, resten af verden mærker. Derfor er et atom og dets ion næsten to forskellige stoffer. Er bananen så ladet? Nej. For hver kaliumion er der et minus et andet sted i den."@da ]
+    [ f:figure "ion-nerve" ;
+      f:text "Du bruger ioner lige nu. Når en nerve sender et signal, åbner der sig små døre i dens væg. Natriumioner strømmer {a:ind}, og lidt efter strømmer kaliumioner {a:ud}. Så løber der en bølge af ladning hen ad nerven. Hver tanke er ioner, der flytter sig."@da ;
+      f:sources (
+        [ f:claim "I et nervesignal strømmer natriumioner ind i cellen, og kaliumioner strømmer ud."@da ; f:title "Action potential, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Action_potential> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En pumpe i cellens væg flytter natrium ud og kalium ind igen."@da ; f:title "Natrium-kalium-pumpe, Lex" ; f:url <https://lex.dk/natrium-kalium-pumpe> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "ion-pump" ;
+      f:text "Hvorfor løber nerven så ikke tør? I væggen sidder der pumper. Hver gang sender de 3 {a:natriumioner} ud og 2 {a:kaliumioner} ind. Derfor er der altid mest natrium udenfor og mest kalium indeni. Det koster energi fra din mad. Danskeren Jens Christian Skou opdagede pumpen og fik Nobelprisen i 1997."@da ;
+      f:sources (
+        [ f:claim "Pumpen sender tre natriumioner ud og to kaliumioner ind, og den bruger energi."@da ; f:title "Natrium-kalium-pumpe, Lex" ; f:url <https://lex.dk/natrium-kalium-pumpe> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Jens Christian Skou fik Nobelprisen i kemi i 1997 for opdagelsen."@da ; f:title "Natrium-kalium-pumpe, Lex" ; f:url <https://lex.dk/natrium-kalium-pumpe> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "ion-iron" ;
+      f:text "Reglen med den yderste skal passer ikke altid. {a:Jern} kan miste 2 eller 3 elektroner. Fe er det korte navn for jern. Hvorfor kan det vælge? Jern har elektroner i to skaller, der er næsten lige lette at tage fra. Hvad der sker, kommer an på, hvem der trækker i dem."@da ;
+      f:sources (
+        [ f:claim "Jern findes både som jern(II)ioner og jern(III)ioner."@da ; f:title "Korrosion, Lex" ; f:url <https://lex.dk/korrosion> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "ion-group" ;
+      f:text "En hel lille gruppe atomer kan også have en ladning sammen. Her sidder ét svovlatom og 4 {b:iltatomer} fast på hinanden. Gruppen hedder sulfat. Den har 2 elektroner for meget, og dem har den fået af andre, fx af et metal. Den flytter sig som én ion."@da ;
+      f:sources (
+        [ f:claim "En ion er et ladet atom eller en ladet gruppe af atomer."@da ; f:title "Ion, Lex" ; f:url <https://lex.dk/ion> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "ion-current" ;
+      f:text "Hvordan ved man, at ioner findes? Man kan ikke se dem, men de kan vandre. Sætter man to stænger med plus og minus i saltvand, svømmer {a:plus-ionerne} mod minus. {b:Minus-ionerne} svømmer mod plus. Derfor leder saltvand strøm. Ordet ion er græsk og betyder noget, der vandrer."@da ;
+      f:sources (
+        [ f:claim "Ordet ion blev indført i 1834 og kommer fra græsk, hvor det betyder vandrende."@da ; f:title "Ion, Lex" ; f:url <https://lex.dk/ion> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Ionerne i en opløsning vandrer mod den modsatte ladning og leder strøm."@da ; f:title "Ion, Lex" ; f:url <https://lex.dk/ion> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "ion-current" ;
+      f:text "I 1884 skrev den unge svensker Svante Arrhenius noget nyt. Når salt kommer i vand, slipper ionerne hinanden og svømmer frit. Også når der ikke er strøm på! Hans universitet var ikke imponeret. Men 19 år senere fik han Nobelprisen for det."@da ;
+      f:sources (
+        [ f:claim "Arrhenius fik Nobelprisen i kemi i 1903."@da ; f:title "Svante Arrhenius, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Svante_Arrhenius> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Hans afhandling fra 1884 vandt ikke straks anerkendelse på universitetet i Uppsala."@da ; f:title "Svante Arrhenius, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Svante_Arrhenius> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "ion-sky" ;
+      f:text "Kan et atom blive en ion helt alene? Ja, hvis noget slår en {b:elektron} af. Det koster meget energi. Højt over dig gør solens stråler det hele dagen. Derfor er der et lag oppe i luften, som er fuldt af ioner og løse elektroner. Det hedder ionosfæren."@da ;
+      f:sources (
+        [ f:claim "I en gas kræver det store mængder energi at lave ioner."@da ; f:title "Ion, Lex" ; f:url <https://lex.dk/ion> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I ionosfæren gør Solens stråler luftens atomer og molekyler til ioner."@da ; f:title "Ionosfæren, Lex" ; f:url <https://lex.dk/ionosf%C3%A6ren> ; f:read "2026-12-25"^^xsd:date ] ) ]
+  ) ;
+  f:tasks (
+    f:ioner-kalium
+    f:ioner-magnesium
+    f:ioner-ilt
+    f:ioner-giver-eller-tager
+    f:ioner-baglaens
+    f:ioner-jern
+    f:ioner-ladning
+    f:ioner-samme-elektroner
+    f:ioner-mindst
+    f:ioner-nerve
+    f:ioner-sum
+  ) .
+
+f:ioner-kalium a f:NumberTask ; f:exercises f:ioner ;
+  f:prompt "En kaliumion har 19 protoner og ladningen plus 1. Hvor mange elektroner har den?"@da ;
+  f:answer 18 ;
+  f:hint "Den har mistet noget minus. Hvor mange elektroner havde den, da den var neutral?"@da ;
+  f:because "Neutral havde den 19. Den har mistet 1, så der er 18. 19 minus 18 er 1. Det er den slags, der er i bananen."@da .
+
+f:ioner-magnesium a f:NumberTask ; f:exercises f:ioner ;
+  f:figure "ion-task-count" ;
+  f:prompt "Hvad er ladningen på ionen her? Den er plus. Skriv kun tallet."@da ;
+  f:answer 2 ;
+  f:hint "Tæl elektronerne, og træk dem fra protonerne."@da ;
+  f:because "12 plus og 10 minus. 12 minus 10 er 2. Det er en magnesiumion."@da .
+
+f:ioner-ilt a f:NumberTask ; f:exercises f:ioner ;
+  f:figure "ion-task-oxygen" ;
+  f:prompt "Hvad er ladningen på ionen her? Husk minustegnet, hvis der er brug for det."@da ;
+  f:answer -2 ;
+  f:hint "Hvad er der flest af, protoner eller elektroner? Hvor mange flere?"@da ;
+  f:because "8 protoner og 10 elektroner. 8 minus 10 er minus 2. Det er en iltion, og den hedder oxid."@da .
+
+f:ioner-giver-eller-tager a f:SortTask ; f:exercises f:ioner ;
+  f:prompt "Tallet er atomets nummer. Fyld skallerne. Hvilke atomer mister elektroner, og hvilke tager nogen, når de bliver ioner?"@da ;
+  f:groups (
+    [ f:label "Mister"@da ; f:cards ( f:ioner-giver-eller-tager-li f:ioner-giver-eller-tager-ca f:ioner-giver-eller-tager-al ) ]
+    [ f:label "Tager"@da ; f:cards ( f:ioner-giver-eller-tager-f f:ioner-giver-eller-tager-s ) ]
+    [ f:label "Ingen af delene"@da ; f:cards ( f:ioner-giver-eller-tager-ne ) ]
+  ) ;
+  f:hint "Er der få elektroner yderst, eller er der få tomme pladser?"@da ;
+  f:because "Lithium har 1 yderst, calcium 2 og aluminium 3. Fluor mangler 1, og svovl mangler 2. Neon har fuld skal."@da .
+
+f:ioner-baglaens a f:NumberTask ; f:exercises f:ioner ;
+  f:prompt "En ion har ladningen minus 1 og 18 elektroner. Hvor mange protoner har den?"@da ;
+  f:answer 17 ;
+  f:hint "Der er 1 mere minus, end der er plus."@da ;
+  f:because "18 er 1 for meget, så der er 17 protoner. Det er klor. Kernen fortæller, hvem det er, også når det er en ion."@da .
+
+f:ioner-jern a f:NumberTask ; f:exercises f:ioner ;
+  f:prompt "Jern har nummer 26. En jernion har ladningen plus 3. Hvor mange elektroner har den?"@da ;
+  f:answer 23 ;
+  f:hint "Ladningen siger, hvor mange elektroner den har mistet."@da ;
+  f:because "26 minus 3 er 23. Det er den slags jernioner, der er i rust."@da ;
+  f:sources (
+    [ f:claim "Når jern ruster, bliver jern(II)ioner til jern(III)ioner."@da ; f:title "Korrosion, Lex" ; f:url <https://lex.dk/korrosion> ; f:read "2026-12-25"^^xsd:date ] ) .
+
+f:ioner-ladning a f:NumberTask ; f:exercises f:ioner ;
+  f:prompt "En ion har 7 protoner og 10 elektroner. Hvad er dens ladning?"@da ;
+  f:answer -3 ;
+  f:hint "Hvor mange flere elektroner er der end protoner? Er ladningen så over eller under nul?"@da ;
+  f:because "7 minus 10 er minus 3. Det er kvælstof, der har fyldt sine 3 tomme pladser."@da .
+
+f:ioner-samme-elektroner a f:SortTask ; f:exercises f:ioner ;
+  f:prompt "Hvor mange elektroner har hver af dem? Læg dem sammen, der har lige mange."@da ;
+  f:groups (
+    [ f:label "10 elektroner"@da ; f:cards ( f:ioner-samme-elektroner-na f:ioner-samme-elektroner-f f:ioner-samme-elektroner-ne ) ]
+    [ f:label "18 elektroner"@da ; f:cards ( f:ioner-samme-elektroner-cl f:ioner-samme-elektroner-k f:ioner-samme-elektroner-ar ) ]
+  ) ;
+  f:hint "Tallet er antallet af protoner. Læg til ved minus, og træk fra ved plus."@da ;
+  f:because "Natrium: 11 minus 1. Fluor: 9 plus 1. Klor: 17 plus 1. Kalium: 19 minus 1. Ionerne har fået samme elektroner som en ædelgas. Men de er ikke blevet til den, for kernerne er forskellige."@da .
+
+f:ioner-mindst a f:OrderTask ; f:exercises f:ioner ;
+  f:prompt "Alle fire har præcis 10 elektroner. Ilt har 8 protoner, fluor 9, natrium 11 og magnesium 12. Læg den mindste ion først."@da ;
+  f:order ( "magnesium"@da "natrium"@da "fluor"@da "ilt"@da ) ;
+  f:hint "Elektronerne er ens. Hvilken kerne trækker hårdest i dem?"@da ;
+  f:because "Magnesium har 12 protoner til at trække 10 elektroner ind. Ilt har kun 8. Derfor er iltionen størst."@da ;
+  f:sources (
+    [ f:claim "Flere protoner trækker elektronerne tættere ind."@da ; f:title "Atomic radius, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Atomic_radius> ; f:read "2026-12-25"^^xsd:date ] ) .
+
+f:ioner-nerve a f:NumberTask ; f:exercises f:ioner ;
+  f:figure "ion-task-door" ;
+  f:prompt "Vi leger, at cellen er neutral fra starten. Så går 5 natriumioner ind og 3 kaliumioner ud. Hver har ladningen plus 1. Hvad er cellens ladning nu? Skriv tallet."@da ;
+  f:answer 2 ;
+  f:hint "Hvor meget plus kom der til, og hvor meget forsvandt?"@da ;
+  f:because "5 ind og 3 ud giver 2 plus mere, end der var. En rigtig nerve er lidt minus indeni, før signalet kommer. Så bliver den plus et kort øjeblik."@da ;
+  f:sources (
+    [ f:claim "En nerve i hvile er minus indeni, og signalet gør den kort plus."@da ; f:title "Action potential, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Action_potential> ; f:read "2026-12-25"^^xsd:date ] ) .
+
+f:ioner-sum a f:NumberTask ; f:exercises f:ioner ;
+  f:prompt "En dråbe har 4 ioner med plus 1 og 1 ion med plus 2. Resten er ioner med minus 1. Dråben er neutral. Hvor mange ioner med minus 1 er der?"@da ;
+  f:answer 6 ;
+  f:hint "Hvor meget plus er der i alt? Der skal være lige så meget minus."@da ;
+  f:because "4 og 2 er 6 plus. Så skal der 6 minus til. En ting, man kan røre ved, har næsten altid lige meget af hver."@da .
+
+f:ioner-giver-eller-tager-li a f:Card ; f:label "lithium"@da ; f:figure "number-card-3" ; f:source <https://lex.dk/lithium> .
+f:ioner-giver-eller-tager-ca a f:Card ; f:label "calcium"@da ; f:figure "ion-card-20" ; f:source <https://lex.dk/calcium> .
+f:ioner-giver-eller-tager-al a f:Card ; f:label "aluminium"@da ; f:figure "ion-card-13" ; f:source <https://lex.dk/aluminium> .
+f:ioner-giver-eller-tager-f a f:Card ; f:label "fluor"@da ; f:figure "number-card-9" ; f:source <https://lex.dk/fluor> .
+f:ioner-giver-eller-tager-s a f:Card ; f:label "svovl"@da ; f:figure "number-card-16" ; f:source <https://lex.dk/svovl> .
+f:ioner-giver-eller-tager-ne a f:Card ; f:label "neon"@da ; f:figure "number-card-10" ; f:source <https://lex.dk/%C3%A6delgasser> .
+f:ioner-samme-elektroner-na a f:Card ; f:label "natrium plus 1"@da ; f:figure "ion-card-na" ; f:source <https://lex.dk/natrium> .
+f:ioner-samme-elektroner-f a f:Card ; f:label "fluor minus 1"@da ; f:figure "ion-card-f" ; f:source <https://lex.dk/fluor> .
+f:ioner-samme-elektroner-ne a f:Card ; f:label "neon neutral"@da ; f:figure "ion-card-ne" ; f:source <https://lex.dk/%C3%A6delgasser> .
+f:ioner-samme-elektroner-cl a f:Card ; f:label "klor minus 1"@da ; f:figure "ion-card-cl" ; f:source <https://lex.dk/klor> .
+f:ioner-samme-elektroner-k a f:Card ; f:label "kalium plus 1"@da ; f:figure "ion-card-k" ; f:source <https://lex.dk/kalium> .
+f:ioner-samme-elektroner-ar a f:Card ; f:label "argon neutral"@da ; f:figure "ion-card-ar" ; f:source <https://lex.dk/argon> .
