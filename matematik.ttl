@@ -64,7 +64,6 @@ f:dele a f:Concept ; f:label "Dele"@da ; f:subject f:Matematik ;
 f:dele-i-bidder a f:Concept ; f:label "Dele i bidder"@da ; f:subject f:Matematik ;
   f:strand f:strand-numbers ; f:stage f:stage-1 ; f:gradeBand 6 ;
   f:requires f:dele ;
-  f:related f:gange-store-tal ;
   f:goal "Jeg kan dele et stort tal ved at dele det i nemme bidder"@da .
 
 f:plus-og-minus a f:Concept ; f:label "Plus og minus sammen"@da ; f:subject f:Matematik ;
@@ -90,7 +89,7 @@ f:regne-store-tal a f:Concept ; f:label "Plus og minus med store tal"@da ; f:sub
 
 f:gange-store-tal a f:Concept ; f:label "Gange og dele store tal"@da ; f:subject f:Matematik ;
   f:strand f:strand-numbers ; f:stage f:stage-1 ; f:gradeBand 6 ;
-  f:requires f:regne-store-tal, f:dele ;
+  f:requires f:regne-store-tal, f:gange-med-ti, f:dele-i-bidder, f:rest ;
   f:goal "Jeg kan gange og dele flercifrede tal"@da .
 
 f:gange-med-ti a f:Concept ; f:label "Gange med 10, 100 og 1000"@da ; f:subject f:Matematik ;
@@ -115,7 +114,7 @@ f:regneraekkefoelge a f:Concept ; f:label "Regnearternes rækkefølge"@da ; f:su
 
 f:broeker a f:Concept ; f:label "Brøker"@da ; f:subject f:Matematik ;
   f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 6 ;
-  f:requires f:dele ;
+  f:requires f:dele, f:minus, f:tallinje ;
   f:goal "Jeg kan vise en brøk som en del af en helhed"@da .
 
 f:ligevaerdige-broeker a f:Concept ; f:label "Forlænge og forkorte"@da ; f:subject f:Matematik ;
@@ -125,7 +124,7 @@ f:ligevaerdige-broeker a f:Concept ; f:label "Forlænge og forkorte"@da ; f:subj
 
 f:plus-broeker a f:Concept ; f:label "Plus og minus med brøker"@da ; f:subject f:Matematik ;
   f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 6 ;
-  f:requires f:ligevaerdige-broeker, f:minus ;
+  f:requires f:ligevaerdige-broeker ;
   f:goal "Jeg kan finde fællesnævner og regne"@da .
 
 f:gange-broeker a f:Concept ; f:label "Gange og dele med brøker"@da ; f:subject f:Matematik ;
@@ -160,13 +159,20 @@ f:forhold a f:Concept ; f:label "Forhold"@da ; f:subject f:Matematik ;
 
 f:procent a f:Concept ; f:label "Procent"@da ; f:subject f:Matematik ;
   f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 6 ;
-  f:requires f:decimaltal ;
+  f:requires f:decimaltal, f:ligevaerdige-broeker, f:gange-med-ti ;
   f:goal "Jeg kan se procent som hundrededele og finde 25 % af noget"@da .
 
 f:broek-decimal-procent a f:Concept ; f:label "Brøk, decimaltal og procent"@da ; f:subject f:Matematik ;
   f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 9 ;
-  f:requires f:procent, f:ligevaerdige-broeker ;
+  f:requires f:procent, f:regne-decimaltal ;
+  f:combines f:procent, f:regne-decimaltal, f:ligevaerdige-broeker ;
   f:goal "Jeg kan skifte frit mellem de tre skrivemåder"@da .
+
+f:nemmeste-form a f:Concept ; f:label "Vælg den nemmeste form"@da ; f:subject f:Matematik ;
+  f:strand f:strand-numbers ; f:stage f:stage-2 ;
+  f:requires f:broek-decimal-procent, f:gange-broeker ;
+  f:combines f:broek-decimal-procent, f:gange-broeker, f:procent, f:regne-decimaltal ;
+  f:goal "Jeg kan vælge den form af et tal, der gør et stykke nemmest at regne"@da .
 
 f:procent-aendring a f:Concept ; f:label "Procentvis ændring"@da ; f:subject f:Matematik ;
   f:strand f:strand-numbers ; f:stage f:stage-2 ; f:gradeBand 9 ;

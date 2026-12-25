@@ -1,0 +1,199 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hvert svar er regnet med eksakte brøker i det script, der skrev filen. De farvede felter er tegnet ud fra tallet.
+# Rækkefølgerne er sorteret efter værdi. LineTask kontrolleres også af testene.
+
+f:modul-decimaltal a f:Module ;
+  f:teaches f:decimaltal ;
+  f:question "Hvorfor er 0,7 større end 0,65, når 65 er større end 7?"@da ;
+  f:steps (
+    [ f:figure "dec-places" ;
+      f:text "I 352 er hver plads 10 gange mindre værd end den til venstre. Hvad kommer der så efter {a:enerne}? Del en ener i 10 lige store stykker. Det er {b:tiendedele}, og de får den næste plads."@da ]
+    [ f:figure "dec-comma" ;
+      f:text "Kommaet viser, hvor enerne står. Til venstre for det er de {a:hele}. Til højre er {b:delene}. 3,7 er {a:3 hele} og {b:7 tiendedele}. Cifrene efter kommaet hedder decimaler."@da ;
+      f:sources (
+        [ f:claim "Cifrene efter kommaet i et decimaltal hedder decimaler. De angiver tiendedele, hundrededele og tusindedele."@da ; f:title "decimaltal" ; f:url <https://lex.dk/decimaltal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dec-seven" ;
+      f:text "{a:0,7} er syv tiendedele. Det er det samme tal som brøken {a:7 over 10}. Nullet foran kommaet siger, at der ikke er nogen hele."@da ]
+    [ f:figure "dec-hundred" ;
+      f:text "Del en tiendedel i 10 igen. Så går der 100 stykker på en hel, og de hedder hundrededele. 0,35 er {a:3 tiendedele} og {b:5 hundrededele}. Du kan også tælle felterne: 35 hundrededele."@da ]
+    [ f:figure "dec-compare" ;
+      f:text "Hvorfor er 0,7 større end 0,65? Se på tiendedelene. {a:0,7} har 7, og {b:0,65} har kun 6. De 5 hundrededele er ikke nok til at indhente det. Der skal 10 hundrededele til en tiendedel."@da ]
+    [ f:figure "dec-digits" ;
+      f:text "Med hele tal er det tal størst, der har flest cifre. Efter kommaet gælder det ikke. Er de hele ens, så sammenlign plads for plads fra kommaet. Den første forskel afgør det: {a:7} er mere end {b:6}."@da ]
+    [ f:figure "dec-chase" ;
+      f:text "Kan mange nitaller indhente det? {a:0,69} mangler 1 hundrededel i at nå 0,7. {a:0,699} mangler 1 tusindedel. Der mangler altid lidt, så længe tallet stopper. Hvad der sker, når nitallerne aldrig stopper, kommer i Brøk, decimaltal og procent."@da ]
+    [ f:figure "dec-zero" ;
+      f:text "Et nul til sidst efter kommaet ændrer ikke tallet. {a:0,7} er 7 tiendedele, og {a:0,70} er 70 hundrededele. De fylder lige meget. Skriv 0,70 og 0,65, så er det let at se, hvem der er størst."@da ]
+    [ f:figure "dec-inner" ;
+      f:text "Et nul lige efter kommaet ændrer alt. {a:0,7} er 7 tiendedele. {b:0,07} er 7 hundrededele, og det er 10 gange mindre. Nullet holder pladsen, ligesom det gør i 305."@da ]
+    [ f:figure "dec-hundred" ;
+      f:text "Mange siger nul komma femogtredive. Det er ikke forkert. Men så lyder 0,35 let som mere end 0,4, for 35 er mere end 4. Siger du nul komma {a:tre} {b:fem}, kan du høre pladserne."@da ]
+    [ f:figure "dec-zoom" ;
+      f:text "Zoom ind på tallinjen. Mellem 0 og 1 ligger tiendedelene. Mellem {a:0,6 og 0,7} ligger der ti nye hop: 0,61, 0,62 og så videre. Mellem dem ligger der ti nye igen. Du kan altid zoome {b:tættere på}."@da ]
+    [ f:figure "dec-between" ;
+      f:text "Hvilket tal kommer lige efter 0,6? Der er ikke noget. Siger du 0,61, ligger 0,601 før. Siger du 0,601, ligger 0,6001 før. Mellem to forskellige tal er der altid et til, for du kan altid gå til midten."@da ]
+    [ f:figure "dec-thousand" ;
+      f:text "En tiendedel af en hundrededel er en tusindedel. 0,481 er 481 tusindedele. En millimeter er 0,001 meter, for der går 1000 millimeter på en meter. Efter tusindedelene fortsætter det, lige så langt du vil."@da ]
+    [ f:figure "dec-thousand" ;
+      f:text "Tæl cifrene efter kommaet, så kender du nævneren. Ét ciffer er tiendedele, to cifre er hundrededele, og tre cifre er tusindedele. Hvorfor? Hver ny plads har delt i 10 én gang mere."@da ]
+    [ f:figure "dec-quarter" ;
+      f:text "Hvad er en halv med komma? Halvdelen af 10 tiendedele er 5 tiendedele, altså {a:0,5}. En fjerdedel er halvdelen af 50 hundrededele, altså {b:0,25}. Tre af dem er 0,75."@da ]
+    [ f:figure "dec-third" ;
+      f:text "Kan alle brøker skrives med komma? Prøv en tredjedel. 10 tiendedele til 3 giver {a:3 til hver} og {b:1 til overs}. Veksl den til 10 hundrededele, og det samme sker igen. Der står 0,333, og du bliver aldrig færdig."@da ]
+    [ f:figure "dec-third" ;
+      f:text "Hvorfor stopper nogle og andre ikke? Det handler om, hvad der går op i 10, 100 og 1000. Det får sit eget emne: Brøk, decimaltal og procent. Tallet er lige rigtigt, også når cifrene aldrig stopper."@da ]
+    [ f:figure "dec-places" ;
+      f:text "Hvorfor netop 10 dele? Fordi de hele tal er samlet i bunker på 10. Så gælder den samme regel på begge sider af kommaet: 10 af det samme bliver til 1 på pladsen til venstre. Det er en aftale. Man kunne have valgt et andet tal."@da ]
+    [ f:figure "dec-places" ;
+      f:text "Der er tiere og tiendedele, og der er hundreder og hundrededele. Hvorfor findes der så ikke enendedele? Fordi {a:enerne} er midten. Del en ener i 1, og du har den samme ener."@da ]
+    [ f:figure "dec-money" ;
+      f:text "I Danmark bruger vi komma. I USA og andre lande bruger man punktum. Dér er det punktum og ikke et komma, der viser, hvor enerne står. {a:Det første tal} er altså ikke et par tusind. Det er tre og en halv, ligesom {b:det andet}."@da ;
+      f:sources (
+        [ f:claim "På dansk bruges komma, og på engelsk bruges punktum foran decimalerne."@da ; f:title "Decimaltal" ; f:url <https://da.wikipedia.org/wiki/Decimaltal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dec-stevin" ;
+      f:text "For 500 år siden skrev de fleste i Europa delene som en brøk. I 1585 skrev Simon Stevin 24,375 på en ny måde. Han satte {a:et nummer} efter hver decimal for at vise pladsen. En italiener havde brugt punktum allerede i 1440. Men det tog lang tid, før det blev almindeligt."@da ;
+      f:sources (
+        [ f:claim "Indtil omkring år 1600 skrev de fleste i Europa decimaltal med en brøk. Simon Stevin satte i 1585 et nummer efter hver decimal. Den tidligste kendte brug af decimalpunktum er fra 1440, i tabeller af Giovanni Bianchini."@da ; f:title "Decimalseparator" ; f:url <https://da.wikipedia.org/wiki/Decimalseparator> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dec-money" ;
+      f:text "Hvorfor blev man ikke enige? I de engelske lande fulgte man John Napier, som brugte {a:punktum}. I Frankrig brugte man allerede punktum ved romertal, så dér valgte man {b:komma}. I 1948 blev man enige om, at begge dele er tilladt."@da ;
+      f:sources (
+        [ f:claim "Napier brugte decimalpunktum, og det bredte sig i de engelsktalende lande. I Frankrig brugte man punktum ved romertal og valgte komma. I 1948 blev det besluttet, at både komma og punktum kan bruges."@da ; f:title "Decimalseparator" ; f:url <https://da.wikipedia.org/wiki/Decimalseparator> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dec-measure" ;
+      f:text "Når man måler, fortæller et nul til sidst alligevel noget. {a:1,8 meter} siger, at man målte i tiendedele. {b:1,80 meter} siger, at man målte helt ned i hundrededele. Tallet er det samme, men det andet er målt mere nøje."@da ]
+  ) ;
+  f:tasks (
+    f:decimaltal-farvede-felter
+    f:decimaltal-saet-07
+    f:decimaltal-tiendedele-og-tusindedele
+    f:decimaltal-mindst-foerst
+    f:decimaltal-saet-034
+    f:decimaltal-hundrededele-i-14
+    f:decimaltal-25-tiendedele
+    f:decimaltal-saet-205
+    f:decimaltal-laes-pilen
+    f:decimaltal-fem-taller
+    f:decimaltal-midt-imellem
+    f:decimaltal-taettest-paa
+    f:decimaltal-saet-tusindedel
+    f:decimaltal-tre-og-en-fjerdedel
+    f:decimaltal-broeker-og-komma
+    f:decimaltal-saet-en-fjerdedel
+    f:decimaltal-to-cifre
+    f:decimaltal-loebetider
+  ) .
+
+f:decimaltal-farvede-felter a f:NumberTask ; f:exercises f:decimaltal ;
+  f:figure "dec-task-grid" ;
+  f:prompt "Hele kvadratet er 1. Hvor meget er farvet? Skriv det med komma."@da ;
+  f:answer 0.43 ;
+  f:hint "Hvor mange hele søjler er farvet? En søjle er en tiendedel."@da ;
+  f:because "4 søjler er 4 tiendedele, og de 3 felter er 3 hundrededele."@da .
+
+f:decimaltal-saet-07 a f:LineTask ; f:exercises f:decimaltal ;
+  f:prompt "Sæt 0,7 på linjen."@da ;
+  f:answer 0.7 ; f:from 0 ; f:to 1 ; f:step 0.1 ; f:marks ( 0 1 ) ;
+  f:hint "Hvor mange hop er der fra 0 til 1? Hvad er ét hop så?"@da ;
+  f:because "Der er 10 hop, så hvert hop er en tiendedel. Du gik 7."@da .
+
+f:decimaltal-tiendedele-og-tusindedele a f:NumberTask ; f:exercises f:decimaltal ;
+  f:prompt "Skriv 6 tiendedele og 2 tusindedele som ét tal med komma."@da ;
+  f:answer 0.602 ;
+  f:hint "Hvad skal der stå på hundrededelenes plads, når der ingen er?"@da ;
+  f:because "Der er ingen hundrededele, så et nul holder pladsen mellem 6 og 2."@da .
+
+f:decimaltal-mindst-foerst a f:OrderTask ; f:exercises f:decimaltal ;
+  f:prompt "Læg det mindste tal først."@da ;
+  f:order ( "0,09"@da "0,65"@da "0,7"@da "0,81"@da ) ;
+  f:hint "Se på tiendedelene først, og ikke på hvor mange cifre der er."@da ;
+  f:because "Tiendedelene er 0, 6, 7 og 8."@da .
+
+f:decimaltal-saet-034 a f:LineTask ; f:exercises f:decimaltal ;
+  f:prompt "Sæt 0,34 på linjen."@da ;
+  f:answer 0.34 ; f:from 0.3 ; f:to 0.4 ; f:step 0.01 ; f:marks ( 0.3 0.4 ) ;
+  f:hint "Linjen er zoomet ind. Hvor stort er ét hop?"@da ;
+  f:because "Der er 10 hop fra 0,3 til 0,4, så hvert hop er en hundrededel."@da .
+
+f:decimaltal-hundrededele-i-14 a f:NumberTask ; f:exercises f:decimaltal ;
+  f:prompt "Hvor mange hundrededele er der i 1,4?"@da ;
+  f:answer 140 ;
+  f:hint "Hvor mange hundrededele er der i en hel? Og i en tiendedel?"@da ;
+  f:because "En hel er 100, og 4 tiendedele er 40."@da .
+
+f:decimaltal-25-tiendedele a f:NumberTask ; f:exercises f:decimaltal ;
+  f:prompt "Skriv 25 tiendedele med komma."@da ;
+  f:answer 2.5 ;
+  f:hint "Hvor mange tiendedele går der på en hel?"@da ;
+  f:because "20 tiendedele er 2 hele, og så er der 5 tilbage."@da .
+
+f:decimaltal-saet-205 a f:LineTask ; f:exercises f:decimaltal ;
+  f:prompt "Sæt 2,05 på linjen."@da ;
+  f:answer 2.05 ; f:from 2 ; f:to 2.2 ; f:step 0.01 ; f:marks ( 2 2.1 2.2 ) ;
+  f:hint "Er 2,05 før eller efter 2,1?"@da ;
+  f:because "2,05 er 5 hundrededele efter 2. Det er halvvejs til 2,1."@da .
+
+f:decimaltal-laes-pilen a f:NumberTask ; f:exercises f:decimaltal ;
+  f:figure "dec-task-arrow" ;
+  f:prompt "Hvilket tal peger pilen på?"@da ;
+  f:answer 2.37 ;
+  f:hint "Der er 10 hop fra 2,3 til 2,4. Hvor stort er ét hop?"@da ;
+  f:because "Hvert hop er en hundrededel, og pilen står 7 hop efter 2,3."@da .
+
+f:decimaltal-fem-taller a f:OrderTask ; f:exercises f:decimaltal ;
+  f:prompt "Læg det mindste tal først."@da ;
+  f:order ( "0,5"@da "0,505"@da "0,55"@da "5,05"@da ) ;
+  f:hint "Skriv nuller til sidst, så alle har tre cifre efter kommaet."@da ;
+  f:because "500, 505 og 550 tusindedele. 5,05 er mere end 5 hele."@da .
+
+f:decimaltal-midt-imellem a f:NumberTask ; f:exercises f:decimaltal ;
+  f:prompt "Hvilket tal ligger midt imellem 0,4 og 0,5?"@da ;
+  f:answer 0.45 ;
+  f:hint "Skriv dem som hundrededele."@da ;
+  f:because "40 og 50 hundrededele har 45 hundrededele i midten."@da .
+
+f:decimaltal-taettest-paa a f:NumberTask ; f:exercises f:decimaltal ;
+  f:prompt "Et tal har tre cifre efter kommaet og er mindre end 0,7. Hvad er det største, det kan være?"@da ;
+  f:answer 0.699 ;
+  f:hint "Skriv 0,7 som tusindedele. Hvad kommer lige før?"@da ;
+  f:because "0,7 er 700 tusindedele, og lige før kommer 699."@da .
+
+f:decimaltal-saet-tusindedel a f:LineTask ; f:exercises f:decimaltal ;
+  f:prompt "Sæt 0,126 på linjen."@da ;
+  f:answer 0.126 ; f:from 0.12 ; f:to 0.13 ; f:step 0.001 ; f:marks ( 0.12 0.13 ) ;
+  f:hint "0,12 og 0,120 er det samme tal."@da ;
+  f:because "Fra 0,120 til 0,126 er der 6 tusindedele."@da .
+
+f:decimaltal-tre-og-en-fjerdedel a f:NumberTask ; f:exercises f:decimaltal ;
+  f:prompt "Skriv 3 hele og en fjerdedel med komma."@da ;
+  f:answer 3.25 ;
+  f:hint "Hvor mange hundrededele er en fjerdedel af 100?"@da ;
+  f:because "En fjerdedel er 25 hundrededele."@da .
+
+f:decimaltal-broeker-og-komma a f:OrderTask ; f:exercises f:decimaltal ;
+  f:prompt "Læg det mindste tal først."@da ;
+  f:order ( "1/5"@da "0,25"@da "0,4"@da "1/2"@da ) ;
+  f:hint "Lav brøkerne om til tiendedele først."@da ;
+  f:because "En femtedel er 2 tiendedele, og en halv er 5 tiendedele."@da .
+
+f:decimaltal-saet-en-fjerdedel a f:LineTask ; f:exercises f:decimaltal ;
+  f:prompt "Sæt en fjerdedel på linjen."@da ;
+  f:answer 0.25 ; f:from 0.2 ; f:to 0.3 ; f:step 0.01 ; f:marks ( 0.2 0.3 ) ;
+  f:hint "Hvor mange hundrededele er en fjerdedel?"@da ;
+  f:because "En fjerdedel er 25 hundrededele. Det er midt imellem 20 og 30."@da .
+
+f:decimaltal-to-cifre a f:NumberTask ; f:exercises f:decimaltal ;
+  f:prompt "Et tal har to cifre efter kommaet. Det er større end 0,7 og mindre end 0,8. De to cifre er 10 tilsammen. Hvad er tallet?"@da ;
+  f:answer 0.73 ;
+  f:hint "Hvad må det første ciffer efter kommaet være?"@da ;
+  f:because "Tallet begynder med 0,7, og 7 plus 3 er 10."@da .
+
+f:decimaltal-loebetider a f:OrderTask ; f:exercises f:decimaltal ;
+  f:prompt "Fire løbere har løbet 100 meter. Tiderne er i sekunder. Læg den hurtigste først."@da ;
+  f:order ( "9,8"@da "9,85"@da "9,9"@da "10,01"@da ) ;
+  f:hint "Den hurtigste bruger mindst tid. Skriv alle tider med to cifre efter kommaet."@da ;
+  f:because "9,80 er mindst, så kommer 9,85 og 9,90. 10,01 er over 10 hele."@da .
