@@ -1,0 +1,191 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et særskilt script tæller atomerne på begge sider af hvert skema.
+# Vandet fra benzin er regnet for oktan, C8H18: 114 gram bliver til 9 gange 18 = 162 gram vand. En liter vejer 0,70 kilo (PyPI-pakken chemicals), så det er 1,0 liter vand pr. liter.
+# Kuldioxid fra kul: 12 gram kulstof bliver til 44 gram.
+# Kilderne til engelsk Wikipedia er læst i Wikimedias egen udgave af artiklerne fra 1. november 2023.
+
+f:modul-forbraending a f:Module ;
+  f:teaches f:forbraending ;
+  f:question "Hvorfor drypper der vand ud af en bils udstødning?"@da ;
+  f:steps (
+    [ f:figure "burn-car" ;
+      f:text "Start en bil på en kold morgen, og kig på røret bagpå. Der drypper vand ud! Tanken er fuld af benzin, og der er ikke vand i benzin. Motoren brænder benzinen med ild. Hvordan kan der komme vand ud af ild?"@da ]
+    [ f:figure "burn-coal" ;
+      f:text "Begynd med noget enkelt: trækul på en grill. Det er næsten kun {a:kulstof}. Når det brænder, går det sammen med ilt fra luften. 1 kulstof og 1 iltmolekyle bliver til 1 kuldioxid. At brænde er at gå sammen med ilt, så det giver varme og tit lys."@da ;
+      f:sources (
+        [ f:claim "Forbrænding er en kemisk proces, hvor et stof går sammen med ilt."@da ; f:title "Forbrænding, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Forbr%C3%A6nding> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "burn-methane" ;
+      f:text "Metan fra et komfur har kulstof og {a:brint}. Kulstoffet går sammen med ilt og bliver kuldioxid. Og brinten går også sammen med {b:ilt}. Hvad er brint og ilt? Vand! Ilden laver vand, så varmt at det er usynlig damp."@da ]
+    [ f:figure "burn-rule" ;
+      f:text "Nu har du reglen. Er der {a:kulstof} i det, du brænder, får du kuldioxid. Er der {a:brint} i, får du vand. Næsten alt, vi brænder, har begge dele: gas, benzin, træ og stearin. Så næsten al ild laver vand."@da ;
+      f:sources (
+        [ f:claim "Når en kulbrinte brænder helt, bliver den mest til kuldioxid og vand."@da ; f:title "Combustion, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Combustion> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "burn-candle" ;
+      f:text "Du kan se det selv. Når et stearinlys brænder under et koldt glas, kommer der dug indeni. Det er brint fra stearinen, der lige har fundet sammen med ilt. På glasset bliver dampen til små dråber."@da ]
+    [ f:figure "burn-petrol" ;
+      f:text "Et af stofferne i benzin har 8 kulstof og 18 {a:brint}. Der er meget brint! Regner man på det, bliver 1 liter benzin til cirka 1 liter vand. Når motoren er varm, flyver det ud som damp. Men et koldt rør gør dampen til dråber. Dér har du vandet, der drypper."@da ;
+      f:sources (
+        [ f:claim "Benzin er en blanding af kulbrinter og ville ved fuldstændig forbrænding blive til vand og kuldioxid."@da ; f:title "Benzin, Lex" ; f:url <https://lex.dk/benzin> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "burn-weight" ;
+      f:text "Hvad vejer mest, benzinen eller det, der kommer ud? Det gør røgen! Hvert {a:kulstof} tager 2 {b:ilt} med fra luften, og de vejer mere end kulstoffet selv. 12 gram kul bliver til 44 gram kuldioxid. Intet kom fra ingenting. Resten var i luften i forvejen."@da ]
+    [ f:figure "burn-energy" ;
+      f:text "Varmen kommer fra bindingerne. I vand og kuldioxid sidder atomerne hårdere fast end i metan og ilt. Når de falder på plads dér, giver de {b:energi} fra sig. Men først skal de gamle bindinger brækkes op, og det koster lidt. Derfor skal der en tændstik til. Bagefter betaler flammen selv for de næste."@da ;
+      f:sources (
+        [ f:claim "Den kemiske energi i brændslet bliver til varme og lys."@da ; f:title "Combustion, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Combustion> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "burn-low-air" ;
+      f:text "Hvad hvis der er for lidt luft? Så er der ikke {b:ilt} nok til alle. Noget af kulstoffet får kun ét iltatom og bliver til kulilte, CO. Noget får slet intet og bliver til sod, som er små stykker kul. Det er gloende sod, der gør et stearinlys gult."@da ;
+      f:sources (
+        [ f:claim "Er der for lidt ilt, bliver noget af kulstoffet til kulilte og sod."@da ; f:title "Combustion, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Combustion> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "burn-blood" ;
+      f:text "Kulilte er farlig, og nu kan du forstå hvorfor. I blodet er der pladser med et jernatom, som ilten rejser på. Kulilte passer på de samme pladser og sidder cirka 250 gange bedre fast. Så bliver der ikke plads til {b:ilten}, og kroppen kan ikke brænde sin mad."@da ;
+      f:sources (
+        [ f:claim "Ilten sidder på et jernatom i hæmoglobin."@da ; f:title "Hæmoglobin, Lex" ; f:url <https://lex.dk/h%C3%A6moglobin> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kulilte binder sig cirka 250 gange lettere til blodets hæmoglobin end ilt."@da ; f:title "Kulilte, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Kulilte> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "burn-grill" ;
+      f:text "Man kan hverken se eller lugte {a:kulilte}. Gløderne i en grill laver meget af den. Ude blæser den væk. I et lukket rum samler den sig. Derfor skal en grill altid stå ude."@da ;
+      f:sources (
+        [ f:claim "Kulilte er farveløs og lugtfri og dannes ved ufuldstændig forbrænding."@da ; f:title "Kulilte, Lex" ; f:url <https://lex.dk/kulilte> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En grill udvikler farlig kulilte, der hober sig op i et lukket rum. Derfor må den kun bruges udendørs."@da ; f:title "Kulgrill, Beredskabsstyrelsen" ; f:url <https://www.brs.dk/da/borger/forebyg-brand/brandsikker-bolig/kulgrill/> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "burn-co" ;
+      f:text "Kulilte er kun halvt brændt. Kulstoffet mangler et {b:ilt}. Så kulilte kan brænde færdig, hvis den får luft. 2 kulilte og 1 iltmolekyle bliver til 2 kuldioxid. Det er det, der sker i de blå flammer over en bunke gløder."@da ]
+    [ f:figure "burn-rocket" ;
+      f:text "Hvis brændstoffet er rent {a:brint}, er der intet kulstof. Så bliver der ingen kuldioxid, kun vand. Nogle raketter flyver på det. Dampen kan du faktisk ikke se. Men i den kolde luft bliver den til små dråber. De ligner en stor hvid sky."@da ;
+      f:sources (
+        [ f:claim "Forbrænding af brint og ilt til vanddamp bruges i raketmotorer."@da ; f:title "Combustion, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Combustion> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "burn-magnesium" ;
+      f:text "Metaller kan også brænde. {a:Magnesium} brænder med et så skarpt hvidt lys, at man før brugte det til blitz. Tilbage er et hvidt pulver: magnesiumoxid, MgO. Det er et fast stof og ikke en gas. Så her vejer asken mere end metallet!"@da ;
+      f:sources (
+        [ f:claim "Magnesium brænder med et skærende hvidt lys."@da ; f:title "Magnesium, Lex" ; f:url <https://lex.dk/magnesium> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "burn-sulfur" ;
+      f:text "Svovl brænder også. Det bliver til {b:svovldioxid}, SO₂, som stikker i næsen. Ser du mønstret? Det, der er brændt, hedder næsten altid noget med oxid. Oxid betyder, at stoffet er gået sammen med ilt."@da ;
+      f:sources (
+        [ f:claim "Svovldioxid bliver til, når svovl brænder."@da ; f:title "Svovl, Lex" ; f:url <https://lex.dk/svovl> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "burn-chlorine" ;
+      f:text "Skal der altid ilt til en flamme? Næsten altid. Men {b:klor} kan gøre det samme. Tænder man {a:brint} i klor, brænder den med varme og lys, helt uden ilt. Der kommer HCl ud og ingen vand. Hvad ilt og klor har til fælles, finder du ud af i Rust og redox."@da ;
+      f:sources (
+        [ f:claim "Brint brænder i klor til HCl med varme og lys."@da ; f:title "Combustion, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Combustion> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "burn-nitrogen" ;
+      f:text "Det meste af luften er kvælstof. Heldigvis brænder det ikke! De to atomer i N₂ holder i hinanden med 3 bindinger på én gang. At skille dem koster mere varme, end man får igen. Så ilden kan ikke holde sig selv i gang. Kun i meget varm ild, som i en motor, bliver lidt af det til gasser, der forurener."@da ;
+      f:sources (
+        [ f:claim "Ved høj varme bliver lidt af luftens kvælstof til nitrogenoxider."@da ; f:title "Combustion, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Combustion> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "burn-ash" ;
+      f:text "Hvorfor kan vand ikke brænde i luft? Fordi det allerede {b:er} brændt! Brinten i vand har fået den ilt, den kan få, og det samme gælder kulstoffet i kuldioxid. De er asken fra en gammel ild. Derfor kan man slukke ild med dem begge. Vand køler, og kuldioxid holder luften væk."@da ;
+      f:sources (
+        [ f:claim "Kuldioxid bruges til at slukke ild."@da ; f:title "Kuldioxid, Lex" ; f:url <https://lex.dk/kuldioxid> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "burn-magnesium-water" ;
+      f:text "Men prøv ikke på brændende {a:magnesium}! Det holder endnu hårdere på ilt, end brint og kulstof gør. Så det river ilten ud af vandet og ud af kuldioxiden. Ud kommer brint, som også brænder, eller sort kul. Ilden bliver kun større."@da ;
+      f:sources (
+        [ f:claim "Magnesium reagerer med vand til brint, og vand kan ikke slukke en magnesiumbrand."@da ; f:title "Magnesium, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Magnesium> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Magnesium og kuldioxid bliver til magnesiumoxid og kulstof."@da ; f:title "Magnesium, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Magnesium> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "burn-body" ;
+      f:text "Du brænder også. Sukker fra maden går sammen med {b:ilt} i dine celler. Skemaet er det samme, som hvis sukkeret brændte på et bål. Men i kroppen sker det i mange små skridt uden flamme. Pust på et spejl, og se vandet! Det meste har du drukket, men lidt af det er helt nyt."@da ;
+      f:sources (
+        [ f:claim "Kroppen forbrænder kulhydrater, fedt og protein til blandt andet kuldioxid, som pustes ud."@da ; f:title "Kuldioxid, Lex" ; f:url <https://lex.dk/kuldioxid> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "burn-mixed" ;
+      f:text "En klump kul brænder kun yderst, hvor {b:ilten} kan nå den. Er en gas blandet med luft i forvejen, er ilten overalt. Så brænder det hele på én gang. Gassen udvider sig så hurtigt, at det giver et brag. I en motor sker det mange gange i sekundet, og hvert lille brag skubber bilen frem."@da ;
+      f:sources (
+        [ f:claim "I en motor bliver en blanding af benzindamp og luft antændt af en gnist."@da ; f:title "Benzin, Lex" ; f:url <https://lex.dk/benzin> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "burn-flogiston" ;
+      f:text "I 1700-tallet troede man, at ild var et stof, der slap ud af ting, når de brændte. Det kaldte man flogiston. Men metaller bliver {a:tungere} af at brænde. Skulle flogiston så veje mindre end ingenting? I 1783 viste Lavoisier, at tingene i stedet tager ilt til sig."@da ;
+      f:sources (
+        [ f:claim "Georg Ernst Stahl udbredte teorien om flogiston fra 1723."@da ; f:title "Flogiston, Lex" ; f:url <https://lex.dk/flogiston> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Lavoisier tilbageviste den i 1783 og forklarede forbrænding med ilt."@da ; f:title "Flogiston, Lex" ; f:url <https://lex.dk/flogiston> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "burn-car" ;
+      f:text "Så ild kan godt lave vand. Benzin har {a:brint} i sig, og luften har ilt. Når de mødes i motoren, bliver de til vand. Det kom altså ikke fra tanken og ikke fra regnen. Det blev lavet inde i bilen, lige før det dryppede."@da ]
+  ) ;
+  f:tasks (
+    f:forbraending-metan
+    f:forbraending-heptan
+    f:forbraending-pentan
+    f:forbraending-calcium
+    f:forbraending-braendt
+    f:forbraending-lidt-luft
+    f:forbraending-ukendt
+    f:forbraending-sprit
+    f:forbraending-lys
+    f:forbraending-magnesium-vaegt
+    f:forbraending-blaa
+  ) .
+
+f:forbraending-metan a f:NumberTask ; f:exercises f:forbraending ;
+  f:prompt "3 metan brænder helt. Hvor mange iltmolekyler bruger de? Husk skemaet CH₄ og 2 O₂."@da ;
+  f:answer 6 ;
+  f:hint "Hvor mange iltmolekyler bruger ét metan?"@da ;
+  f:because "Hvert metan bruger 2 iltmolekyler. 3 gange 2 er 6."@da .
+
+f:forbraending-heptan a f:NumberTask ; f:exercises f:forbraending ;
+  f:prompt "C₇H₁₆ er et af stofferne i benzin. Ét molekyle brænder helt. Hvor mange vandmolekyler bliver der?"@da ;
+  f:answer 8 ;
+  f:hint "Hvor mange brint er der i hvert vand?"@da ;
+  f:because "Der er 16 brint, og hvert vand tager 2. 16 brint er 8 par."@da .
+
+f:forbraending-pentan a f:NumberTask ; f:exercises f:forbraending ;
+  f:prompt "C₅H₁₂ brænder helt til 5 CO₂ og 6 H₂O. Hvor mange iltmolekyler skal der til?"@da ;
+  f:answer 8 ;
+  f:hint "Tæl iltatomerne i det, der kommer ud. De kom som par."@da ;
+  f:because "5 CO₂ har 10 ilt, og 6 H₂O har 6. Det er 16 atomer, altså 8 molekyler."@da .
+
+f:forbraending-calcium a f:BuildWordTask ; f:exercises f:forbraending ;
+  f:prompt "Metallet calcium brænder. 2 calciumatomer og 1 iltmolekyle bliver til 2 ens stykker aske. Byg formlen for ét stykke. Metallet kommer først."@da ;
+  f:word "CaO" ; f:parts ( "Ca" "O" ) ; f:distractors ( "Ca₂" "O₂" ) ;
+  f:hint "Hvor mange iltatomer er der til hvert calcium?"@da ;
+  f:because "2 calcium og 2 ilt delt i to giver 1 af hver. Asken hedder calciumoxid."@da ;
+  f:sources (
+    [ f:claim "Calcium brænder til calciumoxid, CaO."@da ; f:title "Calcium, Lex" ; f:url <https://lex.dk/calcium> ; f:read "2026-12-25"^^xsd:date ] ) .
+
+f:forbraending-braendt a f:SortTask ; f:exercises f:forbraending ;
+  f:prompt "Hvilke stoffer kan brænde i luft, og hvilke er helt brændt i forvejen?"@da ;
+  f:groups (
+    [ f:label "Kan brænde"@da ; f:cards ( f:forbraending-braendt-c f:forbraending-braendt-h2 f:forbraending-braendt-co f:forbraending-braendt-ch4 ) ]
+    [ f:label "Er helt brændt"@da ; f:cards ( f:forbraending-braendt-h2o f:forbraending-braendt-co2 f:forbraending-braendt-mgo ) ]
+  ) ;
+  f:hint "Kan stoffet tage mere ilt til sig?"@da ;
+  f:because "Kul, brint og metan har ingen ilt endnu. Kulilte har kun fået halvdelen. De sidste tre har fået alt det, de kan."@da .
+
+f:forbraending-lidt-luft a f:NumberTask ; f:exercises f:forbraending ;
+  f:figure "burn-task-low-air" ;
+  f:prompt "Metan brænder med for lidt luft og bliver til kulilte. Hvor mange iltmolekyler skal der til her?"@da ;
+  f:answer 3 ;
+  f:hint "Tæl ilt i 2 CO og i 4 H₂O."@da ;
+  f:because "2 og 4 er 6 iltatomer, altså 3 molekyler. Med luft nok ville det have været 4. Der mangler 1, og det er derfor, der kom kulilte."@da .
+
+f:forbraending-ukendt a f:NumberTask ; f:exercises f:forbraending ;
+  f:prompt "Et stof har kun kulstof og brint. Ét molekyle brænder og bliver til 2 CO₂ og 2 H₂O. Hvor mange brintatomer var der i molekylet?"@da ;
+  f:answer 4 ;
+  f:hint "Alt brint i vandet kom fra molekylet. Hvor meget er det?"@da ;
+  f:because "2 vand har 4 brint. Der er også 2 kulstof, så stoffet er C₂H₄."@da .
+
+f:forbraending-sprit a f:NumberTask ; f:exercises f:forbraending ;
+  f:figure "burn-task-spirit" ;
+  f:prompt "Sprit har selv et iltatom i molekylet. Hvor mange iltmolekyler skal der til fra luften?"@da ;
+  f:answer 3 ;
+  f:hint "Hvor mange iltatomer er der efter? Ét af dem havde spritten med hjemmefra."@da ;
+  f:because "Efter er der 4 og 3, altså 7. Spritten har selv 1, så luften skal give 6. Det er 3 molekyler."@da .
+
+f:forbraending-lys a f:OrderTask ; f:exercises f:forbraending ;
+  f:prompt "Følg brinten i et stearinlys. Læg det i rækkefølge."@da ;
+  f:order ( "stearinen smelter"@da "vægen suger den op"@da "den bliver til gas i varmen"@da "brinten går sammen med ilt"@da "dampen bliver til dug på et koldt glas"@da ) ;
+  f:hint "Kan fast stearin brænde, eller skal den laves om først?"@da ;
+  f:because "Stearinen skal smelte og blive til gas, før den brænder. Vandet kommer til sidst som damp."@da .
+
+f:forbraending-magnesium-vaegt a f:NumberTask ; f:exercises f:forbraending ;
+  f:prompt "48 gram magnesium brænder og bliver til 80 gram hvidt pulver. Hvor mange gram kom fra luften?"@da ;
+  f:answer 32 ;
+  f:hint "Der bliver ikke vægt af ingenting. Hvad må resten være?"@da ;
+  f:because "80 minus 48 er 32. Det er ilt. Var pulveret blevet lettere end metallet, havde flogiston passet bedre."@da .
+
+f:forbraending-blaa a f:NumberTask ; f:exercises f:forbraending ;
+  f:prompt "En gas bliver til 6 kuldioxid og 0 vand, når 6 molekyler brænder. Den er selv giftig. Hvor mange iltmolekyler brugte de 6?"@da ;
+  f:answer 3 ;
+  f:hint "Uden brint og med ét kulstof i hver. Hvilken gas er halvt brændt?"@da ;
+  f:because "Det er kulilte, og hvert molekyle mangler ét iltatom. 6 atomer er 3 molekyler."@da .
+
+f:forbraending-braendt-c a f:Card ; f:label "kul"@da ; f:figure "burn-card-c" ; f:source <https://lex.dk/carbon> .
+f:forbraending-braendt-h2 a f:Card ; f:label "brint"@da ; f:figure "burn-card-h2" ; f:source <https://lex.dk/brint> .
+f:forbraending-braendt-co a f:Card ; f:label "kulilte"@da ; f:figure "burn-card-co" ; f:source <https://lex.dk/kulilte> .
+f:forbraending-braendt-ch4 a f:Card ; f:label "metan"@da ; f:figure "burn-card-ch4" ; f:source <https://lex.dk/metan> .
+f:forbraending-braendt-h2o a f:Card ; f:label "vand"@da ; f:figure "burn-card-h2o" ; f:source <https://lex.dk/vand> .
+f:forbraending-braendt-co2 a f:Card ; f:label "kuldioxid"@da ; f:figure "burn-card-co2" ; f:source <https://lex.dk/kuldioxid> .
+f:forbraending-braendt-mgo a f:Card ; f:label "oxid af magnesium"@da ; f:figure "burn-card-mgo" ; f:source <https://lex.dk/magnesium> .
