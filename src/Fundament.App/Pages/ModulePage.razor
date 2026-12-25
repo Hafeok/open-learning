@@ -15,6 +15,10 @@
                 {
                     <ActionButton Icon="try" Name="Til opgaven" OnClick="() => showTasks = true" />
                 }
+                @if (module.AllSources.Count > 0 || module.Cards.Any(c => c.Source is not null))
+                {
+                    <ActionButton Icon="source" Name="Hvor ved vi det fra?" Href="@($"modul/{Id}/kilder")" />
+                }
             </div>
             <div class="f-row">
                 @if (showTasks && hasBothForms)

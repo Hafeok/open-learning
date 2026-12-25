@@ -66,7 +66,7 @@ Spørg om det, et barn ville spørge om, ikke om ordenes historie eller tegninge
 - Regn efter med et script, når svaret er et tal. Tæl i svg-filen, når svaret ses på en figur.
 - Prøv at finde et andet svar, der også er rigtigt.
 - Læs vinket, som om du lige har svaret forkert. Læs `because`, som om du gættede rigtigt.
-- Slå fakta op, og åbn kilderne. Kan en side ikke åbnes, så skriv det. Et søgeresultat er ikke det samme som at have læst kilden.
+- Hver påstand, der ikke kan regnes ud eller ses på en figur, skal have en kilde i `sources` ved sit trin eller sin opgave, eller på sit kort (Q1 til Q9). Tag påstandene én ad gangen, også dem i `because`, `hint` og `prompt`. Åbn kilden, og find den sætning, der støtter påstanden. Skriv i tabellen *Kilder*, om den er støttet, modsagt, ikke nævnt eller ikke åbnet. Et søgeuddrag tæller som ikke åbnet. Modsagt er en fejl. Ikke nævnt eller ingen kilde er en mangel. Er to kilder uenige, så skal teksten sige det eller bruge et andet eksempel.
 
 ## 5. Vær læreren
 
@@ -115,6 +115,9 @@ Brug denne form. Udelad et afsnit, der er tomt, undtagen det sidste.
 (Kæden skrives som spørgsmål efter spørgsmål. *Ender i* er trinnet, modulet i fundamentet eller *ingenting*.
 Tag alle ubesvarede med og de vigtigste besvarede. Hvert ubesvaret står også under Mangler.)
 
+## Kilder
+| Påstand | Hvor | Kilde | Støttet, modsagt, ikke nævnt eller ikke åbnet |
+
 ## Mangler
 | # | Hvor | Hvad eleven ville spørge om | Forslag | Regel | Sikkerhed |
 
@@ -130,7 +133,7 @@ Kilder, du ikke kunne åbne, figurer, du ikke så, og det, du kun skønner.
 - **Fejl** er noget, der er forkert, tvetydigt eller bryder en regel. **Mangler** er noget, emnet skal svare på (D1 til D6, M9). **Nyt** er alt, der gør et godt modul bedre.
 - **Hvor** er et id, eller *trin 4*. **Regel** er nummeret i specifikationen, eller *fag*, når det er din egen vurdering.
 - **Sikkerhed** er *efterprøvet* (regnet, talt eller kørt), *kilde* (læst, med adresse) eller *skøn*.
-- Tekst til eleven følger T1 til T10: korte sætninger, *du*, og den kan læses højt.
+- Tekst til eleven følger T1 til T11: korte sætninger, *du*, og den kan læses højt.
 - Et udkast bruger kun felter, former og emner, der findes. Kræver det noget nyt, så sig det.
 - Prøv udkast til opgaver og skabeloner, før du viser dem: læg dem ind i en kopi af repoet under `/tmp`, og kør `dotnet test --filter "FullyQualifiedName~.Content"` dér. Kan det ikke lade sig gøre, så skriv det.
 - Et faktum i et udkast har en kilde, du har læst. Har du kun set det i et søgeresultat eller husker det selv, så skriv *mangler kilde* lige ved udkastet, ikke kun til sidst.
