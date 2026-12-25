@@ -9,10 +9,10 @@ namespace Fundament.Domain.Content;
 public abstract record LearningTask(string Id, string ConceptId, string Prompt, string Hint, string Because)
 {
     /// <summary>What the child is told after a correct answer.</summary>
-    public string WhenCorrect => $"Ja. {Because}";
+    public virtual string WhenCorrect => $"Ja. {Because}";
 
     /// <summary>What the child is told after a wrong answer.</summary>
-    public string WhenWrong => $"Ikke endnu. {Hint}";
+    public virtual string WhenWrong => $"Ikke endnu. {Hint}";
 
     /// <summary>A drawing beside the task.</summary>
     public string? Figure { get; init; }
@@ -57,6 +57,22 @@ public enum AnswerForm
 {
     Number,
     Figure,
+}
+
+/// <summary>
+/// Something to make, say or do away from the screen. Nothing in it is right or wrong, so the child says when it is
+/// finished. The hint is there from the start, for the one who cannot begin.
+/// </summary>
+public sealed record TryTask(string Id, string ConceptId, string Prompt, string Hint, string Because)
+    : LearningTask(Id, ConceptId, Prompt, Hint, Because)
+{
+    /// <summary>What the child is told when it is finished: what to look for in what the child made.</summary>
+    public override string WhenCorrect => Because;
+
+    public override string WhenWrong => Hint;
+
+    /// <summary>No attempt is wrong.</summary>
+    public override bool IsCorrect(string answer) => true;
 }
 
 /// <summary>A task about a compound word. The answer is its parts joined with <see cref="Separator"/>.</summary>
@@ -357,4 +373,178 @@ public sealed record FillSentencesTask(
     /// <summary>The words of an answer, or null when it is not an answer to this task.</summary>
     public IReadOnlyList<string>? Read(string? answer) =>
         FindTiles(answer, Tiles, Sentences.Count, (index, word) => Sentences[index].With(word), " ");
+}
+
+/// <summary>A text to point in. Several tasks can ask about the same one.</summary>
+/// <param name="ReadAlone">Reading is what the task is about, so the lines are never read aloud.</param>
+public sealed record Passage(IReadOnlyList<string> Lines, bool ReadAlone = false);
+
+/// <summary>
+/// Point at the lines in a text that show the answer. What a text means cannot be worked out by a machine, but which
+/// line says it can be judged.
+/// </summary>
+/// <param name="Evidence">The lines to point at, word for word as they stand in the passage.</param>
+public sealed record EvidenceTask(
+    string Id, string ConceptId, string Prompt, string Hint, string Because, Passage Passage, IReadOnlyList<string> Evidence)
+    : LearningTask(Id, ConceptId, Prompt, Hint, Because)
+{
+    /// <summary>With fewer lines the child could guess, and with more the text is too long for the screen.</summary>
+    public const int MinLines = 6;
+    public const int MaxLines = 12;
+    public const int MaxEvidence = 3;
+
+    /// <summary>Whether no two lines are the same, and the evidence stands in the text.</summary>
+    public bool IsPossible =>
+        Passage.Lines.Count is >= MinLines and <= MaxLines && Passage.Lines.Distinct().Count() == Passage.Lines.Count
+        && Evidence.Count is >= 1 and <= MaxEvidence && Evidence.Distinct().Count() == Evidence.Count
+        && Evidence.All(Passage.Lines.Contains);
+
+    public override bool IsCorrect(string answer) => answer == Format(Evidence);
+
+    public override bool CanShow(string answer) => Read(answer) is not null;
+
+    /// <summary>The lines as the log keeps them: in the order of the text, whatever order they were pointed at.</summary>
+    public string Format(IEnumerable<string> lines) =>
+        string.Join(Separator, Passage.Lines.Where(lines.ToHashSet().Contains));
+
+    /// <summary>The lines of an answer, or null when it is not an answer to this task.</summary>
+    public IReadOnlyList<string>? Read(string? answer) =>
+        FindTiles(answer, Passage.Lines, Evidence.Count, (_, line) => line, Separator) is { } lines && Format(lines) == answer
+            ? lines
+            : null;
+
+    private const string Separator = " / ";
+}
+
+/// <summary>
+/// A sentence or a short text where the child chooses words by tapping them. The answer is the text with the choices
+/// written into it, so the log can be read as it is.
+/// </summary>
+public abstract record SentenceTask(string Id, string ConceptId, string Prompt, string Hint, string Because, string Text)
+    : LearningTask(Id, ConceptId, Prompt, Hint, Because)
+{
+    /// <summary>With fewer words the child could guess.</summary>
+    public const int MinWords = 5;
+
+    /// <summary>The words between the spaces, as the content writes them.</summary>
+    protected IReadOnlyList<string> Written { get; } = Text.Split(' ');
+
+    public int Count => Written.Count;
+
+    /// <summary>The text as it is said.</summary>
+    public abstract string Whole { get; }
+
+    /// <summary>The words that must be chosen.</summary>
+    public abstract IReadOnlySet<int> Chosen { get; }
+
+    /// <summary>The words that may be chosen or left alone.</summary>
+    protected virtual IReadOnlySet<int> Optional { get; } = new HashSet<int>();
+
+    /// <summary>Whether a facit can be laid out, and there is something to choose and something to leave.</summary>
+    public bool IsPossible =>
+        Count >= MinWords && Chosen.Count > 0 && Chosen.Count < Count && Chosen.Concat(Optional).All(CanChoose)
+        && Read(Format(Chosen)) is not null;
+
+    public virtual bool CanChoose(int word) => true;
+
+    /// <summary>A word as it stands on the screen when the given words are chosen.</summary>
+    public abstract string Show(int word, IReadOnlySet<int> chosen);
+
+    public string Format(IReadOnlySet<int> chosen) =>
+        string.Join(' ', Enumerable.Range(0, Count).Select(i => Log(i, chosen)));
+
+    /// <summary>The words chosen in an answer, or null when it is not an answer to this task.</summary>
+    public IReadOnlySet<int>? Read(string? answer)
+    {
+        if (answer?.Split(' ') is not { } words || words.Length != Count)
+        {
+            return null;
+        }
+
+        HashSet<int> chosen = [.. Enumerable.Range(0, Count).Where(i => CanChoose(i) && IsChosen(words[i]))];
+        return Format(chosen) == answer ? chosen : null;
+    }
+
+    public override bool IsCorrect(string answer) =>
+        Read(answer) is { } chosen && Chosen.IsSubsetOf(chosen) && chosen.Except(Chosen).All(Optional.Contains);
+
+    public override bool CanShow(string answer) => Read(answer) is not null;
+
+    /// <summary>A word as the log keeps it.</summary>
+    protected virtual string Log(int word, IReadOnlySet<int> chosen) => Show(word, chosen);
+
+    protected abstract bool IsChosen(string logged);
+}
+
+/// <summary>
+/// Tap the words that are asked for, such as every noun. The text has them in brackets: "[Katten] sover på en [stol]."
+/// </summary>
+public sealed record MarkWordsTask(string Id, string ConceptId, string Prompt, string Hint, string Because, string Text)
+    : SentenceTask(Id, ConceptId, Prompt, Hint, Because, Text)
+{
+    public override string Whole { get; } = Bare(Text);
+
+    public override IReadOnlySet<int> Chosen { get; } =
+        Text.Split(' ').Index().Where(w => w.Item.Contains('[')).Select(w => w.Index).ToHashSet();
+
+    public override string Show(int word, IReadOnlySet<int> chosen) => Bare(Written[word]);
+
+    protected override string Log(int word, IReadOnlySet<int> chosen)
+    {
+        string bare = Bare(Written[word]);
+        if (!chosen.Contains(word))
+        {
+            return bare;
+        }
+
+        int start = bare.TakeWhile(c => !char.IsLetterOrDigit(c)).Count();
+        int end = bare.Length - bare.Reverse().TakeWhile(c => !char.IsLetterOrDigit(c)).Count();
+        return $"{bare[..start]}[{bare[start..end]}]{bare[end..]}";
+    }
+
+    public override bool CanChoose(int word) => Written[word].Any(char.IsLetterOrDigit);
+
+    protected override bool IsChosen(string logged) => logged.Contains('[');
+
+    private static string Bare(string text) => text.Replace("[", "").Replace("]", "");
+}
+
+/// <summary>
+/// Put a mark where it is missing. The text is written as it should be, and the child sees it without the mark. After a
+/// full stop the next word gets its capital letter by itself. A mark in brackets, "(,)", may be there or not.
+/// </summary>
+public sealed record PunctuateTask(
+    string Id, string ConceptId, string Prompt, string Hint, string Because, string Text, string Mark)
+    : SentenceTask(Id, ConceptId, Prompt, Hint, Because, Text)
+{
+    public const string FullStop = ".";
+
+    public override string Whole { get; } = Text.Replace($"({Mark})", "");
+
+    public override IReadOnlySet<int> Chosen { get; } =
+        Text.Split(' ').Index().Where(w => w.Item.EndsWith(Mark, StringComparison.Ordinal)).Select(w => w.Index).ToHashSet();
+
+    protected override IReadOnlySet<int> Optional { get; } =
+        Text.Split(' ').Index().Where(w => w.Item.EndsWith($"({Mark})", StringComparison.Ordinal)).Select(w => w.Index).ToHashSet();
+
+    /// <summary>A word that already carries another mark ends there.</summary>
+    public override bool CanChoose(int word) => char.IsLetterOrDigit(Bare(word)[^1]);
+
+    public override string Show(int word, IReadOnlySet<int> chosen)
+    {
+        string bare = Bare(word);
+        if (Mark == FullStop && word > 0 && (Chosen.Contains(word - 1) || chosen.Contains(word - 1)))
+        {
+            char first = chosen.Contains(word - 1) ? char.ToUpperInvariant(bare[0]) : char.ToLowerInvariant(bare[0]);
+            bare = first + bare[1..];
+        }
+
+        return chosen.Contains(word) ? bare + Mark : bare;
+    }
+
+    protected override bool IsChosen(string logged) => logged.EndsWith(Mark, StringComparison.Ordinal);
+
+    private string Bare(int word) => Written[word].EndsWith($"({Mark})", StringComparison.Ordinal)
+        ? Written[word][..^(Mark.Length + 2)]
+        : Chosen.Contains(word) ? Written[word][..^Mark.Length] : Written[word];
 }

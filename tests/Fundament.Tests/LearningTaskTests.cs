@@ -98,6 +98,53 @@ public class LearningTaskTests
         Assert.Equal(("Det", "en ko."), (task.Sentences[0].Before, task.Sentences[0].After));
     }
 
+    private static EvidenceTask Evidence(params string[] lines) =>
+        new("t", "regne-det-ud", "", "", "", new Passage(["A.", "B.", "C.", "D.", "E.", "F."]), lines);
+
+    [Fact]
+    public void Lines_are_judged_by_which_they_are_and_not_by_the_order_they_were_pointed_at()
+    {
+        EvidenceTask task = Evidence("B.", "E.");
+        Assert.True(task.IsCorrect(task.Format(["E.", "B."])));
+        Assert.False(task.IsCorrect(task.Format(["B.", "C."])));
+        Assert.False(task.IsCorrect("B."));
+        Assert.Equal(["B.", "C."], task.Read(task.Format(["C.", "B."])));
+    }
+
+    [Theory]
+    [InlineData("", true)]
+    [InlineData("; f:readAlone true", false)]
+    public void A_text_the_child_must_read_alone_is_not_among_the_spoken_texts(string field, bool spoken)
+    {
+        ContentPackage package = ContentPackage.Read([$"""
+            @prefix f: <https://example.org/fundament#> .
+            f:modul-a a f:Module ; f:teaches f:a ; f:question "Q?" ; f:steps ( [ f:text "S." ] ) ; f:tasks ( f:o ) .
+            f:t a f:Passage ; f:lines ( "A." "B." ) {field} .
+            f:o a f:EvidenceTask ; f:exercises f:a ; f:prompt "P" ; f:hint "H" ; f:because "F" ; f:passage f:t ; f:evidence ( "B." ) .
+            """]);
+        Assert.Equal(spoken, package.ModuleTexts.Contains("A."));
+        Assert.True(package.ModuleFor("a")!.Tasks.Single().IsCorrect("B."));
+    }
+
+    [Theory]
+    [InlineData("B.")] // Too few
+    [InlineData("B. / X.")] // A line that is gone
+    [InlineData("E. / B.")]
+    [InlineData("")]
+    public void Lines_from_a_text_that_has_changed_are_not_shown(string answer) =>
+        Assert.False(Evidence("B.", "E.").CanShow(answer));
+
+    [Fact]
+    public void Evidence_must_stand_in_a_text_of_different_lines()
+    {
+        Assert.True(Evidence("B.").IsPossible);
+        Assert.False(Evidence("X.").IsPossible);
+        Assert.False(Evidence().IsPossible);
+        Assert.False(Evidence("A.", "B.", "C.", "D.").IsPossible);
+        Assert.False((Evidence("B.") with { Passage = new Passage(["A.", "B.", "B.", "D.", "E.", "F."]) }).IsPossible);
+        Assert.False((Evidence("B.") with { Passage = new Passage(["A.", "B."]) }).IsPossible);
+    }
+
     [Theory]
     [InlineData(MirrorSide.Right, "..#/###")]
     [InlineData(MirrorSide.Left, "..#/###")]
@@ -140,6 +187,8 @@ public class LearningTaskTests
                 SortTask t => t.Format(c => t.Groups.Index().First(g => g.Item.Cards.Contains(c)).Index),
                 MatchWordsTask t => t.Format(t.Pictures.Select(p => p.Word)),
                 FillSentencesTask t => t.Format(t.Sentences.Select(s => s.Word)),
+                EvidenceTask t => t.Format(t.Evidence),
+                SentenceTask t => t.Format(t.Chosen),
                 _ => throw new InvalidOperationException($"No answer for {task.GetType().Name}"),
             };
             Assert.True(task.CanShow(answer), $"{task.Id}: {answer}");
@@ -157,6 +206,46 @@ public class LearningTaskTests
         Assert.Equal([1, 1, 1], sort.Read(sort.Format(_ => 1)));
         Assert.Equal(["hus", "sol"], match.Read(match.Format(["hus", "sol"])));
         Assert.Equal(["er", "en"], fill.Read(fill.Format(["er", "en"])));
+    }
+
+    [Theory]
+    [InlineData("[Katten] sover på en [stol].", true)]
+    [InlineData("[Katten] sover på en stol.", false)]
+    [InlineData("[Katten] [sover] på en [stol].", false)]
+    [InlineData("[Musen] sover på en [stol].", false)]
+    [InlineData("", false)]
+    public void The_right_words_must_be_marked_and_no_others(string answer, bool correct)
+    {
+        MarkWordsTask task = new("t", "navneord", "", "", "", "[Katten] sover på en [stol].");
+        Assert.Equal(correct, task.IsCorrect(answer));
+        Assert.Equal("Katten sover på en stol.", task.Whole);
+        Assert.Equal("stol.", task.Show(4, task.Chosen));
+    }
+
+    [Theory]
+    [InlineData("Det regner. Bilen er våd.", true)]
+    [InlineData("Det regner bilen er våd.", false)]
+    [InlineData("Det. Regner bilen er våd.", false)]
+    [InlineData("Det regner. bilen er våd.", false)] // The capital letter follows the full stop
+    public void A_full_stop_goes_where_a_sentence_ends(string answer, bool correct)
+    {
+        PunctuateTask task = new("t", "punktum", "", "", "", "Det regner. Bilen er våd.", ".");
+        Assert.Equal(correct, task.IsCorrect(answer));
+        Assert.Equal("Det regner bilen er våd", task.Format(new HashSet<int>()));
+        Assert.Equal([0, 4], task.Read("Det. Regner bilen er våd."));
+    }
+
+    [Theory]
+    [InlineData("Jeg tror, at det regner, og bilen er våd.", true)]
+    [InlineData("Jeg tror at det regner, og bilen er våd.", true)]
+    [InlineData("Jeg tror, at det regner og bilen er våd.", false)]
+    [InlineData("Jeg tror at, det regner, og bilen er våd.", false)]
+    public void A_comma_can_be_up_to_the_writer(string answer, bool correct)
+    {
+        PunctuateTask task = new("t", "komma", "", "", "", "Jeg tror(,) at det regner, og bilen er våd.", ",");
+        Assert.Equal(correct, task.IsCorrect(answer));
+        Assert.Equal("Jeg tror at det regner, og bilen er våd.", task.Whole);
+        Assert.False(task.CanChoose(8));
     }
 
     [Theory]
