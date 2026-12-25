@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Fundament.Domain.Content;
 using Fundament.Domain.Curriculum;
 using Fundament.Domain.Elements;
@@ -33,6 +34,7 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
     private readonly Dictionary<string, int?> ages = [];
     private readonly Dictionary<string, ConceptGraph> graphs = [];
     private readonly Dictionary<(string Profile, string Concept), string> currentTasks = [];
+    private readonly Dictionary<string, string> figures = [];
     private LoadedContent? content;
     private LoadedContent? update;
     private IProgressStore? store;
@@ -160,6 +162,7 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
         content = update;
         update = null;
         graphs.Clear();
+        figures.Clear();
         progress.Clear();
         ContentCheck = ContentCheck.UpToDate;
     }
@@ -188,7 +191,7 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
 
         ContentChecked?.Invoke();
 
-        // Not awaited: the first visit waits for this check, and it must not wait for every recording. It handles its own errors.
+        // Not awaited: the first visit waits for this check, and it must not wait for every figure and recording. It handles its own errors.
         _ = FetchTheRestAsync(update ?? content);
     }
 
@@ -199,13 +202,12 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
         {
             if (newest is not null && ContentCheck != ContentCheck.Unreachable)
             {
-                await library.FetchSpeechAsync(newest);
-                await library.FetchSpeciesAsync(newest);
+                await library.FetchTheRestAsync(newest);
             }
         }
         catch (Exception e)
         {
-            logger.LogWarning(e, "Not every recording or species was fetched");
+            logger.LogWarning(e, "Not every figure, recording or species was fetched");
         }
     }
 
@@ -233,7 +235,13 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
     public Subject? SubjectOf(IEnumerable<string> concepts) =>
         concepts.Where(Graph.Contains).CountBy(c => Graph[c].Subject).OrderByDescending(s => s.Value).ThenBy(s => s.Key.Order).FirstOrDefault().Key;
 
+    /// <summary>The whole module. Reading one takes a moment, so what only needs its card uses <see cref="SummaryFor"/>.</summary>
     public Module? ModuleFor(string concept) => Graph.Contains(concept) ? Package.ModuleFor(concept) : null;
+
+    /// <summary>What a card shows of the module.</summary>
+    public ModuleSummary? SummaryFor(string concept) => Graph.Contains(concept) ? Package.SummaryFor(concept) : null;
+
+    public bool HasModule(string concept) => Graph.Contains(concept) && Package.HasModule(concept);
 
     /// <summary>What the chosen profile last chose to answer with. The child's choice, never the platform's.</summary>
     public AnswerForm AnswerForm => ChoicesOf(Profile!).Form;
@@ -298,7 +306,44 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
         return from.Tree?.Find(path);
     }
 
-    public string? FigureMarkup(string? figure) => figure is null ? null : Content.Figures.GetValueOrDefault(figure);
+    public bool HasFigure([NotNullWhen(true)] string? figure) => figure is not null && Content.Figures.ContainsKey(figure);
+
+    /// <summary>A figure that has been shown or prepared before, or null when it must be read first.</summary>
+    public string? FigureInMemory(string? figure) => figure is null ? null : figures.GetValueOrDefault(figure);
+
+    /// <summary>Reads a figure, or returns null when there is none or it cannot be fetched.</summary>
+    public async Task<string?> ReadFigureAsync(string? figure)
+    {
+        if (!HasFigure(figure))
+        {
+            return null;
+        }
+
+        if (FigureInMemory(figure) is { } read)
+        {
+            return read;
+        }
+
+        LoadedContent from = Content;
+        try
+        {
+            string? markup = await library.ReadFigureAsync(from, figure);
+            if (markup is not null && from == content)
+            {
+                figures[figure] = markup;
+            }
+
+            return markup;
+        }
+        catch (Exception e) when (e is HttpRequestException or ContentRejectedException)
+        {
+            logger.LogWarning(e, "The figure {Figure} could not be read", figure);
+            return null;
+        }
+    }
+
+    /// <summary>Reads the figures of a module, so each is there at once when the child gets to it.</summary>
+    public Task PrepareFiguresAsync(Module module) => Task.WhenAll(module.Figures.Distinct().Select(ReadFigureAsync));
 
     /// <summary>The recording of a text, or null when none is published.</summary>
     public Recording? RecordingOf(string text) =>
@@ -307,8 +352,8 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
     /// <summary>How many of the texts in the modules have a recording.</summary>
     public (int Recorded, int All) SpeechCoverage()
     {
-        string[] texts = Package.ModuleTexts.ToArray();
-        return (texts.Count(t => RecordingOf(t) is not null), texts.Length);
+        string[] recordings = Package.Recordings.ToArray();
+        return (recordings.Count(r => Content.Speech.ContainsKey(Speech.PathOfName(r))), recordings.Length);
     }
 
     public string NameOf(string profile) =>
@@ -378,7 +423,7 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
 
     private List<string> CanGoOnWith(IEnumerable<string> concepts) =>
         [.. concepts
-            .Where(c => ModuleFor(c) is not null && Progress.State(c) is ConceptState.Open or ConceptState.Later)
+            .Where(c => HasModule(c) && Progress.State(c) is ConceptState.Open or ConceptState.Later)
             .OrderBy(c => Progress.State(c) == ConceptState.Open ? 0 : 1)
             .ThenBy(Graph.Depth)
             .ThenBy(c => c, StringComparer.Ordinal)];
@@ -390,7 +435,7 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
     public string? Onward()
     {
         string? latest = Progress.Latest;
-        if (latest is not null && ModuleFor(latest) is not null && Progress.State(latest) is ConceptState.Open or ConceptState.Later)
+        if (latest is not null && HasModule(latest) && Progress.State(latest) is ConceptState.Open or ConceptState.Later)
         {
             return latest;
         }
@@ -403,14 +448,14 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
     }
 
     /// <summary>The concepts with a module. The others are only on the map so far.</summary>
-    public IEnumerable<Concept> Ready => Graph.Concepts.Where(c => ModuleFor(c.Id) is not null);
+    public IEnumerable<Concept> Ready => Graph.Concepts.Where(c => HasModule(c.Id));
 
     /// <summary>
     /// Whether nothing the child could do first is left. What it stands on may still be only on the map, and the child should not
     /// have to wait for that.
     /// </summary>
     public bool CanBegin(string concept) => Graph.Foundation(concept)
-        .All(c => ModuleFor(c) is null || Progress.State(c).IsCarrying());
+        .All(c => !HasModule(c) || Progress.State(c).IsCarrying());
 
     /// <summary>A random concept the child can go on with, for the one who wants to explore.</summary>
     public string? Surprise()
