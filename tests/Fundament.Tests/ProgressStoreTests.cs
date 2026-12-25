@@ -22,6 +22,7 @@ public class ProgressStoreTests
         new AnswerFormChosen(Guid.NewGuid(), Profile, At.AddMinutes(5), "pi", AnswerForm.Figure),
         new NumberSizeChosen(Guid.NewGuid(), Profile, At.AddMinutes(6), "pi", "plus", 500),
         new DreamChosen(Guid.NewGuid(), Profile, At.AddMinutes(7), "pi", "droem-racerkoerer"),
+        new AttemptCompleted(Guid.NewGuid(), Profile, At.AddMinutes(8), "pi", "skrive-en-historie-drage", "skrive-en-historie"),
     ];
 
     [Fact]
@@ -61,6 +62,7 @@ public class ProgressStoreTests
             @prefix f: <https://example.org/fundament#> .
             <urn:uuid:not-a-uuid> a f:GoalChosen ; f:profile f:profil-1 ; f:concept f:dele .
             <urn:uuid:00000000-0000-0000-0000-000000000001> a f:TaskAnswered ; f:profile f:profil-1 .
+            <urn:uuid:00000000-0000-0000-0000-000000000002> a f:AttemptCompleted ; f:profile f:profil-1 ; f:concept f:dele .
             f:dele a f:Concept .
             """)));
 

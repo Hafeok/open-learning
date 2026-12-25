@@ -16,11 +16,11 @@ public class ContentTests
 {
     private static readonly string[] TaskTypes =
     [
-        "BuildWordTask", "SplitWordTask", "NumberTask", "GridTask", "LineTask", "OrderTask", "GearTask", "MirrorTask",
-        "SortTask", "MatchWordsTask", "FillSentencesTask", "CalculationTemplate",
+        "TryTask", "BuildWordTask", "SplitWordTask", "NumberTask", "GridTask", "LineTask", "OrderTask", "GearTask", "MirrorTask",
+        "SortTask", "MatchWordsTask", "FillSentencesTask", "MarkWordsTask", "PunctuateTask", "EvidenceTask", "CalculationTemplate",
     ];
 
-    private static readonly string[] DescribedTypes = [.. TaskTypes, "Concept", "Module", "Card", "Dream"];
+    private static readonly string[] DescribedTypes = [.. TaskTypes, "Concept", "Module", "Card", "Passage", "Dream"];
 
     /// <summary>Enough to show that a rule catches a mistake, and much faster to check than everything.</summary>
     private static readonly string Mathematics = ContentFiles.Read("curriculum/matematik.ttl");
@@ -238,6 +238,40 @@ public class ContentTests
         });
 
     [Fact]
+    public void Evidence_stands_in_its_text_and_is_not_given_away() =>
+        Assert.All(ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<EvidenceTask>(), t =>
+        {
+            Assert.True(t.IsPossible, t.Id);
+            Assert.All(t.Evidence, line => Assert.DoesNotContain(line.TrimEnd('.', '!', '?'), t.Hint, StringComparison.OrdinalIgnoreCase));
+        });
+
+    [Fact]
+    public void Every_text_to_point_in_is_used() =>
+        Assert.Empty(ContentGraph.SubjectsOfType("Passage").Select(p => p.LocalName())
+            .Except(ContentGraph.SubjectsOfType("EvidenceTask").SelectMany(t => ContentGraph.Objects(t, "passage")).Select(p => p.LocalName())));
+
+    [Fact]
+    public void A_text_that_is_too_short_or_has_no_evidence_is_refused()
+    {
+        List<string> violations = Violations("""
+            @prefix f: <https://example.org/fundament#> .
+            f:tekst a f:Passage ; f:lines ( "En."@da "To."@da ) ; f:titel "x" .
+            f:opgave a f:EvidenceTask ; f:passage f:tekst ; f:evidence () .
+            """);
+        Assert.Contains(violations, m => m.Contains("6 til 12"));
+        Assert.Contains(violations, m => m.Contains("titel"));
+        Assert.Contains(violations, m => m.Contains("1 til 3 linjer"));
+    }
+
+    [Fact]
+    public void A_sentence_to_tap_in_is_long_enough_and_written_as_the_log_keeps_it() =>
+        Assert.All(ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<SentenceTask>(), t =>
+        {
+            Assert.True(t.IsPossible, t.Id);
+            Assert.Equal(t is PunctuateTask ? t.Whole : t.Text, t.Format(t.Chosen));
+        });
+
+    [Fact]
     public void A_card_belongs_to_one_group() =>
         Assert.All(SortTasks, t => Assert.Equal(t.Cards.Count, t.Cards.Select(c => c.Id).Distinct().Count()));
 
@@ -255,6 +289,21 @@ public class ContentTests
         Assert.Contains(violations, m => m.Contains("#beside") && m.Contains("ikke ligger under"));
         Assert.DoesNotContain(violations, m => m.Contains("#good") && (m.Contains("mindst to") || m.Contains("ikke ligger under")));
     }
+
+    /// <summary>The mark works in every subject, so this one is in mathematics.</summary>
+    [Theory]
+    [InlineData(" ; f:answerKind f:answer-creation", "TryTask", false)]
+    [InlineData("", "TryTask", true)]
+    [InlineData(" ; f:answerKind f:answer-creation", "NumberTask", true)]
+    [InlineData("", "NumberTask", false)]
+    public void Only_a_concept_without_right_answers_has_attempts(string mark, string type, bool isRefused) =>
+        Assert.Equal(isRefused, Violations($"""
+            @prefix f: <https://example.org/fundament#> .
+            f:answer-creation a f:AnswerKind .
+            f:test a f:Concept ; f:subject f:Matematik{mark} .
+            f:modul-test a f:Module ; f:teaches f:test ; f:tasks ( f:test-et ) .
+            f:test-et a f:{type} ; f:exercises f:test .
+            """).Any(m => m.Contains("uden facit")));
 
     [Fact]
     public void A_card_without_a_source_is_refused() =>
