@@ -60,13 +60,14 @@ else
         {
             _ when IsUnbuilt => ("is-unbuilt", "på tegnebrættet"),
             ConceptState.Mastered => ("is-mastered", "mestret"),
+            ConceptState.Tried => ("is-mastered", "prøvet"),
             ConceptState.Known => ("is-known", "kendt"),
             ConceptState.Open => ("is-open", "åben"),
             _ => ("is-later", "står på noget nyt"),
         };
         css = $"{SubjectTheme.Of(concept.Subject)} {stateClass} {(isGoal || IsRinged ? "is-goal" : "")}";
         label = $"{concept.Label}, {text}{(isGoal ? ", dit mål" : "")}";
-        string icon = IsUnbuilt ? "pencil" : state == ConceptState.Mastered ? "check" : concept.Subject.Id;
+        string icon = IsUnbuilt ? "pencil" : state.IsDone() ? "check" : concept.Subject.Id;
         content = @<text><Icon Name="@icon" /><span>@concept.Label</span></text>;
     }
 }

@@ -28,7 +28,7 @@
                 {
                     <SizeStepper Sizes="module.Sizes" Size="size" SizeChanged="ChooseSizeAsync" />
                 }
-                <MasteryTrack Correct="State.Progress.CorrectCount(Id)" />
+                <MasteryTrack Laid="State.Progress.Laid(Id)" IsAttempts="State.Progress.IsCountedInAttempts(Id)" />
             </div>
         </header>
         @if (showTasks)
@@ -110,7 +110,7 @@ else if (HasProfile)
         hasBothForms = module?.Tasks.Select(t => t.Form).OfType<AnswerForm>().Distinct().Count() > 1;
 
         // The explanation is for what is new. The child can always open it again.
-        showTasks = State.Progress.CorrectCount(Id) > 0 || State.CurrentTask(Id) is not null;
+        showTasks = State.Progress.Laid(Id) > 0 || State.CurrentTask(Id) is not null;
         step = -1;
         size = State.SizeFor(Id);
         SetPractice();

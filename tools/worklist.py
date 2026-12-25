@@ -16,9 +16,8 @@ import rdflib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 F = rdflib.Namespace("https://example.org/fundament#")
 
-# What the app must be able to do before the content that needs it can be written.
+# What the app must be able to do before the content that needs it can be written. Delete a line when it is built.
 PLATFORM = {
-    "P1": ("Prøvet", "App'en tæller *prøvet* efter 5 færdige forsøg (beslutning 29), og emner uden facit kan mærkes i alle fag"),
     "P3": ("Stemmer til fremmedsprog", "Oplæsning på engelsk, tysk og fransk. Den danske stemme kan kun dansk"),
 }
 
@@ -178,7 +177,7 @@ for wave, title in WAVES.items():
     for package in sorted((p for p in PACKAGES if p[0] == wave), key=package_order):
         name, platform, members = PACKAGES[package]
         members = ordered(members.split())
-        before = platform + sorted(needs[package], key=package_order)
+        before = [p for p in platform if p in PLATFORM] + sorted(needs[package], key=package_order)
         write(f"| **{package} {name}** ({sum(c not in taught for c in members)}) | {names(members)} | {', '.join(before) or '-'} |")
     write("")
 write("## Alt, der mangler, fag for fag\n")

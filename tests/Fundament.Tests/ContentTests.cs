@@ -16,7 +16,7 @@ public class ContentTests
 {
     private static readonly string[] TaskTypes =
     [
-        "BuildWordTask", "SplitWordTask", "NumberTask", "GridTask", "LineTask", "OrderTask", "GearTask", "MirrorTask",
+        "TryTask", "BuildWordTask", "SplitWordTask", "NumberTask", "GridTask", "LineTask", "OrderTask", "GearTask", "MirrorTask",
         "SortTask", "MatchWordsTask", "FillSentencesTask", "EvidenceTask", "CalculationTemplate",
     ];
 
@@ -281,6 +281,21 @@ public class ContentTests
         Assert.Contains(violations, m => m.Contains("#beside") && m.Contains("ikke ligger under"));
         Assert.DoesNotContain(violations, m => m.Contains("#good") && (m.Contains("mindst to") || m.Contains("ikke ligger under")));
     }
+
+    /// <summary>The mark works in every subject, so this one is in mathematics.</summary>
+    [Theory]
+    [InlineData(" ; f:answerKind f:answer-creation", "TryTask", false)]
+    [InlineData("", "TryTask", true)]
+    [InlineData(" ; f:answerKind f:answer-creation", "NumberTask", true)]
+    [InlineData("", "NumberTask", false)]
+    public void Only_a_concept_without_right_answers_has_attempts(string mark, string type, bool isRefused) =>
+        Assert.Equal(isRefused, Violations($"""
+            @prefix f: <https://example.org/fundament#> .
+            f:answer-creation a f:AnswerKind .
+            f:test a f:Concept ; f:subject f:Matematik{mark} .
+            f:modul-test a f:Module ; f:teaches f:test ; f:tasks ( f:test-et ) .
+            f:test-et a f:{type} ; f:exercises f:test .
+            """).Any(m => m.Contains("uden facit")));
 
     [Fact]
     public void A_card_without_a_source_is_refused() =>
