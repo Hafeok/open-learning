@@ -1,4 +1,4 @@
-@inject AppState State
+@inject IFigures Figures
 
 <TileSlots Tiles="Task.Tiles" Initial="Task.Read(Initial)" Count="Task.Pictures.Count" Disabled="@Disabled" Above="Picture"
            Style="@(Task.Tiles.Any(t => t.Contains(' ')) ? "app-match is-sentences" : "app-match")"
@@ -14,5 +14,5 @@
     /// <summary>The answer when every picture has a word, otherwise null.</summary>
     [Parameter] public EventCallback<string?> AnswerChanged { get; set; }
 
-    private RenderFragment<int> Picture => index => @<text>@((MarkupString)(State.FigureMarkup(Task.Pictures[index].Figure) ?? ""))</text>;
+    private RenderFragment<int> Picture => index => @<text>@((MarkupString)(Figures.FigureMarkup(Task.Pictures[index].Figure) ?? ""))</text>;
 }

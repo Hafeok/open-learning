@@ -1,25 +1,14 @@
 @inject AppState State
 
-@if (OnClick.HasDelegate)
-{
-    <button class="f-node label @css" style="@Style" aria-label="@label" aria-pressed="@(IsRinged ? "true" : "false")" @onclick="() => OnClick.InvokeAsync(Id)">@content</button>
-}
-else if (Progress is not null)
-{
-    <span class="f-node label @css" style="@Style" role="img" aria-label="@label">@content</span>
-}
-else
-{
-    <a class="f-node label @css" style="@Style" aria-label="@label" href="@Href">@content</a>
-}
+@* A stone that knows the concept and how far the child is. *@
+<ConceptStone Subject="concept.Subject" Label="@concept.Label" State="state" IsUnbuilt="IsUnbuilt" IsGoal="isGoal" IsRinged="IsRinged" Style="@Style"
+              Href="@(Progress is null ? Href : null)" OnClick="@(OnClick.HasDelegate ? EventCallback.Factory.Create(this, () => OnClick.InvokeAsync(Id)) : default)" />
 
 @code {
     private Concept concept = null!;
     private ConceptState state;
     private bool hasModule;
-    private string css = "";
-    private string label = "";
-    private RenderFragment content = null!;
+    private bool isGoal;
 
     [Parameter, EditorRequired] public string Id { get; set; } = "";
     [Parameter] public string? Style { get; set; }
@@ -54,20 +43,6 @@ else
         concept = State.Package.Graph[Id];
         state = Shown ?? progress.State(Id);
         hasModule = State.Package.ModuleFor(Id) is not null;
-        bool isGoal = Progress is null && progress.Goal == Id;
-
-        (string stateClass, string text) = state switch
-        {
-            _ when IsUnbuilt => ("is-unbuilt", "på tegnebrættet"),
-            ConceptState.Mastered => ("is-mastered", "mestret"),
-            ConceptState.Tried => ("is-mastered", "prøvet"),
-            ConceptState.Known => ("is-known", "kendt"),
-            ConceptState.Open => ("is-open", "åben"),
-            _ => ("is-later", "står på noget nyt"),
-        };
-        css = $"{SubjectTheme.Of(concept.Subject)} {stateClass} {(isGoal || IsRinged ? "is-goal" : "")}";
-        label = $"{concept.Label}, {text}{(isGoal ? ", dit mål" : "")}";
-        string icon = IsUnbuilt ? "pencil" : state.IsDone() ? "check" : concept.Subject.Id;
-        content = @<text><Icon Name="@icon" /><span>@concept.Label</span></text>;
+        isGoal = Progress is null && progress.Goal == Id;
     }
 }

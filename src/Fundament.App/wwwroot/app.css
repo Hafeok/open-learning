@@ -1,4 +1,4 @@
-/* Screens only. Components come from design/bundle.css, values from design/tokens.css. */
+/* Screens only. The components and their css are in Fundament.Design, and so are the values. */
 .app-message{padding:var(--space-4);max-width:34em;margin:0 auto}
 #blazor-error-ui{display:none;position:fixed;inset:auto 0 0 0;padding:var(--space-2) var(--space-3);background:var(--ground)}
 
@@ -25,73 +25,7 @@ a.f-door,a.f-goal{color:inherit}
   .f-goal{grid-template-rows:minmax(150px,auto) auto}
 }
 
-/* A task or an explanation without a figure beside it */
-.f-screen main.is-single{grid-template-columns:minmax(0,auto)}
-.f-screen main.is-single>.f-stack{max-width:900px;width:100%}
-.f-screen .app-figure{width:100%;max-width:680px}
-.f-screen .app-figure svg{display:block;width:100%;max-height:480px}
-.f-screen main.is-step{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-/* The pad keeps its width, so all ten keys stay on the screen. The figure takes what is left. */
-.f-screen main.is-step:has(.f-pad){grid-template-columns:minmax(0,1fr) calc(5*var(--target) + 4*var(--space-2))}
-@container(max-width:900px){.f-screen main.is-step,.f-screen main.is-step:has(.f-pad){grid-template-columns:minmax(0,1fr)}}
-.f-read:not(:has(.f-btn)){grid-template-columns:minmax(0,1fr)}
-.f-btn[aria-disabled=true]{border-color:var(--ink-soft);background:var(--surface);color:var(--ink-soft);cursor:default}
-a.f-btn,a.f-node{text-decoration:none}
-.f-feedback{width:100%}
-.f-tile{touch-action:none}
-
-/* SplitWord: letters shrink together, so a word never breaks over two lines */
-.app-letters{display:flex;width:100%;max-width:760px}
-.app-letters .letter{flex:1 1 0;min-width:0;max-width:var(--target);height:calc(var(--target) + 8px);padding:0;display:grid;place-items:center;border:3px solid var(--ink-soft);margin-left:-3px;background:var(--surface)}
-.app-letters button.letter{cursor:pointer;touch-action:manipulation}
-.app-letters .letter:focus-visible{position:relative;z-index:1}
-.app-letters .is-a{background:var(--part-a-tint);border-color:var(--part-a);color:var(--part-a)}
-.app-letters .is-b{background:var(--part-b-tint);border-color:var(--part-b);color:var(--part-b)}
-.app-letters .is-cut{margin-right:var(--space-3)}
-
-/* Numbers, cells and gears */
-.f-screen main.is-grid{grid-template-columns:max-content minmax(0,560px)}
-.f-screen .f-grid{--target:88px}
-.f-screen main.is-single:has(.f-chain){grid-template-columns:minmax(0,1000px)}
-.f-screen main:has(.f-chain)>.f-stack{max-width:none}
-.f-chain{max-width:none}
-.f-gear:focus:not(:focus-visible){outline:none}
-input.f-answer{width:320px;text-align:center;color:var(--ink)}
-.app-build{display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--space-2);align-items:center;padding:var(--space-2);border:3px solid var(--ink);border-radius:var(--radius-soft)}
-.app-build p{margin:0}
-@container(max-width:900px){.f-screen main.is-grid{grid-template-columns:minmax(0,1fr)}.f-screen main:has(.f-pad) .app-figure svg{max-height:260px}}
-
-/* A sentence where the words are tapped, or the place just after them */
-.app-sentence{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-2);align-items:center;width:100%}
-.app-sentence:not(:has(.f-btn)){grid-template-columns:minmax(0,1fr)}
-.app-sentence p{display:flex;flex-wrap:wrap;gap:var(--space-1);margin:0}
-.app-sentence button{min-width:calc(.75*var(--target));min-height:calc(.75*var(--target));padding:0 var(--space-1);border:3px solid var(--ink-soft);border-radius:var(--radius-soft);background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation}
-.app-sentence button:disabled{cursor:default}
-.app-sentence .is-place{border-color:transparent;border-right-color:var(--ink-soft);border-radius:0}
-.app-sentence button[aria-pressed=true]{background:var(--part-b-tint);border-color:var(--part-b)}
-.app-sentence .is-place[aria-pressed=true]{border-color:transparent;border-right:6px solid var(--part-b)}
-.app-sentence .is-word[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
-.app-sentence span{align-self:center;padding:0 var(--space-1)}
-
-/* Sort: picture cards go into boxes. A box grows with what lies in it. */
-.app-sort{width:100%}
-.f-screen main.is-single:has(.app-sort){grid-template-columns:minmax(0,900px)}
-.app-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--space-2);width:100%}
-.app-box{min-height:calc(2*var(--target) + var(--space-3));padding:var(--space-1);display:grid;grid-template-rows:auto 1fr;gap:var(--space-1);border:4px dashed var(--ink-soft);border-radius:var(--radius-block);background:var(--surface);cursor:pointer}
-.app-box.is-near{background:var(--ground);border-color:var(--ink)}
-.app-box>button{min-height:44px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
-.app-cards{display:flex;flex-wrap:wrap;gap:var(--space-1);align-content:start;justify-content:center;width:100%}
-.app-cards.is-tray{gap:var(--space-2);justify-content:start;min-height:calc(var(--target) + 40px)}
-/* With a figure beside it, three boxes still stand side by side on a sideways iPad. */
-.f-screen main.is-step:has(.app-sort){grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
-@container(max-width:900px){.f-screen main.is-step:has(.app-sort){grid-template-columns:minmax(0,1fr)}.f-screen main.is-step>.f-stack:has(.app-sort){width:100%}.f-screen main:has(.app-sort) .app-figure svg{max-height:300px}}
-.app-card{width:130px;min-width:0;height:auto;min-height:calc(var(--target) + 40px);padding:6px;display:grid;grid-template-rows:72px auto;justify-items:center;align-items:center;color:var(--ink)}
-.app-card svg{display:block;width:112px;height:72px}
-.app-card.is-picked svg{background:var(--surface);border-radius:var(--radius-block)}
-
-/* The animals: silhouettes in ink, and a tree that grows to the right */
-.app-sprite{position:absolute;width:0;height:0;overflow:hidden}
-.app-animal{display:block;width:100%;height:100%;color:var(--ink)}
+/* The animals, and a tree that grows to the right */
 .f-door .app-parade{display:flex;justify-content:center;gap:var(--space-2)}
 .f-pic.app-parade svg{height:80px;width:80px}
 .app-search{display:flex;align-items:center;gap:var(--space-2);flex:1;max-width:560px}
@@ -135,12 +69,7 @@ input.f-answer{width:320px;text-align:center;color:var(--ink)}
   .app-inside{display:none}
 }
 
-/* Finding the way: home in the same corner everywhere, and cards for what is ready */
-.app-trail{display:flex;gap:var(--space-2);align-items:center}
-.app-trail .f-btn--main svg{width:40px;height:40px}
-.app-trail .f-node{text-decoration:none}
-/* With the size of the numbers in the header too, icons are enough. One row leaves room for the pad below. */
-@container(max-width:1200px){.f-screen header:has(.app-size) :is(.app-trail .f-node span,.f-track .label){display:none}.f-screen header:has(.app-size) .f-track li{width:36px}.f-screen header:has(.app-size) .app-trail .f-node{width:var(--target);justify-content:center;padding:0}}
+/* Cards for what is ready */
 .app-home{display:grid;grid-template-rows:minmax(230px,1fr) auto auto;gap:var(--space-2);padding:0 var(--space-3) var(--space-3)}
 .app-onward{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:var(--space-2)}
 .app-onward>.app-ways:only-child{grid-column:1/-1}
@@ -198,65 +127,6 @@ input.f-answer{width:320px;text-align:center;color:var(--ink)}
 
 [hidden]{display:none!important}
 
-/* Spelling: one letter on each tile, so a word stands on one line */
-.app-spell,.app-spell .f-slots{width:100%}
-.app-spell .f-slots{flex-wrap:nowrap;gap:var(--space-1)}
-.app-spell .app-slot{flex:0 1 72px;min-width:0}
-.app-spell .f-slot{width:100%;min-width:0}
-.app-spell .f-tiles{gap:var(--space-1)}
-.app-spell .f-tile{width:72px;min-width:0;padding:0}
-.app-spell .f-tile,.app-spell .f-slot{font-size:36px;line-height:44px}
-
-/* Match: each picture stands on the slot for its word */
-.app-slot{display:grid;gap:var(--space-1)}
-.app-match{width:100%}
-.f-screen main.is-single:has(.app-match){grid-template-columns:minmax(0,900px)}
-.app-match .f-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));width:100%}
-.app-match .app-slot svg{display:block;width:100%;height:150px}
-.app-match .f-slot{width:100%;min-width:0}
-.app-match .f-tile,.app-match .f-slot{font-size:36px;line-height:44px}
-
-/* A whole sentence on each tile: smaller text on more lines, and the whole width, so it all stays on the screen */
-.f-screen main.is-single:has(.is-sentences){grid-template-columns:minmax(0,1100px)}
-.f-screen main:has(.is-sentences)>.f-stack{max-width:none}
-.f-screen main:has(.is-sentences)>.f-stack>.f-read p{max-width:none}
-.is-sentences .f-slots{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:var(--space-1)}
-.app-match.is-sentences .app-slot svg{height:130px}
-.app-match.is-sentences .f-slot{height:auto;min-height:88px;padding:4px;font-size:22px;line-height:27px}
-.is-sentences .f-tiles{gap:var(--space-1)}
-.app-match.is-sentences .f-tile{padding-inline:14px;font-size:24px;line-height:32px}
-@media(max-height:820px){.is-sentences .f-tile{min-height:56px;height:56px}}
-
-/* Fill: each sentence is a line with its picture first and a slot for the word that is missing */
-.app-fill{width:100%}
-.f-screen main.is-single:has(.app-fill){grid-template-columns:minmax(0,900px)}
-.f-screen main:has(.app-fill)>.f-stack>.f-read p{max-width:none}
-.app-fill .f-slots{display:grid;gap:var(--space-1);width:100%}
-.app-fill .app-slot{display:flex;align-items:center;gap:12px;font-size:32px;line-height:44px}
-.app-fill .app-slot>svg{flex:none;width:104px;height:88px}
-.app-fill .f-slot{flex:none;width:120px;min-width:0}
-.app-fill .f-tile{min-width:96px}
-.app-fill .f-tile,.app-fill .f-slot{font-size:32px;line-height:44px}
-
-/* Evidence: the text to point in stands beside the question. A line that is pointed at gets a bar and an edge, not only a colour. */
-.f-screen main.is-passage{grid-template-columns:minmax(0,1fr)}
-.f-screen main.is-passage>.f-stack{max-width:none;width:100%}
-.f-screen main.is-passage>.app-figure svg{max-height:240px}
-@container(min-width:901px){
-  .f-screen main.is-passage{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
-  .f-screen main.is-passage>.app-figure{grid-column:2}
-  .f-screen main.is-passage>.app-figure~.app-passage{grid-area:1/1/3/2}
-  .f-screen main.is-passage>.app-figure~.f-stack{grid-area:2/2}
-}
-.app-passage{--target:48px;display:grid;gap:6px;width:100%}
-.app-passage p{margin:0}
-.app-passageline{display:flex;gap:var(--space-1);align-items:center}
-.app-passageline>.f-btn{flex:none}
-.app-passageline>.f-btn svg{width:26px;height:26px}
-.app-passageline>.read-medium{flex:1;min-width:0;min-height:var(--target);padding:4px 12px 4px 18px;border:3px solid transparent;border-radius:var(--radius-block);background:var(--ground);color:var(--ink);line-height:30px;text-align:left;cursor:pointer;touch-action:manipulation}
-.app-passageline>.read-medium[aria-pressed=true]{border-color:var(--part-a);background:var(--part-a-tint);box-shadow:inset 8px 0 var(--part-a)}
-.app-passageline>.read-medium:disabled{cursor:default}
-
 /* The ground lies under all the subjects on the world page */
 .app-ground{width:auto;margin:0 12px 12px;justify-content:center}
 
@@ -279,69 +149,11 @@ input.f-answer{width:320px;text-align:center;color:var(--ink)}
 .f-node .app-draft{position:absolute;right:8px;top:5px;line-height:0}
 .f-node .app-draft svg{width:16px;height:16px}
 
-/* The size of the numbers. The text keeps its width, so the buttons stay under the finger. */
-.app-size{flex-wrap:nowrap;gap:var(--space-1)}
-.app-size span{min-width:5.2em;text-align:center}
-.app-size b{display:block;font-size:28px;line-height:32px}
-.app-size .f-btn:disabled{border-color:var(--ink-soft);color:var(--ink-soft);opacity:.45;cursor:default}
-.f-screen header:has(.app-size){flex-wrap:wrap;gap:var(--space-1) var(--space-2)}
-.f-screen header:has(.app-size)>.f-row{flex:none}
-
 /* A calculation has no figure, so its text may use the whole width. Then pad and buttons fit on a sideways iPad. */
 .f-screen main.is-single:has(.f-pad)>.f-stack>.f-read p{max-width:none}
 @media(max-height:820px){.f-screen main.is-single:has(.f-pad)>.f-stack{gap:10px}}
 
-/* Mirror: two halves of glass tiles on a dark board. The mirror stands between them, or lies under the upper one. */
-.app-mirror{--cell:64px;--gap:4px;--night:#170d26;display:flex;align-items:stretch;justify-self:center;gap:6px;padding:18px;border-radius:var(--radius-soft);background:radial-gradient(circle at 50% 45%,#46305f,var(--night) 78%);box-shadow:0 14px 34px #241a2e59;user-select:none}
-.app-mirror.is-lying{flex-direction:column}
-.app-half{display:grid;grid-template-columns:repeat(var(--cols),var(--cell));gap:var(--gap)}
-.is-figure{--lit:#ffc38a;--full:#ff7a1f;--deep:#b84700}
-.is-image{--lit:#a5fff4;--full:#1ccfc9;--deep:#00777d}
-.app-glass{position:relative;overflow:hidden;border-radius:var(--radius-round);background:linear-gradient(100deg,#8fa3bb,#f7fbff 38%,#c3d2e4 55%,#fff 70%,#8597b0);box-shadow:0 0 18px #bfe0ffb3}
-.is-upright>.app-glass{width:12px;margin-block:-8px}
-.is-lying>.app-glass{height:12px;margin-inline:-8px}
-.app-pixel{display:block;width:var(--cell);height:var(--cell);padding:0;border:2px solid #ffffff1f;border-radius:10px;background:#ffffff0d}
-button.app-pixel{border-color:#a99bc0;cursor:pointer;touch-action:manipulation}
-button.app-pixel:not(:disabled):hover{background:#ffffff26}
-.app-pixel>i{display:none;position:relative;width:calc(100% + 4px);height:calc(100% + 4px);margin:-2px;border-radius:10px;pointer-events:none;
-  background:linear-gradient(135deg,#ffffffb8,#fff0 34%),radial-gradient(circle at 35% 30%,var(--lit),var(--full) 48%,var(--deep));
-  box-shadow:inset 0 0 0 2px #ffffff59,inset -4px -5px 9px #0000004d,0 0 16px color-mix(in srgb,var(--full) 60%,transparent)}
-.app-pixel.is-on>i{display:block}
-@media(max-height:820px){.is-lying{--cell:56px;padding:12px 18px}}
-
-/* A tile is folded over the mirror like paper: it turns round the middle of the glass, and lands on its partner's place. */
-.app-pixel{--reach:calc(var(--away)*(var(--cell) + var(--gap)) + 14px)}
-.is-upright>.is-after i{transform-origin:calc(-1*var(--reach)) 50%;--from:rotateY(-180deg)}
-.is-upright>.is-before i{transform-origin:calc(100% + var(--reach)) 50%;--from:rotateY(180deg)}
-.is-lying>.is-after i{transform-origin:50% calc(-1*var(--reach));--from:rotateX(180deg)}
-.is-lying>.is-before i{transform-origin:50% calc(100% + var(--reach));--from:rotateX(-180deg)}
-@media(prefers-reduced-motion:no-preference){
-  .app-pixel.is-following>i{z-index:1;animation:app-fold .55s cubic-bezier(.35,0,.25,1) both}
-  .is-solved>.is-image .is-on>i{z-index:1;animation:app-fold 1s calc(.15s + var(--away)*.12s) cubic-bezier(.35,0,.25,1) both}
-  .app-glass::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#fff0 30%,#fff 50%,#fff0 70%);animation:app-gleam 5s ease-in-out infinite}
-  .is-lying>.app-glass::after{animation-name:app-gleam-lying}
-}
-@keyframes app-fold{from{transform:perspective(1100px) var(--from)}to{transform:perspective(1100px) rotateY(0) rotateX(0)}}
-@keyframes app-gleam{0%,55%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
-@keyframes app-gleam-lying{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
-
-/* The kaleidoscope. The room is dark, so the glass shines. */
-.app-kaleidoscope{--target:60px;display:flex;flex-direction:column;width:100%;height:clamp(420px,calc(var(--screen) - 290px),760px);border-radius:var(--radius-soft);overflow:hidden;background:#0d0716;color:#fff}
-@container(max-width:900px){.app-kaleidoscope{height:clamp(420px,calc(var(--screen) - 640px),760px)}}
-.app-kaleidoscope>canvas{flex:1;min-height:0;width:100%;display:block;cursor:crosshair;touch-action:none}
-.app-kaleidoscope>p{margin:auto;padding:var(--space-3)}
-.app-kaleidoscope-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-1) var(--space-3);padding:12px;background:#1a1029}
-.app-kaleidoscope-bar .f-row{flex-wrap:nowrap;gap:var(--space-1)}
-.app-kaleidoscope-bar .f-btn{border-color:#a99bc0;background:#2c1d42;color:#fff}
-.app-kaleidoscope-bar .f-btn svg{width:36px;height:36px}
-.app-kaleidoscope-bar .f-btn[aria-pressed=true]{border-color:var(--spoken);background:var(--spoken);color:var(--ink)}
-.app-kaleidoscope-bar .f-btn:disabled{opacity:.4;cursor:default}
-.app-angle{display:flex;align-items:center;gap:var(--space-1);min-width:190px}
-.app-angle svg{width:80px;height:44px;flex:none}
-.app-angle .is-real{fill:#ffb347}
-.app-angle .is-mirror{fill:none;stroke:#e9f1ff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.app-angle>span{display:grid;line-height:1.25}
-.app-angle b{font-size:26px}
+/* The page of the kaleidoscope, and the door to it */
 .app-mirrors{height:var(--screen);background:#0d0716;color:#fff}
 .app-mirrors>main{flex:1;min-height:0;display:flex}
 .app-mirrors .app-kaleidoscope{height:auto;border-radius:0;--target:72px}
@@ -352,36 +164,7 @@ button.app-pixel:not(:disabled):hover{background:#ffffff26}
 .app-kaleidoscope-door i{display:block;width:72px;height:72px;border-radius:50%;border:3px solid var(--ink);
   background:radial-gradient(circle,#fff 0 7%,#fff0 8%),repeating-conic-gradient(#ffffff59 0 15deg,#fff0 0 30deg),repeating-radial-gradient(circle,#ff7a1f 0 7px,#c2305c 0 13px,#7a2bd6 0 20px,#1b5fe0 0 27px,#0fb5a8 0 34px)}
 
-/* A word before a mirror. All lengths are in em, so the room keeps its proportions on every screen. */
-.app-wordmirror{--target:60px;container-type:inline-size;width:100%;border-radius:var(--radius-soft);overflow:hidden;background:#0d0716;color:#fff}
-.app-wordscene{--depth:9em;--slot:min(3.3em,calc(15em/var(--count)));--turning:.9s cubic-bezier(.45,0,.55,1);font-size:min(3.6cqw,calc((var(--screen) - 400px)/23),20px);height:23em;display:grid;place-items:center;perspective:52em;perspective-origin:50% 40%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#4a3468,#0d0716 75%)}
-.app-room{position:relative;width:24em;height:9em;margin-top:3em;transform-style:preserve-3d;transform:rotateX(-27deg)}
-.app-room>*{position:absolute}
-.app-wordglass{inset:-6.5em 0 -1em;border:.35em solid #dfe9f5;border-radius:.5em;background:linear-gradient(115deg,#9cc4ee38 20%,#ffffff57 34%,#9cc4ee2b 46%,#9cc4ee38 70%,#ffffff40 78%,#9cc4ee2b);box-shadow:0 0 2.5em #9cc4ee73,inset 0 0 2em #cfe6ff4d}
-.app-sheet{inset:1.6em 4em;display:grid;place-items:center;border-radius:.4em;background:#fffaf0;box-shadow:0 0 1.2em #0006;transition:transform var(--turning),background-color .3s}
-.app-sheet.is-sheet{transform:translateZ(var(--depth))}
-.is-turned .app-sheet.is-sheet{transform:translateZ(var(--depth)) rotateY(180deg)}
-.app-sheet.is-image{filter:brightness(.88);transform:translateZ(calc(-1*var(--depth)))}
-.is-turned .app-sheet.is-image{transform:translateZ(calc(-1*var(--depth))) rotateY(-180deg)}
-.is-clear .app-sheet{background:#bfe9ff3d;box-shadow:inset 0 0 0 .12em #e6f7ffb3}
-/* Paper shows its word on one side only. It comes and goes when the sheet is seen from the edge. */
-.app-inkletters{display:flex;opacity:1;transition:opacity 0s .45s}
-.app-inkletters b{text-align:center;font:700 calc(var(--slot)*1.2)/1 var(--font-read);width:calc(1em/1.2);color:hsl(var(--hue) 85% 36%)}
-.is-clear .app-inkletters b{color:hsl(var(--hue) 95% 72%);text-shadow:0 0 .2em #0008}
-.is-image .app-inkletters,.is-turned .is-sheet .app-inkletters{opacity:0}
-.is-turned .is-image .app-inkletters,.is-clear .app-sheet .app-inkletters{opacity:1}
-.app-beam{left:calc(50% + (var(--at) - (var(--count) - 1)/2)*var(--slot) - .09em);bottom:calc(1.6em - var(--depth));width:.18em;height:calc(2*var(--depth));transform:rotateX(90deg);background:repeating-linear-gradient(hsl(var(--hue) 95% 68%) 0 .55em,#fff0 .55em 1em)}
-.app-wordmirror input{width:9.5em;min-width:0;height:var(--target);padding:0 var(--space-2);border:3px solid #a99bc0;border-radius:var(--radius-soft);background:#fffaf0;color:var(--ink);font-weight:700}
-@media(prefers-reduced-motion:no-preference){.app-beam{animation:app-beam .4s .85s both}}
-@keyframes app-beam{from{opacity:0}}
-@media(prefers-reduced-motion:reduce){.app-sheet,.app-inkletters{transition:none}}
-
-/* The elements. A phase is a shape before it is a colour: a full block, liquid at the bottom, loose dots. */
-.app-element{display:grid;place-items:center;width:100%;height:100%;border:2px solid var(--ink);border-radius:var(--radius-block);background:var(--surface);color:var(--ink);font-weight:700}
-.app-element.is-solid{background:var(--bedrock);color:var(--on-bedrock)}
-.app-element.is-liquid{border-color:var(--math);background:linear-gradient(var(--math-tint) 72%,var(--math) 72%);padding-bottom:18%}
-.app-element.is-gas{border:2px dotted var(--physics-edge);border-radius:14px;background:radial-gradient(var(--physics) 1.5px,transparent 2px) 0 0/9px 9px var(--surface)}
-.app-element.is-unknown{border:2px dashed var(--ink-soft);background:var(--ground);color:var(--ink-soft)}
+/* The elements */
 .f-pic.app-parade .app-element{width:72px;height:72px;font-size:30px}
 .app-elements{--target:64px;--cell:clamp(44px,calc((var(--screen) - 330px)/10),76px)}
 .app-elements p{margin:0}
@@ -439,34 +222,6 @@ button.app-pixel:not(:disabled):hover{background:#ffffff26}
 .app-later summary{min-height:var(--target);display:flex;align-items:center;cursor:pointer}
 .app-later summary::before{content:"▸";margin-right:var(--space-1)}
 .app-later[open] summary::before{content:"▾"}
-
-/* The number line. The number the child places stands on a flag above the tick. */
-.f-screen main:has(.app-line){grid-template-columns:minmax(0,1100px)}
-.f-screen main:has(.app-line)>.f-stack{max-width:none;width:100%}
-.app-line{width:100%}
-.app-ticks{display:flex;width:100%;border-radius:var(--radius-block);background:linear-gradient(var(--ink),var(--ink)) 0 104px/100% 5px no-repeat}
-.app-tick{position:relative;flex:1 1 0;min-width:0;height:176px;padding:0;border:0;border-radius:var(--radius-block);background:none;color:var(--ink);font:inherit;cursor:pointer;touch-action:manipulation}
-.app-tick:disabled{cursor:default}
-.app-tick::before{content:"";position:absolute;left:calc(50% - 2px);top:92px;width:4px;height:29px;background:var(--ink)}
-.app-tick.is-marked::before{top:84px;height:45px}
-.app-tick>span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
-.app-under{top:134px;font-size:28px;line-height:36px}
-.app-flag:not(:empty){top:6px;padding:0 10px;border:3px solid var(--part-a);border-radius:var(--radius-block);background:var(--part-a-tint);color:var(--part-a);font-size:30px;line-height:44px;z-index:1}
-.app-flag:not(:empty)::after{content:"";position:absolute;left:calc(50% - 2.5px);top:100%;width:5px;height:50px;background:var(--part-a)}
-.app-ahead svg{transform:scaleX(-1)}
-.app-line .f-btn:disabled{border-color:var(--ink-soft);color:var(--ink-soft);opacity:.45;cursor:default}
-
-/* Order: the slots stand on one line, like the numbers do */
-.f-screen main:has(.app-order){grid-template-columns:minmax(0,1000px)}
-.f-screen main:has(.app-order)>.f-stack{max-width:none}
-.app-order,.app-order .f-slots{width:100%}
-.app-order .f-slots{flex-wrap:nowrap;align-items:stretch}
-.app-order .app-slot{flex:0 1 185px;min-width:0}
-/* A long text takes more lines, and then the whole row grows. */
-.app-order .f-slot{width:100%;min-width:0;height:auto;min-height:calc(var(--target) + 8px);padding:4px}
-.app-order .f-tile{min-width:110px}
-.app-order .f-tile,.app-order .f-slot{font-size:34px;line-height:44px}
-@container(max-width:900px){.app-order .f-slot{font-size:27px;line-height:36px}}
 
 /* A question over a wide answer may use the whole width, so the answer and its button stay on the screen. */
 .f-screen main:has(.app-line,.app-order,.app-sort):not(.is-step)>.f-stack>.f-read p{max-width:none}
@@ -532,10 +287,6 @@ button.app-pixel:not(:disabled):hover{background:#ffffff26}
 /* A finger that taps twice or rests must not zoom the page, mark text or open a menu. */
 body{touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 input,textarea{-webkit-user-select:text;user-select:text}
-/* The digits are what the child reads on the pad. */
-.f-pad .f-btn{font-size:30px}
-/* Another task stands apart from the answer, so a finger that misses does not skip the task. */
-.f-row>[data-aside]{margin-left:auto}
 /* A large screen with a mouse is seen from further away than an iPad in the hands: everything grows. */
 :root{--zoom:1;--screen:calc(100dvh / var(--zoom))}
 @media(pointer:fine) and (min-width:1500px) and (min-height:850px){:root{--zoom:1.25}}
@@ -638,3 +389,11 @@ html{zoom:var(--zoom)}
 .app-user{display:inline-flex;align-items:center;gap:var(--space-1);min-height:56px;padding:4px 14px 4px 6px;border:3px solid var(--ink);border-radius:var(--radius-soft);background:var(--surface);color:var(--ink);text-decoration:none}
 .app-user .f-pic svg{width:64px;height:44px}
 @media(max-width:900px){.app-dream-top{grid-template-columns:minmax(0,1fr)}.app-frame{grid-template-columns:100px minmax(0,1fr)}}
+
+/* The page that shows the design system */
+.app-design{display:grid;gap:var(--space-5);padding:0 var(--space-3) var(--space-5)}
+.app-design>section{display:grid;gap:var(--space-2);justify-items:start;container-type:inline-size}
+.app-swatch,.app-sign{display:inline-flex;align-items:center;gap:var(--space-1);min-width:150px}
+.app-swatch i{width:40px;height:40px;border:2px solid var(--ink);border-radius:var(--radius-block)}
+.app-sign svg{width:36px;height:36px}
+.app-samples>span{width:72px;height:72px}

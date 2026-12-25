@@ -1,0 +1,158 @@
+@page "/design"
+@inject AppState State
+
+@* The design system as it looks in the app: every component with an example. Only in a debug build, see Fundament.App.csproj. *@
+<div class="f-app">
+    <header class="f-top">
+        <h1 class="title">Designsystemet</h1>
+        <a class="f-btn label" href="">Luk</a>
+    </header>
+    <main class="app-design">
+        <section>
+            <h2 class="question">Fagenes farver og former</h2>
+            <p class="adult">SubjectTheme.Of(fag) giver farverne, og familien giver formen.</p>
+            <div class="f-row">
+                @foreach (Subject subject in State.Package.Graph.Subjects)
+                {
+                    <span @key="subject.Id" class="f-node label is-place @SubjectTheme.Of(subject)"><Icon Name="@subject.Id" /><span>@subject.Label</span></span>
+                }
+            </div>
+        </section>
+
+        <section>
+            <h2 class="question">Farver med betydning</h2>
+            <div class="f-row adult">
+                @foreach ((string colour, string meaning) in Colours)
+                {
+                    <span class="app-swatch"><i style="background:var(--@colour)"></i><b>--@colour</b> @meaning</span>
+                }
+            </div>
+        </section>
+
+        <section>
+            <h2 class="question">Skrift</h2>
+            @foreach (string style in (string[])["title", "question", "read-large", "read-medium", "label", "number", "adult"])
+            {
+                <span class="@style">@style: 24 tænder på hjulet</span>
+            }
+        </section>
+
+        <section>
+            <h2 class="question">Icon og ActionButton</h2>
+            <div class="f-row adult">
+                @foreach (string sign in Icon.Signs)
+                {
+                    <span @key="sign" class="app-sign"><Icon Name="@sign" />@sign</span>
+                }
+            </div>
+            <div class="f-row">
+                <ActionButton Icon="check" Name="Svar" IsMain />
+                <ActionButton Icon="die" Name="En anden opgave" />
+                <ActionButton Icon="down" Name="@ButtonNames.StepDown("Tælle")">Tælle</ActionButton>
+                <SpeechButton Text="Tilbage" />
+                <SizeStepper Sizes="[10, 20, 100]" @bind-Size="size" />
+            </div>
+            <Trail Subject="First.Subject" />
+        </section>
+
+        <section>
+            <h2 class="question">ConceptStone</h2>
+            <div class="f-row">
+                @foreach (ConceptState state in Enum.GetValues<ConceptState>())
+                {
+                    <ConceptStone @key="state" Subject="First.Subject" Label="@state.ToString()" State="state" />
+                }
+                <ConceptStone Subject="First.Subject" Label="IsUnbuilt" State="ConceptState.Open" IsUnbuilt />
+                <ConceptStone Subject="First.Subject" Label="IsGoal" State="ConceptState.Open" IsGoal />
+            </div>
+        </section>
+
+        <section>
+            <h2 class="question">MasteryTrack</h2>
+            <div class="f-row">
+                <MasteryTrack Laid="2" IsAttempts="false" />
+                <MasteryTrack Laid="5" IsAttempts="false" />
+                <MasteryTrack Laid="5" IsAttempts="true" />
+            </div>
+        </section>
+
+        <section>
+            <h2 class="question">ReadAloud og svar</h2>
+            <ReadAloud Text="Det {a:store} hjul drejer én gang. Så drejer det {b:lille} hjul to gange." />
+            <div class="f-feedback f-feedback--correct"><Icon Name="check" /><p class="read-medium">f-feedback--correct er den eneste farve for rigtigt.</p></div>
+            <div class="f-feedback"><Icon Name="not-yet" /><p class="read-medium">f-feedback er ikke endnu. Der er ingen farve for forkert.</p></div>
+        </section>
+
+        @foreach (LearningTask task in Tasks)
+        {
+            <section @key="task.Id" data-form="@task.GetType().Name">
+                <h2 class="question">TaskAnswer: @task.GetType().Name</h2>
+                <TaskAnswer Task="task" HasMinus="true" AnswerChanged="a => answers[task.Id] = a" />
+                <p class="adult">Svar: @(answers.GetValueOrDefault(task.Id) ?? "ikke færdigt")</p>
+            </section>
+        }
+
+        <section>
+            <h2 class="question">KaleidoscopeView</h2>
+            <KaleidoscopeView />
+        </section>
+
+        <section>
+            <h2 class="question">WordMirror</h2>
+            <WordMirror Begin="@(new("SOL", false))" />
+        </section>
+
+        <section>
+            <h2 class="question">ElementCell og AnimalFigure</h2>
+            <AnimalFigures />
+            <div class="f-row app-samples">
+                @foreach (Phase phase in Enum.GetValues<Phase>())
+                {
+                    <span @key="phase"><ElementCell Phase="phase">H</ElementCell></span>
+                }
+                @foreach (string animal in ButtonNames.Animals.Keys)
+                {
+                    <span @key="animal"><AnimalFigure Name="@animal" /></span>
+                }
+            </div>
+        </section>
+    </main>
+</div>
+
+@code {
+    private static readonly (string Name, string Meaning)[] Colours =
+    [
+        ("ink", "tekst og streger"), ("ink-soft", "det, der er mindre vigtigt"), ("surface", "arbejdsfladen"), ("ground", "flade under"),
+        ("bedrock", "fundamentet, altid nederst"), ("part-a", "den første del, tegning og tekst"), ("part-a-tint", "fyld i del a"),
+        ("part-b", "den anden del, også understreget"), ("part-b-tint", "fyld i del b"), ("correct", "rigtigt"), ("spoken", "ordet, der læses op"),
+    ];
+
+    // One of each form. A new form belongs here too: a test finds the ones that are missing.
+    private static readonly LearningTask[] Tasks =
+    [
+        new NumberTask("number", "", "", "", "", 12),
+        new GridTask("grid", "", "", "", "", 12),
+        new LineTask("line", "", "", "", "", 7, 0, 10, 1, [0, 5, 10]),
+        new OrderTask("order", "", "", "", "", ["1", "3", "8", "20"]),
+        new GearTask("gear", "", "", "", "", [24, 12, 16]),
+        new MirrorTask("mirror", "", "", "", "", new MirrorBoard(["..#", "###", "#.#"], MirrorSide.Right)),
+        new BuildWordTask("build", "", "", "", "", "tandhjul", ["tand", "hjul"], ["sol"]),
+        new SplitWordTask("split", "", "", "", "", "tandhjul", ["tand", "hjul"]),
+        new MatchWordsTask("match", "", "", "", "", [new("ko", "animal-cow"), new("hund", "animal-dog"), new("and", "animal-duck")], ["mus"]),
+        new FillSentencesTask("fill", "", "", "", "", [new("Det _ en ko.", "er", "animal-cow"), new("En hund _ en and.", "og", "animal-dog")], ["jeg"]),
+        new SortTask("sort", "", "", "", "",
+        [
+            new("Pattedyr", [new("cow", "ko", "animal-cow"), new("dog", "hund", "animal-dog")]),
+            new("Fugl", [new("duck", "and", "animal-duck"), new("owl", "ugle", "animal-owl")]),
+        ]),
+        new EvidenceTask("evidence", "", "", "", "",
+            new Passage(["Himlen er grå.", "Vejen er våd.", "En hund løber.", "Døren er åben.", "Lyset er tændt.", "Uret er otte."]), ["Vejen er våd."]),
+        new MarkWordsTask("mark", "", "", "", "", "[Katten] sover på en [stol]."),
+        new PunctuateTask("punctuate", "", "", "", "", "Solen skinner. Vi går ud.", PunctuateTask.FullStop),
+    ];
+
+    private readonly Dictionary<string, string?> answers = [];
+    private int size = 20;
+
+    private Concept First => State.Package.Graph.Concepts.First();
+}

@@ -1,4 +1,4 @@
-@inject AppState State
+@inject IFigures Figures
 
 <TileSlots Tiles="Task.Tiles" Initial="Task.Read(Initial)" Count="Task.Sentences.Count" Disabled="@Disabled" Style="app-fill" Above="Start" After="End"
            Filled="words => AnswerChanged.InvokeAsync(words is null ? null : Task.Format(words))" />
@@ -16,7 +16,7 @@
     private RenderFragment<int> Start => index =>
         @<text>
             <SpeechButton Text="@Task.Sentences[index].Whole" Label="@($"Læs sætning {index + 1} op")" />
-            @((MarkupString)(State.FigureMarkup(Task.Sentences[index].Figure) ?? ""))
+            @((MarkupString)(Figures.FigureMarkup(Task.Sentences[index].Figure) ?? ""))
             <span>@Task.Sentences[index].Before</span>
         </text>;
 
