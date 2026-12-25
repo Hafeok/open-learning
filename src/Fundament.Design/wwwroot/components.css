@@ -485,6 +485,29 @@ button.app-pixel:not(:disabled):hover{background:#ffffff26}
 .app-ahead svg{transform:scaleX(-1)}
 .app-line .f-btn:disabled{border-color:var(--ink-soft);color:var(--ink-soft);opacity:.45;cursor:default}
 
+/* The coordinate system. One unit is the way from one line to the next, and there is one unit more for the numbers. */
+.app-plane{display:grid;grid-template-columns:max-content;gap:var(--space-1);justify-items:center;justify-self:center;--rest:350px;--unit:min(64px,(100cqw - 40px)/(var(--cols) + 1),(100dvh - var(--rest))/(var(--rows) + 1))}
+@container(max-width:900px){.app-plane{--rest:calc(590px + 46px*var(--ask))}.f-screen main:has(.app-plane) :is(.f-stack,.f-read,.read-large){max-width:640px}}
+.app-board{position:relative;display:grid;grid-template:repeat(calc(var(--rows) + 1),var(--unit))/repeat(calc(var(--cols) + 1),var(--unit));grid-row:2}
+.app-board svg{position:absolute;pointer-events:none;inset:0;width:100%;height:100%}
+.app-board path{stroke:var(--ink-soft);stroke-width:.025;opacity:.55}
+.app-board path.is-axis{stroke:var(--ink);stroke-width:.08;opacity:1}
+.app-board span{align-self:center;justify-self:end;padding-right:6px;font-size:clamp(16px,calc(var(--unit)*.42),24px);font-weight:700;line-height:1;white-space:nowrap}
+.app-board .is-across{align-self:start;justify-self:center;padding:4px 0 0}
+.app-board .is-given{fill:var(--part-b)}
+.app-board button{position:relative;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.app-board button:disabled{cursor:default}
+.app-board button::after{content:"";position:absolute;inset:27%;border-radius:50%}
+.app-board button:not(:disabled,[aria-pressed=true]):hover::after{background:var(--part-a-tint)}
+.app-board button[aria-pressed=true]::after{inset:22%;background:var(--part-a)}
+.app-board button.is-last:not(:disabled)::after{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--part-a)}
+.app-up-name{grid-row:1;justify-self:start}
+.app-across-name{grid-row:3;justify-self:end}
+.app-plane>.f-row{grid-row:4;flex-wrap:nowrap}
+.app-plane .is-up svg{transform:rotate(90deg)}
+.app-plane .is-down svg{transform:rotate(-90deg)}
+.app-plane .f-btn:disabled{border-color:var(--ink-soft);color:var(--ink-soft);opacity:.45;cursor:default}
+
 /* Order: the slots stand on one line, like the numbers do */
 .f-screen main:has(.app-order){grid-template-columns:minmax(0,1000px)}
 .f-screen main:has(.app-order)>.f-stack{max-width:none}
@@ -496,6 +519,21 @@ button.app-pixel:not(:disabled):hover{background:#ffffff26}
 .app-order .f-tile{min-width:110px}
 .app-order .f-tile,.app-order .f-slot{font-size:34px;line-height:44px}
 @container(max-width:900px){.app-order .f-slot{font-size:27px;line-height:36px}}
+/* Tiles with whole sentences take two rows, not four. */
+.app-order.is-long :is(.f-tile,.f-slot){font-size:23px;line-height:28px}
+.is-long .f-tile{padding-inline:12px}
+/* A sideways iPad is low. There the figure stands beside the question, and the tiles have the whole width below them. */
+@media(min-width:901px) and (max-height:800px){
+  .f-screen main.is-step:has(.app-order .f-slots){grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1180px;gap:12px var(--space-3)}
+  .f-screen main.is-step:has(.app-order .f-slots) .app-figure svg{max-height:min(230px,33vh)}
+  .f-screen main.is-step:has(.app-order .f-slots)>.f-stack{display:contents}
+  .f-screen main.is-step:has(.app-order .f-slots)>.f-stack>:not(.f-read){grid-column:1/-1}
+  .app-order .f-tiles{gap:var(--space-1)}
+  .app-order:not(.is-long) :is(.f-tile,.f-slot){font-size:28px;line-height:34px}
+  .is-long .f-slots{gap:var(--space-1)}
+  .is-long .f-tile{min-height:56px;height:56px}
+  .f-screen main.is-step:is(:has(.is-long),:has(.app-order):has(.f-feedback)) .app-figure svg{max-height:166px}
+}
 
 /* The digits are what the child reads on the pad. */
 .f-pad .f-btn{font-size:30px}

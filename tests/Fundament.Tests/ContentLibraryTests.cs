@@ -70,7 +70,8 @@ public class ContentLibraryTests
     }
 
     // The index is made from the readable part, as a newer app would make it.
-    private void PublishModule(string version, string question, string step, string tasks = "f:tasks ()")
+    // Recordings have their text as their sound.
+    private void PublishModule(string version, string question, string step, string tasks = "f:tasks ()", params string[] recorded)
     {
         string Text(string t) => $"""
             @prefix f: <https://example.org/fundament#> .
@@ -78,7 +79,19 @@ public class ContentLibraryTests
             """;
         IndexedModule known = ContentIndex.Build([Text("f:tasks ()")]).Modules.Single();
         string hash = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(Text(tasks))));
-        source.Publish(version, ("index.json", new ContentIndex([known with { Files = [hash] }]).ToJson()), ("modules/a.ttl", Text(tasks)));
+        const string concept = """
+            @prefix f: <https://example.org/fundament#> .
+            f:Fag a f:Subject ; f:label "Fag" .
+            f:a a f:Concept ; f:label "A" ; f:subject f:Fag .
+            """;
+        source.Publish(
+            version,
+            [
+                ("index.json", new ContentIndex([known with { Files = [hash] }]).ToJson()),
+                ("curriculum/a.ttl", concept),
+                ("modules/a.ttl", Text(tasks)),
+                .. recorded.Select(text => (Speech.PathOf(text), text)),
+            ]);
     }
 
     [Fact]
@@ -190,6 +203,48 @@ public class ContentLibraryTests
         Assert.Equal(["", "other"], cache.Files.Values.Order(StringComparer.Ordinal));
     }
 
+    [Fact]
+    public async Task A_subject_without_sound_keeps_the_question_and_what_is_used_elsewhere()
+    {
+        PublishModule("1", "Q?", "S.", recorded: ["Q?", "S.", "Hjem"]);
+        LoadedContent content = (await NewLibrary().FetchUpdateAsync())!;
+        ManifestFile only = Assert.Single(content.SpeechOnlyIn(new HashSet<string> { "Fag" }));
+        Assert.Equal(Speech.PathOf("S."), only.Path);
+        Assert.Equal(7, only.Size);
+        Assert.Empty(content.SpeechOnlyIn(new HashSet<string> { "Other" }));
+
+        ContentLibrary library = NewLibrary();
+        library.Unwanted = new HashSet<string> { only.Sha256 };
+        await library.FetchTheRestAsync(content);
+        Assert.DoesNotContain(only.Path, source.Fetched);
+        Assert.Superset(new HashSet<string> { "Q?", "Hjem" }, cache.Files.Values.ToHashSet());
+
+        library.Unwanted = new HashSet<string>();
+        source.Fetched.Clear();
+        await library.FetchTheRestAsync(content);
+        Assert.Equal([only.Path], source.Fetched);
+
+        library.Unwanted = new HashSet<string> { only.Sha256 };
+        await library.RemoveUnwantedAsync();
+        Assert.DoesNotContain("S.", cache.Files.Values);
+        Assert.Contains("Q?", cache.Files.Values);
+    }
+
+    [Fact]
+    public async Task Two_that_fetch_the_rest_at_once_fetch_each_file_once()
+    {
+        LoadedContent content = (await NewLibrary().FetchUpdateAsync())!;
+        source.Fetched.Clear();
+        source.Wait = new TaskCompletionSource();
+        ContentLibrary library = NewLibrary();
+
+        Task both = Task.WhenAll(library.FetchTheRestAsync(content), library.FetchTheRestAsync(content));
+        source.Wait.SetResult();
+        await both;
+
+        Assert.Equal(["figures/x.svg"], source.Fetched);
+    }
+
     private sealed class FakeSource : IContentSource
     {
         public Dictionary<string, string> Files { get; } = [];
@@ -200,6 +255,9 @@ public class ContentLibraryTests
 
         public bool IsOffline { get; set; }
 
+        /// <summary>Holds every file back until it is set.</summary>
+        public TaskCompletionSource? Wait { get; set; }
+
         public void Publish(string version, params (string Path, string Text)[] files)
         {
             foreach ((string path, string text) in files)
@@ -208,17 +266,18 @@ public class ContentLibraryTests
             }
 
             string list = string.Join(", ", files.Select(f =>
-                $$"""{ "path": "{{f.Path}}", "sha256": "{{Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(f.Text)))}}" }"""));
+                $$"""{ "path": "{{f.Path}}", "sha256": "{{Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(f.Text)))}}", "size": 7 }"""));
             Manifest = $$"""{ "version": "{{version}}", "schema": 1, "files": [{{list}}] }""";
         }
 
         public Task<string> ReadManifestAsync() =>
             IsOffline ? throw new HttpRequestException() : Task.FromResult(Manifest);
 
-        public Task<byte[]> ReadFileAsync(string path)
+        public async Task<byte[]> ReadFileAsync(string path)
         {
             Fetched.Add(path);
-            return IsOffline ? throw new HttpRequestException() : Task.FromResult(Encoding.UTF8.GetBytes(Files[path]));
+            await (Wait?.Task ?? Task.CompletedTask);
+            return IsOffline ? throw new HttpRequestException() : Encoding.UTF8.GetBytes(Files[path]);
         }
     }
 
@@ -249,6 +308,16 @@ public class ContentLibraryTests
 
         public Task WriteSpeechAsync(string sha256, byte[] recording) =>
             WriteFileAsync(sha256, Encoding.UTF8.GetString(recording));
+
+        public Task RemoveAsync(IReadOnlyCollection<string> sha256)
+        {
+            foreach (string file in sha256)
+            {
+                Files.Remove(file);
+            }
+
+            return Task.CompletedTask;
+        }
 
         public Task KeepOnlyAsync(IReadOnlyCollection<string> sha256)
         {

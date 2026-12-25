@@ -1,13 +1,13 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
 # - Tal: kan tælles på figuren eller følger af, at luft og vand bytter plads.
 # - Sortering: et fakta. Kilden står på hvert kort som f:source. Kortene er kontrolleret mod en særskilt tabel.
-# - Vægt: tør luft vejer 1,29 gram pr. liter ved 0 grader (https://snl.no/luft) og cirka 1,2 ved 20 grader.
+# - Vægt: tør luft vejer 1,29 gram pr. liter ved 0 grader og cirka 1,2 ved 20 grader.
 #   En stue på 50 kubikmeter har derfor cirka 60 kilo luft. Bolden bliver tungere, fordi der bliver presset mere luft
 #   ind på næsten samme plads. En blød ballon ville ikke vise det, for den bliver også båret af luften omkring den.
 #
-# Luft er 78 procent kvælstof og 21 procent ilt: https://lex.dk/luft. Hammeren og fjeren på Månen, Apollo 15, 1971: https://en.wikipedia.org/wiki/Apollo_15
 
 f:modul-luft-er-noget a f:Module ;
   f:teaches f:luft-er-noget ;
@@ -16,7 +16,10 @@ f:modul-luft-er-noget a f:Module ;
     [ f:figure "air-in-glass" ;
       f:text "Et tomt glas er ikke tomt. Det er fyldt med {a:luft}. Luften er der, selv om du ikke kan se den."@da ]
     [ f:figure "air-hundred" ;
-      f:text "Hvad er luft så? Det er en blanding af gasser. Af 100 dele luft er {b:78 kvælstof} og {a:21 ilt}. Den sidste er flere slags gas. Det er ilten, din krop skal bruge, når du trækker vejret."@da ]
+      f:text "Hvad er luft så? Det er en blanding af gasser. Af 100 dele luft er {b:78 kvælstof} og {a:21 ilt}. Den sidste er flere slags gas. Det er ilten, din krop skal bruge, når du trækker vejret."@da ;
+      f:sources (
+        [ f:claim "Luft er cirka 78 procent kvælstof og 21 procent ilt."@da ; f:title "Luftforurening" ; f:url <https://lex.dk/luftforurening_-_enheder_for_koncentration> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "air-under-water" ;
       f:text "Vend glasset på hovedet, og tryk det lige ned i {b:vand}. Vandet kan næsten ikke komme ind, for {a:luften} er der allerede."@da ]
     [ f:figure "air-bubbles" ;
@@ -28,11 +31,18 @@ f:modul-luft-er-noget a f:Module ;
     [ f:figure "air-parachute" ;
       f:text "Når noget falder, skal det skubbe {a:luften} væk. En stor, let ting skal skubbe meget luft væk, så den daler langsomt. En sten er lille og tung, så luften bremser den kun lidt."@da ]
     [ f:figure "air-parachute" ;
-      f:text "Hvad nu, hvis der ingen luft var? På Månen er der ingen. I 1971 slap en astronaut en hammer og en fjer på samme tid deroppe. De ramte jorden samtidig. Det er kun luften, der får fjer til at dale."@da ]
+      f:text "Hvad nu, hvis der ingen luft var? På Månen er der ingen. I 1971 slap en astronaut en hammer og en fjer på samme tid deroppe. De ramte jorden samtidig. Det er kun luften, der får fjer til at dale."@da ;
+      f:sources (
+        [ f:claim "Månen er for lille til at holde på en atmosfære."@da ; f:title "Månen" ; f:url <https://lex.dk/Månen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I 1971 slap en astronaut fra Apollo 15 en hammer og en fjer på Månen."@da ; f:title "Apollo 15" ; f:url <https://en.wikipedia.org/wiki/Apollo_15> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "air-ball-heavier" ;
       f:text "Luft vejer også noget. Her er to ens bolde. Den ene er pumpet {a:hård}. Den har mere luft i sig, og derfor er den en lille smule tungere."@da ]
     [ f:figure "air-room" ;
-      f:text "En liter luft vejer kun lidt over 1 gram. Men der er meget luft i en stue. Tilsammen vejer den omtrent lige så meget som en voksen."@da ]
+      f:text "En liter luft vejer kun lidt over 1 gram. Men der er meget luft i en stue. Tilsammen vejer den omtrent lige så meget som en voksen."@da ;
+      f:sources (
+        [ f:claim "Tør luft vejer 1,29 gram pr. liter ved 0 grader."@da ; f:title "luft" ; f:url <https://snl.no/luft> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "air-thinner" ;
       f:text "Luften ligger tættest nede ved jorden, for {a:luften ovenover} trykker på den. Jo højere du kommer op, jo tyndere er den. På de højeste bjerge har mange ilt med på ryggen. Længere oppe er der næsten ingenting. Så er man i rummet."@da ]
   ) ;

@@ -36,7 +36,7 @@ def examples():
         "thermometer(x, y, 0.4)": p.thermometer(350, 290, .4), 'bubble(x, y, 300, 110, "...")': p.bubble(200, 80, 300, 110, "Hvorfor|flyder is?"),
         "clock(x, y, 3, 40)": p.clock(350, 160, 3, 40, 120), "tick(x, y), cross(x, y)": p.tick(280, 160, 3) + p.cross(420, 160, 3),
         "arrow(...), arc(...)": f.arrow(80, 160, 280, 160, f.A) + f.arc(480, 160, 80, 0, 270, f.B),
-        "number_line(...), hop(...)": hops(), "boxes(...)": f.boxes([3, 6, 9, "?"], 100, 130, 80, 40, {3: f.A})[0],
+        "number_line(...), hop(...)": hops(), "plane(...)": graph(), "boxes(...)": f.boxes([3, 6, 9, "?"], 100, 130, 80, 40, {3: f.A})[0],
         "table([[...], [...]], x, y)": f.table([["Kilo", 1, 2], ["Gram", 1000, 2000]], 200, 80, 150), "steps([...])": f.steps(["Vand", "Damp", "Sky", "Regn"], y=120),
         "ground(y)": p.ground(260), 'label(x, y, "kant", A, to=(...))': p.crate(300, 100, 120, 120) + f.label(240, 100, "kant", f.A, (300, 130)),
         'reuse("animal-cow", part=B)': f.reuse("animal-cow", 150, 30, 2.5, f.B),
@@ -47,6 +47,11 @@ def examples():
 def hops():
     body, at = f.number_line(60, 640, 200, 0, 10, marks=[0, 5, 10])
     return body + f.hop(at(2), at(5), 180, words="+3") + f.hop(at(5), at(9), 180, words="+4", colour=f.B)
+
+
+def graph():
+    body, at = f.plane(120, 50, 420, 210, (-2, 5, 1), (-2, 5, 1), ("timer", "grader"))
+    return body + f.line(*at(-2, -1), *at(4, 5), f.A) + f.dot(*at(1, 2), colour=f.B)
 
 
 def new_names():
