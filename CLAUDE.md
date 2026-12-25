@@ -3,6 +3,7 @@
 Fundament is a learning platform in the browser. Start with `README.md`, then `02-beslutninger.md`. All content follows `11-indholdsspecifikation.md`.
 
 - Content is in Danish. Code, comments and commits are in English.
+- The `laerer` agent in `.claude/agents/` reviews modules and proposes new content. It never approves or edits.
 - Content (`content/`, `curriculum/`, `matematik.ttl`) goes in a pull request of its own, and a human merges it. Code and documentation need green tests.
 
 ## This repository is public
