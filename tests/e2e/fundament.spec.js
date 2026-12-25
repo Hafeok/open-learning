@@ -19,6 +19,7 @@ const elements = await readFile(new URL('./elements.table', import.meta.url), 'u
 const sizes = await readFile(new URL('./sizes.ttl', import.meta.url), 'utf8');
 const match = await readFile(new URL('./match.ttl', import.meta.url), 'utf8');
 const line = await readFile(new URL('./line.ttl', import.meta.url), 'utf8');
+const written = await readFile(new URL('./written.ttl', import.meta.url), 'utf8');
 const sentence = await readFile(new URL('./sentence.ttl', import.meta.url), 'utf8');
 const fill = await readFile(new URL('./fill.ttl', import.meta.url), 'utf8');
 const evidence = await readFile(new URL('./evidence.ttl', import.meta.url), 'utf8');
@@ -140,6 +141,20 @@ test('explanation, wrong answer, foundation and back, mastery @touch', async ({ 
     const today = await page.evaluate(() => { const d = new Date(); return [d.getDate(), d.getMonth(), d.getFullYear()]; });
     await expect(page.locator('section').filter({ has: page.getByRole('heading', { name: 'Mestret' }) }))
         .toContainText(`${today[0]}. ${months[today[1]]} ${today[2]}`);
+});
+
+test('a module says where its facts come from, and which pages someone has read @touch', async ({ page }) => {
+    await openTasks(page);
+    await page.getByRole('link', { name: 'Hvor ved vi det fra?' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hvor ved vi det fra?');
+    await expect(page.getByRole('listitem').filter({ hasText: 'En husbåd er en båd, man bor på.' })).toContainText('Læst 25.12.2026');
+    await expect(page.getByRole('listitem').filter({ hasText: 'En båd flyder.' })).toContainText('Ikke læst igennem endnu');
+    const link = page.getByRole('link', { name: 'Husbåd, example.org' });
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.getByRole('link', { name: 'Tilbage til Sammensatte ord' }).click();
+    await expect(page.getByText('Et spørgsmål?')).toBeVisible();
 });
 
 test('the child goes back to an answer and makes it again @touch', async ({ page }) => {
@@ -1132,6 +1147,58 @@ test('puts a number on a line and tiles in order @touch', async ({ page, context
     }
     await answer(page);
     await expect(page.getByRole('status')).toContainText('Ja. Fordi o2.');
+    await next(page);
+
+    // Where the step is a fraction, so are the ticks.
+    await expect(page.getByRole('button', { name: 'Stregen ved 1/2' })).toBeVisible();
+    await tick(7).click();
+    await expect(tick(7)).toHaveText('3/4');
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi l2.');
+});
+
+test('writes a number with a comma, and a fraction @touch', async ({ page, context }) => {
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('modules/written.ttl', written));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'written', files } }));
+    await context.route('**/content/modules/written.ttl', route => route.fulfill({ body: written }));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: written')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page);
+    await page.getByRole('link', { name: 'Hvad er der mellem tallene? Tælle' }).click();
+    await page.getByRole('button', { name: 'Til opgaven' }).click();
+
+    const field = page.getByLabel('Dit svar');
+    const press = async names => {
+        for (const name of names) {
+            await page.getByRole('button', { name, exact: true }).click();
+        }
+    };
+
+    // The beginning of a number is not an answer yet.
+    await press(['0', 'Komma']);
+    await expect(field).toHaveValue('0,');
+    await expect(page.getByRole('button', { name: 'Svar', exact: true })).toHaveAttribute('aria-disabled', 'true');
+    await press(['7']);
+    await expect(page.getByRole('button', { name: 'Komma' })).toBeDisabled();
+    const boxes = await Promise.all(['Slet', 'Brøkstreg'].map(name => page.getByRole('button', { name }).boundingBox()));
+    expect(boxes[0].y).toBe(boxes[1].y);
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi n1.');
+    await next(page);
+
+    // The value is right, but the task asks for the shortest way to write it.
+    await press(['6', 'Brøkstreg', '8']);
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ikke endnu. Vink n2.');
+    await page.getByRole('button', { name: 'Prøv igen' }).click();
+    await press(['Slet', 'Slet', 'Slet', '3']);
+    await field.press('/');
+    await press(['4']);
+    await expect(field).toHaveValue('3/4');
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi n2.');
 });
 
 test('the tree begins at the top, and what the child masters lights the way down @touch', async ({ page, context }) => {
