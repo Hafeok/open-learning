@@ -77,6 +77,7 @@
 | 37 | GitHub bygger siden, når alle tests er grønne, og serveren henter den færdige | Serveren skal ikke have .NET, det samme virker på arm64 og x64, og en fejl på `main` når ikke børnene |
 | 58 | Tidspunktet for mestring regnes ud af svarene og er ikke en event. Forældresiden viser datoen | Efter en import kan de 5 svar komme fra to enheder, og så har ingen af dem set det ske. Det virker også for det, der allerede er mestret |
 | 59 | Dyr, tal/figur og talstørrelse er events. Navn og alder er stadig indstillinger på enheden | Det nyeste valg gælder, også efter en import. Det, der er skrevet i loggen, bliver i dens historik, og derfor holdes navn og alder ude |
+| 69 | En agent, `laerer`, læser moduler igennem som lærer med speciale i børn og unge med høj IQ og foreslår nyt. Den retter og godkender aldrig selv | Testene ser formen, ikke om forklaringen er dyb og sand. Redaktøren godkender stadig alt indhold |
 
 ### Kontrol af opgaver
 

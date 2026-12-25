@@ -10,6 +10,17 @@ Reglerne for emner, moduler, opgaver og figurer står i [11-indholdsspecifikatio
 2. Kør `dotnet test`. Kendte fejl, der venter på redaktøren, står i lister i `ContentGraphTests.cs`. Ret indholdet, og slet linjen i samme pull request.
 3. Åbn en pull request, der kun har indhold. Redaktøren læser og godkender den.
 
+### Få et modul læst igennem
+
+`laerer` er en agent til Claude Code. Den er lærer med speciale i børn og unge med høj IQ, og den ser det, testene ikke kan: et *hvorfor*, der stopper for tidligt, et vink, der røber svaret, og en opgave med to rigtige svar. Den foreslår også nye trin, opgaver og moduler. Den retter og godkender aldrig noget.
+
+```text
+Lad laerer gennemgå Tandhjul
+Lad laerer finde de tre moduler, vi bør lave næste gang
+```
+
+Den står i [.claude/agents/laerer.md](../.claude/agents/laerer.md). Kontrollér dens fund, før du retter efter dem, især dem, der er mærket *skøn* eller *mangler kilde*.
+
 ### Ny opgaveform
 
 En ny form er en ny record i `LearningTask.cs`, en gren i `ContentPackage`, en shape med formens regler og en med dens felter, en svarkomponent i `TaskPlayer` og en linje i specifikationen. En test fejler, hvis specifikationen mangler et felt. Barnet kan gå tilbage til et svar, så en form skal kunne læse sit eget svar fra loggen igen (`CanShow`).
