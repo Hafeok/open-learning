@@ -16,7 +16,7 @@ public class ContentTests
 {
     private static readonly string[] TaskTypes =
     [
-        "TryTask", "BuildWordTask", "SplitWordTask", "NumberTask", "GridTask", "LineTask", "OrderTask", "GearTask", "MirrorTask",
+        "TryTask", "BuildWordTask", "SplitWordTask", "NumberTask", "GridTask", "LineTask", "PointTask", "OrderTask", "GearTask", "MirrorTask",
         "SortTask", "MatchWordsTask", "FillSentencesTask", "MarkWordsTask", "PunctuateTask", "EvidenceTask", "CalculationTemplate",
     ];
 
@@ -237,6 +237,10 @@ public class ContentTests
         Assert.All(ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<LineTask>(), t => Assert.True(t.IsPossible, t.Id));
 
     [Fact]
+    public void A_point_has_a_crossing_and_is_not_drawn_there_already() =>
+        Assert.All(ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<PointTask>(), t => Assert.True(t.IsPossible, t.Id));
+
+    [Fact]
     public void Tiles_to_order_are_distinct_and_do_not_lie_in_order_already() =>
         Assert.All(ContentFiles.Package.Modules.SelectMany(m => m.Tasks).OfType<OrderTask>(), t =>
         {
@@ -382,15 +386,7 @@ public class ContentTests
     [Fact]
     public void Every_fixed_name_of_a_button_is_in_the_list_of_names()
     {
-        string root = AppContext.BaseDirectory;
-        while (!File.Exists(Path.Combine(root, "Fundament.slnx")))
-        {
-            root = Path.GetDirectoryName(root)!;
-        }
-
-        IEnumerable<string> names = Directory
-            .EnumerateFiles(Path.Combine(root, "src", "Fundament.App"), "*.razor", SearchOption.AllDirectories)
-            .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
+        IEnumerable<string> names = Repository.Components("Fundament.App").Concat(Repository.Components("Fundament.Design"))
             .SelectMany(f => System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(f), "<ActionButton[^>]*? Name=\"(?<name>[^\"@]+)\""))
             .Select(m => m.Groups["name"].Value);
 
@@ -412,6 +408,11 @@ public class ContentTests
 
     private static Dictionary<string, string> TextsIn(string folder) =>
         ContentFiles.Paths.Where(p => p.StartsWith(folder, StringComparison.Ordinal)).ToDictionary(p => p, ContentFiles.Read);
+
+    /// <summary>A misspelt mark, such as {eng:Hello}, or one inside another would be shown to the child as it stands.</summary>
+    [Fact]
+    public void Every_mark_in_a_text_is_understood() =>
+        Assert.DoesNotContain(ContentFiles.Package.SpokenTexts.Select(MarkedText.Plain), t => t.Contains('{') || t.Contains('}'));
 
     [Fact]
     public void A_recording_is_found_by_the_text_without_marks()

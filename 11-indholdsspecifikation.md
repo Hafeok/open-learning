@@ -286,6 +286,7 @@ flowchart TD
   N -->|Ja, ren regning| CT[CalculationTemplate]
   N -->|Nej| NT[NumberTask]
   Q -->|En plads på en skala| LT[LineTask]
+  Q -->|Et punkt med to tal, eller en graf| PT[PointTask]
   Q -->|Hvad der kommer først| OT[OrderTask]
   Q -->|Hvad der hører sammen| ST[SortTask]
   Q -->|At barnet kan læse| R{Kan ordet tegnes?}
@@ -306,6 +307,7 @@ flowchart TD
 |---|---|---|---|---|
 | `NumberTask` | Skriver et tal | `answer`, evt. `build`: byg det i klodser først, og `exact`: brøken skal skrives præcis sådan | Højst 9 cifre: et helt tal, `0.7` eller en brøk som tekst, `"3/4"`. Er ét svar i modulet under nul, med komma eller en brøk, får alle modulets talopgaver den tast | `12`, `0,7`, `3/4` |
 | `LineTask` | Sætter et tal på en tallinje | `answer`, `from`, `to`, `step` mellem stregerne, `marks`: tallene under linjen | 9 til 21 streger. Svaret har en streg, men står der ikke. Tallene kan skrives som i `NumberTask`, og er `step` en brøk, er stregerne brøker | `70`, `3/8` |
+| `PointTask` | Sætter 1 til 6 punkter i et koordinatsystem | `points`: punkterne som `"3 -2"`, først hen og så op. `across` og `up`: første tal, sidste tal og skridtet på hver akse. Evt. `acrossName` og `upName`: hvad akserne tæller, og `given`: punkter, der står der i forvejen | 6 til 13 linjer hver vej. Hvert punkt ligger i et kryds, og intet svar står der i forvejen. Flere end ét punkt: `prompt` siger hvor mange | `(-2; 30), (3; 0)` |
 | `OrderTask` | Lægger brikker i rækkefølge | `order`: den rigtige rækkefølge. App'en blander | 4 til 6 forskellige brikker | `8, 19, 80, 91` |
 | `SortTask` | Lægger billedkort i grupper | `groups` med `label` og `cards` | 2 eller 3 grupper, mindst 4 kort i alt | `Fugle: and, ugle; …` |
 | `MatchWordsTask` | Læser og lægger teksten ved en tegning | `pictures` med `word` og `figure`, `distractors` | Mindst 4 par og 1 for meget | `sol: sol, mus: hus, …` |
@@ -399,7 +401,7 @@ Et modul med ren regning har skabeloner i stedet for opgaver. Barnet vælger sel
 
 | # | Regel | Kontrol |
 |---|---|---|
-| T1 | Dansk, mærket `@da` | Test, undtagen `build` |
+| T1 | Dansk, mærket `@da`, også når der står fremmede ord i teksten. Se T12 | Test, undtagen `build` |
 | T2 | Teksten fungerer læst højt. Skriv *gange*, ikke `·`, i det, der læses op, og ingen parenteser. Skabeloner må bruge tegnene | Læs |
 | T3 | Korte sætninger: normalt under 10 ord og sjældent over 14. Det gælder sætningen, aldrig hvor meget der bliver forklaret | Læs |
 | T4 | Enkelt sprog, svær tanke. Ingen ros, ingen *Husk nu*, ingen *forkert*, når barnet svarer | Læs |
@@ -410,6 +412,15 @@ Et modul med ren regning har skabeloner i stedet for opgaver. Barnet vælger sel
 | T9 | Børnenes navne, alder og svar står aldrig i indholdet, heller ikke i en kommentar | Læs |
 | T10 | Teksten siger *du*. Den regner ikke med en bestemt alder, et bestemt køn eller en bestemt familie, og den siger aldrig, at noget er for børn | Læs |
 | T11 | Et råd om sikkerhed eller sundhed er kun med, hvor det øger forståelsen af emnet. Det siger hvorfor og har en myndighed som kilde (Q5) | Læs |
+| T12 | Engelsk, tysk og fransk står i `{en:…}`, `{de:…}` og `{fr:…}`, så den rigtige stemme siger ordene. Danske låneord, fx *computer*, mærkes ikke | Læs |
+
+Sådan ser T12 ud: `"På engelsk siger man {en:Thank you}. Det er høfligt."@da`.
+
+- Mærket går om hele det fremmede stykke, også når det er flere sætninger. Tegnet efter det hører til den danske sætning.
+- Et mærke kan ikke stå inde i et andet. `{a:…}` og `{en:…}` kan altså ikke farve og tale på samme ord.
+- I `f:text` på `FillSentencesTask`, `MarkWordsTask` og `PunctuateTask` går mærket om hele teksten eller slet ikke: `"{en:He _ to school.}"`. Ordet i `f:word` mærkes ikke.
+- Etiketter, kort, brikker og svar mærkes ikke. De bliver ikke læst op med de fremmede stemmer.
+- En tekst med fremmede ord har ingen højttaler, før lydfilen er lavet. Den danske stemme på enheden ville lære barnet en forkert udtale.
 
 ## Figur
 
@@ -422,7 +433,7 @@ Et modul med ren regning har skabeloner i stedet for opgaver. Barnet vælger sel
 | F5 | Tegningen passer: 24 tænder er 24 tænder, og en mængde, der skal tælles, kan tælles | Læs, og helst et script |
 | F6 | Kan figuren undværes, uden at tanken bliver sværere, så er den for meget | Læs |
 
-Et kort og en tegning ved et ord har `aria-hidden`, fordi navnet står ved siden af, eller fordi tegningen er selve opgaven. Mål og udtryk står i `designsystem/README.md`.
+Et kort og en tegning ved et ord har `aria-hidden`, fordi navnet står ved siden af, eller fordi tegningen er selve opgaven. Mål og udtryk står i [designsystemet](src/Fundament.Design/README.md). Tegn med `tools/figures`, som har farverne, reglerne og de ting, der går igen, så et modul ikke skal have sit eget tegneværktøj.
 
 ## Facit
 

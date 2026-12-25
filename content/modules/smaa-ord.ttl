@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: hvert af de fem ord er prøvet i hvert hul og gennemgået af Claude. I hver opgave er
 # der kun én måde at lægge dem på, så alle tre sætninger er rigtige og passer til tegningen. Ordene står i den danske
@@ -6,7 +7,6 @@
 # lydskrift i espeak-ng, som skriver nogle af ordene, som de lyder, når de siges alene og tydeligt.
 # Hele sætningen må læses højt, for opgaven er at kende det skrevne ord. Brikkerne må ikke.
 #
-# Urnordisk ek findes i runer, for eksempel på guldhornet fra Gallehus fra omkring år 400: https://en.wikipedia.org/wiki/Golden_Horns_of_Gallehus
 
 f:modul-smaa-ord a f:Module ;
   f:teaches f:smaa-ord ;
@@ -17,11 +17,18 @@ f:modul-smaa-ord a f:Module ;
     [ f:figure "sound-lost-over-time" ;
       f:text "Engang lød mange ord næsten, som de skrives. Så ændrede folk langsomt den måde, de talte på. Bogstaverne blev stående."@da ]
     [ f:figure "small-family" ;
-      f:text "De små ord er meget gamle. {a:Jeg} har slægtninge i andre lande. For 1500 år siden sagde man ek her i Norden. Prøv at sige alle fem højt. Kan du høre, at de er i familie?"@da ]
+      f:text "De små ord er meget gamle. {a:Jeg} har slægtninge i andre lande. For 1600 år siden sagde man ek her i Norden. Prøv at sige alle fem højt. Kan du høre, at de er i familie?"@da ;
+      f:sources (
+        [ f:claim "På guldhornet fra Gallehus står ordet ek, som betyder jeg."@da ; f:title "Guldhornene" ; f:url <https://lex.dk/Guldhornene> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Guldhornene er fra omkring år 400."@da ; f:title "Guldhornene" ; f:url <https://lex.dk/Guldhornene> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "word-sounds-otherwise" ;
       f:text "Hvorfor er det netop de små ord, der er skæve? Fordi man siger dem hele tiden og hurtigt. Det, man bruger meget, bliver slidt, ligesom en sten i en bæk. Lange ord siger man mere tydeligt."@da ]
     [ f:figure "small-words-everywhere" ;
-      f:text "De små ord står næsten overalt. Kender du dem, lige når du ser dem, kan du bruge kræfterne på de andre ord."@da ]
+      f:text "De små ord står næsten overalt. Kender du dem, lige når du ser dem, kan du bruge kræfterne på de andre ord."@da ;
+      f:sources (
+        [ f:claim "De 100 hyppigste ord er cirka halvdelen af ordene i en almindelig bog."@da ; f:title "Ordforrådet i dansk" ; f:url <https://lex.dk/ordforrådet_i_dansk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "only-one-letter-odd" ;
       f:text "Du skal ikke lære hele ordet udenad. I {b:det} lyder de to første bogstaver næsten, som de plejer. Du skal kun huske det sidste."@da ]
     [ f:figure "and-or-to" ;
@@ -29,7 +36,7 @@ f:modul-smaa-ord a f:Module ;
     [ f:figure "small-glue" ;
       f:text "Du kan tegne en {b:kat}, men kan du tegne ordet {a:med}? De små ord er ikke ting. De er lim. De viser, hvordan tingene hører sammen. Tag dem væk, så har du kun en bunke løse ord."@da ]
     [ f:figure "small-words-everywhere" ;
-      f:text "Prøv selv! Tag en side i en bog. Sæt en streg, hver gang du ser og, i, at eller det. Tæl også et langt ord. Hvilke er der flest af? Det er sådan på alle sprog."@da ]
+      f:text "Prøv selv! Tag en side i en bog. Sæt en streg, hver gang du ser og, i, at eller det. Tæl også et langt ord. Hvilke er der flest af? Det er sådan i næsten alle bøger."@da ]
   ) ;
   f:tasks (
     f:smaa-ord-01-er-og-jeg

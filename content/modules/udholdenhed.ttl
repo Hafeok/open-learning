@@ -1,19 +1,9 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
-# - En hurtig start får iltoptagelsen hurtigere i gang i korte, hårde løb: https://pubmed.ncbi.nlm.nih.gov/25360744/ (kun set som søgeresultat)
 # - Tal: regnet efter af et særskilt script. Rundetiderne i figurerne er de samme tal som i teksten.
-# - Jævn fart gav de hurtigste maratontider i en stor undersøgelse: https://econpapers.repec.org/RePEc:plo:pone00:0352808
-# - På korte løb, fx 800 meter, er det bedst at løbe første halvdel lidt hurtigst: https://arxiv.org/pdf/1204.0313
-# - Kan man tale, holder man sig under grænsen: https://pubmed.ncbi.nlm.nih.gov/21774751/
-# - Et løb på ti minutter ligger over grænsen, for løb over den ender i udmattelse efter få minutter til en halv time:
-#   https://en.wikipedia.org/wiki/Critical_power
-# - Fosfat og træthed: https://pubmed.ncbi.nlm.nih.gov/11821531/. Energi uden og med ilt, 2 mod cirka 32: https://www.ncbi.nlm.nih.gov/books/NBK546695/
-# - For meget vand: https://en.wikipedia.org/wiki/Exercise-associated_hyponatremia
 # - Spanden: 25 minus 10 er 15, og 4 gange 15 er 60
-# - Sukkerlageret kan slippe op i et maraton: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2958805/
-# - Om hjernen styrer trætheden, er omstridt: https://en.wikipedia.org/wiki/Central_governor
-# - Om mennesket er bygget til at løbe langt, er en hypotese: https://en.wikipedia.org/wiki/Endurance_running_hypothesis
 
 f:modul-udholdenhed a f:Module ;
   f:teaches f:udholdenhed ;
@@ -22,57 +12,101 @@ f:modul-udholdenhed a f:Module ;
     [ f:figure "pace-two" ;
       f:text "To løbere er lige gode. {b:Den ene} løber hver runde på 75 sekunder. {a:Den anden} spurter fra start og bliver langsommere og langsommere. Efter fem runder er den jævne løber 25 sekunder foran. Hvad sker der i kroppen?"@da ]
     [ f:figure "pace-engines" ;
-      f:text "Musklerne kan lave energi på to måder. {b:Med ilt} går det roligt, men det kan holde i timer. {a:Uden ilt} går det meget hurtigt, men kun kort. Begge er i gang hele tiden. Det, der skifter, er, hvem der gør det meste."@da ]
+      f:text "Musklerne kan lave energi på to måder. {b:Med ilt} går det roligt, men det kan holde i timer. {a:Uden ilt} går det meget hurtigt, men kun kort. Begge er i gang hele tiden. Det, der skifter, er, hvem der gør det meste."@da ;
+      f:sources (
+        [ f:claim "Ved det hårdeste arbejde kan ilten ikke dække hele musklens behov for energi."@da ; f:title "Muskel, Lex" ; f:url <https://lex.dk/muskel> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "pace-engines" ;
-      f:text "Hvordan får man energi {a:uden ilt}? Musklen klipper sukkeret over i to. Det går lynhurtigt, men det meste af energien bliver siddende i stykkerne. {b:Med ilt} bliver sukkeret skilt helt ad. Så giver det over ti gange så meget, men det tager længere tid."@da ]
+      f:text "Hvordan får man energi {a:uden ilt}? Musklen klipper sukkeret over i to. Det går lynhurtigt, men det meste af energien bliver siddende i stykkerne. {b:Med ilt} bliver sukkeret skilt helt ad. Så giver det over ti gange så meget, men det tager længere tid."@da ;
+      f:sources (
+        [ f:claim "Uden ilt får musklen under en tiendedel af den energi, den kan få med ilt."@da ; f:title "Muskel, Lex" ; f:url <https://lex.dk/muskel> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "pace-tank" ;
-      f:text "Når du løber for stærkt, kan blodet ikke bringe ilt nok frem. Så må musklerne lave mere uden ilt. Det giver {a:affald}, som hober sig op og gør musklen dårligere til at trække. {b:Kroppen} rydder op hele tiden, men den kan kun nå noget af det."@da ]
+      f:text "Når du løber for stærkt, kan blodet ikke bringe ilt nok frem. Så må musklerne lave mere uden ilt. Det giver {a:affald}, som hober sig op og gør musklen dårligere til at trække. {b:Kroppen} rydder op hele tiden, men den kan kun nå noget af det."@da ;
+      f:sources (
+        [ f:claim "Under hårdt arbejde får musklerne ikke ilt nok og laver mælkesyre af sukker."@da ; f:title "Anaerob, Lex" ; f:url <https://lex.dk/anaerob> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "pace-tank" ;
-      f:text "Derfor er der en grænse. Under den kan {b:oprydningen} følge med, og du kan blive ved længe. Over den stiger {a:affaldet} for hvert minut. Starter man for hurtigt, er spanden snart fuld. Så varer det længe, før den er tømt."@da ]
+      f:text "Derfor er der en grænse. Under den kan {b:oprydningen} følge med, og du kan blive ved længe. Over den stiger {a:affaldet} for hvert minut. Starter man for hurtigt, er spanden snart fuld. Så varer det længe, før den er tømt."@da ;
+      f:sources (
+        [ f:claim "Ved en bestemt anstrengelse laver musklerne lige så meget laktat, som de fjerner, og over den hober det sig op."@da ; f:title "Anaerob tærskel, Lex" ; f:url <https://lex.dk/anaerob_t%C3%A6rskel> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "pace-tank" ;
       f:text "Kan man ikke bare sætte farten ned og tømme spanden? Jo, men {b:hullet} er lille. Det tager lang tid, og imens løber man langsomt. {a:Spanden} fyldes også hurtigere og hurtigere, jo mere du er over grænsen. Derfor taber du mere tid bagefter, end du vandt i starten."@da ]
     [ f:figure "pace-tank" ;
-      f:text "Længe troede man, at {a:affaldet} var mælkesyre. Men laktat, som det rigtigt hedder, er brændstof. Hjertet og andre muskler bruger det gerne."@da ]
+      f:text "Længe troede man, at {a:affaldet} var mælkesyre. Men laktat, som det rigtigt hedder, er brændstof. Hjertet og andre muskler bruger det gerne. Men det hober sig op på samme tid som {a:affaldet}. Derfor måler forskere laktat for at finde grænsen."@da ;
+      f:sources (
+        [ f:claim "Laktat er rigt på energi og bliver brændt under arbejde. Man ser i dag anderledes på, om det gør træt."@da ; f:title "Anaerob tærskel, Lex" ; f:url <https://lex.dk/anaerob_t%C3%A6rskel> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "pace-tank" ;
-      f:text "Hvad er så {a:affaldet}? Forskerne peger især på fosfat. Det bliver til overs, når musklen bruger sit hurtigste lager af energi. Fosfat gør det sværere for musklens tråde at trække. Der er flere stoffer med, og det er ikke færdigt undersøgt."@da ]
+      f:text "Hvad er så {a:affaldet}? Forskerne peger blandt andet på fosfat. Det bliver til overs, når musklen bruger sit hurtigste lager af energi. Fosfat gør det sværere for musklens tråde at trække. Der er flere stoffer med, og det er ikke færdigt undersøgt."@da ;
+      f:sources (
+        [ f:claim "Ophobning af fosfat i musklen er en af mange årsager til træthed ved hårdt arbejde."@da ; f:title "Kreatinfosfat, Lex" ; f:url <https://lex.dk/kreatinfosfat> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Fosfat er et af flere stoffer, der hober sig op og gør musklen dårligere til at trække."@da ; f:title "Muscle fatigue, Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Muscle_fatigue> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "pace-talk" ;
-      f:text "Hvordan finder du din grænse uden et laboratorium? Tal, mens du løber. {b:Kan du sige en hel sætning}, er du under grænsen. {a:Kan du kun sige ét ord}, er du over den. Forskere har målt, at det passer ret godt."@da ]
+      f:text "Hvordan finder du din grænse uden et laboratorium? Tal, mens du løber. {b:Kan du sige en hel sætning}, er du under grænsen. {a:Kan du kun sige ét ord}, er du over den. Forskere har målt, at det passer ret godt."@da ;
+      f:sources (
+        [ f:claim "Med taletesten finder man en passende fart. Det er den, hvor man lige netop kan føre en samtale."@da ; f:title "Exercise intensity, Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Exercise_intensity> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kan man tale, mens man løber, er man som regel under sin grænse."@da ; f:title "PubMed 21774751" ; f:url <https://pubmed.ncbi.nlm.nih.gov/21774751/> ] ) ]
     [ f:figure "pace-talk" ;
       f:text "Hvorfor virker det? Man taler, mens man puster ud, og {b:en sætning} kræver lang tid. Over grænsen laver musklerne meget mere kuldioxid. Den skal ud, så du må puste ud tit. Så er der ikke tid til ordene."@da ]
     [ f:figure "pace-tank" ;
-      f:text "Skal du løbe under grænsen i ti minutter? Så når du frem, men du kunne have løbet hurtigere. Den hurtigste fart ligger lidt over grænsen. Så fyldes {a:spanden} langsomt og er først fuld ved målstregen. Jo kortere løbet er, jo mere over grænsen kan du løbe."@da ]
+      f:text "Skal du løbe under grænsen i ti minutter? Så når du frem, men du kunne have løbet hurtigere. Den hurtigste fart ligger lidt over grænsen. Så fyldes {a:spanden} langsomt og er først fuld ved målstregen. Jo kortere løbet er, jo mere over grænsen kan du løbe."@da ;
+      f:sources (
+        [ f:claim "Over grænsen kan man kun lave en bestemt mængde arbejde. Er den brugt, må man sætte farten ned."@da ; f:title "Critical Power: An Important Fatigue Threshold, PMC" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC5070974/> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "pace-plan" ;
       f:text "Nu skal du finde din fart til ti minutter. Begynd lidt over den fart, hvor du kan tale i hele sætninger. Skriv tiden ned for hver runde. Her tager {b:hver runde} 75 sekunder. Otte runder er 600 sekunder, altså 10 minutter."@da ]
     [ f:figure "pace-two" ;
       f:text "Se bagefter på tiderne. Bliver de {a:længere og længere}, startede du for hurtigt. Er de {b:ens}, og er du godt træt til sidst, ramte du rigtigt. Er de ens, og kunne du løbe videre, var du for forsigtig. Prøv igen en anden dag, og ret farten lidt."@da ]
     [ f:figure "pace-two" ;
-      f:text "Er {b:jævn fart} altid bedst? Forskere så på over 70.000 løbere i et maraton. De, der løb mest jævnt, var hurtigst. Men måske er de bedste løbere også bare bedst til at løbe jævnt. Tallene alene kan ikke vise, hvad der er årsag."@da ]
+      f:text "Er {b:jævn fart} altid bedst? Forskere så på over 70.000 løbere i et maraton. De, der løb mest jævnt, var hurtigst. Men måske er de bedste løbere også bare bedst til at løbe jævnt. Tallene alene kan ikke vise, hvad der er årsag."@da ;
+      f:sources (
+        [ f:claim "I en stor undersøgelse havde de mest jævne maratonløbere de hurtigste tider."@da ; f:title "PLOS ONE, artikel 0352808" ; f:url <https://econpapers.repec.org/RePEc:plo:pone00:0352808> ] ) ]
     [ f:figure "pace-tank" ;
-      f:text "Korte løb er anderledes. På 800 meter løber de bedste tit den første omgang hurtigst. En hurtig start får nok ilten hurtigere frem til musklerne. Og løbet varer kun cirka to minutter. {a:Spanden} når først at være fuld lige før mål."@da ]
+      f:text "Korte løb er anderledes. På 800 meter løber de bedste tit den første omgang hurtigst. En hurtig start får nok ilten hurtigere frem til musklerne. Og løbet varer kun cirka to minutter. {a:Spanden} når først at være fuld lige før mål."@da ;
+      f:sources (
+        [ f:claim "De, der vinder på 800 meter, har næsten altid løbet den første halvdel hurtigst."@da ; f:title "Optimal Pacing for Running 400 m and 800 m Track Races, arXiv" ; f:url <https://arxiv.org/pdf/1204.0313> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Løbere på 800 meter løber som regel den første omgang hurtigst."@da ; f:title "800 metres, Wikipedia" ; f:url <https://en.wikipedia.org/wiki/800_metres> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En hurtig start får kroppen til at optage ilt hurtigere."@da ; f:title "PubMed 25360744" ; f:url <https://pubmed.ncbi.nlm.nih.gov/25360744/> ] ) ]
     [ f:figure "pace-stores" ;
-      f:text "Der er også brændstoffet. Kroppen gemmer {a:sukker} i muskler og lever. Ved hårdt løb rækker det til cirka to timer. {b:Fedt} er der nok af til mange dage. Løber sukkeret ud, går man tit næsten i stå, og løbere kalder det at ramme muren."@da ]
+      f:text "Der er også brændstoffet. Kroppen gemmer {a:sukker} i muskler og lever. Ved hårdt løb rækker det til cirka to timer. {b:Fedt} er der nok af til mange dage. Løber sukkeret ud, går man tit næsten i stå, og løbere kalder det at ramme muren."@da ;
+      f:sources (
+        [ f:claim "Kroppen gemmer sukker som glykogen, mest i lever og muskler."@da ; f:title "Glykogen, Lex" ; f:url <https://lex.dk/glykogen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Over to ud af fem maratonløbere rammer muren, når kroppens lager af sukker næsten er tømt."@da ; f:title "Metabolic Factors Limiting Performance in Marathon Runners, PMC" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC2958805/> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "pace-stores" ;
       f:text "Hvorfor er {b:fedt} langsommere? Det skal hentes længere væk og skilles ad i flere trin. Det kræver også lidt mere ilt for den samme energi. Hvorfor så ikke gemme mere {a:sukker}? Det bliver gemt sammen med vand, så det er tungt at bære."@da ]
     [ f:figure "pace-stores" ;
-      f:text "Derfor spiser maratonløbere {a:sukker} undervejs. På ti minutter kan du ikke løbe tør. Dér er det farten, der tæller."@da ]
+      f:text "Derfor spiser maratonløbere {a:sukker} undervejs. På ti minutter kan du ikke løbe tør. Dér er det farten, der tæller."@da ;
+      f:sources (
+        [ f:claim "Glykogen i musklerne er en vigtig kilde til energi under arbejde."@da ; f:title "Muskelglykogen, Lex" ; f:url <https://lex.dk/muskelglykogen> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "pace-human" ;
-      f:text "Løber du længe, taber du også vand, når du {b:sveder}. Drik, når du er tørstig. Man kan også drikke alt for meget. Så bliver saltet i blodet for tyndt, og vand trænger ind i cellerne. Hjernen kan hæve, og det er farligt."@da ]
+      f:text "Løber du længe, taber du også vand, når du {b:sveder}. Så bliver du tørstig. Men drikker man langt mere, end tørsten beder om, bliver saltet i blodet for tyndt, og vand trænger ind i cellerne. Hjernen kan hæve, og det er farligt."@da ;
+      f:sources (
+        [ f:claim "Drikker man store mængder rent vand, kan blodet få for lidt salt."@da ; f:title "Hyponatriæmi, Lex" ; f:url <https://lex.dk/hyponatri%C3%A6mi> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "pace-wind" ;
-      f:text "{b:Luften} skal skubbes væk, når du løber. Løber du hurtigere, rammer du mere luft, og du rammer den hårdere. Derfor stiger modstanden meget hurtigere end farten. Den bageste ligger i læ og sparer kræfter. Cykelryttere kører så stærkt, at de skiftes til at ligge forrest."@da ]
+      f:text "{b:Luften} skal skubbes væk, når du løber. Løber du hurtigere, rammer du mere luft, og du rammer den hårdere. Derfor stiger modstanden meget hurtigere end farten. Den bageste ligger i læ og sparer kræfter. Cykelryttere kører så stærkt, at de skiftes til at ligge forrest."@da ;
+      f:sources (
+        [ f:claim "Luftens modstand vokser med farten ganget med sig selv."@da ; f:title "Luftmodstand, Lex" ; f:url <https://lex.dk/luftmodstand> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "pace-tank" ;
       f:text "Hvad med en bakke? Op ad bakke skal du også løfte din egen krop. Holder du samme fart, kommer du over grænsen, og {a:spanden} fyldes. Hold derfor anstrengelsen jævn, og lad farten falde. Ned ad bakke får du noget af tiden igen."@da ]
     [ f:figure "pace-brain" ;
-      f:text "Trætheden sidder ikke kun i benene. {b:Hjernen} får besked fra hele kroppen og er med til at vælge {a:farten}. Mange kan pludselig spurte, når de ser mål. Så havde de altså noget tilbage. Om hjernen bremser for at passe på kroppen, er forskerne uenige om."@da ]
+      f:text "Trætheden sidder ikke kun i benene. {b:Hjernen} får besked fra hele kroppen og er med til at vælge {a:farten}. Mange kan pludselig spurte, når de ser mål. Så havde de altså noget tilbage. Om hjernen bremser for at passe på kroppen, er forskerne uenige om."@da ;
+      f:sources (
+        [ f:claim "Det er en teori, at hjernen bremser for at passe på kroppen, og den er blevet kritiseret."@da ; f:title "Central governor, Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Central_governor> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "pace-intervals" ;
-      f:text "Hvordan bliver man bedre? Løb mest i det tempo, hvor du kan tale. Det slider mindre, så du kan løbe længere og oftere. En gang imellem løber man {a:hurtige stykker} med pauser. Begge dele giver flere hårrør og et stærkere hjerte."@da ]
+      f:text "Hvordan bliver man bedre? Løb mest i det tempo, hvor du kan tale. Det slider mindre, så du kan løbe længere og oftere. En gang imellem løber man {a:hurtige stykker} med pauser. Begge dele giver flere hårrør og et stærkere hjerte."@da ;
+      f:sources (
+        [ f:claim "Udholdenhedstræning giver flere hårrør og et hjerte, der sender mere blod ud i hvert slag."@da ; f:title "Udholdenhedstræning, Lex" ; f:url <https://lex.dk/udholdenhedstr%C3%A6ning> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "pace-intervals" ;
       f:text "Hvorfor pauser mellem {a:de hurtige stykker}? I pausen løber noget af affaldet ud af spanden. Så kan du løbe hurtigt igen. På den måde får hjertet flere minutter med hårdt arbejde, end hvis du løb i ét stræk."@da ]
     [ f:figure "pace-intervals" ;
-      f:text "Læg lidt på ad gangen. Sener får kun lidt blod, så de bygger langsommere om end muskler. Knogler skal også have tid. Derfor kan hjertet være klar før benene. Får du ondt ét bestemt sted, så hold pause."@da ]
+      f:text "Hjertet kan være klar før benene. Sener får kun lidt blod, så de er langsomme til at blive repareret. Knogler skal også have tid. Derfor gør løbere turen lidt længere ad gangen."@da ;
+      f:sources (
+        [ f:claim "Sener får ikke ret meget blod, og de heler langsomt."@da ; f:title "Connective Tissue, OpenStax" ; f:url <https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "pace-human" ;
-      f:text "I en spurt slår en hund os let. Men vi {b:sveder} over hele kroppen, så hele huden køler. Hunden må mest {a:gispe}, og det køler kun gennem mund og næse. Når den løber stærkt i varme, kan den ikke nå at komme af med varmen."@da ]
+      f:text "I en spurt slår en hund os let. Men vi {b:sveder} over hele kroppen, så hele huden køler. Hunden må mest {a:gispe}, og det køler kun gennem mund og næse. Når den løber stærkt i varme, kan den ikke nå at komme af med varmen."@da ;
+      f:sources (
+        [ f:claim "Fordampning af sved fjerner varme fra kroppen."@da ; f:title "Sved, Lex" ; f:url <https://lex.dk/sved> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "pace-human" ;
-      f:text "Derfor kan et menneske, der {b:sveder}, følge med på en lang, varm tur. Måske jagede vi engang sådan: ikke hurtigst, men længst. Det er forskerne ikke enige om."@da ]
+      f:text "Derfor kan et menneske, der {b:sveder}, følge med på en lang, varm tur. Måske jagede vi engang sådan: ikke hurtigst, men længst. Det er forskerne ikke enige om."@da ;
+      f:sources (
+        [ f:claim "En tidlig menneskeart havde en krop, der egnede sig til at gå og løbe langt."@da ; f:title "Menneskets evolution, Lex" ; f:url <https://lex.dk/menneskets_evolution> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Det er en hypotese, at evnen til at løbe langt hjalp de tidlige mennesker med at jage."@da ; f:title "Endurance running hypothesis, Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Endurance_running_hypothesis> ; f:read "2026-12-25"^^xsd:date ] ) ]
   ) ;
   f:tasks (
     f:udholdenhed-hvem-loeb-jaevnt

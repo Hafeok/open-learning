@@ -19,6 +19,7 @@ const elements = await readFile(new URL('./elements.table', import.meta.url), 'u
 const sizes = await readFile(new URL('./sizes.ttl', import.meta.url), 'utf8');
 const match = await readFile(new URL('./match.ttl', import.meta.url), 'utf8');
 const line = await readFile(new URL('./line.ttl', import.meta.url), 'utf8');
+const plane = await readFile(new URL('./plane.ttl', import.meta.url), 'utf8');
 const written = await readFile(new URL('./written.ttl', import.meta.url), 'utf8');
 const sentence = await readFile(new URL('./sentence.ttl', import.meta.url), 'utf8');
 const fill = await readFile(new URL('./fill.ttl', import.meta.url), 'utf8');
@@ -157,6 +158,19 @@ test('a module says where its facts come from, and which pages someone has read 
     await expect(page.getByText('Et spørgsmål?')).toBeVisible();
 });
 
+test('the way around stays on one line in a narrow window, also under a long subject name', async ({ page }) => {
+    await openTasks(page);
+    await page.getByRole('button', { name: 'Se hvordan' }).click();
+    await page.locator('.app-trail .f-node span').evaluate(name => name.textContent = 'Håndværk og design');
+    for (const width of [820, 744]) {
+        await page.setViewportSize({ width, height: 1180 });
+        for (const name of ['Til opgaven', 'Hvor ved vi det fra?']) {
+            await expect(page.locator('.f-screen > header').getByLabel(name)).toBeVisible();
+        }
+        expect((await page.locator('.f-screen > header').boundingBox()).height).toBeLessThan(100);
+    }
+});
+
 test('the child goes back to an answer and makes it again @touch', async ({ page }) => {
     await openTasks(page);
     await page.getByRole('button', { name: 'Til opgaven' }).click();
@@ -292,6 +306,10 @@ test('a mirror follows what the child does, and the child makes the image alone 
     const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('modules/mirror.ttl', mirror));
     await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'mirror', files } }));
     await context.route('**/content/modules/mirror.ttl', route => route.fulfill({ body: mirror }));
+    await context.route('**/js/kaleidoscope*.js', async route => { // As on a slow machine: the buttons are there before the picture is.
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        await route.continue();
+    });
     await page.goto('/');
     await page.getByRole('link', { name: 'Forældre' }).click();
     await expect(page.getByText('Indhold: mirror')).toBeVisible();
@@ -1106,7 +1124,7 @@ test('what is ready comes first, and home is always one step away @touch', async
 });
 
 test('puts a number on a line and tiles in order @touch', async ({ page, context }) => {
-    const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('modules/line.ttl', line));
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('modules/line.ttl', line), hashed('figures/test.svg', figure));
     await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'line', files } }));
     await context.route('**/content/modules/line.ttl', route => route.fulfill({ body: line }));
     await page.goto('/');
@@ -1155,6 +1173,46 @@ test('puts a number on a line and tiles in order @touch', async ({ page, context
     await expect(tick(7)).toHaveText('3/4');
     await answer(page);
     await expect(page.getByRole('status')).toContainText('Ja. Fordi l2.');
+    await next(page);
+
+    // With a figure and long tiles, the question, the answer and the button still stand on the screen together.
+    await expect(page.locator('.app-figure svg')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true);
+    for (const [slot, tile] of ['det korte', 'det, der sker som det næste', 'så kommer det her bagefter', 'til sidst kommer det her'].entries()) {
+        await place(page, tile, slot + 1);
+    }
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi o3.');
+});
+
+test('puts points in a coordinate system @touch', async ({ page, context }) => {
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('modules/plane.ttl', plane));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'plane', files } }));
+    await context.route('**/content/modules/plane.ttl', route => route.fulfill({ body: plane }));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: plane')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page);
+    await page.getByRole('link', { name: 'Hvor er punktet? Tallinjen' }).click();
+    await page.getByRole('button', { name: 'Til opgaven' }).click();
+
+    // Two points. All of the board and the answer button are on the screen, and a wrong point can be put right.
+    const crossing = (column, row) => page.getByRole('button', { name: `Kryds: linje ${column} fra venstre, linje ${row} nedefra`, exact: true });
+    await expect(crossing(6, 5)).toBeDisabled();
+    await crossing(9, 3).click();
+    await expect(page.getByRole('button', { name: 'Svar', exact: true })).toHaveAttribute('aria-disabled', 'true');
+    await crossing(4, 9).click();
+    await expect(page.getByRole('button', { name: 'Svar', exact: true })).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => document.scrollingElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(1);
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ikke endnu. Vink p1.');
+    await page.getByRole('button', { name: 'Prøv igen' }).click();
+    await expect(page.locator('.app-board [aria-pressed=true]')).toHaveCount(2);
+    await crossing(4, 9).click();
+    await crossing(5, 9).click();
+    await answer(page);
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi p1.');
 });
 
 test('writes a number with a comma, and a fraction @touch', async ({ page, context }) => {
@@ -1334,4 +1392,14 @@ test('five finished attempts at something without a right answer open the way @t
     await page.goto('/foraeldre');
     await expect(page.getByRole('heading', { name: 'Prøvet' })).toBeVisible();
     await expect(page.getByRole('img', { name: 'Testtegning, prøvet' })).toBeVisible();
+});
+
+test('the design system shows every form of answer, and they can be used', async ({ page }) => {
+    await page.goto('/design');
+    await expect(page.locator('[data-form]')).toHaveCount(15);
+    const order = page.locator('[data-form=OrderTask]');
+    for (const [i, tile] of ['1', '3', '8', '20'].entries()) {
+        await order.locator('.f-tile').getByText(tile, { exact: true }).dragTo(order.locator('[data-slot]').nth(i));
+    }
+    await expect(order).toContainText('Svar: 1, 3, 8, 20');
 });

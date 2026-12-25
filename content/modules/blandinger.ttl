@@ -1,23 +1,24 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver Opløse. Partikler kommer først i Rene stoffer. Her hedder de bare dele.
 #
 # Kontrol af facit: sorteringerne er fakta med kilde på kortet. Skålene i figuren er talt i svg-filen. Tal er regnet efter af et særskilt script.
-# - Mælk: fedtkugler på 1 til 5 tusindedele millimeter og klumper af protein kaster lyset til alle sider
-#   (https://www.mcgill.ca/oss/article/general-science-you-asked/why-milk-white-and-not-green-grass).
-# - Bronze er kobber med tin, cirka 88 og 12 dele: https://en.wikipedia.org/wiki/Bronze. Hvorfor den er hårdere: https://en.wikipedia.org/wiki/Solid_solution_strengthening
-# - Æggeblomme og olie: https://en.wikipedia.org/wiki/Emulsion og https://en.wikipedia.org/wiki/Lecithin
-# - Mælk presset gennem en smal sprække på mejeriet: https://www.tetrapak.com/insights/cases-articles/basic-workings-of-milk-homogenization
-# - Kalk i kedlen er mest calciumkarbonat, der bliver fast, når vandet bliver varmt: https://en.wikipedia.org/wiki/Limescale
 
 f:modul-blandinger a f:Module ;
   f:teaches f:blandinger ;
   f:question "Er mælk ét stof eller mange?"@da ;
   f:steps (
     [ f:figure "mix-two" ;
-      f:text "I kemi er et stof ikke det, tøj er syet af. Et stof er det, noget består af. I ét stof er de mindste dele af samme slags hele vejen igennem."@da ]
+      f:text "I kemi er et stof ikke det, tøj er syet af. Et stof er det, noget består af. I ét stof er de mindste dele af samme slags hele vejen igennem."@da ;
+      f:sources (
+        [ f:claim "Et rent stof er kun ét grundstof eller én kemisk forbindelse."@da ; f:title "Rent stof" ; f:url <https://lex.dk/rent_stof> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mix-two" ;
-      f:text "{a:Salt} er ét stof. {b:Vand} er ét stof. Rør dem sammen, så har du en blanding. I en blanding er der mindst to stoffer. Hvert af dem er stadig sig selv."@da ]
+      f:text "{a:Salt} er ét stof. {b:Vand} er ét stof. Rør dem sammen, så har du en blanding. I en blanding er der mindst to stoffer. Hvert af dem er stadig sig selv."@da ;
+      f:sources (
+        [ f:claim "I en blanding er der flere stoffer."@da ; f:title "Blanding" ; f:url <https://lex.dk/blanding> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mix-muesli" ;
       f:text "Nogle blandinger kan du se. I müsli kan du pege på {b:havregrynene} og på {a:rosinerne}. I granit kan du pege på kornene."@da ]
     [ f:figure "mix-look-same" ;
@@ -27,37 +28,85 @@ f:modul-blandinger a f:Module ;
     [ f:figure "mix-amount" ;
       f:text "I en blanding bestemmer du selv, hvor meget der er af hvert. Lidt {a:salt} eller meget: det er stadig saltvand, lige til vandet er mættet. Sådan er det ikke med ét stof. Rent sukker er sukker hele vejen igennem, helt ned til de mindste dele."@da ]
     [ f:figure "mix-amount" ;
-      f:text "Men er vand ikke brint og ilt? Jo, vand er bygget af de to. Alligevel er det ikke en blanding. I hver vanddel sidder to brint fast på én ilt. Du kan ikke ændre på det og stadig have vand."@da ]
+      f:text "Men er vand ikke brint og ilt? Jo, vand er bygget af de to. Alligevel er det ikke en blanding. I hver vanddel sidder to brint fast på én ilt. Du kan ikke ændre på det og stadig have vand."@da ;
+      f:sources (
+        [ f:claim "En vanddel er bygget af to brint og én ilt."@da ; f:title "Vand" ; f:url <https://lex.dk/vand> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mix-milk" ;
-      f:text "Og mælken? Den ser ud som ét stof. Men i et mikroskop kan du se små {a:kugler af fedt} i {b:vandet}."@da ]
+      f:text "Og mælken? Den ser ud som ét stof. Men i et mikroskop kan du se små {a:kugler af fedt} i {b:vandet}."@da ;
+      f:sources (
+        [ f:claim "I mælk er der små kugler af fedt."@da ; f:title "Mælk" ; f:url <https://lex.dk/m%C3%A6lk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mix-milk" ;
-      f:text "I mælkens {b:vand} er der også sukker, salte og protein. Protein er noget, kroppen bygger sig selv af. Så mælk er en blanding af mange stoffer."@da ]
+      f:text "I mælkens {b:vand} er der også sukker, salte og protein. Protein er noget, kroppen bygger sig selv af. Så mælk er en blanding af mange stoffer."@da ;
+      f:sources (
+        [ f:claim "I mælk er der vand, fedt, mælkesukker, protein og salte."@da ; f:title "Mælk" ; f:url <https://lex.dk/m%C3%A6lk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mix-white" ;
-      f:text "Hvorfor er mælk hvid, når vand er klart? Fedtkuglerne og klumperne af protein er store nok til at ramme {a:lyset}. De kaster det til alle sider. Lys er en blanding af alle farver, og når de alle kommer tilbage på én gang, ser vi hvidt."@da ]
+      f:text "Hvorfor er mælk hvid, når vand er klart? Fedtkuglerne og klumperne af protein er store nok til at ramme {a:lyset}. De kaster det til alle sider. Lys er en blanding af alle farver, og når de alle kommer tilbage på én gang, ser vi hvidt."@da ;
+      f:sources (
+        [ f:claim "Mindre kugler af fedt spreder lyset mere, og så bliver mælken hvidere."@da ; f:title "Homogenisering" ; f:url <https://lex.dk/homogenisering> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Både fedtkuglerne og klumperne af protein kaster lyset tilbage, og derfor er mælk hvid."@da ; f:title "Milk" ; f:url <https://en.wikipedia.org/wiki/Milk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mix-white" ;
-      f:text "Opløst sukker er meget mindre end en fedtkugle. Det rammer næsten ikke {a:lyset}. Derfor er sukkervand klart. Klart betyder, at du kan se igennem. Det kan godt have farve, ligesom te."@da ]
+      f:text "Opløst sukker er meget mindre end en fedtkugle. Det rammer næsten ikke {a:lyset}. Derfor er sukkervand klart. Klart betyder, at du kan se igennem. Det kan godt have farve, ligesom te."@da ;
+      f:sources (
+        [ f:claim "Opløst salt og sukker er meget mindre end kornene i et kolloid, og et kolloid spreder lyset."@da ; f:title "Kolloid" ; f:url <https://lex.dk/kolloid> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mix-size" ;
       f:text "Så det kommer an på, hvor store delene er. Er de bittesmå, er det en opløsning. Den er klar og bliver ved med at være blandet. Er de større, bliver det uklart. Er de store som sandkorn, falder de til bunds."@da ]
     [ f:figure "mix-size" ;
-      f:text "Hvorfor falder bittesmå dele ikke til bunds? Vandets egne dele støder til dem hele tiden, fra alle sider. Noget lille bliver sparket rundt og når aldrig ned. Et sandkorn er så tungt, at det ikke mærker det."@da ]
+      f:text "Hvorfor falder bittesmå dele ikke til bunds? Vandets egne dele støder til dem hele tiden, fra alle sider. Noget lille bliver sparket rundt og når aldrig ned. Et sandkorn er så tungt, at det ikke mærker det."@da ;
+      f:sources (
+        [ f:claim "Små korn i vand bliver hele tiden skubbet af vandets egne dele."@da ; f:title "Brownske bevægelser" ; f:url <https://lex.dk/brownske_bev%C3%A6gelser> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mix-emulsion" ;
       f:text "{a:Olie} og {b:vand} vil ikke blandes. En liter olie vejer mindre end en liter vand, så olien lægger sig øverst. Ryster du, får du små dråber. Men dråberne finder sammen igen, og så er der to lag."@da ]
     [ f:figure "mix-emulsion" ;
-      f:text "Æggeblomme kan holde dem blandet. I den er der et stof med to ender. Den ene ende holder fast i {a:olien} og den anden i {b:vandet}."@da ]
+      f:text "Æggeblomme kan holde dem blandet. I den er der et stof med to ender. Den ene ende holder fast i {a:olien} og den anden i {b:vandet}."@da ;
+      f:sources (
+        [ f:claim "I æggeblomme er der lecitin, som kan holde olie og vand blandet."@da ; f:title "Emulgator" ; f:url <https://lex.dk/emulgator> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mix-emulsion" ;
-      f:text "Så får hver dråbe en skal, og dråberne kan ikke finde sammen. Sådan laver man mayonnaise. Sæbe gør det samme med fedt."@da ]
+      f:text "Så får hver dråbe en skal, og dråberne kan ikke finde sammen. Sådan laver man mayonnaise. Sæbe gør det samme med fedt."@da ;
+      f:sources (
+        [ f:claim "Stoffet lægger sig som en hinde om hver dråbe, så dråberne ikke løber sammen."@da ; f:title "Emulsion" ; f:url <https://lex.dk/emulsion> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mix-milk" ;
-      f:text "Hvorfor lægger mælkens {a:fedt} sig så ikke øverst? Det gør det i mælk lige fra koen. Dér stiger det op og bliver til fløde. På mejeriet bliver mælken presset gennem en meget smal sprække. Så bliver kuglerne så små, at de næsten ikke stiger."@da ]
+      f:text "Hvorfor lægger mælkens {a:fedt} sig så ikke øverst? Det gør det i mælk lige fra koen, og det lag hedder fløde. Men på mejeriet bliver det meste mælk presset gennem en meget smal sprække. Så bliver kuglerne så små, at de næsten ikke stiger. Økologisk mælk bliver som regel ikke presset."@da ;
+      f:sources (
+        [ f:claim "Mælkens fedt er lettere end resten og samler sig øverst som fløde."@da ; f:title "Fløde" ; f:url <https://lex.dk/fl%C3%B8de> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Mejeriet presser det meste mælk, så fedtkuglerne bliver mindre, men ikke den økologiske."@da ; f:title "Homogenisering" ; f:url <https://lex.dk/homogenisering> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mix-bronze" ;
-      f:text "Metaller kan også blandes. Man smelter dem sammen. {a:Kobber} og lidt {b:tin} bliver til bronze."@da ]
+      f:text "Metaller kan også blandes. Man smelter dem sammen. {a:Kobber} og lidt {b:tin} bliver til bronze."@da ;
+      f:sources (
+        [ f:claim "Bronze er kobber med lidt tin i."@da ; f:title "Bronze" ; f:url <https://lex.dk/bronze> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mix-bronze" ;
-      f:text "Bronze er hårdere end både kobber og tin. En blanding kan altså noget, som delene ikke kan alene. Metaller, der er blandet, hedder en legering."@da ]
+      f:text "Bronze er hårdere end både kobber og tin. En blanding kan altså noget, som delene ikke kan alene. Metaller, der er blandet, hedder en legering."@da ;
+      f:sources (
+        [ f:claim "Bronze er hårdere og stærkere end kobber."@da ; f:title "Bronze" ; f:url <https://lex.dk/bronze> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Almindeligt tin er ret blødt."@da ; f:title "Tin" ; f:url <https://lex.dk/tin_-_grundstof> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En legering er en blanding af metaller eller af et metal og andre stoffer."@da ; f:title "Legering" ; f:url <https://lex.dk/legering> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mix-why-hard" ;
-      f:text "Hvorfor er bronze hårdere? Når {a:kobber} bliver bøjet, glider lagene i det hen over hinanden. {b:Tinnets} dele er større. De stikker op som sten på en vej, og lagene sidder fast. I rent tin er alle dele lige store, så dér glider lagene også let."@da ]
+      f:text "Hvorfor er bronze hårdere? Når {a:kobber} bliver bøjet, glider lagene i det hen over hinanden. {b:Tinnets} dele er større. De stikker op som sten på en vej, og lagene sidder fast. I rent tin er alle dele lige store, så dér glider lagene også let."@da ;
+      f:sources (
+        [ f:claim "En legering er som regel hårdere end det rene metal."@da ; f:title "Legering" ; f:url <https://lex.dk/legering> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Atomer med en anden størrelse gør det sværere for lagene i et metal at glide."@da ; f:title "Solid solution strengthening" ; f:url <https://en.wikipedia.org/wiki/Solid_solution_strengthening> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mix-kettle" ;
-      f:text "Næsten alt omkring dig er en blanding: luft, jord, te, blod og træ. Selv vandet fra hanen er. Du kan se det i en gammel kedel. {a:Den hvide skorpe} er mest kalk, som var opløst i vandet. Ét stof helt alene er faktisk sjældent."@da ]
+      f:text "Næsten alt omkring dig er en blanding: luft, jord, te, blod og træ. Selv vandet fra hanen er. Du kan se det i en gammel kedel. {a:Den lyse skorpe} er mest kalk, som var opløst i vandet. Ét stof helt alene er faktisk sjældent."@da ;
+      f:sources (
+        [ f:claim "Skorpen i en kedel kommer fra stoffer, der var opløst i vandet. Mest er det kalk og magnesium."@da ; f:title "Kedelsten" ; f:url <https://lex.dk/kedelsten> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mix-kettle" ;
-      f:text "Varmt vand kan opløse mere sukker. Hvorfor kommer kalken så ud, når vandet bliver varmt? En gas i vandet hjælper med at holde kalken opløst. Varmen driver gassen ud. Så bliver {a:kalken} fast og sætter sig i kedlen."@da ]
+      f:text "Varmt vand kan opløse mere sukker. Hvorfor kommer kalken så ud, når vandet bliver varmt? En gas i vandet hjælper med at holde kalken opløst. Varmen driver gassen ud. Så bliver {a:kalken} fast og sætter sig i kedlen."@da ;
+      f:sources (
+        [ f:claim "Noget af kalken bliver fast, når vandet koger."@da ; f:title "Hårdhed" ; f:url <https://lex.dk/h%C3%A5rdhed_-_vand> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kalk er opløst i vand med kuldioxid. Når gassen slipper ud, bliver kalken fast."@da ; f:title "Kildekalk" ; f:url <https://lex.dk/kildekalk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:blandinger-hvad-er-blandet
@@ -126,7 +175,10 @@ f:blandinger-tin-i-bronze a f:NumberTask ; f:exercises f:blandinger ;
   f:prompt "En lille figur af bronze vejer 100 gram. De 88 gram er kobber. Resten er tin. Hvor mange gram tin er der?"@da ;
   f:answer 12 ;
   f:hint "Hvor langt er der fra 88 op til 100?"@da ;
-  f:because "88 plus 12 er 100. Lidt tin er nok til at gøre kobberet hårdt."@da .
+  f:because "88 plus 12 er 100. Lidt tin er nok til at gøre kobberet hårdt."@da ;
+  f:sources (
+    [ f:claim "Bronze har mellem 5 og 25 dele tin ud af 100."@da ; f:title "Bronze" ; f:url <https://lex.dk/bronze> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
 
 f:blandinger-stoerrelse a f:OrderTask ; f:exercises f:blandinger ;
   f:prompt "Læg den mindste del først."@da ;
@@ -147,11 +199,11 @@ f:blandinger-is-i-vand a f:NumberTask ; f:exercises f:blandinger ;
   f:because "Kun glas 2. Is er vand, der er frosset. I glas 1 er der to ting at se, men kun ét stof."@da .
 
 f:mix-muesli a f:Card ; f:label "müsli"@da ; f:figure "card-muesli" ; f:source <https://lex.dk/blanding> .
-f:mix-saltvand a f:Card ; f:label "saltvand"@da ; f:figure "card-saltwater" ; f:source <https://lex.dk/opl%C3%B8sning> .
-f:mix-sukkervand a f:Card ; f:label "sukkervand"@da ; f:figure "card-sugarwater" ; f:source <https://lex.dk/opl%C3%B8sning> .
+f:mix-saltvand a f:Card ; f:label "saltvand"@da ; f:figure "card-saltwater" ; f:source <https://lex.dk/opl%C3%B8sning_-_kemisk_begreb> .
+f:mix-sukkervand a f:Card ; f:label "sukkervand"@da ; f:figure "card-sugarwater" ; f:source <https://lex.dk/opl%C3%B8sning_-_kemisk_begreb> .
 f:mix-bronze a f:Card ; f:label "klokke af bronze"@da ; f:figure "card-bell" ; f:source <https://lex.dk/bronze> .
 f:mix-te a f:Card ; f:label "te"@da ; f:figure "card-tealeaf" ; f:source <https://lex.dk/te> .
 f:mix-guld a f:Card ; f:label "ring af rent guld"@da ; f:figure "card-ring-24" ; f:source <https://lex.dk/guld> .
-f:mix-mudder a f:Card ; f:label "mudret vand"@da ; f:figure "card-muddy" ; f:source <https://en.wikipedia.org/wiki/Suspension_(chemistry)> .
-f:mix-rystet a f:Card ; f:label "olie rystet i vand"@da ; f:figure "card-shaken-oil" ; f:source <https://en.wikipedia.org/wiki/Emulsion> .
-f:mix-smaasten a f:Card ; f:label "småsten"@da ; f:figure "card-pebbles" ; f:source <https://en.wikipedia.org/wiki/Suspension_(chemistry)> .
+f:mix-mudder a f:Card ; f:label "mudret vand"@da ; f:figure "card-muddy" ; f:source <https://lex.dk/suspension> .
+f:mix-rystet a f:Card ; f:label "olie rystet i vand"@da ; f:figure "card-shaken-oil" ; f:source <https://lex.dk/emulsion> .
+f:mix-smaasten a f:Card ; f:label "småsten"@da ; f:figure "card-pebbles" ; f:source <https://lex.dk/suspension> .

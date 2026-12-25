@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: hvert mønster er skrevet som en kerne og talt efter med et særskilt script. Figurerne er tegnet ud fra den samme kerne.
 # Cirklen med prikker: antallet af stykker er 1 + antal streger + antal krydsninger. For 6 prikker er det 1 + 15 + 15 = 31, og med helt jævn afstand er det 30. Scriptet har kontrolleret, at ingen tre streger på figuren går gennem samme punkt. Uden den betingelse kan der være færre.
@@ -24,9 +25,19 @@ f:modul-moenstre a f:Module ;
     [ f:figure "pattern-grow" ;
       f:text "Et mønster kan også vokse. Her er der 1, 3, 5 og 7 klodser. Der er ingen kerne, der kommer igen. Men der er en regel: der kommer {a:2 klodser mere} hver gang."@da ]
     [ f:figure "pattern-day-night" ;
-      f:text "Hvorfor er der mønstre overalt? Fordi den samme årsag giver det samme hver gang. Jorden drejer rundt, og derfor kommer {a:dag}, {b:nat}, {a:dag}, {b:nat}. Kender du årsagen, tør du stole på mønstret."@da ]
+      f:text "Hvorfor er der mønstre overalt? Fordi den samme årsag giver det samme hver gang. Jorden drejer rundt, og derfor kommer {a:dag}, {b:nat}, {a:dag}, {b:nat}. Kender du årsagen, tør du stole på mønstret."@da ;
+      f:sources (
+        [ f:claim "Et døgn er den tid, Jorden er om at dreje en omgang i forhold til Solen."@da ;
+          f:title "døgn (Lex)" ; f:url <https://lex.dk/d%C3%B8gn> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "pattern-day-night" ;
-      f:text "Årsagen fortæller også, hvornår mønstret holder pause. Tæt på Nordpolen går solen slet ikke ned midt om sommeren. Jorden drejer stadig, men den hælder, så der er {a:dag} hele døgnet. {b:Natten} mangler."@da ]
+      f:text "Årsagen fortæller også, hvornår mønstret holder pause. Tæt på Nordpolen går solen slet ikke ned midt om sommeren. Jorden drejer stadig, men den hælder. Om sommeren hælder toppen ind mod Solen, så der er {a:dag} hele døgnet."@da ;
+      f:sources (
+        [ f:claim "Ved Nordpolen er Solen fremme uden afbrydelse i sommerhalvåret."@da ;
+          f:title "midnatssol (Lex)" ; f:url <https://lex.dk/midnatssol> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Årstiderne kommer af, at den akse, Jorden drejer om, hælder."@da ;
+          f:title "årstider (Lex)" ; f:url <https://lex.dk/%C3%A5rstider> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "pattern-two-rules" ;
       f:text "Hvad kommer efter 1, 2, 4? Måske {a:7}, for først kom der 1 mere, så 2 mere og så 3 mere. Måske {b:8}, for der kommer lige så mange til, som der var. Begge regler passer."@da ]
     [ f:figure "pattern-two-rules" ;

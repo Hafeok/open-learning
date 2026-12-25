@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Fundament.Design;
 using Fundament.Domain.Content;
 using Fundament.Domain.Curriculum;
 using Fundament.Domain.Elements;
@@ -26,7 +27,7 @@ public enum ContentCheck
 }
 
 /// <summary>The content, this device's log, and who is using the app now.</summary>
-public sealed class AppState(ContentLibrary library, Device device, TimeProvider clock, ILogger<AppState> logger)
+public sealed class AppState(ContentLibrary library, Device device, TimeProvider clock, ILogger<AppState> logger) : IFigures
 {
     private readonly Dictionary<string, Progress> progress = [];
     private readonly Dictionary<string, string> names = [];
@@ -35,6 +36,8 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
     private readonly Dictionary<string, ConceptGraph> graphs = [];
     private readonly Dictionary<(string Profile, string Concept), string> currentTasks = [];
     private readonly Dictionary<string, string> figures = [];
+    private readonly TaskCompletionSource hasReadSilent = new();
+    private HashSet<string> silent = [];
     private LoadedContent? content;
     private LoadedContent? update;
     private IProgressStore? store;
@@ -83,6 +86,9 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
         }
 
         await device.StartAsync();
+        silent = [.. await device.ReadSilentSubjectsAsync()];
+        library.Unwanted = Unwanted(Content);
+        hasReadSilent.TrySetResult();
         BrowserStorage storage = await BrowserStorage.OpenIndexedDbAsync(
             new BrowserDatasetName("fundament/progress"), new BrowserStorageOptions { Clock = clock });
         try
@@ -202,6 +208,8 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
         {
             if (newest is not null && ContentCheck != ContentCheck.Unreachable)
             {
+                await hasReadSilent.Task; // Before it, a recording nobody wants here could be fetched.
+                library.Unwanted = Unwanted(newest);
                 await library.FetchTheRestAsync(newest);
             }
         }
@@ -345,9 +353,44 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
     /// <summary>Reads the figures of a module, so each is there at once when the child gets to it.</summary>
     public Task PrepareFiguresAsync(Module module) => Task.WhenAll(module.Figures.Distinct().Select(ReadFigureAsync));
 
-    /// <summary>The recording of a text, or null when none is published.</summary>
+    /// <summary>The recording of a text, or null when none is published, or an adult chose not to have it here.</summary>
     public Recording? RecordingOf(string text) =>
-        Speech.PathOf(text) is var path && Content.Speech.TryGetValue(path, out string? sha256) ? new(path, sha256) : null;
+        Content.Speech.TryGetValue(Speech.PathOf(text), out ManifestFile? file) && !library.Unwanted.Contains(file.Sha256)
+            ? new(file.Path, file.Sha256)
+            : null;
+
+    /// <summary>The subjects with recordings in their modules, and how many bytes those take up.</summary>
+    public IReadOnlyList<(Subject Subject, long Size)> SpeechSizes() =>
+        [.. Package.Graph.Subjects
+            .Select(s => (s, Content.SpeechOnlyIn(new HashSet<string> { s.Id }).Sum(f => f.Size)))
+            .Where(s => s.Item2 > 0)];
+
+    /// <summary>Whether this device has the recordings in the modules of a subject. It has, until an adult says otherwise.</summary>
+    public bool HasSpeechIn(string subject) => !silent.Contains(subject);
+
+    /// <summary>Chooses whether the modules of a subject have recordings here. Without, they are removed, and they can be fetched again.</summary>
+    public async Task ChooseSpeechAsync(string subject, bool isWanted)
+    {
+        if (!(isWanted ? silent.Remove(subject) : silent.Add(subject)))
+        {
+            return;
+        }
+
+        await device.WriteSilentSubjectsAsync(silent);
+        LoadedContent newest = update ?? Content;
+        library.Unwanted = Unwanted(newest);
+        if (isWanted)
+        {
+            _ = FetchTheRestAsync(newest); // Not awaited: it can take minutes, and it handles its own errors.
+        }
+        else
+        {
+            await library.RemoveUnwantedAsync();
+        }
+    }
+
+    private IReadOnlySet<string> Unwanted(LoadedContent from) =>
+        silent.Count == 0 ? new HashSet<string>() : from.SpeechOnlyIn(silent).Select(f => f.Sha256).ToHashSet();
 
     /// <summary>How many of the texts in the modules have a recording.</summary>
     public (int Recorded, int All) SpeechCoverage()
