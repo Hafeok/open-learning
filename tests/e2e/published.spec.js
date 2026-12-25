@@ -189,3 +189,8 @@ test('a new app takes over when the old one is closed', async ({ page, context }
     }).toPass();
     await expect(next.getByRole('heading', { name: 'Hvem er du?' })).toBeVisible();
 });
+
+test('the page of the design system is not published', async ({ page }) => {
+    await page.goto(`${host.url}design`);
+    await expect(page.getByRole('heading', { name: 'Den side findes ikke.' })).toBeVisible();
+});
