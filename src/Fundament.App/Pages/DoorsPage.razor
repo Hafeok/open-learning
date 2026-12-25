@@ -112,7 +112,7 @@
 
         next = State.Onward() is { } onward ? State.ModuleFor(onward) : null;
         carrying = State.Graph.Concepts.Select(c => c.Id)
-            .Where(c => State.Progress.State(c) is ConceptState.Mastered or ConceptState.Known)
+            .Where(c => State.Progress.State(c).IsCarrying())
             .OrderByDescending(State.Progress.State)
             .ThenByDescending(State.Graph.Depth)
             .ThenBy(c => c, StringComparer.Ordinal)

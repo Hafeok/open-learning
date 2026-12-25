@@ -42,3 +42,11 @@ public sealed record NumberSizeChosen(
 public sealed record TaskAnswered(
     Guid Id, string Profile, DateTimeOffset At, string Device, string Task, string Concept, string Answer, bool Correct)
     : LearningEvent(Id, Profile, At, Device);
+
+/// <summary>
+/// The child has finished something that has no right answer, such as a story. Nobody judges it, and what the child made
+/// is not in the log.
+/// </summary>
+public sealed record AttemptCompleted(
+    Guid Id, string Profile, DateTimeOffset At, string Device, string Task, string Concept)
+    : LearningEvent(Id, Profile, At, Device);

@@ -24,6 +24,7 @@ const fill = await readFile(new URL('./fill.ttl', import.meta.url), 'utf8');
 const evidence = await readFile(new URL('./evidence.ttl', import.meta.url), 'utf8');
 const mirror = await readFile(new URL('./mirror.ttl', import.meta.url), 'utf8');
 const dream = await readFile(new URL('./dream.ttl', import.meta.url), 'utf8');
+const attempts = await readFile(new URL('./try.ttl', import.meta.url), 'utf8');
 const module = await readFile(new URL('./module.ttl', import.meta.url), 'utf8');
 
 test.beforeEach(async ({ page, context }) => {
@@ -1227,4 +1228,43 @@ test('every screen of a subject has the colours of the subject', async ({ page }
     const colours = await page.locator('.f-world .f-node').evaluateAll(all => all.map(e => getComputedStyle(e).getPropertyValue('--c').trim()));
     expect(colours.length).toBeGreaterThan(15);
     expect(new Set(colours).size).toBe(colours.length);
+});
+
+test('five finished attempts at something without a right answer open the way @touch', async ({ page, context }) => {
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('modules/try.ttl', attempts));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'try', files } }));
+    await context.route('**/content/modules/try.ttl', route => route.fulfill({ body: attempts }));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: try')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page);
+    await page.getByRole('link', { name: 'Hvad kan en streg? Testtegning' }).click();
+    await page.getByRole('button', { name: 'Til opgaven' }).click();
+
+    // The hint is there before anything is finished, for the one who cannot begin.
+    await page.getByRole('button', { name: 'Et vink' }).click();
+    await expect(page.getByText('Vink p1.')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Svar' })).toHaveCount(0);
+
+    // Nobody judges it, so no yes and no not yet. After the last task the first comes again.
+    for (let attempt = 1; attempt <= 5; attempt++) {
+        await expect(page.getByText(attempt % 2 ? 'Tegn en glad streg.' : 'Tegn en sur streg.')).toBeVisible();
+        await page.getByRole('button', { name: 'Færdig' }).click();
+        await expect(page.getByRole('status')).toHaveText(new RegExp(`^\\s*Se efter p${attempt % 2 ? 1 : 2}\\.\\s*$`));
+        await expect(page.getByRole('img', { name: `${attempt} af 5 forsøg` })).toBeVisible();
+        if (attempt < 5) {
+            await next(page);
+        }
+    }
+    await page.getByRole('button', { name: 'Se, hvad du har bygget' }).click();
+    await expect(page.getByRole('link', { name: 'Testudstilling, på tegnebrættet' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Testtegning, prøvet' })).toBeVisible();
+    await page.getByRole('button', { name: 'En opgave til' }).click();
+    await expect(page.getByRole('button', { name: 'Færdig' })).toBeVisible();
+
+    // It is in the log, so it is still there after a reload, and the parents see that nobody has judged it.
+    await page.goto('/foraeldre');
+    await expect(page.getByRole('heading', { name: 'Prøvet' })).toBeVisible();
+    await expect(page.getByRole('img', { name: 'Testtegning, prøvet' })).toBeVisible();
 });
