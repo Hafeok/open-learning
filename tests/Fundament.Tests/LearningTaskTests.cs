@@ -112,6 +112,14 @@ public class LearningTaskTests
     }
 
     [Fact]
+    public void The_pictures_in_a_kaleidoscope_go_all_the_way_round() =>
+        Assert.All(Kaleidoscope.Angles, degrees =>
+        {
+            Assert.Equal(360, degrees * Kaleidoscope.Pictures(degrees));
+            Assert.Equal(180, degrees * Kaleidoscope.Axes(degrees));
+        });
+
+    [Fact]
     public void An_answer_from_another_board_is_not_shown_again() =>
         Assert.DoesNotContain(true, new MirrorBoard(["#..", "###"], MirrorSide.Right).Parse("##/##").Cast<bool>());
 

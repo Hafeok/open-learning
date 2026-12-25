@@ -216,7 +216,7 @@ Et nyt fag er en ny fil i `curriculum/` med trin (`Stage`: `label`, `order`) og 
 |---|---|---|
 | `teaches` | 1 | Emnet |
 | `question` | 1 | Det ægte spørgsmål, modulet åbner med |
-| `steps` | 1 liste | Forklaringen, ét tryk ad gangen. Hvert trin har `text` og en `figure`. Et spejl har `cells` og `side` i stedet |
+| `steps` | 1 liste | Forklaringen, ét tryk ad gangen. Hvert trin har `text` og en `figure`. Et spejl har `cells` og `side` i stedet. Et kalejdoskop har `degrees`, vinklen mellem de to spejle: 180, 90, 60, 45, 36, 30, 20 eller 15 |
 | `tasks` | Mindst 8 | Opgaverne i den rækkefølge, barnet møder dem |
 | `templates` + `sizes` | I stedet for `tasks` | Regnestykker med nye tal hver gang |
 

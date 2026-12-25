@@ -291,6 +291,17 @@ test('a mirror follows what the child does, and the child makes the image alone 
     await imageCell(1, 3).click();
     await expect(figureCell(1, 1)).toHaveAttribute('aria-pressed', 'false');
 
+    // Two mirrors: a smaller angle gives more pictures. What the child draws can be wiped out again.
+    await page.getByRole('button', { name: 'Næste' }).click();
+    await expect(page.getByText('6 billeder', { exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Flere spejlbilleder' }).click();
+    await expect(page.getByText('8 billeder', { exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Stop' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Visk ud' })).toBeDisabled();
+    await page.locator('canvas').click();
+    await page.getByRole('button', { name: 'Visk ud' }).click();
+    await expect(page.getByRole('button', { name: 'Visk ud' })).toBeDisabled();
+
     // In a task the figure stays as it is. A copy is wrong, and it stays, so it can be put right.
     await page.getByRole('button', { name: 'Prøv selv' }).click();
     await expect(figureCell(1, 1)).toHaveCount(0);
@@ -319,6 +330,22 @@ test('a mirror follows what the child does, and the child makes the image alone 
     await answer(page);
     await expect(page.getByRole('status')).toContainText('Ja. Fordi m2.');
     await expect(page.getByRole('img', { name: '2 af 5 rigtige' })).toBeVisible();
+});
+
+test('the kaleidoscope opens from the front page and stops when the child leaves it @touch', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await chooseProfile(page);
+    await page.getByRole('link', { name: 'Kalejdoskop' }).click();
+    await expect(page.getByRole('heading', { name: 'Kalejdoskop' })).toBeVisible();
+    await page.getByRole('button', { name: 'Stop' }).click();
+    await expect(page.getByRole('button', { name: 'Drej' })).toBeInViewport({ ratio: 1 });
+    const hidden = page.getByRole('button', { name: 'Se det ægte stykke' });
+    await hidden.click();
+    await expect(hidden).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('link', { name: 'Hjem' }).click();
+    await expect(page.getByRole('link', { name: 'Kalejdoskop' })).toBeVisible();
+    expect(errors).toEqual([]);
 });
 
 test('the child turns up the size of the numbers, and it is remembered @touch', async ({ page, context }) => {
