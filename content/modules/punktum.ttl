@@ -1,0 +1,158 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: Claude har prøvet alle andre steder at dele hver tekst. Ingen af dem giver hele sætninger, der kan slutte med
+# punktum. Ingen sætning efter et punktum begynder med et egennavn eller med I, for så ville app'en vise det med lille.
+# Ordene står i den danske Hunspell-ordbog (Ubuntu-pakken hunspell-da).
+
+f:modul-punktum a f:Module ;
+  f:teaches f:punktum ;
+  f:question "Hvorfor skal der være en prik efter hver sætning?"@da ;
+  f:steps (
+    [ f:figure "stop-wall" ;
+      f:text "Læs det højt. Hvor holdt stemmen en pause? Når du taler, kan andre høre, hvor en sætning slutter. Stemmen går tit ned, og du stopper lidt. På papiret er der ingen stemme. Derfor må der et tegn til."@da ]
+    [ f:figure "stop-with" ;
+      f:text "{b:Et punktum} siger, at her slutter sætningen. {a:Et stort bogstav} siger, at her begynder en ny. Sammen er de som en dør, der lukkes, og en ny, der åbnes."@da ;
+      f:sources (
+        [ f:claim "Det første ord efter et punktum skrives med stort begyndelsesbogstav."@da ; f:title "Retskrivningsordbogen, § 11.1" ; f:url <https://ro.dsn.dk/?type=rulesearch&sektion=11-14> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "stop-both" ;
+      f:text "Er ét tegn ikke nok? Prikken bruges også til andet. Den står i ord, man har gjort kortere, som {b:kl.} og f.eks. Efter kl. fortsætter sætningen bare. Det {a:store bogstav} viser, at der virkelig begynder noget nyt."@da ;
+      f:sources (
+        [ f:claim "Punktum bruges også i forkortelser som kl., og efter sådan et punktum fortsætter man med lille bogstav."@da ; f:title "Retskrivningsordbogen, § 11.1" ; f:url <https://ro.dsn.dk/?type=rulesearch&sektion=11-14> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Punktum bruges både til at slutte sætninger og i forkortelser."@da ; f:title "punktum, Lex" ; f:url <https://lex.dk/punktum> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "stop-try" ;
+      f:text "Hvor skal punktummet så stå? Du kan ikke altid stole på dine pauser. Man kan også trække vejret midt i en sætning. Sæt punktum, og læs {a:den ene side} og {b:den anden side} for sig. Kan begge stå alene, er stedet rigtigt."@da ]
+    [ f:figure "stop-because" ;
+      f:text "En lang sætning kan have en mindre sætning inden i sig. Vi bliver hjemme, fordi det regner. Fordi det regner kan ikke stå alene. Så ville du spørge: Hvad sker der, fordi det regner? Derfor kommer punktummet først til sidst."@da ]
+    [ f:figure "stop-lines" ;
+      f:text "Punktummet hører til sætningen og ikke til linjen. En sætning kan løbe over to linjer, og to sætninger kan stå på samme linje. Linjen slutter, når papiret slutter. Sætningen slutter, når den er færdig."@da ]
+    [ f:figure "stop-names" ;
+      f:text "Store bogstaver har også andet arbejde. Navne har altid stort: Jupiter og Danmark. Og når du taler til flere på én gang, skriver du {a:I} med stort. Så kan man se forskel på det og det lille ord {b:i}."@da ;
+      f:sources (
+        [ f:claim "Egennavne skrives med stort begyndelsesbogstav."@da ; f:title "Retskrivningsordbogen, § 12" ; f:url <https://ro.dsn.dk/?type=rulesearch&sektion=11-14> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I, som man bruger, når man taler til flere, skrives med stort."@da ; f:title "Retskrivningsordbogen, § 13.1" ; f:url <https://ro.dsn.dk/?type=rulesearch&sektion=11-14> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "stop-others" ;
+      f:text "Der er flere tegn, der kan slutte en sætning. {b:Spørgsmålstegnet} slutter et spørgsmål. {b:Udråbstegnet} slutter noget, man råber. Kig på bunden af dem. De har prikken med i sig selv, så der skal ikke et punktum til."@da ]
+    [ f:figure "stop-history" ;
+      f:text "Tidlige tekster havde næsten ingen tegn. For over 2000 år siden var Aristofanes bibliotekar i byen Alexandria. Han brugte prikker i tre højder. Lavt var en kort pause, og i midten var en længere. Højt betød, at tanken var færdig. I middelalderen rykkede den høje prik ned på linjen, og det er vores punktum. Nogle regner først tegnsætningen fra den tid."@da ;
+      f:sources (
+        [ f:claim "Tidlige skriftsystemer havde ikke et udviklet system af tegn, og tegnsætning kendes først fra middelalderens håndskrifter."@da ; f:title "tegnsætning, Lex" ; f:url <https://lex.dk/tegnsætning> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Aristofanes fra Byzans var bibliotekar i Alexandria omkring år 200 før vores tidsregning."@da ; f:title "Aristofanes fra Byzans, Lex" ; f:url <https://lex.dk/Aristofanes_fra_Byzans> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Aristofanes brugte prikker i tre højder: lavt for en kort pause, i midten for en længere og højt for en færdig tanke. Fra 800-tallet begyndte den høje prik at rykke ned."@da ; f:title "Full stop, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Full_stop> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "stop-rhythm" ;
+      f:text "Hvor lang må en sætning være? Det bestemmer du. Mange korte lyder hakkende. Mange lange gør læseren forpustet. En forfatter blander dem. En helt kort sætning efter en lang får dig til at spidse ører."@da ]
+    [ f:figure "stop-headline" ;
+      f:text "Hvorfor er der ikke punktum efter en overskrift? Den slutter, når linjen slutter, så prikken er ikke nødvendig. Og hvad med en forfatter, der kun skriver ordet ingen og så et punktum? Det ord er ikke en hel sætning. Forfatteren bryder reglen med vilje for at få dig til at stoppe op. Det virker kun, fordi du kender den."@da ;
+      f:sources (
+        [ f:claim "Der sættes ikke punktum efter en overskrift."@da ; f:title "Retskrivningsordbogen, § 41.2" ; f:url <https://ro.dsn.dk/?type=rulesearch&sektion=41-43> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "stop-phone" ;
+      f:text "I korte beskeder på en telefon mangler punktummet tit. Beskeden slutter jo, når boblen slutter. Nogle synes endda, at et punktum dér lyder surt. Det er samme prik, men en anden aftale. I en lang tekst er der ingen bobler, og så er punktummet nødvendigt."@da ;
+      f:sources (
+        [ f:claim "I korte beskeder bruger man tit linjeskift i stedet for punktum. Nogle opfatter et punktum dér som koldt eller vredt."@da ; f:title "Full stop, engelsk Wikipedia, udgaven fra november 2023" ; f:url <https://en.wikipedia.org/wiki/Full_stop> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:punktum-regn
+    f:punktum-tre-dyr
+    f:punktum-maanen
+    f:punktum-og-er-ikke-slut
+    f:punktum-store-bogstaver
+    f:punktum-stort-i
+    f:punktum-oeen
+    f:punktum-forkortelser
+    f:punktum-linjer
+    f:punktum-elefanten
+    f:punktum-fordi
+    f:punktum-hvalen
+  ) .
+
+f:punktum-regn a f:PunctuateTask ; f:exercises f:punktum ;
+  f:prompt "Sæt punktum efter hver sætning. Det store bogstav kommer af sig selv."@da ;
+  f:text "Det regner. Bilen er våd."@da ;
+  f:mark "." ;
+  f:hint "Hvad sker der først? Hvem handler den næste sætning om?"@da ;
+  f:because "Det regner kan stå alene, og bilen er våd kan stå alene."@da .
+
+f:punktum-tre-dyr a f:PunctuateTask ; f:exercises f:punktum ;
+  f:prompt "Sæt punktum efter hver sætning. Der er tre."@da ;
+  f:text "Hunden gør. Katten løber væk. Musen griner."@da ;
+  f:mark "." ;
+  f:hint "Hvert dyr har sin egen sætning."@da ;
+  f:because "Tre dyr gør hver sin ting. Der slutter en sætning, før det næste dyr kommer."@da .
+
+f:punktum-maanen a f:PunctuateTask ; f:exercises f:punktum ;
+  f:prompt "Sæt punktum efter hver sætning."@da ;
+  f:text "Månen er ikke en stjerne. Den laver ikke sit eget lys. Lyset kommer fra solen."@da ;
+  f:mark "." ;
+  f:hint "Læs, til du har fået én ting at vide. Kan resten også stå alene?"@da ;
+  f:because "Først hvad månen ikke er. Så hvad den ikke gør. Til sidst hvor lyset kommer fra."@da ;
+  f:sources (
+    [ f:claim "Månen lyser ikke selv. Den kaster solens lys tilbage."@da ; f:title "Månen, Lex" ; f:url <https://lex.dk/Månen> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:punktum-og-er-ikke-slut a f:PunctuateTask ; f:exercises f:punktum ;
+  f:prompt "Sæt punktum efter hver sætning. Der er to."@da ;
+  f:text "Katten og musen leger i haven. De bliver trætte og sover under træet."@da ;
+  f:mark "." ;
+  f:hint "Ordet og begynder ikke altid en ny sætning. Hvem er det, der bliver trætte?"@da ;
+  f:because "Det er de samme to, der bliver trætte og sover. Så sover under træet kan ikke stå alene."@da .
+
+f:punktum-store-bogstaver a f:MarkWordsTask ; f:exercises f:punktum ;
+  f:prompt "Teksten er skrevet med lutter små bogstaver. Tryk på de ord, der skal begynde med stort."@da ;
+  f:text "[vi] rejste til [norge]. [der] var sne på fjeldene."@da ;
+  f:hint "Se efter begyndelsen på hver sætning. Se også efter et navn."@da ;
+  f:because "Vi og Der begynder hver sin sætning. Norge er et navn."@da .
+
+f:punktum-stort-i a f:MarkWordsTask ; f:exercises f:punktum ;
+  f:prompt "Et af ordene mangler sit store bogstav. Tryk på det."@da ;
+  f:text "Kan [i] se, at musen bor i en sko?"@da ;
+  f:hint "Det ene betyder jer. Det andet fortæller, hvor musen bor."@da ;
+  f:because "Kan I se? Dér taler man til flere. I en sko er det lille ord, der fortæller hvor."@da .
+
+f:punktum-oeen a f:PunctuateTask ; f:exercises f:punktum ;
+  f:prompt "Sæt punktum efter hver sætning."@da ;
+  f:text "Vi sejlede hele dagen. Om aftenen fandt vi en ø. Der boede ingen mennesker."@da ;
+  f:mark "." ;
+  f:hint "Prøv hver grænse. Begynder den næste sætning med en tid eller et sted?"@da ;
+  f:because "Om aftenen og der begynder hver sin sætning. En sætning kan godt begynde med hvornår eller hvor."@da .
+
+f:punktum-forkortelser a f:NumberTask ; f:exercises f:punktum ;
+  f:prompt "Toget går kl. 8. Vi skal f.eks. have madpakker med. Kom nu. Hvor mange sætninger er der før det her spørgsmål?"@da ;
+  f:answer 3 ;
+  f:hint "Nogle af prikkerne gør bare et ord kortere. Hvor kommer der et stort bogstav bagefter?"@da ;
+  f:because "Toget går, vi skal have madpakker med, og du skal komme. Prikkerne i kl. og f.eks. slutter ikke noget."@da .
+
+f:punktum-linjer a f:NumberTask ; f:exercises f:punktum ; f:figure "stop-task-lines" ;
+  f:prompt "Teksten står på 5 linjer. Hvor mange sætninger er der?"@da ;
+  f:answer 3 ;
+  f:hint "Tæl ikke linjerne. Hvad er det, der slutter en sætning?"@da ;
+  f:because "Der er tre punktummer. To af sætningerne løber over flere linjer, og på den tredje linje begynder en ny midt på."@da .
+
+f:punktum-elefanten a f:PunctuateTask ; f:exercises f:punktum ;
+  f:prompt "Sæt punktum efter hver sætning. Der er tre."@da ;
+  f:text "Elefanten har en lang snabel. Den kan både snuse og gribe med snablen. En stor elefant spiser op til 300 kilo mad om dagen."@da ;
+  f:mark "." ;
+  f:hint "Hvad har den? Hvad kan den? Hvad spiser den?"@da ;
+  f:because "Hvert stykke fortæller noget nyt om elefanten, og hvert stykke kan stå alene."@da ;
+  f:sources (
+    [ f:claim "Elefanter bruger snablen til at snuse og gribe med, og en elefant spiser op til 300 kilo om dagen."@da ; f:title "elefanter, Lex" ; f:url <https://lex.dk/elefanter> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:punktum-fordi a f:PunctuateTask ; f:exercises f:punktum ;
+  f:prompt "Sæt punktum efter hver sætning. Der er to."@da ;
+  f:text "Vi bliver hjemme, fordi det regner. Hunden sover i sin kurv."@da ;
+  f:mark "." ;
+  f:hint "Prøv en grænse før fordi. Kan fordi det regner så stå alene?"@da ;
+  f:because "Fordi det regner hører til den første sætning. Hunden begynder den næste."@da .
+
+f:punktum-hvalen a f:PunctuateTask ; f:exercises f:punktum ;
+  f:prompt "Sæt punktum i hele historien."@da ;
+  f:text "Kaptajnen kigger i sin kikkert. Langt ude ser hun en hval. Den puster en sky af damp op i luften. Alle råber hurra."@da ;
+  f:mark "." ;
+  f:hint "Læs den højt, og stop, hver gang der er sket noget. Prøv så, om begge sider kan stå alene."@da ;
+  f:because "Fire ting sker, og hver af dem har sin egen sætning. Nu kan en anden læse historien, som du ville fortælle den."@da .
