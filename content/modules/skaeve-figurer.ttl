@@ -1,0 +1,183 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kobling: Samle former, Areal med tern, Parallelle og vinkelrette linjer, Dele og Minus.
+# Kontrol af facit: alle arealer er regnet ud af hjørnernes koordinater med et script (snørebåndsformlen), altså på en anden måde end den, modulet lærer fra sig.
+# Hvilke arealer der findes, er fundet ved at prøve alle trin op til 5.
+# At det skæve kvadrat er summen af to kvadrater, er Pythagoras, som har sit eget emne senere. Her vises det ved at flytte fire trekanter i den samme ramme.
+
+f:modul-skaeve-figurer a f:Module ;
+  f:teaches f:skaeve-figurer ;
+  f:question "Kan et kvadrat på ternet papir have arealet 5?"@da ;
+  f:steps (
+    [ f:figure "skew-squares" ;
+      f:text "Tegn kvadrater langs ternene med hjørner, hvor stregerne krydser. De får arealet {a:1, 4, 9 og 16}. Men hvad med 5? En side på 2 er for lidt, og en side på 3 er for meget. Så det ser umuligt ud."@da ]
+    [ f:figure "skew-tilt" ;
+      f:text "Hvad nu, hvis {a:kvadratet} står skævt? Hjørnerne ligger stadig, hvor stregerne krydser. Men siderne går på skrå. Nu er der pludselig mange flere kvadrater at vælge imellem."@da ]
+    [ f:figure "skew-steps" ;
+      f:text "Er det et kvadrat? Se på {b:trinnene}. Siderne er lige lange, for hver går 2 den ene vej og 1 den anden. Ved hvert hjørne bytter de to tal plads, og den ene retning bliver vendt om. Så er siderne vinkelrette."@da ]
+    [ f:figure "skew-count" ;
+      f:text "Først den måde, du kender: Tæl ternene. Der er kun 1 helt tern. Resten er klippet i stumper, og ingen af dem er halve. Du kan samle dem som et puslespil, men det er langsomt."@da ]
+    [ f:figure "skew-frame" ;
+      f:text "Nu den nye måde. Læg en lige ramme om på 3 gange 3, altså 9. I hjørnerne er der {b:fire trekanter}. Hver er det halve af 2 tern, altså 1. 9 minus 4 er {a:5}."@da ]
+    [ f:figure "skew-inside" ;
+      f:text "Du kan også klippe det op indeni. Der er {a:fire trekanter} på 1 og {b:ét tern} i midten. 4 plus 1 er 5. To helt forskellige veje giver det samme. Så kan du stole på svaret."@da ]
+    [ f:figure "skew-right-tri" ;
+      f:text "Hvorfor er det så nemt med trekanterne? {a:De}, der har en ret vinkel, er altid det halve af et rektangel. Så skal du bare gange og dele med 2. Rammen laver tit den slags trekanter, fordi dens hjørner er rette."@da ]
+    [ f:figure "skew-any-tri" ;
+      f:text "Derfor kan rammen klare næsten alt. {a:Trekanten} her har ingen rette vinkler og ingen side langs ternene. Rammen er 16. {b:De tre trekanter} udenom er 4, 2 og 4. Der er 6 tilbage."@da ]
+    [ f:figure "skew-split" ;
+      f:text "Ligger et af {a:trekantens} hjørner inde i rammen, er ét stykke udenom ikke en trekant. Så deler du det bare. {b:Stykkerne} er 8, 1, 2 og 3, og det er 14. Rammen er 16, så der er 2 tilbage."@da ]
+    [ f:figure "skew-para" ;
+      f:text "Andre gange er det nemmere at klippe og flytte, som i et tangram. Klip {a:en trekant} af parallelogrammet, og sæt den på i den anden ende. Nu er det et rektangel. Der er ikke forsvundet noget, så arealet er 4 gange 3."@da ;
+      f:sources (
+        [ f:claim "Et parallelogram bliver til et rektangel, når en trekant flyttes fra den ene ende til den anden."@da ; f:title "areal" ; f:url <https://lex.dk/areal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "skew-books" ;
+      f:text "Det passer, uanset hvor skævt det er. Skub en stak kort skæv, og {a:kortene} er stadig de samme. Men højden skal måles vinkelret op og ikke langs den skrå side. Den skrå side bliver længere, når du skubber. Det gør højden ikke."@da ]
+    [ f:figure "skew-list" ;
+      f:text "Hvilke arealer kan et kvadrat på tern så have? {a:1, 2, 4, 5, 8, 9 og 10} kan lade sig gøre. {b:3, 6 og 7} kan aldrig, hvor meget du end prøver. Kan du se, hvad der er specielt ved dem, der findes?"@da ]
+    [ f:figure "skew-two-squares" ;
+      f:text "{a:Det skæve kvadrat} har trin på 2 og 1. Arealet er {b:2 gange 2 plus 1 gange 1}. Sådan er det med alle trin. 3 og 1 giver 9 plus 1."@da ]
+    [ f:figure "skew-list" ;
+      f:text "Ligger kvadratet lige, er det ene trin 0. {a:4} er altså 4 plus 0. Men {b:3, 6 og 7} kan ikke laves af to kvadrattal, heller ikke med 0. Derfor findes de kvadrater ikke."@da ]
+    [ f:figure "skew-proof" ;
+      f:text "Hvorfor passer det altid? Tag den samme ramme og de samme {a:fire trekanter}. Skub dem sammen til to rektangler. Nu er der {b:to lige kvadrater} tilbage i stedet for ét skævt. Rammen og trekanterne er de samme, så resten er lige stor."@da ]
+    [ f:figure "skew-proof" ;
+      f:text "Det virker for alle trin, for {a:trekanterne} kan altid skubbes sammen sådan. Reglen er over 2000 år gammel og hedder Pythagoras. Den har sit eget emne, når du har lært lidt mere."@da ;
+      f:sources (
+        [ f:claim "Sætningen om de tre kvadrater kan bevises med billeder, og den var kendt før Pythagoras."@da ; f:title "Den pythagoræiske læresætning" ; f:url <https://da.wikipedia.org/wiki/Pythagoras%27_l%C3%A6res%C3%A6tning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "skew-pick" ;
+      f:text "Er der ingen huller, findes der en genvej. Tæl prikkerne {a:indeni}, læg halvdelen af dem {b:på kanten} til, og træk 1 fra. 6 plus 5 minus 1 er 10. Georg Pick fandt den i 1899. Prøv den på figurerne her."@da ;
+      f:sources (
+        [ f:claim "Georg Pick beskrev reglen om prikkerne i 1899."@da ; f:title "Pick's theorem" ; f:url <https://en.wikipedia.org/wiki/Pick%27s_theorem> ]
+      ) ]
+    [ f:figure "skew-pick" ;
+      f:text "Hvorfor halvdelen, og hvorfor minus 1? {a:En prik indeni} har figuren hele vejen rundt om sig og tæller 1. {b:På kanten} er figuren kun på den ene side, og prikken tæller en halv."@da ]
+    [ f:figure "skew-pick" ;
+      f:text "Stikker et hjørne ud, tæller {b:prikken} mindre end en halv. Går det indad, tæller den mere. Rundt om hele figuren drejer kanten én omgang. Derfor koster alle hjørnerne tilsammen 1."@da ]
+    [ f:figure "skew-pick" ;
+      f:text "Det er ikke et helt bevis. Tænk på et tern om hver prik. Nogle af de tern stikker lidt uden for figuren. Man skal også vise, at det går lige op med de huller, der bliver. Det gør vi ikke her."@da ]
+    [ f:figure "skew-curve" ;
+      f:text "Hvornår virker det ikke? Er kanten {b:rund}, er stykkerne i rammen ikke trekanter. Ligger hjørnerne {b:midt i ternene}, kender du ikke trinnene. Så må du måle eller tælle dig tæt på."@da ]
+  ) ;
+  f:tasks (
+    f:skaeve-figurer-paa-spidsen
+    f:skaeve-figurer-ramme-31
+    f:skaeve-figurer-trekant
+    f:skaeve-figurer-parallelogram
+    f:skaeve-figurer-seks
+    f:skaeve-figurer-ramme-32
+    f:skaeve-figurer-skaev-trekant
+    f:skaeve-figurer-hjoerne-indeni
+    f:skaeve-figurer-dragen
+    f:skaeve-figurer-byg-trekant
+    f:skaeve-figurer-byg-17
+    f:skaeve-figurer-naeste-umulige
+    f:skaeve-figurer-orden
+    f:skaeve-figurer-pick
+  ) .
+
+f:skaeve-figurer-paa-spidsen a f:NumberTask ; f:exercises f:skaeve-figurer ;
+  f:figure "skew-task-11" ;
+  f:prompt "Hvor mange tern fylder det lille kvadrat på spidsen?"@da ;
+  f:answer 2 ;
+  f:hint "Hvor mange halve tern er der?"@da ;
+  f:because "4 halve tern er 2 hele. Et kvadrat kan altså godt være 2."@da .
+
+f:skaeve-figurer-ramme-31 a f:NumberTask ; f:exercises f:skaeve-figurer ;
+  f:figure "skew-task-31" ;
+  f:prompt "Hvor mange tern fylder kvadratet?"@da ;
+  f:answer 10 ;
+  f:hint "Rammen er 4 gange 4. Hvor meget fylder de fire trekanter i hjørnerne tilsammen?"@da ;
+  f:because "Hver trekant er det halve af 3. To af dem er 3, så alle fire er 6. 16 minus 6 er 10."@da .
+
+f:skaeve-figurer-trekant a f:NumberTask ; f:exercises f:skaeve-figurer ;
+  f:figure "skew-task-tri" ;
+  f:prompt "Hvor mange tern fylder trekanten?"@da ;
+  f:answer 10 ;
+  f:hint "Tegn en ramme, og del trekanten med en lodret streg fra spidsen. Hvad er hver del halvdelen af?"@da ;
+  f:because "Rammen er 5 gange 4, altså 20. Hver del er det halve af sit eget rektangel. Så er trekanten det halve af det hele."@da .
+
+f:skaeve-figurer-parallelogram a f:NumberTask ; f:exercises f:skaeve-figurer ;
+  f:figure "skew-task-para" ;
+  f:prompt "Hvor mange tern fylder parallelogrammet?"@da ;
+  f:answer 15 ;
+  f:hint "Klip en trekant af i den ene ende, og flyt den. Hvad bliver figuren til?"@da ;
+  f:because "Det bliver til et rektangel på 5 gange 3."@da .
+
+f:skaeve-figurer-seks a f:SortTask ; f:exercises f:skaeve-figurer ;
+  f:prompt "Hvilke figurer har arealet 6?"@da ;
+  f:groups (
+    [ f:label "Arealet er 6"@da ; f:cards ( f:skaevt-tri6 f:skaevt-para6 f:skaevt-rect6 f:skaevt-trap6 ) ]
+    [ f:label "Et andet areal"@da ; f:cards ( f:skaevt-tri5 f:skaevt-d8 f:skaevt-t8 ) ]
+  ) ;
+  f:hint "Vælg den nemmeste vej for hver figur: ramme, klippe eller dele op."@da ;
+  f:because "Figur 1 er det halve af 12. Figur 3 kan klippes om til figur 4. Figur 6 er et kvadrat på 4 og en trekant på 2."@da .
+
+f:skaeve-figurer-ramme-32 a f:NumberTask ; f:exercises f:skaeve-figurer ;
+  f:figure "skew-task-32" ;
+  f:prompt "Hvor mange tern fylder kvadratet?"@da ;
+  f:answer 13 ;
+  f:hint "Trinnene er 3 og 2. Hvor stor er rammen, og hvor stor er hver trekant?"@da ;
+  f:because "25 minus 4 gange 3 er 13. Det er også 9 plus 4."@da .
+
+f:skaeve-figurer-skaev-trekant a f:NumberTask ; f:exercises f:skaeve-figurer ;
+  f:figure "skew-task-tri2" ;
+  f:prompt "Hvor mange halve tern fylder trekanten?"@da ;
+  f:answer 15 ;
+  f:hint "Find først, hvor mange hele og halve tern de tre trekanter udenom fylder."@da ;
+  f:because "Rammen er 16. Udenom er der 2, 2 og 4 og et halvt. Tilbage er 7 og et halvt, og det er 15 halve."@da .
+
+f:skaeve-figurer-hjoerne-indeni a f:NumberTask ; f:exercises f:skaeve-figurer ;
+  f:figure "skew-task-inside" ;
+  f:prompt "Hvor mange tern fylder trekanten? Et af hjørnerne ligger inde i rammen."@da ;
+  f:answer 4 ;
+  f:hint "Den ene side går fra hjørne til hjørne i rammen. Del så resten i trekanter og et tern."@da ;
+  f:because "Rammen er 16. Under trekanten er der 8. Over den er der to trekanter på 1 og et halvt og ét tern, altså 4."@da .
+
+f:skaeve-figurer-dragen a f:NumberTask ; f:exercises f:skaeve-figurer ;
+  f:figure "skew-task-kite" ;
+  f:prompt "Hvor mange tern fylder dragen?"@da ;
+  f:answer 10 ;
+  f:hint "Læg en ramme om. Hvor stor en del af rammen er uden for dragen?"@da ;
+  f:because "Rammen er 4 gange 5, altså 20. To streger deler rammen i fire rektangler. Dragen har det halve af hvert."@da .
+
+f:skaeve-figurer-byg-trekant a f:NumberTask ; f:exercises f:skaeve-figurer ;
+  f:prompt "Du vil lave en trekant med arealet 12. Den nederste side skal være 6 tern lang. Hvor høj skal trekanten være?"@da ;
+  f:answer 4 ;
+  f:hint "Hvor stort er det rektangel, som trekanten er det halve af?"@da ;
+  f:because "Rektanglet er 24, for trekanten er det halve. 6 gange 4 er 24."@da .
+
+f:skaeve-figurer-byg-17 a f:NumberTask ; f:exercises f:skaeve-figurer ;
+  f:prompt "Du vil tegne et kvadrat med arealet 17. Du går 4 hen. Hvor mange skal du gå op?"@da ;
+  f:answer 1 ;
+  f:hint "Prøv med 2. Bliver arealet for stort eller for lille?"@da ;
+  f:because "Rammen er 5 gange 5, og trekanterne fylder 4 gange 2. 25 minus 8 er 17."@da .
+
+f:skaeve-figurer-naeste-umulige a f:NumberTask ; f:exercises f:skaeve-figurer ;
+  f:prompt "Disse arealer kan et kvadrat på tern ikke have: 3, 6 og 7. Hvad er det næste tal, der ikke kan lade sig gøre?"@da ;
+  f:answer 11 ;
+  f:hint "Læg to af tallene 0, 1, 4 og 9 sammen. De må gerne være ens. Hvilke tal over 7 kan du ramme?"@da ;
+  f:because "8 er 4 plus 4, 9 er 9 plus 0, og 10 er 9 plus 1. Men 11 kan ikke laves af to af dem."@da .
+
+f:skaeve-figurer-orden a f:OrderTask ; f:exercises f:skaeve-figurer ;
+  f:prompt "Kvadraterne står på tern. Tallene er trinnene langs en side. Læg dem i orden med det mindste areal først."@da ;
+  f:order ( "2 og 2"@da "3 og 0"@da "3 og 1"@da "3 og 2"@da "4 og 1"@da ) ;
+  f:hint "Gang hvert trin med sig selv, og læg de to tal sammen."@da ;
+  f:because "8, 9, 10, 13 og 17."@da .
+
+f:skaeve-figurer-pick a f:NumberTask ; f:exercises f:skaeve-figurer ;
+  f:prompt "En mangekant uden huller har alle hjørner på prikkerne. Der er 9 prikker indeni og 8 på kanten. Hvor stort er arealet?"@da ;
+  f:answer 12 ;
+  f:hint "Brug genvejen med prikkerne. Hvad er det halve af dem på kanten?"@da ;
+  f:because "9 plus 4 er 13, og så trækker du 1 fra."@da .
+
+f:skaevt-tri6 a f:Card ; f:label "figur 1"@da ; f:figure "skew-card-tri6" ; f:source <https://lex.dk/areal> .
+f:skaevt-para6 a f:Card ; f:label "figur 3"@da ; f:figure "skew-card-para6" ; f:source <https://lex.dk/areal> .
+f:skaevt-rect6 a f:Card ; f:label "figur 4"@da ; f:figure "skew-card-rect6" ; f:source <https://lex.dk/areal> .
+f:skaevt-trap6 a f:Card ; f:label "figur 6"@da ; f:figure "skew-card-trap6" ; f:source <https://lex.dk/areal> .
+f:skaevt-tri5 a f:Card ; f:label "figur 2"@da ; f:figure "skew-card-tri5" ; f:source <https://lex.dk/areal> .
+f:skaevt-d8 a f:Card ; f:label "figur 5"@da ; f:figure "skew-card-d8" ; f:source <https://lex.dk/areal> .
+f:skaevt-t8 a f:Card ; f:label "figur 7"@da ; f:figure "skew-card-t8" ; f:source <https://lex.dk/areal> .

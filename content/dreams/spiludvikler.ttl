@@ -1,16 +1,23 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Kilder:
-# Regnet: 1920 gange 1080 er 2.073.600 punkter. 2 ganget med sig selv 8 gange er 256. 5 plus 3 gange 10 er 35. En skærm med 1920 gange 1080 punkter og 60 billeder i sekundet er almindelig: https://en.wikipedia.org/wiki/1080p
+# Regnet: 1920 gange 1080 er 2.073.600 punkter. 2 ganget med sig selv 8 gange er 256. 5 plus 3 gange 10 er 35.
 
 f:droem-spiludvikler a f:Dream ; f:label "Spiludvikler"@da ; f:order 7 ; f:figure "dream-games" ;
   f:question "Hvordan ved computeren, at figuren har ramt en mur?"@da ;
   f:text "En spiludvikler bygger verdener, som andre kan gå ind i. Computeren kender hverken mure eller helte. Den kender kun tal. Så alt skal laves om til tal og regler: hvor ting er, hvor hurtigt de bevæger sig, og hvad der sker, når to ting er på samme sted. Bagefter prøver man spillet igen og igen, til det både virker og er sjovt."@da ;
+  f:sources (
+    [ f:claim "En skærm med 1920 gange 1080 punkter og 60 billeder i sekundet er almindelig."@da ; f:title "1080p" ; f:url <https://en.wikipedia.org/wiki/1080p> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Figurer på skærmen er bygget af trekanter, fordi tre punkter altid ligger i samme plan."@da ; f:title "Polygon mesh" ; f:url <https://en.wikipedia.org/wiki/Polygon_mesh> ]
+    [ f:claim "Computeren finder ud af, hvilke felter en trekant dækker, før den farver dem."@da ; f:title "Rasterisation" ; f:url <https://en.wikipedia.org/wiki/Rasterisation> ]
+  ) ;
   f:parts (
     [ f:label "Billedet"@da ; f:uses (
       [ f:concept f:gange ; f:text "En almindelig skærm har 1920 punkter på langs og 1080 på højkant. Hvor mange er det i alt? Mere end 2 millioner. Ingen tæller dem. Man ganger."@da ]
       [ f:concept f:koordinatsystem ; f:text "Alt på skærmen har en plads: så langt hen og så langt op. Computeren ved, at figuren har ramt muren, når deres pladser rører hinanden. Hele spillet er tal, der flytter sig."@da ]
       [ f:concept f:spejling ; f:text "Man tegner kun figuren, når den går til højre. Til venstre spejler computeren den. Men står der et bogstav på trøjen, bliver det forkert, så det skal man tænke på."@da ]
+      [ f:concept f:plane-figurer ; f:text "En drage på skærmen er lavet af tusindvis af trekanter. Hvorfor lige trekanter? Tre hjørner ligger altid på en flad flade. Med fire hjørner kan fladen være bøjet, og så ved computeren ikke, hvordan den skal tegnes."@da ]
+      [ f:concept f:skaeve-figurer ; f:text "Hvilke felter skal computeren farve, når en skæv trekant dækker en del af skærmen? Den lægger en lige ramme om og prøver kun felterne inden i den. Hvor mange prøver er spildt? Rammens areal minus trekantens."@da ]
       [ f:concept f:regne-negative-tal ; f:text "En bold har farten 5 mod højre. Så rammer den en mur. Computeren ganger farten med minus 1, og nu er den minus 5: samme fart, men mod venstre. Rammer den muren på den anden side, bliver den 5 igen. Ét gangestykke, og bolden hopper frem og tilbage."@da ]
       [ f:concept f:lys-og-skygge ; f:text "En figur uden skygge ser ud, som om den svæver. Computeren regner ud, hvor lyset kommer fra, og lægger skyggen på den anden side. Først da tror øjet på det."@da ]
       [ f:concept f:tid ; f:text "Et spil viser ofte 60 billeder på ét sekund. Så har computeren kun en lille brøkdel af et sekund til at regne det næste. Når den det ikke, hakker spillet."@da ]
@@ -30,6 +37,12 @@ f:droem-spiludvikler a f:Dream ; f:label "Spiludvikler"@da ; f:order 7 ; f:figur
       [ f:concept f:regler-og-love ; f:text "I et spil finder spilleren altid hullet i reglen. Kan man hoppe over muren, så gør nogen det den første aften. Reglerne skal være så klare, at maskinen kan følge dem og ingen kan skændes om dem."@da ]
       [ f:concept f:lege-regler ; f:text "Et spil bliver sjældent sjovt i første forsøg. Man ændrer én regel, lader andre prøve og ser, hvor de keder sig. Så ændrer man den næste."@da ]
       [ f:concept f:bytte ; f:text "Falder der for mange guldmønter ud af kisterne, bliver sværdet i butikken pludselig vildt dyrt eller alt for billigt. Den, der laver spillet, styrer et helt lille land af penge."@da ]
+      [ f:concept f:chance-forsoeg ; f:text "Kisten skal give guld hver tiende gang. Gør den det? Computeren åbner den 10.000 gange, og så tæller man. Er der guld 1500 gange, er der en fejl i reglerne."@da ]
+      [ f:concept f:nim ; f:text "I nogle spil kan den, der begynder, altid vinde. Når spillerne opdager det, holder de op. Så man leder selv efter tricket først og laver reglerne om."@da ]
+      [ f:concept f:labyrinter ; f:text "Fjenden skal finde hen til dig gennem gange og døre. Computeren skriver tal i felterne: 0 hos dig, så 1, så 2. Fjenden går altid mod et mindre tal."@da ]
+      [ f:concept f:taarnet-i-hjoernet ; f:text "Computeren skal kunne spille imod dig. I et lille spil farver man alle felter fra slutningen, så den altid kender det bedste træk. Så lader man den lave fejl med vilje, for ellers taber du hver gang."@da ]
+      [ f:concept f:kombinatorik ; f:text "Man tegner 5 hatte, 6 trøjer og 8 par sko. Så kan spillerne lave 240 forskellige figurer. Det er 19 tegninger, og det føles som hundredvis."@da ]
+      [ f:concept f:opdigtede-kast ; f:text "En spiller klager: Den samme fjende kom fire gange i træk, så spillet snyder. Gør det? Man lader computeren spille tusind gange og tæller serierne. Tit er de helt almindelige."@da ]
     ) ]
     [ f:label "Maskinen indeni"@da ; f:uses (
       [ f:concept f:positionssystem ; f:text "Vi har ti cifre, men en computer har kun to: 0 og 1. Pladserne virker på samme måde. De er bare 1, 2, 4 og 8 værd i stedet for 1, 10, 100 og 1000."@da ]

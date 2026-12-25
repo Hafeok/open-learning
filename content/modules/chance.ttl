@@ -1,0 +1,177 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: antallet af måder er talt af et særskilt script, som gennemgår alle kugler og alle sider på terningen. Kuglerne på figurerne er tegnet ud fra de samme tal.
+
+f:modul-chance a f:Module ;
+  f:teaches f:chance ;
+  f:question "Ingen kan vide, hvad terningen viser. Kan man så vide noget om den?"@da ;
+  f:steps (
+    [ f:figure "luck-bag" ;
+      f:text "I posen er der {a:7 orange} kugler og {b:3 blågrønne}. Du ryster posen og tager én uden at kigge. Hvilken farve får du? Det kan ingen vide på forhånd."@da ]
+    [ f:figure "luck-bag" ;
+      f:text "Men du ved noget alligevel. Orange er {a:mest sandsynlig}. Blågrøn er {b:mindst sandsynlig}. At noget er sandsynligt betyder, at man kan vente det. Chancen siger, hvor meget man kan vente det."@da ]
+    [ f:figure "luck-ways" ;
+      f:text "Hvorfor er det sådan? Posen er rystet, og din hånd kan ikke mærke forskel. Så hver af de 10 kugler har lige stor chance. 7 af dem er {a:orange}. Der er altså 7 måder at få orange på, og kun 3 måder at få {b:blågrøn}."@da ]
+    [ f:figure "luck-sizes" ;
+      f:text "Det holder kun, når kuglerne er ens at røre ved. Her er {a:de orange} meget store. Hånden rammer dem lettere. Så kan du ikke bare tælle kugler. Så må du prøve mange gange og skrive ned, hvad du får."@da ]
+    [ f:figure "luck-scale" ;
+      f:text "Er der ingen orange kugler i posen, er det {b:umuligt} at få en. Er alle kugler orange, er det {a:sikkert}. Alt andet ligger et sted imellem."@da ]
+    [ f:figure "luck-coin" ;
+      f:text "Kaster du en mønt, viser den {a:krone} eller {b:plat}. De to sider er næsten ens. Derfor er chancen lige stor, så tæt på at man ikke kan mærke det. Mønten kan også lande på kanten, men det sker næsten aldrig."@da ;
+      f:sources (
+        [ f:claim "En mønt kan lande på kanten, men det sker meget sjældent."@da ; f:title "Coin flipping" ; f:url <https://en.wikipedia.org/wiki/Coin_flipping> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "luck-die" ;
+      f:text "En terning har 6 sider. De er lige store, og ingen af dem er tungere end de andre. Derfor har de samme chance. En {a:sekser} er ikke sværere at få end en {b:toer}. Det føles bare sådan, når man sidder og venter på den."@da ]
+    [ f:figure "luck-six" ;
+      f:text "Enten slår du {a:en sekser}, eller også gør du {b:ikke}. Er chancen lige stor, når der er to muligheder? Nej. 1 side giver en sekser, og 5 sider gør ikke. Tæl måderne, ikke mulighederne."@da ]
+    [ f:figure "luck-two-bags" ;
+      f:text "Du vil gerne have en {a:orange}. Hvilken pose vælger du? Pose 2 har flest orange kugler, men den har også mange flere {b:blågrønne}. I pose 1 er de fleste kugler orange. Vælg den."@da ]
+    [ f:figure "luck-copies" ;
+      f:text "Her er chancen den samme i begge poser. Der er 1 {b:blågrøn} for hver {a:orange}. Den store pose er 4 af de små, hældt sammen. Der er flere kugler, men chancen flytter sig ikke."@da ]
+    [ f:figure "luck-copies" ;
+      f:text "Hvorfor flytter chancen sig ikke? Tænk på den store pose som 4 små. Din hånd rammer først en af de små og så en kugle i den. De små er helt ens. Så er det lige meget, hvilken du rammer."@da ]
+    [ f:figure "luck-compare" ;
+      f:text "Nu er det sværere. Pose 1 har {a:2 orange} og {b:3 blågrønne}. Pose 2 har {a:3 orange} og {b:5 blågrønne}. I begge er der flest blågrønne. Hvilken er bedst?"@da ]
+    [ f:figure "luck-compare-copies" ;
+      f:text "Lav kopier, til der er lige mange orange: 2, 4, 6 og 3, 6. 3 poser som pose 1 har {a:6 orange} og {b:9 blågrønne}. 2 poser som pose 2 har {a:6 orange} og {b:10 blågrønne}. Nu er der lige mange orange, og kopierne af pose 1 har færrest blågrønne. Så pose 1 er lidt bedre."@da ]
+    [ f:figure "luck-taken" ;
+      f:text "Du tager en {a:orange} op og beholder den. Nu er der 6 orange og 3 {b:blågrønne}. Der er én måde færre at få orange på. Så orange er blevet lidt mindre sandsynlig. Lægger du kuglen tilbage, er alt som før."@da ]
+    [ f:figure "luck-memory" ;
+      f:text "Mønten har vist {a:krone} fem gange i træk. Er det så ikke plats tur? Nej. Mønten kan ikke huske noget. Den er den samme mønt som før, og chancen er stadig lige stor."@da ]
+    [ f:figure "luck-memory" ;
+      f:text "Men er seks kroner i træk ikke meget sjældent? Jo, før du begynder. Nu er de fem {a:kroner} allerede faldet. Der er kun ét kast tilbage. Det har to sider, som det altid har haft."@da ]
+    [ f:figure "luck-rare" ;
+      f:text "En lille chance er ikke det samme som umuligt. I lotto skal du gætte 7 tal blandt 36. Din chance for den største gevinst er meget, meget lille. Spiller rigtig mange med, kan der alligevel godt være {a:nogen}, der vinder."@da ;
+      f:sources (
+        [ f:claim "I lotto skal man gætte 7 tal blandt 36 for at vinde den største gevinst."@da ; f:title "lotto" ; f:url <https://lex.dk/lotto> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "luck-flight" ;
+      f:text "Kan man virkelig slet ikke vide, hvad mønten viser? Den følger faste regler: hvor hårdt den bliver kastet, og hvor hurtigt den drejer. Kendte man det hele præcist, kunne man regne det ud. Men en bitte lille {a:forskel} i hånden kan ændre svaret. Derfor kalder vi det tilfældigt."@da ;
+      f:sources (
+        [ f:claim "Et kast følger faste regler og kunne i princippet regnes ud. I praksis kan ingen gøre det."@da ; f:title "tilfældighed" ; f:url <https://lex.dk/tilfældighed> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "luck-atoms" ;
+      f:text "Er alt så til at regne ud, hvis man bare ved nok? Nej. Alting er lavet af noget meget småt, der hedder atomer. Nogle slags atomer {a:går i stykker} af sig selv. Ingen kan sige, hvornår det sker for ét af dem, kun hvor stor chancen er."@da ;
+      f:sources (
+        [ f:claim "Ingen kan forudsige, hvornår et radioaktivt atom går i stykker."@da ; f:title "tilfældighed" ; f:url <https://lex.dk/tilfældighed> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Radioaktive atomkerner går i stykker af sig selv."@da ; f:title "radioaktivitet" ; f:url <https://lex.dk/radioaktivitet> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "luck-weather" ;
+      f:text "Hvad med vejret? Der er ingen kugler at tælle. Ingen kan måle vejret helt præcist alle steder. Derfor regner en computer det ud mange gange med små forskelle."@da ;
+      f:sources (
+        [ f:claim "En vejrudsigt kan regnes mange gange med lidt forskellige begyndelser. Viser 30 ud af 50 svar regn, er chancen omkring 60 ud af 100."@da ; f:title "Ensemble forecasting" ; f:url <https://en.wikipedia.org/wiki/Ensemble_forecasting> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "luck-weather" ;
+      f:text "{b:Regner} det i de fleste af svarene, er chancen for regn stor. Regner det i få af dem, er den lille. Så tæller man alligevel noget: ikke kugler, men svar."@da ]
+    [ f:figure "luck-choice" ;
+      f:text "Du kan altså ikke vide, hvad der sker næste gang. Men du kan vide, hvad du skal vente. Et {a:godt valg} kan gå galt, og et {b:dårligt valg} kan gå godt. Vælger du mange gange, betaler de gode valg sig. Hvorfor det passer, kan du se i Chanceforsøg."@da ]
+  ) ;
+  f:tasks (
+    f:chance-poser
+    f:chance-terningen
+    f:chance-lige-stor
+    f:chance-hjulet
+    f:chance-ikke-husket
+    f:chance-vennen
+    f:chance-fem-poser
+    f:chance-beholder
+    f:chance-kopier
+    f:chance-naesten-lige
+    f:chance-helt-sikker
+    f:chance-to-ens
+    f:chance-tre-farver
+    f:chance-samme-gaet
+  ) .
+
+f:chance-poser a f:SortTask ; f:exercises f:chance ;
+  f:prompt "Her er seks poser. Du tager én kugle uden at kigge. Hvilken farve er mest sandsynlig i hver pose?"@da ;
+  f:groups (
+    [ f:label "Orange"@da ; f:cards ( f:chance-pose-1 f:chance-pose-5 ) ]
+    [ f:label "Blågrøn"@da ; f:cards ( f:chance-pose-2 f:chance-pose-4 ) ]
+    [ f:label "Lige stor chance"@da ; f:cards ( f:chance-pose-3 f:chance-pose-6 ) ]
+  ) ;
+  f:hint "Se på én pose ad gangen. Giv hver orange kugle en blågrøn makker. Hvem bliver til overs?"@da ;
+  f:because "Den farve, der er flest af, har flest måder at blive taget på. Er der lige mange, er chancen lige stor. Det er ligegyldigt, hvor mange kugler der er i alt."@da .
+
+f:chance-terningen a f:OrderTask ; f:exercises f:chance ;
+  f:prompt "Du slår med en terning. Læg dem i rækkefølge. Den mindste chance skal ligge først."@da ;
+  f:order ( "en syver"@da "en sekser"@da "mindre end 3"@da "mere end 3"@da "ikke en sekser"@da "mindre end 7"@da ) ;
+  f:hint "Tæl for hver brik, hvor mange af de 6 sider der passer."@da ;
+  f:because "0, 1, 2, 3, 5 og 6 af siderne passer. En syver er umulig, og mindre end 7 er helt sikkert."@da .
+
+f:chance-lige-stor a f:NumberTask ; f:exercises f:chance ;
+  f:prompt "I en pose er der 6 orange kugler og 2 blågrønne. Hvor mange blågrønne skal du lægge i, før de to farver har lige stor chance?"@da ;
+  f:answer 4 ;
+  f:hint "Hvor mange blågrønne skal der være til sidst?"@da ;
+  f:because "Så er der 6 af hver. Der er lige mange måder at få de to farver på."@da .
+
+f:chance-hjulet a f:NumberTask ; f:exercises f:chance ;
+  f:figure "luck-task-wheel" ;
+  f:prompt "Det store felt er lige så stort som de tre små til sammen. Du vinder på et lille felt med en stjerne. Hvor mange små felter skal have en stjerne, før chancen for at vinde og tabe er lige stor?"@da ;
+  f:answer 3 ;
+  f:hint "Er det antallet af felter, der tæller, eller hvor meget de fylder?"@da ;
+  f:because "De tre små fylder lige så meget som det store. Felterne er ikke lige store, så du kan ikke bare tælle dem."@da .
+
+f:chance-ikke-husket a f:NumberTask ; f:exercises f:chance ;
+  f:prompt "I en pose er der 5 orange kugler og 5 blågrønne. Hver gang lægger du kuglen tilbage. Du har lige taget orange fire gange i træk. Hvor mange af de 10 kugler er blågrønne, næste gang du tager?"@da ;
+  f:answer 5 ;
+  f:hint "Hvor mange kugler er der i posen nu? Er der nogen, der mangler?"@da ;
+  f:because "Alle kugler er lagt tilbage. Posen husker ikke, hvad du tog."@da .
+
+f:chance-vennen a f:NumberTask ; f:exercises f:chance ;
+  f:prompt "Du og en ven slår med den samme terning. Du vinder, når den viser 1 eller 2. Hvor mange af de andre tal skal din ven vinde på, før I har lige stor chance?"@da ;
+  f:answer 2 ;
+  f:hint "Hvor mange sider vinder du selv på?"@da ;
+  f:because "Du har 2 sider. Så skal din ven også have 2. På de sidste 2 vinder ingen."@da .
+
+f:chance-fem-poser a f:OrderTask ; f:exercises f:chance ;
+  f:prompt "Her er, hvad der ligger i fem poser. Læg dem i rækkefølge. Den pose, hvor chancen for orange er mindst, skal ligge først."@da ;
+  f:order ( "1 orange og 4 blågrønne"@da "2 orange og 4 blågrønne"@da "3 orange og 3 blågrønne"@da "4 orange og 2 blågrønne"@da "1 orange og ingen andre"@da ) ;
+  f:hint "Hvor mange blågrønne er der for hver orange?"@da ;
+  f:because "Det er ikke antallet af orange, der bestemmer. I den sidste pose er der kun 1 orange, men du får den helt sikkert."@da .
+
+f:chance-beholder a f:NumberTask ; f:exercises f:chance ;
+  f:prompt "I en pose er der 4 orange kugler og 8 blågrønne. Hvor mange blågrønne skal du tage væk, før orange er mest sandsynlig?"@da ;
+  f:answer 5 ;
+  f:hint "Hvor mange blågrønne må der højst være tilbage?"@da ;
+  f:because "Så er der 3 blågrønne og 4 orange. Havde du kun taget 4 væk, var chancen lige stor."@da .
+
+f:chance-kopier a f:NumberTask ; f:exercises f:chance ;
+  f:prompt "Pose 1 har 1 orange kugle og 2 blågrønne. Pose 2 har 4 orange. Hvor mange blågrønne skal der være i pose 2, før chancen for orange er den samme i de to poser?"@da ;
+  f:answer 8 ;
+  f:hint "Byg pose 2 af kopier af pose 1. Hvor mange kopier skal du bruge?"@da ;
+  f:because "4 kopier af pose 1 har 4 orange og 8 blågrønne. 2, 4, 6, 8."@da .
+
+f:chance-naesten-lige a f:NumberTask ; f:exercises f:chance ;
+  f:prompt "I en pose er der 10 kugler. De er orange eller blågrønne. Orange er mest sandsynlig, men kun lige akkurat. Hvor mange orange er der?"@da ;
+  f:answer 6 ;
+  f:hint "Hvad nu, hvis der var 5 af hver?"@da ;
+  f:because "Med 5 af hver er chancen lige stor. Med 6 orange og 4 blågrønne er orange lige akkurat foran."@da .
+
+f:chance-helt-sikker a f:NumberTask ; f:exercises f:chance ;
+  f:prompt "I en pose er der 5 orange kugler, 5 blågrønne og 3 grå. Du tager kugler op uden at kigge og beholder dem. Hvor mange skal du tage for at være helt sikker på at have en grå?"@da ;
+  f:answer 11 ;
+  f:hint "Tænk på det værste, der kan ske. Hvilke kugler kan du nå at tage først?"@da ;
+  f:because "I værste fald tager du alle 5 orange og alle 5 blågrønne først. Det er 10. Så må den næste være grå."@da .
+
+f:chance-to-ens a f:NumberTask ; f:exercises f:chance ;
+  f:prompt "I en skuffe ligger der mange sokker i 3 farver. Det er mørkt. Hvor mange sokker skal du tage for at være helt sikker på at have to med samme farve?"@da ;
+  f:answer 4 ;
+  f:hint "Hvor mange kan du tage, der alle er forskellige?"@da ;
+  f:because "3 sokker kan være forskellige. Den fjerde må have samme farve som en af dem."@da .
+
+f:chance-tre-farver a f:NumberTask ; f:exercises f:chance ;
+  f:prompt "I en pose er der 12 kugler i tre farver. Der er mindst én af hver. Rød er mest sandsynlig. Gul og blå har lige stor chance. Hvad er det mindste antal røde, der kan være?"@da ;
+  f:answer 6 ;
+  f:hint "Prøv med 4 gule og 4 blå. Hvor mange røde er der så? Er rød så mest sandsynlig?"@da ;
+  f:because "Med 4 gule og 4 blå er der kun 4 røde, og så er de lige. Med 3 gule og 3 blå er der 6 røde."@da .
+
+f:chance-samme-gaet a f:NumberTask ; f:exercises f:chance ;
+  f:prompt "En terning har 1 på fire af siderne og 6 på to af dem. Du slår 6 gange og gætter før hvert slag. I hvor mange af de 6 slag er 1 det bedste gæt?"@da ;
+  f:answer 6 ;
+  f:hint "Hvad er anderledes ved terningen fra det ene slag til det næste?"@da ;
+  f:because "Terningen er den samme hver gang. 4 sider viser 1, og kun 2 viser 6. Der kommer nok nogle seksere, men du kan ikke vide hvornår."@da .
+
+f:chance-pose-1 a f:Card ; f:label "pose 1"@da ; f:figure "luck-card-1" ; f:source <https://lex.dk/sandsynlighed> .
+f:chance-pose-2 a f:Card ; f:label "pose 2"@da ; f:figure "luck-card-2" ; f:source <https://lex.dk/sandsynlighed> .
+f:chance-pose-3 a f:Card ; f:label "pose 3"@da ; f:figure "luck-card-3" ; f:source <https://lex.dk/sandsynlighed> .
+f:chance-pose-4 a f:Card ; f:label "pose 4"@da ; f:figure "luck-card-4" ; f:source <https://lex.dk/sandsynlighed> .
+f:chance-pose-5 a f:Card ; f:label "pose 5"@da ; f:figure "luck-card-5" ; f:source <https://lex.dk/sandsynlighed> .
+f:chance-pose-6 a f:Card ; f:label "pose 6"@da ; f:figure "luck-card-6" ; f:source <https://lex.dk/sandsynlighed> .
