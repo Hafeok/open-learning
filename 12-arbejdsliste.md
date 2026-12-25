@@ -7,15 +7,15 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 | | Emner |
 |---|---|
 | På kortet | 1215 |
-| Har et modul | 335 |
-| Mangler til 1.0 | 25 |
+| Har et modul | 342 |
+| Mangler til 1.0 | 18 |
 | Venter til efter 1.0 | 855 |
 
 ```mermaid
 flowchart LR
   A["Bølge 1: alle krav er bygget<br/>0 emner"]
   B["Bølge 2: står på bølge 1<br/>0 emner"]
-  C["Bølge 3: står på bølge 2<br/>25 emner"]
+  C["Bølge 3: står på bølge 2<br/>18 emner"]
   P["Platform: P3"]
   V(("1.0"))
   A --> B --> C --> V
@@ -30,8 +30,8 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 | Regel | Hvorfor | Mangler |
 |---|---|---|
 | Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 16 |
-| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 10 |
-| Mindst én af dem | | 25 |
+| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 3 |
+| Mindst én af dem | | 18 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -39,16 +39,16 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 
 | Mål | Emner på vejen | Mangler |
 |---|---|---|
-| Astronaut | 98 | 0 |
-| Jægersoldat | 78 | 0 |
-| Opfinder | 117 | 0 |
+| Astronaut | 105 | 0 |
+| Jægersoldat | 81 | 0 |
+| Opfinder | 118 | 0 |
 | Pilot | 80 | 0 |
-| Racerkører | 70 | 0 |
-| Skiskytte | 52 | 0 |
+| Racerkører | 73 | 0 |
+| Skiskytte | 57 | 0 |
 | Spiludvikler | 112 | 0 |
 | Brandmand | 91 | 1 |
 | Dyrlæge | 89 | 4 |
-| Forfatter | 72 | 12 |
+| Forfatter | 73 | 12 |
 
 ## Platformen først
 
@@ -102,7 +102,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **C1 Arv og evolution** (3) | Krydsningsskemaer, Evolution med gener, Resistente bakterier | A9, B2, B5 |
 | **C2 Skrive og undersøge kilder** (15) | Fortælle °, Samtale, Bestemme sammen °, Søge information, Skrive en sætning, Afsender og modtager, Afsnit, Beskrive en ting, Finde oplysninger i en tekst, Kan man stole på det?, Ord, der binder teksten sammen, Skrive en historie, Skrive til en bestemt læser, Skrive en fagtekst, Rette sin egen tekst | A11, A12, B8 |
 | **C3 Engelsk** (0) | ~~Engelsk omkring mig~~, ~~Hello!~~, ~~Sange og rim~~, ~~Tal, farver og dyr~~, ~~Please and thank you~~, ~~This is me~~, ~~Hvem gør hvad~~, ~~Where is it?~~, ~~He runs~~, ~~Do you like it?~~, ~~Holde samtalen i gang~~ | P3, A11, A12, B8 |
-| **C4 Fransk, tysk og sang** (7) | Fransk, du allerede kan °, Ord, der ligner °, Bonjour! °, Hallo! °, Synge sammen °, Lyde i næsen °, Tyske lyde ° | P3, B8 |
+| **C4 Fransk, tysk og sang** (0) | ~~Synge sammen~~, ~~Bonjour!~~, ~~Fransk, du allerede kan~~, ~~Hallo!~~, ~~Ord, der ligner~~, ~~Lyde i næsen~~, ~~Tyske lyde~~ | P3, A11, B8 |
 
 ## Alt, der mangler, fag for fag
 
@@ -115,7 +115,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Dansk | 120 | 42 | 14 | 64 |
 | Engelsk | 47 | 11 | 0 | 36 |
 | Filosofi | 36 | 5 | 0 | 31 |
-| Fransk | 30 | 0 | 3 | 27 |
+| Fransk | 30 | 3 | 0 | 27 |
 | Fysik | 130 | 49 | 0 | 81 |
 | Geografi | 74 | 12 | 0 | 62 |
 | Historie | 74 | 4 | 0 | 70 |
@@ -125,11 +125,11 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Kemi | 58 | 25 | 0 | 33 |
 | Madkundskab | 29 | 4 | 0 | 25 |
 | Matematik | 187 | 94 | 0 | 93 |
-| Musik | 35 | 4 | 1 | 30 |
+| Musik | 35 | 5 | 0 | 30 |
 | Religion | 33 | 5 | 0 | 28 |
 | Samfund | 52 | 5 | 1 | 46 |
 | Teknologi | 61 | 13 | 0 | 48 |
-| Tysk | 33 | 0 | 3 | 30 |
+| Tysk | 33 | 3 | 0 | 30 |
 
 ### Billedkunst
 
@@ -172,10 +172,9 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Fransk
 
-- *Lytte og lege:* **Fransk, du allerede kan**, **Bonjour!**, **Lyde i næsen**
 - *Faste sætninger:* Je m'appelle, Un, deux, trois, Bogstaver, man ikke siger, Fransk melodi, Qui, où, quand
-- *Bygge sætninger:* Fange det vigtigste, Je parle, tu parles, Le og la, Tu og vous, Ne og pas, Un chat noir, Être og avoir, Fransk på fem kontinenter
-- *Fortælle:* Hos bageren, Læse en kort tekst, Aller, faire, vouloir, J'ai mangé, Je vais, Skrive en besked, Ung i Frankrig og Senegal
+- *Bygge sætninger:* Je parle, tu parles, Le og la, Fange det vigtigste, Ne og pas, Tu og vous, Un chat noir, Être og avoir, Fransk på fem kontinenter
+- *Fortælle:* Læse en kort tekst, Aller, faire, vouloir, Hos bageren, J'ai mangé, Je vais, Skrive en besked, Ung i Frankrig og Senegal
 - *Nuancer:* Den lille prins, Digt og sang, Je le vois, Je pense que
 - *Sprog i brug:* Hvorfor taler man fransk i Afrika?, Frihed, lighed, broderskab, Latins børn
 
@@ -249,7 +248,6 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Musik
 
-- *Mærke musikken:* **Synge sammen**
 - *Lege med lyd:* Bevægelse til musik, Byg et instrument, Melodi, Rytme, Takt, Vers og omkvæd
 - *Spille sammen:* Stemmen som instrument, Noder, Rytmer, der skubber, Skalaer, Spille sammen, Finde på undervejs, Rytme på papir
 - *Sådan virker det:* Hvorfor bliver man rørt?, Fra folkemusik til hiphop, Musik til film, Akkorder, Optage og klippe, Synge i to stemmer, Pythagoras' streng, To mod tre
@@ -281,9 +279,8 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Tysk
 
-- *Lytte og lege:* **Ord, der ligner**, **Hallo!**, **Tyske lyde**
-- *Faste sætninger:* Eins, zwei, drei, Ich heiße, Fra lyd til skrift, Verdens længste ord, Wer, wie, was
-- *Bygge sætninger:* Der, die, das, Du og Sie, Fange det vigtigste, Ich spiele, du spielst, Alle navneord er store, Sein og haben, Udsagnsordet på plads to, Tyskland, Østrig og Schweiz
-- *Fortælle:* Købe ind og spise ude, Den og ham, Können og müssen, Læse en kort tekst, Ich habe gespielt, Ung i Tyskland, Skrive en besked
+- *Faste sætninger:* Eins, zwei, drei, Ich heiße, Verdens længste ord, Fra lyd til skrift, Wer, wie, was
+- *Bygge sætninger:* Der, die, das, Ich spiele, du spielst, Alle navneord er store, Du og Sie, Fange det vigtigste, Sein og haben, Udsagnsordet på plads to, Tyskland, Østrig og Schweiz
+- *Fortælle:* Den og ham, Können og müssen, Købe ind og spise ude, Læse en kort tekst, Ich habe gespielt, Ung i Tyskland, Skrive en besked
 - *Nuancer:* Dativ, Weil og dass, Es war einmal, Ich finde, dass, Ind i eller inde i?, Brødrene Grimm
 - *Sprog i brug:* Dansk og tysk i grænselandet, Sange og digte, Øst og Vest, Dansk, tysk og engelsk er fætre
