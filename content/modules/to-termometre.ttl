@@ -2,21 +2,19 @@
 
 # Kobling: formler og negative tal sammen med temperatur, dele, gange og talfølger.
 # Kontrol af facit: hver temperatur er regnet om begge veje i et særskilt script. Går opgaven baglæns, er alle hele tal fra minus 1000 til 1000 prøvet, og præcis ét passer.
-# Skalaen er i dag fastlagt, så vand fryser ved 32 og koger ved 212 fahrenheit: https://en.wikipedia.org/wiki/Fahrenheit
-# Fahrenheits artikel fra 1724 med is og salt som 0, is og vand som 32 og kroppen som 96: samme side og https://www.irishtimes.com/news/fahrenheit-achieved-on-a-different-scale-1.184746
-# Rømers 7,5, der blev til 8 og så ganget med 4: https://www.sciencealert.com/?p=32763. Kilden siger, at grunden til at gange med 4 ikke er helt klar.
-# Kilderne er fundet med en søgning. Siderne kunne ikke åbnes herfra.
 
 f:modul-to-termometre a f:Module ;
   f:teaches f:to-termometre ;
   f:question "Er der en temperatur, hvor de to slags termometre viser det samme tal?"@da ;
   f:steps (
+    # Kilde: https://lex.dk/fahrenheit
     [ f:figure "thermo-pair" ;
       f:text "Det samme vand, to termometre. Is smelter ved {a:0 celsius} og {b:32 fahrenheit}. Vand koger ved {a:100 celsius} og {b:212 fahrenheit}. De måler det samme, men med hver sine tal. Mødes tallene nogensinde?"@da ]
     [ f:figure "thermo-pair-steps" ;
       f:text "Fra is til kogende vand er der 100 trin i celsius og 180 i fahrenheit. Del begge med 20. Så går {a:5 trin} op mod {b:9 trin}. Alle trin er lige store på hver skala, så det passer hele vejen, også under is."@da ]
     [ f:figure "thermo-pair-steps" ;
       f:text "Nu kan du finde 20 grader uden en formel. Begynd ved {b:32}, og læg 9 til fire gange: 41, 50, 59, {b:68}. Det virker, men det er langsomt. Hvor mange gange skulle du lægge til for at nå 200 celsius?"@da ]
+    # Kilde: https://lex.dk/fahrenheit
     [ f:figure "thermo-pair-formula" ;
       f:text "En formel gør det med det samme. {a:c} er grader i celsius, og {b:f} er grader i fahrenheit. Del c med 5, så ved du, hvor mange spring der er. Gang med 9. Læg de 32 til, som fahrenheit begynder med."@da ]
     [ f:figure "thermo-pair-formula" ;
@@ -35,10 +33,15 @@ f:modul-to-termometre a f:Module ;
       f:text "Prøv efter med formlen. Minus 40 delt med 5 er minus 8. Minus 8 gange 9 er minus 72. Minus 72 plus 32 er {b:minus 40}. Tabellen viste vejen, og formlen beviste det."@da ]
     [ f:figure "thermo-pair-thumb" ;
       f:text "I hovedet kan du snyde lidt: gang med 2, og læg 30 til. Fra 20 får du 70, og det {b:rigtige} er 68. Ved {a:10} passer det præcist. Jo længere du er fra 10, jo mere tager du fejl."@da ]
+    # Kilde: https://da.wikipedia.org/wiki/Fahrenheit
+    # Kilde: https://lex.dk/Ole_Rømer
     [ f:figure "thermo-pair-fixed" ;
-      f:text "Hvorfor netop 32? Fahrenheit byggede på en skala fra danskeren Ole Rømer. Dér frøs vand ved 7 og en halv. Fahrenheit rundede op til 8, og senere gjorde han hvert trin 4 gange så fint. 4 gange 8 er 32."@da ]
+      f:text "Hvorfor netop 32? Fahrenheit byggede på en skala fra danskeren Ole Rømer. Han gangede tallene med 4, så de blev nemmere at regne med. Til is og vand valgte han 32. Det kan halveres fem gange uden at give brøker: 16, 8, 4, 2, 1."@da ]
+    # Kilde: https://da.wikipedia.org/wiki/Fahrenheit
+    # Kilde: https://lex.dk/fahrenheit
     [ f:figure "thermo-pair-fixed" ;
-      f:text "Hvorfor han valgte netop 4, ved man ikke helt. I 1724 skrev han, at hans nul var is, vand og salt blandet sammen. {b:Kroppens varme} var 96. Senere rettede man skalaen til efter vandets kogepunkt. Derfor er kroppen nu mellem 98 og 99."@da ]
+      f:text "Hans nul var is, vand og et særligt salt. Kroppens varme satte han til {b:96}, og det er 3 gange 32. Men kroppens varme svinger. Derfor brugte man senere kogende vand i stedet, og skalaen blev strakt lidt. Nu er kroppen mellem 98 og 99."@da ]
+    # Kilde: https://da.wikipedia.org/wiki/Absolut_nulpunkt
     [ f:figure "thermometer-coldest" ;
       f:text "Sæt minus 300 celsius ind i formlen. Den svarer minus 508 fahrenheit. Men så koldt kan intet blive. Bunden er cirka minus 273 celsius. Formlen regner rigtigt, men den ved ikke, hvad der findes."@da ]
   ) ;

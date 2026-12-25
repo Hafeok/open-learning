@@ -1,11 +1,6 @@
 @prefix f: <https://example.org/fundament#> .
 
 # Kontrol af facit: hver formel er skrevet som en funktion i et særskilt script og regnet ud. Går opgaven baglæns, er alle hele tal fra 0 til 1000 prøvet, og præcis ét passer.
-# Fårekyllinger, 8 sekunder plus 5: https://en.wikipedia.org/wiki/Dolbear%27s_law. Det passer cirka mellem 5 og 30 grader og bedst for bestemte arter.
-# Naismiths regel fra 1892, 1 time for 5 kilometer og 1 time for 600 meter op: https://en.wikipedia.org/wiki/Naismith%27s_rule
-# Lysets fart er 299.792.458 meter i sekundet, altså cirka 300 millioner.
-# Lydens fart er cirka 340 meter i sekundet, altså cirka 1 kilometer på 3 sekunder: https://en.wikipedia.org/wiki/Speed_of_sound
-# Kilderne er fundet med en søgning. Siderne kunne ikke åbnes herfra.
 
 f:modul-formler a f:Module ;
   f:teaches f:formler ;
@@ -33,16 +28,23 @@ f:modul-formler a f:Module ;
       f:text "Du betalte 40 kroner. Hvor længe kørte du? Gå baglæns. Træk 10 fra, og del med 3. Det er {a:10} minutter."@da ]
     [ f:figure "form-back" ;
       f:text "Hvorfor skal de 10 væk først? Formlen gangede først og lagde 10 til bagefter. Baglæns fjerner du det sidste først, ligesom sko før strømper. Sæt {a:10} ind i formlen, og se, om prisen bliver 40."@da ]
+    # Kilde: https://lex.dk/børn
     [ f:figure "form-limit" ;
-      f:text "En formel kan regne rigtigt og alligevel tage fejl. Et barn vokser cirka 6 centimeter om året. Højden er cirka 80 plus 6 gange alderen. Den passer nogenlunde for et barn på 5. Men som {b:50-årig} ville du være 380 centimeter høj."@da ]
+      f:text "En formel kan regne rigtigt og alligevel tage fejl. Et barn på 5 vokser cirka 6 centimeter om året. Så kan man skrive: højden er cirka 80 plus 6 gange alderen. Men som {b:50-årig} ville du være 380 centimeter høj."@da ]
+    # Kilde: https://lex.dk/børn
     [ f:figure "form-limit" ;
       f:text "Hvorfor gik det galt? Man vokser ikke 6 centimeter om året hele livet. Formlen passer kun for de aldre, den er lavet ud fra. Spørg altid: hvornår holder den op med at gælde?"@da ]
-    [ f:figure "form-cricket" ;
-      f:text "Nogle formler er fundet ved at måle. Tæl, hvor mange gange en fårekylling synger på 8 sekunder. Læg {a:5} til. Så har du cirka temperaturen i grader."@da ]
-    [ f:figure "form-cricket" ;
-      f:text "Hvorfor kan den vise varmen? En fårekylling laver næsten ingen varme selv. Den er cirka lige så varm som luften, og dens krop arbejder hurtigere, når den er varm. Er det for koldt, synger den slet ikke. Så er formlen ikke noget værd."@da ]
+    # Kilde: https://lex.dk/lyn
+    # Kilde: https://da.wikipedia.org/wiki/Torden
+    [ f:figure "form-thunder" ;
+      f:text "Nogle formler er fundet ved at måle. Du ser et lyn og tæller sekunder, til det brager. Kald tallet {a:s}. Så er der cirka {b:s delt med 3} kilometer til lynet."@da ]
+    # Kilde: https://lex.dk/lyn
+    [ f:figure "form-thunder" ;
+      f:text "Hvorfor netop 3? Lyset er der næsten med det samme. Lyden kommer kun cirka 340 meter frem hvert sekund. Efter {a:3 sekunder} er det cirka 1000 meter, altså {b:1 kilometer}. Formlen er ikke helt præcis, men den er nem at huske."@da ]
+    # Kilde: https://lex.dk/masse-energi-relation
     [ f:figure "form-einstein" ;
       f:text "Den mest berømte formel er Einsteins. Tag {a:massen}, altså hvor meget stof der er. Gang med {b:lysets fart}. Gang så med lysets fart én gang til. Det er den energi, der ligger i stoffet."@da ]
+    # Kilde: https://lex.dk/lysets_hastighed
     [ f:figure "form-einstein" ;
       f:text "{b:Lysets fart} er cirka 300 millioner meter i sekundet. Derfor ligger der enormt meget energi i selv meget lidt stof. Hvorfor det netop er lysets fart, kræver mere matematik. Det kan du lære senere."@da ]
     [ f:figure "form-price" ;
@@ -54,7 +56,7 @@ f:modul-formler a f:Module ;
     f:formler-to-timer
     f:formler-tordenvejr
     f:formler-baglaens
-    f:formler-faarekylling
+    f:formler-lyn-baglaens
     f:formler-vandretur
     f:formler-formel-ud-fra-tabel
     f:formler-hvornaar-galt
@@ -84,8 +86,10 @@ f:formler-to-timer a f:NumberTask ; f:exercises f:formler ;
   f:hint "Hvad skal m være, når turen varer 2 timer?"@da ;
   f:because "2 timer er 120 minutter. 3 gange 120 er 360, og 10 til er 370."@da .
 
+# Kilde: https://lex.dk/lyn
+# Kilde: https://da.wikipedia.org/wiki/Torden
 f:formler-tordenvejr a f:NumberTask ; f:exercises f:formler ;
-  f:prompt "Du ser et lyn og tæller sekunder, til det brager. Så er der cirka s delt med 3 kilometer til lynet. Du tæller til 12. Hvor mange kilometer er der cirka?"@da ;
+  f:prompt "Du ser et lyn og tæller, til det brager. Der er cirka s delt med 3 kilometer til lynet, når s er antallet af sekunder. Du tæller til 12. Hvor mange kilometer er der cirka?"@da ;
   f:answer 4 ;
   f:hint "Sæt 12 ind for s."@da ;
   f:because "12 delt med 3 er 4. Lyden bruger cirka 3 sekunder på 1 kilometer."@da .
@@ -96,14 +100,16 @@ f:formler-baglaens a f:NumberTask ; f:exercises f:formler ;
   f:hint "Hvad kostede det at låse op? Tag det væk først."@da ;
   f:because "55 minus 10 er 45, og 45 delt med 3 er 15. Prøv efter: 10 plus 45 er 55."@da .
 
-f:formler-faarekylling a f:NumberTask ; f:exercises f:formler ;
-  f:prompt "En fårekylling synger 14 gange på 8 sekunder. Temperaturen er cirka antallet plus 5. Senere er der 15 grader. Hvor mange gange synger den så cirka på 8 sekunder?"@da ;
-  f:answer 10 ;
+# Kilde: https://lex.dk/lyn
+# Kilde: https://da.wikipedia.org/wiki/Torden
+f:formler-lyn-baglaens a f:NumberTask ; f:exercises f:formler ;
+  f:prompt "Et lyn slår ned 7 kilometer væk. Der er 2 minutter til næste lyn. Der er cirka s delt med 3 kilometer til et lyn, når s er sekunderne fra lyn til brag. Hvor mange sekunder går der cirka, før det brager?"@da ;
+  f:answer 21 ;
   f:hint "Hvilken vej skal du bruge formlen nu? Er der et tal i opgaven, du ikke skal bruge?"@da ;
-  f:because "15 minus 5 er 10. Tallet 14 skulle du ikke bruge."@da .
+  f:because "21 delt med 3 er 7. De 2 minutter skulle du ikke bruge."@da .
 
 f:formler-vandretur a f:NumberTask ; f:exercises f:formler ;
-  f:prompt "En gammel regel for bjerge siger: tiden i timer er k delt med 5 plus h delt med 600. k er kilometer, og h er meter opad. Hvor mange timer tager 15 kilometer med 1200 meter op?"@da ;
+  f:prompt "En vandreklub bruger denne formel i bjergene: tiden i timer er k delt med 5 plus h delt med 600. k er kilometer, og h er, hvor mange meter man skal op. Hvor mange timer tager 15 kilometer med 1200 meter op?"@da ;
   f:answer 5 ;
   f:hint "Regn de to dele hver for sig."@da ;
   f:because "15 delt med 5 er 3. 1200 delt med 600 er 2. Det er 5 timer uden pauser."@da .
@@ -115,6 +121,7 @@ f:formler-formel-ud-fra-tabel a f:NumberTask ; f:exercises f:formler ;
   f:hint "Tallet vokser med 2, hver gang n vokser med 1. Hvad skulle der så stå ved n lig med 0?"@da ;
   f:because "Formlen er 2n plus 5. 2 gange 10 er 20, og 5 til er 25."@da .
 
+# Kilde: https://lex.dk/børn
 f:formler-hvornaar-galt a f:NumberTask ; f:exercises f:formler ;
   f:prompt "En formel siger, at et barns højde er 80 plus 6 gange alderen i centimeter. Ved hvilken alder siger den 200 centimeter?"@da ;
   f:answer 20 ;
