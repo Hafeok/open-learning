@@ -30,6 +30,14 @@ public sealed class ContentPackage
     /// <summary>The names of the recordings the texts in the modules would have, each once.</summary>
     public IEnumerable<string> Recordings => modules.Values.SelectMany(m => m.Recordings()).Distinct();
 
+    /// <summary>The names of the recordings the texts in the modules of these subjects would have.</summary>
+    internal IEnumerable<string> RecordingsIn(Func<Subject, bool> isChosen) => modules.Values
+        .Where(m => Graph.Contains(m.Summary.ConceptId) && isChosen(Graph[m.Summary.ConceptId].Subject))
+        .SelectMany(m => m.Recordings());
+
+    // The question is the first text in a module, so the index already has its hash.
+    internal IEnumerable<string> QuestionRecordings => modules.Values.Select(m => m.Recordings().First());
+
     /// <summary>What a child can want to be, in the order they are shown. Empty when the content has none.</summary>
     public IReadOnlyList<Dream> Dreams { get; }
 
@@ -188,6 +196,8 @@ public sealed class ContentPackage
             "LineTask" => new LineTask(
                 id, concept, prompt, hint, because, Written("answer"), Written("from"), Written("to"), Written("step"),
                 Texts("marks").Select(ReadNumeral).ToList()),
+            "PointTask" => new PointTask(
+                id, concept, prompt, hint, because, Points("points"), Axis("across"), Axis("up"), Points("given")),
             "OrderTask" => new OrderTask(id, concept, prompt, hint, because, Texts("order")),
             "GearTask" => new GearTask(id, concept, prompt, hint, because, Texts("teeth").Select(Number).ToList()),
             "MirrorTask" => new MirrorTask(id, concept, prompt, hint, because, ReadMirror(graph, task)),
@@ -220,6 +230,14 @@ public sealed class ContentPackage
         Numeral Written(string localName) => ReadNumeral(graph.RequiredText(task, localName));
 
         List<string> Texts(string localName) => graph.List(task, localName).Select(t => t.Value()).ToList();
+
+        List<PlanePoint> Points(string localName) => Texts(localName)
+            .Select(t => PlanePoint.Parse(t) ?? throw new FormatException($"\"{t}\" is not a point"))
+            .ToList();
+
+        PlaneAxis Axis(string localName) => Texts(localName).Select(ReadNumeral).ToList() is [var from, var to, var step]
+            ? new(from, to, step, graph.Text(task, $"{localName}Name"))
+            : throw new FormatException($"{id}: {localName} must be the first number, the last and the step");
 
         GapSentence ReadGapSentence(RdfTerm sentence)
         {

@@ -1,0 +1,194 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: a og b er regnet ud af et script fra de samme punkter, som figurerne er tegnet af.
+
+f:modul-lineaere-funktioner a f:Module ;
+  f:teaches f:lineaere-funktioner ;
+  f:question "Hvordan kan to tal bestemme en hel linje?"@da ;
+  f:steps (
+    [ f:figure "linear-scooter" ;
+      f:text "Et løbehjul koster 10 kroner at låse op. Så koster det 3 kroner i minuttet. Efter 1 minut er prisen 13, og efter 2 er den 16. {a:Grafen} er en ret linje, men den begynder ikke i origo."@da ]
+    [ f:figure "linear-letters" ;
+      f:text "Reglen er: y er 3x plus 10. Den har kun to faste tal. Tallet, der står foran x, kalder man {a:a}. Tallet, der bliver lagt til, kalder man {b:b}. En regel af den slags hedder en lineær funktion, fordi den tegner en linje."@da ]
+    [ f:figure "linear-letters" ;
+      f:text "Alle regler af den slags ser sådan ud: y er a gange x, plus b. Skift de to tal ud, og du har en ny linje. Står der bare x, er a lig med 1. Står der minus x, er a minus 1."@da ]
+    [ f:figure "linear-b" ;
+      f:text "{b:b} er det, du har, før noget er begyndt. Sæt x til 0. Så er 3 gange x også 0, og kun de 10 er tilbage. Derfor rammer linjen altid y-aksen ved b."@da ]
+    [ f:figure "linear-a" ;
+      f:text "{a:a} er det, du går op for hver 1 hen. Går x fra 4 til 5, kommer der ét minut mere, altså 3 kroner mere. De 10 er med begge gange, så de ændrer ikke på trinet. a hedder også hældningen."@da ;
+      f:sources (
+        [ f:claim "Hældningskoefficienten fortæller, hvor stejl en ret linje er i et koordinatsystem."@da ; f:title "hældningskoefficient (Lex)" ; f:url <https://lex.dk/h%C3%A6ldningskoefficient> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "linear-two-rows" ;
+      f:text "Hvordan ser du på en tabel, om reglen er lineær? Lad x vokse med 1 ad gangen, og se på y. Til venstre er trinene 5, 5 og 5, så en lineær regel passer til tallene her. Til højre er de 2, 4 og 8. Den er helt sikkert ikke lineær."@da ]
+    [ f:figure "linear-move-b" ;
+      f:text "Hvad sker der, når kun b ændrer sig? Hvert y bliver lige meget større, så hele linjen flytter op. Der er lige langt op mellem linjerne hele vejen. Derfor mødes de aldrig, og det hedder parallelle."@da ]
+    [ f:figure "linear-move-a" ;
+      f:text "Hvad sker der, når kun a ændrer sig? Så drejer linjen om punktet på y-aksen. Dér er x 0, og a gange 0 er altid 0, så a kan ikke flytte det. {a:Den med a lig med 2} er stejlest. {b:Den med a lig med 1} er fladere."@da ]
+    [ f:figure "linear-candle" ;
+      f:text "a kan også være negativ. Et lys er 20 centimeter højt og brænder 2 centimeter ned i timen. Så er a minus 2, og b er 20. y er 20 minus 2x, og det er det samme som minus 2x plus 20."@da ]
+    [ f:figure "linear-candle" ;
+      f:text "Lyset er brændt ned, når y er 0. Der er 20 centimeter, og der går 2 om timen. 20 delt med 2 er 10, så det er efter 10 timer. Efter 11 timer siger formlen minus 2 centimeter. Så er reglen holdt op med at gælde."@da ]
+    [ f:figure "linear-steepness" ;
+      f:text "Er {b:minus 4} mindre stejl end {a:3}? Nej. Fortegnet siger, om linjen går op eller ned. Tallet uden fortegn siger, hvor stejl den er. Men sammenlign kun linjer på de samme akser, for en akse kan snyde øjet."@da ]
+    [ f:figure "linear-below" ;
+      f:text "b kan også være negativ. y er 2x minus 6 begynder {b:6 under nul}. For hver 1 hen går den 2 op. Så der skal 3 skridt til, før den krydser x-aksen. Til venstre for krydset er y negativ, og til højre er den positiv."@da ]
+    [ f:figure "linear-flat" ;
+      f:text "Er a lig med 0, bliver det til y er b. Uanset hvad x er, er y det samme. En flad linje er også en lineær funktion. Det er bare en, hvor ingenting ændrer sig."@da ]
+    [ f:figure "linear-zero" ;
+      f:text "Og hvis b er 0? Så er reglen y er a gange x, og {b:linjen} går gennem origo. Det kender du: det er ligefrem proportionalitet. Så proportionalitet er en lineær funktion, der begynder i nul."@da ]
+    [ f:figure "linear-draw" ;
+      f:text "Sådan tegner du y er 2x plus 1. To {a:punkter} er nok til en ret linje. Vælg to x, der ligger langt fra hinanden, fx 0 og 5. Regn så {b:et tredje} ud. Ligger det ikke på linjen, er der en fejl et sted."@da ]
+    [ f:figure "linear-two-points" ;
+      f:text "Kan du gå den anden vej, fra linje til regel? Du kender {b:to punkter}: 2 og 7, og 5 og 16. Der er 3 hen og {a:9 op}. Så er der 3 op for hver 1 hen. a er 9 delt med 3, altså 3."@da ]
+    [ f:figure "linear-two-points" ;
+      f:text "Nu mangler b. Ved x lig med 2 er y 7. a gange x er 3 gange 2, altså 6. Der mangler 1, så b er 1. Prøv med det andet punkt: 3 gange 5 plus 1 er 16, og det passer."@da ]
+    [ f:figure "linear-triangles" ;
+      f:text "Du må tage hvilke to punkter, du vil. {a:Den lille trekant} er 1 hen og 2 op, og {b:den store} er 3 hen og 6 op. Begge giver 2, når du deler. Den store er nok bedst, når du måler. En lille fejl betyder mindre, når der er langt imellem."@da ]
+    [ f:figure "linear-negative" ;
+      f:text "Linjen går også til venstre for y-aksen. Her er reglen 2x plus 1. Er x minus 3, er 2x minus 6, og 1 mere er {b:minus 5}. Går du baglæns ad linjen, går du bare 2 ned for hver 1."@da ]
+    [ f:figure "linear-vertical" ;
+      f:text "Kun én slags ret linje er ikke en funktion. En lodret linje har ét x og alle de y, der findes. Så giver x ikke ét svar. Der er 0 hen, og man kan ikke dele med 0. Derfor har den heller ikke noget a."@da ]
+    [ f:figure "linear-earth" ;
+      f:text "Borer man ned i Jorden, bliver der varmere. Tit stiger det cirka 30 grader for hver kilometer. Er der {b:10 grader} øverst, er reglen y er 30x plus 10. 5 kilometer nede er der så 160 grader."@da ;
+      f:sources (
+        [ f:claim "Temperaturen i den øverste del af Jordens skorpe stiger typisk med omkring 30 °C pr. km."@da ; f:title "geotermi (Lex)" ; f:url <https://lex.dk/geotermi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "linear-earth" ;
+      f:text "Men der er 6371 kilometer ind til midten. Dér ville reglen give over 190.000 grader. Man regner med nogle få tusinde. Tæt på det, man har målt, er den rette linje god. Langt væk er den dårlig."@da ;
+      f:sources (
+        [ f:claim "Jordens inderste kerne er anslået til cirka 5430 °C."@da ; f:title "Earth's inner core (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Earth's_inner_core> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Jordens radius er 6371 kilometer."@da ; f:title "Jorden (Lex)" ; f:url <https://lex.dk/Jorden> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "linear-earth" ;
+      f:text "Hvorfor stiger det ikke lige så hurtigt dybt nede? Øverst ligger klippen stille, og varmen må sive igennem. Det går trægt, så der er stor forskel på top og bund. Dybere nede flytter klippen sig ganske langsomt og bærer varmen med op. Så bliver forskellen mindre."@da ;
+      f:sources (
+        [ f:claim "I kappen bliver varmen mest flyttet af materiale, der bevæger sig, og derfor stiger temperaturen langsommere end i skorpen."@da ; f:title "Geothermal gradient (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Geothermal_gradient> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "linear-earth" ;
+      f:text "Der er en grund mere. Noget af varmen kommer fra stoffer, der er radioaktive. De falder langsomt fra hinanden og giver varme imens. Der er mest af dem øverst, og derfor stiger temperaturen mest dér."@da ;
+      f:sources (
+        [ f:claim "Temperaturen stiger langsommere længere nede, fordi uran, thorium og kalium er koncentreret i jordskorpens øvre del."@da ; f:title "geotermi (Lex)" ; f:url <https://lex.dk/geotermi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "linear-letters" ;
+      f:text "Hvorfor lige bogstaverne a og b? Det har man bare vænnet sig til her. I engelske bøger skriver man tit m for hældningen. Ingen ved med sikkerhed hvorfor. Så husk, hvad tallene gør, og ikke, hvad de hedder."@da ;
+      f:sources (
+        [ f:claim "På engelsk bruger man tit bogstavet m for hældningen, og der er ikke noget klart svar på hvorfor."@da ; f:title "Slope (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Slope> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:lineaere-funktioner-b-uden-graf
+    f:lineaere-funktioner-a-fra-tabel
+    f:lineaere-funktioner-tegn-to-x-minus-tre
+    f:lineaere-funktioner-hvad-er-a
+    f:lineaere-funktioner-a-fra-graf
+    f:lineaere-funktioner-nulpunkt
+    f:lineaere-funktioner-ned-ad-bakke
+    f:lineaere-funktioner-hvornaar-er-prisen
+    f:lineaere-funktioner-lyset-under-nul
+    f:lineaere-funktioner-stejlest-til-sidst
+    f:lineaere-funktioner-find-b
+    f:lineaere-funktioner-to-givne
+    f:lineaere-funktioner-lyset-braender
+    f:lineaere-funktioner-parallel
+  ) .
+
+f:lineaere-funktioner-b-uden-graf a f:NumberTask ; f:exercises f:lineaere-funktioner ;
+  f:prompt "Reglen er: y er 7x plus 4. Hvor rammer grafen y-aksen?"@da ;
+  f:answer 4 ;
+  f:hint "Hvad er x lige på y-aksen?"@da ;
+  f:because "På y-aksen er x 0. 7 gange 0 plus 4 er 4."@da .
+
+f:lineaere-funktioner-a-fra-tabel a f:NumberTask ; f:exercises f:lineaere-funktioner ;
+  f:prompt "x er 0, 1, 2 og 3. y er 5, 11, 17 og 23. Hvad er a?"@da ;
+  f:answer 6 ;
+  f:hint "Hvor meget vokser y, hver gang x vokser med 1?"@da ;
+  f:because "y vokser med 6 hver gang."@da .
+
+f:lineaere-funktioner-tegn-to-x-minus-tre a f:PointTask ; f:exercises f:lineaere-funktioner ;
+  f:prompt "Sæt fire punkter på grafen for y er 2x minus 3. Brug x lig med 0, 1, 2 og 3."@da ;
+  f:points ( "0 -3" "1 -1" "2 1" "3 3" ) ; f:across ( -1 5 1 ) ; f:up ( -4 4 1 ) ;
+  f:acrossName "x"@da ; f:upName "y"@da ;
+  f:hint "Hvor ligger punktet for x lig med 0? Gå derfra ét skridt ad gangen."@da ;
+  f:because "Den begynder ved minus 3 og går 2 op for hver 1 hen."@da .
+
+f:lineaere-funktioner-hvad-er-a a f:SortTask ; f:exercises f:lineaere-funktioner ;
+  f:prompt "Er a større end 0, mindre end 0 eller lig med 0?"@da ;
+  f:groups (
+    [ f:label "a er større end 0"@da ; f:cards ( f:kort-linje-b f:kort-linje-e ) ]
+    [ f:label "a er mindre end 0"@da ; f:cards ( f:kort-linje-a f:kort-linje-f ) ]
+    [ f:label "a er 0"@da ; f:cards ( f:kort-linje-c f:kort-linje-d ) ]
+  ) ;
+  f:hint "Gå mod højre. Kommer du op, ned eller ingen af delene?"@da ;
+  f:because "Går linjen op mod højre, er a over 0. Går den ned, er a under 0. Er den flad, er a lig med 0."@da .
+
+f:lineaere-funktioner-a-fra-graf a f:NumberTask ; f:exercises f:lineaere-funktioner ;
+  f:figure "linear-task-line" ;
+  f:prompt "Hvad er a for linjen?"@da ;
+  f:answer 2 ;
+  f:hint "Brug de to prikker. Hvor mange hen, og hvor mange op?"@da ;
+  f:because "Fra 0 og 3 til 4 og 11 er der 4 hen og 8 op. 8 delt med 4 er 2."@da .
+
+f:lineaere-funktioner-nulpunkt a f:NumberTask ; f:exercises f:lineaere-funktioner ;
+  f:prompt "Hvor krydser y er 4x minus 20 x-aksen? Hvad er x?"@da ;
+  f:answer 5 ;
+  f:hint "Hvad er y på x-aksen?"@da ;
+  f:because "På x-aksen er y 0. 4 gange 5 er 20, og 20 minus 20 er 0."@da .
+
+f:lineaere-funktioner-ned-ad-bakke a f:PointTask ; f:exercises f:lineaere-funktioner ;
+  f:prompt "Sæt tre punkter på grafen for y er minus x plus 2. Brug x lig med minus 2, 1 og 4."@da ;
+  f:points ( "-2 4" "1 1" "4 -2" ) ; f:across ( -4 5 1 ) ; f:up ( -4 5 1 ) ;
+  f:acrossName "x"@da ; f:upName "y"@da ;
+  f:hint "Minus x betyder det modsatte af x. Hvad er det modsatte af minus 2?"@da ;
+  f:because "Det modsatte af minus 2 er 2, og 2 plus 2 er 4. 1 giver 1, og 4 giver minus 2."@da .
+
+f:lineaere-funktioner-hvornaar-er-prisen a f:NumberTask ; f:exercises f:lineaere-funktioner ;
+  f:prompt "Et løbehjul koster 10 kroner at låse op og 3 kroner i minuttet. Prisen blev 46 kroner. Hvor mange minutter varede turen?"@da ;
+  f:answer 12 ;
+  f:hint "Tag først det væk, som man betaler én gang."@da ;
+  f:because "46 minus 10 er 36, og 36 delt med 3 er 12."@da .
+
+f:lineaere-funktioner-lyset-under-nul a f:NumberTask ; f:exercises f:lineaere-funktioner ;
+  f:prompt "Et lys er 18 centimeter og brænder 3 ned i timen. Hvad siger formlen efter 8 timer?"@da ;
+  f:answer -6 ;
+  f:hint "Regn med formlen, også selv om svaret ser mærkeligt ud."@da ;
+  f:because "18 minus 24 er minus 6. Så højt kan et lys ikke være, så reglen holdt op efter 6 timer."@da .
+
+f:lineaere-funktioner-stejlest-til-sidst a f:OrderTask ; f:exercises f:lineaere-funktioner ;
+  f:prompt "Læg linjerne efter hældning. Den med mindst a skal ligge først."@da ;
+  f:order ( "y er 9 minus 4x" "y er 8 minus x" "y er 30" "y er 3x minus 50" ) ;
+  f:hint "Find a i hver regel. Tallet uden x betyder ikke noget her."@da ;
+  f:because "a er minus 4, minus 1, 0 og 3."@da .
+
+f:lineaere-funktioner-find-b a f:NumberTask ; f:exercises f:lineaere-funktioner ;
+  f:prompt "En linje går gennem punkterne 3 og 1, og 5 og 7. Hvad er b?"@da ;
+  f:answer -8 ;
+  f:hint "Find a først. Gå så baglæns fra det første punkt til x lig med 0."@da ;
+  f:because "Der er 2 hen og 6 op, så a er 3. 3 skridt baglæns fra 1 giver 1 minus 9, altså minus 8."@da .
+
+f:lineaere-funktioner-to-givne a f:PointTask ; f:exercises f:lineaere-funktioner ;
+  f:prompt "En ret linje går gennem de to punkter i figuren. Sæt de to punkter på linjen, hvor x er 0, og hvor x er 6."@da ;
+  f:points ( "0 7" "6 -5" ) ; f:across ( 0 6 1 ) ; f:up ( -5 7 1 ) ; f:given ( "1 5" "3 1" ) ;
+  f:acrossName "x"@da ; f:upName "y"@da ;
+  f:hint "Hvor mange hen og hvor mange ned er der mellem de to punkter?"@da ;
+  f:because "Der er 2 hen og 4 ned, så a er minus 2. Fra 1 og 5 er der ét skridt tilbage til 7."@da .
+
+f:lineaere-funktioner-lyset-braender a f:NumberTask ; f:exercises f:lineaere-funktioner ;
+  f:prompt "Et lys er 24 centimeter højt efter 2 timer. Efter 5 timer er det 15 centimeter. Det brænder lige hurtigt hele tiden. Hvor højt var det fra begyndelsen?"@da ;
+  f:answer 30 ;
+  f:hint "Hvor meget brænder der af på én time?"@da ;
+  f:because "Det bliver 9 centimeter kortere på 3 timer, altså 3 i timen. 2 timer før var det 24 plus 6, altså 30."@da .
+
+f:lineaere-funktioner-parallel a f:NumberTask ; f:exercises f:lineaere-funktioner ;
+  f:prompt "En linje er parallel med y er 5x plus 2. Den går gennem punktet 1 og 12. Hvad er dens b?"@da ;
+  f:answer 7 ;
+  f:hint "Hvad har parallelle linjer til fælles?"@da ;
+  f:because "a er også 5. Ved x lig med 1 er 5 gange 1 lig med 5, og der mangler 7 op til 12."@da .
+
+f:kort-linje-b a f:Card ; f:label "Linje 2"@da ; f:figure "linear-card-up" ; f:source <https://lex.dk/h%C3%A6ldningskoefficient> .
+f:kort-linje-e a f:Card ; f:label "Linje 5"@da ; f:figure "linear-card-up-steep" ; f:source <https://lex.dk/h%C3%A6ldningskoefficient> .
+f:kort-linje-a a f:Card ; f:label "Linje 1"@da ; f:figure "linear-card-down" ; f:source <https://lex.dk/h%C3%A6ldningskoefficient> .
+f:kort-linje-f a f:Card ; f:label "Linje 6"@da ; f:figure "linear-card-down-steep" ; f:source <https://lex.dk/h%C3%A6ldningskoefficient> .
+f:kort-linje-c a f:Card ; f:label "Linje 3"@da ; f:figure "linear-card-flat-high" ; f:source <https://lex.dk/h%C3%A6ldningskoefficient> .
+f:kort-linje-d a f:Card ; f:label "Linje 4"@da ; f:figure "linear-card-flat-low" ; f:source <https://lex.dk/h%C3%A6ldningskoefficient> .

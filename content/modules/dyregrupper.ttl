@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: hvilken gruppe et dyr hører til, er et fakta. Kilden står på hvert kort som f:source.
 # Hver opgave er kontrolleret mod en særskilt tabel over dyrenes gruppe og levested.
@@ -6,28 +7,39 @@
 #
 # Grupperne er biologernes: hvirveldyr (Vertebrata) med pattedyr (Mammalia), fugle (Aves), krybdyr (Reptilia),
 # padder (Amphibia), benfisk (Osteichthyes) og bruskfisk (Chondrichthyes), og leddyr (Arthropoda) med
-# insekter (Insecta), spindlere (Arachnida) og krebsdyr (Crustacea). Kilder: https://lex.dk/hvirveldyr og
-# https://lex.dk/leddyr. Krybdyr er her den klassiske gruppe uden fugle, selv om fugle er i nær familie med krokodiller.
+# insekter (Insecta), spindlere (Arachnida) og krebsdyr (Crustacea).
+# Krybdyr er her den klassiske gruppe uden fugle, selv om fugle er i nær familie med krokodiller.
 #
-# Hvalers udvikling fra landdyr og slægtskabet med flodheste: https://en.wikipedia.org/wiki/Evolution_of_cetaceans. Fugle er dinosaurer: https://lex.dk/fugle. Krokodiller er fugles nærmeste nulevende slægtninge: https://en.wikipedia.org/wiki/Archosaur
-# Antal arter: insekter cirka 1 million beskrevne, pattedyr cirka 6.500, fugle cirka 11.000, fisk cirka 36.000 (https://ourworldindata.org/how-many-species-are-there).
+# Antal arter: insekter knap 1 million beskrevne, pattedyr over 6.700, fugle cirka 10.000.
 
 f:modul-dyregrupper a f:Module ;
   f:teaches f:dyregrupper ;
   f:question "Hvorfor er en hval ikke en fisk?"@da ;
+  f:sources (
+    [ f:claim "Hvirveldyrene er blandt andet bruskfisk, benfisk, padder, krybdyr, fugle og pattedyr."@da ; f:title "Hvirveldyr" ; f:url <https://lex.dk/hvirveldyr> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Insekter, edderkopper og krebsdyr er leddyr."@da ; f:title "Leddyr" ; f:url <https://lex.dk/leddyr> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
   f:steps (
     [ f:figure "whale-and-cod" ;
       f:text "Her er en {a:hval} og en {b:torsk}. De bor begge to i havet. Men biologer lægger dem i hver sin gruppe."@da ]
     [ f:figure "whale-calf" ;
       f:text "En hval har ingen gæller. Den skal op og trække vejret. Dens unge drikker mælk. Dyr, der drikker mælk som små, hedder pattedyr."@da ]
     [ f:figure "kin-whale-legs" ;
-      f:text "Hvordan endte et pattedyr i havet? Hvalens forfædre gik på fire ben på land. Det er cirka 50 millioner år siden, og de så ikke helt ud som på tegningen. Lidt efter lidt blev forbenene til luffer. Inde i en hval sidder der stadig små rester af bagben."@da ]
+      f:text "Hvordan endte et pattedyr i havet? Hvalens forfædre gik på fire ben på land. Det er cirka 50 millioner år siden, og de så ikke helt ud som på tegningen. Lidt efter lidt blev forbenene til luffer. Inde i en hval sidder der stadig små rester af hofterne."@da ;
+      f:sources (
+        [ f:claim "De første hvaler havde både forben og bagben og levede for cirka 50 millioner år siden."@da ; f:title "Hvalernes evolution" ; f:url <https://lex.dk/hvalernes_evolution> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En hval har stadig to små knogler, der er rester af hofteben."@da ; f:title "Hvaler" ; f:url <https://lex.dk/hvaler> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "bony-and-cartilage" ;
       f:text "Fisk ånder med gæller. Torskens skelet er af ben. Den er en {a:benfisk}. Hajens skelet er af brusk, ligesom det bøjelige i dit øre. Den er en {b:bruskfisk}."@da ]
     [ f:figure "feathers" ;
       f:text "Fugle har fjer. Det har strudsen og pingvinen også, selv om de ikke kan flyve."@da ]
     [ f:figure "kin-bird-dino" ;
-      f:text "Fugle har en overraskende familie. De er dinosaurer. En gruppe små dinosaurer med fjer overlevede, da de andre uddøde. Krokodillen er nærmere i familie med anden end med firbenet."@da ]
+      f:text "Fugle har en overraskende familie. De er dinosaurer. En gruppe små dinosaurer med fjer overlevede, da de andre uddøde. Krokodillen er nærmere i familie med anden end med firbenet."@da ;
+      f:sources (
+        [ f:claim "Fuglene stammer fra en gruppe små rovdinosaurer og er de eneste dinosaurer, der lever i dag."@da ; f:title "Dinosaurer" ; f:url <https://lex.dk/dinosaurer> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Krokodillernes nærmeste nulevende slægtninge er fuglene."@da ; f:title "Krokodiller" ; f:url <https://lex.dk/krokodiller> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "reptile-and-amphibian" ;
       f:text "Et firben er et {a:krybdyr}. Krybdyr har skæl eller plader på huden. En salamander er en {b:padde}. Padder har våd hud."@da ]
     [ f:figure "backbone" ;
@@ -37,15 +49,29 @@ f:modul-dyregrupper a f:Module ;
     [ f:figure "legs" ;
       f:text "Der er flere slags leddyr. {a:Insekter}, som myren, har seks ben. {b:Spindlere}, som edderkoppen, har otte. Krabben er et krebsdyr. Den har ti med klosaksene."@da ]
     [ f:figure "kin-molluscs" ;
-      f:text "Dyr uden rygrad er mange ting. Snegle, muslinger og blæksprutter er bløddyr. Regnorme er ledorme. Søstjerner er pighuder. Alle dyr uden rygrad kaldes tilsammen hvirvelløse dyr."@da ]
+      f:text "Dyr uden rygrad er mange ting. Snegle, muslinger og blæksprutter er bløddyr. Regnorme er ledorme. Søstjerner er pighuder. Alle dyr uden rygrad kaldes tilsammen hvirvelløse dyr."@da ;
+      f:sources (
+        [ f:claim "Snegle, muslinger og blæksprutter er bløddyr."@da ; f:title "Bløddyr" ; f:url <https://lex.dk/bløddyr> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Søstjerner er pighuder."@da ; f:title "Pighuder" ; f:url <https://lex.dk/pighuder> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "kin-count" ;
-      f:text "Hvem er der flest slags af? Man har fundet cirka {a:1 million} slags insekter. Der er kun cirka 6.500 slags pattedyr. Næsten alle dyr er små, og mange har ingen set endnu."@da ]
+      f:text "Hvem er der flest slags af? Man har fundet cirka {a:1 million} slags insekter. Der er kun godt 6.700 slags pattedyr. Næsten alle dyr er små, og mange har ingen set endnu."@da ;
+      f:sources (
+        [ f:claim "Der er over 6.700 nulevende arter af pattedyr."@da ; f:title "Pattedyr" ; f:url <https://lex.dk/pattedyr> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Der er beskrevet knap 1 million arter af insekter."@da ; f:title "Insekter" ; f:url <https://lex.dk/insekter> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "kin-tree" ;
       f:text "Hvorfor passer dyr overhovedet i grupper? Fordi de er i familie. {b:Hunden og hvalen} har en forfader sammen. Går du længere tilbage, er firbenet med, så torsken og til sidst myren. Alt levende er i familie."@da ]
     [ f:figure "kin-tree" ;
-      f:text "Hvordan ved man det? Man ser på knogler, på fossiler og på dna. Dna er opskriften inde i cellerne. Jo mere to dyrs opskrifter ligner hinanden, jo nærmere i familie er de. Sådan fandt man hvalens nærmeste familie på land: flodhesten."@da ]
+      f:text "Hvordan ved man det? Man ser på knogler, på fossiler og på dna. Dna er opskriften inde i cellerne. Jo mere to dyrs opskrifter ligner hinanden, jo nærmere i familie er de. Sådan fandt man hvalens nærmeste familie på land: flodhesten."@da ;
+      f:sources (
+        [ f:claim "Undersøgelser af dna tyder på, at hvalernes nærmeste nulevende slægtninge er flodhestene."@da ; f:title "Hvalernes evolution" ; f:url <https://lex.dk/hvalernes_evolution> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "reptile-and-amphibian" ;
-      f:text "Grupperne kan ændre sig, når man ved mere. Engang talte man hvaler med blandt fiskene. Og {a:krybdyr} er en lidt skæv gruppe. Skal den have hele familien med, hører fuglene også til. Det skriver mange biologer nu."@da ]
+      f:text "Grupperne kan ændre sig, når man ved mere. Engang talte man hvaler med blandt fiskene. Og {a:krybdyr} er en lidt skæv gruppe. Skal den have hele familien med, hører fuglene også til. Det skriver mange biologer nu."@da ;
+      f:sources (
+        [ f:claim "Biologerne regner ikke krybdyrene for en naturlig gruppe."@da ; f:title "Krybdyr" ; f:url <https://lex.dk/krybdyr> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:dyregrupper-pattedyr-eller-fugl

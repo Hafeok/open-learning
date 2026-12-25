@@ -1,21 +1,20 @@
 @prefix f: <https://example.org/fundament#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Kilder:
-# Otte gear: https://en.wikipedia.org/wiki/Formula_One_regulations
-# Dæk virker bedst ved cirka 100 grader: https://www.jalopnik.com/1912095/f1-tire-blankets-use-explained/
-# Hjulskift på 1,80 sekunder: https://www.guinnessworldrecords.com/world-records/108666-fastest-formula-one-pit-stop
-# Kræfter i sving og opbremsning, op til 5 gange kroppens vægt: https://mercedesamgf1.com/news/g-force-and-formula-one-explained
-# Fart, der bliver gemt i et batteri under bremsning: https://en.wikipedia.org/wiki/Kinetic_energy_recovery_system
 # Regnet: 300 km/t er 83 meter på et sekund. 7 kg gange 5 er 35 kg.
 
 f:droem-racerkoerer a f:Dream ; f:label "Racerkører"@da ; f:order 1 ; f:figure "dream-racing" ;
   f:question "Hvorfor skal en racerkører bremse for at komme hurtigt rundt?"@da ;
   f:text "En racerkører kører lige på kanten af det, dækkene kan holde. Kører man for hurtigt ind i et sving, skrider bilen ud. Kører man for langsomt, taber man tid. Derfor skal man kende både sin bil, sin bane og sin krop. Og man er aldrig alene: et helt hold regner med."@da ;
   f:sources (
+    [ f:claim "Farten kan blive gemt i et batteri, mens bilen bremser."@da ; f:title "Kinetic energy recovery system" ; f:url <https://en.wikipedia.org/wiki/Kinetic_energy_recovery_system> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "En formel 1-bil har otte gear frem."@da ; f:title "Formula One car" ; f:url <https://en.wikipedia.org/wiki/Formula_One_car> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Dækkene på en racerbil virker bedst ved cirka 100 grader."@da ; f:title "F1 tire blankets explained" ; f:url <https://www.jalopnik.com/1912095/f1-tire-blankets-use-explained/> ]
+    [ f:claim "Det hurtigste hjulskift er gjort på 1,80 sekunder."@da ; f:title "Fastest Formula One pit stop" ; f:url <https://www.guinnessworldrecords.com/world-records/108666-fastest-formula-one-pit-stop> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "I sving og opbremsning mærker køreren op til 5 eller 6 gange sin egen vægt."@da ; f:title "Formula One car" ; f:url <https://en.wikipedia.org/wiki/Formula_One_car> ; f:read "2026-12-25"^^xsd:date ]
     [ f:claim "Kun en lille del af dækket rører vejen."@da ; f:title "Contact patch" ; f:url <https://en.wikipedia.org/wiki/Contact_patch> ]
     [ f:claim "Kulfiber i plast er stærkere og stivere end de fleste metaller, når man sammenligner samme vægt."@da ; f:title "Kompositmaterialer" ; f:url <https://lex.dk/kompositmaterialer> ; f:read "2026-12-25"^^xsd:date ]
-    [ f:claim "Føreren i en Formel 1-bil sidder i en skal af kulfiber."@da ; f:title "Carbon fibre" ; f:url <https://www.f1technical.net/articles/3> ]
+    [ f:claim "Føreren i en Formel 1-bil sidder i en skal af kulfiber, der beskytter i et uheld."@da ; f:title "Formula One car" ; f:url <https://en.wikipedia.org/wiki/Formula_One_car> ; f:read "2026-12-25"^^xsd:date ]
   ) ;
   f:parts (
     [ f:label "Bilen"@da ; f:uses (
@@ -38,6 +37,7 @@ f:droem-racerkoerer a f:Dream ; f:label "Racerkører"@da ; f:order 1 ; f:figure 
     [ f:label "Tiden"@da ; f:uses (
       [ f:concept f:tid ; f:text "Alt bliver målt i minutter, sekunder og dele af sekunder. En omgang på 1 minut og 30 sekunder er 90 sekunder. Så kan man lægge omgangene sammen og se, hvornår løbet er slut."@da ]
       [ f:concept f:minus ; f:text "Er du 12 sekunder efter den foran, og var du 15 sekunder efter før, så har du hentet 3. Holdet trækker fra hele tiden. Så ved de, om I når at overhale, før løbet er forbi."@da ]
+      [ f:concept f:fart-graf ; f:text "Efter træningen lægger holdet to grafer oven på hinanden: din fart og den hurtigstes. Hvor din graf falder før den andens, har du bremset for tidligt. Så ved du præcis, hvor på banen tiden blev væk."@da ]
       [ f:concept f:skak-strategi ; f:text "Skal vi skifte dæk nu? Gør vi det, skifter de andre måske i næste omgang. Holdet spørger hele tiden: hvad er deres bedste svar, og hvad gør vi så? Man kan vinde et løb uden at være hurtigst."@da ]
       [ f:concept f:decimaltal ; f:text "Verdens hurtigste hjulskift tog 1,80 sekunder. Rekorden før var 1,82. Forskellen er to hundrededele af et sekund, og det er sådan nogle små tal, der afgør, hvem der vinder."@da ]
       [ f:concept f:forhold ; f:text "Hvis bilen bruger 5 kilo benzin på 3 omgange, hvor meget bruger den så på 30? Holdet regner det ud før starten. For lidt benzin, og bilen går i stå. For meget, og den er tung uden grund."@da ]
