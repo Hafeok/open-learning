@@ -133,7 +133,7 @@ Kilder, du ikke kunne åbne, figurer, du ikke så, og det, du kun skønner.
 - **Fejl** er noget, der er forkert, tvetydigt eller bryder en regel. **Mangler** er noget, emnet skal svare på (D1 til D6, M9). **Nyt** er alt, der gør et godt modul bedre.
 - **Hvor** er et id, eller *trin 4*. **Regel** er nummeret i specifikationen, eller *fag*, når det er din egen vurdering.
 - **Sikkerhed** er *efterprøvet* (regnet, talt eller kørt), *kilde* (læst, med adresse) eller *skøn*.
-- Tekst til eleven følger T1 til T11: korte sætninger, *du*, og den kan læses højt.
+- Tekst til eleven følger T1 til T12: korte sætninger, *du*, og den kan læses højt.
 - Et udkast bruger kun felter, former og emner, der findes. Kræver det noget nyt, så sig det.
 - Prøv udkast til opgaver og skabeloner, før du viser dem: læg dem ind i en kopi af repoet under `/tmp`, og kør `dotnet test --filter "FullyQualifiedName~.Content"` dér. Kan det ikke lade sig gøre, så skriv det.
 - Et faktum i et udkast har en kilde, du har læst. Har du kun set det i et søgeresultat eller husker det selv, så skriv *mangler kilde* lige ved udkastet, ikke kun til sidst.
