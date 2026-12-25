@@ -1,5 +1,4 @@
 @implements IDisposable
-@inject AppState State
 @inject Device Device
 
 <div class="f-stack app-sort" @ref="root">
@@ -43,7 +42,7 @@
                     <button @key="card" class="f-tile app-card label @(picked == card ? "is-picked" : "")" data-tile="@card"
                             disabled="@Disabled" aria-label="@Task.Cards[card].Label" aria-pressed="@(picked == card ? "true" : "false")"
                             @onclick="() => TapCardAsync(card)" @onclick:stopPropagation="true">
-                        @((MarkupString)(State.FigureMarkup(Task.Cards[card].Figure) ?? ""))
+                        <Figure Name="@Task.Cards[card].Figure" />
                         <span>@Task.Cards[card].Label</span>
                     </button>
                 }
