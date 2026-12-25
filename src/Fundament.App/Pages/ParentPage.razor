@@ -7,6 +7,7 @@
         <nav class="f-row label" aria-label="For forældre">
             <a class="f-btn" href="foraeldre" aria-current="@Current(null)">Overblik</a>
             <a class="f-btn" href="foraeldre/startniveau" aria-current="@Current(StartLevel)">Startniveau</a>
+            <a class="f-btn" href="foraeldre/lyd" aria-current="@Current(Sound)">Lyd</a>
             <a class="f-btn" href="foraeldre/backup" aria-current="@Current(Backup)">Backup</a>
         </nav>
         <a class="f-btn label" href="">Luk</a>
@@ -15,6 +16,10 @@
         @if (Tab == Backup)
         {
             <BackupPanel />
+        }
+        else if (Tab == Sound)
+        {
+            <SpeechPanel />
         }
         else
         {
@@ -49,6 +54,7 @@
 
 @code {
     private const string StartLevel = "startniveau";
+    private const string Sound = "lyd";
     private const string Backup = "backup";
 
     private string profile = "";

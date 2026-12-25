@@ -137,6 +137,52 @@ test('figures and recordings are fetched in the background and work without a ne
     await expect(offline.locator('.app-figure svg')).toBeVisible();
 });
 
+test('a subject without sound is not fetched, and its sound can be chosen again', async ({ page }) => {
+    // Without the figures, because the recordings come after them and there are thousands.
+    const manifest = JSON.parse(await published('content/manifest.json'));
+    const names = JSON.parse(await published('content/index.json')).modules
+        .find(m => m.summary.conceptId === 'sammensatte-ord').recordings.map(n => `speech/${n}.mp3`);
+    const speech = manifest.files.filter(f => names.includes(f.path));
+    manifest.files = manifest.files.filter(f => !/^(speech|figures|tree\/species)\//.test(f.path)).concat(speech);
+    host.changed['content/manifest.json'] = JSON.stringify(manifest);
+    const inside = speech.map(f => `content/${f.path}`).filter(p => p !== recording);
+    expect(inside.length).toBeGreaterThan(5);
+    const fetched = () => host.requests.filter(r => r.startsWith('content/speech/'));
+    const sounds = () => page.evaluate(async () => (await (await caches.open('fundament-content')).matchAll())
+        .filter(r => r.headers.get('content-type') === 'audio/mpeg').length);
+    const danish = page.getByRole('button', { name: /^Dansk, \d+ MB$/ });
+    const open = async () => {
+        await page.goto(host.url);
+        await page.getByRole('button', { name: 'Profil 1' }).click();
+        await page.evaluate(() => Blazor.navigateTo('modul/sammensatte-ord'));
+        await page.getByRole('button', { name: 'Se hvordan' }).click();
+    };
+
+    await page.goto(`${host.url}foraeldre/lyd`);
+    await expect(danish).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(sounds).toBe(speech.length);
+    await danish.click();
+    await expect(danish).toHaveAttribute('aria-pressed', 'false');
+    await expect.poll(sounds).toBe(speech.length - inside.length);
+
+    // Neither the next visit nor opening the module tells the host anything.
+    host.requests = [];
+    await open();
+    await expect(page.getByRole('button', { name: 'Tilbage' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Læs op' })).toHaveCount(0);
+    await page.waitForTimeout(1000);
+    expect(fetched()).toEqual([]);
+
+    await page.goto(`${host.url}foraeldre/lyd`);
+    await danish.click();
+    await expect.poll(sounds).toBe(speech.length);
+    expect(fetched().sort()).toEqual(inside.sort());
+    host.requests = [];
+    await open();
+    await expect(page.getByRole('button', { name: 'Læs op' }).first()).toBeVisible();
+    expect(fetched()).toEqual([]);
+});
+
 test('a damaged recording does not stop new content', async ({ page }) => {
     await publishRecording(true);
     await page.goto(`${host.url}foraeldre`);
