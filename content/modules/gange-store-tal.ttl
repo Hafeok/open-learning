@@ -1,0 +1,189 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hvert svar er regnet af et særskilt udtryk i det script, der skrev filen. Opgaven med fire cifre er løst ved at prøve alle 24 rækkefølger.
+# Regnet: 1024 er 2 ganget med sig selv 10 gange. Med fire små stykker for hver halvering bliver det 4 ganget med sig selv 10 gange, altså 1.048.576. Med tre bliver det 59.049.
+
+f:modul-gange-store-tal a f:Module ;
+  f:teaches f:gange-store-tal ;
+  f:question "Hvordan kan man gange 47 med 36, når ingen kan 36-tabellen?"@da ;
+  f:steps (
+    [ f:figure "long-plate" ;
+      f:text "4 gange 13 kan man dele op, så det bliver nemt. Men her er begge tal store. 47 gange 36 er en plade med {a:47} felter på den ene led og {b:36} på den anden."@da ]
+    [ f:figure "long-four" ;
+      f:text "Del begge sider i tiere og enere. Så bliver det fire mindre plader: {a:40} gange {b:30}, {a:7} gange {b:30}, {a:40} gange {b:6} og {a:7} gange {b:6}. Dem kan du alle regne ud."@da ]
+    [ f:figure "long-four" ;
+      f:text "40 gange 30 er 1200. 7 gange 30 er 210. 40 gange 6 er 240. 7 gange 6 er 42. Læg de fire sammen, så er 47 gange 36 lig med 1692."@da ]
+    [ f:figure "long-two" ;
+      f:text "Er det nok at gange tiere med tiere og enere med enere? Nej, så får du kun 1200 og 42. {b:To plader} mangler. Hver del af det ene tal skal ganges med hver del af det andet."@da ]
+    [ f:figure "long-written" ;
+      f:text "På papir samler man pladerne to og to. {a:6 gange 47} er 282. {b:30 gange 47} er 1410. Læg de to linjer sammen. Det er præcis de samme fire plader."@da ]
+    [ f:figure "long-written" ;
+      f:text "Hvorfor slutter {b:den anden linje} på nul? 3-tallet i 36 er 3 tiere. Du ganger altså med 30 og ikke med 3. Glemmer du nullet, bliver svaret alt for lille."@da ]
+    [ f:figure "long-mente" ;
+      f:text "Linjen med 6 gange 47 tager man ét ciffer ad gangen. 6 gange 7 er 42: skriv 2, og gem {b:4}. 6 gange 4 er 24, og med {b:menten} er det 28. Der står 282."@da ]
+    [ f:figure "long-mente" ;
+      f:text "Hvor stor kan {b:menten} blive, når man ganger? Det største er 9 gange 9, og det er 81. Kommer der 8 i mente oveni, er det 89. Så menten er aldrig mere end 8."@da ]
+    [ f:figure "long-digits" ;
+      f:text "Hvor mange cifre får svaret? To tal med to cifre giver mindst {a:100}. De giver højst {b:9801}. Så svaret har altid 3 eller 4 cifre. Har dit svar 5, er der en fejl."@da ]
+    [ f:figure "long-last" ;
+      f:text "Kig også på det sidste ciffer. Det kommer kun fra enerne: 7 gange 6 er 42, så svaret ender på {a:2}. De tre andre plader er hele tiere. De kan ikke ændre det sidste ciffer."@da ]
+    [ f:figure "long-div-1" ;
+      f:text "Nu den anden vej: 945 delt med 7. Del hundrederne først. Af 9 hundreder får hver {a:1 hundrede}. Så er der {b:2 hundreder} til overs."@da ]
+    [ f:figure "long-div-2" ;
+      f:text "Veksl {b:de 2 hundreder} til 20 tiere. Med de 4 andre er det 24 tiere. Hver får {a:3}, og der er {b:3 tiere} til overs. Veksl dem til 30 enere. Med de 5 er det 35, og hver får {a:5}."@da ]
+    [ f:figure "long-div-2" ;
+      f:text "Læs svaret oppefra: {a:1 hundrede, 3 tiere og 5 enere}. 945 delt med 7 er 135. Du deler altså bare i bidder, og cifrene bestemmer bidderne."@da ]
+    [ f:figure "long-div-dir" ;
+      f:text "Hvorfor begynder man til venstre, når man deler? Det, der er til overs, bliver vekslet til noget mindre. Det ligger til højre. Ved {a:plus og gange} samler man til noget større, og det ligger til venstre."@da ]
+    [ f:figure "long-div-dir" ;
+      f:text "Men minus veksler også til noget mindre. Hvorfor begynder det så til højre? Ved minus ser du først, om du skal veksle, når du kigger på de små. Når du deler, ser du først, hvad der er til overs, når du har delt de store."@da ]
+    [ f:figure "long-zero" ;
+      f:text "Pas på nullet. I 618 delt med 6 får hver {a:1 hundrede}. Der er kun 1 tier, så hver får {a:0 tiere}. Til sidst er der 18 enere, og hver får {a:3}. Svaret er 103 og ikke 13."@da ]
+    [ f:figure "long-table24" ;
+      f:text "Hvad med 768 delt med 24? 7 hundreder er for få til 24, så veksl dem til 76 tiere. Skriv lidt af 24-tabellen. {a:72} er det nærmeste under 76, og det er {a:3} gange 24. Så får hver 3 tiere."@da ]
+    [ f:figure "long-table24" ;
+      f:text "Der er 4 tiere til overs. Med 8 enere er det 48, og det er {b:2} gange 24. Svaret er 32. Det er samme opskrift som før. Du har bare lavet din egen tabel."@da ]
+    [ f:figure "long-halve" ;
+      f:text "Der er tit en smutvej. Halvt så mange kort til halvt så mange børn giver lige meget til hver. Derfor må du halvere begge tal. 768 delt med 24 er {a:384 delt med 12} og {b:192 delt med 6}. Det er 32."@da ]
+    [ f:figure "long-rest" ;
+      f:text "Går det ikke op, får du en rest. 1000 delt med 24 er 41, og resten er {b:16}. Kontrollér det: 24 gange 41 er {a:984}, og 16 mere er 1000. Resten er mindre end 24, så det passer."@da ]
+    [ f:figure "long-rest" ;
+      f:text "Må du også halvere, når der er en rest? Ja, men pas på. 500 delt med 12 er også 41, men resten er kun 8. Du har halveret alle kortene, så resten er også halveret. Gang den med 2 igen."@da ]
+    [ f:figure "long-eleven" ;
+      f:text "Se, hvad 11 gør. 11 gange 43 er 430 plus 43. De to cifre glider fra hinanden, og {a:deres sum} står i midten. Er summen 10 eller mere, kommer der en mente. 11 gange 78 er 858."@da ]
+    [ f:figure "long-karat" ;
+      f:text "Er det nødvendigt med fire små stykker? I 1960 fandt en ung student på, at tre er nok. Han hed Anatolij Karatsuba. En berømt professor havde lige sagt, at han troede, skolens måde var den hurtigste."@da ;
+      f:sources (
+        [ f:claim "Anatolij Karatsuba fandt i 1960 en måde at gange på med tre små stykker i stedet for fire. Han var student på 23 år og modbeviste en formodning, som Kolmogorov havde fremsat."@da ; f:title "Karatsuba algorithm" ; f:url <https://en.wikipedia.org/wiki/Karatsuba_algorithm> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "long-karat" ;
+      f:text "Sådan her: {a:tiere gange tiere} er 12, og {b:enere gange enere} er 42. Læg så cifrene i hvert tal sammen, og gang: 11 gange 9 er 99. Træk 12 og 42 fra. Så er der 45. Det er de to sidste plader på én gang."@da ]
+    [ f:figure "long-karat" ;
+      f:text "Passer det? De to plader fra før var 210 og 240. De er 45 tiere tilsammen. Det virker, fordi 11 gange 9 er fire små stykker lagt sammen: 12, 21, 24 og 42. Tager du 12 og 42 væk, er 21 og 24 tilbage."@da ]
+    [ f:figure "long-gather" ;
+      f:text "Nu samler du. {a:12 hundreder} er 1200, 45 tiere er 450, og så er der {b:42 enere}. Det er 1692, ligesom før. Du gangede kun tre gange."@da ]
+    [ f:figure "long-steps" ;
+      f:text "Med små tal er det ikke det værd, for du skal lægge mere sammen og trække mere fra. Men rækken af cifre i et stort tal kan deles på midten igen og igen. 1024 cifre kan deles 10 gange. {a:Skolens måde} bruger 1024 gange 1024 små stykker, altså over en million."@da ]
+    [ f:figure "long-steps" ;
+      f:text "{b:Den nye måde} bliver til 3 stykker, hver gang du deler på midten, og ikke 4. Gang ti 3-taller sammen, så får du 59.049. Det kræver en lille ændring, så cifrene bliver trukket fra hinanden i stedet for at blive lagt sammen. Ellers kan en sum få et ciffer for meget."@da ]
+    [ f:figure "long-steps" ;
+      f:text "Siden er der fundet måder, der er endnu hurtigere til enorme tal. I 2019 kom en, som mange troede var den bedst mulige. Så udkom der i 2026 et udkast, som siger, at det kan gå endnu hurtigere. Udkastet er så nyt, at det stadig bliver efterprøvet."@da ;
+      f:sources (
+        [ f:claim "Harvey og van der Hoeven offentliggjorde i 2019 en metode, der blev anset for at være den bedst mulige. I september 2026 kom et udkast til en artikel med en metode, der er hurtigere for enorme tal."@da ; f:title "Multiplication algorithm" ; f:url <https://en.wikipedia.org/wiki/Multiplication_algorithm> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:gange-store-tal-34-27
+    f:gange-store-tal-stole
+    f:gange-store-tal-sidste-ciffer
+    f:gange-store-tal-864-6
+    f:gange-store-tal-535-5
+    f:gange-store-tal-manglende-plader
+    f:gange-store-tal-851-23
+    f:gange-store-tal-svar-i-orden
+    f:gange-store-tal-elleve-67
+    f:gange-store-tal-rest-37
+    f:gange-store-tal-timer-paa-aar
+    f:gange-store-tal-hvad-gange-24
+    f:gange-store-tal-flest-cifre
+    f:gange-store-tal-stoerste-produkt
+    f:gange-store-tal-tre-stykker
+    f:gange-store-tal-halv-rest
+  ) .
+
+f:gange-store-tal-34-27 a f:NumberTask ; f:exercises f:gange-store-tal ;
+  f:prompt "Hvad er 34 gange 27?"@da ;
+  f:answer 918 ;
+  f:hint "Del begge tal i tiere og enere. Hvor mange små stykker bliver det til?"@da ;
+  f:because "600 plus 210 plus 80 plus 28 er 918."@da .
+
+f:gange-store-tal-stole a f:NumberTask ; f:exercises f:gange-store-tal ;
+  f:prompt "En sal har 26 rækker med 38 stole i hver. Hvor mange stole er der?"@da ;
+  f:answer 988 ;
+  f:hint "Regn 6 rækker for sig og 20 rækker for sig."@da ;
+  f:because "6 gange 38 er 228, og 20 gange 38 er 760. Tilsammen er det 988."@da .
+
+f:gange-store-tal-sidste-ciffer a f:NumberTask ; f:exercises f:gange-store-tal ;
+  f:prompt "Hvad er det sidste ciffer i svaret på 783 gange 469?"@da ;
+  f:answer 7 ;
+  f:hint "Du behøver ikke regne det hele. Hvilke cifre bestemmer det sidste?"@da ;
+  f:because "3 gange 9 er 27, så svaret ender på 7. Alt det andet er hele tiere."@da .
+
+f:gange-store-tal-864-6 a f:NumberTask ; f:exercises f:gange-store-tal ;
+  f:prompt "Hvad er 864 delt med 6?"@da ;
+  f:answer 144 ;
+  f:hint "Begynd med hundrederne. Hvad er der til overs at veksle?"@da ;
+  f:because "8 hundreder giver 1 og 2 til overs. 26 tiere giver 4 og 2 til overs. 24 enere giver 4."@da .
+
+f:gange-store-tal-535-5 a f:NumberTask ; f:exercises f:gange-store-tal ;
+  f:prompt "Hvad er 535 delt med 5?"@da ;
+  f:answer 107 ;
+  f:hint "Hvor mange tiere får hver? Husk at skrive det, også når der ikke er nogen."@da ;
+  f:because "5 hundreder giver 1. 3 tiere giver 0. 35 enere giver 7."@da .
+
+f:gange-store-tal-manglende-plader a f:NumberTask ; f:exercises f:gange-store-tal ;
+  f:prompt "En har regnet 43 gange 25 sådan: 40 gange 20 plus 3 gange 5. Hvor meget mangler der i svaret?"@da ;
+  f:answer 260 ;
+  f:hint "Tegn pladen med 40 og 3 på den ene led og 20 og 5 på den anden. Hvilke to stykker er ikke med?"@da ;
+  f:because "3 gange 20 og 40 gange 5 mangler. 60 plus 200 er 260."@da .
+
+f:gange-store-tal-851-23 a f:NumberTask ; f:exercises f:gange-store-tal ;
+  f:prompt "Hvad er 851 delt med 23?"@da ;
+  f:answer 37 ;
+  f:hint "Lav et stykke af 23-tabellen først. Hvor mange gange går 23 op i 85?"@da ;
+  f:because "3 gange 23 er 69, og 85 minus 69 er 16. Så er der 161 tilbage, og det er 7 gange 23."@da .
+
+f:gange-store-tal-svar-i-orden a f:OrderTask ; f:exercises f:gange-store-tal ;
+  f:prompt "Læg stykket med det mindste svar først."@da ;
+  f:order ( "99 gange 11"@da "31 gange 36"@da "45 gange 25"@da "57 gange 20"@da ) ;
+  f:hint "Svarene ligger tæt, så du skal regne dem helt ud."@da ;
+  f:because "Svarene er 1089, 1116, 1125 og 1140."@da .
+
+f:gange-store-tal-elleve-67 a f:NumberTask ; f:exercises f:gange-store-tal ;
+  f:prompt "Hvad er 11 gange 67?"@da ;
+  f:answer 737 ;
+  f:hint "Læg de to cifre sammen. Bliver det mere end 9?"@da ;
+  f:because "6 plus 7 er 13. Skriv 3 i midten, og gem 1 til 6-tallet."@da .
+
+f:gange-store-tal-rest-37 a f:NumberTask ; f:exercises f:gange-store-tal ;
+  f:prompt "Hvilken rest får du, når du deler 1000 med 37?"@da ;
+  f:answer 1 ;
+  f:hint "Find først, hvor mange gange 37 går op i 100."@da ;
+  f:because "27 gange 37 er 999. Så er der 1 til overs."@da .
+
+f:gange-store-tal-timer-paa-aar a f:NumberTask ; f:exercises f:gange-store-tal ;
+  f:prompt "Et døgn har 24 timer. Hvor mange timer er der på 365 døgn?"@da ;
+  f:answer 8760 ;
+  f:hint "Tag 20 gange 365 og 4 gange 365 hver for sig."@da ;
+  f:because "20 gange 365 er 7300, og 4 gange 365 er 1460."@da .
+
+f:gange-store-tal-hvad-gange-24 a f:NumberTask ; f:exercises f:gange-store-tal ;
+  f:prompt "Hvilket tal skal ganges med 24, så det giver 1008?"@da ;
+  f:answer 42 ;
+  f:hint "Hvad er det omvendte af at gange?"@da ;
+  f:because "1008 delt med 24 er 42."@da .
+
+f:gange-store-tal-flest-cifre a f:NumberTask ; f:exercises f:gange-store-tal ;
+  f:prompt "To tal har tre cifre hver. Hvor mange cifre kan svaret højst have, når man ganger dem?"@da ;
+  f:answer 6 ;
+  f:hint "Hvad er de to største tal med tre cifre?"@da ;
+  f:because "999 gange 999 er mindre end 1000 gange 1000. Det er en million, det mindste tal med 7 cifre. Og 999 gange 999 er 998.001. Det har 6 cifre."@da .
+
+f:gange-store-tal-stoerste-produkt a f:NumberTask ; f:exercises f:gange-store-tal ;
+  f:prompt "Brug cifrene 1, 2, 3 og 4 én gang hver. Lav to tal med to cifre, og gang dem. Hvad er det største svar, du kan få?"@da ;
+  f:answer 1312 ;
+  f:hint "4 og 3 skal være tiere. Så er der kun to måder at sætte 1 og 2 på. Prøv dem begge."@da ;
+  f:because "41 gange 32 er 1312. 42 gange 31 er kun 1302. 2-tallet skal ganges med 40 og ikke med 30."@da .
+
+f:gange-store-tal-tre-stykker a f:NumberTask ; f:exercises f:gange-store-tal ;
+  f:prompt "Du ganger 52 med 34 på Karatsubas måde. 5 gange 3 er 15. 2 gange 4 er 8. 7 gange 7 er 49. Hvor mange tiere er de to sidste plader tilsammen?"@da ;
+  f:answer 26 ;
+  f:hint "De 49 er fire små stykker lagt sammen. Hvilke to kender du allerede?"@da ;
+  f:because "49 minus 15 minus 8 er 26. Prøv efter: 1500 plus 260 plus 8 er 1768, og det er 52 gange 34."@da .
+
+f:gange-store-tal-halv-rest a f:NumberTask ; f:exercises f:gange-store-tal ;
+  f:prompt "500 delt med 12 er 41 med rest 8. Hvad er resten, når du deler 1000 med 24?"@da ;
+  f:answer 16 ;
+  f:hint "Begge tal er fordoblet. Hvad sker der med det, der er til overs?"@da ;
+  f:because "Der er dobbelt så meget til overs. 24 gange 41 er 984, og 16 mere er 1000."@da .
