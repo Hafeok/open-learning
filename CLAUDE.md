@@ -3,6 +3,7 @@
 Fundament is a learning platform in the browser. Start with `README.md`, then `02-beslutninger.md`. All content follows `11-indholdsspecifikation.md`.
 
 - Content is in Danish. Code, comments and commits are in English.
+- The design system is `src/Fundament.Design`. Read its `README.md` before you make a screen, a component or a figure, and use what is there. Draw figures with `tools/figures`, never with a new drawing library.
 - Always run the `laerer` agent (`.claude/agents/laerer.md`) on every new or changed module before you show its pull request. Check its findings, fix the real errors, and list the rest in the pull request. It never approves or edits.
 - Content (`content/`, `curriculum/`, `matematik.ttl`) goes in a pull request of its own, and a human merges it. Code and documentation need green tests.
 
