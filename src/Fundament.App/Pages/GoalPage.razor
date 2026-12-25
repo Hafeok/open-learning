@@ -31,7 +31,7 @@
             {
                 <h1 class="title">Hvad vil du finde ud af?</h1>
             }
-            @foreach (Module module in modules.Concat(modules).Skip(first).Take(Math.Min(Shown, modules.Count)))
+            @foreach (ModuleSummary module in modules.Concat(modules).Skip(first).Take(Math.Min(Shown, modules.Count)))
             {
                 <div class="app-goal" @key="module.ConceptId">
                     <button class="f-goal" @onclick="() => ChooseAsync(module.ConceptId)">
@@ -53,7 +53,7 @@
     private const int Shown = 5;
 
     private IReadOnlyList<Dream> dreams = [];
-    private List<Module> modules = [];
+    private List<ModuleSummary> modules = [];
     private int first;
 
     protected override void OnParametersSet()
@@ -66,8 +66,8 @@
                 .OrderByDescending(State.Progress.State)
                 .ThenBy(State.Graph.Depth)
                 .ThenBy(c => c, StringComparer.Ordinal)
-                .Select(State.ModuleFor)
-                .OfType<Module>()
+                .Select(State.SummaryFor)
+                .OfType<ModuleSummary>()
                 .ToList();
         }
     }

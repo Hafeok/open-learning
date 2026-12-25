@@ -14,12 +14,12 @@
             {
                 <p class="read-large">Her er vi ikke færdige endnu. Du kan se på kortet, hvad der kommer.</p>
             }
-            @foreach ((string title, List<Module> modules) in shelves)
+            @foreach ((string title, List<ModuleSummary> modules) in shelves)
             {
                 <section @key="title">
                     <h2 class="label">@title</h2>
                     <div class="app-modules">
-                        @foreach (Module module in modules)
+                        @foreach (ModuleSummary module in modules)
                         {
                             <ModuleCard @key="module.ConceptId" Module="module" />
                         }
@@ -41,7 +41,7 @@ else if (HasProfile)
 
     private Subject? subject;
     private Strand? strand;
-    private List<(string Title, List<Module> Modules)> shelves = [];
+    private List<(string Title, List<ModuleSummary> Modules)> shelves = [];
 
     [Parameter] public string Id { get; set; } = "";
 
@@ -57,12 +57,12 @@ else if (HasProfile)
         }
 
         strand = State.Graph.Concepts.Select(c => c.Strand).FirstOrDefault(s => s is not null && s.Id == OnlyStrand);
-        ILookup<string, Module> modules = State.Ready
+        ILookup<string, ModuleSummary> modules = State.Ready
             .Where(c => c.Subject == subject && (strand is null || c.Strand == strand))
             .OrderByDescending(c => State.Progress.Laid(c.Id) > 0)
             .ThenBy(c => State.Graph.Depth(c.Id))
             .ThenBy(c => c.Id, StringComparer.Ordinal)
-            .ToLookup(c => ShelfOf(c.Id), c => State.ModuleFor(c.Id)!);
+            .ToLookup(c => ShelfOf(c.Id), c => State.SummaryFor(c.Id)!);
         shelves = new[] { First, Afterwards, Done }
             .Where(modules.Contains)
             .Select(t => (t, modules[t].ToList()))
