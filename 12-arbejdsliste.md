@@ -6,14 +6,14 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 
 | | Emner |
 |---|---|
-| På kortet | 1207 |
-| Har et modul | 266 |
-| Mangler til 1.0 | 87 |
-| Venter til efter 1.0 | 854 |
+| På kortet | 1208 |
+| Har et modul | 276 |
+| Mangler til 1.0 | 79 |
+| Venter til efter 1.0 | 853 |
 
 ```mermaid
 flowchart LR
-  A["Bølge 1: alle krav er bygget<br/>23 emner"]
+  A["Bølge 1: alle krav er bygget<br/>15 emner"]
   B["Bølge 2: står på bølge 1<br/>28 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 69 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 61 |
 | Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 32 |
-| Mindst én af dem | | 87 |
+| Mindst én af dem | | 79 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -41,13 +41,13 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 |---|---|---|
 | Astronaut | 87 | 0 |
 | Opfinder | 100 | 0 |
+| Racerkører | 68 | 0 |
 | Brandmand | 90 | 2 |
-| Racerkører | 68 | 2 |
-| Skiskytte | 50 | 7 |
-| Spiludvikler | 96 | 9 |
-| Jægersoldat | 76 | 12 |
-| Pilot | 78 | 13 |
-| Dyrlæge | 82 | 15 |
+| Skiskytte | 52 | 2 |
+| Jægersoldat | 78 | 7 |
+| Spiludvikler | 107 | 9 |
+| Pilot | 78 | 12 |
+| Dyrlæge | 89 | 14 |
 | Forfatter | 66 | 30 |
 
 ## Platformen først
@@ -65,7 +65,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Pakke | Emner | Står på |
 |---|---|---|
 | **A1 Figurer og rum** (0) | ~~Plane figurer~~, ~~Rumlige figurer~~, ~~Samle former~~, ~~Vinkler~~, ~~Areal med tern~~, ~~Parallelle og vinkelrette linjer~~, ~~Rumfang af kasser~~ | - |
-| **A2 Brøker, decimaltal og store stykker** (8) | Plus og minus med store tal, Brøker, Gange og dele store tal, Decimaltal, Forlænge og forkorte, Gange og dele med brøker, Procent, Regne med decimaltal | - |
+| **A2 Brøker, decimaltal og store stykker** (0) | ~~Plus og minus med store tal~~, ~~Brøker~~, ~~Decimaltal~~, ~~Forlænge og forkorte~~, ~~Gange og dele store tal~~, ~~Gange og dele med brøker~~, ~~Procent~~, ~~Regne med decimaltal~~ | - |
 | **A3 Spil, chance og data** (0) | ~~Placering i gitter~~, ~~Chance~~, ~~Labyrinter~~, ~~Riddere og løgnere~~, ~~Vind hver gang~~, ~~Tabeller og søjlediagrammer~~, ~~Tælle kombinationer~~, ~~Tænke flere træk frem~~, ~~Chanceforsøg~~ | - |
 | **A4 Mønstre, negative tal og bogstaver** (0) | ~~Mønstre~~, ~~Bytte om og samle~~, ~~Negative tal~~, ~~Talfølger~~, ~~Regne med negative tal~~, ~~Variable~~, ~~Udtryk med variable~~, ~~Formler~~ | - |
 | **A5 Kræfter og rummet** (0) | ~~Gnidning~~, ~~Ting falder ned~~, ~~Dag og nat~~, ~~Måle kræfter~~, ~~Solsystemet~~, ~~Kræfter i ligevægt~~, ~~Masse og tyngdekraft~~, ~~Hvorfor flyver et fly?~~, ~~Hvorfor planeter bliver i deres bane~~ | - |
@@ -124,7 +124,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Idræt | 35 | 13 | 0 | 22 |
 | Kemi | 58 | 25 | 0 | 33 |
 | Madkundskab | 29 | 4 | 0 | 25 |
-| Matematik | 184 | 77 | 13 | 94 |
+| Matematik | 185 | 87 | 5 | 93 |
 | Musik | 35 | 4 | 1 | 30 |
 | Religion | 33 | 5 | 0 | 28 |
 | Samfund | 52 | 5 | 1 | 46 |
@@ -242,8 +242,8 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Matematik
 
-- *Regnearter:* Broerne i Königsberg, Cirklen, Omkreds, Fire farver er nok, Foldning, Gemte klodser, **Plus og minus med store tal**, Tal på andre måder, Afrunding og overslag, Egen undersøgelse, **Gange og dele store tal**, Gennemsnit, Kaninernes tal, Magiske kvadrater, Median, typetal og variationsbredde, **Måle vinkler**, Og, eller, ikke, Trekanttal og kvadrattal, Flytninger, Polygoner, Mønstre, der dækker gulvet, Polyedre og cylindre
-- *Talområder og forhold:* Den korteste vej, **Brøker**, Linjer i cirkler, Papiret med kun én side, Pascals trekant, Spil med to vindere, **Decimaltal**, Der må være to ens, **Forlænge og forkorte**, Kvadratrod, Kvartiler og boksplot, Primtal og faktorer, **Udfald og sandsynlighed**, Vinkler ved linjer, Areal af trekanter og firkanter, **Gange og dele med brøker**, Kongruens, Linjer i trekanter, Plus og minus med brøker, **Procent**, **Regne med decimaltal**, Tricks med delelighed, Vinkelsum, Brøk, decimaltal og procent, De fem perfekte legemer, Hjørner, kanter og flader, Hyppighed og frekvens, **Omregne enheder**, Penge og budget, Pi og cirklens omkreds, Procentvis ændring, Præcise konstruktioner, Tegne rum på papir, Cirkeldiagram, Grupperede data, **Målestoksforhold**, Rente, Sammensatte enheder, Simulere chance, Stikprøver, Sumkurver, Teori mod forsøg
+- *Regnearter:* Broerne i Königsberg, Cirklen, Omkreds, Fire farver er nok, Foldning, Gemte klodser, Tal på andre måder, Afrunding og overslag, Egen undersøgelse, Gennemsnit, Kaninernes tal, Magiske kvadrater, Median, typetal og variationsbredde, **Måle vinkler**, Og, eller, ikke, Trekanttal og kvadrattal, Flytninger, Polygoner, Mønstre, der dækker gulvet, Polyedre og cylindre
+- *Talområder og forhold:* Den korteste vej, Linjer i cirkler, Papiret med kun én side, Pascals trekant, Spil med to vindere, Der må være to ens, Kvadratrod, Kvartiler og boksplot, Primtal og faktorer, **Udfald og sandsynlighed**, Vinkler ved linjer, Areal af trekanter og firkanter, Kongruens, Linjer i trekanter, Plus og minus med brøker, Tricks med delelighed, Vinkelsum, De fem perfekte legemer, Hjørner, kanter og flader, Hyppighed og frekvens, **Omregne enheder**, Penge og budget, Pi og cirklens omkreds, Procentvis ændring, Præcise konstruktioner, Tegne rum på papir, Cirkeldiagram, Grupperede data, **Målestoksforhold**, Rente, Sammensatte enheder, Simulere chance, Stikprøver, Sumkurver, Teori mod forsøg
 - *Algebra og formler:* Gange ind i parenteser, Potensregler, Uligheder, Læg 1 til 100 sammen, Meget store og små tal, Sætte uden for parentes, Cirklens areal, Overfladeareal, Rumfang af prismer og cylindre, Rumfang af kegler, pyramider og kugler
 - *Sammenhænge:* Det gyldne snit, Fraktaler, Ligedannethed, Pythagoras, Afstand mellem punkter, Irrationelle og reelle tal, Omvendt proportionalitet, Længde-, areal- og rumfangsforhold, Sammenhæng mellem datasæt, To ligninger med to ubekendte, Kritisk blik på statistik
 - *Modeller:* Den fjerde dimension, **Sammensat sandsynlighed**, Kan spillet betale sig?, Trigonometri, Eksponentiel vækst, Parabler, Sandsynlighedsmodeller, Andengradsligninger, Hvor stejl er kurven lige her?, Renters rente, lån og opsparing
