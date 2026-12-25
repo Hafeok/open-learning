@@ -1,0 +1,204 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et særskilt script regner alle mål om til meter, kvadratmeter og kubikmeter og sammenligner dem.
+
+f:modul-enheder a f:Module ;
+  f:teaches f:enheder ;
+  f:question "Hvorfor er der 10.000 kvadratcentimeter på en kvadratmeter, når der kun er 100 centimeter på en meter?"@da ;
+  f:steps (
+    [ f:figure "conv-question" ;
+      f:text "En {a:kvadratmeter} er et kvadrat på 1 meter på hver led. En {b:kvadratcentimeter} er et på 1 centimeter. Der er 100 centimeter på en meter. Er der så 100 kvadratcentimeter på en kvadratmeter? Gæt, før du går videre."@da ]
+    [ f:figure "conv-length" ;
+      f:text "Begynd med længder. Der går 1000 meter på en kilometer. Derfra er hvert trin nedad 10. Går du mod en mindre enhed, {a:ganger} du. 2,5 kilometer er 2500 meter."@da ]
+    [ f:figure "conv-same" ;
+      f:text "Hvorfor gange, når enheden bliver mindre? Tingen er den samme. Men er {b:stykkerne} mindre, skal der flere til. Derfor bliver tallet større, når enheden bliver mindre. Bliver de begge større, er noget gået galt."@da ]
+    [ f:figure "conv-back" ;
+      f:text "Den anden vej deler du. {a:340 meter} delt med 1000 er {b:0,34 kilometer}. Cifrene rykker tre pladser til højre, fordi 1000 er 10 gange 10 gange 10."@da ]
+    [ f:figure "conv-add" ;
+      f:text "To brædder er {a:1,2 meter} og {b:35 centimeter}. Hvor lange er de tilsammen? Ikke 36,2, for tallene tæller ikke det samme. Lav dem om til den samme enhed først: 120 centimeter og 35 centimeter. Det er 155 centimeter, altså 1,55 meter."@da ]
+    [ f:figure "conv-area" ;
+      f:text "Nu kvadratmeteren. Læg {a:én række} kvadratcentimeter langs kanten: Det er 100. Men der skal 100 rækker til at fylde den. 100 gange 100 er 10.000. Enheden er blevet mindre på to leder, så du ganger med 100 to gange."@da ]
+    [ f:figure "conv-strip" ;
+      f:text "Hvor meget er {a:100 kvadratcentimeter} så? Kun en strimmel på 1 meter gange 1 centimeter. Det er en hundrededel af {b:kvadratmeteren}. Den, der kun ganger med 100, har glemt den ene led."@da ]
+    [ f:figure "conv-twice" ;
+      f:text "Det samme sker med de små. Der er 10 millimeter på en centimeter. Så er der {a:10 i en række} og {b:10 rækker}. Det er 100 kvadratmillimeter på en kvadratcentimeter. Til et areal bruger du længdens tal to gange."@da ]
+    [ f:figure "conv-hectare" ;
+      f:text "På en kvadratkilometer er der 1000 gange 1000, altså en million kvadratmeter. Marker og skove har deres egen enhed imellem. {a:En hektar}, eller ha, er 100 meter på hver led, altså 10.000 kvadratmeter. Der går 100 hektar på en kvadratkilometer."@da ;
+      f:sources (
+        [ f:claim "1 hektar er 10.000 kvadratmeter."@da ; f:title "hektar (Lex)" ; f:url <https://lex.dk/hektar> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "conv-arealadder" ;
+      f:text "Sådan ser trappen ud for arealer. Fra kvadratmeter til kvadratcentimeter er springet 10.000, hvor det var 100 for længder. Derfor rykker cifrene også længere. 25.000 kvadratcentimeter delt med 10.000 er 2,5 kvadratmeter."@da ]
+    [ f:figure "conv-volume" ;
+      f:text "I et rumfang er der tre leder, så du bruger længdens tal tre gange. Der er 10 decimeter på en meter. 10 gange 10 gange 10 er 1000. Så er der 1000 kubikdecimeter på en kubikmeter. {a:En kubikdecimeter} har også et andet navn: en liter."@da ;
+      f:sources (
+        [ f:claim "1 liter er 1 kubikdecimeter."@da ; f:title "liter (Lex)" ; f:url <https://lex.dk/liter> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "conv-three" ;
+      f:text "Så reglen er kort. Bliver længden 10 gange så stor, bliver arealet 100 gange og rumfanget 1000 gange så stort. Det lille tal i m² og m³ siger, hvor mange gange du skal bruge længdens tal."@da ]
+    [ f:figure "conv-litre" ;
+      f:text "Men se her. Fra liter til deciliter er der kun 10, og en liter er da et rumfang? Hvorfor er der ikke 1000? Fordi liter er et navn for hele klodsen. Deci deler {a:det hele} i 10."@da ]
+    [ f:figure "conv-deci" ;
+      f:text "En deciliter er {a:en tiendedel af hele terningen}, altså en skive. En kubikdecimeter er {b:en terning}, hvor hver side er en tiendedel meter. I dm³ hører det lille 3-tal til både d og m. Derfor er en tiendedel dér noget helt andet."@da ]
+    [ f:figure "conv-rain" ;
+      f:text "Hvad betyder det, når der er faldet 1 millimeter regn? Læg {b:laget} ud på 1 kvadratmeter. Det er 100 gange 100 gange 0,1 centimeter. Det giver 1000 kubikcentimeter, altså {a:præcis 1 liter}. Så 20 millimeter regn er 20 liter på hver kvadratmeter."@da ]
+    [ f:figure "conv-water" ;
+      f:text "{b:En liter vand} vejer cirka 1 kilo, og det er ikke et tilfælde. I 1790'erne valgte man kiloet sådan, med vand på 4 grader. Dér er vandet tættest. Olie og sand vejer noget andet, for der er ikke lige meget stof i en liter."@da ;
+      f:sources (
+        [ f:claim "Kiloet blev i 1790'erne bestemt som vægten af 1/1000 kubikmeter vand ved 4 grader, hvor vands densitet er størst."@da ; f:title "kilogram (Lex)" ; f:url <https://lex.dk/kilogram> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "conv-paper" ;
+      f:text "Papir har også et system. Det store ark A0 er 1 kvadratmeter. Skær det over på midten 4 gange, så har du {a:A4}. Der er altså 16 A4-ark på en kvadratmeter. 10.000 delt med 16 er 625, så et ark er cirka 625 kvadratcentimeter."@da ;
+      f:sources (
+        [ f:claim "A0 er lavet, så arealet er 1 kvadratmeter. Hvert mindre ark er halvdelen af det før."@da ; f:title "International standard paper sizes (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/International_standard_paper_sizes> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "conv-time" ;
+      f:text "Ikke alt går i tiere. Der er 60 minutter på en time. {a:1,5 time} er ikke 1 time og 50 minutter. Det er en time og en halv, altså {b:90 minutter}. Kommaet tæller tiendedele, og en tiendedel af en time er 6 minutter."@da ]
+    [ f:figure "conv-write" ;
+      f:text "En god vane er at skrive enheden med i stykket. 3 meter gange 200 centimeter er 600, men 600 hvad? Lav den ene om først. 3 meter gange 2 meter er {a:6 kvadratmeter}. Meter gange meter bliver til kvadratmeter."@da ]
+    [ f:figure "conv-sane" ;
+      f:text "Spørg til sidst: Kan det passe? Hav nogle mål i hovedet. En dør er cirka {a:2 meter} høj, og en spand rummer cirka {a:10 liter}. Får du et gulv på 0,12 kvadratmeter, er cifrene rykket forkert."@da ]
+    [ f:figure "conv-exact" ;
+      f:text "Du måler med skridt og siger {a:cirka 2 meter}. Er det så {b:2000 millimeter}? Omregningen er rigtig, men tallet lyder mere præcist, end du ved. En ny enhed gør ikke en måling bedre."@da ]
+    [ f:figure "conv-pool" ;
+      f:text "Regn på et svømmebassin. 50 gange 25 gange 2 er 2500 kubikmeter. Gang med 1000, så er det 2.500.000 liter. En spand rummer 10 liter. Så skal der 250.000 spande til at fylde det."@da ]
+    [ f:figure "conv-mars" ;
+      f:text "Går det galt i virkeligheden? I 1999 mistede NASA en sonde ved Mars. Et program regnede sondens skub i en amerikansk enhed, men det næste troede, at det var en anden. Så kom sonden {b:for tæt på}, og NASA hørte aldrig fra den igen. Måske brændte den op, måske fløj den videre."@da ;
+      f:sources (
+        [ f:claim "Mars Climate Orbiter gik tabt i september 1999, fordi ét program brugte amerikanske enheder og et andet ventede SI-enheder."@da ; f:title "Mars Climate Orbiter (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Mars_Climate_Orbiter> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "conv-plane" ;
+      f:text "I 1983 løb et stort fly i Canada tør for brændstof midt på turen. Der skulle 22.300 kilo på. De regnede med {a:pund}, og et pund er under et halvt kilo. Flyet måtte svæve ned til en gammel flyveplads. Alle 69 overlevede."@da ;
+      f:sources (
+        [ f:claim "Flyet skulle bruge 22.300 kg, men tallene for pund og kilo blev blandet sammen. Det svævede ned til Gimli, og alle 69 overlevede."@da ; f:title "Gimli Glider (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Gimli_Glider> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:enheder-kilometer-til-meter
+    f:enheder-millimeter-til-centimeter
+    f:enheder-korteste-foerst
+    f:enheder-to-kvadratmeter
+    f:enheder-pladen
+    f:enheder-fem-hundrede
+    f:enheder-hvad-maaler-den
+    f:enheder-akvariet
+    f:enheder-glas-af-flasken
+    f:enheder-deciliter-i-terninger
+    f:enheder-filmen
+    f:enheder-mindste-flade
+    f:enheder-halve-terninger
+    f:enheder-regn-paa-taget
+    f:enheder-fliser
+    f:enheder-malingen
+  ) .
+
+f:enheder-kilometer-til-meter a f:NumberTask ; f:exercises f:enheder ;
+  f:prompt "Hvor mange meter er 3,4 kilometer?"@da ;
+  f:answer 3400 ;
+  f:hint "Skal der flere eller færre til, når enheden bliver mindre?"@da ;
+  f:because "3,4 gange 1000 er 3400."@da .
+
+f:enheder-millimeter-til-centimeter a f:NumberTask ; f:exercises f:enheder ;
+  f:prompt "En nøgle er 85 millimeter lang. Hvor mange centimeter er det?"@da ;
+  f:answer 8.5 ;
+  f:hint "Centimeter er større end millimeter. Bliver tallet så større eller mindre?"@da ;
+  f:because "Der er 10 millimeter på en centimeter. 85 delt med 10 er 8,5."@da .
+
+f:enheder-korteste-foerst a f:OrderTask ; f:exercises f:enheder ;
+  f:prompt "Læg den korteste længde først."@da ;
+  f:order ( "4500 centimeter" "62 meter" "90.000 millimeter" "0,3 kilometer" ) ;
+  f:hint "Regn dem alle om til meter."@da ;
+  f:because "Det er 45, 62, 90 og 300 meter."@da .
+
+f:enheder-to-kvadratmeter a f:NumberTask ; f:exercises f:enheder ;
+  f:prompt "Hvor mange kvadratcentimeter er 2 kvadratmeter?"@da ;
+  f:answer 20000 ;
+  f:hint "Hvor mange ligger der på én række? Og hvor mange rækker er der?"@da ;
+  f:because "Der er 10.000 på hver kvadratmeter. 2 gange 10.000 er 20.000."@da .
+
+f:enheder-pladen a f:NumberTask ; f:exercises f:enheder ;
+  f:figure "conv-task-plate" ;
+  f:prompt "Hvor mange kvadratmeter er pladen?"@da ;
+  f:answer 0.6 ;
+  f:hint "De to mål skal være i den samme enhed først."@da ;
+  f:because "40 centimeter er 0,4 meter. 1,5 gange 0,4 er 0,6."@da .
+
+f:enheder-fem-hundrede a f:NumberTask ; f:exercises f:enheder ;
+  f:prompt "En har skrevet, at 500 kvadratcentimeter er 5 kvadratmeter. Hvor mange kvadratmeter er det i virkeligheden?"@da ;
+  f:answer 0.05 ;
+  f:hint "Hvor mange kvadratcentimeter er der på en kvadratmeter? Det er ikke 100."@da ;
+  f:because "500 delt med 10.000 er 0,05. Den, der skrev 5, delte kun med 100."@da .
+
+f:enheder-hvad-maaler-den a f:SortTask ; f:exercises f:enheder ;
+  f:prompt "Hvad måler de her enheder?"@da ;
+  f:groups (
+    [ f:label "Længde"@da ; f:cards ( f:kort-enhed-soemil f:kort-enhed-mikrometer f:kort-enhed-decimeter ) ]
+    [ f:label "Areal"@da ; f:cards ( f:kort-enhed-hektar f:kort-enhed-mm2 ) ]
+    [ f:label "Rumfang"@da ; f:cards ( f:kort-enhed-milliliter f:kort-enhed-m3 ) ]
+  ) ;
+  f:hint "Hvor mange leder har den: én, to eller tre?"@da ;
+  f:because "En længde har én led, et areal har to, og et rumfang har tre. En sømil er 1852 meter."@da .
+
+f:enheder-akvariet a f:NumberTask ; f:exercises f:enheder ;
+  f:figure "conv-task-tank" ;
+  f:prompt "Hvor mange liter er der plads til i akvariet?"@da ;
+  f:answer 72 ;
+  f:hint "Lav målene om til decimeter. Så giver de liter med det samme."@da ;
+  f:because "6 gange 3 gange 4 er 72 kubikdecimeter, og det er 72 liter."@da .
+
+f:enheder-glas-af-flasken a f:NumberTask ; f:exercises f:enheder ;
+  f:prompt "En flaske rummer 0,75 liter. Et glas rummer 1,5 deciliter. Hvor mange glas kan du fylde?"@da ;
+  f:answer 5 ;
+  f:hint "Hvor mange deciliter er der i flasken?"@da ;
+  f:because "0,75 liter er 7,5 deciliter. 7,5 delt med 1,5 er 5."@da .
+
+f:enheder-deciliter-i-terninger a f:NumberTask ; f:exercises f:enheder ;
+  f:prompt "Hvor mange terninger på 1 centimeter fylder lige så meget som 1 deciliter?"@da ;
+  f:answer 100 ;
+  f:hint "Hvor mange er der i en hel liter?"@da ;
+  f:because "Der er 1000 i en liter, for den er 10 centimeter på hver led. En tiendedel af 1000 er 100."@da .
+
+f:enheder-filmen a f:NumberTask ; f:exercises f:enheder ;
+  f:prompt "En film varer 2,2 timer. Hvor mange minutter er det?"@da ;
+  f:answer 132 ;
+  f:hint "Hvor mange minutter er en tiendedel af en time?"@da ;
+  f:because "2 timer er 120 minutter, og 2 tiendedele er 2 gange 6. Det er 132."@da .
+
+f:enheder-mindste-flade a f:OrderTask ; f:exercises f:enheder ;
+  f:prompt "Læg det mindste areal først."@da ;
+  f:order ( "30.000 mm²" "9000 cm²" "2 m²" "0,5 ha" "0,5 km²" ) ;
+  f:hint "Regn dem om til kvadratmeter. Hvor mange gange skal du bruge længdens tal?"@da ;
+  f:because "Det er 0,03, 0,9, 2, 5000 og 500.000 kvadratmeter."@da .
+
+f:enheder-halve-terninger a f:NumberTask ; f:exercises f:enheder ;
+  f:prompt "En terning er 5 millimeter på hver led. Hvor mange af dem er der plads til i en kubikcentimeter?"@da ;
+  f:answer 8 ;
+  f:hint "Hvor mange kan ligge langs en kant på 1 centimeter?"@da ;
+  f:because "Der er plads til 2 på hver led. 2 gange 2 gange 2 er 8."@da .
+
+f:enheder-regn-paa-taget a f:NumberTask ; f:exercises f:enheder ;
+  f:prompt "Et tag dækker 80 kvadratmeter. Der falder 3 millimeter regn. Hvor mange liter løber der ned i tønden, hvis alt bliver fanget?"@da ;
+  f:answer 240 ;
+  f:hint "Hvor mange liter er 1 millimeter regn på 1 kvadratmeter?"@da ;
+  f:because "Det er 3 liter på hver kvadratmeter. 80 gange 3 er 240."@da .
+
+f:enheder-fliser a f:NumberTask ; f:exercises f:enheder ;
+  f:prompt "Et gulv er 3 meter langt og 2 meter bredt. En flise er 50 centimeter på hver led. Hvor mange fliser skal der til?"@da ;
+  f:answer 24 ;
+  f:hint "Hvor mange fliser går der på 1 meter?"@da ;
+  f:because "Der går 6 på langs og 4 på tværs. 6 gange 4 er 24."@da .
+
+f:enheder-malingen a f:NumberTask ; f:exercises f:enheder ;
+  f:prompt "1 liter maling dækker 10 kvadratmeter. Hvor mange millimeter tykt er laget, lige når det er malet?"@da ;
+  f:answer 0.1 ;
+  f:hint "Hvor tykt var laget, hvis literen kun dækkede 1 kvadratmeter?"@da ;
+  f:because "På 1 kvadratmeter er 1 liter et lag på 1 millimeter. Bliver det spredt ud på 10, er det en tiendedel så tykt."@da .
+
+f:kort-enhed-soemil a f:Card ; f:label "sømil"@da ; f:figure "conv-card-length-sea" ; f:source <https://lex.dk/s%C3%B8mil> .
+f:kort-enhed-mikrometer a f:Card ; f:label "mikrometer"@da ; f:figure "conv-card-length-tiny" ; f:source <https://lex.dk/mikrometer> .
+f:kort-enhed-decimeter a f:Card ; f:label "decimeter"@da ; f:figure "conv-card-length" ; f:source <https://lex.dk/decimeter> .
+f:kort-enhed-hektar a f:Card ; f:label "hektar"@da ; f:figure "conv-card-area-field" ; f:source <https://lex.dk/hektar> .
+f:kort-enhed-mm2 a f:Card ; f:label "kvadratmillimeter"@da ; f:figure "conv-card-area-tiny" ; f:source <https://lex.dk/kvadratmeter> .
+f:kort-enhed-milliliter a f:Card ; f:label "milliliter"@da ; f:figure "conv-card-volume-drop" ; f:source <https://en.wikipedia.org/wiki/Litre> .
+f:kort-enhed-m3 a f:Card ; f:label "kubikmeter"@da ; f:figure "conv-card-volume" ; f:source <https://lex.dk/kubikmeter> .

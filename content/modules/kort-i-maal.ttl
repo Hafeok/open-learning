@@ -1,0 +1,168 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et særskilt script regner alle afstande om og går kysterne igennem skridt for skridt.
+
+f:modul-kort-i-maal a f:Module ;
+  f:teaches f:kort-i-maal ;
+  f:question "Hvorfor kan ingen sige præcis, hvor lang Danmarks kyst er?"@da ;
+  f:steps (
+    [ f:figure "route-map" ;
+      f:text "Du står ved teltet og vil til byen. På kortet kan du måle {a:stien}, før du går. Så ved du, om du når frem, før det bliver mørkt. Men stien snor sig, og en lineal er lige. Det er det første problem."@da ]
+    [ f:figure "route-scale" ;
+      f:text "Begynd med målestokken. Kortet er i 1:25.000. {a:1 centimeter} på kortet er {b:25.000 centimeter} i virkeligheden, altså 250 meter. Så er 4 centimeter 1 kilometer."@da ]
+    [ f:figure "route-names" ;
+      f:text "Der går 100.000 centimeter på en kilometer. Del 100.000 med kortets tal, så ved du, hvor mange centimeter en kilometer fylder. I 1:50.000 er det 2. Man kalder også de tre kort for 4 cm-kort, 2 cm-kort og 1 cm-kort."@da ;
+      f:sources (
+        [ f:claim "På et 4 cm-kort i 1:25.000 svarer 4 cm til 1 km. Kortet i 1:50.000 hedder et 2 cm-kort og det i 1:100.000 et 1 cm-kort."@da ; f:title "topografisk kort (Lex)" ; f:url <https://lex.dk/topografisk_kort> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "route-air" ;
+      f:text "Læg linealen fra telt til by. Så måler du {b:fugleflugten}, den korteste vej. En fugl kan tage den, men du skal uden om søen. {a:Stien} er altid mindst lige så lang som fugleflugten."@da ]
+    [ f:figure "route-pieces" ;
+      f:text "Del {a:stien} i korte stykker, der er næsten lige. Mål dem ét ad gangen, og læg dem sammen. Jo flere stykker, jo bedre passer det."@da ]
+    [ f:figure "route-string" ;
+      f:text "Du kan også lægge {a:en snor} langs stien. Ret den ud, og læg den langs {b:stregen med mål} på kortet. Så slipper du for at regne. Brug en snor, der ikke kan strækkes."@da ]
+    [ f:figure "route-strip" ;
+      f:text "Har du kun et stykke papir? Læg kanten langs det første stykke, og sæt et mærke. Drej papiret ved knækket, og fortsæt med det næste stykke. {a:Mærkerne} lægger stykkerne sammen for dig."@da ]
+    [ f:figure "route-dividers" ;
+      f:text "Sømænd bruger en passer med to spidser. Den bliver sat til et fast skridt, for eksempel 500 meter. Så går den langs {a:vejen}, og man tæller skridt. Det er hurtigt, når turen er lang."@da ]
+    [ f:figure "route-corner" ;
+      f:text "Alle metoder med rette stykker har den samme fejl. {b:Dine streger} skærer hvert sving over. Den lige vej er altid kortere end den krumme. Så du får for lidt og næsten aldrig for meget."@da ]
+    [ f:figure "route-smooth" ;
+      f:text "Kortet selv snyder også. {b:1:100.000} har ikke plads til hvert sving, så de bliver rettet ud. Tegningen viser de to lige store, men i virkeligheden er den ene vej 4 gange så lille. På kortet i {a:1:25.000} er flere af dem med. Den samme vej bliver længere, når kortet viser mere."@da ]
+    [ f:figure "route-coast-long" ;
+      f:text "Nu til kysten. Gå langs den med {a:skridt på 120 kilometer}. Hver bugt, der er mindre end et skridt, springer du over. Det bliver 5 skridt og en rest, i alt cirka 660 kilometer."@da ]
+    [ f:figure "route-coast-short" ;
+      f:text "Gå den samme kyst med {b:skridt på 30 kilometer}. Nu kommer du ind i bugterne. Det bliver 24 skridt og en rest, i alt cirka 750 kilometer. Kysten har ikke rørt sig. Det er skridtet, der er blevet mindre."@da ]
+    [ f:figure "route-britain" ;
+      f:text "Det sker også i virkeligheden. Målt med {a:skridt på 100 kilometer} er Storbritanniens kyst cirka 2800 kilometer. Med {b:skridt på 50} er den cirka 3400. Halvt så store skridt gav 600 kilometer mere kyst."@da ;
+      f:sources (
+        [ f:claim "Storbritanniens kyst er cirka 2800 km målt i stykker på 100 km og cirka 3400 km i stykker på 50 km."@da ; f:title "Coastline paradox (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Coastline_paradox> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "route-two-numbers" ;
+      f:text "Derfor kan ingen sige det præcist. Indtil 2014 sagde man, at Danmarks kyst er cirka {a:7300 kilometer}. Så målte man igen på kort med flere detaljer og fik {b:8750}. Kysten var den samme. Et tal for en kyst siger kun noget, når man ved, hvor store skridt der er målt med."@da ;
+      f:sources (
+        [ f:claim "Danmark har en kystlængde på cirka 7300 km."@da ; f:title "Danmark (Lex)" ; f:url <https://lex.dk/Danmark> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Indtil 2014 blev kysten regnet til 7314 km. En ny opmåling med mere detaljerede kort gav 8750 km."@da ; f:title "Danmarks geografi (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Danmarks_geografi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "route-zoom" ;
+      f:text "Stopper det, når skridtet bliver lille nok? Ikke for en kyst. Bag hver bugt er der mindre bugter, så sten, så sandkorn. Til sidst flytter vandet sig hele tiden, og så er der slet ingen fast kant at måle. En sti er lettere, for du drejer ikke for hver lille sten."@da ]
+    [ f:figure "route-border" ;
+      f:text "Lewis Fry Richardson så det først på grænser. {a:Portugal} skrev 987 kilometer om grænsen til Spanien. {b:Spanien} skrev 1214 om den samme. De havde målt med hver sit skridt. Senere skrev Benoit Mandelbrot en berømt artikel om det: Hvor lang er Storbritanniens kyst?"@da ;
+      f:sources (
+        [ f:claim "Portugal opgav grænsen til 987 km og Spanien til 1214 km. Det fik Richardson til at undersøge sagen, og Mandelbrot skrev om det i 1967."@da ; f:title "Coastline paradox (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Coastline_paradox> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "route-area" ;
+      f:text "Er øens {a:areal} så også umuligt at måle? Nej. Læg tern hen over. Med mindre tern bliver tallet bedre og bedre, og det falder til ro. En lille bugt giver meget kyst, men næsten intet areal."@da ]
+    [ f:figure "route-hill" ;
+      f:text "Kortet er set oppefra, så det måler {b:den flade vej}. Går det 100 meter op på 1000 meter, er {a:vejen} kun 5 meter længere. Så lidt betyder det, når der ikke er meget stejlt. Hvordan man finder de 5 meter, kommer i Pythagoras."@da ]
+    [ f:figure "route-time" ;
+      f:text "Så kan du planlægge. Turen er 12 centimeter på kortet i 1:25.000. Det er 12 gange 250, altså {a:3000 meter}. Du går en kilometer på cirka 12 minutter, så turen tager cirka {b:36 minutter}. Læg noget til, for du målte lidt for kort."@da ]
+    [ f:figure "route-phone" ;
+      f:text "Hvad er målestokken på en telefon? Den skifter, hver gang du zoomer. Derfor står der ikke 1 til noget. Der er {a:en streg med mål på}, og den skifter tal, når {b:vejen} bliver større eller mindre. Mål altid med den streg, der er der lige nu."@da ]
+    [ f:figure "route-orange" ;
+      f:text "Kan et kort være rigtigt overalt? Skræl en appelsin, og læg skallen helt flad: Den revner. Jorden er også rund, så et fladt kort må strække noget. På et kort over en by kan det ikke mærkes. På et kort over hele Jorden kan det."@da ;
+      f:sources (
+        [ f:claim "Jordens krumme overflade kan ikke bredes ud på en plan uden fejl, og fejlene vokser, jo større en del af Jorden kortet dækker."@da ; f:title "kortprojektioner (Lex)" ; f:url <https://lex.dk/kortprojektioner> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "route-mercator" ;
+      f:text "På et meget brugt verdenskort ser {b:Grønland} lige så stort ud som {a:Afrika}. I virkeligheden er Afrika cirka 14 gange så stort. Målestokken er ikke den samme hele vejen op ad kortet. Tæt på polerne er alt strakt mest."@da ;
+      f:sources (
+        [ f:claim "På Mercators kort ser Grønland lige så stort ud som Afrika, men Afrika er 14 gange så stort."@da ; f:title "Mercator projection (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Mercator_projection> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "route-rings" ;
+      f:text "Hvorfor mest dér? På {a:globussen} mødes stregerne fra nord til syd ved polerne. På {b:kortet} er de lige langt fra hinanden hele vejen op. Så en lille ring tæt på polen er trukket ud, til den er lige så bred som kortet. Til gengæld passer vinklerne, og derfor har søfolk brugt det."@da ;
+      f:sources (
+        [ f:claim "Mercators projektion er vinkeltro og har i flere hundrede år været brugt til søkort."@da ; f:title "Mercators projektion (Lex)" ; f:url <https://lex.dk/Mercators_projektion> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "route-globe" ;
+      f:text "Så må linealen heller ikke bruges på et verdenskort. Den korteste vej fra København til Los Angeles er {a:buen}, der går hen over Grønland. {b:Den lige streg} er længere. Tro ikke på det. Stræk en snor stramt mellem de to byer på en globus."@da ]
+  ) ;
+  f:tasks (
+    f:kort-i-maal-seks-centimeter
+    f:kort-i-maal-rute-i-stykker
+    f:kort-i-maal-taal-stykkerne
+    f:kort-i-maal-fra-by-til-kort
+    f:kort-i-maal-hvilket-kort
+    f:kort-i-maal-kysten-paa-tern
+    f:kort-i-maal-korteste-kyst
+    f:kort-i-maal-hvor-lang-tid
+    f:kort-i-maal-stiens-omvej
+    f:kort-i-maal-soeens-areal
+    f:kort-i-maal-to-kort
+    f:kort-i-maal-takker-paa-takker
+  ) .
+
+f:kort-i-maal-seks-centimeter a f:NumberTask ; f:exercises f:kort-i-maal ;
+  f:prompt "Et kort er i 1:25.000. Der er 6 centimeter til broen. Hvor mange kilometer er det?"@da ;
+  f:answer 1.5 ;
+  f:hint "Hvor mange centimeter er 1 kilometer på det kort?"@da ;
+  f:because "4 centimeter er 1 kilometer. 6 centimeter er halvanden."@da .
+
+f:kort-i-maal-rute-i-stykker a f:NumberTask ; f:exercises f:kort-i-maal ;
+  f:prompt "Du måler en sti med en lineal i fire stykker på et kort i 1:50.000. De er 3, 4, 2 og 5 centimeter. Hvor mange kilometer er stien?"@da ;
+  f:answer 7 ;
+  f:hint "Læg stykkerne sammen, før du regner om."@da ;
+  f:because "Det er 14 centimeter. 1 centimeter er en halv kilometer, så det er 7."@da .
+
+f:kort-i-maal-taal-stykkerne a f:NumberTask ; f:exercises f:kort-i-maal ;
+  f:figure "route-task-steps" ;
+  f:prompt "Hvor mange kilometer er ruten?"@da ;
+  f:answer 4 ;
+  f:hint "Tæl stykkerne og ikke prikkerne. Hvor lang er stregen med mål?"@da ;
+  f:because "Der er 8 stykker på 500 meter. Det er 4000 meter, altså 4 kilometer."@da .
+
+f:kort-i-maal-fra-by-til-kort a f:NumberTask ; f:exercises f:kort-i-maal ;
+  f:prompt "To byer ligger 8 kilometer fra hinanden. Hvor mange centimeter er der mellem dem på et kort i 1:50.000?"@da ;
+  f:answer 16 ;
+  f:hint "Hvor mange centimeter er 1 kilometer på det kort?"@da ;
+  f:because "1 kilometer er 2 centimeter, og 8 gange 2 er 16."@da .
+
+f:kort-i-maal-hvilket-kort a f:NumberTask ; f:exercises f:kort-i-maal ;
+  f:prompt "På et kort er 3 centimeter det samme som 1,5 kilometer. Kortet er i 1 til et andet tal. Hvilket tal?"@da ;
+  f:answer 50000 ;
+  f:hint "Lav 1,5 kilometer om til centimeter."@da ;
+  f:because "1,5 kilometer er 150.000 centimeter. Delt med 3 er det 50.000."@da .
+
+f:kort-i-maal-kysten-paa-tern a f:NumberTask ; f:exercises f:kort-i-maal ;
+  f:figure "route-task-coast" ;
+  f:prompt "Hvor mange kilometer er kysten fra A til B?"@da ;
+  f:answer 17 ;
+  f:hint "Følg stregen, og tæl hver side af et tern."@da ;
+  f:because "Fugleflugten er kun 7 kilometer, men kysten er 17."@da .
+
+f:kort-i-maal-korteste-kyst a f:OrderTask ; f:exercises f:kort-i-maal ;
+  f:prompt "Den samme kyst bliver målt fire gange med forskellige skridt. Læg den måling først, der giver den korteste kyst."@da ;
+  f:order ( "skridt på 50 km" "skridt på 10 km" "skridt på 1 km" "skridt på 100 m" ) ;
+  f:hint "Hvilke skridt springer flest bugter over?"@da ;
+  f:because "Store skridt springer bugterne over. Jo mindre skridt, jo længere bliver kysten."@da .
+
+f:kort-i-maal-hvor-lang-tid a f:NumberTask ; f:exercises f:kort-i-maal ;
+  f:prompt "En tur er 14 centimeter på et kort i 1:25.000. Du går 1 kilometer på 12 minutter. Hvor mange minutter tager turen?"@da ;
+  f:answer 42 ;
+  f:hint "Find først, hvor mange kilometer turen er."@da ;
+  f:because "14 delt med 4 er 3,5 kilometer. 3,5 gange 12 er 42."@da .
+
+f:kort-i-maal-stiens-omvej a f:NumberTask ; f:exercises f:kort-i-maal ;
+  f:prompt "På et kort i 1:50.000 er der 9 centimeter i lige linje til byen. Stien er 7 kilometer i virkeligheden. Hvor mange kilometer længere er stien?"@da ;
+  f:answer 2.5 ;
+  f:hint "Hvor mange kilometer er den lige linje?"@da ;
+  f:because "9 centimeter er 4,5 kilometer. 7 minus 4,5 er 2,5."@da .
+
+f:kort-i-maal-soeens-areal a f:NumberTask ; f:exercises f:kort-i-maal ;
+  f:prompt "På et kort i 1:50.000 fylder en sø 6 kvadratcentimeter. Hvor mange kvadratkilometer er den?"@da ;
+  f:answer 1.5 ;
+  f:hint "1 centimeter er en halv kilometer. Hvor stort er et kvadrat, der er en halv kilometer på hver led?"@da ;
+  f:because "En halv gange en halv er en fjerdedel kvadratkilometer. 6 fjerdedele er 1,5."@da .
+
+f:kort-i-maal-to-kort a f:NumberTask ; f:exercises f:kort-i-maal ;
+  f:prompt "Du måler den samme bjergvej på to kort. På kortet i 1:100.000 er den 7 centimeter. På kortet i 1:25.000 er den 30 centimeter. Hvor mange kilometer længere bliver vejen på det sidste kort?"@da ;
+  f:answer 0.5 ;
+  f:hint "Regn hver måling om til kilometer."@da ;
+  f:because "Den er 7 og 7,5 kilometer. Det sidste kort har flere af svingene med."@da .
+
+f:kort-i-maal-takker-paa-takker a f:NumberTask ; f:exercises f:kort-i-maal ;
+  f:prompt "En kyst er målt til 27 kilometer med lige stykker på 9 kilometer. Så kigger du tættere på. Hvert stykke er i virkeligheden 4 mindre stykker på 3 kilometer. Og hvert af dem er 4 stykker på 1 kilometer. Hvor mange kilometer er kysten nu?"@da ;
+  f:answer 48 ;
+  f:hint "Hvor mange stykker er der hver gang?"@da ;
+  f:because "3 stykker bliver til 12 og så til 48. De er 1 kilometer hver. Hver gang bliver den en tredjedel længere, så den falder aldrig til ro."@da .
