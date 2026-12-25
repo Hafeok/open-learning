@@ -35,7 +35,7 @@ Valget af tal eller figur huskes pr. profil og talstørrelsen pr. koncept og pro
 
 ## Oplæsning
 
-Teksterne læses op af færdige lydfiler i `content/speech`. De hentes i baggrunden og virker uden netværk. En lydfil er navngivet efter sin tekst, så en ændret tekst har ingen lyd, før der er lavet en ny.
+Teksterne læses op af færdige lydfiler i `content/speech`. De hentes i baggrunden og virker uden netværk. En voksen kan slå lyden til et fag fra. En lydfil er navngivet efter sin tekst, så en ændret tekst har ingen lyd, før der er lavet en ny.
 
 ```bash
 dotnet run tools/speech.cs               # viser de tekster i modulerne, der mangler lyd
