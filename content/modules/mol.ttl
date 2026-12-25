@@ -1,12 +1,13 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Kontrol af facit: 1 mol er 602.214.076.000.000.000.000.000 enheder (https://lex.dk/mol_-_enhed_for_stofm%C3%A6ngde). Det er her rundet af til 602 og 21 nuller.
+# Kontrol af facit: 1 mol er 602.214.076.000.000.000.000.000 enheder. Det er her rundet af til 602 og 21 nuller.
 # Masser af 1 mol: brint 1,008 gram, kulstof 12,011 gram og ilt 15,999 gram. De er rundet af til 1, 12 og 16.
 # Vand er 1 + 1 + 16 = 18 gram, og kuldioxid er 16 + 12 + 16 = 44 gram. Regnet efter i et script.
 # Farverne er de samme som i Atomer: brint er orange, ilt blågrøn. Formlen for vand står i Atomer.
 #
 # Laget af terninger er regnet efter: 6,02 gange 10 i 23. kubikcentimeter på Jordens 510 millioner kvadratkilometer giver 1,2 kilometer.
-# Avogadros konstant blev fastlagt præcist i 2019 (https://lex.dk/Avogadros_konstant). Jern: 55,8 gram pr. mol, her rundet af til 56.
+# Avogadros konstant blev fastlagt præcist i 2019. Jern: 55,8 gram pr. mol, her rundet af til 56.
 
 f:modul-mol a f:Module ;
   f:teaches f:mol ;
@@ -15,7 +16,10 @@ f:modul-mol a f:Module ;
     [ f:figure "mol-dozen" ;
       f:text "12 af noget kalder man et dusin. Det er lige meget, om det er æg eller søm. Et dusin er bare et antal."@da ]
     [ f:figure "mol-number" ;
-      f:text "Atomer er så små, at man skal bruge et meget større antal. Det hedder et mol. Det er tallet {a:602} med 21 nuller bagefter."@da ]
+      f:text "Atomer er så små, at man skal bruge et meget større antal. Det hedder et mol. Det er tallet {a:602} med 21 nuller bagefter."@da ;
+      f:sources (
+        [ f:claim "Et mol er 6,02214076 gange 10 i treogtyvende. Det er 602 med 21 nuller, når man runder af."@da ; f:title "Avogadros konstant" ; f:url <https://lex.dk/Avogadros_konstant> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mol-earth" ;
       f:text "Så stort er det. Tag 1 mol {a:sukkerterninger} på 1 centimeter. Læg dem ud over hele {b:Jorden}, også havene. Så bliver laget over 1 kilometer højt. Men 1 mol atomer kan ligge i din hånd."@da ]
     [ f:figure "mol-weigh" ;
@@ -23,11 +27,19 @@ f:modul-mol a f:Module ;
     [ f:figure "mol-carbon" ;
       f:text "Sådan gør man også med atomer. 1 mol {a:brint} vejer cirka 1 gram, 1 mol kulstof 12 gram og 1 mol {b:ilt} 16 gram. Antallet er det samme, men atomerne er ikke lige tunge."@da ]
     [ f:figure "mol-why-12" ;
-      f:text "Hvorfor passer tallene så pænt? Et kulstofatom har 12 tunge dele i midten, og et brintatom har kun 1. Så vejer kulstof 12 gange så meget. Man valgte tallet for et mol sådan, at 1 mol kulstof vejer 12 gram."@da ]
+      f:text "Hvorfor passer tallene så pænt? Et kulstofatom har 12 tunge dele i midten, og et brintatom har kun 1. Så vejer kulstof 12 gange så meget. Man valgte tallet for et mol sådan, at 1 mol kulstof vejer 12 gram."@da ;
+      f:sources (
+        [ f:claim "Et mol blev valgt, så 12 gram kulstof-12 er 1 mol."@da ; f:title "Mol (enhed for stofmængde)" ; f:url <https://lex.dk/mol_-_enhed_for_stofmængde> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mol-glass" ;
       f:text "{b:En lille mundfuld vand} vejer 18 gram. Det er 1 mol vandpartikler. Så mange er der i én mundfuld."@da ]
     [ f:figure "mol-number" ;
-      f:text "Tallet hedder også Avogadros tal efter italieneren Amedeo Avogadro. Han kendte det ikke selv. Det blev først målt længe efter hans død. Siden 2019 er tallet bestemt helt præcist, så det aldrig ændrer sig."@da ]
+      f:text "Tallet hedder også Avogadros tal efter italieneren Amedeo Avogadro. Han kendte det ikke selv. Det blev først målt længe efter hans død. Siden 2019 er tallet bestemt helt præcist, så det aldrig ændrer sig."@da ;
+      f:sources (
+        [ f:claim "Tallet blev først bestemt i 1865."@da ; f:title "Avogadros konstant" ; f:url <https://lex.dk/Avogadros_konstant> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Amedeo Avogadro døde i 1856."@da ; f:title "Amedeo Avogadro" ; f:url <https://lex.dk/Amedeo_Avogadro> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Siden 2019 er tallet i et mol bestemt helt præcist."@da ; f:title "SI base unit: mole" ; f:url <https://www.bipm.org/en/si-base-units/mole> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:mol-dusin
