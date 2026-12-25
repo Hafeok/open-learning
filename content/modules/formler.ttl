@@ -1,0 +1,141 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: hver formel er skrevet som en funktion i et særskilt script og regnet ud. Går opgaven baglæns, er alle hele tal fra 0 til 1000 prøvet, og præcis ét passer.
+# Fårekyllinger, 8 sekunder plus 5: https://en.wikipedia.org/wiki/Dolbear%27s_law. Det passer cirka mellem 5 og 30 grader og bedst for bestemte arter.
+# Naismiths regel fra 1892, 1 time for 5 kilometer og 1 time for 600 meter op: https://en.wikipedia.org/wiki/Naismith%27s_rule
+# Lydens fart er cirka 340 meter i sekundet, altså cirka 1 kilometer på 3 sekunder: https://en.wikipedia.org/wiki/Speed_of_sound
+# Kilderne er fundet med en søgning. Siderne kunne ikke åbnes herfra.
+
+f:modul-formler a f:Module ;
+  f:teaches f:formler ;
+  f:question "Kan én linje give svaret, uanset hvilke tal man kommer med?"@da ;
+  f:steps (
+    [ f:figure "form-scooter" ;
+      f:text "Et løbehjul koster {b:10 kroner} at låse op og {a:3 kroner} for hvert minut. Hvad koster turen? Du kan regne det ud, hver gang nogen spørger. Eller du kan svare alle på én gang."@da ]
+    [ f:figure "form-price" ;
+      f:text "p er prisen, og m er minutterne. {b:10} plus {a:3m} er prisen. En regel, der viser, hvordan én størrelse følger af andre, hedder en formel. Tænk på den som en opskrift for tal."@da ]
+    [ f:figure "form-insert" ;
+      f:text "Turen varer {a:7 minutter}. Sæt 7 ind på m's plads. Så står der 10 plus 3 gange 7. Det er 10 plus 21, altså 31 kroner."@da ]
+    [ f:figure "form-slip" ;
+      f:text "To fejl er lette at lave. 3m er 3 gange m, så med 7 er det 21 og ikke 37. Og gange kommer før plus. Lægger du 10 og 3 sammen først, betaler du 13 kroner for hvert minut."@da ]
+    [ f:figure "form-units" ;
+      f:text "Hvad koster {b:1 time}? Ikke 13 kroner. Formlen regner med minutter, så m er {a:60}. Prisen er 190 kroner. En formel er kun rigtig sammen med sine enheder."@da ]
+    [ f:figure "form-grow" ;
+      f:text "Man kan læse en formel uden at regne. Når m bliver 1 større, bliver p {a:3 større}. 10 er prisen, når m er 0. Så ved du, hvad hvert tal i formlen gør."@da ]
+    [ f:figure "form-around" ;
+      f:text "Hvor kommer formler fra? Nogen har set, hvordan tingen er bygget. Gå rundt om rektanglet: {a:l} og {b:b}, {a:l} og {b:b}. Omkredsen er {a:2l} plus {b:2b}. Kan du bygge formlen selv, behøver du ikke huske den."@da ]
+    [ f:figure "form-check" ;
+      f:text "Hvordan ved man, om en formel er rigtig? Prøv den på noget, du har talt. Til 3 firkanter af tændstikker på række skal du bruge 10. {a:3n plus 1} passer. {b:4n} passer for 1 firkant, men ikke for 2. Så er den forkert."@da ]
+    [ f:figure "form-back" ;
+      f:text "Du betalte 40 kroner. Hvor længe kørte du? Gå baglæns. Træk 10 fra, og del med 3. Det er {a:10} minutter. Sæt det ind i formlen, og se, om prisen bliver 40."@da ]
+    [ f:figure "form-limit" ;
+      f:text "En formel kan regne rigtigt og alligevel tage fejl. Et barn vokser cirka 6 centimeter om året. Højden er cirka 80 plus 6 gange alderen. Den passer nogenlunde for et barn på 5. Men som {b:50-årig} ville du være 380 centimeter høj."@da ]
+    [ f:figure "form-cricket" ;
+      f:text "Nogle formler er fundet ved at måle. Tæl, hvor mange gange en fårekylling synger på 8 sekunder. Læg {a:5} til. Så har du cirka temperaturen i grader. Fårekyllinger synger hurtigere, når det er varmt. Koldere end 5 grader virker det ikke."@da ]
+    [ f:figure "form-einstein" ;
+      f:text "Den mest berømte formel er Einsteins. Energien er {a:massen} ganget med {b:lysets fart} to gange. Lysets fart er et kæmpestort tal. Så ligger der enormt meget energi i selv meget lidt stof. Alt det står på én kort linje."@da ]
+    [ f:figure "form-price" ;
+      f:text "Regneark og spil er fyldt med formler. Computeren sætter nye tal ind mange gange i sekundet. Men den ved ikke, om formlen er den rigtige. Det skal et menneske finde ud af."@da ]
+  ) ;
+  f:tasks (
+    f:formler-tolv-minutter
+    f:formler-omkreds
+    f:formler-to-timer
+    f:formler-tordenvejr
+    f:formler-baglaens
+    f:formler-faarekylling
+    f:formler-vandretur
+    f:formler-formel-ud-fra-tabel
+    f:formler-hvornaar-galt
+    f:formler-to-udlejere
+    f:formler-haandtryk
+    f:formler-hvem-vokser
+    f:formler-byg-formlen
+    f:formler-fejlen
+  ) .
+
+f:formler-tolv-minutter a f:NumberTask ; f:exercises f:formler ;
+  f:figure "form-price" ;
+  f:prompt "Løbehjulet koster 10 plus 3m kroner, når du kører i m minutter. Hvad koster 12 minutter?"@da ;
+  f:answer 46 ;
+  f:hint "Gang først. Læg så de 10 til."@da ;
+  f:because "3 gange 12 er 36, og 10 til er 46."@da .
+
+f:formler-omkreds a f:NumberTask ; f:exercises f:formler ;
+  f:prompt "Omkredsen af et rektangel er 2l plus 2b. Hvad er den, når l er 8 og b er 5?"@da ;
+  f:answer 26 ;
+  f:hint "Hvad er 2 gange 8? Og 2 gange 5?"@da ;
+  f:because "16 plus 10 er 26."@da .
+
+f:formler-to-timer a f:NumberTask ; f:exercises f:formler ;
+  f:prompt "Løbehjulet koster 10 plus 3m kroner, og m er minutter. Hvad koster 2 timer?"@da ;
+  f:answer 370 ;
+  f:hint "Hvad skal m være, når turen varer 2 timer?"@da ;
+  f:because "2 timer er 120 minutter. 3 gange 120 er 360, og 10 til er 370."@da .
+
+f:formler-tordenvejr a f:NumberTask ; f:exercises f:formler ;
+  f:prompt "Du ser et lyn og tæller sekunder, til det brager. Så er der cirka s delt med 3 kilometer til lynet. Du tæller til 12. Hvor mange kilometer er der cirka?"@da ;
+  f:answer 4 ;
+  f:hint "Sæt 12 ind for s."@da ;
+  f:because "12 delt med 3 er 4. Lyden bruger cirka 3 sekunder på 1 kilometer."@da .
+
+f:formler-baglaens a f:NumberTask ; f:exercises f:formler ;
+  f:prompt "Løbehjulet koster 10 plus 3m kroner. Du betalte 55 kroner. Hvor mange minutter kørte du?"@da ;
+  f:answer 15 ;
+  f:hint "Hvad kostede det at låse op? Tag det væk først."@da ;
+  f:because "55 minus 10 er 45, og 45 delt med 3 er 15. Prøv efter: 10 plus 45 er 55."@da .
+
+f:formler-faarekylling a f:NumberTask ; f:exercises f:formler ;
+  f:prompt "En fårekylling synger 14 gange på 8 sekunder. Temperaturen er cirka antallet plus 5. Senere er der 9 grader. Hvor mange gange synger den så cirka på 8 sekunder?"@da ;
+  f:answer 4 ;
+  f:hint "Hvilken vej skal du bruge formlen nu? Er der et tal i opgaven, du ikke skal bruge?"@da ;
+  f:because "9 minus 5 er 4. Tallet 14 skulle du ikke bruge."@da .
+
+f:formler-vandretur a f:NumberTask ; f:exercises f:formler ;
+  f:prompt "En gammel regel for bjerge siger: tiden i timer er k delt med 5 plus h delt med 600. k er kilometer, og h er meter opad. Hvor mange timer tager 15 kilometer med 1200 meter op?"@da ;
+  f:answer 5 ;
+  f:hint "Regn de to dele hver for sig."@da ;
+  f:because "15 delt med 5 er 3. 1200 delt med 600 er 2. Det er 5 timer uden pauser."@da .
+
+f:formler-formel-ud-fra-tabel a f:NumberTask ; f:exercises f:formler ;
+  f:figure "form-task-table" ;
+  f:prompt "Find reglen i tabellen. Hvad er tallet, når n er 10?"@da ;
+  f:answer 25 ;
+  f:hint "Tallet vokser med 2, hver gang n vokser med 1. Hvad skulle der så stå ved n lig med 0?"@da ;
+  f:because "Formlen er 2n plus 5. 2 gange 10 er 20, og 5 til er 25."@da .
+
+f:formler-hvornaar-galt a f:NumberTask ; f:exercises f:formler ;
+  f:prompt "En formel siger, at et barns højde er 80 plus 6 gange alderen i centimeter. Ved hvilken alder siger den 200 centimeter?"@da ;
+  f:answer 20 ;
+  f:hint "Hvor meget skal der lægges til 80?"@da ;
+  f:because "200 minus 80 er 120, og 120 delt med 6 er 20. Men de fleste holder op med at vokse før."@da .
+
+f:formler-to-udlejere a f:NumberTask ; f:exercises f:formler ;
+  f:prompt "Et løbehjul koster 10 plus 3m kroner. Et andet koster 25 plus 2m. Efter hvor mange minutter koster de lige meget?"@da ;
+  f:answer 15 ;
+  f:hint "Det ene er 15 kroner dyrere at låse op. Hvor meget henter det for hvert minut?"@da ;
+  f:because "Ved 15 minutter koster begge 55 kroner. Kører du længere, er det andet billigst."@da .
+
+f:formler-haandtryk a f:NumberTask ; f:exercises f:formler ;
+  f:prompt "n mennesker giver alle hinanden hånden én gang. Antallet af håndtryk er n gange det tal, der er 1 mindre, delt med 2. Hvor mange håndtryk er det for 8 mennesker?"@da ;
+  f:answer 28 ;
+  f:hint "Hvilket tal er 1 mindre end 8? Gang de to, og del med 2."@da ;
+  f:because "8 gange 7 er 56, og 56 delt med 2 er 28. Man deler med 2, for ellers tæller man hvert håndtryk to gange."@da .
+
+f:formler-hvem-vokser a f:OrderTask ; f:exercises f:formler ;
+  f:prompt "Sæt n lig med 10 i hver formel. Læg den mindste først."@da ;
+  f:order ( "50 minus 4n"@da "n plus 13"@da "2n plus 5"@da "3n"@da "n gange n"@da ) ;
+  f:hint "Gang, før du lægger til eller trækker fra."@da ;
+  f:because "De giver 10, 23, 25, 30 og 100."@da .
+
+f:formler-byg-formlen a f:NumberTask ; f:exercises f:formler ;
+  f:prompt "Et bord har 4 stole. Man sætter bordene sammen på en lang række. Ved hvert bord er der 2 stole på langs, og der er 1 stol i hver ende af rækken. Hvor mange stole er der ved 30 borde?"@da ;
+  f:answer 62 ;
+  f:hint "Tegn 1, 2 og 3 borde. Hvor mange stole kommer der til hver gang?"@da ;
+  f:because "Formlen er 2n plus 2. 2 gange 30 er 60, og 2 til er 62. For 1 bord giver den 4, og det passer."@da .
+
+f:formler-fejlen a f:NumberTask ; f:exercises f:formler ;
+  f:prompt "Et barn regner 5 plus 2n med n lig med 8 og får 56. Hvor meget for stort er svaret?"@da ;
+  f:answer 35 ;
+  f:hint "Regn det rigtigt først. Hvad gjorde barnet mon?"@da ;
+  f:because "5 plus 16 er 21. Barnet lagde 5 og 2 sammen først. 56 minus 21 er 35."@da .

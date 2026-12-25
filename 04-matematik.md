@@ -1,8 +1,8 @@
 # Matematik til og med 9. klasse
 
-177 koncepter og 327 afhængigheder. Kilden er `matematik.ttl`. Denne fil er et kort over den.
+178 koncepter og 331 afhængigheder. Kilden er `matematik.ttl`. Denne fil er et kort over den.
 
-Tal og figurer herunder dækker de 122 koncepter fra skolens mål. De 55 koncepter uden for dem står i [Ud over skolens mål](#ud-over-skolens-mål).
+Tal og figurer herunder dækker de 122 koncepter fra skolens mål. De 56 koncepter uden for dem står i [Ud over skolens mål](#ud-over-skolens-mål).
 
 ## Helheden
 
@@ -254,6 +254,8 @@ flowchart BT
   n_regneraekkefoelge(["Regnearternes rækkefølge"]):::ext
   n_rente(["Rente"]):::ext
   n_sammenligne_tal(["Større og mindre"]):::ext
+  n_taelle(["Tælle"]):::ext
+  n_taelle --> n_moenstre
   n_moenstre --> n_talfoelger
   n_plus --> n_talfoelger
   n_plus --> n_lighedstegn
@@ -298,7 +300,7 @@ flowchart BT
 
 | Trin | Koncept | Jeg kan … | Kræver | Kl. |
 |---|---|---|---|---|
-| 0 | Mønstre | fortsætte et mønster og sige reglen | - | 3 |
+| 0 | Mønstre | fortsætte et mønster og sige reglen | Tælle | 3 |
 | 1 | Talfølger | finde reglen i 3, 6, 9, 12 | Mønstre, Plus | 3 |
 | 1 | Lighedstegnet | se = som balance, ikke som "nu kommer svaret" | Plus, Større og mindre | 3 |
 | 1 | Bytte om og samle | bruge, at 3 · 5 = 5 · 3 | Gange | 3 |
@@ -712,6 +714,11 @@ flowchart BT
   sd[Sortere og tælle data] --> tt([To terninger])
   pl[Plus] --> tt
   ga[Gange] --> tt
+  ud[Udtryk med variable] --> tr([Hvorfor virker tricket?])
+  ne[Regne med negative tal] --> tr
+  fm[Formler] --> te([To termometre])
+  ne --> te
+  mt[Måle temperatur] --> te
 ```
 
 | Kobling | Nemmere bliver | Eksempel |
@@ -725,6 +732,8 @@ flowchart BT
 | Fra milligram til megaton | at skifte enhed uden at gange sig igennem | 1 ton = 10⁹ milligram |
 | Tæl alt sandet | at tælle det, ingen kan tælle | 1 km³ = 10¹⁸ sandkorn på 1 mm |
 | Spejl på tallinjen | minus, midten af to tal og lange plusstykker | 1 + 2 + … + 1000 = 500.500 |
+| Hvorfor virker tricket? | at vide, at noget passer for alle tal, uden at prøve dem | Tænk på et tal … nu har du 1 |
+| To termometre | at regne om med det samme i stedet for trin for trin | −40 celsius = −40 fahrenheit |
 | To terninger | at se, hvad der sker oftest, før man kaster | 7 på 6 af 36 måder |
 
 Alle koncepter i matematik, som har et modul, indgår nu i mindst én kobling. Testen `Maths_with_a_module_is_put_together_with_the_rest` fejler, når et nyt modul ikke gør.
@@ -742,7 +751,7 @@ Nyt spor: *Logik og strategi*. Nyt trin øverst: *Beviser og uendelighed*. Mange
 | 1 · Regnearter | Magiske kvadrater | Talfølger |
 | 1 · Regnearter | Trekanttal og kvadrattal | Talfølger, Gange |
 | 1 · Regnearter | Kaninernes tal | Talfølger |
-| 1 · Regnearter | Broerne i Königsberg | Tælle, Mønstre |
+| 1 · Regnearter | Broerne i Königsberg | Mønstre |
 | 1 · Regnearter | Fire farver er nok | Broerne i Königsberg |
 | 1 · Regnearter | Mønstre, der dækker gulvet | Polygoner, Flytninger |
 | 1 · Regnearter | Foldning | Spejling og symmetri, Vinkler |
@@ -761,7 +770,7 @@ Nyt spor: *Logik og strategi*. Nyt trin øverst: *Beviser og uendelighed*. Mange
 | 2 · Talområder og forhold | Den korteste vej | Broerne i Königsberg, Plus |
 | 2 · Talområder og forhold | Der må være to ens | Dele med rest |
 | 2 · Talområder og forhold | Pascals trekant | Tælle kombinationer, Talfølger |
-| 3 · Algebra og formler | Hvorfor virker tricket? | Gange ind i parenteser |
+| 3 · Algebra og formler | Hvorfor virker tricket? | Udtryk med variable, Regne med negative tal |
 | 3 · Algebra og formler | Læg 1 til 100 sammen | Formler, Trekanttal og kvadrattal |
 | 4 · Sammenhænge | Det gyldne snit | Kaninernes tal, Forhold |
 | 4 · Sammenhænge | Fraktaler | Polygoner, Potenser |
