@@ -1,23 +1,24 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit:
 # - Sorteringsopgaverne om jern, ilt, kviksølv, kvælstof og vand er regnet ud af tabellen herunder i et særskilt
 #   script: koldere end smeltepunktet er fast, mellem de to er flydende, varmere end kogepunktet er gas.
 #
-#   Stof      Smelter   Koger   Kilde
-#   jern        1538     2861   https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page) og Boiling_points_...
-#   kviksølv     -39      357   https://lex.dk/kviksølv (-38,87 og 356,58)
-#   vand           0      100   https://lex.dk/vand
-#   ilt         -219     -183   https://lex.dk/luftdestillation (kogepunkt), PDG 2023 (smeltepunkt -218,79)
-#   kvælstof    -210     -196   https://lex.dk/luftdestillation (kogepunkt), PDG 2023 (smeltepunkt -210,00)
+#   Stof      Smelter   Koger
+#   jern        1538     2861 (Lex har 1535 og 2750)
+#   kviksølv     -39      357 (-38,87 og 356,58)
+#   vand           0      100
+#   ilt         -219     -183 (smeltepunkt -218,79, PDG 2023)
+#   kvælstof    -210     -196 (smeltepunkt -210,00, PDG 2023)
 #
 #   Tallene er afrundet til hele grader og gælder ved almindeligt lufttryk.
-# - Is fylder cirka 9 procent mere end vandet: massefylden er 0,917 mod 1,000
-#   (https://videnskab.dk/naturvidenskab/hvorfor-fryser-soeen-foerst-paa-overfladen/). 10 liter bliver til 10,9.
+# - Is fylder cirka 9 procent mere end vandet: massefylden er 0,917 mod 1,000.
+#   10 liter bliver til 10,9.
 # - Kurven er tegnet ud fra tallene i opgaven.
 #
-# Vands kogepunkt på Mount Everest er 68 til 70 grader (https://www.livescience.com/chemistry/whats-the-highest-temperature-water-can-freeze-and-the-lowest-it-can-boil-on-earth). En trykkoger når cirka 120 (https://en.wikipedia.org/wiki/Pressure_cooker).
-# Fordampning koster 2257 kilojoule for 1 kilo vand, og opvarmning fra 0 til 100 koster 419. Det er 5,4 gange så meget (https://en.wikipedia.org/wiki/Enthalpy_of_vaporization).
+# Vands kogepunkt på Mount Everest er 68 til 70 grader. En trykkoger når cirka 120.
+# Fordampning koster 2257 kilojoule for 1 kilo vand, og opvarmning fra 0 til 100 koster 419. Det er 5,4 gange så meget.
 # Hver partikel i is har fire naboer. Tegningen viser gitteret fladt.
 
 f:modul-faseovergange a f:Module ;
@@ -31,31 +32,55 @@ f:modul-faseovergange a f:Module ;
     [ f:figure "boil-bubble" ;
       f:text "For at koge skal {a:dampboblen} kunne holde sig åben. {b:Luften} over vandet trykker den sammen. Først ved 100 grader er dampen stærk nok til at skubbe igen. Derfor koger det ikke før."@da ]
     [ f:figure "boil-heights" ;
-      f:text "Så 100 grader gælder ikke alle steder. På toppen af Mount Everest er der mindre luft til at trykke. Dér koger vand ved cirka {a:70 grader}. I en trykkoger er trykket højt, og vandet når cirka {a:120}. Så bliver maden hurtigt færdig."@da ]
+      f:text "Så 100 grader gælder ikke alle steder. På toppen af Mount Everest er der mindre luft til at trykke. Dér koger vand ved cirka {a:70 grader}. I en trykkoger er trykket højt, og vandet når cirka {a:120}. Så bliver maden hurtigt færdig."@da ;
+      f:sources (
+        [ f:claim "Vand koger ved en lavere temperatur, når trykket er lavere, for eksempel i bjergene."@da ; f:title "Kogepunkt" ; f:url <https://lex.dk/kogepunkt> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I en trykkoger når vandet cirka 120 grader."@da ; f:title "Kød (fødevare)" ; f:url <https://lex.dk/kød_-_fødevare> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "På toppen af Mount Everest koger vand ved cirka 70 grader."@da ; f:title "Boiling point" ; f:url <https://en.wikipedia.org/wiki/Boiling_point> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "heating-curve" ;
       f:text "Mens isen smelter, bliver den ved 0 grader. Mens vandet koger, bliver det ved 100. Al varmen bliver brugt til at {a:løsne partiklerne}, og derfor stiger temperaturen ikke."@da ]
     [ f:figure "heating-curve" ;
-      f:text "Det koster meget varme at rive partiklerne løs. At få kogende vand til at dampe helt væk koster over 5 gange så meget som at varme det fra 0 til 100 grader. Derfor kan en gryde koge længe, før den er tom."@da ]
+      f:text "Det koster meget varme at rive partiklerne løs. At få kogende vand til at dampe helt væk koster over 5 gange så meget som at varme det fra 0 til 100 grader. Derfor kan en gryde koge længe, før den er tom."@da ;
+      f:sources (
+        [ f:claim "Det koster 2257 kilojoule at lave 1 kilogram kogende vand om til damp."@da ; f:title "Fordampningsvarme" ; f:url <https://lex.dk/fordampningsvarme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "both-ways" ;
       f:text "{b:Kulde} går den modsatte vej, ved de samme temperaturer. Damp fortætter ved 100 grader. Vand fryser ved 0. Når andre stoffer bliver faste, siger man, at de størkner."@da ]
     [ f:figure "mercury-ranges" ;
-      f:text "Hvert stof har sit eget smeltepunkt og kogepunkt. Kviksølv er et metal. Det smelter ved {b:minus 39 grader} og koger ved {a:357 grader}. Derfor er det flydende i en stue."@da ]
+      f:text "Hvert stof har sit eget smeltepunkt og kogepunkt. Kviksølv er et metal. Det smelter ved {b:minus 39 grader} og koger ved {a:357 grader}. Derfor er det flydende i en stue."@da ;
+      f:sources (
+        [ f:claim "Kviksølv smelter ved minus 38,87 grader og koger ved 356,58 grader."@da ; f:title "Kviksølv" ; f:url <https://lex.dk/kviksølv> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "iron-ranges" ;
-      f:text "Jern smelter ved {b:1538 grader}. Og ja, jern kan koge. Det sker først ved cirka {a:2860 grader}."@da ]
+      f:text "Jern smelter ved {b:1538 grader}. Og ja, jern kan koge. Det sker først ved cirka {a:2860 grader}."@da ;
+      f:sources (
+        [ f:claim "Jern smelter ved 1538 grader og koger ved 2861 grader."@da ; f:title "Iron" ; f:url <https://en.wikipedia.org/wiki/Iron> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "air-freezes" ;
-      f:text "Luft kan også blive flydende. Den er mest kvælstof. Køl kvælstof ned til {b:minus 196 grader}, så løber det som vand."@da ]
+      f:text "Luft kan også blive flydende. Den er mest kvælstof. Køl kvælstof ned til {b:minus 196 grader}, så løber det som vand."@da ;
+      f:sources (
+        [ f:claim "Ilt koger ved minus 183 grader og kvælstof ved minus 196."@da ; f:title "Luftdestillation" ; f:url <https://lex.dk/luftdestillation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "puddle-evaporates" ;
       f:text "En pyt tørrer ud uden at koge. De hurtigste partikler slipper væk fra overfladen, lidt efter lidt. Det hedder at fordampe."@da ]
     [ f:figure "puddle-evaporates" ;
       f:text "Når {b:de hurtigste partikler} går, er de langsomme tilbage. Derfor bliver resten af vandet lidt koldere. Det er sådan, sved køler dig."@da ]
     [ f:figure "ice-bigger" ;
-      f:text "Vand er mærkeligt. De fleste stoffer fylder mindre, når de bliver faste, men is fylder mere end vand. 10 liter vand bliver til næsten 11 liter is. Derfor kan en fyldt flaske revne i fryseren."@da ]
+      f:text "Vand er mærkeligt. De fleste stoffer fylder mindre, når de bliver faste, men is fylder mere end vand. 10 liter vand bliver til næsten 11 liter is. Derfor kan en fyldt flaske revne i fryseren."@da ;
+      f:sources (
+        [ f:claim "En kubikmeter is vejer kun 920 kilogram, og en kubikmeter vand vejer 1000. Derfor fylder isen mest."@da ; f:title "Is" ; f:url <https://lex.dk/is_-_vand_i_fast_form> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Is er lettere end vand, og derfor flyder den."@da ; f:title "Is" ; f:url <https://lex.dk/is_-_vand_i_fast_form> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "ice-lattice" ;
       f:text "Hvorfor fylder is mere? Når vand fryser, sætter {a:partiklerne} sig i sekskanter med huller i midten. I vandet ligger de tættere. Derfor er is let nok til at flyde, og derfor har snefnug seks arme."@da ]
     [ f:figure "salt-road" ;
       f:text "{a:Salt} gør det sværere for vandet at fryse. Saltets dele er i vejen, når vandets partikler vil sætte sig på plads. Så smelter isen på vejen, også når det er lidt under nul. Bliver det for koldt, virker det ikke mere."@da ]
     [ f:figure "chocolate-soft" ;
-      f:text "Et rent stof har ét bestemt smeltepunkt. Smør og chokolade er blandinger af mange stoffer, der smelter ved hver sin temperatur. Derfor bliver smør {a:blødt lidt efter lidt} og ikke på én gang."@da ]
+      f:text "Et rent stof har ét bestemt smeltepunkt. Smør og chokolade er blandinger af mange stoffer, der smelter ved hver sin temperatur. Derfor bliver smør {a:blødt lidt efter lidt} og ikke på én gang."@da ;
+      f:sources (
+        [ f:claim "Et rent stof med krystaller smelter ved én bestemt temperatur, smeltepunktet."@da ; f:title "Smeltning" ; f:url <https://lex.dk/smeltning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:faseovergange-stue

@@ -33,9 +33,9 @@ Et trin i en forklaring kan have `cells` og `side` i stedet for en `figure`. Så
 
 Valget af tal eller figur huskes pr. profil og talstørrelsen pr. koncept og profil (beslutning 28 og 47).
 
-## Dansk oplæsning
+## Oplæsning
 
-Teksterne læses op af færdige lydfiler i `content/speech`. De hentes i baggrunden og virker uden netværk. En lydfil er navngivet efter sin tekst, så en ændret tekst har ingen lyd, før der er lavet en ny.
+Teksterne læses op af færdige lydfiler i `content/speech`. De hentes i baggrunden og virker uden netværk. En voksen kan slå lyden til et fag fra. En lydfil er navngivet efter sin tekst, så en ændret tekst har ingen lyd, før der er lavet en ny.
 
 ```bash
 dotnet run tools/speech.cs               # viser de tekster i modulerne, der mangler lyd
@@ -43,7 +43,16 @@ dotnet run tools/speech.cs -- --animals  # også dyr og grene i stamtræet
 dotnet run tools/speech.cs -- --elements # også stofferne i det periodiske system
 ```
 
-Stemmen er Nic fra den danske model [Røst v3](https://huggingface.co/CoRal-project/roest-v3-chatterbox-500m) (OpenRAIL). Modellen kører på maskinen selv og får kun teksten:
+Stemmen er Nic fra den danske model [Røst v3](https://huggingface.co/CoRal-project/roest-v3-chatterbox-500m) (OpenRAIL). Engelsk, tysk og fransk har hver sin stemme, og ordene mærkes i teksten (regel T12 i [11-indholdsspecifikation.md](../11-indholdsspecifikation.md)):
+
+| Sprog | Stemme | Model |
+|---|---|---|
+| Dansk | Nic | Røst v3 |
+| Engelsk, britisk | Emma | [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0) |
+| Tysk | Thorsten | [Piper](https://huggingface.co/rhasspy/piper-voices) (stemmen er CC0) |
+| Fransk | Siwis | [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0) |
+
+`tools/speech.py` skifter selv mellem dem. Modellerne kører på maskinen selv og får kun teksten:
 
 ```bash
 uv run tools/speech.py                   # laver lyd til de tekster, der mangler
@@ -52,7 +61,7 @@ uv run tools/speech.py --animals         # også stamtræet
 
 Hver sætning indtales op til fem gange, og en talegenkendelse vælger den, der ligger tættest på teksten. Til sidst vises de sætninger, der bør høres igennem af et menneske. Uden grafikkort bliver det til cirka fire sætninger i minuttet på fire kerner. Lyden er indhold og skal i sin egen PR.
 
-Mangler lyden til en tekst, bruger app'en en dansk stemme på enheden, aldrig en på nettet. En enkelt lyd skrives i skråstreger, fx `/s/`, og siges kun af en lydfil. Er der heller ingen dansk stemme, er højttaleren skjult ved den tekst. På Ubuntu:
+Mangler lyden til en tekst, bruger app'en en dansk stemme på enheden, aldrig en på nettet. En enkelt lyd, fx `/s/`, og tekst med fremmede ord siges kun af en lydfil. Er der heller ingen dansk stemme, er højttaleren skjult ved den tekst. På Ubuntu:
 
 ```bash
 sudo apt install speech-dispatcher speech-dispatcher-espeak-ng

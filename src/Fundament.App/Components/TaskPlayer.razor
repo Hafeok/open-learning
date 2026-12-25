@@ -45,7 +45,7 @@ else if (showMastery)
 else
 {
     string? figure = State.HasFigure(task.Figure) ? task.Figure : null;
-    <main class="@(task is GridTask or MirrorTask ? "is-grid" : task is EvidenceTask ? "is-passage" : figure is null ? "is-single" : "is-step")" @key="(task.Id, attempt)">
+    <main class="@(task is GridTask or MirrorTask or PointTask ? "is-grid" : task is EvidenceTask ? "is-passage" : figure is null ? "is-single" : "is-step")" @key="(task.Id, attempt)">
         @if (figure is not null)
         {
             <div class="app-figure"><Figure Name="@figure" /></div>
