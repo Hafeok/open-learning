@@ -1,0 +1,291 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Emnet kræver Gener og Celledeling. Sætningen på mut-sentence har kun ord på tre bogstaver, så den kan læses som kopien af et gen.
+#
+# Kontrol af facit:
+# - facit.py fjerner et bogstav og tre bogstaver fra sætningen og sammenligner ord for ord. Det oversætter GAG, GTG, GAA og GTT med den rigtige kodetabel, finder ord med ét bogstav til forskel og regner 6*1, 60*10, 30/3 og 20 minus 1.
+# - Antallet af nye bogstaver hos et barn er cirka 60. Tallet svinger med forældrenes alder.
+# - Belæg: hver linje i teksterne er prøvet som svar.
+#
+# Kilderne står ved det trin eller den opgave, de er belæg for. Engelsk Wikipedia er læst i Wikimedias kopi fra november 2023.
+
+f:modul-mutation a f:Module ;
+  f:teaches f:mutation ;
+  f:question "Er du en mutant?"@da ;
+  f:steps (
+    [ f:figure "mut-new" ;
+      f:text "Hvis man læser hele dit dna og sammenligner med dine forældres, finder man noget mærkeligt. Cirka 60 steder står der {a:et bogstav}, som ingen af dem har. De er nye."@da ;
+      f:sources (
+        [ f:claim "Et menneske får cirka 64 nye mutationer per generation."@da ; f:title "Mutation rate, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Mutation_rate> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-new" ;
+      f:text "En ændring i dna hedder en mutation. Den kan være god, dårlig eller helt ligegyldig. Så ja, du er en mutant. Det er alle."@da ]
+    [ f:figure "mut-copy-error" ;
+      f:text "Hvor kommer de fra? Når en celle deler sig, skal 6 milliarder bogstaver skrives af. Maskinen er utroligt god. Den læser også korrektur og sletter {a:forkerte bogstaver}. Alligevel slipper cirka én fejl igennem for hver milliard."@da ;
+      f:sources (
+        [ f:claim "Med korrekturlæsning er der cirka én fejl for hver milliard."@da ; f:title "DNA polymerase, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/DNA_polymerase> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-copy-error" ;
+      f:text "Hvorfor laver maskinen overhovedet fejl? Et bogstav kan ændre form et kort øjeblik, når et lille atom i det flytter plads. Så passer det til et forkert bogstav. Når det skifter tilbage, sidder det forkerte der allerede."@da ;
+      f:sources (
+        [ f:claim "En base kan flytte et brintatom og danne et forkert par under kopieringen."@da ; f:title "Mutation, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Mutation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-copy-error" ;
+      f:text "Hvor lidt er det? Tænk dig, at du skrev 1000 tykke bøger af i hånden og kun lavede én fejl. Men du er blevet til af mange delinger efter hinanden. Fejlene fra dem alle bliver lagt sammen, og derfor er der til sidst nogle stykker."@da ]
+    [ f:figure "mut-copy-error" ;
+      f:text "Regner man efter, burde der faktisk være flere end 60 nye bogstaver i dig. Så i de celler, der bliver til æg og sæd, må der slippe færre fejl igennem. Hvordan de gør det, undersøger forskere stadig."@da ;
+      f:sources (
+        [ f:claim "Der er flere mutationer i kropsceller end i de celler, der bliver til kønsceller."@da ; f:title "Somatic mutation, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Somatic_mutation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-uv" ;
+      f:text "Dna kan også blive skadet, uden at nogen kopierer. {a:Lys fra solen} har stråler, man ikke kan se. De kan få to T, der sidder ved siden af hinanden, til at klistre sammen. Det sker op til 100 gange i sekundet i en hudcelle, der er i stærk sol."@da ;
+      f:sources (
+        [ f:claim "Op til 50-100 sådanne reaktioner i sekundet kan ske i en hudcelle i sollys."@da ; f:title "Pyrimidine dimer, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Pyrimidine_dimer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-repair" ;
+      f:text "Hvorfor bliver huden så ikke ødelagt? Fordi {a:skaden} bliver klippet ud igen. Reparatøren bruger den anden side af stigen som facit. Det er grunden til, at det er så smart med to sider. Er der mange skader på én gang, når cellen det ikke altid."@da ;
+      f:sources (
+        [ f:claim "Skaderne bliver for det meste rettet hurtigt."@da ; f:title "Pyrimidine dimer, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Pyrimidine_dimer> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Hver celle får over 10.000 dna-skader om dagen."@da ; f:title "DNA repair, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/DNA_repair> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-repair" ;
+      f:text "Hver af dine celler retter over 10.000 små skader om dagen. De fleste kommer slet ikke af sol. De kommer af vand, varme og ilt i cellen selv. At leve slider på opskriften, og reparationen holder aldrig fri."@da ;
+      f:sources (
+        [ f:claim "Dna skades mindst 10.000 gange om dagen i hver celle."@da ; f:title "DNA repair, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/DNA_repair> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-uv" ;
+      f:text "En skade er ikke en mutation endnu. Men når cellen skal kopiere, kan den ikke læse {a:det skadede sted}. Så kan den komme til at gætte forkert. Næste gang der kopieres, står der et nyt bogstav på begge sider. Så kan ingen se fejlen."@da ;
+      f:sources (
+        [ f:claim "En skade i dna kan give en fejl, når cellen kopierer forbi den."@da ; f:title "Mutation, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Mutation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-sentence" ;
+      f:text "Hvad gør en fejl ved opskriften? Her er en sætning med ord på tre bogstaver, ligesom i et gen. Bytter man {a:ét bogstav}, bliver MUS til HUS. Kun ét ord er ændret. Resten kan stadig læses."@da ]
+    [ f:figure "mut-sentence" ;
+      f:text "Men mangler der et bogstav, går det helt galt. Der er ingen mellemrum i dna. Ribosomet tæller bare til tre. Så rykker alle bogstaver en plads, og {a:hvert ord bagefter} er forkert. Derfor er det som regel meget værre at miste ét bogstav end at bytte et."@da ;
+      f:sources (
+        [ f:claim "Mangler et antal bogstaver, der ikke går op i tre, forskydes læsningen."@da ; f:title "Frameshift mutation, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Frameshift_mutation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-three" ;
+      f:text "Hvad hvis der mangler tre? Så er {a:et par ord} ødelagt, men bagefter passer det igen. Så kan proteinet nogle gange stadig virke, bare med en perle mindre. Tre er altså tit bedre end én. Det er mærkeligt, men det følger af, at der læses tre ad gangen."@da ;
+      f:sources (
+        [ f:claim "Kun når antallet ikke går op i tre, forskydes læsningen."@da ; f:title "Frameshift mutation, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Frameshift_mutation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-silent" ;
+      f:text "Nogle fejl mærkes slet ikke. GAG og GAA betyder begge {b:glu}. Så ribosomet sætter den samme perle på. Sådan en fejl hedder stille."@da ;
+      f:sources (
+        [ f:claim "Stille mutationer har ingen synlig virkning."@da ; f:title "Silent mutation, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Silent_mutation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-silent" ;
+      f:text "De fleste fejl rammer slet ikke en opskrift på protein. Den slags er kun 1 til 2 ud af 100 bogstaver. Sker fejlen i en gammel rest, er der ingen, der læser den."@da ]
+    [ f:figure "mut-sickle" ;
+      f:text "Andre gange er ét bogstav nok til meget. I et gen for blodets røde stof kan GAG blive til {a:GTG}. Så bliver {b:glu} til {a:val}. Val skyr vand. Så klistrer proteinerne sammen i lange stænger, og blodcellen bliver krum."@da ;
+      f:sources (
+        [ f:claim "En punktmutation erstatter én aminosyre med valin, og hæmoglobinet samler sig i strenge."@da ; f:title "Seglcelleanæmi, Lex" ; f:url <https://lex.dk/seglcellean%C3%A6mi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-sickle" ;
+      f:text "De krumme celler sætter sig fast i de tynde blodårer. Det gør meget ondt og kan skade kroppen. Det sker kun, når man har {a:ændringen} fra begge forældre. Sygdommen hedder seglcelleanæmi, for et segl er en krum kniv."@da ;
+      f:sources (
+        [ f:claim "Sygdommen kræver den ændrede udgave fra begge forældre."@da ; f:title "Seglcelleanæmi, Lex" ; f:url <https://lex.dk/seglcellean%C3%A6mi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-malaria" ;
+      f:text "Hvorfor er den så ikke forsvundet? Fordi {a:én ændret udgave} beskytter en del mod malaria. Malaria har slået millioner ihjel dér, hvor udgaven er almindelig. Så den samme fejl er dårlig, når man har to, og god, når man har én. Uden malaria er den ikke til nytte."@da ;
+      f:sources (
+        [ f:claim "Bærere er delvist beskyttet mod malaria."@da ; f:title "Sickle cell disease, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Sickle_cell_disease> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-malaria" ;
+      f:text "Hvordan beskytter den? Malaria lever en del af sit liv inde i de røde blodceller. I celler med {a:én ændret udgave} vokser den dårligere. De smittede celler bliver også hurtigere opdaget og fjernet."@da ;
+      f:sources (
+        [ f:claim "Malariaparasitten vokser dårligere i bærernes blodceller, og de smittede celler fjernes."@da ; f:title "Sickle cell disease, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Sickle_cell_disease> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-milk" ;
+      f:text "Nogle fejl er bare gode. Næsten alle babyer kan bruge mælkesukker. Hos de fleste pattedyr slukker {a:genet}, når de bliver store. Men hos nogle mennesker blev et C til {a:et T} i kontakten foran. Så bliver genet ved med at være tændt."@da ;
+      f:sources (
+        [ f:claim "Ændringen C til T foran genet holder laktase tændt."@da ; f:title "Lactase persistence, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Lactase_persistence> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-milk" ;
+      f:text "{a:Den ændring} er kun nogle tusind år gammel. I dag har de fleste i Danmark den. Folk i Afrika har fået andre ændringer i den samme kontakt, helt for sig selv. Det er altså sket flere gange."@da ;
+      f:sources (
+        [ f:claim "Mindst seks forskellige ændringer giver samme evne."@da ; f:title "Lactase persistence, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Lactase_persistence> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-milk" ;
+      f:text "Hvorfor bredte de sig? Hvor folk holdt dyr og drak mælk, var der meget mad i mælken. De, der kunne bruge den, klarede sig bedre og fik flere børn. Børnene fik ændringen med."@da ;
+      f:sources (
+        [ f:claim "Hos folk, der holder kvæg, gav evnen til at bruge mælk en fordel."@da ; f:title "Lactase persistence, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Lactase_persistence> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-goose" ;
+      f:text "Den indiske gås flyver over Himalaya, hvor der er meget lidt ilt. Dens blod griber ilten bedre end andre gæs. Forskellen kommer mest af ét ændret sted i det røde stof. Det er det samme protein som ved seglceller, men et andet sted."@da ;
+      f:sources (
+        [ f:claim "Gåsens hæmoglobin binder ilt bedre på grund af én ændring."@da ; f:title "Bar-headed goose, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Bar-headed_goose> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-body-germ" ;
+      f:text "Bliver alle fejl givet videre? Nej. Sker fejlen {a:i en hudcelle}, bliver den i huden og dør med dig. Sker den i {a:en ægcelle} eller en sædcelle, kan barnet få den i alle sine celler. Kun de fejl kan gå i arv."@da ;
+      f:sources (
+        [ f:claim "Fejl i kropsceller gives normalt ikke videre, men det gør fejl i kønsceller."@da ; f:title "Germline mutation, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Germline_mutation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-body-germ" ;
+      f:text "Du er altså et puslespil. Hver celle har sine egne små fejl, som er samlet, siden du var ét æg. To celler i din krop har næsten aldrig helt det samme dna. De fleste af fejlene betyder ingenting."@da ;
+      f:sources (
+        [ f:claim "Fejl i kropsceller findes i alle celler, der stammer fra den ramte."@da ; f:title "Somatic mutation, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Somatic_mutation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-orange" ;
+      f:text "Hos planter er det anderledes, for en gren kan lave både frø og nye planter. I Brasilien fik ét appelsintræ omkring år 1820 {a:en ændring}. Frugterne fik en lille ekstra frugt i enden og ingen kerner. Folk satte kviste fra den på andre træer. Alle navelappelsiner kommer derfra."@da ;
+      f:sources (
+        [ f:claim "Navelappelsinen opstod ved en mutation i Brasilien i begyndelsen af 1800-tallet og formeres ved podning."@da ; f:title "Navel orange, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Navel_orange> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-father" ;
+      f:text "Kommer der lige mange fejl fra begge forældre? Nej, de fleste kommer fra faren. Hans celler deler sig hele livet for at lave nye sædceller. {a:Jo ældre} han er, jo flere kopieringer er der bag dem. Ægcellerne holdt op med at dele sig, før moren blev født."@da ;
+      f:sources (
+        [ f:claim "Ældre fædre giver flere nye mutationer videre."@da ; f:title "Paternal age effect, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Paternal_age_effect> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-elephant" ;
+      f:text "Kræft kommer af fejl i blandt andet de gener, der bremser celledelingen. En elefant har mange flere celler end et menneske. Så den burde få mere kræft, men det gør den ikke."@da ;
+      f:sources (
+        [ f:claim "Store dyr får ikke mere kræft, selv om de har flere celler."@da ; f:title "Peto's paradox, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Peto's_paradox> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-elephant" ;
+      f:text "Et af de gener stopper celler med skader. Elefanten har cirka 20 {b:kopier} af det i hver halve opskrift, og du har én. De 19 ekstra er ikke hele, men nogle af dem hjælper alligevel. Hvordan de gør det, undersøger forskere stadig."@da ;
+      f:sources (
+        [ f:claim "Elefanter har 20 kopier af genet TP53."@da ; f:title "Peto's paradox, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Peto's_paradox> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Elefantens celler reagerer kraftigt på dna-skader."@da ; f:title "TP53 copy number expansion in elephants, eLife 2016" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC5061548> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-duplicate" ;
+      f:text "Hvordan kan der blive flere gener? Nogle gange bliver {b:et helt gen} kopieret to gange. Så passer den ene det gamle arbejde. {a:Den anden} kan ændre sig, uden at det gør skade. En gang imellem bliver den god til noget nyt."@da ;
+      f:sources (
+        [ f:claim "En ekstra kopi er fri til at ændre sig og få en ny opgave."@da ; f:title "Gene duplication, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Gene_duplication> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-duplicate" ;
+      f:text "Det skete hos en gammel abe for mange millioner år siden. Et gen for at se farver blev kopieret. {a:Den ene kopi} ændrede sig lidt. Derfor kan de fleste mennesker se forskel på rød og grøn, men hunde kan ikke. Mangler én af dem, har man svært ved at skelne rød og grøn."@da ;
+      f:sources (
+        [ f:claim "Genet for ét farvepigment blev fordoblet hos aberne i den gamle verden."@da ; f:title "Evolution of color vision in primates, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Evolution_of_color_vision_in_primates> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-need" ;
+      f:text "Kommer en fejl, når der er brug for den? Bakterier, der tåler en gift, findes {a:før giften}. Giften laver dem ikke, den fjerner bare de andre. Fejlene sker tilfældigt. Hvem der klarer sig, er ikke tilfældigt."@da ;
+      f:sources (
+        [ f:claim "Esther og Joshua Lederberg beskrev aftryk af skåle i 1952."@da ; f:title "Replica plating, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Replica_plating> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-crispr" ;
+      f:text "Kan man rette en fejl med vilje? Ja, det er begyndt. {b:En saks} fra bakterier kan klippe dna præcis dér, hvor {a:en stump opskrift} viser hen. Siden 2023 har læger brugt den mod seglceller. De tager marvceller ud, ændrer dem og giver dem tilbage."@da ;
+      f:sources (
+        [ f:claim "Behandlingen mod seglcellesygdom blev godkendt i 2023."@da ; f:title "Exagamglogene autotemcel, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Exagamglogene_autotemcel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-crispr" ;
+      f:text "De retter faktisk ikke selve bogstavet. De slukker en kontakt, så et andet gen tænder igen: det gen, alle bruger, før de bliver født. Må man også ændre et æg, så det går i arv? Over 70 lande siger nej. Man kan ikke spørge dem, der skal leve med det."@da ;
+      f:sources (
+        [ f:claim "Det er forbudt i over 70 lande at ændre arveanlæg, så det går i arv."@da ; f:title "Human germline engineering, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Human_germline_engineering> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mut-new" ;
+      f:text "Hvad ville der ske, hvis {a:ingen} kopierede forkert? Så var alt levende stadig det samme som den første celle. Ingen fisk, ingen træer og ingen dig. For mange fejl ødelægger opskriften, og ingen fejl stopper alt nyt. Livet lever af en lillebitte fejl."@da ]
+  ) ;
+  f:tasks (
+    f:mutation-fejl-pr-deling
+    f:mutation-giver-videre
+    f:mutation-hvor-mange-ord
+    f:mutation-doedt-stykke
+    f:mutation-fra-sol-til-rettet
+    f:mutation-fejl-og-foelge
+    f:mutation-gaar-i-arv
+    f:mutation-foer-giften
+    f:mutation-god-eller-daarlig
+    f:mutation-hvor-mange-naboer
+  ) .
+
+f:mutation-fejl-pr-deling a f:NumberTask ; f:exercises f:mutation ;
+  f:prompt "En celle kopierer 6 milliarder bogstaver, hver gang den deler sig. Regn med 1 ny fejl for hver milliard. Følg én celle gennem 5 delinger efter hinanden. Hvor mange nye fejl har den til sidst?"@da ;
+  f:answer 30 ;
+  f:hint "Hvor mange fejl er der i én kopiering? Fejlene bliver liggende."@da ;
+  f:because "6 gange 1 er 6 i hver kopiering, og 5 gange 6 er 30."@da .
+
+f:mutation-giver-videre a f:NumberTask ; f:exercises f:mutation ;
+  f:prompt "Hver person får cirka 60 nye bogstaver. Cirka hvor mange af dine går videre til et barn?"@da ;
+  f:answer 30 ;
+  f:hint "En ægcelle eller sædcelle har kun den halve opskrift."@da ;
+  f:because "60 delt med 2 er 30. Dit barn får også 60 helt nye oveni. Derfor bliver der ved med at komme flere forskelle."@da .
+
+f:mutation-hvor-mange-ord a f:NumberTask ; f:exercises f:mutation ;
+  f:figure "mut-sentence" ;
+  f:prompt "I den øverste sætning er der 7 ord. I den nederste mangler ét bogstav. Hvor mange af de 7 ord er ødelagt?"@da ;
+  f:answer 6 ;
+  f:hint "Læs den nederste sætning ord for ord. Hvor begynder det at gå galt?"@da ;
+  f:because "Kun HAN er helt. Bogstavet mangler i det andet ord, og derfra er alting rykket. Det er 6 ud af 7."@da .
+
+f:mutation-doedt-stykke a f:NumberTask ; f:exercises f:mutation ;
+  f:prompt "Et gen er 30 bogstaver langt. Bogstav nummer 10 mangler. Hvor mange perler bliver sat rigtigt på, før det går galt?"@da ;
+  f:answer 3 ;
+  f:hint "Hvilket ord er bogstav nummer 10 en del af?"@da ;
+  f:because "Bogstav 1 til 9 er tre hele ord. Nummer 10 er det første bogstav i det fjerde ord. Så 3 perler er rigtige."@da .
+
+f:mutation-fra-sol-til-rettet a f:OrderTask ; f:exercises f:mutation ;
+  f:prompt "Solen har lavet en skade i dna. Læg reparationen i rækkefølge."@da ;
+  f:order ( "to T klistrer sammen"@da "et protein mærker bulen"@da "stykket bliver klippet ud"@da "hullet fyldes efter den anden side"@da "enden bliver limet fast"@da ) ;
+  f:hint "Hvad skal man vide, før man klipper? Hvor står facit?"@da ;
+  f:because "Først skal skaden findes. Så klippes der. Den anden side viser, hvad der skal stå, og til sidst limes det."@da .
+
+f:mutation-fejl-og-foelge a f:MatchWordsTask ; f:exercises f:mutation ;
+  f:prompt "Hvad gør hver ændring? Læg følgen ved tegningen. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "GAG til GAA: samme perle, intet sker"@da ; f:figure "mut-card-silent" ]
+    [ f:word "GAG til GTG: krumme blodceller"@da ; f:figure "mut-card-sickle" ]
+    [ f:word "C til T i en kontakt: genet slukker ikke"@da ; f:figure "mut-card-milk" ]
+    [ f:word "GAA til TAA: kæden bliver for kort"@da ; f:figure "mut-card-stop" ]
+  ) ;
+  f:distractors ( "ATG til GTG: øjnene bliver blå"@da ) ;
+  f:hint "TAA er stopordet. Mælkens gen bliver ikke ændret, kun kontakten foran."@da ;
+  f:because "Hver gang er kun ét bogstav ændret. Hvad der sker, kommer an på, hvor det sidder."@da .
+
+f:mutation-gaar-i-arv a f:SortTask ; f:exercises f:mutation ;
+  f:prompt "Hvilke fejl kan et barn arve hos mennesker?"@da ;
+  f:groups (
+    [ f:label "kan arves"@da ; f:cards ( f:kort-mutation-aeg f:kort-mutation-saed ) ]
+    [ f:label "dør med kroppen"@da ; f:cards ( f:kort-mutation-hud f:kort-mutation-tarm f:kort-mutation-marv ) ]
+  ) ;
+  f:hint "Hvilke celler bliver til et nyt menneske?"@da ;
+  f:because "Kun ægcellen og sædcellen bliver til et barn. Alle andre cellers fejl stopper hos den, de skete i."@da .
+
+f:mutation-foer-giften a f:EvidenceTask ; f:exercises f:mutation ;
+  f:prompt "Hvilken linje viser, at bakterierne kunne tåle giften, før de mødte den?"@da ;
+  f:passage f:tekst-skaalen ;
+  f:evidence ( "Bakterierne dér tålte også gift, selv om de aldrig havde mødt den."@da ) ;
+  f:hint "Hvilken af de to skåle fik aldrig gift?"@da ;
+  f:because "Bakterierne i den første skål havde ikke mødt gift. Alligevel tålte de den. Så ændringen kom først, og giften valgte bagefter."@da .
+
+f:mutation-god-eller-daarlig a f:EvidenceTask ; f:exercises f:mutation ;
+  f:prompt "Den samme ændring kan være både god og dårlig. Peg på de to linjer, der tilsammen viser det."@da ;
+  f:passage f:tekst-segl ;
+  f:evidence ( "Børn med to ændrede udgaver bliver alvorligt syge."@da "Børn med én ændret udgave dør sjældnere af malaria."@da ) ;
+  f:hint "Den ene linje skal vise skaden, og den anden skal vise gavnen."@da ;
+  f:because "Med to udgaver er den dårlig. Med én er den god dér, hvor der er malaria. Spørg altid: god hvor, og for hvem?"@da ;
+  f:sources (
+    [ f:claim "Sygdom ved to udgaver og beskyttelse mod malaria ved én."@da ; f:title "Sickle cell disease, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Sickle_cell_disease> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:mutation-hvor-mange-naboer a f:NumberTask ; f:exercises f:mutation ;
+  f:prompt "Tag ordet GAG. Du må bytte ét bogstav med et andet. Hvor mange nye ord kan det blive til?"@da ;
+  f:answer 9 ;
+  f:hint "Hvor mange andre bogstaver kan der stå på den første plads? Hvor mange pladser er der?"@da ;
+  f:because "På hver plads kan der komme 3 andre bogstaver, og der er 3 pladser. 3 gange 3 er 9. Et af dem er GAA, som er helt uden følger. Et andet er GTG, som giver seglceller."@da .
+
+f:tekst-skaalen a f:Passage ; f:lines (
+    "En skål blev dækket af bakterier."@da
+    "Forskerne lavede et aftryk af skålen på en ny skål med gift."@da
+    "I den nye skål overlevede bakterier tre steder."@da
+    "De gik tilbage til de samme tre steder i den første skål."@da
+    "Bakterierne dér tålte også gift, selv om de aldrig havde mødt den."@da
+    "Resten af bakterierne i den nye skål døde."@da
+    "Forsøget blev lavet i 1952."@da
+  ) .
+
+f:tekst-segl a f:Passage ; f:lines (
+    "Ændringen er ét bogstav i genet for blodets røde stof."@da
+    "Børn med to ændrede udgaver bliver alvorligt syge."@da
+    "Børn med én ændret udgave dør sjældnere af malaria."@da
+    "Malaria bliver spredt med myg."@da
+    "Sygdommen blev beskrevet første gang i 1910."@da
+    "Blodcellerne kan ses i et mikroskop."@da
+  ) .
+
+f:kort-mutation-hud a f:Card ; f:label "fejl i hud-celle"@da ; f:figure "mut-card-skin-cell" ; f:source <https://en.wikipedia.org/wiki/Somatic_mutation> .
+f:kort-mutation-tarm a f:Card ; f:label "fejl i tarm-celle"@da ; f:figure "div-card-gut" ; f:source <https://en.wikipedia.org/wiki/Somatic_mutation> .
+f:kort-mutation-marv a f:Card ; f:label "fejl i marv-celle"@da ; f:figure "div-card-marrow" ; f:source <https://en.wikipedia.org/wiki/Somatic_mutation> .
+f:kort-mutation-aeg a f:Card ; f:label "fejl i æg-celle"@da ; f:figure "mut-card-egg-cell" ; f:source <https://en.wikipedia.org/wiki/Germline_mutation> .
+f:kort-mutation-saed a f:Card ; f:label "fejl i sæd-celle"@da ; f:figure "half-card-sperm" ; f:source <https://en.wikipedia.org/wiki/Germline_mutation> .

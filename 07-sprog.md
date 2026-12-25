@@ -1,6 +1,6 @@
 # Dansk: hvad det består af, og hvordan det hænger sammen
 
-120 koncepter og 189 afhængigheder i dansk. Faget hedder *Dansk* på kortet og ligger i familien *Sprog*. Dets id er stadig `f:Sprog`. Kilden er `curriculum/sprog.ttl`. Denne fil forklarer den. Engelsk, tysk og fransk har egne filer.
+120 koncepter og 190 afhængigheder i dansk. Faget hedder *Dansk* på kortet og ligger i familien *Sprog*. Dets id er stadig `f:Sprog`. Kilden er `curriculum/sprog.ttl`. Denne fil forklarer den. Engelsk, tysk og fransk har egne filer.
 
 **Kort svar:** Sprog er ikke ét ubestemt fag. Omkring halvdelen har et facit ligesom matematik, og en regel giver det meste af det. Resten har ikke ét facit, men heller ikke frit slag: et svar skal kunne vises i teksten eller virke på en læser.
 
@@ -311,7 +311,7 @@ flowchart BT
   n_laese_ord["Læse ord"]:::ext
   n_ordklasser["Ordklasser"]:::ext
   n_stumme_bogstaver["Stumme bogstaver"]:::ext
-  n_ordbetydning --> n_synonymer_og_modsaetninger
+  n_flertydige_ord --> n_synonymer_og_modsaetninger
   n_ordbetydning --> n_overbegreber
   n_ordbetydning --> n_flertydige_ord
   n_laese_ord --> n_sammensatte_ord
@@ -326,6 +326,7 @@ flowchart BT
   n_stumme_bogstaver --> n_ordfamilier
   n_alfabetisk_orden --> n_ordbog
   n_laese_ord --> n_ordbog
+  n_flertydige_ord --> n_ordbog
   n_bogstaver_der_skifter_lyd --> n_laaneord
   n_ordbog --> n_laaneord
   n_forstavelser --> n_fagord

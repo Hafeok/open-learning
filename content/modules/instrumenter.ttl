@@ -1,0 +1,252 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hvert instrument er slået op i Lex: hvad svinger, og hvad får det til at svinge. Adressen står på kortet.
+# Lydkurverne på kortene er tegnet af et script. De tre, der dør ud, falder hele vejen. De to, der bliver ved, er lige høje i midten.
+# Appen har ingen lydprøver. Derfor prøver opgaverne, om man kan regne ud, hvilken slags instrument det er, ud fra en beskrivelse af lyden.
+# Kilden står ved det trin eller den opgave, den støtter. En kilde uden read er kun set i en søgning.
+
+f:modul-instrumenter a f:Module ;
+  f:teaches f:instrumenter ;
+  f:question "Hvordan kan du høre forskel på en guitar og en fløjte, når de spiller den samme tone?"@da ;
+  f:steps (
+    [ f:figure "inst-what" ;
+      f:text "Når du vil vide, hvem der spiller, så spørg først: hvad er det, der svinger? Der er fire slags svar. Det kan være en streng. Det kan være et skind, der er spændt ud. Det kan være luften i et rør, eller det kan være hele tingen selv."@da ;
+      f:sources (
+        [ f:claim "Instrumenter bliver delt efter, hvad der svinger: strenge, skind, luft eller instrumentet selv."@da ; f:title "Musikinstrumenter i Lex" ; f:url <https://lex.dk/musikinstrumenter> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "inst-strings" ;
+      f:text "Strenge kan sættes i gang på tre måder. På en guitar knipser man dem. På en violin stryger man dem med en bue. Og på et klaver bliver de slået på. Det er tre meget forskellige lyde, selv om det er strenge i dem alle."@da ;
+      f:sources (
+        [ f:claim "En guitars strenge bliver knipset eller anslået."@da ; f:title "Guitar i Lex" ; f:url <https://lex.dk/guitar> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En violin spilles med en bue eller ved at knipse."@da ; f:title "Violin i Lex" ; f:url <https://lex.dk/violin> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "inst-hammer" ;
+      f:text "Klaveret narrer mange. Man ser kun tangenter. Men når du trykker en tangent ned, slår {a:en lille hammer} på en streng indeni. Den hopper væk igen med det samme, så strengen kan svinge frit. Slip tangenten, og en pude lægger sig på strengen og stopper den."@da ;
+      f:sources (
+        [ f:claim "I et klaver slår en hammer på strengen, og en dæmper ligger på strengen."@da ; f:title "Klaver i Lex" ; f:url <https://lex.dk/klaver> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "inst-pluck" ;
+      f:text "Hør på, hvordan lyden begynder og slutter. En streng, man knipser til, begynder brat. Så får den ikke mere hjælp. {a:Svingene} bliver mindre og mindre, til tonen dør ud. Sådan er det for guitar, klaver, tromme og klokke."@da ]
+    [ f:figure "inst-bow" ;
+      f:text "En bue bliver ved med at trække i strengen. Derfor kan violinens tone {b:blive ved}, så længe buen bevæger sig. Den kan også begynde helt stille og vokse. Det samme gælder alt, man puster i, så længe der er luft."@da ]
+    [ f:figure "inst-bow-hair" ;
+      f:text "Hvordan kan en bue trække i en streng? {b:Buens hår} er smurt med harpiks, som er klistret. Håret griber strengen og trækker den med, til den smutter og springer tilbage. Så griber håret igen. Det sker flere hundrede gange i sekundet."@da ;
+      f:sources (
+        [ f:claim "Kolofonium er harpiks, der bruges på buer til violiner."@da ; f:title "Kolofonium i Lex" ; f:url <https://lex.dk/kolofonium> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Buen trækker strengen til side, til den glider tilbage, igen og igen."@da ; f:title "Violin acoustics" ; f:url <https://en.wikipedia.org/wiki/Violin_acoustics> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "loud-box" ;
+      f:text "En streng er tynd og skubber kun til lidt luft. Derfor sidder den på noget, der er stort og let. En guitar og en violin har en kasse, og et klaver har en stor plade af træ. Når strengen svinger, svinger træet med, og så bliver lyden kraftig."@da ;
+      f:sources (
+        [ f:claim "En resonanskasse er bygget til at forstærke tonen fra en streng."@da ; f:title "Resonans i Lex" ; f:url <https://lex.dk/resonans> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "inst-skin" ;
+      f:text "En tromme har et skind, der er spændt ud over en krop. Slår du på det, kommer der {a:et kort dunk}. Skindet skubber til så meget luft, at det hurtigt har brugt sin bevægelse. Derfor skal en trommeslager slå igen og igen."@da ;
+      f:sources (
+        [ f:claim "En tromme er et skind, der er spændt ud over en krop, som gør lyden kraftigere."@da ; f:title "Tromme i Lex" ; f:url <https://lex.dk/tromme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "inst-body" ;
+      f:text "Nogle instrumenter har hverken strenge eller skind, og man puster ikke i dem. {a:Trianglen}, klokken og xylofonens stave svinger selv. Metal kan ringe længe, for det mister kun lidt bevægelse for hvert sving. Træ giver en kort og tør lyd. Dér bliver bevægelsen hurtigt til varme."@da ;
+      f:sources (
+        [ f:claim "En triangel er af stål og svinger selv."@da ; f:title "Triangel i Lex" ; f:url <https://lex.dk/triangel> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En xylofon har stave af træ."@da ; f:title "Xylofon i Lex" ; f:url <https://lex.dk/xylofon> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "inst-edge" ;
+      f:text "I en fløjte svinger luften. Du puster {b:luft} mod en skarp kant. Går den ind i røret, bliver der trængsel derinde, og den bliver skubbet ud igen. Så er der god plads, og den går ind. Sådan bliver det ved mange gange i sekundet, og luften i røret svinger."@da ;
+      f:sources (
+        [ f:claim "I en fløjte bliver en strøm af luft brudt mod en kant."@da ; f:title "Fløjte i Lex" ; f:url <https://lex.dk/fløjte> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "inst-reed" ;
+      f:text "En klarinet har ingen kant. I mundstykket sidder {a:et tyndt blad} lavet af en plante, der ligner bambus. Det hedder et rørblad. Når du puster, klapper det åbent og i igen meget hurtigt. Så kommer luften ind i røret i små stød."@da ;
+      f:sources (
+        [ f:claim "En klarinet har ét rørblad, der dækker en åbning i mundstykket."@da ; f:title "Klarinet i Lex" ; f:url <https://lex.dk/klarinet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "inst-lips" ;
+      f:text "En trompet har hverken kant eller rørblad. Det er dine {a:læber}, der svinger. Du presser dem sammen og puster, så de summer. Læberne får luften i røret til at svinge med. Luften i røret er så med til at bestemme, hvilke toner der er lette at ramme."@da ;
+      f:sources (
+        [ f:claim "I trompeter og basuner er det musikerens læber, der svinger."@da ; f:title "Blæseinstrumenter i Lex" ; f:url <https://lex.dk/blæseinstrumenter> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "inst-sax" ;
+      f:text "En saxofon er lavet af metal, men den er i familie med klarinetten. De har begge et rørblad. Når man sorterer instrumenter, ser man altså ikke på, hvad de er lavet af. Man ser på, hvad der får luften til at svinge."@da ;
+      f:sources (
+        [ f:claim "En saxofon er oftest af metal og har et mundstykke med ét rørblad som klarinetten."@da ; f:title "Saxofon i Lex" ; f:url <https://lex.dk/saxofon> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "inst-overtones" ;
+      f:text "Hvad så, når tonen er den samme? En streng svinger ikke kun på én måde. {a:Hele strengen} svinger og giver den tone, du hører. {b:Halvdelene} svinger også, dobbelt så hurtigt, fordi de er kortere, og tredjedelene endnu hurtigere. De ekstra, svagere toner hedder overtoner."@da ;
+      f:sources (
+        [ f:claim "Overtoner har et helt antal gange grundtonens frekvens og klinger med, når en streng bliver slået an."@da ; f:title "Overtoner i Lex" ; f:url <https://lex.dk/overtoner> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "inst-recipe" ;
+      f:text "Nu kan du svare på spørgsmålet. Alle instrumenter har en opskrift på overtoner. {a:Fløjten} har kun få, så den lyder ren og rund. {b:Guitaren} har mange, for et knips giver strengen et skarpt knæk, og så lyder den fyldigere. Den blanding hedder klang."@da ;
+      f:sources (
+        [ f:claim "Klangen afhænger af overtonernes styrke. Fløjten har få overtoner."@da ; f:title "Overtoner i Lex" ; f:url <https://lex.dk/overtoner> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "inst-start" ;
+      f:text "Begyndelsen er også vigtig. En fløjte begynder med et lille pust og en guitar med et knips. {b:Den første brøkdel} af et sekund fortæller hjernen meget. Klipper man den væk, bliver det sværere at gætte, hvilket instrument man hører."@da ;
+      f:sources (
+        [ f:claim "Klangfarven bliver blandt andet bestemt af, hvordan tonen begynder og dør ud."@da ; f:title "Klangfarve i Lex" ; f:url <https://lex.dk/klangfarve> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "inst-family" ;
+      f:text "Størrelsen kan du også høre. Violin, bratsch, cello og kontrabas er bygget næsten ens. Men jo større de er, jo længere og tykkere er strengene, og jo dybere er tonen. Det er den samme regel som for musen og bjørnen."@da ;
+      f:sources (
+        [ f:claim "Kontrabassen er det største og dybeste medlem af strygerne."@da ; f:title "Kontrabas i Lex" ; f:url <https://lex.dk/kontrabas> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Violinen er den mindste i violinfamilien."@da ; f:title "Violin i Lex" ; f:url <https://lex.dk/violin> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "inst-synth" ;
+      f:text "En synthesizer har ingen streng og intet skind. {b:Strøm}, der svinger, bliver sendt til en højttaler. Man kan selv blande overtonerne og bestemme, hvordan lyden begynder. Derfor kan den efterligne en trompet eller lave en lyd, som intet andet i verden har."@da ;
+      f:sources (
+        [ f:claim "En synthesizer danner og bearbejder lyd elektronisk."@da ; f:title "Synthesizer i Lex" ; f:url <https://lex.dk/synthesizer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "inst-groups" ;
+      f:text "For cirka 2000 år siden delte man i Indien instrumenterne i fire grupper: strenge, trommer, ting at slå på og ting at puste i. I 1914 lavede forskerne Hornbostel og Sachs en orden for hele verden. Den ligner den indiske, for den spørger også: hvad svinger? Senere kom der en femte gruppe til, hvor strømmen svinger."@da ;
+      f:sources (
+        [ f:claim "Hinduerne delte fra cirka 50 før vor tidsregning instrumenterne i fire grupper."@da ; f:title "Musikinstrumenter i Lex" ; f:url <https://lex.dk/musikinstrumenter> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Hornbostel og Sachs udgav deres orden over instrumenter i 1914."@da ; f:title "Musikinstrumenter i Lex" ; f:url <https://lex.dk/musikinstrumenter> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "inst-listen" ;
+      f:text "Sådan finder du ud af, hvem der spiller. Luk øjnene, og hør efter. Begynder lyden brat? Bliver den ved, eller dør den ud? Kan du høre luft, et knips eller et slag?"@da ]
+  ) ;
+  f:tasks (
+    f:instrumenter-hvad-svinger
+    f:instrumenter-hele-tingen
+    f:instrumenter-doer-ud
+    f:instrumenter-roer-laeber-kant
+    f:instrumenter-hvem-svinger
+    f:instrumenter-strygere
+    f:instrumenter-klaverets-vej
+    f:instrumenter-bag-gardinet
+    f:instrumenter-samme-tone
+    f:instrumenter-hjemmelavet
+  ) .
+
+f:instrumenter-hvad-svinger a f:SortTask ; f:exercises f:instrumenter ;
+  f:prompt "Hvad svinger først i hvert instrument?"@da ;
+  f:groups (
+    [ f:label "En streng"@da ; f:cards ( f:kort-instrument-guitar f:kort-instrument-klaver ) ]
+    [ f:label "Et skind"@da ; f:cards ( f:kort-instrument-tromme f:kort-instrument-bongo ) ]
+    [ f:label "Luften"@da ; f:cards ( f:kort-instrument-floejte f:kort-instrument-orgel ) ]
+  ) ;
+  f:hint "Tænk ikke på, hvor man rører ved det. Hvad er der inde i det?"@da ;
+  f:because "Man trykker på tangenter på både klaver og orgel. Men i klaveret slår en hammer på en streng, og i orglet bliver der blæst luft i piber."@da .
+
+f:instrumenter-hele-tingen a f:SortTask ; f:exercises f:instrumenter ;
+  f:prompt "I nogle instrumenter svinger hele tingen. I andre svinger luften i et rør. Læg dem i to grupper."@da ;
+  f:groups (
+    [ f:label "Hele tingen"@da ; f:cards ( f:kort-instrument-triangel f:kort-instrument-xylofon f:kort-instrument-klokke ) ]
+    [ f:label "Luften"@da ; f:cards ( f:kort-instrument-trompet f:kort-instrument-blokfloejte ) ]
+  ) ;
+  f:hint "Hvad ville der ske med lyden, hvis du holdt fast om det med begge hænder?"@da ;
+  f:because "Hold om en triangel, og den bliver stum. Hold om en trompet, og den spiller videre, for dér er det luften, der svinger."@da .
+
+f:instrumenter-doer-ud a f:SortTask ; f:exercises f:instrumenter ;
+  f:prompt "Kortene viser, hvor kraftig en tone er fra begyndelse til slutning. I fløjten bliver der pustet jævnt hele vejen. Hvilke kunne være en guitar, og hvilke kunne være en fløjte?"@da ;
+  f:groups (
+    [ f:label "Guitar"@da ; f:cards ( f:kort-instrument-lyd-2 f:kort-instrument-lyd-3 f:kort-instrument-lyd-5 ) ]
+    [ f:label "Fløjte"@da ; f:cards ( f:kort-instrument-lyd-1 f:kort-instrument-lyd-4 ) ]
+  ) ;
+  f:hint "Hvem får kun ét knips, og hvem får hjælp hele vejen?"@da ;
+  f:because "Guitarens streng får ét knips, og så dør tonen ud. Fløjten bliver ved, så længe der er luft."@da .
+
+f:instrumenter-roer-laeber-kant a f:SortTask ; f:exercises f:instrumenter ;
+  f:prompt "Alle seks bliver blæst i. Hvad får luften til at svinge?"@da ;
+  f:groups (
+    [ f:label "Rørblad"@da ; f:cards ( f:kort-instrument-klarinet f:kort-instrument-saxofon ) ]
+    [ f:label "Læber"@da ; f:cards ( f:kort-instrument-trompet f:kort-instrument-tuba ) ]
+    [ f:label "En kant"@da ; f:cards ( f:kort-instrument-floejte f:kort-instrument-blokfloejte ) ]
+  ) ;
+  f:hint "Glem, hvad de er lavet af. Se på mundstykket. Hvor mødes luften og instrumentet?"@da ;
+  f:because "Saxofonen er af metal som trompeten, men den har et rørblad som klarinetten."@da .
+
+f:instrumenter-hvem-svinger a f:FillSentencesTask ; f:exercises f:instrumenter ;
+  f:prompt "Læg det rigtige ord i hver sætning."@da ;
+  f:sentences (
+    [ f:text "Når man spiller klaver, slår en hammer på _."@da ; f:word "strengen" ; f:figure "inst-s-hammer" ]
+    [ f:text "Når man spiller trompet, summer _."@da ; f:word "læberne" ; f:figure "inst-s-lips" ]
+    [ f:text "Når man spiller klarinet, ryster _."@da ; f:word "rørbladet" ; f:figure "inst-s-reed" ]
+  ) ;
+  f:distractors ( "buen" "øret" ) ;
+  f:hint "Hvad er det første, der svinger? Hænderne sætter det bare i gang."@da ;
+  f:because "Alt andet i instrumentet hjælper lyden på vej. Men det er dér, den begynder."@da .
+
+f:instrumenter-strygere a f:OrderTask ; f:exercises f:instrumenter ;
+  f:prompt "Fire strygeinstrumenter spiller på deres dybeste streng. Læg dem i rækkefølge med den dybeste først."@da ;
+  f:order ( "kontrabas"@da "cello"@da "bratsch"@da "violin"@da ) ;
+  f:sources (
+    [ f:claim "Kontrabassen er det største og dybeste medlem af strygerne."@da ; f:title "Kontrabas i Lex" ; f:url <https://lex.dk/kontrabas> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
+  f:hint "De er bygget ens. Hvem har de længste og tykkeste strenge?"@da ;
+  f:because "Lange og tykke strenge svinger langsomt. Derfor er kontrabassen dybest og violinen højest."@da .
+
+f:instrumenter-klaverets-vej a f:OrderTask ; f:exercises f:instrumenter ;
+  f:prompt "Du trykker på en tangent på et klaver. Læg det, der sker, i rækkefølge."@da ;
+  f:order ( "fingeren trykker"@da "hammeren slår"@da "strengen svinger"@da "træpladen svinger med"@da "luften bliver skubbet"@da ) ;
+  f:hint "Hvad rører ved hvad? En tynd streng skal have hjælp til at skubbe til luften."@da ;
+  f:because "Strengen alene er svag. Den store træplade indeni svinger med og skubber til meget mere luft, ligesom kassen på en guitar."@da .
+
+f:instrumenter-bag-gardinet a f:EvidenceTask ; f:exercises f:instrumenter ;
+  f:prompt "Nogen spiller bag et gardin. Hvilken linje viser, at det ikke er et klaver?"@da ;
+  f:passage f:tekst-gardinet ; f:evidence ( "Så voksede den og blev kraftigere, mens den varede."@da ) ;
+  f:hint "En hammer slår én gang og hopper væk. Hvad kan den tone så ikke?"@da ;
+  f:because "En klavertone kan kun blive svagere, efter at hammeren har slået. En tone, der vokser, får hjælp hele tiden, fra en bue eller fra luft."@da .
+
+f:instrumenter-samme-tone a f:EvidenceTask ; f:exercises f:instrumenter ;
+  f:prompt "En guitar og en fløjte kan spille den samme tone. Hvilke tre linjer viser, at det her er guitaren?"@da ;
+  f:passage f:tekst-samme-tone ; f:evidence ( "Den begyndte med et lille knips."@da "Klangen havde mange kraftige overtoner."@da "Den blev svagere og svagere, til den var væk."@da ) ;
+  f:hint "Hvordan begynder en fløjte, hvad har dens klang i sig, og hvad gør tonen bagefter?"@da ;
+  f:because "Begyndelsen, klangen og slutningen er forskellige, selv om tonen er den samme. Derfor siger linjen om høj og dyb ingenting om, hvem der spiller."@da .
+
+f:instrumenter-hjemmelavet a f:SortTask ; f:exercises f:instrumenter ;
+  f:prompt "Du bygger fem instrumenter af ting, man har derhjemme. Hvad svinger i dem?"@da ;
+  f:groups (
+    [ f:label "Strenge"@da ; f:cards ( f:kort-instrument-elastikker f:kort-instrument-snor ) ]
+    [ f:label "Skind"@da ; f:cards ( f:kort-instrument-ballon ) ]
+    [ f:label "Luften"@da ; f:cards ( f:kort-instrument-flaske f:kort-instrument-suger ) ]
+  ) ;
+  f:hint "Hvor skulle du røre ved det for at gøre det stille?"@da ;
+  f:because "Et instrument er bare en ting, der svinger, og en måde at sætte den i gang på. Resten kan du selv finde på."@da .
+
+f:kort-instrument-guitar a f:Card ; f:label "guitar"@da ; f:figure "instrument-guitar" ; f:source <https://lex.dk/guitar> .
+f:kort-instrument-klaver a f:Card ; f:label "klaver"@da ; f:figure "instrument-piano" ; f:source <https://lex.dk/klaver> .
+f:kort-instrument-tromme a f:Card ; f:label "tromme"@da ; f:figure "instrument-drum" ; f:source <https://lex.dk/tromme> .
+f:kort-instrument-bongo a f:Card ; f:label "bongo-tromme"@da ; f:figure "instrument-bongo" ; f:source <https://lex.dk/bongotromme> .
+f:kort-instrument-floejte a f:Card ; f:label "fløjte"@da ; f:figure "instrument-flute" ; f:source <https://lex.dk/fløjte> .
+f:kort-instrument-orgel a f:Card ; f:label "kirkeorgel"@da ; f:figure "instrument-organ" ; f:source <https://lex.dk/orgel> .
+f:kort-instrument-triangel a f:Card ; f:label "triangel"@da ; f:figure "instrument-triangle" ; f:source <https://lex.dk/triangel> .
+f:kort-instrument-xylofon a f:Card ; f:label "xylofon"@da ; f:figure "instrument-xylophone" ; f:source <https://lex.dk/xylofon> .
+f:kort-instrument-klokke a f:Card ; f:label "klokke"@da ; f:figure "instrument-bell" ; f:source <https://lex.dk/klokke_-_slagtøjsinstrument> .
+f:kort-instrument-trompet a f:Card ; f:label "trompet"@da ; f:figure "instrument-trumpet" ; f:source <https://lex.dk/trompet> .
+f:kort-instrument-blokfloejte a f:Card ; f:label "blokfløjte"@da ; f:figure "instrument-recorder" ; f:source <https://lex.dk/fløjte> .
+f:kort-instrument-lyd-2 a f:Card ; f:label "lyd 2"@da ; f:figure "inst-e-2" ; f:source <https://lex.dk/klangfarve> .
+f:kort-instrument-lyd-3 a f:Card ; f:label "lyd 3"@da ; f:figure "inst-e-3" ; f:source <https://lex.dk/klangfarve> .
+f:kort-instrument-lyd-5 a f:Card ; f:label "lyd 5"@da ; f:figure "inst-e-5" ; f:source <https://lex.dk/klangfarve> .
+f:kort-instrument-lyd-1 a f:Card ; f:label "lyd 1"@da ; f:figure "inst-e-1" ; f:source <https://lex.dk/klangfarve> .
+f:kort-instrument-lyd-4 a f:Card ; f:label "lyd 4"@da ; f:figure "inst-e-4" ; f:source <https://lex.dk/klangfarve> .
+f:kort-instrument-klarinet a f:Card ; f:label "klarinet"@da ; f:figure "instrument-clarinet" ; f:source <https://lex.dk/klarinet> .
+f:kort-instrument-saxofon a f:Card ; f:label "saxofon"@da ; f:figure "instrument-saxophone" ; f:source <https://lex.dk/saxofon> .
+f:kort-instrument-tuba a f:Card ; f:label "tuba"@da ; f:figure "instrument-tuba" ; f:source <https://lex.dk/tuba> .
+
+f:tekst-gardinet a f:Passage ; f:lines (
+    "Tonen var dyb og varm."@da
+    "Den begyndte svagt."@da
+    "Så voksede den og blev kraftigere, mens den varede."@da
+    "Bagefter kom der tre korte toner."@da
+    "De var lige så dybe som den første."@da
+    "Alle klappede."@da
+  ) .
+
+
+f:tekst-samme-tone a f:Passage ; f:lines (
+    "Nogen spillede en tone i rummet ved siden af."@da
+    "Den begyndte med et lille knips."@da
+    "Tonen var hverken høj eller dyb."@da
+    "Klangen havde mange kraftige overtoner."@da
+    "Den blev svagere og svagere, til den var væk."@da
+    "Så blev den samme tone spillet igen."@da
+  ) .
+
+f:kort-instrument-elastikker a f:Card ; f:label "elastik om æske"@da ; f:figure "inst-c-elastic" ; f:source <https://lex.dk/musikinstrumenter> .
+f:kort-instrument-snor a f:Card ; f:label "snor på et bræt"@da ; f:figure "inst-c-board" ; f:source <https://lex.dk/musikinstrumenter> .
+f:kort-instrument-ballon a f:Card ; f:label "ballon om dåse"@da ; f:figure "inst-c-balloon" ; f:source <https://lex.dk/tromme> .
+f:kort-instrument-flaske a f:Card ; f:label "pust i flaske"@da ; f:figure "inst-c-bottle" ; f:source <https://lex.dk/fløjte> .
+f:kort-instrument-suger a f:Card ; f:label "rør af sugerør"@da ; f:figure "inst-c-straws" ; f:source <https://lex.dk/fløjte> .

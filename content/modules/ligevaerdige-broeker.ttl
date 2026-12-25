@@ -1,0 +1,182 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hver brøk er regnet med eksakte brøker i det script, der skrev filen, og en forkortet brøk er prøvet for fælles faktorer. Bjælkerne er tegnet ud fra tæller og nævner.
+# Talparrene i Euklids algoritme er regnet af scriptet.
+
+f:modul-ligevaerdige-broeker a f:Module ;
+  f:teaches f:ligevaerdige-broeker ;
+  f:question "Hvordan kan en halv og halvtreds hundrededele være det samme tal?"@da ;
+  f:steps (
+    [ f:figure "equal-half" ;
+      f:text "Her er {a:en halv}. Skær nu begge stykker midt over. Så er der 4 stykker, og du har 2 af dem. Du har ikke fået mere. Derfor er en halv og 2 fjerdedele det samme tal."@da ]
+    [ f:figure "equal-half" ;
+      f:text "Hvad skete der med tallene? Du har dobbelt så mange stykker, så tælleren blev dobbelt så stor. Der er også dobbelt så mange i alt, så nævneren blev dobbelt så stor. Hvert stykke er kun halvt så stort."@da ]
+    [ f:figure "equal-three" ;
+      f:text "Du kan skære i lige så mange stykker, du vil. Skær hver femtedel i 3. Så bliver {a:2 femtedele} til {a:6 femtendedele}. Du ganger begge tal med 3."@da ]
+    [ f:figure "equal-times" ;
+      f:text "Det hedder at forlænge brøken. Navnet kan narre dig: brøken bliver ikke større. Kun tallene vokser, og stykkerne bliver mindre."@da ;
+      f:sources (
+        [ f:claim "At forlænge er at gange tæller og nævner med det samme tal. Brøken er stadig det samme tal."@da ; f:title "Brøk" ; f:url <https://da.wikipedia.org/wiki/Br%C3%B8k> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "equal-times" ;
+      f:text "Du kan også se det sådan: 3 tredjedele er en hel. At forlænge med 3 er at gange med 1, der er skrevet som 3 tredjedele. Og 1 gange et tal er bare tallet selv. Hvordan man ganger to brøker, har sit eget emne."@da ]
+    [ f:figure "equal-plus" ;
+      f:text "Må man lægge det samme til i stedet? Læg 1 til begge tal i {a:en halv}, så har du {b:to tredjedele}. Det er mere! Skærer du stykker over, får du et nyt stykke for hvert stykke, og ikke bare ét."@da ]
+    [ f:figure "equal-over" ;
+      f:text "Bliver en brøk altid større, når du lægger 1 til begge tal? Nej, kun når den er under 1. {a:3 halve} bliver til {b:4 tredjedele}, og det er mindre. Er tæller og nævner ens, sker der ingenting, for så er brøken 1."@da ]
+    [ f:figure "equal-glue" ;
+      f:text "Baglæns hedder det at forkorte. Du har {a:6 ottendedele}. Lim stykkerne sammen to og to, så er det {a:3 fjerdedele}. Du deler både tæller og nævner med 2."@da ]
+    [ f:figure "equal-chain" ;
+      f:text "3 går op i 12, for 12 delt med 3 er et helt tal. Forkort, så længe et tal over 1 går op i begge. 12 attendedele bliver til 6 niendedele og så til {a:2 tredjedele}. Nu går kun 1 op i begge. Så hedder brøken uforkortelig."@da ;
+      f:sources (
+        [ f:claim "En brøk, der ikke kan forkortes, hedder uforkortelig."@da ; f:title "rationale tal" ; f:url <https://lex.dk/rationale_tal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "equal-ways" ;
+      f:text "Kan man ende to forskellige steder? Prøv at dele først med 2 og så med 3, eller omvendt. Du ender ved {a:2 tredjedele} begge gange. Hver brøk har kun ét korteste navn. Et bevis bygger på primtal, og de har deres eget emne."@da ]
+    [ f:figure "equal-euclid" ;
+      f:text "84 over 132 er svær at forkorte på øjemål. Så træk det mindste fra det største: 132 minus 84 er 48. Fortsæt med de to mindste tal, til de er ens. Du ender på {b:12}."@da ]
+    [ f:figure "equal-euclid" ;
+      f:text "{b:12} er det største tal, der går op i både 84 og 132. 84 delt med 12 er 7, og 132 delt med 12 er 11. Så brøken er 7 over 11, og du blev færdig i ét hug."@da ]
+    [ f:figure "equal-divides" ;
+      f:text "Hvorfor virker det? Byg 132 og 84 af {a:klodser på 12}. Så er {b:forskellen} også hele klodser. Et tal, der går op i begge, går altid op i forskellen. Så du taber det aldrig undervejs."@da ]
+    [ f:figure "equal-divides" ;
+      f:text "Hvorfor er det også det største? Det virker baglæns. Går et tal op i 84 og i {b:forskellen}, går det også op i 132. Så alle parrene har præcis de samme fælles tal. Det sidste par er 12 og 12, og det største tal, der går op i 12, er 12."@da ]
+    [ f:figure "equal-euclid" ;
+      f:text "Opskriften hedder Euklids algoritme. Euklid levede for cirka 2300 år siden. I dag deler man og ser på resten, altså det, der er tilovers. Det er hurtigere end at trække fra mange gange."@da ;
+      f:sources (
+        [ f:claim "Euklids algoritme finder det største tal, der går op i to tal, ved at dele med rest igen og igen."@da ; f:title "Euklids algoritme" ; f:url <https://lex.dk/Euklids_algoritme> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Euklid levede cirka 300 år før vores tidsregning."@da ; f:title "Euklid (fra Alexandria)" ; f:url <https://lex.dk/Euklid_-_fra_Alexandria> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "equal-compare" ;
+      f:text "Nu kan du sammenligne alle brøker. Hvad er størst, 3 femtedele eller 4 syvendedele? Giv dem samme nævner: 5 gange 7 er 35. Så har du {a:21} og {b:20} femogtredivtedele."@da ]
+    [ f:figure "equal-cross" ;
+      f:text "Se, hvad du gangede: {a:3 gange 7} og {b:4 gange 5}. Du kan springe direkte til de to tal. Det hedder at gange over kors. Det virker, fordi begge brøker får den samme nævner. Så er det kun tællerne, der tæller."@da ]
+    [ f:figure "equal-names" ;
+      f:text "På tallinjen ligger alle navnene på det samme punkt. {a:En halv}, 2 fjerdedele og 50 hundrededele er ét tal. Hvert punkt med en brøk har uendelig mange navne."@da ]
+    [ f:figure "equal-hundred" ;
+      f:text "Hundrededele er gode at kende. {a:7 tyvendedele} er {a:35 hundrededele}, for 20 gange 5 er 100. {b:En tredjedel} kan ikke skrives som et helt antal hundrededele. Hvorfor? 3 går ikke op i 100."@da ]
+    [ f:figure "equal-trick" ;
+      f:text "Pas på en falsk genvej. I {a:16 over 64} kan man strege 6-tallerne ud og få 1 over 4. Det er rigtigt, men det er et tilfælde. I {b:13 over 35} giver det 1 over 5, og det er forkert. Man må dele hele tallet, men ikke bare strege cifre ud."@da ;
+      f:sources (
+        [ f:claim "16 over 64 bliver ved et tilfælde rigtigt, når man streger 6-tallerne ud."@da ; f:title "Anomalous cancellation" ; f:url <https://en.wikipedia.org/wiki/Anomalous_cancellation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "equal-tens" ;
+      f:text "Hvad med 30 over 70? Dér må du gerne strege {a:nullerne}. Et nul til sidst i begge tal betyder, at 10 går op i dem begge. Så du deler hele tallet med 10, og det er 3 over 7."@da ]
+    [ f:figure "equal-clock" ;
+      f:text "Du bruger det, når du ser på uret. En time er 60 minutter. {a:15 minutter} er 15 over 60, og det er en fjerdedel time. 60 er et godt tal at dele. 2, 3, 4, 5, 6, 10 og 12 går alle op i det."@da ]
+  ) ;
+  f:tasks (
+    f:ligevaerdige-broeker-forlaeng-med-4
+    f:ligevaerdige-broeker-fireogtyvendedele
+    f:ligevaerdige-broeker-forkort-18-24
+    f:ligevaerdige-broeker-mindst-foerst
+    f:ligevaerdige-broeker-forkort-20-45
+    f:ligevaerdige-broeker-nyt-navn
+    f:ligevaerdige-broeker-minutter
+    f:ligevaerdige-broeker-mellem-to
+    f:ligevaerdige-broeker-omvej
+    f:ligevaerdige-broeker-gang-over-kors
+    f:ligevaerdige-broeker-lidt-over-en
+    f:ligevaerdige-broeker-hundrededele
+    f:ligevaerdige-broeker-euklid
+    f:ligevaerdige-broeker-halve-med-smaa-naevnere
+    f:ligevaerdige-broeker-uden-omregning
+    f:ligevaerdige-broeker-tyve-tilsammen
+  ) .
+
+f:ligevaerdige-broeker-forlaeng-med-4 a f:NumberTask ; f:exercises f:ligevaerdige-broeker ;
+  f:prompt "Forlæng 3 femtedele med 4. Skriv den nye brøk."@da ;
+  f:answer "12/20" ; f:exact true ;
+  f:hint "Du skal gange to tal med 4. Hvilke?"@da ;
+  f:because "3 gange 4 er 12, og 5 gange 4 er 20."@da .
+
+f:ligevaerdige-broeker-fireogtyvendedele a f:NumberTask ; f:exercises f:ligevaerdige-broeker ;
+  f:prompt "Tre ottendedele er lige så meget som nogle fireogtyvendedele. Hvor mange?"@da ;
+  f:answer 9 ;
+  f:hint "Hvor mange stykker skal hver ottendedel skæres i?"@da ;
+  f:because "8 gange 3 er 24, så hver ottendedel bliver til 3 stykker. 3 gange 3 er 9."@da .
+
+f:ligevaerdige-broeker-forkort-18-24 a f:NumberTask ; f:exercises f:ligevaerdige-broeker ;
+  f:prompt "Forkort 18 over 24 så meget, du kan."@da ;
+  f:answer "3/4" ; f:exact true ;
+  f:hint "Hvilket tal går op i både 18 og 24? Kan du dele en gang til bagefter?"@da ;
+  f:because "18 delt med 6 er 3, og 24 delt med 6 er 4."@da .
+
+f:ligevaerdige-broeker-mindst-foerst a f:OrderTask ; f:exercises f:ligevaerdige-broeker ;
+  f:prompt "Læg den mindste brøk først."@da ;
+  f:order ( "2/3"@da "3/4"@da "5/6"@da "11/12"@da ) ;
+  f:hint "Skriv dem alle som tolvtedele."@da ;
+  f:because "De er 8, 9, 10 og 11 tolvtedele."@da .
+
+f:ligevaerdige-broeker-forkort-20-45 a f:NumberTask ; f:exercises f:ligevaerdige-broeker ;
+  f:prompt "Forkort 20 over 45 så meget, du kan."@da ;
+  f:answer "4/9" ; f:exact true ;
+  f:hint "Begge tal ender på 0 eller 5. Hvad går så op i dem?"@da ;
+  f:because "Begge kan deles med 5. Derefter går kun 1 op i både 4 og 9."@da .
+
+f:ligevaerdige-broeker-nyt-navn a f:NumberTask ; f:exercises f:ligevaerdige-broeker ;
+  f:prompt "En brøk er lige så stor som 3 syvendedele. Tælleren er 15. Hvad er nævneren?"@da ;
+  f:answer 35 ;
+  f:hint "Hvad er 3 blevet ganget med for at give 15?"@da ;
+  f:because "3 gange 5 er 15. Så skal 7 også ganges med 5."@da .
+
+f:ligevaerdige-broeker-minutter a f:NumberTask ; f:exercises f:ligevaerdige-broeker ;
+  f:prompt "Hvor mange minutter er 7 tolvtedele af en time?"@da ;
+  f:answer 35 ;
+  f:hint "En time er 60 minutter. Hvor mange minutter er én tolvtedel?"@da ;
+  f:because "60 delt med 12 er 5, og 7 gange 5 er 35."@da .
+
+f:ligevaerdige-broeker-mellem-to a f:NumberTask ; f:exercises f:ligevaerdige-broeker ;
+  f:prompt "Hvilken brøk med nævneren 12 er større end en tredjedel og mindre end en halv?"@da ;
+  f:answer "5/12" ;
+  f:hint "Skriv en tredjedel og en halv som tolvtedele."@da ;
+  f:because "En tredjedel er 4 tolvtedele, og en halv er 6 tolvtedele. Mellem dem er der kun 5."@da .
+
+f:ligevaerdige-broeker-omvej a f:NumberTask ; f:exercises f:ligevaerdige-broeker ;
+  f:prompt "8 tolvtedele er lige så meget som nogle femtendedele. Hvor mange?"@da ;
+  f:answer 10 ;
+  f:hint "12 går ikke op i 15. Forkort først."@da ;
+  f:because "8 tolvtedele er 2 tredjedele. Hver tredjedel er 5 femtendedele, så det er 10."@da .
+
+f:ligevaerdige-broeker-gang-over-kors a f:OrderTask ; f:exercises f:ligevaerdige-broeker ;
+  f:prompt "Læg den mindste brøk først."@da ;
+  f:order ( "3/7"@da "4/9"@da "5/11"@da "1/2"@da ) ;
+  f:hint "Sammenlign dem to ad gangen, og gang over kors."@da ;
+  f:because "3 gange 9 er 27, og 4 gange 7 er 28. 4 gange 11 er 44, og 5 gange 9 er 45. Alle tre er under en halv."@da .
+
+f:ligevaerdige-broeker-lidt-over-en a f:OrderTask ; f:exercises f:ligevaerdige-broeker ;
+  f:prompt "Læg den mindste brøk først."@da ;
+  f:order ( "6/5"@da "5/4"@da "4/3"@da "3/2"@da ) ;
+  f:hint "Hvor meget er hver af dem over en hel?"@da ;
+  f:because "De er en femtedel, en fjerdedel, en tredjedel og en halv over 1."@da .
+
+f:ligevaerdige-broeker-hundrededele a f:NumberTask ; f:exercises f:ligevaerdige-broeker ;
+  f:prompt "Hvor mange hundrededele er 9 femogtyvendedele?"@da ;
+  f:answer 36 ;
+  f:hint "Hvad skal 25 ganges med for at give 100?"@da ;
+  f:because "25 gange 4 er 100, og 9 gange 4 er 36."@da .
+
+f:ligevaerdige-broeker-euklid a f:NumberTask ; f:exercises f:ligevaerdige-broeker ;
+  f:prompt "Forkort 91 over 143 så meget, du kan."@da ;
+  f:answer "7/11" ; f:exact true ;
+  f:hint "Træk det mindste tal fra det største, og bliv ved, til de to tal er ens. Del så med det tal."@da ;
+  f:because "143 minus 91 er 52. Så kommer 91 og 52, 52 og 39, 39 og 13, 26 og 13, og til sidst 13 og 13. Begge tal kan deles med 13."@da .
+
+f:ligevaerdige-broeker-halve-med-smaa-naevnere a f:NumberTask ; f:exercises f:ligevaerdige-broeker ;
+  f:prompt "Hvor mange brøker er præcis en halv, når nævneren er 12 eller mindre? Tæl en halv selv med."@da ;
+  f:answer 6 ;
+  f:hint "Tælleren skal være halvdelen af nævneren. Hvilke nævnere kan halveres?"@da ;
+  f:because "Nævneren kan være 2, 4, 6, 8, 10 og 12."@da .
+
+f:ligevaerdige-broeker-uden-omregning a f:OrderTask ; f:exercises f:ligevaerdige-broeker ;
+  f:prompt "Læg den mindste brøk først."@da ;
+  f:order ( "3/10"@da "1/3"@da "7/20"@da "2/5"@da ) ;
+  f:hint "Hvilken nævner kan de alle få? Prøv 60."@da ;
+  f:because "De er 18, 20, 21 og 24 tresindstyvendedele."@da .
+
+f:ligevaerdige-broeker-tyve-tilsammen a f:NumberTask ; f:exercises f:ligevaerdige-broeker ;
+  f:prompt "En brøk er lige så stor som 2 tredjedele. Tælleren og nævneren er 20 tilsammen. Hvilken brøk er det?"@da ;
+  f:answer "8/12" ; f:exact true ;
+  f:hint "2 og 3 er 5 tilsammen. Hvor meget skal du forlænge med?"@da ;
+  f:because "Forlænger du med 4, får du 8 og 12. Det er 20 tilsammen."@da .
