@@ -1,0 +1,215 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et særskilt script tæller atomerne på begge sider af hvert skema og elektronerne ved hver pol. Rumfang af gas er regnet som lige mange molekyler i lige store rum.
+# Kilderne er åbnet og læst på siderne selv den 25. december 2026.
+
+f:modul-elektrolyse a f:Module ;
+  f:teaches f:elektrolyse ;
+  f:question "Hvordan får man ilt på en rumstation?"@da ;
+  f:steps (
+    [ f:figure "electrolysis-station" ;
+      f:text "400 kilometer over dig bor der mennesker i en rumstation. Udenfor er der næsten ingen luft. Hvert menneske bruger ilt hele døgnet, år efter år. Man kunne sende flasker op, men så skulle der hele tiden nye til. Hvor får de ilten fra? De laver den af vand!"@da ;
+      f:sources (
+        [ f:claim "Anlæg på rumstationen laver ilt om bord."@da ; f:title "ISS ECLSS, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/ISS_ECLSS> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-back" ;
+      f:text "Der er {b:ilt} i vand. Det er en tredjedel af atomerne. Men det sidder fast på brint. Når brint brænder, falder atomerne på plads som vand og giver energi fra sig. Skal de skilles igen, skal de have den samme energi tilbage. Derfor bliver vand ikke til brint og ilt af sig selv."@da ]
+    [ f:figure "electrolysis-pump" ;
+      f:text "Energien kommer fra strøm! Sæt et batteri til to stænger i vand. Batteriet er en pumpe for elektroner. Det {a:suger} dem ud af den ene stang og {b:skubber} dem ind i den anden. Når strøm tvinger et stof til at gå i stykker, hedder det elektrolyse. Lyse kommer af et ord for at løse op."@da ;
+      f:sources (
+        [ f:claim "Elektrolyse er en proces, hvor elektrisk strøm ledes gennem et stof og deler det."@da ; f:title "Elektrolyse, Lex" ; f:url <https://lex.dk/elektrolyse> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-minus" ;
+      f:text "Ved {b:minus} er der for mange elektroner. I vand går ganske få molekyler af sig selv i stykker til en brintion og en hydroxidion. 2 brintioner tager 2 elektroner og bliver til 1 brintmolekyle, der bobler op. Så går nye vandmolekyler i stykker, og der kommer flere. Det er det samme, der skete i citronen."@da ;
+      f:sources (
+        [ f:claim "Kun lidt af rent vand er delt i ioner."@da ; f:title "Electrolysis of water, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Electrolysis_of_water> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-plus" ;
+      f:text "Ved {a:plus} mangler der elektroner. Dér bliver de taget fra vandet. 2 vandmolekyler giver 4 elektroner fra sig og falder fra hinanden. Tilbage er 1 iltmolekyle og 4 brintioner. Brintionerne vandrer mod minus, møder hydroxid på vejen og bliver til vand igen. Så regnskabet går op."@da ;
+      f:sources (
+        [ f:claim "Elektroner bliver afgivet ved den positive pol og optaget ved den negative."@da ; f:title "Elektrolyse, Lex" ; f:url <https://lex.dk/elektrolyse> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-volume" ;
+      f:text "Saml gassen i to rør. Der er altid dobbelt så meget {b:brint} som {a:ilt}. Hvorfor? 2 vand bliver til 2 brintmolekyler og 1 iltmolekyle. Lige mange molekyler fylder lige meget som gas. Så du kan se formlen H₂O med dine egne øjne!"@da ;
+      f:sources (
+        [ f:claim "Der bliver dobbelt så meget brint som ilt."@da ; f:title "Electrolysis of water, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Electrolysis_of_water> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-ions" ;
+      f:text "Prøv med helt rent vand, og der sker næsten intet. Der er for få {a:ioner} til at bære strømmen gennem vandet. Man kommer noget i, der giver ioner, men som ikke selv bliver lavet om. Det kan være soda eller svovlsyre. Ionerne er kun vejen, ligesom saften i citronen."@da ;
+      f:sources (
+        [ f:claim "Man bruger fortyndet svovlsyre, når man deler vand med strøm."@da ; f:title "Elektrolyse, Lex" ; f:url <https://lex.dk/elektrolyse> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-chlorine" ;
+      f:text "Hvorfor ikke bare bordsalt? Jo, men {b:klorionen} har selv en elektron, som er let at tage. Så ved {a:plus} bliver den til klor, og klor er en giftig gas. Derfor bruger man ikke bordsalt i et klasseværelse. Fabrikker gør det med vilje. Næsten al klor bliver lavet sådan."@da ;
+      f:sources (
+        [ f:claim "95 procent af al klor bliver lavet ved elektrolyse af saltopløsninger."@da ; f:title "Klor, Lex" ; f:url <https://lex.dk/klor> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-volt" ;
+      f:text "Et svagt batteri kan slet ikke. Der skal mindst {a:1230 millivolt} til, for hver elektron skal have energi nok. Tusind elektroner med et for svagt skub hjælper ikke. Men to svage batterier på række lægger skubbene sammen, og så kan de. En brændselscelle med brint og ilt kunne højst give de samme 1230 millivolt."@da ;
+      f:sources (
+        [ f:claim "Elektrolyse af vand kræver mindst 1,23 volt."@da ; f:title "Electrolysis of water, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Electrolysis_of_water> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-volt" ;
+      f:text "I virkeligheden skal der lidt mere til. Ved 1230 går det kun lige akkurat, og næsten intet sker. For at få bobler med fart på bruger man et ekstra skub. Det ekstra bliver til varme. Så en brændselscelle giver altid mindre tilbage, end elektrolysen kostede."@da ;
+      f:sources (
+        [ f:claim "Der skal mere end mindstespændingen til, før elektrolyse af vand går i gang for alvor."@da ; f:title "Electrolysis of water, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Electrolysis_of_water> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-space" ;
+      f:text "Nu kan du løse gåden. På rumstationen giver solceller strøm, og strømmen deler vand. {b:Ilten} går ud i kabinen, og man kan trække vejret. Vandet kommer blandt andet fra sved, ånde og tis, som bliver renset. Vand kan bruges igen og igen. Derfor skal der sendes mindre op, end hvis ilten kom i flasker."@da ;
+      f:sources (
+        [ f:claim "Rumstationen laver ilt med elektrolyse."@da ; f:title "ISS ECLSS, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/ISS_ECLSS> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Vand fra urin og fra luften bliver genbrugt på rumstationen."@da ; f:title "ISS ECLSS, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/ISS_ECLSS> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-sabatier" ;
+      f:text "Brinten kan bruges én gang til. Menneskerne puster {a:kuldioxid} ud. Sætter man brint og kuldioxid sammen, bliver der metan og {b:vand}. Vandet går tilbage og bliver til mere ilt. Tæl selv: 8 brint, 1 kulstof og 2 ilt på hver side. Metanen kunne blive til brændstof på Mars."@da ;
+      f:sources (
+        [ f:claim "Kuldioxid og brint bliver til metan og vand i en Sabatier-reaktion på rumstationen."@da ; f:title "ISS ECLSS, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/ISS_ECLSS> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-molten" ;
+      f:text "Strøm kan også rive salt fra hinanden. Men vandet skal væk, ellers tager brinten elektronerne før {a:natrium}. Så man smelter saltet i stedet. Nu er der kun natriumioner til at tage imod ved minus. De får deres elektron igen og bliver til blankt metal."@da ;
+      f:sources (
+        [ f:claim "Natrium laves af smeltet natriumklorid med strøm."@da ; f:title "Downs cell, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Downs_cell> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-davy" ;
+      f:text "I tusinder af år havde ingen set natrium. Det slipper så let sin elektron, at det altid er en ion i naturen. At give den tilbage er svært, men strøm kan. I 1807 brugte Humphry Davy det nye batteri og fandt natrium og {a:kalium}. Året efter fandt han 4 mere."@da ;
+      f:sources (
+        [ f:claim "Davy isolerede natrium og kalium i 1807 og året efter magnesium, calcium, strontium og barium."@da ; f:title "Humphry Davy, Lex" ; f:url <https://lex.dk/Humphry_Davy> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-monument" ;
+      f:text "H.C. Ørsted var den første, der lavede {a:aluminium}. Det var i 1825, og det var ikke helt rent. I årtier var det så svært at lave, at det kostede som sølv. I 1884 fik et kæmpetårn i Washington en fin spids af aluminium. Og det, selv om jorden er fuld af det."@da ;
+      f:sources (
+        [ f:claim "Aluminium blev opdaget i 1825 af H.C. Ørsted."@da ; f:title "Aluminium, Lex" ; f:url <https://lex.dk/aluminium> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Spidsen af Washington Monument er støbt i aluminium, da det kostede som sølv."@da ; f:title "Washington Monument, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Washington_Monument> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-coal-fails" ;
+      f:text "Hvorfor var det så svært? {a:Jern} kan man lave med kul i en ovn, for kulstoffet tager ilten fra jernet. Men aluminium slipper sine elektroner meget lettere end jern. Så det holder ekstra hårdt på ilten, når de først er sammen. Kul er ikke stærkt nok i sådan en ovn. Men strøm er."@da ;
+      f:sources (
+        [ f:claim "Aluminium står langt før jern i spændingsrækken."@da ; f:title "Spændingsrækken, Lex" ; f:url <https://lex.dk/sp%C3%A6ndingsr%C3%A6kken> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-hall" ;
+      f:text "I 1886 fandt to unge mænd på at bruge strøm. Den ene boede i Amerika, den anden i Frankrig, og de kendte ikke hinanden. De opløste {a:aluminiumoxid} i et andet smeltet stof. Så skulle ovnen kun være halvt så varm. Prisen styrtdykkede, og nu pakker vi madpakker ind i det."@da ;
+      f:sources (
+        [ f:claim "Hall og Héroult opfandt metoden hver for sig i 1886."@da ; f:title "Hall–Héroult process, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Aluminiumoxid bliver opløst i smeltet kryolit, så det smelter ved en lavere temperatur."@da ; f:title "Hall–Héroult process, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-recycle" ;
+      f:text "Hver aluminiumion skal have 3 elektroner tilbage. Det koster {a:rigtig meget} strøm. Men en gammel dåse er allerede metal. Den skal kun smeltes. Det bruger cirka 5 ud af 100 dele af energien. Så når du afleverer en dåse, er det mest strøm, du gemmer."@da ;
+      f:sources (
+        [ f:claim "Genbrug af aluminium kræver kun 5 procent af energien."@da ; f:title "Aluminium recycling, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Aluminium_recycling> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-plating" ;
+      f:text "Strøm kan også male med metal. Hæng en ske ved {b:minus} i vand med sølvioner. Hver ion får en elektron og sætter sig på skeen som {a:sølv}. Ved plus går et stykke sølv langsomt i vandet og fylder op. På samme måde kan en vandhane få et blankt lag krom."@da ;
+      f:sources (
+        [ f:claim "Ved elektroplettering får et emne en belægning af metal, fx krom."@da ; f:title "Forkromning, Lex" ; f:url <https://lex.dk/forkromning> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-plating" ;
+      f:text "Hvorfor går det i vand med {a:sølv}, når det ikke gik med natrium? Se på metallernes række. Sølv står efter brint, så sølv får elektronerne ved minus. Natrium står langt før brint, så dér vinder brinten. Rækken giver altså et godt gæt. Men gættet er ikke altid rigtigt, for zink og krom kan godt sætte sig."@da ;
+      f:sources (
+        [ f:claim "Sølv har et højere tal end brint, som er nulpunktet i spændingsrækken."@da ; f:title "Spændingsrækken, Lex" ; f:url <https://lex.dk/sp%C3%A6ndingsr%C3%A6kken> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-wind" ;
+      f:text "Når det blæser meget, er der strøm til overs. Den er svær at gemme. Men man kan dele vand med den og gemme {a:brinten}. Når det er stille, kan en brændselscelle give noget af strømmen tilbage. Resten bliver til varme. Brint kan også drive skibe og fly, hvor et batteri er for tungt."@da ;
+      f:sources (
+        [ f:claim "Brint lavet med strøm fra vindmøller kan blive til brændstof til fly og skibe."@da ; f:title "Power-to-X, Lex" ; f:url <https://lex.dk/Power-to-X> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-count" ;
+      f:text "Der er et smukt regnskab. Hvert brintmolekyle koster 2 {b:elektroner}, altid. Dobbelt så meget strøm eller dobbelt så lang tid giver dobbelt så meget gas. Så man kan tælle elektroner ved at måle bobler! Michael Faraday fandt den lov og gav os ordene ion og elektrolyse."@da ;
+      f:sources (
+        [ f:claim "Faraday indførte ord som elektrolyse, elektrode og ion."@da ; f:title "Michael Faraday, Lex" ; f:url <https://lex.dk/Michael_Faraday> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-1800" ;
+      f:text "I 1800 opfandt Volta batteriet. Få uger efter satte to englændere, Nicholson og Carlisle, ledninger fra det ned i vand. De så bobler! Lavoisier havde allerede vist, at vand kan laves af brint og ilt. Nu kunne enhver skille det ad på et bord. En ny opfindelse åbner tit døren til den næste."@da ;
+      f:sources (
+        [ f:claim "Lavoisier viste i 1783, at vand er en forbindelse af ilt og brint."@da ; f:title "Vand, Lex" ; f:url <https://lex.dk/vand> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Nicholson og Carlisle delte vand med Voltas søjle få uger efter, at den var opfundet i 1800."@da ; f:title "Electrolysis of water, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Electrolysis_of_water> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "electrolysis-back" ;
+      f:text "Så batteri og elektrolyse er den samme vej i hver sin retning. I et batteri går en reaktion af sig selv og {a:giver} strøm. I elektrolyse {b:bruger} du strøm til at tvinge den baglæns. Når du lader en telefon, laver du elektrolyse. Når du tager den ud, er den et batteri igen."@da ]
+  ) ;
+  f:tasks (
+    f:elektrolyse-ti-vand
+    f:elektrolyse-milliliter
+    f:elektrolyse-hvilken-vej
+    f:elektrolyse-klor
+    f:elektrolyse-aluminium-elektroner
+    f:elektrolyse-aluminiumoxid
+    f:elektrolyse-tid
+    f:elektrolyse-giver-eller-bruger
+    f:elektrolyse-ilt-i-rummet
+    f:elektrolyse-hvem-vinder
+    f:elektrolyse-tolv-elektroner
+  ) .
+
+f:elektrolyse-ti-vand a f:NumberTask ; f:exercises f:elektrolyse ;
+  f:prompt "10 vandmolekyler bliver delt med strøm. Hvor mange iltmolekyler bliver der?"@da ;
+  f:answer 5 ;
+  f:hint "Hvor mange iltatomer er der? Hvor mange er der i et iltmolekyle?"@da ;
+  f:because "10 vand har 10 iltatomer. To og to bliver det til 5 molekyler. Der bliver også 10 brintmolekyler."@da .
+
+f:elektrolyse-milliliter a f:NumberTask ; f:exercises f:elektrolyse ;
+  f:prompt "Der er 46 milliliter gas i brintrøret. Hvor mange milliliter er der i iltrøret?"@da ;
+  f:answer 23 ;
+  f:hint "Hvilket rør har mest? Hvor mange gange så meget?"@da ;
+  f:because "Der er altid dobbelt så meget brint. Halvdelen af 46 er 23."@da .
+
+f:elektrolyse-hvilken-vej a f:SortTask ; f:exercises f:elektrolyse ;
+  f:prompt "Der er strøm på. Hvilken stang svømmer hver ion hen til?"@da ;
+  f:groups (
+    [ f:label "Til minus"@da ; f:cards ( f:elektrolyse-hvilken-vej-na f:elektrolyse-hvilken-vej-cu f:elektrolyse-hvilken-vej-h ) ]
+    [ f:label "Til plus"@da ; f:cards ( f:elektrolyse-hvilken-vej-cl f:elektrolyse-hvilken-vej-br f:elektrolyse-hvilken-vej-so ) ]
+  ) ;
+  f:hint "Hvad trækker plus i, og hvad trækker minus i?"@da ;
+  f:because "Modsatte ladninger trækker i hinanden. Så plus-ioner svømmer til minus, og minus-ioner svømmer til plus. Men det er ikke alle, der bliver lavet om, når de kommer frem."@da .
+
+f:elektrolyse-klor a f:NumberTask ; f:exercises f:elektrolyse ;
+  f:prompt "Smeltet salt bliver delt. 2 NaCl bliver til 2 Na og 1 Cl₂. Hvor mange Cl₂ får du af 12 NaCl?"@da ;
+  f:answer 6 ;
+  f:hint "Hvor mange NaCl skal der til ét Cl₂?"@da ;
+  f:because "2 NaCl giver 1 Cl₂, så 12 giver 6. Der bliver også 12 natrium."@da .
+
+f:elektrolyse-aluminium-elektroner a f:NumberTask ; f:exercises f:elektrolyse ;
+  f:prompt "5 aluminiumioner med plus 3 skal blive til metal. Hvor mange elektroner skal strømmen levere?"@da ;
+  f:answer 15 ;
+  f:hint "Hvor mange mangler hver ion for at blive neutral?"@da ;
+  f:because "5 gange 3 er 15. Derfor sluger aluminium så meget strøm."@da .
+
+f:elektrolyse-aluminiumoxid a f:NumberTask ; f:exercises f:elektrolyse ;
+  f:figure "electrolysis-task-alumina" ;
+  f:prompt "Tænk dig, at stængerne ikke går i stykker, og at al ilten bobler op. Hvor mange iltmolekyler bliver der?"@da ;
+  f:answer 3 ;
+  f:hint "Tæl iltatomerne før pilen. De slutter sig sammen to og to."@da ;
+  f:because "2 gange 3 er 6 iltatomer, altså 3 molekyler. I en rigtig fabrik er plus-stangen af kul. Så går ilten sammen med den og bliver mest til kuldioxid."@da ;
+  f:sources (
+    [ f:claim "Stængerne af kul bliver brugt op og bliver til kuldioxid."@da ; f:title "Aluminium, Lex" ; f:url <https://lex.dk/aluminium> ; f:read "2026-12-25"^^xsd:date ] ) .
+
+f:elektrolyse-tid a f:NumberTask ; f:exercises f:elektrolyse ;
+  f:prompt "Et anlæg laver 30 milliliter brint på 10 minutter. Strømmen er den samme hele tiden. Hvor meget brint bliver der på 40 minutter?"@da ;
+  f:answer 120 ;
+  f:hint "Hvor mange gange går der 10 minutter?"@da ;
+  f:because "4 gange så lang tid giver 4 gange så mange elektroner og 4 gange så meget brint. 4 gange 30 er 120 milliliter."@da .
+
+f:elektrolyse-giver-eller-bruger a f:SortTask ; f:exercises f:elektrolyse ;
+  f:prompt "Hvor giver en reaktion strøm, og hvor tvinger strømmen en reaktion baglæns?"@da ;
+  f:groups (
+    [ f:label "Giver strøm"@da ; f:cards ( f:elektrolyse-giver-eller-bruger-lamp f:elektrolyse-giver-eller-bruger-fuel ) ]
+    [ f:label "Strømmen tvinger"@da ; f:cards ( f:elektrolyse-giver-eller-bruger-phone f:elektrolyse-giver-eller-bruger-spoon f:elektrolyse-giver-eller-bruger-metal ) ]
+  ) ;
+  f:hint "Ville det ske af sig selv, hvis du tog stikket ud?"@da ;
+  f:because "Lygten og cellen med brint og ilt går af sig selv. En telefon, der lader, en ske, der får sølv på, og aluminium af malm stopper uden strøm."@da .
+
+f:elektrolyse-ilt-i-rummet a f:OrderTask ; f:exercises f:elektrolyse ;
+  f:prompt "Hvordan bliver tis til luft på en rumstation? Læg det i rækkefølge."@da ;
+  f:order ( "tis og fugtig luft bliver samlet"@da "vandet bliver renset"@da "strøm deler vandet i ilt og brint"@da "brinten går sammen med kuldioxid"@da "der kommer nyt vand ud af det"@da ) ;
+  f:hint "Hvad skal ske, før strømmen kan bruge vandet? Hvad er til overs til sidst?"@da ;
+  f:because "Ilten går ud i kabinen. Brinten er til overs, og sammen med kuldioxid giver den vand igen. Så skal der sendes mindre vand op."@da .
+
+f:elektrolyse-hvem-vinder a f:SortTask ; f:exercises f:elektrolyse ;
+  f:prompt "I hvert glas er der vand, brintioner og ioner af et metal. Der er strøm på. Hvem får elektronerne ved minus? I metallernes række står brint mellem jern og kobber."@da ;
+  f:groups (
+    [ f:label "Metallet sætter sig"@da ; f:cards ( f:elektrolyse-hvem-vinder-ag f:elektrolyse-hvem-vinder-cu ) ]
+    [ f:label "Brinten bobler"@da ; f:cards ( f:elektrolyse-hvem-vinder-na f:elektrolyse-hvem-vinder-mg f:elektrolyse-hvem-vinder-k ) ]
+  ) ;
+  f:hint "Den, der holder hårdest fast i elektroner, tager dem først. Står metallet før eller efter brint i rækken?"@da ;
+  f:because "Sølv og kobber står efter brint, så de tager elektronerne og bliver til metal. Natrium, magnesium og kalium slipper alt for let. Dér tager brinten dem."@da .
+
+f:elektrolyse-tolv-elektroner a f:NumberTask ; f:exercises f:elektrolyse ;
+  f:prompt "Strømmen har sendt 12 elektroner gennem vandet. Hvor mange gasmolekyler er der kommet i alt, brint og ilt lagt sammen?"@da ;
+  f:answer 9 ;
+  f:hint "Hvert H₂ koster 2 elektroner. Hvor mange O₂ hører der til?"@da ;
+  f:because "12 elektroner er 6 par, så det er 6 H₂. Der er halvt så mange O₂, altså 3. 6 og 3 er 9."@da .
+
+f:elektrolyse-hvilken-vej-na a f:Card ; f:label "natriumion"@da ; f:figure "electrolysis-ion-na" ; f:source <https://lex.dk/natrium> .
+f:elektrolyse-hvilken-vej-cu a f:Card ; f:label "kobberion"@da ; f:figure "electrolysis-ion-cu" ; f:source <https://lex.dk/elektrolyse> .
+f:elektrolyse-hvilken-vej-h a f:Card ; f:label "brintion"@da ; f:figure "electrolysis-ion-h" ; f:source <https://lex.dk/brint> .
+f:elektrolyse-hvilken-vej-cl a f:Card ; f:label "klorion"@da ; f:figure "electrolysis-ion-cl" ; f:source <https://lex.dk/klor> .
+f:elektrolyse-hvilken-vej-br a f:Card ; f:label "bromion"@da ; f:figure "electrolysis-ion-br" ; f:source <https://lex.dk/brom> .
+f:elektrolyse-hvilken-vej-so a f:Card ; f:label "sulfation"@da ; f:figure "electrolysis-ion-so" ; f:source <https://lex.dk/svovl> .
+f:elektrolyse-giver-eller-bruger-lamp a f:Card ; f:label "batteri i en lygte"@da ; f:figure "electrolysis-use-lamp" ; f:source <https://lex.dk/batteri> .
+f:elektrolyse-giver-eller-bruger-fuel a f:Card ; f:label "celle med brint og ilt"@da ; f:figure "electrolysis-use-fuel" ; f:source <https://lex.dk/br%C3%A6ndselscelle> .
+f:elektrolyse-giver-eller-bruger-phone a f:Card ; f:label "telefon på opladning"@da ; f:figure "electrolysis-use-phone" ; f:source <https://lex.dk/batteri> .
+f:elektrolyse-giver-eller-bruger-spoon a f:Card ; f:label "ske der får sølv på"@da ; f:figure "electrolysis-use-spoon" ; f:source <https://en.wikipedia.org/wiki/Electroplating> .
+f:elektrolyse-giver-eller-bruger-metal a f:Card ; f:label "aluminium af malm"@da ; f:figure "electrolysis-use-metal" ; f:source <https://en.wikipedia.org/wiki/Hall%E2%80%93H%C3%A9roult_process> .
+f:elektrolyse-hvem-vinder-ag a f:Card ; f:label "sølv"@da ; f:figure "electrolysis-win-ag" ; f:source <https://lex.dk/sp%C3%A6ndingsr%C3%A6kken> .
+f:elektrolyse-hvem-vinder-cu a f:Card ; f:label "kobber"@da ; f:figure "electrolysis-win-cu" ; f:source <https://lex.dk/sp%C3%A6ndingsr%C3%A6kken> .
+f:elektrolyse-hvem-vinder-na a f:Card ; f:label "natrium"@da ; f:figure "electrolysis-win-na" ; f:source <https://lex.dk/natrium> .
+f:elektrolyse-hvem-vinder-mg a f:Card ; f:label "magnesium"@da ; f:figure "electrolysis-win-mg" ; f:source <https://lex.dk/magnesium> .
+f:elektrolyse-hvem-vinder-k a f:Card ; f:label "kalium"@da ; f:figure "electrolysis-win-k" ; f:source <https://lex.dk/kalium> .
