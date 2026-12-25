@@ -23,9 +23,9 @@ flowchart LR
   P --> C
 ```
 
-## Forslag: hvad 1.0 er
+## Hvad 1.0 er
 
-Grænsen er foreslået og afventer redaktøren. Et emne er med i 1.0, når det opfylder mindst én af de to regler. Alt under det i grafen følger med.
+Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 70). Alt under det i grafen følger med.
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
