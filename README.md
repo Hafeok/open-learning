@@ -123,9 +123,10 @@ flowchart LR
 | `matematik.ttl`, `curriculum/` | Emnerne og deres afhængigheder, én fil pr. fag |
 | `content/` | Moduler, opgaver, mål, figurer og lydfiler |
 | `src/Fundament.Domain` | Graf, projektioner, events og lager. Kender ikke browseren |
+| `src/Fundament.Design` | [Designsystemet](src/Fundament.Design/README.md): farver, skrift, ikoner og komponenter. Se det på `/design`, når app'en kører |
 | `src/Fundament.App` | App'en i Blazor WebAssembly |
 | `server/` | Ét script, der gør en Ubuntu-server og enhederne klar |
-| `tools/` | Værktøjer til lydfiler, dyrenes stamtræ og det periodiske system |
+| `tools/` | Værktøjer til figurer, lydfiler, dyrenes stamtræ og det periodiske system |
 | `tests/` | Enhedstest og kontrol af indhold og facit. `tests/e2e` prøver app'en i Chromium |
 
 ```bash
