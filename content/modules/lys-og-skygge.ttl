@@ -1,15 +1,19 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Konceptet kræver ingenting. Derfor er der ingen tal i opgaverne.
 # Kontrol af facit: et script læser, hvor Solen, pælen og hånden står på hver tegning, og regner ud, hvor en ret linje gennem toppen rammer.
 # Tegningerne er ikke i rigtigt forhold: Solen er i virkeligheden meget længere væk.
 #
 # Skyggens længde ved vintersolhverv: i København står Solen cirka 11 grader over horisonten midt på dagen. 1 delt med tangens til 11 grader er 5,1. I Skagen er det cirka 9 grader og 6,4.
-# Lyset er 499 sekunder undervejs fra Solen, altså 8 minutter og 19 sekunder (https://lex.dk/Solen).
+# Lyset er 499 sekunder undervejs fra Solen, altså 8 minutter og 19 sekunder.
 
 f:modul-lys-og-skygge a f:Module ;
   f:teaches f:lys-og-skygge ;
   f:question "Hvorfor er din skygge lang om morgenen og kort midt på dagen?"@da ;
+  f:sources (
+    [ f:claim "Skygge er et mørkt område bag en ting, der bliver belyst."@da ; f:title "Skygge" ; f:url <https://lex.dk/skygge> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
   f:steps (
     [ f:figure "shadow-blocks" ;
       f:text "Lys går lige ud. Når {a:solstrålerne} rammer en pæl, kan de ikke komme igennem. Bag pælen er der mørkere. Det er skyggen."@da ]
@@ -36,7 +40,10 @@ f:modul-lys-og-skygge a f:Module ;
     [ f:figure "shadow-eight-minutes" ;
       f:text "Lys er det hurtigste, der findes. {a:Solens lys} er alligevel 8 minutter om at nå {b:Jorden}, fordi der er så langt. Det lys, du ser nu, forlod Solen for 8 minutter siden."@da ]
     [ f:figure "shadow-moon" ;
-      f:text "Jorden har også en skygge. Den er kæmpestor og peger væk fra Solen. Nogle gange kører Månen ind i den. Det hedder en måneformørkelse. Så bliver Månen mørk og rødlig."@da ]
+      f:text "Jorden har også en skygge. Den er kæmpestor og peger væk fra Solen. Nogle gange kører Månen ind i den. Det hedder en måneformørkelse. Så bliver Månen mørk og rødlig."@da ;
+      f:sources (
+        [ f:claim "Månen ser rød ud under en måneformørkelse."@da ; f:title "Måneformørkelse" ; f:url <https://lex.dk/måneformørkelse> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:lys-og-skygge-hvilken-side
@@ -121,29 +128,29 @@ f:lys-og-skygge-daase a f:SortTask ; f:exercises f:lys-og-skygge ;
   f:hint "Lys på dåsen forfra. Lys så på bunden. Prøv med en rigtig dåse."@da ;
   f:because "Lyser du på bunden, er skyggen en cirkel. Lyser du på siden, er den en firkant. En dåse har ingen spidser som en stjerne."@da .
 
-f:skygge-side-1 a f:Card ; f:label "pæl 1"@da ; f:figure "shadow-side-a" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-side-2 a f:Card ; f:label "pæl 2"@da ; f:figure "shadow-side-b" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-side-3 a f:Card ; f:label "pæl 3"@da ; f:figure "shadow-side-c" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-side-4 a f:Card ; f:label "pæl 4"@da ; f:figure "shadow-side-d" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-side-5 a f:Card ; f:label "pæl 5"@da ; f:figure "shadow-side-e" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-laengde-1 a f:Card ; f:label "pæl 1"@da ; f:figure "shadow-length-a" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-laengde-2 a f:Card ; f:label "pæl 2"@da ; f:figure "shadow-length-b" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-laengde-3 a f:Card ; f:label "pæl 3"@da ; f:figure "shadow-length-c" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-laengde-4 a f:Card ; f:label "pæl 4"@da ; f:figure "shadow-length-d" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-laengde-5 a f:Card ; f:label "pæl 5"@da ; f:figure "shadow-length-e" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-tegning-1 a f:Card ; f:label "tegning 1"@da ; f:figure "shadow-true-a" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-tegning-2 a f:Card ; f:label "tegning 2"@da ; f:figure "shadow-true-b" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-tegning-3 a f:Card ; f:label "tegning 3"@da ; f:figure "shadow-true-c" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-tegning-4 a f:Card ; f:label "tegning 4"@da ; f:figure "shadow-true-d" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-tegning-5 a f:Card ; f:label "tegning 5"@da ; f:figure "shadow-true-e" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-vaeg-1 a f:Card ; f:label "væg 1"@da ; f:figure "shadow-wall-a" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-vaeg-2 a f:Card ; f:label "væg 2"@da ; f:figure "shadow-wall-b" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-vaeg-3 a f:Card ; f:label "væg 3"@da ; f:figure "shadow-wall-c" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-vaeg-4 a f:Card ; f:label "væg 4"@da ; f:figure "shadow-wall-d" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-cirkel a f:Card ; f:label "cirkel"@da ; f:figure "shape-circle" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-firkant a f:Card ; f:label "firkant"@da ; f:figure "shape-rect" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-trekant a f:Card ; f:label "trekant"@da ; f:figure "shape-triangle" ; f:source <https://denstoredanske.lex.dk/skygge> .
-f:skygge-stjerne a f:Card ; f:label "stjerne"@da ; f:figure "shape-star" ; f:source <https://denstoredanske.lex.dk/skygge> .
+f:skygge-side-1 a f:Card ; f:label "pæl 1"@da ; f:figure "shadow-side-a" ; f:source <https://lex.dk/skygge> .
+f:skygge-side-2 a f:Card ; f:label "pæl 2"@da ; f:figure "shadow-side-b" ; f:source <https://lex.dk/skygge> .
+f:skygge-side-3 a f:Card ; f:label "pæl 3"@da ; f:figure "shadow-side-c" ; f:source <https://lex.dk/skygge> .
+f:skygge-side-4 a f:Card ; f:label "pæl 4"@da ; f:figure "shadow-side-d" ; f:source <https://lex.dk/skygge> .
+f:skygge-side-5 a f:Card ; f:label "pæl 5"@da ; f:figure "shadow-side-e" ; f:source <https://lex.dk/skygge> .
+f:skygge-laengde-1 a f:Card ; f:label "pæl 1"@da ; f:figure "shadow-length-a" ; f:source <https://lex.dk/skygge> .
+f:skygge-laengde-2 a f:Card ; f:label "pæl 2"@da ; f:figure "shadow-length-b" ; f:source <https://lex.dk/skygge> .
+f:skygge-laengde-3 a f:Card ; f:label "pæl 3"@da ; f:figure "shadow-length-c" ; f:source <https://lex.dk/skygge> .
+f:skygge-laengde-4 a f:Card ; f:label "pæl 4"@da ; f:figure "shadow-length-d" ; f:source <https://lex.dk/skygge> .
+f:skygge-laengde-5 a f:Card ; f:label "pæl 5"@da ; f:figure "shadow-length-e" ; f:source <https://lex.dk/skygge> .
+f:skygge-tegning-1 a f:Card ; f:label "tegning 1"@da ; f:figure "shadow-true-a" ; f:source <https://lex.dk/skygge> .
+f:skygge-tegning-2 a f:Card ; f:label "tegning 2"@da ; f:figure "shadow-true-b" ; f:source <https://lex.dk/skygge> .
+f:skygge-tegning-3 a f:Card ; f:label "tegning 3"@da ; f:figure "shadow-true-c" ; f:source <https://lex.dk/skygge> .
+f:skygge-tegning-4 a f:Card ; f:label "tegning 4"@da ; f:figure "shadow-true-d" ; f:source <https://lex.dk/skygge> .
+f:skygge-tegning-5 a f:Card ; f:label "tegning 5"@da ; f:figure "shadow-true-e" ; f:source <https://lex.dk/skygge> .
+f:skygge-vaeg-1 a f:Card ; f:label "væg 1"@da ; f:figure "shadow-wall-a" ; f:source <https://lex.dk/skygge> .
+f:skygge-vaeg-2 a f:Card ; f:label "væg 2"@da ; f:figure "shadow-wall-b" ; f:source <https://lex.dk/skygge> .
+f:skygge-vaeg-3 a f:Card ; f:label "væg 3"@da ; f:figure "shadow-wall-c" ; f:source <https://lex.dk/skygge> .
+f:skygge-vaeg-4 a f:Card ; f:label "væg 4"@da ; f:figure "shadow-wall-d" ; f:source <https://lex.dk/skygge> .
+f:skygge-cirkel a f:Card ; f:label "cirkel"@da ; f:figure "shape-circle" ; f:source <https://lex.dk/skygge> .
+f:skygge-firkant a f:Card ; f:label "firkant"@da ; f:figure "shape-rect" ; f:source <https://lex.dk/skygge> .
+f:skygge-trekant a f:Card ; f:label "trekant"@da ; f:figure "shape-triangle" ; f:source <https://lex.dk/skygge> .
+f:skygge-stjerne a f:Card ; f:label "stjerne"@da ; f:figure "shape-star" ; f:source <https://lex.dk/skygge> .
 f:lyskilde-sol a f:Card ; f:label "Solen"@da ; f:figure "light-sun" ; f:source <https://lex.dk/lys_-_fysisk_begreb> .
 f:lyskilde-maane a f:Card ; f:label "Månen"@da ; f:figure "light-moon" ; f:source <https://lex.dk/lys_-_fysisk_begreb> .
 f:lyskilde-spejl a f:Card ; f:label "spejl"@da ; f:figure "light-mirror" ; f:source <https://lex.dk/lys_-_fysisk_begreb> .

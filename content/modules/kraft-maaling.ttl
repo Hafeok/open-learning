@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Emnet kræver ikke plus eller minus. Alt kan tælles eller aflæses.
 #
@@ -6,12 +7,8 @@
 # - Viserne, pilenes længde i tern og fjedrenes længde er læst i svg-filerne af et script.
 # - Jorden trækker med 9,8 newton i 1 kilogram. Teksten siger cirka 10. Et æble på 100 gram giver cirka 1 newton, og en liter mælk vejer 1,03 kilogram.
 # - En voksen på 70 kilogram giver 700 newton, og en lille bil på 1000 kilogram giver 10.000.
-# - 1 newton giver 1 kilogram en fart på 1 meter i sekundet på 1 sekund. Det er enhedens definition: https://lex.dk/newton_-_enhed
+# - 1 newton giver 1 kilogram en fart på 1 meter i sekundet på 1 sekund. Det er enhedens definition.
 #
-# Kilder: saltvandskrokodillens bid, 16.460 newton: https://www.nationalgeographic.com/animals/article/120315-crocodiles-bite-force-erickson-science-plos-one-strongest
-# Saturn V, cirka 35 millioner newton ved starten: https://www.nasa.gov/centers-and-facilities/marshall/nasas-saturn-v/
-# Hookes lov: https://lex.dk/Hookes_lov
-# Siderne er fundet med søgning eller kendt i forvejen. De kunne ikke åbnes, da modulet blev skrevet.
 
 f:modul-kraft-maaling a f:Module ;
   f:teaches f:kraft-maaling ;
@@ -22,7 +19,10 @@ f:modul-kraft-maaling a f:Module ;
     [ f:figure "newton-apple" ;
       f:text "Kræfter måles i newton, og man skriver N. {b:1 newton} er cirka så hårdt, som Jorden trækker i {a:et lille æble}. Læg et æble i hånden. Det skubber til hånden med cirka 1 newton."@da ]
     [ f:figure "newton-spring" ;
-      f:text "Hvordan måler man et træk? Med {a:en fjeder}. Hæng 1 æble i den, og den bliver lidt længere. Hæng 2 æbler i, og den bliver dobbelt så meget længere. Sådan bliver det ved, så længe man ikke trækker for hårdt."@da ]
+      f:text "Hvordan måler man et træk? Med {a:en fjeder}. Hæng 1 æble i den, og den bliver lidt længere. Hæng 2 æbler i, og den bliver dobbelt så meget længere. Sådan bliver det ved, så længe man ikke trækker for hårdt."@da ;
+      f:sources (
+        [ f:claim "En fjeder bliver længere i takt med kraften, så længe man ikke trækker for hårdt."@da ; f:title "Hookes lov" ; f:url <https://lex.dk/Hookes_lov> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "newton-spring" ;
       f:text "Hvorfor bliver fjederen kun lidt længere? De små dele i metallet bliver trukket lidt fra hinanden, og så trækker de tilbage. Jo mere de er trukket fra hinanden, jo hårdere trækker de. Til sidst trækker {a:fjederen} lige så hårdt som æblet."@da ]
     [ f:figure "newton-meter" ;
@@ -44,9 +44,16 @@ f:modul-kraft-maaling a f:Module ;
     [ f:figure "newton-bath" ;
       f:text "En badevægt er også en kraftmåler. Den mærker, hvor hårdt {a:du trykker}, fordi noget indeni giver sig ligesom {b:fjedre}. Den viser bare kilogram i stedet for newton. 1 kilogram er cirka det, en liter mælk vejer."@da ]
     [ f:figure "newton-big" ;
-      f:text "Kræfter kan være meget store. En saltvandskrokodille kan bide med over 16.000 newton. Den raket, der fløj mennesker til Månen, skubbede med omkring 35 millioner newton ved starten. Så hårdt trækker Jorden i 3500 små biler."@da ]
+      f:text "Kræfter kan være meget store. En saltvandskrokodille kan bide med over 16.000 newton. Den raket, der fløj mennesker til Månen, skubbede med omkring 33 millioner newton ved starten. Så hårdt trækker Jorden i 3300 små biler."@da ;
+      f:sources (
+        [ f:claim "En saltvandskrokodille er målt til at bide med 16.414 newton."@da ; f:title "Saltwater crocodile" ; f:url <https://en.wikipedia.org/wiki/Saltwater_crocodile> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Raketten Saturn V skubbede med omkring 33 millioner newton ved starten."@da ; f:title "Saturn V" ; f:url <https://en.wikipedia.org/wiki/Saturn_V> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "newton-one" ;
-      f:text "Hvem har bestemt, hvor stor en newton er? Den passer sammen med de andre enheder. Skub til {b:1 kilogram på glat is} med {a:1 newton} i 1 sekund. Så glider det bagefter 1 meter hvert sekund. Enheden har navn efter Isaac Newton, som fandt reglerne for kræfter for over 300 år siden."@da ]
+      f:text "Hvem har bestemt, hvor stor en newton er? Den passer sammen med de andre enheder. Skub til {b:1 kilogram på glat is} med {a:1 newton} i 1 sekund. Så glider det bagefter 1 meter hvert sekund. Enheden har navn efter Isaac Newton, som fandt reglerne for kræfter for over 300 år siden."@da ;
+      f:sources (
+        [ f:claim "1 newton er den kraft, der giver 1 kilogram 1 meter i sekundet mere fart hvert sekund."@da ; f:title "Newton" ; f:url <https://lex.dk/newton> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:kraft-maaling-aflaes-7

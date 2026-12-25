@@ -223,6 +223,72 @@ public sealed record LineTask(
     public override bool CanShow(string answer) => Ticks.Select(t => t.ToString()).Contains(answer);
 }
 
+/// <summary>A point in a plane: how far across, and how far up.</summary>
+public readonly record struct PlanePoint(Numeral X, Numeral Y)
+{
+    /// <summary>Reads a point from the content, where it is "3 -2", or null when it is not one.</summary>
+    public static PlanePoint? Parse(string text) =>
+        text.Split(' ') is [var x, var y] && Numeral.Parse(x) is { } across && Numeral.Parse(y) is { } up ? new(across, up) : null;
+
+    /// <summary>The point as the log keeps it. The semicolon keeps it apart from the comma in a decimal.</summary>
+    public override string ToString() => $"({X}; {Y})";
+}
+
+/// <summary>One of the two number lines in a plane.</summary>
+/// <param name="Name">What the numbers count, such as "timer".</param>
+public sealed record PlaneAxis(Numeral From, Numeral To, Numeral Step, string? Name = null)
+{
+    /// <summary>With fewer lines the child could guess, and with more they are too close to hit.</summary>
+    public const int MinTicks = 6;
+    public const int MaxTicks = 13;
+
+    public IReadOnlyList<Numeral> Ticks { get; } = Step.Value > 0 && To.Value > From.Value
+        ? Enumerable.Range(0, From.StepsTo(To, Step) + 1).Select(i => From.Plus(Step, i)).ToList()
+        : [];
+
+    public bool IsPossible => Ticks.Count is >= MinTicks and <= MaxTicks && Ticks[^1] == To;
+}
+
+/// <summary>Put points at their places in a coordinate system. Every crossing of two lines is a place, so the answer is exact.</summary>
+/// <param name="Points">The points to place. Their order does not matter.</param>
+/// <param name="Given">Points that are drawn there already.</param>
+public sealed record PointTask(
+    string Id, string ConceptId, string Prompt, string Hint, string Because,
+    IReadOnlyList<PlanePoint> Points, PlaneAxis Across, PlaneAxis Up, IReadOnlyList<PlanePoint> Given)
+    : LearningTask(Id, ConceptId, Prompt, Hint, Because)
+{
+    public const int MaxPoints = 6;
+
+    // No Form: to place a point is what the child learns here, and not another way to show a number.
+
+    /// <summary>Whether all points are different and have a place, and the answer is not drawn there already.</summary>
+    public bool IsPossible =>
+        Across.IsPossible && Up.IsPossible && Points.Count is >= 1 and <= MaxPoints
+        && Points.Concat(Given).All(HasPlace) && Points.Concat(Given).Distinct().Count() == Points.Count + Given.Count;
+
+    public override bool IsCorrect(string answer) => Read(answer) is { } placed && placed.ToHashSet().SetEquals(Points);
+
+    public override bool CanShow(string answer) => Read(answer) is not null;
+
+    public static string Format(IEnumerable<PlanePoint> points) =>
+        string.Join(Separator, points.OrderBy(p => p.X.Value).ThenBy(p => p.Y.Value));
+
+    /// <summary>The points of an answer, or null when it is not an answer to this task.</summary>
+    public IReadOnlyList<PlanePoint>? Read(string? answer)
+    {
+        List<PlanePoint?>? points = answer?.Split(Separator)
+            .Select(t => t is ['(', .. var inside, ')'] ? PlanePoint.Parse(inside.Replace("; ", " ")) : null).ToList();
+        return points is not null && points.Count == Points.Count && points.Distinct().Count() == points.Count
+            && points.All(p => p is { } point && HasPlace(point) && !Given.Contains(point))
+            ? points.Select(p => p!.Value).ToList()
+            : null;
+    }
+
+    private bool HasPlace(PlanePoint point) => Across.Ticks.Contains(point.X) && Up.Ticks.Contains(point.Y);
+
+    private const string Separator = ", ";
+}
+
 /// <summary>Put all the tiles in order. The prompt says which end comes first.</summary>
 /// <param name="Order">The tiles in the right order.</param>
 public sealed record OrderTask(
