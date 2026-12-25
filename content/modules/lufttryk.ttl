@@ -1,0 +1,322 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: 1 hPa for hver 8 meter er 12 Pa pr. meter afrundet, og gælder kun nær jorden. 80 delt med 8 er 10, og 1010 minus 10 er 1000.
+# Linjerne på kortene er tegnet med 4 hPa imellem: 1012, 1008, 1004, 1000.
+# Laveste målte tryk: Lex siger 856 hPa, som teksten bruger. Engelsk Wikipedia har 870.
+# Høj sommer og høj vinter er almindelige træk, ikke love. Det siger teksten.
+
+f:modul-lufttryk a f:Module ;
+  f:teaches f:lufttryk ;
+  f:question "Hvordan kan et tal om luften sige, om det bliver regnvejr?"@da ;
+  f:steps (
+    [ f:figure "front-question" ;
+      f:text "Et barometer måler, hvor hårdt luften trykker. {a:Viseren} falder, og næste dag regner det. Men måleren har jo ikke set en eneste sky. Hvordan kan et enkelt tal vide noget om i morgen?"@da ]
+    [ f:figure "front-column" ;
+      f:text "Over dig står en lang søjle af {b:luft}, og den vejer noget. Vægten giver trykket. Ved havet er det omkring 1013 hektopascal. Det skrives hPa. 1 bar er 1000 hPa, så det er bare et finere mål for det samme."@da ;
+      f:sources (
+        [ f:claim "Luftens standardtryk er 1013,25 hPa, og trykket varierer med vejret."@da ; f:title "Lufttryk, Lex" ; f:url <https://lex.dk/lufttryk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-merc" ;
+      f:text "Hvordan vejer man luft? Omkring 1643 fyldte Torricelli et rør med {a:kviksølv} og vendte det om i en skål. Lidt løb ud, og så stoppede det! {b:Luften} trykkede på skålen og holdt søjlen oppe, 76 centimeter højt. Over søjlen er der næsten ingenting, så intet trykker igen. Med vand skulle røret have været over 10 meter."@da ;
+      f:sources (
+        [ f:claim "Torricelli får æren for barometret i 1643. Luftens tryk holder kviksølvet oppe."@da ; f:title "Barometer, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Barometer> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "760 mm kviksølv er 1013,25 hPa."@da ; f:title "Barometer, Lex" ; f:url <https://lex.dk/barometer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-box" ;
+      f:text "I dag måler man uden kviksølv, for det er giftigt. Et almindeligt barometer har en tynd dåse, der næsten er tom for luft. Når {b:luften} trykker hårdere, bliver dåsen klemt lidt. En arm gør den lille bevægelse stor, så {a:viseren} flytter sig."@da ;
+      f:sources (
+        [ f:claim "Et aneroidbarometer har næsten lufttomme metaldåser, der flytter en viser."@da ; f:title "Barometer, Lex" ; f:url <https://lex.dk/barometer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-hill" ;
+      f:text "Går du op ad et bjerg, er der mindre luft over dig. Så falder {b:trykket}, også selv om vejret er det samme. Derfor regner man alle målinger om til havets højde, før de kommer på kortet. Ellers ville et bjerg altid ligne dårligt vejr."@da ;
+      f:sources (
+        [ f:claim "Målinger i en højde regnes om til havoverfladen."@da ; f:title "Lufttryk, Lex" ; f:url <https://lex.dk/lufttryk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-altimeter" ;
+      f:text "Nær jorden falder trykket cirka {b:1 hPa} for hver 8 meter, du kommer op. En telefon med en trykmåler kan mærke, at du går op ad trappen. Piloter måler højde på den måde. Når vejret skifter, må de stille måleren om, for ellers viser den forkert."@da ;
+      f:sources (
+        [ f:claim "Nær jordoverfladen falder trykket cirka 12 Pa for hver meter."@da ; f:title "Hydrostatik, Lex" ; f:url <https://lex.dk/hydrostatik> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-hl" ;
+      f:text "Nu til vejret. Et sted med mere luft over sig end naboerne har {b:højtryk}. Det skrives H. Et sted med mindre har {a:lavtryk}, L. Det er altid i forhold til naboerne. Luften bliver skubbet fra højt mod lavt, og det mærker du som vind."@da ;
+      f:sources (
+        [ f:claim "Et lavtryk er et område, hvor lufttrykket er lavere end omgivelsernes."@da ; f:title "Lavtryk, Lex" ; f:url <https://lex.dk/lavtryk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-iso-dots" ;
+      f:text "Hvordan tegner man noget, man ikke kan se? Mange mennesker måler på samme tid. Så tegner man en linje gennem alle steder med {a:det samme tal}. Sådan en linje hedder en isobar. Iso betyder ens, og bar kommer af et ord for tryk."@da ;
+      f:sources (
+        [ f:claim "En isobar er en linje gennem punkter med samme lufttryk. Ordet er græsk."@da ; f:title "Isobar, Lex" ; f:url <https://lex.dk/isobar> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-iso" ;
+      f:text "Linjerne lukker sig i ringe om {b:høje tryk} og {a:lave tryk}. Det ligner et kort over et landskab. H er bakker af tryk, og L er huller. To linjer kan aldrig krydse hinanden. Ét sted kan jo ikke have to tryk på én gang."@da ]
+    [ f:figure "front-steep" ;
+      f:text "Hvor blæser det mest? Tænk på {b:en bold} på en bakke. Er bakken stejl, får den stort skub. Når {a:linjerne} ligger tæt, falder trykket hurtigt hen over kort afstand. Så er skubbet stort, og vinden er stærk. Langt imellem linjerne giver næsten stille vejr."@da ]
+    [ f:figure "front-spiral" ;
+      f:text "Man skulle tro, at luften løb lige ind i hullet. Men set fra rummet snor den sig. Hos os går vinden {a:mod uret} om et lavtryk og {b:med uret} om et højtryk. Hvad får den til at dreje?"@da ;
+      f:sources (
+        [ f:claim "På den nordlige halvkugle går vinden med uret om et højtryk og mod uret om et lavtryk."@da ; f:title "Lavtryk, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Lavtryk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-carousel" ;
+      f:text "Det gør Jorden. Tænk på en karrusel, der drejer mod uret. {a:Du} står i midten og kaster en bold mod en ven på kanten. Mens {b:bolden} flyver, drejer din ven videre. Set fra karrusellen bøjer bolden til højre. Ingen skubber til den, for det er gulvet, der flytter sig."@da ;
+      f:sources (
+        [ f:claim "En bold, der kastes på en karrusel, ser ud til at bøje af for den, der drejer med."@da ; f:title "Coriolis force, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Coriolis_force> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-turn" ;
+      f:text "Vi bor alle på den karrusel. Set ned på Nordpolen drejer Jorden mod uret. Luft på langfart {a:bøjer til højre} hos os. Følg pilen, som om du selv gik den vej. Syd for ækvator bøjer den til venstre. Det hedder corioliskraften."@da ;
+      f:sources (
+        [ f:claim "Corioliskraften bøjer vinden mod højre på den nordlige og mod venstre på den sydlige halvkugle."@da ; f:title "Vind, Lex" ; f:url <https://lex.dk/vind> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-miss" ;
+      f:text "Sæt de to ting sammen. {b:Luften} er på vej ind mod {a:L}, men bøjer til højre og rammer ved siden af. Nu har den hullet på sin venstre side. Trykket skubber den ind mod hullet, og drejningen holder den ude. Så løber den rundt, og med hullet til venstre er det mod uret."@da ]
+    [ f:figure "front-spiral" ;
+      f:text "Om et {b:højtryk} er det omvendt. Dér løber luften udad og bøjer til højre, og så går den med uret. Nær jorden bremser træer og huse vinden. Så bøjer den mindre, og ved {a:lavtrykket} snor den sig langsomt ind."@da ;
+      f:sources (
+        [ f:claim "Ved jordoverfladen bremser friktion vinden, så den løber i en spiral ind mod lavtrykket."@da ; f:title "Vind, Lex" ; f:url <https://lex.dk/vind> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-bath" ;
+      f:text "Drejer vandet i badekarret så modsat i Danmark og Australien? Nej. {b:Badekarret} er alt for lille og tømmes alt for hurtigt. Det er karrets form og små skub i vandet, der bestemmer. {a:Jordens drejning} kan kun styre vand og luft, når strømmen er kæmpestor og varer længe."@da ;
+      f:sources (
+        [ f:claim "Det passer ikke, at badekar tømmes hver sin vej på de to halvkugler."@da ; f:title "Coriolis force, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Coriolis_force> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-low-up" ;
+      f:text "Nu kan vi svare på spørgsmålet. I et lavtryk løber {a:luften} ind fra alle sider. Den kan ikke gå ned i jorden, så den må op. Dér bliver den kold. I kold luft bliver mere af vanddampen til dråber, så der kommer skyer og regn."@da ;
+      f:sources (
+        [ f:claim "Vejret i et lavtryk er ofte præget af skyer, nedbør og kraftig vind."@da ; f:title "Lavtryk, Lex" ; f:url <https://lex.dk/lavtryk> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kold luft kan rumme mindre vanddamp end varm luft."@da ; f:title "Luftfugtighed, Lex" ; f:url <https://lex.dk/luftfugtighed> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-pump" ;
+      f:text "Hvorfor bliver luft kold af at stige? Højt oppe er trykket lavt, så {b:luften} breder sig ud. Den skubber naboluften væk, og det arbejde betaler den med sin egen varme. Det omvendte kender du fra en cykelpumpe. Klemmer du {a:luften} sammen, bliver pumpen varm."@da ;
+      f:sources (
+        [ f:claim "Luft, der stiger op til lavere tryk, udvider sig og bliver kold."@da ; f:title "Warm front, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Warm_front> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-high-down" ;
+      f:text "I et højtryk er det omvendt. {b:Luften} synker langsomt ned og løber ud til siderne. På vejen ned bliver den presset sammen og varmere, ligesom i cykelpumpen. Skyerne tørrer ind, så himlen er tit klar. Klare nætter om vinteren bliver meget kolde. Jorden sender varme ud mod rummet, og der er ingen skyer til at fange den."@da ;
+      f:sources (
+        [ f:claim "Om natten slipper varmen fra jorden væk, når der ingen skyer er."@da ; f:title "High-pressure area, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/High-pressure_area> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Luft, der synker, bliver varmere og tørrere, så højtryk som regel giver klar himmel."@da ; f:title "High-pressure area, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/High-pressure_area> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-fill" ;
+      f:text "Hvorfor bliver hullet ikke bare fyldt op? Luften stiger jo til vejrs. Højt oppe blæser stærke vinde, der nogle steder spreder sig og trækker luften med væk. Forsvinder der {b:mere} foroven, end der løber ind forneden, falder trykket endnu mere. Vender det, bliver lavtrykket fyldt og dør."@da ;
+      f:sources (
+        [ f:claim "Når luft forsvinder ud af toppen af søjlen, falder trykket ved jorden."@da ; f:title "Extratropical cyclone, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Extratropical_cyclone> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-masses" ;
+      f:text "Mange af vores lavtryk bliver født over Atlanterhavet. Dér mødes {b:kold luft} fra nord og {a:varm luft} fra syd. De blander sig ikke ret godt. Grænsen mellem dem hedder en front. Når den varme luft bliver tvunget op, begynder et lavtryk."@da ;
+      f:sources (
+        [ f:claim "De vandrende lavtryk hos os dannes, når varm og kold luft mødes i polarfronten."@da ; f:title "Lavtryk, Lex" ; f:url <https://lex.dk/lavtryk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-warm" ;
+      f:text "Kommer {a:varm luft} mod {b:kold}, er den varme lettest. Den glider op ad den kolde luft som op ad en meget lang og flad bakke. Det er en varmfront. Først ser du tynde, høje skyer. Mange timer senere kommer den jævne regn."@da ;
+      f:sources (
+        [ f:claim "Ved en varmfront ses først tynde cirrusstriber og siden et udbredt skydække."@da ; f:title "Varmfront, Lex" ; f:url <https://lex.dk/varmfront> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Frontfladen hælder kun lidt, oftest mellem 1:200 og 1:100."@da ; f:title "Front (meteorologi), Store norske leksikon" ; f:url <https://snl.no/front_-_meteorologi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-cold" ;
+      f:text "Ved en koldfront er det {b:den kolde luft}, der rykker frem. Den er tung og skubber sig ind under {a:den varme}. Kanten er stejlere, så den varme luft bliver løftet hurtigt. Det giver høje skyer og kraftig regn, tit kun i kort tid, og nogle gange torden."@da ;
+      f:sources (
+        [ f:claim "En koldfront giver kortvarig, men ofte kraftig nedbør, til tider med torden."@da ; f:title "Koldfront, Lex" ; f:url <https://lex.dk/koldfront> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-symbols" ;
+      f:text "På et vejrkort har {b:koldfronten} trekanter, som istapper. {a:Varmfronten} har halvcirkler, som små sole. De sidder på den side, fronten er på vej hen. Så kan du se på ét billede, hvem der skubber til hvem."@da ;
+      f:sources (
+        [ f:claim "Koldfronten tegnes blå med trekanter og varmfronten rød med halvcirkler, der peger i retningen."@da ; f:title "Front (meteorologi), Store norske leksikon" ; f:url <https://snl.no/front_-_meteorologi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-map" ;
+      f:text "Her er det hele samlet. Et {a:lavtryk} er på vej mod Danmark. Foran går varmfronten, og bagved kommer koldfronten. Imellem dem ligger en trekant af {a:varm luft}. Tænk dig, at lavtrykket glider mod højre hen over Danmark. Så ved du, hvad der kommer hvornår."@da ]
+    [ f:figure "front-pass" ;
+      f:text "Sådan føles det på jorden. Først tynde skyer, så jævn regn. Bagefter bliver det lunt og diset. Så kommer koldfronten med en kraftig byge. Bag den klarer det op, og det bliver køligere. Trykket falder, mens fronten nærmer sig, og stiger brat, når koldfronten er gået forbi."@da ;
+      f:sources (
+        [ f:claim "Trykket falder, når en koldfront nærmer sig, og stiger brat, når den er passeret."@da ; f:title "Cold front, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Cold_front> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Bag koldfronten klarer det op med byger, og vinden drejer mod vest og nordvest."@da ; f:title "Koldfront, Lex" ; f:url <https://lex.dk/koldfront> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-occluded" ;
+      f:text "Koldfronten er tit hurtigst, for tung luft skubber let den lette væk. Den indhenter varmfronten til sidst. Så bliver {a:den varme luft} løftet helt fri af jorden. Nu er der {b:kold luft} under det hele. Det hedder en okklusion. Den tegnes med både trekanter og halvcirkler. Lavtrykket er nu ved at være gammelt."@da ;
+      f:sources (
+        [ f:claim "Koldfronter går hurtigere end varmfronter, for kold luft er tættere."@da ; f:title "Cold front, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Cold_front> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Okklusion opstår, når koldfronten indhenter varmfronten i slutningen af et frontsystems liv."@da ; f:title "Okklusion, Lex" ; f:url <https://lex.dk/okklusion> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-west" ;
+      f:text "Hvorfor kommer vejret næsten altid fra vest? Omkring 10 kilometer oppe blæser et bånd af meget stærk {b:vind} den vej. Det hedder jetstrømmen. {a:Lavtrykkene} driver med. Den bugter sig, så nogle gange går de nord om Danmark. Så får vi tit fint vejr."@da ;
+      f:sources (
+        [ f:claim "Jetstrømme ligger 9 til 13 km oppe. Den ved polarfronten kommer fra vest."@da ; f:title "Jetstrømme, Lex" ; f:url <https://lex.dk/jetstr%C3%B8mme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-jet" ;
+      f:text "Hvorfor blæser jetstrømmen mod øst? {a:Varm luft} fylder mere, så luftsøjlen i syd er højere end den i nord. Højt oppe bliver luften derfor skubbet fra syd mod {b:den kolde} nord. På vejen bøjer den til højre. Går du mod nord, er højre mod øst."@da ;
+      f:sources (
+        [ f:claim "Jetstrømme hænger sammen med forskelle i temperatur."@da ; f:title "Jetstrømme, Lex" ; f:url <https://lex.dk/jetstr%C3%B8mme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-buys" ;
+      f:text "Du kan finde lavtrykket uden kort. Stil dig med vinden i ryggen. Så ligger {a:det lave tryk} til venstre og {b:det høje} til højre. Det passer, fordi vinden går mod uret om et lavtryk. Syd for ækvator er det omvendt. Huse og bakker kan dreje vinden, så stå et åbent sted."@da ;
+      f:sources (
+        [ f:claim "Med ryggen mod vinden er trykket lavt til venstre og højt til højre på den nordlige halvkugle."@da ; f:title "Buys Ballot's law, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Buys_Ballot's_law> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-week" ;
+      f:text "Lav din egen udsigt. Skriv tallet fra {a:barometret} ned to gange om dagen. Ét tal siger ikke ret meget. Det er ændringen, der tæller. Falder det hurtigt, er et lavtryk på vej, og så kommer der tit regn og blæst. Stiger det, bliver vejret tit roligere."@da ;
+      f:sources (
+        [ f:claim "Hurtigt faldende tryk hænger sammen med et lavtryk på vej og større chance for regn."@da ; f:title "Barometer, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Barometer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-norway" ;
+      f:text "Hvem fandt på fronterne? Under Første Verdenskrig fik Norge ikke vejrtal fra andre lande. Derfor satte Vilhelm Bjerknes folk til at måle {a:tæt} over hele Norge. I de mange tal så de noget nyt: skarpe grænser mellem kold og varm luft. {b:Regnen} hørte til dem. Grænserne kaldte de fronter."@da ;
+      f:sources (
+        [ f:claim "Bjerknes fik et tæt net af målesteder i Norge under 1. verdenskrig, og det førte til frontbegrebet."@da ; f:title "Vilhelm Bjerknes, Lex" ; f:url <https://lex.dk/Vilhelm_Bjerknes> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-grid" ;
+      f:text "I dag regner store computere. De deler luften op i kasser og giver hver kasse {b:tal} for tryk, varme og vind. Så regner de ud, hvad hver kasse gør ved naboerne om et øjeblik. Og så forfra, mange gange."@da ;
+      f:sources (
+        [ f:claim "Vejrmodeller regner på luften med computere ud fra målinger af vejret nu."@da ; f:title "Numerical weather prediction, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Numerical_weather_prediction> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-grid" ;
+      f:text "Det begyndte uden computer. For over 100 år siden regnede Lewis Fry Richardson på det i hånden. Det tog ham uger at regne seks timers vejr ud. {b:Svaret} blev helt forkert, for han fik ikke jævnet målingerne ud først. Men idéen var rigtig, og den bruger vi i dag."@da ;
+      f:sources (
+        [ f:claim "Richardsons udsigt i hånden for seks timer tog mindst seks uger."@da ; f:title "Numerical weather prediction, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Numerical_weather_prediction> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Udsigten sagde, at trykket ville stige 145 hPa. Fejlen var, at målingerne ikke var jævnet ud."@da ; f:title "Lewis Fry Richardson, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Lewis_Fry_Richardson> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-butterfly" ;
+      f:text "Hvorfor kan de så ikke sige, om det regner til din fødselsdag om et år? I 1961 satte Edward Lorenz et tal ind med 3 cifre i stedet for 6. {a:De to} {b:udsigter} begyndte ens, men blev helt forskellige. En lille fejl vokser. Ingen kan måle hver eneste krog af luften, så efter cirka 14 dage er det slut."@da ;
+      f:sources (
+        [ f:claim "Lorenz satte 0,506 ind i stedet for 0,506127 og fik et helt andet vejr."@da ; f:title "Butterfly effect, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Butterfly_effect> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kaos sætter en grænse på cirka 14 dage for præcise udsigter."@da ; f:title "Numerical weather prediction, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Numerical_weather_prediction> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-ten" ;
+      f:text "I stedet lader man computeren regne mange gange med lidt forskellige tal at begynde med. Her regner det på 7 ud af 10 kort. Så er chancen for regn 7 ud af 10. I en app står der tit 70 procent, og det betyder det samme. Er alle kort ens, er udsigten ret sikker. Er de vidt forskellige, ved ingen det endnu."@da ;
+      f:sources (
+        [ f:claim "Med ensembler laver man et helt sæt udsigter for at se, hvad der kan ske."@da ; f:title "Ensemble forecasting, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Ensemble_forecasting> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "front-records" ;
+      f:text "Hvor langt kan tallet svinge? Det højeste er omkring {a:1085 hPa} og er målt i Sibirien, hvor kold luft er tung. Det laveste er 856 og målt i en orkan ved Japan. Det er kun en lille del af luften, der mangler. Men forskellen til luften udenom giver vind, der kan vælte huse."@da ;
+      f:sources (
+        [ f:claim "Det laveste kendte lufttryk, 856 hPa, blev målt i en tropisk orkan ved Okinawa."@da ; f:title "Lufttryk, Lex" ; f:url <https://lex.dk/lufttryk> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Det højeste registrerede lufttryk er cirka 1085 hPa i Sibirien."@da ; f:title "Lufttryk, Lex" ; f:url <https://lex.dk/lufttryk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:lufttryk-taarn
+    f:lufttryk-trappe
+    f:lufttryk-ringe
+    f:lufttryk-blaest
+    f:lufttryk-lav-hoej
+    f:lufttryk-front-type
+    f:lufttryk-passage
+    f:lufttryk-hvorfor-regn
+    f:lufttryk-fald
+    f:lufttryk-ankomst
+    f:lufttryk-chance
+    f:lufttryk-udsigt
+  ) .
+
+f:lufttryk-taarn a f:NumberTask ; f:exercises f:lufttryk ;
+  f:figure "front-tower-task" ;
+  f:prompt "Hvor mange hPa er der på toppen af tårnet? Ved foden er det 1010. Trykket falder 1 hPa for hver 8 meter."@da ;
+  f:answer 1000 ;
+  f:hint "Hvor mange gange 8 meter går tårnet op?"@da ;
+  f:because "80 delt med 8 er 10. Trykket er 10 mindre end 1010, altså 1000."@da ;
+  f:sources (
+    [ f:claim "Nær jorden falder trykket cirka 12 Pa for hver meter."@da ; f:title "Hydrostatik, Lex" ; f:url <https://lex.dk/hydrostatik> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:lufttryk-trappe a f:NumberTask ; f:exercises f:lufttryk ;
+  f:prompt "En telefon viser 1008 hPa i kælderen og 1005 hPa på øverste etage. Hvor mange meter er der cirka op?"@da ;
+  f:answer 24 ;
+  f:hint "Hvor mange hPa er tallet faldet?"@da ;
+  f:because "Trykket er faldet 3. For hver 1 er du 8 meter højere oppe. 3 gange 8 er 24."@da .
+
+f:lufttryk-ringe a f:NumberTask ; f:exercises f:lufttryk ;
+  f:figure "front-count-task" ;
+  f:prompt "Der er 4 hPa mellem linjerne. Hvilket tal har den inderste linje, hvor prikken sidder?"@da ;
+  f:answer 1000 ;
+  f:hint "Tæl linjerne indad mod L. Bliver tallet større eller mindre?"@da ;
+  f:because "Det går 1012, 1008, 1004, 1000. Ind mod et lavtryk bliver tallet mindre for hver linje."@da .
+
+f:lufttryk-blaest a f:OrderTask ; f:exercises f:lufttryk ;
+  f:figure "front-iso-task" ;
+  f:prompt "Hvor blæser det mest? Begynd med det sted, hvor vinden er stærkest."@da ;
+  f:order ( "C"@da "A"@da "D"@da "B"@da ) ;
+  f:hint "Se på afstanden mellem linjerne."@da ;
+  f:because "Der er lige meget tryk mellem to linjer. Er de tæt på hinanden, falder trykket brat, og så er skubbet stort."@da .
+
+f:lufttryk-lav-hoej a f:SortTask ; f:exercises f:lufttryk ;
+  f:prompt "Hører det til et lavtryk eller et højtryk i Danmark?"@da ;
+  f:groups (
+    [ f:label "Lavtryk"@da ; f:cards ( f:lufttryk-lav-hoej-op f:lufttryk-lav-hoej-regn f:lufttryk-lav-hoej-mod ) ]
+    [ f:label "Højtryk"@da ; f:cards ( f:lufttryk-lav-hoej-ned f:lufttryk-lav-hoej-klar f:lufttryk-lav-hoej-med ) ]
+  ) ;
+  f:hint "Hvad sker der med luft, der bliver skubbet op?"@da ;
+  f:because "Luft, der stiger, bliver kold, og så kommer der skyer. Luft, der synker, bliver varmere og tør. Jordens drejning giver retningen rundt."@da .
+
+f:lufttryk-front-type a f:SortTask ; f:exercises f:lufttryk ;
+  f:prompt "Er det en koldfront eller en varmfront?"@da ;
+  f:groups (
+    [ f:label "Koldfront"@da ; f:cards ( f:lufttryk-front-type-trekanter f:lufttryk-front-type-byge f:lufttryk-front-type-kile ) ]
+    [ f:label "Varmfront"@da ; f:cards ( f:lufttryk-front-type-cirkler f:lufttryk-front-type-jaevn f:lufttryk-front-type-glid ) ]
+  ) ;
+  f:hint "Hvilken luft rykker frem? Og hvor stejl er kanten?"@da ;
+  f:because "Den kolde luft er tung og løfter den varme hurtigt. Den varme luft glider langsomt op, og derfor varer regnen længe."@da .
+
+f:lufttryk-passage a f:OrderTask ; f:exercises f:lufttryk ;
+  f:figure "front-map" ;
+  f:prompt "Et lavtryk går hen over dig med varmfronten først. Hvad sker der i rækkefølge?"@da ;
+  f:order ( "Tynde slør på himlen"@da "Jævn regn i timevis"@da "Lunt og diset"@da "En kraftig byge"@da "Klar og kølig luft"@da ) ;
+  f:hint "Hvad kommer først: den varme luft eller den kolde bagved?"@da ;
+  f:because "Den varme luft glider op foran og giver slør og regn. Så er du inde i den varme luft. Koldfronten skubber den væk med en byge."@da ;
+  f:sources (
+    [ f:claim "Efter varmfronten bliver det ofte diset, og nedbøren hører op eller bliver finregn."@da ; f:title "Varmfront, Lex" ; f:url <https://lex.dk/varmfront> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:lufttryk-hvorfor-regn a f:OrderTask ; f:exercises f:lufttryk ;
+  f:prompt "Hvorfor regner det i et lavtryk? Læg årsagerne i rækkefølge."@da ;
+  f:order ( "Luft løber ind"@da "Luften må opad"@da "Den breder sig ud"@da "Den bliver kold"@da "Vanddamp bliver dråber"@da ) ;
+  f:hint "Hvor kan luften gå hen, når den kommer fra alle sider?"@da ;
+  f:because "Jorden er i vejen, så der er kun vejen op. Dér er der lavere tryk og mere plads, og det koster luften varme."@da .
+
+f:lufttryk-fald a f:NumberTask ; f:exercises f:lufttryk ;
+  f:figure "front-week" ;
+  f:prompt "Se på kurven. Hvor mange hPa faldt trykket fra tirsdag til torsdag?"@da ;
+  f:answer 24 ;
+  f:hint "Læs de to prikker. Der er 10 mellem de vandrette streger."@da ;
+  f:because "Tirsdag er det 1012, og torsdag er det 988. 1012 minus 988 er 24. Så stort et fald på to dage betyder tit blæst og regn."@da .
+
+f:lufttryk-ankomst a f:NumberTask ; f:exercises f:lufttryk ;
+  f:prompt "Et lavtryk er 960 kilometer mod vest og driver 40 kilometer mod øst hver time. Om hvor mange timer er det her?"@da ;
+  f:answer 24 ;
+  f:hint "Hvor mange gange går 40 op i 960?"@da ;
+  f:because "40 gange 24 er 960. Det er lige et døgn, hvis det ikke skifter retning eller fart."@da .
+
+f:lufttryk-chance a f:NumberTask ; f:exercises f:lufttryk ;
+  f:prompt "En computer laver 50 udsigter med lidt forskellige tal. Det regner i 40 af dem. Hvor mange ud af 10 svarer det til?"@da ;
+  f:answer 8 ;
+  f:hint "Del de 50 op i bunker med 10."@da ;
+  f:because "50 er 5 bunker med 10. 40 delt med 5 er 8. Så der er regn i 8 ud af 10."@da .
+
+f:lufttryk-udsigt a f:EvidenceTask ; f:exercises f:lufttryk ;
+  f:prompt "Peg på de to linjer, der bedst støtter, at der kommer regn og blæst i nat."@da ;
+  f:passage f:tekst-lufttryk-udsigt ;
+  f:evidence ( "Barometret er faldet 9 hPa siden i morges."@da "Et lavtryk ligger vest for os og driver mod øst."@da ) ;
+  f:hint "Hvad siger mest: ét tal eller en ændring?"@da ;
+  f:because "Et hurtigt fald og et lavtryk på vej fortæller det samme på to måder. Trykket lige nu siger ikke, hvor det er på vej hen."@da ;
+  f:sources (
+    [ f:claim "Hurtigt faldende tryk hænger sammen med et lavtryk på vej."@da ; f:title "Barometer, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Barometer> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:lufttryk-lav-hoej-op a f:Card ; f:label "luften stiger"@da ; f:figure "front-c-rise" ; f:source <https://lex.dk/lavtryk> .
+f:lufttryk-lav-hoej-regn a f:Card ; f:label "tit skyer og regn"@da ; f:figure "front-c-rain" ; f:source <https://lex.dk/lavtryk> .
+f:lufttryk-lav-hoej-mod a f:Card ; f:label "vinden går mod uret"@da ; f:figure "front-c-ccw" ; f:source <https://da.wikipedia.org/wiki/Lavtryk> .
+f:lufttryk-lav-hoej-ned a f:Card ; f:label "luften synker"@da ; f:figure "front-c-sink" ; f:source <https://en.wikipedia.org/wiki/High-pressure_area> .
+f:lufttryk-lav-hoej-klar a f:Card ; f:label "tit klar himmel"@da ; f:figure "front-c-clear" ; f:source <https://en.wikipedia.org/wiki/High-pressure_area> .
+f:lufttryk-lav-hoej-med a f:Card ; f:label "vinden går med uret"@da ; f:figure "front-c-cw" ; f:source <https://da.wikipedia.org/wiki/Lavtryk> .
+f:lufttryk-front-type-trekanter a f:Card ; f:label "linjen med trekanter"@da ; f:figure "front-c-cold" ; f:source <https://snl.no/front_-_meteorologi> .
+f:lufttryk-front-type-byge a f:Card ; f:label "kort og kraftig regn"@da ; f:figure "front-c-heavy" ; f:source <https://lex.dk/koldfront> .
+f:lufttryk-front-type-kile a f:Card ; f:label "kold luft skubber sig ind under"@da ; f:figure "front-c-wedge" ; f:source <https://lex.dk/koldfront> .
+f:lufttryk-front-type-cirkler a f:Card ; f:label "linjen med halvcirkler"@da ; f:figure "front-c-warm" ; f:source <https://snl.no/front_-_meteorologi> .
+f:lufttryk-front-type-jaevn a f:Card ; f:label "jævn regn i mange timer"@da ; f:figure "front-c-long" ; f:source <https://lex.dk/varmfront> .
+f:lufttryk-front-type-glid a f:Card ; f:label "varm luft glider op"@da ; f:figure "front-c-glide" ; f:source <https://lex.dk/koldfront> .
+
+f:tekst-lufttryk-udsigt a f:Passage ; f:lines (
+    "I går var der også skyer."@da
+    "Barometret er faldet 9 hPa siden i morges."@da
+    "Termometret viser 11 grader."@da
+    "Et lavtryk ligger vest for os og driver mod øst."@da
+    "Naboens knæ gør ondt."@da
+    "Trykket er 1004 hPa lige nu."@da
+    "Græsset er vådt."@da
+  ) .
