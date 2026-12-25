@@ -7,14 +7,14 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 | | Emner |
 |---|---|
 | På kortet | 1206 |
-| Har et modul | 229 |
-| Mangler til 1.0 | 123 |
+| Har et modul | 237 |
+| Mangler til 1.0 | 115 |
 | Venter til efter 1.0 | 854 |
 
 ```mermaid
 flowchart LR
   A["Bølge 1: alle krav er bygget<br/>32 emner"]
-  B["Bølge 2: står på bølge 1<br/>55 emner"]
+  B["Bølge 2: står på bølge 1<br/>47 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
   V(("1.0"))
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 80 |
-| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 59 |
-| Mindst én af dem | | 123 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 72 |
+| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 58 |
+| Mindst én af dem | | 115 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -41,13 +41,13 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 |---|---|---|
 | Astronaut | 86 | 0 |
 | Opfinder | 96 | 0 |
-| Brandmand | 90 | 4 |
-| Racerkører | 68 | 4 |
+| Brandmand | 90 | 2 |
+| Racerkører | 68 | 2 |
 | Skiskytte | 50 | 7 |
 | Spiludvikler | 84 | 11 |
+| Jægersoldat | 73 | 13 |
+| Pilot | 78 | 13 |
 | Dyrlæge | 78 | 15 |
-| Jægersoldat | 71 | 18 |
-| Pilot | 78 | 18 |
 | Forfatter | 61 | 30 |
 
 ## Platformen først
@@ -85,7 +85,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 |---|---|---|
 | **B1 Grafer og acceleration** (0) | ~~Koordinatsystemet~~, ~~Grafer~~, ~~Grafer over bevægelse~~, ~~Funktioner~~, ~~Ligefrem proportionalitet~~, ~~Lineære funktioner~~, ~~Acceleration~~ | A3, A4 |
 | **B2 Måle, målestok og sandsynlighed** (6) | Måle vinkler, Udfald og sandsynlighed, Omregne enheder, Sammensat sandsynlighed, Målestoksforhold, Afstande på kort | A1, A2, A3, A13 |
-| **B3 Tryk, vejr og differentiale** (8) | Vejret i dag, Måle vejret, Tryk, Hvorfor det blæser, Snekke, kegle og tandstang, Differentialet, Hydraulik, Lufttryk og fronter | A1, A3, A5, A6 |
+| **B3 Tryk, vejr og differentiale** (0) | ~~Vejret i dag~~, ~~Måle vejret~~, ~~Tryk~~, ~~Hvorfor det blæser~~, ~~Snekke, kegle og tandstang~~, ~~Differentialet~~, ~~Hydraulik~~, ~~Lufttryk og fronter~~ | A1, A3, A5, A6 |
 | **B4 Kemiens sprog og batterier** (0) | ~~Grundstoffer~~, ~~Det periodiske system~~, ~~Ioner~~, ~~Kemiens alfabet~~, ~~Salte~~, ~~Reaktionsskemaer~~, ~~Forbrænding~~, ~~Rust og redox~~, ~~Batteri~~, ~~Elektrolyse~~ | A4, A6, A7 |
 | **B5 Celler og gener** (8) | Se det meget små, Cellen, Celledeling, DNA, Immunforsvaret, Gener, Kønsceller, Mutationer | A8, A9 |
 | **B6 Sanser, følelser og hukommelse** (0) | ~~Følelsernes navne~~, ~~Hvad ved de andre?~~, ~~Følelser i kroppen~~, ~~Hvor meget kan jeg huske?~~, ~~Sanserne~~, ~~De fem smage~~, ~~Hvordan øver man bedst?~~, ~~Når følelsen er for stor~~, ~~Synsbedrag~~, ~~Opmærksomhed~~, ~~Sanser, vi ikke har~~, ~~Hvorfor gør dyr sådan?~~ | A8, A9 |
@@ -116,8 +116,8 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Engelsk | 47 | 0 | 11 | 36 |
 | Filosofi | 36 | 5 | 0 | 31 |
 | Fransk | 30 | 0 | 3 | 27 |
-| Fysik | 129 | 43 | 5 | 81 |
-| Geografi | 72 | 0 | 11 | 61 |
+| Fysik | 129 | 47 | 1 | 81 |
+| Geografi | 72 | 4 | 7 | 61 |
 | Historie | 73 | 0 | 4 | 69 |
 | Hjernen og sindet | 27 | 8 | 0 | 19 |
 | Håndværk og design | 30 | 0 | 4 | 26 |
@@ -185,17 +185,17 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 - *Opdage:* **Lyd er noget, der ryster**
 - *Måle og forudsige:* Gæt med en grund, Høje og dybe toner, Hjul og aksel, Skråplan, Hvorfor falder snurretoppen ikke?, Lys og spejle, Månens former, Trisse og talje, Gynger og penduler
-- *Sammenhænge:* Farver i lyset, Modeller af virkeligheden, Et fair forsøg, Knaster og krumtap, Magnetfelter, Energikæder, Formørkelser, Hvorfor vi har årstider, Varme får ting til at fylde mere, Energikilder, Massefylde, **Snekke, kegle og tandstang**, Broer, der holder, Kæde, rem og cykelgear, Urværket
-- *Love:* Bølger, Arbejde, Fra Jorden i midten til Solen i midten, Konkludere ud fra data, **Tryk**, Dampmaskinen, Elektromagnet, Energi forsvinder ikke, Hvor præcist måler vi?, Linser og brydning, Lydens fart, Resonans, Tidevand, **Differentialet**, Enheder bygget af enheder, Hvorfor skibe flyder, **Hydraulik**, Maskinernes gyldne regel, Sol, vind og vand, Effekt
+- *Sammenhænge:* Farver i lyset, Modeller af virkeligheden, Et fair forsøg, Knaster og krumtap, Magnetfelter, Energikæder, Formørkelser, Hvorfor vi har årstider, Varme får ting til at fylde mere, Energikilder, Massefylde, Broer, der holder, Kæde, rem og cykelgear, Urværket
+- *Love:* Bølger, Arbejde, Fra Jorden i midten til Solen i midten, Konkludere ud fra data, Dampmaskinen, Elektromagnet, Energi forsvinder ikke, Hvor præcist måler vi?, Linser og brydning, Lydens fart, Resonans, Tidevand, Enheder bygget af enheder, Hvorfor skibe flyder, Maskinernes gyldne regel, Sol, vind og vand, Effekt
 - *Det usynlige:* Bølger, der lægger sammen, Usynligt lys, Jordens magnetfelt og nordlys, Galakser og lysår, Isotoper, Kaos, Motoren i en bil, Elmotor, Hvorfor går tiden kun én vej?, Induktion, Radioaktivitet, Beliggenheds- og bevægelsesenergi, Fra energikilde til stikkontakt, Hvor meget varme skal der til?, Vekselstrøm, Ohms lov, Bølgeligningen, Elektroniske komponenter, Nyttevirkning, Watt og kilowatt-timer, Newtons love
 - *Store systemer:* Bølge og partikel på én gang, Liv andre steder?, Superledere, Mindre end atomet, Raketter og sammenstød, Big Bang, Kernesammensmeltning, Satellitter og rumfart, Sorte huller, Stjerners liv, Tiden går ikke lige hurtigt, Tyngdekraft som krumt rum, Halveringstid, Kernespaltning, Stråling, der skader og helbreder, Kernekraft, Transformator, Trådløs kommunikation, Gemme energi, Danmarks energiforsyning
 
 ### Geografi
 
-- *Stedet, hvor jeg er:* **By og land**, **Hvor kommer det fra?**, **Set oppefra**, **Vejret i dag**, **Sten og jord**
-- *Kort og vejr:* **Kortets tegn**, Verdenshjørnerne, Danmarkskortet, Skyer og regn, Globus og fladt kort, Vand former landet, Vandets kredsløb, **Måle vejret**, Tegn din egen verden, Verdensdele og have
-- *Jordens mønstre:* Derfor ligger byen der, **Højdekurver**, Istiden formede Danmark, Jorden under os, Jordens indre, Kort, der viser data, Grundvand, Huler, grotter og havgrave, Hvor mange bor hvor?, **Hvorfor det blæser**, Lande og hovedstæder, Længde og bredde, Vejr er ikke klima, Klimazoner, Plantebælter, Verdens yderste steder, **Afstande på kort**
-- *Kræfter og processer:* Jordens lange tid, Danske landskaber, Jordens plader, Alle verdenskort lyver, Bjerge, Drivhuseffekten, Folk flytter, Havstrømme, Jordskælv og tsunamier, **Lufttryk og fronter**, Orkaner og tornadoer, Vulkaner, Befolkningspyramider, Jordens store vinde, Klimadiagrammer, Stenenes kredsløb, Hvad lever folk af?
+- *Stedet, hvor jeg er:* **By og land**, **Hvor kommer det fra?**, **Set oppefra**, **Sten og jord**
+- *Kort og vejr:* **Kortets tegn**, Verdenshjørnerne, Danmarkskortet, Skyer og regn, Globus og fladt kort, Vand former landet, Vandets kredsløb, Tegn din egen verden, Verdensdele og have
+- *Jordens mønstre:* Derfor ligger byen der, **Højdekurver**, Istiden formede Danmark, Jorden under os, Jordens indre, Kort, der viser data, Grundvand, Huler, grotter og havgrave, Hvor mange bor hvor?, Lande og hovedstæder, Længde og bredde, Vejr er ikke klima, Klimazoner, Plantebælter, Verdens yderste steder, **Afstande på kort**
+- *Kræfter og processer:* Jordens lange tid, Danske landskaber, Jordens plader, Alle verdenskort lyver, Bjerge, Drivhuseffekten, Folk flytter, Havstrømme, Jordskælv og tsunamier, Orkaner og tornadoer, Vulkaner, Befolkningspyramider, Jordens store vinde, Klimadiagrammer, Stenenes kredsløb, Hvad lever folk af?
 - *Mennesker og ressourcer:* Råstoffer, Grænser, Klimaet før mennesker, Kul, olie og gas, Byer, der vokser, Hvorfor ligger magten der?, Klimaforandringer, Mad til verden, Vulkaner på andre planeter, For lidt og for meget vand, Levevilkår, Digitale kort, Når et land skifter fart
 - *Verden hænger sammen:* Bæredygtighed, Den grønne omstilling, Klimaets fremtid, Leve med et nyt klima, En T-shirts rejse, Kamp om ressourcer, Hvem laver hvad i verden?, Rige og fattige lande, Hjælp mellem lande, Virksomheder i mange lande
 
