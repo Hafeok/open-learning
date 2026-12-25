@@ -7,13 +7,13 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 | | Emner |
 |---|---|
 | På kortet | 1200 |
-| Har et modul | 117 |
-| Mangler til 1.0 | 229 |
+| Har et modul | 126 |
+| Mangler til 1.0 | 220 |
 | Venter til efter 1.0 | 854 |
 
 ```mermaid
 flowchart LR
-  A["Bølge 1: alle krav er bygget<br/>86 emner"]
+  A["Bølge 1: alle krav er bygget<br/>77 emner"]
   B["Bølge 2: står på bølge 1<br/>107 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 167 |
-| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 98 |
-| Mindst én af dem | | 229 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 158 |
+| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 96 |
+| Mindst én af dem | | 220 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -39,14 +39,14 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 
 | Mål | Emner på vejen | Mangler |
 |---|---|---|
-| Opfinder | 59 | 2 |
+| Opfinder | 59 | 0 |
+| Brandmand | 66 | 11 |
+| Astronaut | 82 | 14 |
 | Spiludvikler | 59 | 15 |
-| Racerkører | 60 | 18 |
-| Brandmand | 64 | 20 |
-| Astronaut | 78 | 21 |
-| Pilot | 74 | 25 |
+| Racerkører | 62 | 18 |
+| Pilot | 77 | 25 |
 | Skiskytte | 48 | 27 |
-| Dyrlæge | 63 | 29 |
+| Dyrlæge | 65 | 29 |
 | Jægersoldat | 67 | 30 |
 | Forfatter | 54 | 41 |
 
@@ -70,7 +70,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **A4 Mønstre, negative tal og bogstaver** (0) | ~~Mønstre~~, ~~Bytte om og samle~~, ~~Negative tal~~, ~~Talfølger~~, ~~Regne med negative tal~~, ~~Variable~~, ~~Udtryk med variable~~, ~~Formler~~ | - |
 | **A5 Kræfter og rummet** (0) | ~~Gnidning~~, ~~Ting falder ned~~, ~~Dag og nat~~, ~~Måle kræfter~~, ~~Solsystemet~~, ~~Kræfter i ligevægt~~, ~~Masse og tyngdekraft~~, ~~Hvorfor flyver et fly?~~, ~~Hvorfor planeter bliver i deres bane~~ | - |
 | **A6 Energi, strøm og magneter** (8) | Hvad er energi?, Ledere og isolatorer, Magneter, Energiformer, Kompasset, Serie og parallel, Strøm og spænding, Varme flytter sig | - |
-| **A7 Materialer, blandinger og ild** (9) | Hvad er det lavet af?, Opløse, Blandinger, Materialers egenskaber, Ild, Skille blandinger ad, Rene stoffer, Nyt stof eller samme stof?, Intet forsvinder | - |
+| **A7 Materialer, blandinger og ild** (0) | ~~Hvad er det lavet af?~~, ~~Materialers egenskaber~~, ~~Opløse~~, ~~Blandinger~~, ~~Ild~~, ~~Skille blandinger ad~~, ~~Rene stoffer~~, ~~Nyt stof eller samme stof?~~, ~~Intet forsvinder~~ | - |
 | **A8 Kroppen** (0) | ~~Kroppens dele~~, ~~Skelettet~~, ~~Vask hænder~~, ~~Vejrtrækning~~, ~~Muskler og led~~, ~~Bakterier, virus og svampe~~, ~~Hjertet og blodet~~, ~~Rent køkken~~, ~~Kondition og motion~~, ~~Udholdenhed~~ | - |
 | **A9 Dyr, planter og arv** (10) | Levesteder, Naturen året rundt °, Plantens dele °, Fødekæder, Ingen er helt ens, Livets gang, Hvordan nyt liv opstår, Tilpasning, Unger ligner deres forældre, Naturlig udvælgelse | - |
 | **A10 Programmer og opfindelser** (0) | ~~En opskrift i trin~~, ~~Et spørgsmål, man kan undersøge~~, ~~Hvad er teknologi?~~, ~~Et problem, der er værd at løse~~, ~~Ind og ud~~, ~~Rækkefølgen betyder noget~~, ~~Åbne, lukke, dreje~~, ~~Finde fejlen~~, ~~Hvis, så~~, ~~Prototyper~~ | - |
@@ -122,7 +122,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Hjernen og sindet | 27 | 0 | 8 | 19 |
 | Håndværk og design | 30 | 0 | 4 | 26 |
 | Idræt | 35 | 1 | 12 | 22 |
-| Kemi | 58 | 6 | 19 | 33 |
+| Kemi | 58 | 15 | 10 | 33 |
 | Madkundskab | 29 | 1 | 3 | 25 |
 | Matematik | 178 | 50 | 34 | 94 |
 | Musik | 35 | 0 | 5 | 30 |
@@ -189,8 +189,8 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 - *Måle og forudsige:* Gæt med en grund, **Hvad er energi?**, Høje og dybe toner, **Ledere og isolatorer**, Hjul og aksel, **Kompasset**, Lys og spejle, Skråplan, Hvorfor falder snurretoppen ikke?, Månens former, Trisse og talje, Gynger og penduler
 - *Sammenhænge:* Farver i lyset, Modeller af virkeligheden, **Energiformer**, Et fair forsøg, **Serie og parallel**, Energikæder, Knaster og krumtap, Magnetfelter, Energikilder, Formørkelser, Hvorfor vi har årstider, **Varme flytter sig**, Varme får ting til at fylde mere, Massefylde, **Snekke, kegle og tandstang**, Broer, der holder, Kæde, rem og cykelgear, Urværket
 - *Love:* Bølger, Konkludere ud fra data, Arbejde, Fra Jorden i midten til Solen i midten, **Strøm og spænding**, **Tryk**, Dampmaskinen, Elektromagnet, Energi forsvinder ikke, Hvor præcist måler vi?, Linser og brydning, Lydens fart, Resonans, Sol, vind og vand, Tidevand, **Differentialet**, Enheder bygget af enheder, **Grafer over bevægelse**, Hvorfor skibe flyder, **Hydraulik**, Maskinernes gyldne regel, Effekt
-- *Det usynlige:* Bølger, der lægger sammen, Usynligt lys, Jordens magnetfelt og nordlys, Motoren i en bil, Galakser og lysår, Isotoper, Kaos, Elmotor, Hvorfor går tiden kun én vej?, Induktion, Radioaktivitet, Beliggenheds- og bevægelsesenergi, Fra energikilde til stikkontakt, Hvor meget varme skal der til?, Vekselstrøm, Ohms lov, **Acceleration**, Bølgeligningen, Elektroniske komponenter, Nyttevirkning, Watt og kilowatt-timer, Newtons love
-- *Store systemer:* Bølge og partikel på én gang, Liv andre steder?, Superledere, Mindre end atomet, Raketter og sammenstød, Big Bang, Kernesammensmeltning, Satellitter og rumfart, Sorte huller, Stjerners liv, Tiden går ikke lige hurtigt, Tyngdekraft som krumt rum, Halveringstid, Kernespaltning, Stråling, der skader og helbreder, Kernekraft, Transformator, Gemme energi, Danmarks energiforsyning, Trådløs kommunikation
+- *Det usynlige:* Bølger, der lægger sammen, Usynligt lys, Jordens magnetfelt og nordlys, Galakser og lysår, Isotoper, Kaos, Motoren i en bil, Elmotor, Hvorfor går tiden kun én vej?, Induktion, Radioaktivitet, Beliggenheds- og bevægelsesenergi, Fra energikilde til stikkontakt, Hvor meget varme skal der til?, Vekselstrøm, Ohms lov, **Acceleration**, Bølgeligningen, Elektroniske komponenter, Nyttevirkning, Watt og kilowatt-timer, Newtons love
+- *Store systemer:* Bølge og partikel på én gang, Liv andre steder?, Superledere, Mindre end atomet, Raketter og sammenstød, Big Bang, Kernesammensmeltning, Satellitter og rumfart, Sorte huller, Stjerners liv, Tiden går ikke lige hurtigt, Tyngdekraft som krumt rum, Halveringstid, Kernespaltning, Stråling, der skader og helbreder, Kernekraft, Transformator, Trådløs kommunikation, Gemme energi, Danmarks energiforsyning
 
 ### Geografi
 
@@ -223,7 +223,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 - *Grundteknikker:* Snitte, Sy i hånden, Måle to gange, Knob, Save, file og slibe, Væve
 - *Samle:* Metallers karakter, Symaskinen, Bøje og forme metal, Strikke og hækle, Søm, skruer og lim, Arbejdstegning, Mønster og pynt, Stærke former
 - *Designe:* Lave noget til en anden, Lodde, Reparere, Ting, der bevæger sig, Form og funktion, Samle uden søm, Snitmønster
-- *Mester:* Et materiales liv, Lave det, som de gjorde, Automaten, Design, der holder, Laserskærer og 3D-printer
+- *Mester:* Lave det, som de gjorde, Et materiales liv, Automaten, Design, der holder, Laserskærer og 3D-printer
 
 ### Idræt
 
@@ -235,19 +235,18 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Kemi
 
-- *Materialer:* **Hvad er det lavet af?**, **Materialers egenskaber**
-- *Blande og skille:* **Opløse**, Sikkert i laboratoriet, **Blandinger**, Krystaller, Farvernes hemmelighed, **Ild**, **Skille blandinger ad**, Sortere og genbruge
-- *Partikler:* Surt og basisk, **Rene stoffer**, Rent vand, **Nyt stof eller samme stof?**, Stoffers fingeraftryk
+- *Blande og skille:* Sikkert i laboratoriet, Krystaller, Sortere og genbruge, Farvernes hemmelighed
+- *Partikler:* Surt og basisk, Rent vand, Stoffers fingeraftryk
 - *Atomer og grundstoffer:* **Grundstoffer**, **Det periodiske system**, **Ioner**, Hvorfor metaller leder, Jagten på grundstofferne, **Kemiens alfabet**, **Salte**, Hvad er luft lavet af?
-- *Reaktioner:* Hurtige og langsomme reaktioner, **Intet forsvinder**, Reaktioner med varme, Diamant og grafit, Kemisk detektiv, Kulbrinter, **Reaktionsskemaer**, Vand er mærkeligt, **Forbrænding**, Koncentration, **Rust og redox**, Fyrværkeri, pH-skalaen, Reaktioner begge veje, Syre møder base
-- *Kemi i verden:* Vi er lavet af stjerner, Katalysator, Alkoholer og organiske syrer, Kvælstoffets kredsløb, Ozonlaget, Plast, **Batteri**, Fra råstof til produkt, Gødning, Kulstoffets kredsløb, Madens molekyler, Materialer, der husker, Drivhusgasser, **Elektrolyse**
+- *Reaktioner:* Diamant og grafit, Kulbrinter, Vand er mærkeligt, Hurtige og langsomme reaktioner, Kemisk detektiv, Koncentration, Reaktioner med varme, pH-skalaen, Reaktioner begge veje, **Reaktionsskemaer**, **Forbrænding**, **Rust og redox**, Syre møder base, Fyrværkeri
+- *Kemi i verden:* Vi er lavet af stjerner, Alkoholer og organiske syrer, Kvælstoffets kredsløb, Ozonlaget, Plast, Gødning, Katalysator, Madens molekyler, Materialer, der husker, **Batteri**, Fra råstof til produkt, Kulstoffets kredsløb, Drivhusgasser, **Elektrolyse**
 
 ### Madkundskab
 
 - *I køkkenet:* **Skære sikkert**, **Følge en opskrift**, **De fem smage**
 - *Grundteknikker:* Fra jord til bord, Måle og veje i køkkenet, Smage til, Bage, Koge
 - *Teknik og forståelse:* Mad til fest, Næsen smager med, Kostrådene, Hvad får dejen til at hæve?, Hvorfor bliver mad dårlig?, Opskrift til mange, Jævne, Stege og brune
-- *Undersøge:* Verdens køkkener, Mad og klima, Brug resterne, Få olie og vand til at blive venner, Hvorfor smager skorpen bedst?, Læse en vare, Mad, der lever, Når ægget stivner
+- *Undersøge:* Verdens køkkener, Mad og klima, Brug resterne, Få olie og vand til at blive venner, Læse en vare, Hvorfor smager skorpen bedst?, Mad, der lever, Når ægget stivner
 - *Skabe:* Fremtidens mad, Krydderier, der ændrede verden, Opfinde en ret, Et helt måltid
 
 ### Matematik
