@@ -196,6 +196,8 @@ public sealed class ContentPackage
             "LineTask" => new LineTask(
                 id, concept, prompt, hint, because, Written("answer"), Written("from"), Written("to"), Written("step"),
                 Texts("marks").Select(ReadNumeral).ToList()),
+            "PointTask" => new PointTask(
+                id, concept, prompt, hint, because, Points("points"), Axis("across"), Axis("up"), Points("given")),
             "OrderTask" => new OrderTask(id, concept, prompt, hint, because, Texts("order")),
             "GearTask" => new GearTask(id, concept, prompt, hint, because, Texts("teeth").Select(Number).ToList()),
             "MirrorTask" => new MirrorTask(id, concept, prompt, hint, because, ReadMirror(graph, task)),
@@ -228,6 +230,14 @@ public sealed class ContentPackage
         Numeral Written(string localName) => ReadNumeral(graph.RequiredText(task, localName));
 
         List<string> Texts(string localName) => graph.List(task, localName).Select(t => t.Value()).ToList();
+
+        List<PlanePoint> Points(string localName) => Texts(localName)
+            .Select(t => PlanePoint.Parse(t) ?? throw new FormatException($"\"{t}\" is not a point"))
+            .ToList();
+
+        PlaneAxis Axis(string localName) => Texts(localName).Select(ReadNumeral).ToList() is [var from, var to, var step]
+            ? new(from, to, step, graph.Text(task, $"{localName}Name"))
+            : throw new FormatException($"{id}: {localName} must be the first number, the last and the step");
 
         GapSentence ReadGapSentence(RdfTerm sentence)
         {

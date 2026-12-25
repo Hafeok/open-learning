@@ -182,6 +182,32 @@ def number_line(x1, x2, y, low, high, step=1, marks=None, size=26, colour=INK):
     return body, at
 
 
+def plane(left, top, width, height, across, up, names=("", ""), marks=(None, None), size=20, grid=True):
+    """A coordinate system. `across` and `up` are the lowest number, the highest and the step of each axis.
+
+    The box is where the lines are; the numbers stand left of it and under it. `marks` are the numbers that are written, and
+    `names` say what the axes count. Returns the drawing, and a function from two numbers to their place.
+    """
+    def at(x, y):
+        return (left + width * (x - across[0]) / (across[1] - across[0]), top + height * (up[1] - y) / (up[1] - up[0]))
+
+    def ticks(axis):
+        return [round(axis[0] + i * axis[2], 10) for i in range(round((axis[1] - axis[0]) / axis[2]) + 1)]
+
+    bottom, right = top + height, left + width
+    cross_x, cross_y = at(max(across[0], min(0, across[1])), max(up[0], min(0, up[1])))
+    body = ""
+    if grid:
+        body += "".join(line(at(v, up[0])[0], top, at(v, up[0])[0], bottom, SOFT, 1) for v in ticks(across))
+        body += "".join(line(left, at(across[0], v)[1], right, at(across[0], v)[1], SOFT, 1) for v in ticks(up))
+    body += arrow(left, cross_y, right + 20, cross_y, INK, 3.5, 10) + arrow(cross_x, bottom, cross_x, top - 20, INK, 3.5, 10)
+    body += "".join(text(at(v, up[0])[0], bottom + 6 + size, shown(v), INK, size) for v in ticks(across) if marks[0] is None or v in marks[0])
+    body += "".join(text(left - 9, at(across[0], v)[1] + size * .36, shown(v), INK, size, "end") for v in ticks(up) if marks[1] is None or v in marks[1])
+    body += text(right + 28, cross_y + size * .36, names[0], INK, size, "start") if names[0] else ""
+    body += text(cross_x + 14, top - 10, names[1], INK, size, "start") if names[1] else ""
+    return body, at
+
+
 def boxes(values, x, y, width=70, gap=20, colours=None, height=54, size=30):
     """Values in a row, and "?" as an empty box. Returns the drawing, and the middle of each box."""
     body, middles = "", []
