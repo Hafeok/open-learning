@@ -158,6 +158,19 @@ test('a module says where its facts come from, and which pages someone has read 
     await expect(page.getByText('Et spørgsmål?')).toBeVisible();
 });
 
+test('the way around stays on one line in a narrow window, also under a long subject name', async ({ page }) => {
+    await openTasks(page);
+    await page.getByRole('button', { name: 'Se hvordan' }).click();
+    await page.locator('.app-trail .f-node span').evaluate(name => name.textContent = 'Håndværk og design');
+    for (const width of [820, 744]) {
+        await page.setViewportSize({ width, height: 1180 });
+        for (const name of ['Til opgaven', 'Hvor ved vi det fra?']) {
+            await expect(page.locator('.f-screen > header').getByLabel(name)).toBeVisible();
+        }
+        expect((await page.locator('.f-screen > header').boundingBox()).height).toBeLessThan(100);
+    }
+});
+
 test('the child goes back to an answer and makes it again @touch', async ({ page }) => {
     await openTasks(page);
     await page.getByRole('button', { name: 'Til opgaven' }).click();
