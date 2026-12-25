@@ -7,14 +7,14 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 | | Emner |
 |---|---|
 | På kortet | 1213 |
-| Har et modul | 310 |
-| Mangler til 1.0 | 50 |
+| Har et modul | 324 |
+| Mangler til 1.0 | 36 |
 | Venter til efter 1.0 | 853 |
 
 ```mermaid
 flowchart LR
   A["Bølge 1: alle krav er bygget<br/>0 emner"]
-  B["Bølge 2: står på bølge 1<br/>14 emner"]
+  B["Bølge 2: står på bølge 1<br/>0 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
   V(("1.0"))
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 39 |
-| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 21 |
-| Mindst én af dem | | 50 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 26 |
+| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 14 |
+| Mindst én af dem | | 36 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -44,11 +44,11 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 | Opfinder | 117 | 0 |
 | Racerkører | 70 | 0 |
 | Skiskytte | 52 | 0 |
-| Brandmand | 91 | 2 |
-| Dyrlæge | 89 | 5 |
-| Spiludvikler | 112 | 7 |
-| Pilot | 80 | 11 |
-| Forfatter | 70 | 25 |
+| Spiludvikler | 112 | 0 |
+| Brandmand | 91 | 1 |
+| Dyrlæge | 89 | 4 |
+| Pilot | 80 | 10 |
+| Forfatter | 71 | 12 |
 
 ## Platformen først
 
@@ -90,7 +90,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **B5 Celler og gener** (0) | ~~Se det meget små~~, ~~Cellen~~, ~~Celledeling~~, ~~DNA~~, ~~Immunforsvaret~~, ~~Gener~~, ~~Kønsceller~~, ~~Mutationer~~ | A8, A9 |
 | **B6 Sanser, følelser og hukommelse** (0) | ~~Følelsernes navne~~, ~~Hvad ved de andre?~~, ~~Følelser i kroppen~~, ~~Hvor meget kan jeg huske?~~, ~~Sanserne~~, ~~De fem smage~~, ~~Hvordan øver man bedst?~~, ~~Når følelsen er for stor~~, ~~Synsbedrag~~, ~~Opmærksomhed~~, ~~Sanser, vi ikke har~~, ~~Hvorfor gør dyr sådan?~~ | A8, A9 |
 | **B7 Løkker, koder, køkken og værksted** (0) | ~~Sikkert værksted~~, ~~Skære sikkert~~, ~~Stærkt papir~~, ~~Følge en opskrift~~, ~~Mærke materialer~~, ~~Flette og knytte~~, ~~Hemmelige koder~~, ~~Gentagelser~~, ~~Variable i kode~~ | A4, A7, A10 |
-| **B8 Forstå en historie** (14) | Lytte efter, Sige hvorfor, Genfortælle, Påstand og belæg, Hvad føler personen?, Regne ud, hvad der ikke bliver sagt, Virkelig eller opdigtet °, Hvad vil personen?, Historiens problem, Læse med forståelse, Historiens form, Hvem fortæller?, Læse mellem linjerne, Synsvinkel | A11, A12 |
+| **B8 Forstå en historie** (0) | ~~Lytte efter~~, ~~Sige hvorfor~~, ~~Genfortælle~~, ~~Påstand og belæg~~, ~~Hvad føler personen?~~, ~~Regne ud, hvad der ikke bliver sagt~~, ~~Virkelig eller opdigtet~~, ~~Hvad vil personen?~~, ~~Historiens problem~~, ~~Læse med forståelse~~, ~~Historiens form~~, ~~Hvem fortæller?~~, ~~Læse mellem linjerne~~, ~~Synsvinkel~~ | A11, A12 |
 | **B9 Bolde, balance og vand** (0) | ~~Kaste og gribe~~, ~~Løbe, hoppe og lande~~, ~~Balancere~~, ~~Drible~~, ~~Flyde eller synke~~, ~~Rulle, klatre og hænge~~, ~~Sparke og ramme~~, ~~Tryg i vand~~, ~~Aflevere i fart~~, ~~Svømme~~, ~~Finde det frie rum~~, ~~Taktik~~ | A3, A5 |
 | **B10 Billeder og lyd** (0) | ~~Farver~~, ~~Hvad ser du?~~, ~~Klippe og sætte sammen~~, ~~Lyd er noget, der ryster~~, ~~Modellere~~, ~~Streger~~, ~~Høj og dyb~~, ~~Kraftig og svag~~, ~~Puls~~, ~~Hvem spiller?~~ | - |
 | **B11 Fair, regler og store spørgsmål** (0) | ~~Er det fair?~~, ~~Godt og ondt~~, ~~Hvem gør hvad i byen?~~, ~~Mine fællesskaber~~, ~~Spørgsmål uden facit~~, ~~Drømmer jeg?~~, ~~Liv og død~~, ~~Regler og love~~, ~~Aftale en leg~~, ~~Bytte og penge~~, ~~Børns rettigheder~~ | - |
@@ -112,7 +112,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 |---|---|---|---|---|
 | Billedkunst | 32 | 6 | 0 | 26 |
 | Biologi | 92 | 31 | 3 | 58 |
-| Dansk | 120 | 28 | 28 | 64 |
+| Dansk | 120 | 42 | 14 | 64 |
 | Engelsk | 47 | 0 | 11 | 36 |
 | Filosofi | 36 | 5 | 0 | 31 |
 | Fransk | 30 | 0 | 3 | 27 |
@@ -148,11 +148,11 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Dansk
 
-- *Lyd, ord og fortælling:* **Lytte efter**, **Sige hvorfor**, **Fortælle**, **Genfortælle**, **Samtale**, **Hvad føler personen?**, **Regne ud, hvad der ikke bliver sagt**, **Virkelig eller opdigtet**, **Hvad vil personen?**
-- *Læse og stave:* Hemmelig kode, **Påstand og belæg**, Vokaler og konsonanter, Bogstaver, der skifter lyd, Digitale spor, Dobbelt konsonant, Give respons, Stumme bogstaver, **Søge information**, **Historiens problem**, **Læse med forståelse**, **Skrive en sætning**, Spørgsmål og udråb, Eventyr
+- *Lyd, ord og fortælling:* **Fortælle**, **Samtale**
+- *Læse og stave:* Hemmelig kode, Vokaler og konsonanter, Bogstaver, der skifter lyd, Digitale spor, Dobbelt konsonant, Give respons, Stumme bogstaver, **Søge information**, **Skrive en sætning**, Spørgsmål og udråb, Eventyr
 - *Ordets og sætningens dele:* Rytme i digte, Faste udtryk, Stamme og endelse, Forstavelser, Fremlægge, Knæk et ukendt sprog, Låneord, Ordfamilier, Sidste led bestemmer, Bydeform, En eller et, Fagord fra græsk og latin, Forholdsord, Nutid og datid, **Beskrive en ting**, Direkte tale, Genstandsled, Navneords bøjning, Nutids-r, Ordklasser, Stærk som en bjørn, Tillægsords bøjning, Udsagnsord, der skifter vokal, Nye ord med endelser
-- *Tekst:* **Afsender og modtager**, **Afsnit**, **Finde oplysninger i en tekst**, **Historiens form**, **Hvem fortæller?**, **Læse mellem linjerne**, Norsk og svensk, Ord ud fra sammenhængen, Kort fortalt, Metafor, **Ord, der binder teksten sammen**, **Skrive en historie**, Skrive en vejledning, **Skrive til en bestemt læser**, Teksttyper, Tid og sted, **Skrive en fagtekst**, **Rette sin egen tekst**
-- *Tolkning og argument:* Argumentets dele, Modargument, Aktiv og passiv, Hvad handler det egentlig om?, **Kan man stole på det?**, Ords farve, Sige ét og mene noget andet, **Synsvinkel**, En tolkning med belæg, Ironi, Overtalelse, Stemning, Symbol, Læse et digt, Skrive overbevisende, To tolkninger af samme tekst
+- *Tekst:* **Afsender og modtager**, **Afsnit**, **Finde oplysninger i en tekst**, Norsk og svensk, Ord ud fra sammenhængen, Kort fortalt, Metafor, **Ord, der binder teksten sammen**, **Skrive en historie**, Skrive en vejledning, **Skrive til en bestemt læser**, Teksttyper, Tid og sted, **Skrive en fagtekst**, **Rette sin egen tekst**
+- *Tolkning og argument:* Argumentets dele, Modargument, Aktiv og passiv, Hvad handler det egentlig om?, **Kan man stole på det?**, Ords farve, Sige ét og mene noget andet, En tolkning med belæg, Ironi, Overtalelse, Stemning, Symbol, Læse et digt, Skrive overbevisende, To tolkninger af samme tekst
 - *Sprog om sprog:* Fejlslutninger, Andre måder at skrive på, Ords historie, Sprogfamilier, Sætningens træ, Tekst fra en maskine, Sprog til maskiner, Teksten i sin tid, Tekster, der taler sammen, En fortæller, man ikke kan stole på, Sprog ændrer sig
 
 ### Engelsk
