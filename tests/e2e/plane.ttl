@@ -1,0 +1,8 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Test data only: points to put in a coordinate system.
+f:modul-tallinje a f:Module ; f:teaches f:tallinje ; f:question "Hvor er punktet?"@da ;
+  f:steps ( [ f:text "Se på krydset."@da ] ) ; f:tasks ( f:p1 ) .
+f:p1 a f:PointTask ; f:exercises f:tallinje ; f:prompt "Sæt de to punkter."@da ;
+  f:points ( "3 -2" "-1 4" ) ; f:across ( -5 5 1 ) ; f:up ( -4 4 1 ) ; f:given ( "0 0" ) ; f:acrossName "timer"@da ; f:upName "grader"@da ;
+  f:hint "Vink p1."@da ; f:because "Fordi p1."@da .
