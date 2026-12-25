@@ -1,0 +1,174 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et særskilt script skriver alle udfald op og tæller dem.
+
+f:modul-udfaldsrum a f:Module ;
+  f:teaches f:udfaldsrum ;
+  f:question "Der er tre muligheder. Er chancen så altid 1 ud af 3?"@da ;
+  f:steps (
+    [ f:figure "outcome-three" ;
+      f:text "Kast to mønter. Du kan få 0, 1 eller 2 kroner. Er chancen så 1 ud af 3 for hver af dem? Gæt, og kast så to mønter 40 gange, og skriv ned, hvad du får."@da ]
+    [ f:figure "outcome-die" ;
+      f:text "Begynd med noget nemmere. En terning kan lande på seks måder. Hver af dem hedder et udfald. Alle udfald tilsammen hedder udfaldsrummet. Ingen må mangle, og ingen må være med to gange."@da ]
+    [ f:figure "outcome-event" ;
+      f:text "Du vil have mindst 5. Så er der to udfald, der passer: 5 og 6. De hedder {a:de gunstige}. Ordet betyder bare, at det er dem, du spørger om. Spørger du om chancen for at tabe, er det dem, du taber på."@da ]
+    [ f:figure "outcome-fraction" ;
+      f:text "Sandsynligheden er de gunstige delt med alle de mulige. Her er det {a:2 sjettedele}, og det er det samme som en tredjedel. Nu er chancen blevet et tal. Så kan du sammenligne to chancer, også når de kommer fra hvert sit spil."@da ]
+    [ f:figure "outcome-one" ;
+      f:text "Hvorfor en brøk? Tænk på al chancen som én hel. Noget sker jo helt sikkert. Er de 6 udfald lige gode om det, får de en sjettedel hver. {a:Mindst 5} får to af stykkerne."@da ]
+    [ f:figure "outcome-scale" ;
+      f:text "En sandsynlighed er altid mellem 0 og 1. 0 er umuligt, og 1 er sikkert. {a:En sekser} er en sjettedel, og {b:ikke en sekser} er fem sjettedele. Får du mere end 1, er der en fejl. Tit er noget talt to gange."@da ]
+    [ f:figure "outcome-spinner" ;
+      f:text "Reglen kræver én ting: alle udfald skal have lige stor chance. Lykkehjulet har tre felter, men {a:A} fylder halvdelen. Del A i to. Nu er der 4 lige store felter, og A er 2 af dem. Så er chancen en halv og ikke en tredjedel."@da ]
+    [ f:figure "outcome-pin" ;
+      f:text "Hvordan ved man, at udfald er lige sandsynlige? På en terning er siderne ens, så ingen af dem har en fordel. {a:Hovedet} og {b:siden} på en tegnestift er ikke ens. Så kan du ikke tælle dig til svaret. Du må lave et forsøg."@da ]
+    [ f:figure "outcome-two" ;
+      f:text "Tilbage til de to mønter. Giv dem hver sin farve, så du kan kende dem. {a:Den ene} kan vise 2 ting, og for hver af dem kan {b:den anden} også vise 2. Der er altså 4 udfald."@da ]
+    [ f:figure "outcome-two" ;
+      f:text "Er de 4 så lige sandsynlige? {a:Den ene} viser krone i halvdelen af kastene. {b:Den anden} ved det ikke. Så den deler både den halvdel og den anden halvdel midt over. Det giver fire lige store dele."@da ]
+    [ f:figure "outcome-answer" ;
+      f:text "To kroner er 1 af de 4. Ingen kroner er også 1 af de 4. Men én krone kan ske på 2 måder. Så chancen er 2 fjerdedele, altså en halv. Af dine 40 kast venter du altså cirka 10, 20 og 10."@da ]
+    [ f:figure "outcome-same" ;
+      f:text "Hvad nu, hvis mønterne er helt ens? Så kan du ikke se forskel på KP og PK. Men mønterne er ligeglade med, hvad du kan se. Mal den ene med maling, og kast igen. Chancen kan ikke ændre sig af maling."@da ]
+    [ f:figure "outcome-dalembert" ;
+      f:text "Selv de bedste tager fejl af chancer. D'Alembert var en stor matematiker i 1700-tallet. Alligevel skrev d'Alembert, at chancen for krone vokser, hver gang mønten viser {a:plat}. Det passer ikke, for mønten husker ingenting."@da ;
+      f:sources (
+        [ f:claim "D'Alembert er kendt for at have skrevet fejlagtigt, at chancen for krone vokser, hver gang mønten viser plat."@da ; f:title "Jean Le Rond d'Alembert (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Jean_Le_Rond_d'Alembert> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "outcome-three-coins" ;
+      f:text "Med tre mønter er der 8 udfald. Skriv dem op i en fast orden, så du ikke glemmer nogen. {a:Præcis to kroner} er 3 af dem. Så chancen er tre ottendedele."@da ]
+    [ f:figure "outcome-opposite" ;
+      f:text "Hvad er chancen for mindst én krone? Du kan tælle 7 rækker, men det er hurtigere at vende det om. Kun {b:én række} har ingen. Enten sker noget, eller også sker det ikke, og tilsammen er det 1. Så svaret er 1 minus en ottendedel."@da ]
+    [ f:figure "outcome-dice-grid" ;
+      f:text "Med to terninger er der 6 gange 6, altså 36 udfald. Så hjælper et skema. {a:Den ene} terning står foroven og {b:den anden} til venstre. To ens ligger på en skrå linje med 6 felter. Chancen er 6 ud af 36, altså en sjettedel."@da ]
+    [ f:figure "outcome-balls" ;
+      f:text "Nu en pose. Udfaldene er kuglerne og ikke farverne. Der er 8 kugler, og {a:3} af dem er orange. Så chancen for orange er tre ottendedele. Siger du en halv, fordi der er to farver, har du talt det forkerte."@da ]
+    [ f:figure "outcome-hint" ;
+      f:text "Jeg slår en terning i smug. Du spørger, om tallet er lige, og jeg svarer ja. Hvad er chancen for en sekser nu? 1, 3 og 5 er væk. Af de 3, der er tilbage, er sekseren den ene, så den er en tredjedel."@da ]
+    [ f:figure "outcome-doors" ;
+      f:text "Nu en berømt gåde. Der er en præmie bag én af tre døre, og {a:du vælger dør 1}. Værten ved, hvor den er. Værten åbner altid en af de andre døre, og altid en tom. Er begge tomme, bliver det afgjort med et lod."@da ]
+    [ f:figure "outcome-doors-open" ;
+      f:text "Værten åbner dør 3, og den er tom. Så lyder spørgsmålet: Vil du blive ved {a:dør 1} eller skifte til {b:dør 2}? Der er to døre tilbage. Så er det vel lige meget? Tænk længe, før du går videre."@da ]
+    [ f:figure "outcome-doors-table" ;
+      f:text "Skriv udfaldene op, fra før værten åbnede. Præmien er lige tit bag hver dør. {a:Bliver du}, vinder du i 1 af de 3. {b:Skifter du}, vinder du i de 2 andre. For så er præmien bag den dør, der står tilbage."@da ]
+    [ f:figure "outcome-hundred" ;
+      f:text "Er det svært at tro på? Tag 100 døre, og {a:vælg én}. Værten åbner 98 tomme og lader {b:én} stå. Du var kun heldig fra starten 1 ud af 100 gange. Alle de andre gange er præmien bag den dør, værten sprang over."@da ]
+    [ f:figure "outcome-doors-open" ;
+      f:text "Det hele hænger på, at værten ved besked. Du skal altid spørge: Hvordan kom det her frem? Det er med til at bestemme udfaldene."@da ]
+    [ f:figure "outcome-doors-open" ;
+      f:text "Hvad, hvis værten åbner i blinde? Præmien kan være 3 steder, og værten kan åbne 2 døre. Det er 6 udfald. I 2 af dem ryger præmien frem, og dem kan du stryge. Af de 4 andre vinder du 2 ved at {a:blive} og 2 ved at {b:skifte}."@da ]
+    [ f:figure "outcome-doors-table" ;
+      f:text "Gåden stod i et blad i 1990. Svaret var rigtigt. Cirka 10.000 læsere skrev til bladet, og de fleste sagde, at det var forkert. Næsten 1000 af de 10.000 havde en høj uddannelse fra et universitet. Prøv selv med tre kopper og en mønt, og tæl."@da ;
+      f:sources (
+        [ f:claim "Cirka 10.000 læsere, næsten 1000 af dem med ph.d., skrev til bladet efter artiklen fra 1990, og de fleste sagde, at svaret var forkert."@da ; f:title "Monty Hall problem (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Monty_Hall_problem> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "outcome-lotto" ;
+      f:text "I lotto skal du ramme 7 tal ud af 36. Der findes 8.347.680 rækker. Hvordan man tæller dem uden at skrive dem op, hører til Tælle kombinationer. {a:1 til 7} er lige så sandsynlig som {b:den anden række}. Hver af dem er 1 udfald."@da ;
+      f:sources (
+        [ f:claim "I dansk lotto skal man gætte syv tal blandt tallene 1 til 36."@da ; f:title "lotto (Lex)" ; f:url <https://lex.dk/lotto> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "outcome-many" ;
+      f:text "Hvad kan du bruge tallet til? Det siger, hvad du kan vente i mange forsøg. Slår du 600 gange, venter du cirka {a:en sjettedel} seksere, altså 100. Det bliver sjældent præcis 100, men det ligger som regel tæt på."@da ]
+    [ f:figure "outcome-meaning" ;
+      f:text "Men hvad betyder chancen for noget, der kun sker én gang? Vinder dit hold i morgen? Den kamp kan ikke spilles 600 gange. Nogle siger, at kun det, {a:man kan gentage}, har en sandsynlighed. Andre siger, at den er, {b:hvor sikker man er}."@da ]
+  ) ;
+  f:tasks (
+    f:udfaldsrum-mere-end-to
+    f:udfaldsrum-abrakadabra
+    f:udfaldsrum-lille-felt
+    f:udfaldsrum-mindst-en-krone
+    f:udfaldsrum-alle-tre-ens
+    f:udfaldsrum-mindste-chance
+    f:udfaldsrum-begge-over-fire
+    f:udfaldsrum-hemmeligt-slag
+    f:udfaldsrum-fyld-posen
+    f:udfaldsrum-boeger-i-orden
+    f:udfaldsrum-to-sidede-kort
+    f:udfaldsrum-fire-doere
+    f:udfaldsrum-hvor-mange-slag
+  ) .
+
+f:udfaldsrum-mere-end-to a f:NumberTask ; f:exercises f:udfaldsrum ;
+  f:prompt "Du slår med en terning. Hvad er sandsynligheden for et tal, der er større end 2? Skriv en brøk."@da ;
+  f:answer "2/3" ;
+  f:hint "Skriv alle de udfald op, der passer."@da ;
+  f:because "3, 4, 5 og 6 passer. 4 sjettedele er det samme som 2 tredjedele."@da .
+
+f:udfaldsrum-abrakadabra a f:NumberTask ; f:exercises f:udfaldsrum ;
+  f:prompt "Hvert bogstav i ordet ABRAKADABRA står på sin egen seddel. Du trækker en seddel uden at kigge. Hvad er sandsynligheden for et A?"@da ;
+  f:answer "5/11" ;
+  f:hint "Hvad er udfaldene: bogstaverne eller sedlerne?"@da ;
+  f:because "Der er 11 sedler, og på 5 af dem står der A."@da .
+
+f:udfaldsrum-lille-felt a f:NumberTask ; f:exercises f:udfaldsrum ;
+  f:figure "outcome-task-spinner" ;
+  f:prompt "Du drejer lykkehjulet. Hvad er sandsynligheden for, at det stopper på C?"@da ;
+  f:answer "1/8" ;
+  f:hint "Hvor mange felter så store som C er der plads til på hele hjulet?"@da ;
+  f:because "Der er plads til 8 felter så store som C. Så chancen er en ottendedel."@da .
+
+f:udfaldsrum-mindst-en-krone a f:NumberTask ; f:exercises f:udfaldsrum ;
+  f:prompt "Du kaster to mønter. Hvad er sandsynligheden for mindst én krone?"@da ;
+  f:answer "3/4" ;
+  f:hint "Hvor mange af de 4 udfald har ingen krone?"@da ;
+  f:because "Kun PP har ingen krone. 1 minus en fjerdedel er tre fjerdedele."@da .
+
+f:udfaldsrum-alle-tre-ens a f:NumberTask ; f:exercises f:udfaldsrum ;
+  f:prompt "Du kaster tre mønter. Hvad er sandsynligheden for, at de alle viser det samme?"@da ;
+  f:answer "1/4" ;
+  f:hint "Der er to måder, de kan være ens på."@da ;
+  f:because "KKK og PPP er 2 af de 8 udfald. Det er en fjerdedel."@da .
+
+f:udfaldsrum-mindste-chance a f:OrderTask ; f:exercises f:udfaldsrum ;
+  f:prompt "Læg den mindste sandsynlighed først."@da ;
+  f:order ( "en sekser i ét slag" "to kroner i to kast" "krone i ét kast" "mindst 3 i ét slag" "et tal under 7 i ét slag" ) ;
+  f:hint "Skriv hver af dem som en brøk."@da ;
+  f:because "Det er en sjettedel, en fjerdedel, en halv, to tredjedele og 1."@da .
+
+f:udfaldsrum-begge-over-fire a f:NumberTask ; f:exercises f:udfaldsrum ;
+  f:figure "outcome-task-grid" ;
+  f:prompt "Du slår med to terninger. Hvad er sandsynligheden for, at de begge viser mere end 4?"@da ;
+  f:answer "1/9" ;
+  f:hint "Hvilke felter i skemaet passer? Peg på dem."@da ;
+  f:because "Begge skal vise 5 eller 6. Det er 4 felter ud af 36, altså en niendedel."@da .
+
+f:udfaldsrum-hemmeligt-slag a f:NumberTask ; f:exercises f:udfaldsrum ;
+  f:prompt "Jeg har slået med en terning. Du spørger, om tallet er større end 2, og jeg svarer ja. Hvad er sandsynligheden for, at det er en sekser?"@da ;
+  f:answer "1/4" ;
+  f:hint "Hvilke udfald er der tilbage, når du ved det?"@da ;
+  f:because "3, 4, 5 og 6 er tilbage. Sekseren er 1 af de 4."@da .
+
+f:udfaldsrum-fyld-posen a f:NumberTask ; f:exercises f:udfaldsrum ;
+  f:prompt "I en pose er der 6 orange kugler. Hvor mange blågrønne skal du lægge i, så sandsynligheden for orange bliver en fjerdedel?"@da ;
+  f:answer 18 ;
+  f:hint "Hvor mange kugler skal der være i alt, når 6 er en fjerdedel?"@da ;
+  f:because "6 er en fjerdedel af 24. Så mangler der 18 blågrønne."@da .
+
+f:udfaldsrum-boeger-i-orden a f:NumberTask ; f:exercises f:udfaldsrum ;
+  f:prompt "Tre bøger med navnene A, B og C bliver stillet tilfældigt på en hylde. Hvad er sandsynligheden for, at de står i alfabetisk orden fra venstre?"@da ;
+  f:answer "1/6" ;
+  f:hint "Skriv alle rækkefølgerne op. Begynd med dem, hvor A står først."@da ;
+  f:because "Der er 6 rækkefølger: ABC, ACB, BAC, BCA, CAB og CBA. Kun én af dem passer."@da .
+
+f:udfaldsrum-to-sidede-kort a f:NumberTask ; f:exercises f:udfaldsrum ;
+  f:figure "outcome-task-cards" ;
+  f:prompt "Tegningen viser begge sider af tre kort. Du trækker et uden at kigge. Siden, du kan se, er orange. Hvad er sandsynligheden for, at bagsiden også er orange?"@da ;
+  f:answer "2/3" ;
+  f:hint "Hvor mange orange sider findes der? Hver af dem kan være den, du ser."@da ;
+  f:because "Der er 3 orange sider. 2 af dem sidder på kort 1, og dér er bagsiden også orange. Joseph Bertrand fandt på en gåde som den i 1889."@da ;
+  f:sources (
+    [ f:claim "Gåden er en udgave af Bertrands æsker fra 1889."@da ; f:title "Bertrand's box paradox (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Bertrand's_box_paradox> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:udfaldsrum-fire-doere a f:NumberTask ; f:exercises f:udfaldsrum ;
+  f:prompt "Der er en præmie bag én af 4 døre. Du vælger én. Værten ved, hvor præmien er, og åbner 2 af de andre, som er tomme. Du skifter til den sidste. Hvad er sandsynligheden for, at du vinder?"@da ;
+  f:answer "3/4" ;
+  f:hint "Hvor tit var din første dør rigtig? Hvad sker der alle de andre gange?"@da ;
+  f:because "Din første dør er rigtig 1 ud af 4 gange. De 3 andre gange står præmien bag den dør, værten lod stå."@da .
+
+f:udfaldsrum-hvor-mange-slag a f:NumberTask ; f:exercises f:udfaldsrum ;
+  f:prompt "En terning bliver slået 90 gange. Cirka hvor mange gange venter du et tal, der kan deles med 3?"@da ;
+  f:answer 30 ;
+  f:hint "Hvilke tal på terningen kan deles med 3? Hvor stor en del er det?"@da ;
+  f:because "Det er 3 og 6, altså en tredjedel af slagene. En tredjedel af 90 er 30."@da .

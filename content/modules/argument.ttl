@@ -1,0 +1,194 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hver linje er prøvet som svar. I opgaverne om kortene er alle muligheder talt: En påstand om alle kræver,
+# at alle er set, og ét modeksempel vælter den. Fortællingerne i opgaverne er opdigtede.
+
+f:modul-argument a f:Module ;
+  f:teaches f:argument ;
+  f:question "Hvordan kan man vise, at noget er sandt, så den anden ikke bare skal tro på det?"@da ;
+  f:steps (
+    [ f:figure "claim-mice" ;
+      f:text "Der er mus i huset, siger Bo. Der er gnavet hul i tre poser mel. {a:Det første} er en påstand. Det er det, Bo vil have dig til at tro. {b:Det andet} er belægget. Et belæg er en grund til at tro på noget."@da ]
+    [ f:figure "claim-swap" ;
+      f:text "Hvordan skiller man dem ad? Sæt derfor tror jeg imellem. {b:Der er hul i poserne}, derfor tror jeg, at {a:der er mus}. Belægget står før, og påstanden står efter. Men pas på: Et derfor alene kan også pege på en årsag. Der er mus, derfor er der hul i poserne."@da ]
+    [ f:figure "claim-order" ;
+      f:text "Må man sige påstanden først? Ja, rækkefølgen er fri. Det er ikke pladsen, der gør noget til {a:en påstand}. Det er det, sætningen bliver brugt til. Spørg: Hvad vil han have mig til at tro? Og hvad siger han, for at jeg skal tro det?"@da ]
+    [ f:figure "claim-both-jobs" ;
+      f:text "Derfor kan den samme sætning have begge job. Det har regnet i nat, for vejen er våd. Her er regnen {a:påstanden}. Der kommer snart svampe, for det har regnet i nat. Nu er regnen {b:belægget}. Én påstand kan bære den næste."@da ]
+    [ f:figure "claim-look" ;
+      f:text "Et godt belæg kan andre se efter. Hullerne i poserne kan alle kigge på. Siger Bo i stedet: Jeg kan bare mærke det, så er der kun Bo, der kan mærke det. Måske har han ret. Men de andre har ikke fået noget, de kan prøve efter."@da ]
+    [ f:figure "claim-bridge" ;
+      f:text "Mellem {b:belægget} og {a:påstanden} går der en bro. Den hedder en hjemmel. Her er den, at mus gnaver hul i poser. Den bliver sjældent sagt højt. Er du uenig med nogen, selv om I har set det samme, så led efter broen. Måske tror den anden ikke på den."@da ;
+      f:sources (
+        [ f:claim "Filosoffen Stephen Toulmin kaldte det led, der fører fra belægget til påstanden, for en hjemmel."@da ; f:title "Toulmin method, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Toulmin_method> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "claim-other-animal" ;
+      f:text "Kan der være en anden forklaring? Rotter gnaver også hul i poser. Så viser hullerne, at der er {b:et dyr med skarpe tænder}, men ikke hvilket. Et stærkt belæg passer på din påstand og ikke på de andre muligheder. Et billede af musen er stærkere end et hul."@da ]
+    [ f:figure "claim-swans" ;
+      f:text "Alle svaner er hvide, for jeg har set hundrede hvide svaner. Hundrede er mange, men det er ikke alle. I Australien lever der {b:sorte svaner}. Én af dem er nok. En påstand om alle er svær at vise og let at vælte."@da ;
+      f:sources (
+        [ f:claim "Sortsvanen lever i Australien."@da ; f:title "Svaner, Lex" ; f:url <https://lex.dk/svaner> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "claim-size" ;
+      f:text "Sig derfor ikke mere, end dit belæg kan bære. {a:Alle} svaner er hvide. Det faldt. De fleste svaner, jeg har set, er hvide. Det holder. En lille påstand er ikke en dårlig påstand. Den passer bare til det, du ved."@da ]
+    [ f:figure "claim-enough" ;
+      f:text "Hvornår er der så nok belæg? Tyve kort kan du vende alle sammen. Alle svaner i verden kan du ikke nå at se. Så kan du blive mere og mere sikker, men ikke helt. Er det slemt at tage fejl, skal du bruge mere belæg, før du tror på det."@da ]
+    [ f:figure "claim-socks" ;
+      f:text "Jeg tog mine blå sokker på, og så vandt vi. Var det sokkerne? At noget sker lige efter, viser ikke, at det er årsagen. Prøv at spille mange gange med og uden dem, og tæl. Vinder I cirka lige tit, tyder intet på, at det var sokkerne. Jo flere kampe, jo mere sikker kan du være."@da ;
+      f:sources (
+        [ f:claim "Det er en fejlslutning at tro, at noget er årsagen, bare fordi det kom først."@da ; f:title "Fallacy, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Fallacy> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "claim-person" ;
+      f:text "Du tager fejl, for du er altid så sur. Det handler om den, der taler, og ikke om sagen. Også en sur person kan have ret. En påstand bliver hverken sand eller falsk af, hvem der siger den. Har nogen løjet før, så se ekstra godt på belægget. Men det gør ikke påstanden falsk."@da ;
+      f:sources (
+        [ f:claim "Det er en fejlslutning at angribe personen i stedet for det, personen siger."@da ; f:title "Fallacy, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Fallacy> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "claim-dragon" ;
+      f:text "Hvad nu, hvis der intet belæg er? Så er påstanden ikke nødvendigvis falsk. Der kan godt være en mus, som ingen har set spor af. Siger jeg, at der bor en usynlig drage i skabet, er det mig, der skal vise det. Ellers kunne enhver sige hvad som helst, og du skulle bruge hele dagen på at modbevise det. Du kan bare svare: Det tror jeg på, når jeg ser et belæg."@da ]
+  ) ;
+  f:tasks (
+    f:argument-to-paastande
+    f:argument-hvad-paastaar-hun
+    f:argument-ikke-hunden
+    f:argument-anden-forklaring
+    f:argument-vaelt-paastanden
+    f:argument-alle-kort
+    f:argument-det-syvende-kort
+    f:argument-paastanden-i-saetningen
+    f:argument-ikke-om-sagen
+    f:argument-belaeg-kaeden
+    f:argument-heldig-hue
+  ) .
+
+f:argument-to-paastande a f:SortTask ; f:exercises f:argument ;
+  f:prompt "Bo sov hele natten. Om morgenen siger han fem ting. To af dem har han ikke set ske. Det er det, han påstår. Resten kan han pege på. Hvad er hvad?"@da ;
+  f:groups (
+    [ f:label "Påstand"@da ; f:cards ( f:argument-raev f:argument-nat ) ]
+    [ f:label "Belæg"@da ; f:cards ( f:argument-haar f:argument-tag f:argument-fjer ) ]
+  ) ;
+  f:hint "Hvad kan Bo se, når han går ud i haven om morgenen? Og hvad må han regne ud?"@da ;
+  f:because "Hår, fjer og et hvidt tag kan alle gå ud og se. Ræven og snefaldet var der om natten, mens han sov."@da .
+
+f:argument-hvad-paastaar-hun a f:EvidenceTask ; f:exercises f:argument ;
+  f:prompt "Ea kommer hjem og siger seks ting. Fem af dem kan man gå hen og undersøge. Én af dem er det, hun tror ud fra de andre. Hvilken?"@da ;
+  f:passage f:tekst-argument-potten ;
+  f:evidence ( "Det var katten, der gjorde det."@da ) ;
+  f:hint "Hvilken linje kunne Ea sige med ordene derfor tror jeg foran?"@da ;
+  f:because "Ingen så katten gøre det. Det er påstanden, og de andre linjer skal holde den oppe."@da .
+
+f:tekst-argument-potten a f:Passage ; f:lines (
+    "Der lå jord på gulvet."@da
+    "Planten var knækket."@da
+    "Det var katten, der gjorde det."@da
+    "Der var et poteaftryk i jorden."@da
+    "Vinduet var lukket."@da
+    "Hunden var ude at gå hele dagen."@da
+  ) .
+
+f:argument-ikke-hunden a f:EvidenceTask ; f:exercises f:argument ;
+  f:prompt "Ali siger: Hunden har også poter, så den kan have gjort det. Hvilken linje svarer bedst på det?"@da ;
+  f:passage f:tekst-argument-potten ;
+  f:evidence ( "Hunden var ude at gå hele dagen."@da ) ;
+  f:hint "Du skal bruge et belæg, der passer på katten, men ikke på hunden."@da ;
+  f:because "Poteaftrykket passer på dem begge. Først når hunden var et andet sted, er kun katten tilbage."@da .
+
+f:argument-anden-forklaring a f:EvidenceTask ; f:exercises f:argument ;
+  f:prompt "Kagen er væk. Ea siger: Bo har taget den, for han har krummer på trøjen. Hvilken linje giver en helt anden forklaring på krummerne?"@da ;
+  f:passage f:tekst-argument-krummer ;
+  f:evidence ( "Bo havde spist knækbrød til frokost."@da ) ;
+  f:hint "Hvor kan krummerne ellers være kommet fra?"@da ;
+  f:because "Krummerne kan være fra knækbrødet. Bo kan stadig have taget kagen. Men så må Ea finde et belæg, der kun passer på kagen."@da .
+
+f:tekst-argument-krummer a f:Passage ; f:lines (
+    "Kagen stod i køkkenet."@da
+    "Det var en chokoladekage."@da
+    "Bo elsker kage."@da
+    "Bo havde spist knækbrød til frokost."@da
+    "Trøjen var ny."@da
+    "Ea kom hjem klokken tre."@da
+  ) .
+
+f:argument-vaelt-paastanden a f:EvidenceTask ; f:exercises f:argument ;
+  f:prompt "Ali påstår: Alle fuglene ved søen kan flyve. Hvilken linje vælter påstanden?"@da ;
+  f:passage f:tekst-argument-fugle ;
+  f:evidence ( "En and med brækket vinge blev siddende."@da ) ;
+  f:hint "Du behøver kun finde én fugl. Hvilken?"@da ;
+  f:because "Én fugl, der ikke kan, er nok, når påstanden handler om alle. De andre linjer gør den ikke sand."@da .
+
+f:tekst-argument-fugle a f:Passage ; f:lines (
+    "Ænderne lettede, da en hund kom."@da
+    "To svaner fløj hen over søen."@da
+    "En måge landede på broen."@da
+    "En and med brækket vinge blev siddende."@da
+    "Solsorten sad oppe i et træ."@da
+    "Der var mange fugle den dag."@da
+  ) .
+
+f:argument-alle-kort a f:NumberTask ; f:exercises f:argument ;
+  f:prompt "Der ligger 20 kort med bagsiden opad. Ea påstår: Alle 20 kort har en stjerne på forsiden. Hun har ret, men du vil se det selv. Hvor mange kort skal du vende for at være helt sikker?"@da ;
+  f:answer 20 ;
+  f:hint "Kunne der gemme sig et kort uden stjerne et sted, du ikke har kigget?"@da ;
+  f:because "Mangler du bare ét kort, kunne det være uden stjerne. En påstand om alle kræver, at alle er set."@da .
+
+f:argument-det-syvende-kort a f:NumberTask ; f:exercises f:argument ;
+  f:prompt "Der ligger 20 kort med bagsiden opad. Bo påstår: Alle 20 kort har en stjerne på forsiden. Du vender ét kort ad gangen. De første seks har en stjerne. Det syvende er blankt. Hvor mange kort skal du have vendt, før du ved, at påstanden er falsk?"@da ;
+  f:answer 7 ;
+  f:hint "Hvad sker der med ordet alle, når du ser det blanke kort?"@da ;
+  f:because "Da det syvende kort var vendt, var det afgjort. Resten kan være fulde af stjerner uden at redde påstanden."@da .
+
+f:argument-paastanden-i-saetningen a f:MarkWordsTask ; f:exercises f:argument ;
+  f:prompt "Tryk på de fire ord, der er påstanden."@da ;
+  f:text "Der er lys i vinduet, derfor [er] [der] [nogen] [hjemme]."@da ;
+  f:hint "Hvad kan man se fra gaden, og hvad vil den, der taler, have dig til at tro?"@da ;
+  f:because "Lyset kan man se. At der er nogen hjemme, er noget, man regner ud. Lampen kunne også være glemt."@da .
+
+f:argument-ikke-om-sagen a f:EvidenceTask ; f:exercises f:argument ;
+  f:prompt "Ea siger: Klatretårnet er løst, for en skrue mangler. Her er seks svar til hende. Ét af dem handler slet ikke om tårnet. Hvilket?"@da ;
+  f:passage f:tekst-argument-taarnet ;
+  f:evidence ( "Ea er altid bange for alting."@da ) ;
+  f:hint "Forestil dig, at en anden end Ea havde sagt det. Hvilket svar passer så ikke mere?"@da ;
+  f:because "Tårnet bliver hverken mere eller mindre løst af, hvem der siger det. De andre svar taler om tårnet eller vil se efter."@da .
+
+f:tekst-argument-taarnet a f:Passage ; f:lines (
+    "Tårnet blev spændt efter i går."@da
+    "Tre voksne har stået på det i dag."@da
+    "Ea er altid bange for alting."@da
+    "Vi kan prøve at rykke i det sammen."@da
+    "Lad os finde det sted, hvor skruen mangler."@da
+    "Nederst er det skruet fast i en sten."@da
+  ) .
+
+f:argument-belaeg-kaeden a f:OrderTask ; f:exercises f:argument ;
+  f:prompt "Bo kigger ud ad vinduet. Hver ting er belæg for den næste. Læg dem i rækkefølge. Begynd med det, Bo kan se."@da ;
+  f:order (
+    "vejen er våd"@da
+    "det har regnet i nat"@da
+    "jorden i skoven er våd nu"@da
+    "stien gennem skoven er mudret"@da
+    "det er en god idé at tage støvler på"@da
+  ) ;
+  f:hint "Bo kan ikke se skoven fra vinduet. Hvad må han regne ud først?"@da ;
+  f:because "Hver påstand bliver til belæg for den næste. Er bare ét led forkert, hænger resten i luften."@da .
+
+f:argument-heldig-hue a f:EvidenceTask ; f:exercises f:argument ;
+  f:prompt "Bo påstår: Vi vinder kun, når jeg har min hue på, og så vinder vi altid. Hvilke to linjer taler imod ham?"@da ;
+  f:passage f:tekst-argument-huen ;
+  f:evidence ( "Tirsdag glemte han huen, og de vandt."@da "Torsdag havde han huen på, og de tabte."@da ) ;
+  f:hint "Påstanden har to dele. Find en dag, der vælter den første, og en dag, der vælter den anden."@da ;
+  f:because "Tirsdag vandt de uden hue, og torsdag tabte de med hue. Mandag og fredag passer med påstanden, men de kan ikke redde den."@da .
+
+f:tekst-argument-huen a f:Passage ; f:lines (
+    "Mandag havde Bo huen på, og de vandt."@da
+    "Tirsdag glemte han huen, og de vandt."@da
+    "Onsdag blev kampen aflyst."@da
+    "Torsdag havde han huen på, og de tabte."@da
+    "Huen er strikket af blå uld."@da
+    "Fredag havde han huen på, og de vandt."@da
+  ) .
+
+f:argument-raev a f:Card ; f:label "ræven har været her"@da ; f:figure "animal-fox" ; f:source <https://lex.dk/ræve> .
+f:argument-nat a f:Card ; f:label "det har sneet i nat"@da ; f:figure "card-snowfall" ; f:source <https://lex.dk/sne> .
+f:argument-haar a f:Card ; f:label "røde hår på hegnet"@da ; f:figure "card-hair-fence" ; f:source <https://lex.dk/hår> .
+f:argument-tag a f:Card ; f:label "taget er hvidt"@da ; f:figure "card-white-roof" ; f:source <https://lex.dk/sne> .
+f:argument-fjer a f:Card ; f:label "fjer i sneen"@da ; f:figure "card-feathers-snow" ; f:source <https://lex.dk/fjer> .
