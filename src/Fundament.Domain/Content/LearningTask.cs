@@ -17,6 +17,9 @@ public abstract record LearningTask(string Id, string ConceptId, string Prompt, 
     /// <summary>A drawing beside the task.</summary>
     public string? Figure { get; init; }
 
+    /// <summary>What the facts in the task rest on.</summary>
+    public IReadOnlyList<Source> Sources { get; init; } = [];
+
     /// <summary>What the child answers with, when a concept can offer the child the choice. Null for the forms outside it.</summary>
     public virtual AnswerForm? Form => null;
 
@@ -277,7 +280,11 @@ public sealed record MirrorTask(string Id, string ConceptId, string Prompt, stri
 }
 
 /// <summary>A thing to sort, shown as a picture with its name.</summary>
-public sealed record PictureCard(string Id, string Label, string Figure);
+public sealed record PictureCard(string Id, string Label, string Figure)
+{
+    /// <summary>The address of the page that says what it is.</summary>
+    public string? Source { get; init; }
+}
 
 public sealed record SortGroup(string Label, IReadOnlyList<PictureCard> Cards);
 

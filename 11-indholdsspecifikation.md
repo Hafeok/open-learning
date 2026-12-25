@@ -131,6 +131,7 @@ flowchart BT
 | `figure` | 1 | Tegningen på døren |
 | `order` | 1 | Pladsen på skærmen |
 | `parts` | 1 liste | Jobbets sider, fx *Bilen* og *Banen*. Hver har `label` og `uses` |
+| `sources` | 0 eller 1 liste | Hvor fakta om jobbet kommer fra. Se [Kilder](#kilder) |
 | `uses` | 1 liste pr. del | Hvert emne, jobbet bruger: `concept` og `text` |
 
 ```turtle
@@ -152,7 +153,7 @@ Et mål ligger i `content/dreams/<navn>.ttl`.
 | R3 | `text` siger, hvad man helt konkret gør med emnet i jobbet, og hvorfor det betyder noget. Ikke *det er vigtigt at kunne regne* | Læs |
 | R4 | Teksten kan forstås, før emnet er lært. Den viser, hvad det skal bruges til, og lærer det ikke fra sig | Læs |
 | R5 | Et emne er kun med, når jobbet virkelig bruger det. Et søgt eksempel er værre end intet | Læs |
-| R6 | Filen begynder med `# Kilder:` og adresser på de fakta, der ikke kan regnes ud | Findes: Test. Passer: Læs |
+| R6 | De fakta, der ikke kan regnes ud, står i `sources`. Ældre mål har dem i en kommentar, der begynder med `# Kilder:` | Findes: Test. Passer: Læs |
 | R7 | Et mål må gerne pege på emner uden modul. De viser, hvad der skal bygges næste gang | - |
 | R8 | Jobbet fortælles sandt, også det farlige. Et tungt emne får sin alder af E8, og så er linjen skjult sammen med emnet | Læs |
 | R9 | Et nyt modul får en linje i mindst ét mål, hvis det ikke allerede bærer et emne med en linje | Læs |
@@ -225,9 +226,10 @@ Et nyt fag er en ny fil i `curriculum/` med trin (`Stage`: `label`, `order`) og 
 |---|---|---|
 | `teaches` | 1 | Emnet |
 | `question` | 1 | Det ægte spørgsmål, modulet åbner med |
-| `steps` | 1 liste | Forklaringen, ét tryk ad gangen. Hvert trin har `text` og en `figure`. Et spejl har `cells` og `side` i stedet. Et kalejdoskop har `degrees`, vinklen mellem de to spejle: 180, 90, 60, 45, 36, 30, 20 eller 15. Et ord foran et spejl har `word`, højst 8 bogstaver, og `sheet`: `paper` eller `clear` |
+| `steps` | 1 liste | Forklaringen, ét tryk ad gangen. Hvert trin har `text` og en `figure`, og evt. `sources`. Et spejl har `cells` og `side` i stedet. Et kalejdoskop har `degrees`, vinklen mellem de to spejle: 180, 90, 60, 45, 36, 30, 20 eller 15. Et ord foran et spejl har `word`, højst 8 bogstaver, og `sheet`: `paper` eller `clear` |
 | `tasks` | Mindst 8 | Opgaverne i den rækkefølge, barnet møder dem |
 | `templates` + `sizes` | I stedet for `tasks` | Regnestykker med nye tal hver gang |
+| `sources` | 0 eller 1 liste | Kilder, der ikke hører til ét trin eller én opgave. Se [Kilder](#kilder) |
 
 ```turtle
 f:modul-tandhjul a f:Module ;
@@ -257,7 +259,7 @@ Hele modulet ligger i `content/modules/tandhjul.ttl`. Brug det som forlæg.
 
 ## Opgave
 
-Alle opgaver har de samme fire felter. Formen lægger sine egne til.
+Alle opgaver har de samme fire felter og evt. `sources` ([Kilder](#kilder)). Formen lægger sine egne til.
 
 | Felt | Betydning | Regel |
 |---|---|---|
@@ -407,6 +409,7 @@ Et modul med ren regning har skabeloner i stedet for opgaver. Barnet vælger sel
 | T8 | En enkelt lyd skrives i skråstreger, `/s/`, og kræver en lydfil | Læs |
 | T9 | Børnenes navne, alder og svar står aldrig i indholdet, heller ikke i en kommentar | Læs |
 | T10 | Teksten siger *du*. Den regner ikke med en bestemt alder, et bestemt køn eller en bestemt familie, og den siger aldrig, at noget er for børn | Læs |
+| T11 | Et råd om sikkerhed eller sundhed er kun med, hvor det øger forståelsen af emnet. Det siger hvorfor og har en myndighed som kilde (Q5) | Læs |
 
 ## Figur
 
@@ -429,12 +432,53 @@ Et forkert facit er værre end ingen opgave. Hvordan det kontrolleres, afhænger
 |---|---|---|
 | Regnet | Regnes efter af et særskilt script, ikke af den, der skrev opgaven | *Hvad er 36 gange 10?* |
 | Talt på en figur | Et script tæller i svg-filen | *Hvor mange hjul drejer med uret?* |
-| Et faktum | En kilde, man kan åbne. Læs den, og skriv adressen i `source` eller i kommentaren | *En flagermus er et pattedyr* |
+| Et faktum | En kilde, man kan åbne. Læs den, og skriv den i `sources`, eller i `source` på et kort (Q1 til Q9) | *En flagermus er et pattedyr* |
 | Der er intet facit | Skriv det i kommentaren, og hvorfor emnet ikke har noget. Kontrollér de fakta, der står i forklaringen, som alle andre | *Skriv en historie om en drage* |
 | Belæg i en tekst | Hver linje i teksten prøves som svar (B1) | *Hvilken linje viser, at det regner?* |
 | En sprogregel eller aftale | Slås op i en ordbog. Hvert ord prøves i hvert hul | *Lad os _ ud* |
 
 Er kilderne uenige, så vælg et andet eksempel, eller sig i teksten, at forskerne er uenige.
+
+## Kilder
+
+Et barn, der spørger *hvor ved du det fra?*, skal kunne få svaret i app'en. Derfor er en kilde indhold og ikke en kommentar. Knappen med bogen på hvert modul viser dem.
+
+```mermaid
+flowchart LR
+  P[Påstand i modulet] --> R{Kan den regnes, tælles<br/>eller ses på figuren?}
+  R -->|Ja| F[Ingen kilde. Kontrollen står i kommentaren]
+  R -->|Nej| K[Find en side, og åbn den]
+  K --> S{Siger siden det?}
+  S -->|Ja| J[Skriv den i sources med read]
+  S -->|Nej| N[Find en anden side, eller ret modulet]
+  K -->|Kan ikke åbnes| U[Skriv den uden read]
+```
+
+`sources` er en liste og står på det, den er belæg for: et trin, en opgave, et modul eller et mål. Hver kilde har de her felter:
+
+| Felt | Antal | Betydning | Du kender det som |
+|---|---|---|---|
+| `claim` | 1 | Det, kilden er belæg for, i en hel sætning | Påstanden i en nanopublikation |
+| `title` | 1 | Sidens eller bogens titel | `dcterms:title` |
+| `url` | 1 | Adressen, med https | `prov:hadPrimarySource` |
+| `read` | 0 eller 1 | Den dag, nogen åbnede siden og så, at den siger det | Tidspunktet for et tjek |
+
+```turtle
+    [ f:figure "tid-aar" ; f:text "Et år er lidt mere end 365 døgn. Derfor er der skudår."@da ;
+      f:sources ( [ f:claim "Et år er 365,2422 døgn."@da ; f:title "Skudår" ; f:url <https://lex.dk/skudår> ; f:read "2026-12-25"^^xsd:date ] ) ]
+```
+
+| # | Regel | Kontrol |
+|---|---|---|
+| Q1 | Hver påstand, der ikke kan regnes, tælles eller ses på figuren, har en kilde. Det gælder også navne, årstal og historier | Læs |
+| Q2 | `claim` siger det samme som modulet, og siden siger det samme som `claim`. En side om emnet er ikke nok | Læs |
+| Q3 | `read` skrives kun af den, der selv har åbnet siden. Et søgeresultat, et uddrag eller hukommelsen tæller ikke. Uden `read` står der *Ikke læst igennem endnu* i app'en | Læs |
+| Q4 | Vælg den bedste side: først et dansk opslagsværk eller en dansk myndighed, så en udenlandsk myndighed, et museum, et universitet eller en forskningsartikel. Wikipedia bruges, når der ikke er andet, og helst ikke alene | Læs |
+| Q5 | Et råd om sundhed, mad eller sikkerhed har en myndighed som kilde | Læs |
+| Q6 | Et modul uden fakta at slå op har ingen `sources`, men en linje, der begynder med `# Ingen kilder:` og siger hvorfor. Intet modul har adresser i kommentarer | Test |
+| Q7 | `claim` røber ikke svaret på en opgave, hvis det kan undgås | Læs |
+| Q8 | Kilden står ved det trin eller den opgave, den er belæg for. På modulet står kun det, der gælder flere steder | Læs |
+| Q9 | Ændres en påstand, så læs kilden igen, og skriv en ny `read` | Læs |
 
 ## Ét stykke arbejde, én pull request
 
@@ -458,7 +502,7 @@ dotnet run --project src/Fundament.App                  # løs hver opgave, ogs�
 3. Løs alle opgaver i app'en. Findes der et svar til, som også er rigtigt? (O6)
 4. Svar forkert på dem alle. Hjælper vinket uden at give svaret? (O3)
 5. Se på figurerne ved siden af teksten. Passer farver, antal og `aria-label`? (T6, F4, F5)
-6. Åbn kilderne, og kør facit-scriptet igen. (Facit)
+6. Åbn kilderne, se, at de siger det, og skriv `read`. Kør facit-scriptet igen. (Facit, Q1 til Q9)
 7. Er målet det, opgaverne faktisk prøver? (E2, M6)
 8. Hvad kan barnet nu, som barnet ikke kunne med delene hver for sig? Findes der en kobling, der viser det? (M9, K2-K6)
 

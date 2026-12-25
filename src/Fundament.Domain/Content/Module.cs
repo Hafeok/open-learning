@@ -3,6 +3,9 @@ namespace Fundament.Domain.Content;
 /// <summary>One tap in an explanation: a figure and the sentence that goes with it.</summary>
 public sealed record ExplanationStep(string? Figure, string Text)
 {
+    /// <summary>What the facts in this step rest on.</summary>
+    public IReadOnlyList<Source> Sources { get; init; } = [];
+
     /// <summary>A mirror to try out, in place of a figure. What the child does on one side happens on the other.</summary>
     public MirrorBoard? Mirror { get; init; }
 
@@ -24,6 +27,17 @@ public sealed record Module(
 
     /// <summary>The largest number of the calculations, for the child to choose from, smallest first. Empty without templates.</summary>
     public IReadOnlyList<int> Sizes { get; init; } = [];
+
+    /// <summary>What the facts that belong to no single step or task rest on.</summary>
+    public IReadOnlyList<Source> Sources { get; init; } = [];
+
+    /// <summary>What all its facts rest on, in the order the child meets them. The cards have their own.</summary>
+    public IReadOnlyList<Source> AllSources =>
+        [.. Steps.SelectMany(s => s.Sources).Concat(Tasks.SelectMany(t => t.Sources)).Concat(Sources).Distinct()];
+
+    /// <summary>The cards of its tasks, each once, by name. Not by group, because that would be the answer.</summary>
+    public IEnumerable<PictureCard> Cards => Tasks.OfType<SortTask>().SelectMany(t => t.Cards)
+        .DistinctBy(c => c.Id).OrderBy(c => c.Label, StringComparer.Ordinal);
 
     /// <summary>
     /// Whether a number in this module can be below zero. The child gets a minus key in all its tasks, because a key
