@@ -1,4 +1,5 @@
 @prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Bygger på Sammensatte ord: det sidste led siger, hvad det er, og det første siger, hvilken slags.
 # Det nye er at bruge reglen på ord, man ikke kender, og at første led kan sige flere ting:
@@ -7,7 +8,6 @@
 # Kontrol af facit: hvert ord står som selvstændigt opslag i den danske Hunspell-ordbog (hunspell-da),
 # og ingen anden rækkefølge af brikkerne passer til spørgsmålet. Delene samlet skal give ordet; det kontrolleres af testene.
 #
-# Helikopter, traktor, motor og robot: https://ordnet.dk/ddo/ordbog?query=helikopter, https://en.wikipedia.org/wiki/Robot. Damptromle: https://ordnet.dk/ddo/ordbog?query=damptromle
 
 f:modul-maskinord a f:Module ;
   f:teaches f:maskinord ;
@@ -28,9 +28,15 @@ f:modul-maskinord a f:Module ;
     [ f:figure "mach-hovercraft" ;
       f:text "Er ordet langt, så begynd bagfra. En {a:luftpude}{b:båd} er en båd. Hvilken slags? En, der sejler på en pude af luft."@da ]
     [ f:figure "mach-helicopter" ;
-      f:text "Nogle maskinord er lånt fra andre sprog. {a:Heliko} betyder spiral på græsk, og {b:pter} betyder vinge. En helikopter er altså en spiralvinge. Så ordet skal slet ikke deles, der hvor de fleste tror."@da ]
+      f:text "Nogle maskinord er lånt fra andre sprog. {a:Heliko} betyder spiral på græsk, og {b:pter} betyder vinge. En helikopter er altså en spiralvinge. Så ordet skal slet ikke deles, der hvor de fleste tror."@da ;
+      f:sources (
+        [ f:claim "Helikopter kommer af de græske ord for spiral og vinge."@da ; f:title "Helikopter" ; f:url <https://lex.dk/helikopter> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mach-digger" ;
-      f:text "Traktor kommer af et ord på latin, der betyder at trække. Motor kommer af et ord, der betyder at bevæge. Robot kommer fra et teaterstykke fra Tjekkiet. Det betyder hårdt arbejde. Når du kender delene, kan du gætte nye ord."@da ]
+      f:text "Traktor kommer af et ord på latin, der betyder at trække. Motor kommer af et ord, der betyder at bevæge. Robot kommer fra et teaterstykke fra Tjekkiet. Det betyder hårdt arbejde. Når du kender delene, kan du gætte nye ord."@da ;
+      f:sources (
+        [ f:claim "Robot kommer af et ord for hårdt, tvunget arbejde."@da ; f:title "Robot" ; f:url <https://lex.dk/robot> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
     [ f:figure "mach-old-names" ;
       f:text "Navne bliver hængende, når maskinen ændrer sig. En {a:damptromle} kører ikke længere på damp. Nu har den en motor, der bruger diesel. Men den hedder stadig det samme. Så et ord kan også fortælle, hvordan det var engang."@da ]
   ) ;

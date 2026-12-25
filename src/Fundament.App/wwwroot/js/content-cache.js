@@ -25,6 +25,11 @@ export const writeSpeech = async (key, bytes) => {
     await (await open())?.put(url(key), new Response(bytes, { headers: { 'content-type': 'audio/mpeg' } }));
 };
 
+export async function remove(keys) {
+    const cache = await open();
+    await Promise.all(keys.map(key => cache?.delete(url(key))));
+}
+
 export async function keepOnly(keys) {
     const cache = await open();
     const kept = new Set(keys.map(url));
