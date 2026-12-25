@@ -1,0 +1,167 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: felterne på figurerne er tegnet ud fra deres navne, og et særskilt script regner ruter og afstande ud på gitteret.
+# Rækkerne tælles nedefra på et skakbræt, og a1 er mørkt: https://en.wikipedia.org/wiki/Algebraic_notation_(chess)
+# I et regneark tælles rækkerne ovenfra, og efter Z kommer AA: https://support.microsoft.com/excel
+# Kilderne er ikke åbnet.
+
+f:modul-placering a f:Module ;
+  f:teaches f:placering ;
+  f:question "Hvordan peger man på et felt uden at bruge fingeren?"@da ;
+  f:steps (
+    [ f:figure "cell-treasure" ;
+      f:text "Der ligger en {a:skat} i et af felterne. Du skal fortælle en anden hvor, men kun i telefonen. Den, der ligger lidt til venstre, er ikke nok. Hvilken er det så?"@da ]
+    [ f:figure "cell-names" ;
+      f:text "Giv hver {a:kolonne} et bogstav. En kolonne går op og ned. Giv hver {b:række} et tal. En række går hen ad. Navnene skriver du i kanten."@da ]
+    [ f:figure "cell-b3" ;
+      f:text "Gå hen til {a:B}. Gå så op til {b:3}. Der, hvor de mødes, ligger skatten. Feltet hedder B3."@da ]
+    [ f:figure "cell-cross" ;
+      f:text "Hvorfor skal der to ting til? {a:B} alene er en hel kolonne. {b:3} alene er en hel række. Men en kolonne og en række har præcis ét felt til fælles."@da ]
+    [ f:figure "cell-cross" ;
+      f:text "Derfor har hvert felt ét navn, og hvert navn passer til ét felt. Så kan ingen misforstå hinanden."@da ]
+    [ f:figure "cell-numbers" ;
+      f:text "Kunne hvert felt ikke bare få sit eget tal, fra 1 til 20? Jo, det går godt. Men hvor ligger felt {b:14}? Det må du tælle dig frem til. D3 viser selv vejen: hen til D og op til 3."@da ]
+    [ f:figure "cell-swap" ;
+      f:text "Hvorfor ikke bruge to tal? Det kan man godt. Men så er {a:2 hen og 3 op} et andet felt end {b:3 hen og 2 op}. Så må man aftale, hvad der kommer først."@da ]
+    [ f:figure "cell-b3" ;
+      f:text "Med et bogstav og et tal går det ikke galt. Skriver du 3B, kan alle stadig se, hvad du mener: kolonne {a:B} og række {b:3}."@da ]
+    [ f:figure "cell-top" ;
+      f:text "Hvor begynder tallene? Det er en aftale. På et {a:skakbræt} tæller man nedefra. I et {b:regneark} på computeren tæller man ovenfra. Så ligger B2 to forskellige steder, og du skal altid se på kanten først."@da ]
+    [ f:figure "cell-around" ;
+      f:text "Går du om på den anden side af bordet, ligger A til højre for dig. Men feltet hedder stadig {a:B3}. Navnet sidder på brættet og ikke på dig. Højre og venstre følger med dig. Det gør B3 ikke."@da ]
+    [ f:figure "cell-sideways" ;
+      f:text "Gå fra {a:B3} til {b:E3}. Kun bogstavet skifter. Så er du gået lige hen ad. Går du fra B3 til B5, skifter kun tallet. Så er du gået lige op."@da ]
+    [ f:figure "cell-diagonal" ;
+      f:text "{a:B1, C2, D3, E4}. Nu skifter begge dele med 1 hver gang. Så går du på skrå. Du kan se det på navnene, også uden et bræt."@da ]
+    [ f:figure "cell-routes" ;
+      f:text "Fra {a:B2} til {b:E4} må du kun gå hen og op. Der er 3 skridt hen og 2 skridt op. Det er 5 i alt. Du kan gå mange veje, men de er alle 5 lange. De samme skridt kommer bare i en anden rækkefølge."@da ]
+    [ f:figure "cell-chess" ;
+      f:text "Et skakbræt har 8 kolonner og 8 rækker. {a:a1} er mørkt. Hvert skridt hen eller op skifter farve. Derfor er b1 lyst, og b2 er mørkt igen. Navnet fortæller dig altså også farven."@da ]
+    [ f:figure "cell-chess" ;
+      f:text "Hvorfor er {a:a1} mørkt og ikke lyst? Det er en aftale. Alle lægger brættet på samme måde. Det er også en aftale, at man skriver små bogstaver i skak. a1 og A1 er det samme sted."@da ]
+    [ f:figure "cell-letters" ;
+      f:text "Hvad gør man, når der ikke er flere bogstaver? I et regneark hedder kolonnen efter Z {a:AA}. Så kommer AB og AC. Man begynder forfra med to bogstaver."@da ]
+    [ f:figure "cell-letters" ;
+      f:text "Det ligner 10, der kommer efter 9. Men bogstaver har ikke noget nul. Derfor hedder det {a:AA}, hvor tallene har 10."@da ]
+    [ f:figure "cell-finer" ;
+      f:text "Et felt er ikke et punkt. Skatten kan ligge i hjørnet af B3. Skal det være mere præcist, gør du felterne {a:mindre}. Sådan er en skærm lavet. Den har millioner af små felter, og hvert felt har sin egen farve."@da ]
+    [ f:figure "cell-floors" ;
+      f:text "Hvad nu, hvis skatten ligger i et højhus? Så er to ting ikke nok. B3 findes på hver etage. Du skal også sige {a:etagen}. Skal navnet vise vej, bruger du to ting på en flade og tre i et rum."@da ]
+  ) ;
+  f:tasks (
+    f:placering-stjernen
+    f:placering-gaa
+    f:placering-skridt
+    f:placering-paa-skraa
+    f:placering-ovenfra
+    f:placering-sneglen
+    f:placering-fjerde-hjoerne
+    f:placering-midten
+    f:placering-naboer-midt
+    f:placering-naboer-hjoerne
+    f:placering-numre
+    f:placering-inde
+    f:placering-to-spor
+    f:placering-fra-den-anden-side
+    f:placering-skakfarve
+    f:placering-springeren
+  ) .
+
+f:placering-stjernen a f:BuildWordTask ; f:exercises f:placering ;
+  f:figure "cell-task-star" ;
+  f:prompt "Hvilket felt ligger stjernen i? Læg bogstavet først."@da ;
+  f:word "D2" ; f:parts ( "D" "2" ) ; f:distractors ( "A" "B" "C" "E" "1" "3" "4" ) ;
+  f:hint "Gå lige ned fra stjernen til kanten. Hvilket bogstav står der?"@da ;
+  f:because "Kolonnen er D, og rækken er 2."@da .
+
+f:placering-gaa a f:BuildWordTask ; f:exercises f:placering ;
+  f:prompt "Du står i B1. Du går 2 felter mod højre og 3 felter op. Hvor står du nu? Bogstaverne går mod højre, og tallene går opad."@da ;
+  f:word "D4" ; f:parts ( "D" "4" ) ; f:distractors ( "A" "B" "C" "E" "1" "2" "3" "5" ) ;
+  f:hint "Bogstavet skifter, når du går hen. Tallet skifter, når du går op."@da ;
+  f:because "2 hen fra B er D. 3 op fra 1 er 4."@da .
+
+f:placering-skridt a f:NumberTask ; f:exercises f:placering ;
+  f:prompt "Du går fra A1 til D3. Du må kun gå lige hen og lige op, ét felt ad gangen. Hvor mange skridt skal du mindst gå?"@da ;
+  f:answer 5 ;
+  f:hint "Tæl skridtene hen for sig og skridtene op for sig."@da ;
+  f:because "Fra A til D er 3 skridt. Fra 1 til 3 er 2 skridt. Det er 5."@da .
+
+f:placering-paa-skraa a f:NumberTask ; f:exercises f:placering ;
+  f:prompt "Du går fra A1 til D3. Nu må du også gå på skrå, ét felt ad gangen. Hvor mange skridt skal du mindst gå?"@da ;
+  f:answer 3 ;
+  f:hint "Et skridt på skrå skifter både bogstavet og tallet."@da ;
+  f:because "Fra A til D skal bogstavet skifte 3 gange. Tallet skifter undervejs på de skrå skridt."@da .
+
+f:placering-ovenfra a f:BuildWordTask ; f:exercises f:placering ;
+  f:figure "cell-task-top" ;
+  f:prompt "Se på kanten. Hvilket felt ligger stjernen i?"@da ;
+  f:word "B4" ; f:parts ( "B" "4" ) ; f:distractors ( "A" "C" "D" "E" "1" "2" "3" "5" ) ;
+  f:hint "Hvilken vej går tallene på det her gitter?"@da ;
+  f:because "Her går tallene nedad. Stjernen ligger i kolonne B og række 4."@da .
+
+f:placering-sneglen a f:OrderTask ; f:exercises f:placering ;
+  f:prompt "En snegl kravler fra B1 til D4. Den går kun lige hen og lige op, ét felt ad gangen. Læg felterne i den rækkefølge, den kom forbi."@da ;
+  f:order ( "B1"@da "B2"@da "C2"@da "D2"@da "D3"@da "D4"@da ) ;
+  f:hint "Hvilket felt ligger lige ved siden af B1 eller lige over?"@da ;
+  f:because "Hver gang skifter kun bogstavet eller tallet, og kun med 1."@da .
+
+f:placering-fjerde-hjoerne a f:BuildWordTask ; f:exercises f:placering ;
+  f:prompt "Et rektangel på gitteret har fire hjørner. Tre af dem er B2, B5 og E2. Hvilket felt er det fjerde?"@da ;
+  f:word "E5" ; f:parts ( "E" "5" ) ; f:distractors ( "A" "B" "C" "D" "1" "2" "3" "4" ) ;
+  f:hint "Hvilket bogstav mangler en makker? Hvilket tal mangler en?"@da ;
+  f:because "Hvert bogstav og hvert tal skal bruges to gange. E og 5 er kun brugt én gang."@da .
+
+f:placering-midten a f:BuildWordTask ; f:exercises f:placering ;
+  f:prompt "Gå på skrå fra A1 til E5. Hvilket felt ligger præcis midt på vejen?"@da ;
+  f:word "C3" ; f:parts ( "C" "3" ) ; f:distractors ( "A" "B" "D" "E" "1" "2" "4" "5" ) ;
+  f:hint "Skriv alle felterne på vejen op."@da ;
+  f:because "A1, B2, C3, D4, E5. Der er to felter på hver side af C3."@da .
+
+f:placering-naboer-midt a f:NumberTask ; f:exercises f:placering ;
+  f:prompt "Feltet C3 ligger midt i et stort gitter. Hvor mange felter rører ved det, når hjørnerne tæller med?"@da ;
+  f:answer 8 ;
+  f:hint "Tegn feltet og alle felterne omkring det."@da ;
+  f:because "4 rører ved en side, og 4 rører kun ved et hjørne."@da .
+
+f:placering-naboer-hjoerne a f:NumberTask ; f:exercises f:placering ;
+  f:prompt "Feltet A1 ligger i hjørnet af et stort gitter. Hvor mange felter rører ved det, når hjørnerne tæller med?"@da ;
+  f:answer 3 ;
+  f:hint "Hvad er der på den anden side af kanten?"@da ;
+  f:because "Det er A2, B1 og B2. Resten ville ligge uden for gitteret."@da .
+
+f:placering-numre a f:NumberTask ; f:exercises f:placering ;
+  f:prompt "Et gitter har kolonnerne A til F. Felterne får også tal. A1 er 1, B1 er 2 og F1 er 6. Så fortsætter tallene i række 2, hvor A2 er 7. Hvilket tal får C3?"@da ;
+  f:answer 15 ;
+  f:hint "Hvor mange felter er der i hver række? Hvilket tal får A3?"@da ;
+  f:because "Række 1 slutter med 6, og række 2 slutter med 12. Så er A3 13, B3 er 14, og C3 er 15."@da .
+
+f:placering-inde a f:NumberTask ; f:exercises f:placering ;
+  f:prompt "Et gitter har kolonnerne A til E og rækkerne 1 til 5. Hvor mange felter ligger ikke ud til kanten?"@da ;
+  f:answer 9 ;
+  f:hint "Hvilke bogstaver kan du bruge? Hvilke tal?"@da ;
+  f:because "Bogstavet skal være B, C eller D, og tallet skal være 2, 3 eller 4. Det er 3 rækker med 3 felter."@da .
+
+f:placering-to-spor a f:BuildWordTask ; f:exercises f:placering ;
+  f:prompt "Gitteret går fra A til E og fra 1 til 5. Skatten ligger 3 skridt fra A1 og 1 skridt fra A5. Man går kun lige hen og lige op eller ned. Hvilket felt er det?"@da ;
+  f:word "A4" ; f:parts ( "A" "4" ) ; f:distractors ( "B" "C" "D" "1" "2" "3" "5" ) ;
+  f:hint "Find først de felter, der ligger 1 skridt fra A5. Der er kun to."@da ;
+  f:because "1 skridt fra A5 ligger A4 og B5. Fra A1 er der 3 skridt til A4, men 5 til B5."@da .
+
+f:placering-fra-den-anden-side a f:BuildWordTask ; f:exercises f:placering ;
+  f:figure "cell-task-across" ;
+  f:prompt "Du sidder på den anden side af brættet. For dig ligger skatten i den første kolonne fra venstre og den anden række fra dig. Se på kanten. Hvad hedder feltet?"@da ;
+  f:word "E4" ; f:parts ( "E" "4" ) ; f:distractors ( "A" "B" "C" "D" "1" "2" "3" "5" ) ;
+  f:hint "Figuren viser brættet, som du ser det. Den nederste række er tættest på dig. Hvilket tal står ud for den næste?"@da ;
+  f:because "Fra den anden side begynder kolonnerne med E, og rækkerne begynder med 5. Den anden række er 4."@da .
+
+f:placering-skakfarve a f:NumberTask ; f:exercises f:placering ;
+  f:prompt "På et skakbræt er a1 mørkt, og farven skifter for hvert skridt hen eller op. Hvor mange af felterne c1, c2, c3, c4, c5, c6, c7 og c8 er mørke?"@da ;
+  f:answer 4 ;
+  f:hint "Hvilken farve har b1? Og c1?"@da ;
+  f:because "Fra a1 til c1 er der 2 skridt, så c1 er mørkt. Så skifter det op ad kolonnen. Det er c1, c3, c5 og c7."@da .
+
+f:placering-springeren a f:BuildWordTask ; f:exercises f:placering ;
+  f:prompt "En springer i skak hopper 2 felter den ene vej og 1 felt til siden. Den står i A1. Den hopper til B3 og derfra videre i et hop, der ender i kolonne D. Den ender ikke i række 2. Hvor står den?"@da ;
+  f:word "D4" ; f:parts ( "D" "4" ) ; f:distractors ( "A" "B" "C" "1" "2" "3" "5" ) ;
+  f:hint "Fra B til D er 2 felter. Hvor meget skal tallet så skifte?"@da ;
+  f:because "Går den 2 felter hen, går den 1 felt op eller ned. Fra 3 kommer den til 2 eller 4, og det var ikke 2."@da .
