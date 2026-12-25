@@ -1,5 +1,5 @@
 @implements IDisposable
-@inject Device Device
+@inject Gestures Gestures
 
 <div class="f-stack app-sort" @ref="root">
     <div class="app-boxes">
@@ -57,7 +57,7 @@
         if (firstRender)
         {
             self = DotNetObjectReference.Create(this);
-            await Device.EnableDragAsync(root, self);
+            await Gestures.EnableDragAsync(root, self);
         }
     }
 

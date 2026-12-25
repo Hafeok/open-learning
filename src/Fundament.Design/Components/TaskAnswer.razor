@@ -1,0 +1,68 @@
+@* The one place that knows which component answers which form of task. *@
+@switch (Task)
+{
+    case BuildWordTask build:
+        <BuildWordAnswer Task="build" Initial="@Initial" Disabled="IsAnswered" AnswerChanged="AnswerChanged" />
+        break;
+    case SplitWordTask split:
+        <SplitWordAnswer Task="split" Initial="@Initial" Disabled="IsAnswered" AnswerChanged="AnswerChanged" />
+        break;
+    case NumberTask:
+        <NumberAnswer HasMinus="@(Module?.HasNegativeAnswers == true)" HasComma="@(Module?.HasDecimalAnswers == true)" HasBar="@(Module?.HasFractionAnswers == true)"
+                      Initial="@Initial" Disabled="IsAnswered" AnswerChanged="AnswerChanged" Submitted="Submitted" />
+        break;
+    case GridTask:
+        <GridAnswer Initial="@Initial" Disabled="IsAnswered" AnswerChanged="AnswerChanged" />
+        break;
+    case GearTask gears:
+        <GearAnswer Task="gears" Initial="@Initial" Disabled="IsAnswered" IsTurning="@(Correct == true)" AnswerChanged="AnswerChanged" />
+        break;
+    case MirrorTask mirror:
+        <MirrorAnswer Board="mirror.Board" Initial="@Initial" Disabled="IsAnswered" IsSolved="@(Correct == true)" AnswerChanged="AnswerChanged" />
+        break;
+    case MatchWordsTask match:
+        <MatchWordsAnswer Task="match" Initial="@Initial" Disabled="IsAnswered" AnswerChanged="AnswerChanged" />
+        break;
+    case FillSentencesTask fill:
+        <FillSentencesAnswer Task="fill" Initial="@Initial" Disabled="IsAnswered" AnswerChanged="AnswerChanged" />
+        break;
+    case SentenceTask sentence:
+        <SentenceAnswer Task="sentence" Initial="@Initial" Disabled="IsAnswered" AnswerChanged="AnswerChanged" />
+        break;
+    case EvidenceTask evidence:
+        <EvidenceAnswer Task="evidence" Initial="@Initial" Disabled="IsAnswered" AnswerChanged="AnswerChanged" />
+        break;
+    case LineTask line:
+        <LineAnswer Task="line" Initial="@Initial" Disabled="IsAnswered" AnswerChanged="AnswerChanged" />
+        break;
+    case OrderTask order:
+        <OrderAnswer Task="order" Initial="@Initial" Disabled="IsAnswered" AnswerChanged="AnswerChanged" />
+        break;
+    case SortTask sort:
+        <SortAnswer Task="sort" Initial="@Initial" Disabled="IsAnswered" AnswerChanged="AnswerChanged" />
+        break;
+}
+
+@code {
+    [Parameter, EditorRequired] public LearningTask Task { get; set; } = null!;
+
+    /// <summary>The module of the task. Its answers decide which keys the pad has, so a key never gives one answer away.</summary>
+    [Parameter] public Module? Module { get; set; }
+
+    /// <summary>An answer the child gave before, to be put right.</summary>
+    [Parameter] public string? Initial { get; set; }
+
+    /// <summary>Null until the child has answered.</summary>
+    [Parameter] public bool? Correct { get; set; }
+
+    /// <summary>The answer when it is whole, otherwise null.</summary>
+    [Parameter] public EventCallback<string?> AnswerChanged { get; set; }
+
+    /// <summary>Enter on the keyboard.</summary>
+    [Parameter] public EventCallback Submitted { get; set; }
+
+    /// <summary>The answer is as large as a figure, so it stands beside the question and not under it.</summary>
+    public static bool StandsAlone(LearningTask task) => task is GridTask or MirrorTask or EvidenceTask;
+
+    private bool IsAnswered => Correct is not null;
+}
