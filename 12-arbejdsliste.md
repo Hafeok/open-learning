@@ -7,14 +7,14 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 | | Emner |
 |---|---|
 | På kortet | 1208 |
-| Har et modul | 276 |
-| Mangler til 1.0 | 79 |
+| Har et modul | 284 |
+| Mangler til 1.0 | 71 |
 | Venter til efter 1.0 | 853 |
 
 ```mermaid
 flowchart LR
   A["Bølge 1: alle krav er bygget<br/>15 emner"]
-  B["Bølge 2: står på bølge 1<br/>28 emner"]
+  B["Bølge 2: står på bølge 1<br/>20 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
   V(("1.0"))
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 61 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 53 |
 | Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 32 |
-| Mindst én af dem | | 79 |
+| Mindst én af dem | | 71 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -39,15 +39,15 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 
 | Mål | Emner på vejen | Mangler |
 |---|---|---|
-| Astronaut | 87 | 0 |
+| Astronaut | 96 | 0 |
 | Opfinder | 100 | 0 |
 | Racerkører | 68 | 0 |
 | Brandmand | 90 | 2 |
 | Skiskytte | 52 | 2 |
+| Dyrlæge | 89 | 6 |
 | Jægersoldat | 78 | 7 |
 | Spiludvikler | 107 | 9 |
 | Pilot | 78 | 12 |
-| Dyrlæge | 89 | 14 |
 | Forfatter | 66 | 30 |
 
 ## Platformen først
@@ -87,7 +87,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **B2 Måle, målestok og sandsynlighed** (6) | Måle vinkler, Udfald og sandsynlighed, Omregne enheder, Sammensat sandsynlighed, Målestoksforhold, Afstande på kort | A1, A2, A3, A13 |
 | **B3 Tryk, vejr og differentiale** (0) | ~~Vejret i dag~~, ~~Måle vejret~~, ~~Tryk~~, ~~Hvorfor det blæser~~, ~~Snekke, kegle og tandstang~~, ~~Differentialet~~, ~~Hydraulik~~, ~~Lufttryk og fronter~~ | A1, A3, A5, A6 |
 | **B4 Kemiens sprog og batterier** (0) | ~~Grundstoffer~~, ~~Det periodiske system~~, ~~Ioner~~, ~~Kemiens alfabet~~, ~~Salte~~, ~~Reaktionsskemaer~~, ~~Forbrænding~~, ~~Rust og redox~~, ~~Batteri~~, ~~Elektrolyse~~ | A4, A6, A7 |
-| **B5 Celler og gener** (8) | Se det meget små, Cellen, Celledeling, DNA, Immunforsvaret, Gener, Kønsceller, Mutationer | A8, A9 |
+| **B5 Celler og gener** (0) | ~~Se det meget små~~, ~~Cellen~~, ~~Celledeling~~, ~~DNA~~, ~~Immunforsvaret~~, ~~Gener~~, ~~Kønsceller~~, ~~Mutationer~~ | A8, A9 |
 | **B6 Sanser, følelser og hukommelse** (0) | ~~Følelsernes navne~~, ~~Hvad ved de andre?~~, ~~Følelser i kroppen~~, ~~Hvor meget kan jeg huske?~~, ~~Sanserne~~, ~~De fem smage~~, ~~Hvordan øver man bedst?~~, ~~Når følelsen er for stor~~, ~~Synsbedrag~~, ~~Opmærksomhed~~, ~~Sanser, vi ikke har~~, ~~Hvorfor gør dyr sådan?~~ | A8, A9 |
 | **B7 Løkker, koder, køkken og værksted** (0) | ~~Sikkert værksted~~, ~~Skære sikkert~~, ~~Stærkt papir~~, ~~Følge en opskrift~~, ~~Mærke materialer~~, ~~Flette og knytte~~, ~~Gentagelser~~, ~~Hemmelige koder~~, ~~Variable i kode~~ | A4, A7, A10 |
 | **B8 Forstå en historie** (14) | Lytte efter, Sige hvorfor, Genfortælle, Påstand og belæg, Hvad føler personen?, Regne ud, hvad der ikke bliver sagt, Virkelig eller opdigtet °, Hvad vil personen?, Historiens problem, Læse med forståelse, Historiens form, Hvem fortæller?, Læse mellem linjerne, Synsvinkel | A11, A12 |
@@ -111,7 +111,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Fag | På kortet | Har modul | Mangler til 1.0 | Venter |
 |---|---|---|---|---|
 | Billedkunst | 32 | 6 | 0 | 26 |
-| Biologi | 92 | 23 | 11 | 58 |
+| Biologi | 92 | 31 | 3 | 58 |
 | Dansk | 120 | 19 | 37 | 64 |
 | Engelsk | 47 | 0 | 11 | 36 |
 | Filosofi | 36 | 5 | 0 | 31 |
@@ -141,10 +141,10 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 ### Biologi
 
 - *Organismer:* Madens vej gennem kroppen, Søvn og hvile, Hvad planter har brug for, Hvilken art er det?, Svampe, orme og andre oprydere, Læse spor
-- *Samspil:* **Se det meget små**, Have det godt, Fossiler, Grænser og samtykke, Livsbetingelser, Nerver og hjerne, Fødenet, Hvad kroppen bruger mad til, Arter, der hjælper hinanden, Dinosaurer, Livet i dybhavet, Livets familie, Pubertet, Undersøge et stykke natur, Økosystemer, Superorganismer
-- *Celler og stofskifte:* **Cellen**, Øret, Hjernens dele, Nikotin, alkohol og hjernen, Plante-, dyre- og bakterieceller, Fra celle til krop, Fra ulv til hund, Fra æg til barn, Hormoner, **Immunforsvaret**, Tekniske idéer fra naturen, Biodiversitet, Fotosyntese, Hvorfor har påfuglen en hale?, Prævention og sygdomme, Respiration, Øjet, Gæring
-- *Arv og udvikling:* **Celledeling**, Livets historie, **DNA**, Bestande, der vokser og falder, De store udryddelser, **Gener**, Kroppen i balance, Nye arter, Vacciner, Energi gennem naturen, **Kønsceller**, Landbrug og natur, **Mutationer**, Stoffer går i ring, **Krydsningsskemaer**, Livsstil og levevilkår, Når sygdom breder sig
-- *Liv i forandring:* Hvordan begyndte livet?, Læse et helt genom, Menneskets udvikling, Fra gen til protein, Når arter forsvinder, Hvem bestemmer over naturen?, Kræft, Ændre gener, **Evolution med gener**, Levende fabrikker, Må vi?, **Resistente bakterier**
+- *Samspil:* Have det godt, Fossiler, Grænser og samtykke, Livsbetingelser, Nerver og hjerne, Fødenet, Hvad kroppen bruger mad til, Arter, der hjælper hinanden, Dinosaurer, Livet i dybhavet, Livets familie, Pubertet, Undersøge et stykke natur, Økosystemer, Superorganismer
+- *Celler og stofskifte:* Øret, Hjernens dele, Nikotin, alkohol og hjernen, Fra ulv til hund, Hormoner, Tekniske idéer fra naturen, Biodiversitet, Fra celle til krop, Fra æg til barn, Hvorfor har påfuglen en hale?, Plante-, dyre- og bakterieceller, Respiration, Øjet, Fotosyntese, Gæring, Prævention og sygdomme
+- *Arv og udvikling:* Livets historie, Bestande, der vokser og falder, De store udryddelser, Nye arter, Kroppen i balance, Landbrug og natur, Vacciner, Energi gennem naturen, Livsstil og levevilkår, Stoffer går i ring, **Krydsningsskemaer**, Når sygdom breder sig
+- *Liv i forandring:* Hvordan begyndte livet?, Menneskets udvikling, Læse et helt genom, Når arter forsvinder, Fra gen til protein, Hvem bestemmer over naturen?, Kræft, Ændre gener, **Evolution med gener**, Levende fabrikker, Må vi?, **Resistente bakterier**
 
 ### Dansk
 
