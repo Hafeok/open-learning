@@ -1,0 +1,227 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et særskilt script tæller elektronerne, der bliver afgivet og optaget, og atomerne på begge sider af hvert skema.
+# Metallernes rækkefølge er fra spændingsrækken på lex.dk: Mg -2,372, Al -1,662, Zn -0,762, Fe -0,447, Cu 0,342, Ag 0,800 og Au 1,692 volt.
+# Kilderne er åbnet og læst på siderne selv den 25. december 2026.
+
+f:modul-redox a f:Module ;
+  f:teaches f:redox ;
+  f:question "Hvorfor ruster en cykel, når en guldring ikke gør?"@da ;
+  f:steps (
+    [ f:figure "redox-bike" ;
+      f:text "Lad en cykel stå ude i regnen en vinter. Så er kæden brun af rust. Men en guldring kan ligge i jorden i 1000 år og stadig være blank. Begge er metal. Hvad har guld, som jern ikke har?"@da ;
+      f:sources (
+        [ f:claim "Guld nedbrydes vanskeligt af ilt og vand."@da ; f:title "Guld, Lex" ; f:url <https://lex.dk/guld> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-rust" ;
+      f:text "Rust er et nyt stof. Det er lavet af {a:jern} og {b:ilt}, og så er der lidt vand med. Uden vandet kan man skrive det sådan: 4 jern og 3 iltmolekyler bliver til 2 jernoxid. Men skemaet fortæller ikke, hvorfor det sker. Til det skal vi se på elektronerne."@da ;
+      f:sources (
+        [ f:claim "Rust er stoffer, der dannes på jern i fugtige omgivelser."@da ; f:title "Rust, Lex" ; f:url <https://lex.dk/rust> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-give" ;
+      f:text "Et jernatom giver 3 {a:elektroner} fra sig og bliver til en ion med plus 3. Et iltatom tager 2 og bliver minus 2. Rust er altså et stof af ioner. Når jern ruster, er det elektroner, der flytter sig fra jern til {b:ilt}."@da ;
+      f:sources (
+        [ f:claim "Jern(II)ioner bliver til jern(III)ioner, der bliver til rust."@da ; f:title "Korrosion, Lex" ; f:url <https://lex.dk/korrosion> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-books" ;
+      f:text "Elektroner bliver ikke væk. Hver eneste, der bliver afgivet, er der nogen, der optager. Så regnskabet skal gå op. 4 jern afgiver 3 hver, og det er {a:12}. 6 iltatomer optager 2 hver, og det er også {b:12}. Derfor er der 4 jern til 3 iltmolekyler og ikke andre tal."@da ]
+    [ f:figure "redox-words" ;
+      f:text "At {a:afgive} elektroner hedder oxidation. At {b:optage} elektroner hedder reduktion. De to sker altid samtidig, for ingen kan give uden at nogen tager. Derfor har man slået ordene sammen. Red og ox bliver til redox."@da ;
+      f:sources (
+        [ f:claim "Stoffer, der afgiver elektroner, oxideres. Stoffer, der modtager elektroner, reduceres."@da ; f:title "Redoxproces, Lex" ; f:url <https://lex.dk/redoxproces> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-chlorine" ;
+      f:text "Ordet oxidation kommer af oxygen, altså ilt. I begyndelsen var det kun ilt, man tænkte på. Så opdagede man, at klor gør det samme. {a:Natrium} giver sin elektron til {b:klor}, og der er slet ingen ilt med. Ordet er gammelt, men idéen er blevet større. Ilt er bare den mest kendte tyv."@da ]
+    [ f:figure "redox-jars" ;
+      f:text "Hvad skal der til? Et søm i helt tør luft får kun en usynlig tynd hinde. Et søm i kogt vand med olie ovenpå, så der ikke er luft i, ruster næsten ikke. Men læg et i vand med luft til, og så {a:ruster} det! Jern skal bruge både vand og ilt."@da ;
+      f:sources (
+        [ f:claim "I tør luft får jern et meget tyndt lag jernoxid, som beskytter."@da ; f:title "Rust, Lex" ; f:url <https://lex.dk/rust> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Rust kræver ilt. Lukker man ilten ude, stopper angrebet."@da ; f:title "Rust, Lex" ; f:url <https://lex.dk/rust> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Jern ruster ikke i tør luft."@da ; f:title "Rust, Lex" ; f:url <https://lex.dk/rust> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-drop" ;
+      f:text "Hvad laver vandet? I midten af en dråbe slipper {a:jernet} 2 elektroner pr. atom og går ud i vandet som ioner. Elektronerne løber gennem jernet ud til kanten, hvor der er mest {b:ilt}. Ilt, vand og elektroner bliver sammen til hydroxid. Det er en ion af 1 ilt og 1 brint med minus 1."@da ;
+      f:sources (
+        [ f:claim "Der dannes hydroxid, dér hvor elektronerne bliver optaget."@da ; f:title "Korrosion, Lex" ; f:url <https://lex.dk/korrosion> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Elektronerne bevæger sig i metallet til det sted, hvor de bliver optaget."@da ; f:title "Korrosion, Lex" ; f:url <https://lex.dk/korrosion> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-two-steps" ;
+      f:text "Jernet mister sine elektroner i to skridt. Med {a:plus 2} er det opløst i vandet og kan flytte sig. Møder det mere ilt, mister det 1 elektron til. Med {a:plus 3} sætter det sig fast som brun rust. Derfor ligger rusten tit et andet sted end hullet i jernet."@da ;
+      f:sources (
+        [ f:claim "Jern(II)ioner vandrer i vandet, og hvor de møder ilt, bliver de til jern(III)ioner og sætter sig som rust."@da ; f:title "Korrosion, Lex" ; f:url <https://lex.dk/korrosion> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-hydroxide" ;
+      f:text "Hvorfor sætter plus 3 sig fast, når plus 2 flyder rundt? Ilten i et vandmolekyle er lidt minus. Med mere {a:plus} trækker jernet hårdere i den ilt. Så hårdt, at vandet slipper et brint, som må gå uden sin elektron. Det kalder man en {a:brintion}. Tilbage ved jernet er {b:hydroxid}."@da ;
+      f:sources (
+        [ f:claim "I et vandmolekyle er der lidt minus ved ilten."@da ; f:title "Vand, Lex" ; f:url <https://lex.dk/vand> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Jern(III) i vand får vandet til at slippe brintioner, og så dannes jernhydroxid."@da ; f:title "Ferric, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Ferric> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-lump" ;
+      f:text "Sker det 3 gange, går plus og minus op. Så er det blevet til jernhydroxid. Et {b:hydroxid} kan sidde på to {a:jernioner} på én gang. Derfor hænger de sammen i en stor klump, der næsten ikke kan opløses, og det er rusten. Hvad med brintionen? Møder den hydroxid ude fra kanten, bliver de to til vand igen."@da ;
+      f:sources (
+        [ f:claim "Et hydroxid på en metalion kan sætte sig på den næste og binde dem sammen. Det hedder olation."@da ; f:title "Olation, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Olation> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En brintion og hydroxid bliver til vand."@da ; f:title "Chemistry 2e, 4.2 Classifying Chemical Reactions, OpenStax" ; f:url <https://openstax.org/books/chemistry-2e/pages/4-2-classifying-chemical-reactions> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Jern(III) danner stoffer, der næsten ikke kan opløses, hvor der er ilt."@da ; f:title "Ferric, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Ferric> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-drop" ;
+      f:text "Så vandet er både vejen for ionerne og med i selve reaktionen. Derfor ruster jern hurtigere ved havet og på saltede veje. Salt er ioner, og med mange ioner i vandet går turen lettere. Salt piller også ved den tynde hinde, der ellers beskytter jernet. Saltet fra en svedig finger er nok til at begynde."@da ;
+      f:sources (
+        [ f:claim "Lidt salt fra en svedig finger er nok til, at rusten begynder."@da ; f:title "Rust, Lex" ; f:url <https://lex.dk/rust> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-flake" ;
+      f:text "Hvorfor stopper rusten ikke, når den har dækket jernet? Den fylder mere end det jern, den er lavet af. Så den slår revner og skaller {a:af}. Under ligger nyt, blankt jern, og det hele begynder forfra. En tynd plade kan ruste helt væk."@da ;
+      f:sources (
+        [ f:claim "Rust fylder mere end jernet og kan sprænge beton."@da ; f:title "Rust, Lex" ; f:url <https://lex.dk/rust> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-film" ;
+      f:text "{a:Aluminium} afgiver elektroner endnu lettere end jern. Så hvorfor smuldrer et vindue af aluminium ikke? Fordi overfladen gik sammen med ilt på et øjeblik, da det var nyt. Laget af {b:oxid} er tæt og sidder fast, så ilten ikke kan komme igennem. Rustfrit stål virker på samme måde, for der er krom i."@da ;
+      f:sources (
+        [ f:claim "En tynd hinde af oxid bremser videre angreb på aluminium og krom."@da ; f:title "Passivation (chemistry), Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Passivation_(chemistry)> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-volume" ;
+      f:text "Hvorfor er det ene lag tæt og det andet ikke? Se, hvor meget det fylder. Oxid på {b:aluminium} fylder lidt mere end metallet, det kom af. Det pakker sig tæt. {a:Rust} fylder over dobbelt så meget som jernet. Så er der ikke plads, og laget buler op og revner."@da ;
+      f:sources (
+        [ f:claim "Aluminiumoxid fylder 1,28 gange så meget som metallet, og jern(III)oxid 2,14 gange. Fylder oxidet over det dobbelte, skaller det af."@da ; f:title "Pilling–Bedworth ratio, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Pilling%E2%80%93Bedworth_ratio> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-series" ;
+      f:text "Metaller holder ikke lige godt fast i deres elektroner. Man kan stille dem på en række. {a:Magnesium} slipper let. {b:Guld} holder så fast, at ilten ikke kan tage dem. Dér er svaret! Rækken er fundet ved at måle på hvert metal."@da ;
+      f:sources (
+        [ f:claim "Metallerne har en fast rækkefølge i spændingsrækken."@da ; f:title "Spændingsrækken, Lex" ; f:url <https://lex.dk/sp%C3%A6ndingsr%C3%A6kken> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-series" ;
+      f:text "Hvorfor holder {b:guld} så godt fast? Guld har 79 protoner og en yderste elektron, der er trukket usædvanligt tæt ind. Den bevæger sig så hurtigt, at Einsteins regler begynder at tælle. At regne det ud kræver meget svær matematik. Men man kan måle det, og det er dét, rækken viser."@da ;
+      f:sources (
+        [ f:claim "Hurtige elektroner trækker gulds yderste skal tættere ind."@da ; f:title "Relativistic quantum chemistry, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Relativistic_quantum_chemistry> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-copper" ;
+      f:text "Sæt et jernsøm i vand med kobberioner. Efter lidt tid er sømmet dækket af rødt {a:kobber}! Kobberionerne holder hårdere på elektroner end jern. Så de tager 2 fra hvert jernatom. Jernet går i vandet som ioner, og kobberet sætter sig som metal."@da ]
+    [ f:figure "redox-nothing" ;
+      f:text "Prøv det omvendte: et stykke {a:kobber} i vand med jernioner. Intet sker, og du kan vente hele dagen. Elektronerne går kun den ene vej af sig selv. De går fra det metal, der slipper let, til det, der holder fast. Med rækken kan du forudsige det, før du prøver."@da ]
+    [ f:figure "redox-zinc" ;
+      f:text "En spand af jern får tit et lag {a:zink} på. Zinken holder luft og vand ude. Men hvad sker der, når spanden får en ridse? Zink slipper lettere end jern. Så det er zinken, der giver elektroner væk. Jernet får nye hele tiden, og zinken ofrer sig."@da ;
+      f:sources (
+        [ f:claim "Selv når zinklaget er brudt, bliver jernet ikke angrebet. Det gør zinken i stedet."@da ; f:title "Galvanic corrosion, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Galvanic_corrosion> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-furnace" ;
+      f:text "Når vi laver jern, går vi baglæns fra {a:oxid} til metal. Jernmalm er jern, der sidder sammen med ilt. I en højovn laver kul kulilte, og den tager ilten. Jernet får sine elektroner igen. Ved cirka 1100 grader er ilten væk, og ved 1500 smelter jernet. Så rust er bare jern på vej hjem."@da ;
+      f:sources (
+        [ f:claim "I en højovn afgiver jernmalmen sin ilt til kulilte, og der dannes kuldioxid."@da ; f:title "Højovn, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/H%C3%B8jovn> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Ved cirka 1100 grader er ilten taget ud af malmen, og ved 1500 grader smelter jernet."@da ; f:title "Højovn, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/H%C3%B8jovn> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-bog" ;
+      f:text "I Vestjylland ligger der malm lige under græsset. Den hedder {a:myremalm} og er næsten det samme som rust. Vand i jorden bar jern med plus 2, som er opløst. Hvor det mødte luft, blev det til plus 3 og satte sig fast. Af den malm lavede man jern i Danmark i over 2000 år."@da ;
+      f:sources (
+        [ f:claim "Man har udvundet jern i Danmark fra cirka 500 år før vor tidsregning til sidst i 1700-tallet."@da ; f:title "Jernudvinding, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Jernudvinding> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Myremalm har så meget jernhydroxid, at man kan få jern af det. Den er særlig udbredt i Vestjylland."@da ; f:title "Myremalm, Lex" ; f:url <https://lex.dk/myremalm> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-mars" ;
+      f:text "{a:Mars} er rød af jernoxid. Planeten er rusten udenpå! Når jern ruster, giver det også varme. En varmepude er en pose med jernpulver, salt og lidt vand, og den ruster på få timer. En cykel giver lige så meget pr. gram, men så langsomt, at du ikke mærker det."@da ;
+      f:sources (
+        [ f:claim "Mars' rødlige farve skyldes jernoxider."@da ; f:title "Mars, Lex" ; f:url <https://lex.dk/Mars> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Varmepuder indeholder jern og salt, der giver varme, når jernet ruster."@da ; f:title "Hand warmer, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Hand_warmer> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-family" ;
+      f:text "Nu kan du se, at {a:rust}, ild og din krop er i familie. I dem alle går elektroner over til ilt. Nogle gange går de kun halvvejs. I vand og kuldioxid bliver de delt, men ilten trækker mest i dem. I ild sker det på et øjeblik, i rust på år og i dig i små trin. Det er den samme slags reaktion."@da ;
+      f:sources (
+        [ f:claim "Redoxprocesser driver både levende organismer og forbrænding."@da ; f:title "Redoxproces, Lex" ; f:url <https://lex.dk/redoxproces> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "redox-series" ;
+      f:text "Så hvad har guld, som jern ikke har? Et hårdt greb i sine elektroner. {a:Jern} slipper dem til ilt, når der er vand til at hjælpe. {b:Guld} beholder sine. Vil du redde cyklen, så hold vand og luft væk med maling eller olie. Eller giv ilten et metal, der slipper lettere."@da ]
+  ) ;
+  f:tasks (
+    f:redox-aluminium
+    f:redox-natrium
+    f:redox-afgiver
+    f:redox-soem
+    f:redox-raekken
+    f:redox-sker-der-noget
+    f:redox-kobber
+    f:redox-draaben
+    f:redox-hoejovn
+    f:redox-soelv
+    f:redox-magnetjern
+    f:redox-jern-to
+  ) .
+
+f:redox-aluminium a f:NumberTask ; f:exercises f:redox ;
+  f:prompt "4 aluminiumatomer bliver til ioner med plus 3. Hvor mange elektroner afgiver de i alt?"@da ;
+  f:answer 12 ;
+  f:hint "Hvor mange afgiver hvert atom?"@da ;
+  f:because "4 gange 3 er 12. De går til 6 iltatomer, der tager 2 hver."@da .
+
+f:redox-natrium a f:NumberTask ; f:exercises f:redox ;
+  f:prompt "Et iltmolekyle har 2 atomer, og hvert optager 2 elektroner. Natrium afgiver 1. Hvor mange natrium skal der til?"@da ;
+  f:answer 4 ;
+  f:hint "Hvor mange elektroner skal molekylet bruge i alt?"@da ;
+  f:because "2 gange 2 er 4 elektroner. Hvert natrium giver 1, så der skal 4 til."@da .
+
+f:redox-afgiver a f:SortTask ; f:exercises f:redox ;
+  f:prompt "Kig på ladningen før og efter pilen. Hvem bliver oxideret, og hvem bliver reduceret?"@da ;
+  f:groups (
+    [ f:label "Oxideret"@da ; f:cards ( f:redox-afgiver-na f:redox-afgiver-fe f:redox-afgiver-zn ) ]
+    [ f:label "Reduceret"@da ; f:cards ( f:redox-afgiver-cu f:redox-afgiver-cl f:redox-afgiver-ag ) ]
+  ) ;
+  f:hint "Bliver ladningen mere plus, eller bliver den mindre? Hvad er der så sket med elektronerne?"@da ;
+  f:because "Mere plus betyder, at elektroner er afgivet. Det er oxidation. Mindre plus eller mere minus betyder, at de er optaget."@da .
+
+f:redox-soem a f:SortTask ; f:exercises f:redox ;
+  f:prompt "I hvilke glas ruster jernsømmet hurtigt?"@da ;
+  f:groups (
+    [ f:label "Ruster"@da ; f:cards ( f:redox-soem-wet f:redox-soem-salt ) ]
+    [ f:label "Ruster næsten ikke"@da ; f:cards ( f:redox-soem-dry f:redox-soem-oil ) ]
+  ) ;
+  f:hint "Hvilke to ting skal der begge være til stede?"@da ;
+  f:because "Både vand og ilt skal til. Olien lukker for luften. I tør luft mangler vandet."@da .
+
+f:redox-raekken a f:OrderTask ; f:exercises f:redox ;
+  f:prompt "Stil metallerne op. Det, der slipper sine elektroner lettest, kommer først."@da ;
+  f:order ( "magnesium"@da "zink"@da "jern"@da "kobber"@da "guld"@da ) ;
+  f:hint "Hvilket metal beskytter en spand? Hvilket sætter sig på et jernsøm? Hvilket bliver ved med at være blankt?"@da ;
+  f:because "Zink ofrer sig for jern, så zink slipper lettere. Kobberioner tager fra jern, så kobber holder bedre fast."@da ;
+  f:sources (
+    [ f:claim "Metallernes rækkefølge."@da ; f:title "Spændingsrækken, Lex" ; f:url <https://lex.dk/sp%C3%A6ndingsr%C3%A6kken> ; f:read "2026-12-25"^^xsd:date ] ) .
+
+f:redox-sker-der-noget a f:SortTask ; f:exercises f:redox ;
+  f:prompt "Et stykke metal står i vand med ioner af et andet metal. Hvor sker der noget?"@da ;
+  f:groups (
+    [ f:label "Der sker noget"@da ; f:cards ( f:redox-sker-der-noget-zncu f:redox-sker-der-noget-feag f:redox-sker-der-noget-mgfe ) ]
+    [ f:label "Der sker intet"@da ; f:cards ( f:redox-sker-der-noget-cuzn f:redox-sker-der-noget-aufe ) ]
+  ) ;
+  f:hint "Elektronerne går kun fra den, der slipper let, til den, der holder fast. Hvem er metallet, og hvem er ionen?"@da ;
+  f:because "Zink, jern og magnesium står før det metal, der er ioner. Så de giver. Kobber står efter zink, og guld står efter jern. De beholder deres."@da .
+
+f:redox-kobber a f:NumberTask ; f:exercises f:redox ;
+  f:prompt "2 aluminiumatomer bliver til plus 3 hver. Elektronerne går til kobberioner med plus 2. Hvor mange kobberioner bliver til kobber?"@da ;
+  f:answer 3 ;
+  f:hint "Hvor mange elektroner er der at give af? Hvor mange tager hver kobberion?"@da ;
+  f:because "2 gange 3 er 6 elektroner. Hver kobberion tager 2, så det er 3."@da .
+
+f:redox-draaben a f:OrderTask ; f:exercises f:redox ;
+  f:prompt "En dråbe vand ligger på jern. Følg elektronerne, og se så, hvad der bliver af ionerne. Læg det i rækkefølge."@da ;
+  f:order ( "jern i midten af dråben slipper elektroner"@da "elektronerne løber gennem jernet"@da "ilten ved kanten tager elektronerne"@da "ionerne mødes i vandet"@da "rusten sætter sig"@da ) ;
+  f:hint "Hvem skal af sted først? Hvem venter på at tage imod?"@da ;
+  f:because "Elektronerne går inde i jernet, og ionerne går i vandet. De mødes igen som rust."@da .
+
+f:redox-hoejovn a f:NumberTask ; f:exercises f:redox ;
+  f:figure "redox-task-magnetite" ;
+  f:prompt "Her er en anden slags jernmalm. Hvor mange kulilte skal der til at tage al ilten?"@da ;
+  f:answer 4 ;
+  f:hint "Hvert kulilte kan kun tage ét iltatom."@da ;
+  f:because "Der er 4 iltatomer i malmen, så der skal 4 kulilte til. De bliver til 4 kuldioxid."@da .
+
+f:redox-soelv a f:BuildWordTask ; f:exercises f:redox ;
+  f:prompt "Drys svovl på sølv, og det bliver sort. Sølv afgiver 1 elektron, og svovl optager 2. Byg formlen for det sorte stof."@da ;
+  f:word "Ag₂S" ; f:parts ( "Ag₂" "S" ) ; f:distractors ( "Ag" "S₂" ) ;
+  f:hint "Hvor mange sølvatomer skal der til for at give 2 elektroner?"@da ;
+  f:because "2 sølv giver 1 hver, og 1 svovl tager dem begge. Det hedder sølvsulfid. Her er det svovl og ikke ilt, der tager elektronerne. Det er redox alligevel."@da ;
+  f:sources (
+    [ f:claim "Sølv angribes hurtigt af svovl og bliver til sølvsulfid."@da ; f:title "Sølv, Lex" ; f:url <https://lex.dk/s%C3%B8lv> ; f:read "2026-12-25"^^xsd:date ] ) .
+
+f:redox-magnetjern a f:NumberTask ; f:exercises f:redox ;
+  f:prompt "Jernmalmen Fe₃O₄ har både jern med plus 2 og jern med plus 3. Hver ilt er minus 2. Hvor mange af de 3 jern er plus 3?"@da ;
+  f:answer 2 ;
+  f:hint "Hvor meget minus er der i alt? Prøv dig frem med de tre jern."@da ;
+  f:because "4 ilt er minus 8. Med 3 og 3 og 2 får du også 8. Så 2 jern er plus 3, og 1 er plus 2."@da .
+
+f:redox-jern-to a f:NumberTask ; f:exercises f:redox ;
+  f:prompt "Et iltmolekyle kan optage 4 elektroner. Hvor mange jernioner kan det lave om fra plus 2 til plus 3?"@da ;
+  f:answer 4 ;
+  f:hint "Hvor mange elektroner skal en ion afgive for at gå fra plus 2 til plus 3?"@da ;
+  f:because "Hver ion afgiver 1, så 4 elektroner kommer fra 4 jernioner. Det er sidste gang, jernet afgiver elektroner i en rustdråbe."@da .
+
+f:redox-afgiver-na a f:Card ; f:label "natrium"@da ; f:figure "redox-card-na" ; f:source <https://lex.dk/natrium> .
+f:redox-afgiver-fe a f:Card ; f:label "jernion"@da ; f:figure "redox-card-fe" ; f:source <https://lex.dk/korrosion> .
+f:redox-afgiver-zn a f:Card ; f:label "zink"@da ; f:figure "redox-card-zn" ; f:source <https://lex.dk/sp%C3%A6ndingsr%C3%A6kken> .
+f:redox-afgiver-cu a f:Card ; f:label "kobberion"@da ; f:figure "redox-card-cu" ; f:source <https://lex.dk/sp%C3%A6ndingsr%C3%A6kken> .
+f:redox-afgiver-cl a f:Card ; f:label "klor"@da ; f:figure "redox-card-cl" ; f:source <https://lex.dk/klor> .
+f:redox-afgiver-ag a f:Card ; f:label "sølvion"@da ; f:figure "redox-card-ag" ; f:source <https://lex.dk/sp%C3%A6ndingsr%C3%A6kken> .
+f:redox-soem-wet a f:Card ; f:label "vand og luft"@da ; f:figure "redox-glass-wet" ; f:source <https://lex.dk/rust> .
+f:redox-soem-salt a f:Card ; f:label "saltvand og luft"@da ; f:figure "redox-glass-salt" ; f:source <https://lex.dk/rust> .
+f:redox-soem-dry a f:Card ; f:label "tør luft"@da ; f:figure "redox-glass-dry" ; f:source <https://lex.dk/rust> .
+f:redox-soem-oil a f:Card ; f:label "kogt vand med olie på"@da ; f:figure "redox-glass-oil" ; f:source <https://lex.dk/rust> .
+f:redox-sker-der-noget-zncu a f:Card ; f:label "zink i ioner af kobber"@da ; f:figure "redox-dip-zncu" ; f:source <https://lex.dk/sp%C3%A6ndingsr%C3%A6kken> .
+f:redox-sker-der-noget-feag a f:Card ; f:label "jern i sølvioner"@da ; f:figure "redox-dip-feag" ; f:source <https://lex.dk/sp%C3%A6ndingsr%C3%A6kken> .
+f:redox-sker-der-noget-mgfe a f:Card ; f:label "magnesium i jernioner"@da ; f:figure "redox-dip-mgfe" ; f:source <https://lex.dk/sp%C3%A6ndingsr%C3%A6kken> .
+f:redox-sker-der-noget-cuzn a f:Card ; f:label "kobber i zinkioner"@da ; f:figure "redox-dip-cuzn" ; f:source <https://lex.dk/sp%C3%A6ndingsr%C3%A6kken> .
+f:redox-sker-der-noget-aufe a f:Card ; f:label "guld i jernioner"@da ; f:figure "redox-dip-aufe" ; f:source <https://lex.dk/sp%C3%A6ndingsr%C3%A6kken> .
