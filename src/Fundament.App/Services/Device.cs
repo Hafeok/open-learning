@@ -18,8 +18,11 @@ public sealed class Device(IJSRuntime js)
 
     public string Id { get; private set; } = "";
 
-    /// <summary>The Danish voice on this device, or null when it has none.</summary>
+    /// <summary>The Danish voice on this device, or null when it has none, or none yet.</summary>
     public string? Voice { get; private set; }
+
+    /// <summary>The browser can be a second about its voices, so the app opens without them.</summary>
+    public event Action? VoiceFound;
 
     /// <summary>Whether the browser promised not to evict the log.</summary>
     public bool IsPersistent { get; private set; }
@@ -27,13 +30,22 @@ public sealed class Device(IJSRuntime js)
     public async Task StartAsync()
     {
         module = await js.InvokeAsync<IJSObjectReference>("import", "./js/fundament.js");
-        Voice = await module.InvokeAsync<string?>("findVoice");
+        _ = FindVoiceAsync(module);
         IsPersistent = await module.InvokeAsync<bool>("persist");
         Id = await ReadAsync(IdKey) ?? "";
         if (Id.Length == 0)
         {
             Id = $"device-{Guid.NewGuid():N}"[..15];
             await WriteAsync(IdKey, Id);
+        }
+    }
+
+    private async Task FindVoiceAsync(IJSObjectReference from)
+    {
+        Voice = await from.InvokeAsync<string?>("findVoice");
+        if (Voice is not null)
+        {
+            VoiceFound?.Invoke();
         }
     }
 

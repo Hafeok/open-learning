@@ -219,6 +219,8 @@ Point, badges, stjerner som belønning, nedtælling, hængelås, ranglister, kla
 | Ikon | `Icon.razor`, listen `Signs` og tabellen her | `DesignSystemTests` |
 | Figurdel | `parts.py` og `sheet.py` | `tools/figures/test_figures.py` |
 
+`Figure` viser en tegning ved navn og henter den først, når den skal ses. Uden tegning viser den sit eget indhold.
+
 En komponent, der skal bruge noget fra app'en, spørger gennem `IFigures`, `IVoice` eller `Gestures`. Projektet kender aldrig `Fundament.App`.
 
 `/design` er kun med i en udviklingsudgave. Eksemplerne er ikke godkendte opgaver, så siden bliver ikke udgivet.

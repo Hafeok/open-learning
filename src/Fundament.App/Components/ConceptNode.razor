@@ -42,7 +42,7 @@
         Progress progress = Progress ?? State.Progress;
         concept = State.Package.Graph[Id];
         state = Shown ?? progress.State(Id);
-        hasModule = State.Package.ModuleFor(Id) is not null;
+        hasModule = State.Package.HasModule(Id);
         isGoal = Progress is null && progress.Goal == Id;
     }
 }

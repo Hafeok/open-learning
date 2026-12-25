@@ -7,6 +7,12 @@ namespace Fundament.App.Services;
 /// <summary>Says a text with its recording. Without one, a Danish voice on the device says it, if there is one.</summary>
 public sealed class Voice(AppState state, Device device) : IVoice
 {
+    public event Action? Found
+    {
+        add => device.VoiceFound += value;
+        remove => device.VoiceFound -= value;
+    }
+
     public bool CanSay(string text) => state.RecordingOf(text) is not null || HasVoiceFor(text);
 
     public async Task SayAsync<T>(string text, DotNetObjectReference<T> listener) where T : class
