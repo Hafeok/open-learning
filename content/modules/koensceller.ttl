@@ -4,7 +4,7 @@
 # Emnet kræver Celledeling, Gener og Nyt liv.
 #
 # Kontrol af facit:
-# - facit.py regner 46/2, 32+31, 2*2*2, 8*8, 4 celler og 2*64, og tæller par på half-lineup-task. 2 ganget med sig selv 23 gange er 8.388.608, og det tal ganget med sig selv er cirka 70 billioner.
+# - facit.py regner 46/2, 32+31, 2*2*2*2, 8*8, 4 celler og 2*64, og tæller par på half-lineup-task. 2 ganget med sig selv 23 gange er 8.388.608, og det tal ganget med sig selv er cirka 70 billioner.
 # - Rækkefølgen i delingen er kontrolleret mod opslaget om meiose.
 # - Ordet mormor bruges om et led i arven og ikke om en bestemt familie.
 # - Belæg: hver linje i teksterne er prøvet som svar.
@@ -35,9 +35,9 @@ f:modul-koensceller a f:Module ;
     [ f:figure "half-meiosis" ;
       f:text "Ved første deling skilles parrene. Ved anden deling skilles kopierne. Det bliver til fire celler, og de har 23 hver."@da ]
     [ f:figure "half-meiosis" ;
-      f:text "Hvorfor kopiere først, når der alligevel skal halveres? Det virker som spild. Forskere tror, at denne deling er blevet til af den almindelige. Den begynder altid med en kopi. Men kopierne gør også noget muligt: de to i et par kan bytte stykker."@da ]
+      f:text "Hvorfor kopiere først, når der alligevel skal halveres? Det virker som spild. Måske er denne deling blevet til af den almindelige. Den begynder altid med en kopi. Men kopierne gør også noget muligt: de to i et par kan bytte stykker."@da ]
     [ f:figure "half-cross" ;
-      f:text "Før parrene skilles, lægger de to sig helt tæt. {a:Den ene} og {b:den anden} bliver klippet over på samme sted og limet på hinanden. Nu er de begge blandede. Hvert kromosom, man giver videre, er altså nyt. Ingen har haft netop det før."@da ;
+      f:text "Før parrene skilles, lægger de to sig helt tæt. {a:Den ene} og {b:den anden} bliver klippet over på samme sted og limet på hinanden. Nu er de begge blandede. Mange af de kromosomer, man giver videre, er altså helt nye. Andre slipper igennem uden bytte."@da ;
       f:sources (
         [ f:claim "Kromosomerne i et par brydes samme sted og bytter stykker."@da ; f:title "Overkrydsning, Lex" ; f:url <https://lex.dk/overkrydsning> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
@@ -61,15 +61,19 @@ f:modul-koensceller a f:Module ;
     [ f:figure "half-cross" ;
       f:text "Og så har vi ikke talt byttet med. {a:Kromosomerne} kan bytte på tusindvis af steder. Så bliver tallet næsten uden ende. To forældre får altså aldrig det samme barn to gange. Undtagen når ét befrugtet æg deler sig og bliver til enæggede tvillinger."@da ]
     [ f:figure "half-siblings" ;
-      f:text "Hvor ens er søskende så? Se på den halvdel, de har fået fra én forælder. Den er blandet af {a:bedstemors} og {b:bedstefars} stykker. For hvert stykke er der lige stor chance for at få det samme eller det andet. Derfor har søskende cirka halvdelen til fælles."@da ;
+      f:text "Hvor ens er søskende så? Alle mennesker har næsten det samme dna. Her tæller vi kun de stykker, som de begge har fået fra det samme kromosom."@da ]
+    [ f:figure "half-siblings" ;
+      f:text "Se på den halvdel, de har fået fra én forælder. Den er blandet af {a:bedstemors} og {b:bedstefars} stykker. For hvert stykke er der lige stor chance for at få det samme eller det andet. Derfor har søskende cirka halvdelen til fælles."@da ;
       f:sources (
         [ f:claim "Søskende deler i gennemsnit 50 procent, men det svinger."@da ; f:title "Sibling, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Sibling> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "half-siblings" ;
-      f:text "Det er kun cirka. Nogle søskende har lidt under 40 ud af 100 til fælles, og andre har over 60. Men et barn har altid præcis halvdelen fra hver forælder. Søskende er altså tilfældigt i familie, mens forælder og barn er det helt sikkert."@da ;
+      f:text "Det er kun cirka. Nogle søskende har lidt under 40 ud af 100 til fælles, og andre har over 60. Men et barn har altid næsten præcis halvdelen fra hver forælder."@da ;
       f:sources (
         [ f:claim "Spredningen mellem søskende er cirka 3,7 procentpoint."@da ; f:title "Sibling, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Sibling> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
+    [ f:figure "half-egg-sperm" ;
+      f:text "Hvorfor kun næsten? Mitokondrierne har også lidt dna, og dem får man fra {a:ægget}. Så moren giver en lille smule mere."@da ]
     [ f:figure "half-egg-sperm" ;
       f:text "Mænd og kvinder laver kønsceller forskelligt. {b:Én celle} bliver til fire sædceller. Men {a:ægcellen} får næsten al maden for sig selv. De andre bliver til bittesmå rester, der går til. Én med meget mad er bedre end fire, der sulter."@da ;
       f:sources (
@@ -82,9 +86,14 @@ f:modul-koensceller a f:Module ;
         [ f:claim "Sædcellen har hoved med kerne, mitokondrier og hale."@da ; f:title "Sædcelle, Lex" ; f:url <https://lex.dk/s%C3%A6dcelle> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "half-grandmother" ;
-      f:text "{a:Ægcellerne} bliver anlagt, før en pige er født. Så begynder de at dele sig og stopper midt i det. Der står de på pause i årevis. Hver måned bliver en af dem gjort færdig. Den celle, du kom fra, var altså begyndt, mens din mor lå i din mormors mave."@da ;
+      f:text "{a:Ægcellerne} bliver anlagt, før en pige er født. Så begynder de at dele sig og stopper midt i det. Der står de på pause i årevis. Den celle, du kom fra, var altså begyndt, mens din mor lå i din mormors mave."@da ;
       f:sources (
         [ f:claim "Ved fødslen ligger ægcellerne der allerede, og der kommer næppe nye."@da ; f:title "Ægcelle, Lex" ; f:url <https://lex.dk/%C3%A6gcelle> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "half-grandmother" ;
+      f:text "Hver måned går som regel én af dem videre. Den sidste deling bliver først færdig, når en sædcelle kommer ind. Hvorfor pausen er så lang, ved man ikke helt."@da ;
+      f:sources (
+        [ f:claim "Cellen standser igen midt i anden deling."@da ; f:title "Oocyte, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Oocyte> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "half-xy" ;
       f:text "Ét af de 23 par er særligt. {a:Ægceller} har altid et X. {b:Sædceller} har X eller Y, for manden har et af hver. De skilles, så halvdelen får X og halvdelen Y. Derfor bliver der født næsten lige mange drenge og piger."@da ;
@@ -100,6 +109,12 @@ f:modul-koensceller a f:Module ;
       f:text "Nogle gange bliver et par ikke skilt ad. Så får {a:den ene} kønscelle to af det samme, og den anden får ingen. De fleste af den slags fostre bliver aldrig født. Men med et ekstra kromosom 21 kan man godt leve. Det hedder Downs syndrom."@da ;
       f:sources (
         [ f:claim "Downs syndrom skyldes oftest et ekstra kromosom 21."@da ; f:title "Downs syndrom, Lex" ; f:url <https://lex.dk/Downs_syndrom> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "half-extra" ;
+      f:text "Hvorfor netop 21? Et ekstra kromosom giver for meget af mange proteiner på én gang. Så kommer cellens arbejde ud af takt. Kromosom 21 er det mindste af dem alle og har få gener. Derfor går det bedre."@da ;
+      f:sources (
+        [ f:claim "Et ekstra kromosom 21 giver cirka halvt så meget ekstra fra en del af dets gener."@da ; f:title "Down syndrome, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Down_syndrome> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kromosom 21 er menneskets mindste kromosom."@da ; f:title "Chromosome 21, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Chromosome_21> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "half-extra" ;
       f:text "Cirka ét ud af 800 børn bliver født med Downs syndrom. De lærer langsommere, men der er stor forskel på, hvad de kan. Det smitter ikke, og ingen har gjort noget forkert. Det sker oftere, når ægcellen er ældre, måske fordi den har stået længe på pause."@da ;
@@ -123,6 +138,11 @@ f:modul-koensceller a f:Module ;
         [ f:claim "Cavendish-bananen er triploid."@da ; f:title "Banana, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Banana> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "half-banana" ;
+      f:text "Hvordan fik den tre? Nogle gange bliver en kønscelle ikke halveret, så den har to af hvert. Møder den en almindelig med ét af hvert, bliver det til tre. Mennesker plantede dem uden frø, fordi de er lettere at spise."@da ;
+      f:sources (
+        [ f:claim "Triploide planter kommer tit af en kønscelle, der ikke blev halveret."@da ; f:title "Triploid, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Triploid> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "half-banana" ;
       f:text "Nye planter kommer fra skud på den gamle. Så de er alle kopier. Det betyder, at en sygdom, der kan tage én, kan tage dem alle. I 1950'erne forsvandt den banan, som næsten alle spiste, på grund af en svamp. Nu truer en ny slags den, vi har i dag."@da ;
       f:sources (
         [ f:claim "Dyrkede bananer er kloner, og en svampesygdom truer dem."@da ; f:title "Banana, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Banana> ; f:read "2026-12-25"^^xsd:date ]
@@ -135,7 +155,7 @@ f:modul-koensceller a f:Module ;
   ) ;
   f:tasks (
     f:koensceller-halv-hund
-    f:koensceller-tre-par
+    f:koensceller-fire-par
     f:koensceller-to-foraeldre
     f:koensceller-muldyr-tal
     f:koensceller-delingens-gang
@@ -155,28 +175,28 @@ f:koensceller-halv-hund a f:NumberTask ; f:exercises f:koensceller ;
     [ f:claim "Hunden har 78 kromosomer."@da ; f:title "List of organisms by chromosome count, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/List_of_organisms_by_chromosome_count> ; f:read "2026-12-25"^^xsd:date ]
   ) .
 
-f:koensceller-tre-par a f:NumberTask ; f:exercises f:koensceller ;
+f:koensceller-fire-par a f:NumberTask ; f:exercises f:koensceller ;
   f:figure "half-lineup-task" ;
-  f:prompt "En celle har tre par. Fra hvert par kommer enten den røde eller den blå med. Hvor mange slags kønsceller kan den lave, hvis ingen bytter stykker?"@da ;
-  f:answer 8 ;
+  f:prompt "En celle har fire par. Fra hvert par kommer enten den røde eller den blå med. Hvor mange slags kønsceller kan den lave, hvis ingen bytter stykker?"@da ;
+  f:answer 16 ;
   f:hint "Begynd med ét par. Hvad sker der med antallet, når der kommer et par til?"@da ;
-  f:because "2 gange 2 gange 2 er 8. Hvert par gør antallet dobbelt så stort."@da .
+  f:because "2 gange 2 gange 2 gange 2 er 16. Hvert par gør antallet dobbelt så stort."@da .
 
 f:koensceller-to-foraeldre a f:NumberTask ; f:exercises f:koensceller ;
-  f:prompt "Et dyr har tre par kromosomer. Hver forælder kan lave 8 slags kønsceller. Hvor mange forskellige unger kan to forældre højst få?"@da ;
+  f:prompt "Et dyr har tre par kromosomer. Hver forælder kan lave 8 slags kønsceller. Hvor mange forskellige unger kan to forældre højst få, hvis ingen bytter stykker?"@da ;
   f:answer 64 ;
   f:hint "Tag én slags ægceller. Hvor mange slags sædceller kan den møde?"@da ;
   f:because "8 gange 8 er 64. Med tre par er der altså 64, og med 23 par er der cirka 70 billioner. Så meget gør 20 par mere."@da .
 
 f:koensceller-muldyr-tal a f:NumberTask ; f:exercises f:koensceller ;
   f:figure "half-mule" ;
-  f:prompt "Hestens kønsceller har 32 kromosomer, og æslets har 31. Muldyrets hudcelle kopierer alle sine, før den deler sig. Hvor mange er der lige før delingen?"@da ;
+  f:prompt "Hestens kønsceller har 32 kromosomer, og æslets har 31. Muldyrets hudcelle kopierer dem alle, og så ligner de X'er. Hvor mange halvdele skal deles ud, når cellen deler sig?"@da ;
   f:answer 126 ;
-  f:hint "Hvor mange har muldyret? Hvad gør en kopiering ved tallet?"@da ;
+  f:hint "Hvor mange kromosomer har muldyret? Hvor mange halvdele har hvert X?"@da ;
   f:because "32 plus 31 er 63, og 2 gange 63 er 126. Hver ny hudcelle får 63, så den slags deling går fint. Det er kun, når der skal laves par, at det går galt."@da .
 
 f:koensceller-delingens-gang a f:OrderTask ; f:exercises f:koensceller ;
-  f:prompt "Sådan bliver kønsceller til. Læg det i rækkefølge."@da ;
+  f:prompt "Sådan bliver en sædcelle til og møder en ægcelle. Læg det i rækkefølge."@da ;
   f:order ( "alle kromosomer bliver kopieret"@da "parrene lægger sig tæt og bytter stykker"@da "parrene skilles i to celler"@da "kopierne skilles i fire celler"@da "en sædcelle møder en ægcelle"@da ) ;
   f:hint "Man kan kun bytte, mens man ligger sammen. Hvad skilles først, par eller kopier?"@da ;
   f:because "Først er der to af alt. Så bytter parrene, mens de ligger tæt. De skilles først, og kopierne bagefter. Så er alle fire halve."@da .
@@ -212,7 +232,7 @@ f:koensceller-faelles-stykker a f:NumberTask ; f:exercises f:koensceller ;
   f:prompt "Her er den halvdel, to søskende har fået fra den samme forælder. Den er delt i 10 stykker. Hvor mange stykker er forskellige?"@da ;
   f:answer 5 ;
   f:hint "En streg betyder, at de har fået det samme."@da ;
-  f:because "Der er 5 streger, så 5 stykker er ens, og 5 er forskellige. Næste par søskende kunne lige så godt have 4 eller 7."@da .
+  f:because "Der er 5 streger, så 5 stykker er ens, og 5 er forskellige. To andre søskende kunne have 4 eller 7. Tal tæt på 5 er de mest almindelige."@da .
 
 f:koensceller-meter-i-saedcellen a f:NumberTask ; f:exercises f:koensceller ;
   f:figure "half-egg-sperm" ;
@@ -233,13 +253,13 @@ f:tekst-bananen a f:Passage ; f:lines (
 f:tekst-soeskende a f:Passage ; f:lines (
     "De har de samme forældre."@da
     "Kromosomerne i et par bytter stykker, før de skilles."@da
-    "Alle deres celler har 46 kromosomer."@da
+    "Næsten alle deres celler har 46 kromosomer."@da
     "Det er tilfældigt, hvem af de to i hvert par der kommer med."@da
     "De har fået halvdelen fra hver forælder."@da
     "De voksede op i det samme hus."@da
   ) .
 
-f:kort-koensceller-fire a f:Card ; f:label "fire ens"@da ; f:figure "half-card-four" ; f:source <https://lex.dk/s%C3%A6dcelle> .
+f:kort-koensceller-fire a f:Card ; f:label "fire lige store"@da ; f:figure "half-card-four" ; f:source <https://lex.dk/s%C3%A6dcelle> .
 f:kort-koensceller-hale a f:Card ; f:label "kan svømme"@da ; f:figure "half-card-sperm" ; f:source <https://lex.dk/s%C3%A6dcelle> .
 f:kort-koensceller-hele-livet a f:Card ; f:label "laves hele livet"@da ; f:figure "half-card-always" ; f:source <https://lex.dk/%C3%A6gcelle> .
 f:kort-koensceller-en a f:Card ; f:label "én og små rester"@da ; f:figure "half-card-one" ; f:source <https://en.wikipedia.org/wiki/Meiosis> .
