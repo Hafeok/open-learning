@@ -1,0 +1,181 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: stemmerne er talt af et særskilt script, facit.py, som også prøver ringen med tre ønsker. Hver linje i teksterne er prøvet som svar.
+
+f:modul-bestemme-sammen a f:Module ;
+  f:teaches f:bestemme-sammen ;
+  f:question "Er det altid mest fair at stemme?"@da ;
+  f:steps (
+    [ f:figure "decide-three" ;
+      f:text "Fem skal vælge én leg, og de vil ikke det samme. Så kan de stemme. De kan trække lod. Eller de kan tale, til alle er enige. De tre måder kan give hver sit svar, også når det er de samme fem. Så hvilken skal man tage?"@da ]
+    [ f:figure "decide-vote" ;
+      f:text "At stemme er at tælle ønsker. {a:Tre} vil lege gemmeleg, og {b:to} vil spille stikbold. Gemmeleg har flest og vinder. Det går hurtigt, og alle tæller lige meget. De, der er flest, hedder flertallet. De andre hedder mindretallet."@da ]
+    [ f:figure "decide-lose" ;
+      f:text "Men {b:de to} fik slet ikke deres ønske. I morgen stemmer de fem igen, og det går på samme måde. Et flertal kan vinde hver eneste gang. Det kan også stemme for noget, der er ondt mod de få. Derfor har mange lande en grundlov med rettigheder. Dem kan et flertal ikke bare stemme væk en tirsdag."@da ;
+      f:sources (
+        [ f:claim "Danmarks grundlov beskytter borgernes rettigheder og er svær at lave om: Folketinget skal vedtage ændringen to gange, og så skal vælgerne stemme."@da ; f:title "Danmarks Riges Grundlov, Lex" ; f:url <https://lex.dk/Danmarks_Riges_Grundlov> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "decide-many" ;
+      f:text "Så er der tre ting at vælge imellem. {a:Fire} vil svømme, tre vil klatre, og to vil cykle. Svømme har flest og vinder. Men tæl dem, der ville noget andet. Det er fem! At have flest stemmer er ikke det samme som at have mere end halvdelen."@da ]
+    [ f:figure "decide-again" ;
+      f:text "Nu ændrer de reglen. Den, der har færrest, ryger ud, og alle stemmer igen. De to, der ville cykle, vil hellere klatre end svømme. Så er der {a:fire} for at svømme og {b:fem} for at klatre. Det er de samme børn med de samme ønsker. Kun reglen er ny, og en anden vinder. Vælg derfor reglen, før I tæller."@da ]
+    [ f:figure "decide-ring-why" ;
+      f:text "Her er noget endnu mere mærkeligt. Ali, Ea og Bo har skrevet hver sin liste. Det bedste står øverst. Ali vil helst have is, Ea vil helst have kage, og Bo vil helst have frugt. Nu stemmer de om to ting ad gangen. Is mod kage: Ali og Bo har is højere på listen. Is vinder med to mod én."@da ]
+    [ f:figure "decide-ring" ;
+      f:text "Kage mod frugt: Kage vinder, også med to mod én. Is slår kage, og kage slår frugt. Så må is vel slå frugt? Nej! Både Ea og Bo har frugt højere end is. Det går i ring som sten, saks og papir."@da ;
+      f:sources (
+        [ f:claim "Med tre eller flere muligheder kan et flertal foretrække den første for den anden, den anden for den tredje og den tredje for den første, som i sten, saks og papir."@da ; f:title "Condorcet paradox, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Condorcet_paradox> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "decide-ring-old" ;
+      f:text "Er der regnet forkert? Nej. Hver af de tre har et klart ønske, men sammen har de ikke ét. En mand, der hed Ramon Llull, opdagede det allerede i 1200-tallet. Hans tekst blev væk. I 1700-tallet fandt franskmanden Condorcet det en gang til."@da ;
+      f:sources (
+        [ f:claim "Ramon Llull opdagede det i 1200-tallet, men hans arbejde gik tabt. Marquis de Condorcet genopdagede det i slutningen af 1700-tallet."@da ; f:title "Condorcet paradox, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Condorcet_paradox> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "decide-order" ;
+      f:text "Går ønskerne i ring, kan man snyde. Du vil have, at {a:is} vinder. Lad først kage møde frugt. Kage vinder. Lad så is møde kage. Is vinder! Begynder du i stedet med is mod kage, er det {b:frugt}, der vinder til sidst. Så hold øje med, hvem der bestemmer rækkefølgen."@da ]
+    [ f:figure "decide-tie" ;
+      f:text "Hvad, hvis det står lige? Fire vil det ene, og fire vil det andet. Så har tallene ikke noget svar. I kan tale videre, eller I kan trække lod. Er I et ulige antal, og stemmer alle om kun to ting, kan det ikke ske."@da ]
+    [ f:figure "decide-lot" ;
+      f:text "At trække lod er at lade tilfældet bestemme. Hver seddel har lige stor chance. Skriver tre det samme ønske, har det altså tre chancer. Men lod lytter ikke. Det dårligste forslag kan vinde. Lod er godt, når tingene er lige gode, og én bare skal være først."@da ]
+    [ f:figure "decide-athens" ;
+      f:text "I Athen for over 2300 år siden trak man hvert år lod om 6000 borgere. De skulle være dommere og vedtage love. Selv embedsmænd blev fundet ved lod. Men kun mænd over 30 år, der var borgere, var med. Kvinder, slaver og fremmede fik ingen lod i krukken. En måde at bestemme på er aldrig mere fair end listen over dem, der er med."@da ;
+      f:sources (
+        [ f:claim "I Athen blev 6000 borgere over 30 år hvert år udtrukket ved lod som lovgivere og dommere. Kvinder, fremmede og slaver var udelukket."@da ; f:title "Athens demokrati, Lex" ; f:url <https://lex.dk/Athens_demokrati> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "decide-agree" ;
+      f:text "Man kan også tale, til alle kan leve med svaret. Det er langsomt. Til gengæld kan der dukke noget op, som ingen havde tænkt på. Hvad med stikbold, hvor man også må gemme sig? Det er ikke {a:det ene} eller {b:det andet}, men noget nyt. Når en stor del er enige, kalder man det konsensus."@da ;
+      f:sources (
+        [ f:claim "Konsensus er enighed blandt en stor del af deltagerne."@da ; f:title "Konsensus, Lex" ; f:url <https://lex.dk/konsensus> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "decide-veto" ;
+      f:text "Nogle steder skal alle sige ja. Så kan én stoppe det hele. Det hedder et veto. Fra 1652 var det sådan i Polens rigsdag. Sagde én mand nej, kunne en lov ikke vedtages. Der er også en stille fare. Nogen siger måske ja, bare for at blive færdig. Så ser det ud, som om alle er enige."@da ;
+      f:sources (
+        [ f:claim "Fra 1652 kunne én delegeret i den polske rigsdag stoppe et lovforslag ved at nedlægge veto."@da ; f:title "Liberum veto, Lex" ; f:url <https://lex.dk/liberum_veto> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "decide-ice" ;
+      f:text "Er isen tyk nok til at gå på? Det kan man ikke stemme om. Ti hænder i vejret gør ikke isen tykkere. Hvad der {a:er}, skal man finde ud af. Hvad man {b:vil}, kan man stemme om. Tit er der lidt af begge dele. Så begynder man med det første."@da ]
+    [ f:figure "decide-choose" ;
+      f:text "Hvordan vælger man så måde? Er det et spørgsmål om, hvad der er sandt, så undersøg det. Skal alle leve med det længe, så prøv at blive enige. Er I mange, og haster det, så stem. Er det lige meget hvad, så træk lod. Og brænder det, så lad én bestemme."@da ]
+    [ f:figure "decide-country" ;
+      f:text "Et land har millioner af mennesker, og de kan ikke sidde om ét bord. I Danmark stemmer næsten alle voksne om, hvem der skal sidde i Folketinget. Der er 179 pladser. 90 af dem er lige akkurat mere end halvdelen. Så stemmer de 179 om lovene. Man stemmer altså om, hvem der skal stemme."@da ;
+      f:sources (
+        [ f:claim "Folketinget har 179 medlemmer, som bliver valgt af vælgerne. To er fra Færøerne og to fra Grønland."@da ; f:title "Folketinget, Lex" ; f:url <https://lex.dk/Folketinget> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:bestemme-sammen-ville-noget-andet
+    f:bestemme-sammen-anden-runde
+    f:bestemme-sammen-skifte-mening
+    f:bestemme-sammen-kan-ikke-stemme
+    f:bestemme-sammen-saa-kan-ingen-snyde
+    f:bestemme-sammen-ordene
+    f:bestemme-sammen-siger-ja-men
+    f:bestemme-sammen-tog-mod-fly
+    f:bestemme-sammen-tog-mod-skib
+    f:bestemme-sammen-den-rette-maade
+  ) .
+
+f:bestemme-sammen-ville-noget-andet a f:NumberTask ; f:exercises f:bestemme-sammen ;
+  f:figure "decide-task-hands" ;
+  f:prompt "Børnene rækker hånden op. Den ting, der har flest, vinder. Hvor mange børn ville have noget andet?"@da ;
+  f:answer 7 ;
+  f:hint "Find først vinderen. Tæl så alle dem, der ikke står i den række."@da ;
+  f:because "Teltet vandt med fem. Men fire ville have bålet, og tre ville have båden. Flest er ikke altid mere end halvdelen."@da .
+
+f:bestemme-sammen-anden-runde a f:NumberTask ; f:exercises f:bestemme-sammen ;
+  f:prompt "Fem vil have en rød hule, fire vil have en blå, og to vil have en grøn. Den farve med færrest ryger ud. De to, der ville have grøn, vil hellere have blå end rød. Hvor mange stemmer får den, der vinder nu?"@da ;
+  f:answer 6 ;
+  f:hint "Hvem skal de to, der ville have grøn, stille sig hos?"@da ;
+  f:because "De to går over til de fire, der ville have blå. Så er blå størst, selv om rød var størst før. Ingen har skiftet smag, kun reglen er ny."@da .
+
+f:bestemme-sammen-skifte-mening a f:NumberTask ; f:exercises f:bestemme-sammen ;
+  f:prompt "Seks vil bygge et bål, og fire vil sætte et telt op. Hvor mange af de seks skal mindst skifte mening, før teltet vinder?"@da ;
+  f:answer 2 ;
+  f:hint "Prøv med én. Hvordan står det så?"@da ;
+  f:because "Skifter én, står det fem mod fem, og så har ingen vundet. Skifter to, er der fire for bålet og seks for teltet."@da .
+
+f:bestemme-sammen-kan-ikke-stemme a f:EvidenceTask ; f:exercises f:bestemme-sammen ;
+  f:prompt "Børnene bygger en hule og har seks spørgsmål. Ét af dem kan de ikke afgøre ved at stemme. Hvilket?"@da ;
+  f:passage f:tekst-bestemme-hulen ;
+  f:evidence ( "Kan taget bære sneen?"@da ) ;
+  f:hint "Hvilket spørgsmål har et svar, som er det samme, uanset hvad børnene helst vil?"@da ;
+  f:because "Sneen vejer det samme, uanset hvor mange der stemmer. Det må de regne på eller prøve, før nogen kravler ind."@da .
+
+f:tekst-bestemme-hulen a f:Passage ; f:lines (
+    "Hvilken farve skal hulen have?"@da
+    "Hvem skal male den?"@da
+    "Kan taget bære sneen?"@da
+    "Hvad skal hulen hedde?"@da
+    "Hvor skal vi hænge lampen?"@da
+    "Skal vi have en dør eller et tæppe?"@da
+  ) .
+
+f:bestemme-sammen-saa-kan-ingen-snyde a f:OrderTask ; f:exercises f:bestemme-sammen ;
+  f:prompt "I vil stemme på sedler. Reglen skal være klar, før nogen får en seddel. Læg det, I gør, i rækkefølge."@da ;
+  f:order (
+    "bliv enige om reglen"@da
+    "del sedlerne ud"@da
+    "skriv på sedlen"@da
+    "læg sedlen i krukken"@da
+    "tæl sedlerne"@da
+  ) ;
+  f:hint "Hvad kan man ikke gøre, før noget andet er gjort?"@da ;
+  f:because "Laver man først reglen, når sedlerne er talt, kan man vælge den regel, der får ens eget ønske til at vinde."@da .
+
+f:bestemme-sammen-ordene a f:FillSentencesTask ; f:exercises f:bestemme-sammen ;
+  f:prompt "Læg det ord i hullet, der passer. To er for meget."@da ;
+  f:sentences (
+    [ f:text "Fire af seks rakte hånden op. De var _."@da ; f:word "flertallet"@da ; f:figure "decide-card-hands" ]
+    [ f:text "Én mand sagde nej, og så blev loven ikke til noget. Han nedlagde _."@da ; f:word "veto"@da ; f:figure "decide-card-stop" ]
+    [ f:text "De skrev navnene på sedler og tog én med lukkede øjne. De trak _."@da ; f:word "lod"@da ; f:figure "decide-card-jar" ]
+  ) ;
+  f:distractors ( "mindretallet"@da "konsensus"@da ) ;
+  f:hint "Læs begge sætninger. Den første fortæller, hvad der skete, og den anden giver det et navn."@da ;
+  f:because "Fire er flere end to, så de fire er flertallet. Et veto er et nej, der stopper det hele. Og et lod er tilfældigt."@da .
+
+f:bestemme-sammen-siger-ja-men a f:EvidenceTask ; f:exercises f:bestemme-sammen ;
+  f:prompt "Bo siger, at de alle er enige. Hvilke to linjer viser, at Ea måske ikke er det?"@da ;
+  f:passage f:tekst-bestemme-onsdag ;
+  f:evidence ( "Ea så ned i bordet."@da "Så siger vi bare det, mumlede Ea."@da ) ;
+  f:hint "Se på, hvad Ea gør, og hvordan hun siger det."@da ;
+  f:because "Den, der er glad for et svar, ser sjældent ned i bordet og mumler. Bo kunne spørge: Er der noget, der ikke passer dig, Ea?"@da .
+
+f:tekst-bestemme-onsdag a f:Passage ; f:lines (
+    "Skal vi sige onsdag? spurgte Bo."@da
+    "Ja, det passer mig fint, sagde Ali."@da
+    "Ea så ned i bordet."@da
+    "Så siger vi bare det, mumlede Ea."@da
+    "Godt, så er vi alle enige, sagde Bo."@da
+    "Han skrev onsdag på tavlen."@da
+  ) .
+
+f:bestemme-sammen-tog-mod-fly a f:NumberTask ; f:exercises f:bestemme-sammen ;
+  f:figure "decide-task-wishes" ;
+  f:prompt "Tre børn har skrevet deres ønsker ned. Det bedste står øverst. Nu skal de kun vælge mellem tog og fly. Hvor mange stemmer får toget?"@da ;
+  f:answer 2 ;
+  f:hint "Se på ét barn ad gangen. Hvilken af de to ting står højest hos det barn?"@da ;
+  f:because "Ali og Bo har begge toget højere end flyet. Så toget slår flyet."@da .
+
+f:bestemme-sammen-tog-mod-skib a f:NumberTask ; f:exercises f:bestemme-sammen ;
+  f:figure "decide-task-wishes" ;
+  f:prompt "Toget slog flyet. Nu er det toget mod skibet, og det er de samme tre børn. Hvor mange stemmer får toget denne gang?"@da ;
+  f:answer 1 ;
+  f:hint "Vinderen fra før vinder ikke altid igen. Tæl forfra."@da ;
+  f:because "Kun Ali har toget højere end skibet, så skibet vinder. Prøv nu selv med fly mod skib. Så opdager du ringen."@da .
+
+f:bestemme-sammen-den-rette-maade a f:EvidenceTask ; f:exercises f:bestemme-sammen ;
+  f:prompt "Hvilken af de seks ting er bedst at afgøre ved at trække lod?"@da ;
+  f:passage f:tekst-bestemme-seks ;
+  f:evidence ( "Hvem af de to lige gode spillere skal begynde?"@da ) ;
+  f:hint "Led efter det sted, hvor det er lige meget for alle, hvad svaret bliver, bare der kommer et."@da ;
+  f:because "Nogen skal begynde, og den ene er ikke bedre til det end den anden. De andre ting skal undersøges, tales igennem, eller de haster så meget, at én må bestemme."@da .
+
+f:tekst-bestemme-seks a f:Passage ; f:lines (
+    "Er svampene i kurven giftige?"@da
+    "Hvilket hus skal familien flytte til?"@da
+    "Skal lægen operere armen eller lade være?"@da
+    "Hvad skal der stå i skolens regler?"@da
+    "Hvem af de to lige gode spillere skal begynde?"@da
+    "Hvilken vej skal alle løbe ud, når det brænder?"@da
+  ) .

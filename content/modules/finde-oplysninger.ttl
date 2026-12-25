@@ -1,0 +1,163 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hver linje er prøvet som svar på hvert spørgsmål. Tallene i tabellen, indholdsfortegnelsen og registret er læst i svg-filerne af facit.py.
+# Teksterne er opdigtede. Møllen og løbet findes ikke.
+
+f:modul-finde-oplysninger a f:Module ;
+  f:teaches f:finde-oplysninger ;
+  f:question "Hvordan finder du ét svar i en tyk bog uden at læse det hele?"@da ;
+  f:steps (
+    [ f:figure "find-question" ;
+      f:text "Begynd med spørgsmålet og ikke med bogen. Hvad slags svar leder du efter? Hvornår vil have {a:et tal} eller en dato. Hvem vil have {b:et navn}. Hvorfor vil have en grund. Når du ved, hvordan svaret ser ud, ved dine øjne, hvad de skal holde øje med."@da ]
+    [ f:figure "find-maps" ;
+      f:text "En fagbog har tit to kort. Forrest ligger {a:indholdsfortegnelsen}. Den viser kapitlerne i den rækkefølge, de kommer. Bagest ligger {b:stikordsregistret}. Det viser ordene i alfabetisk orden. Vil du læse om alt i havet, så brug det første. Vil du vide én ting om hvaler, så brug det andet."@da ;
+      f:sources (
+        [ f:claim "Et indeks kan være en indholdsfortegnelse eller et stikordsregister i en bog."@da ; f:title "Indeks - fortegnelse, Lex" ; f:url <https://lex.dk/indeks_-_fortegnelse> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "find-scan" ;
+      f:text "Er du på den rigtige side, skal du ikke læse. Lad øjnene løbe. Tal ser anderledes ud end bogstaver, og navne begynder med stort. {b:1875} springer frem på siden, næsten som en rød bær i en busk. Først når noget ligner et svar, læser du."@da ]
+    [ f:figure "find-eye" ;
+      f:text "Hvorfor kan du ikke bare se hele siden på én gang? Du ser kun helt skarpt {a:lige dér, hvor du kigger}. Bagest i øjet er der en plet på cirka to millimeter. Midt i den er synet skarpest. Resten af siden er uklar. Derfor må øjnene hoppe."@da ;
+      f:sources (
+        [ f:claim "Den gule plet i øjet er cirka to millimeter bred. I midten af den er synet skarpest."@da ; f:title "Den gule plet, Lex" ; f:url <https://lex.dk/den_gule_plet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "find-around" ;
+      f:text "Du fandt et tal. Stop, og læs sætningen, det står i, og den før. Her står der: Det er 40 meter højt. Hvad er 40 meter højt? {a:Tårnet} eller {b:træet} ved siden af? Et svar uden sin sætning kan være svar på noget helt andet."@da ]
+    [ f:figure "find-words" ;
+      f:text "Tit bruger teksten andre ord end spørgsmålet. Hvad lever haren af? I teksten står der: Den æder græs om sommeren og bark om vinteren. Ordene {a:lever af} er der slet ikke. Led derfor ikke kun efter ordet. Led efter det, ordet betyder."@da ]
+    [ f:figure "find-lure" ;
+      f:text "Det første, der ligner, kan være lokkemad. Hvilket år vandt Bo? {a:I 2019 tabte han finalen. Året efter vandt han.} Det eneste årstal i teksten er 2019, og det er ikke svaret. Hold fast i spørgsmålet: Er det her året, hvor han vandt?"@da ]
+    [ f:figure "find-two" ;
+      f:text "Svaret kan også ligge {a:to} {b:steder}. Døren er blå, står der på side 3. Alle blå ting kom fra Ali, står der på side 9. Hvor kom døren fra? Det står ingen af stederne. Men lægger du de to linjer sammen, ved du det."@da ]
+    [ f:figure "find-notthere" ;
+      f:text "Hvad, hvis det slet ikke står der? Så er det også et svar: Teksten siger det ikke. Det er ikke det samme som, at det ikke passer. Der står ikke, om Bo har en kat. Måske har han en. Måske har han ikke. Det ved du ikke."@da ]
+    [ f:figure "find-table" ;
+      f:text "Nogle tekster er tabeller. De er lavet til at finde i. Tag {a:rækken} med det, du vil vide noget om. Tag {b:kolonnen} med det, du vil vide. Svaret står dér, hvor de mødes. Så behøver du ikke læse de andre tal."@da ]
+    [ f:figure "find-machine" ;
+      f:text "På en skærm kan du søge i teksten. Maskinen leder efter bogstaverne og ikke efter det, de betyder. Søger du på hest, finder den også {a:hestesko}. Men {b:pony} går den lige forbi. Så prøv flere ord, før du siger, at det ikke står der."@da ]
+    [ f:figure "find-point" ;
+      f:text "Peg på linjen, når du har fundet svaret. Hvorfor? Så kan andre se efter. Og du kan selv se, om det kom fra teksten eller fra dit hoved. Man kan godt tro, at man lige har læst noget, som man vidste i forvejen."@da ]
+    [ f:figure "find-whole" ;
+      f:text "Skal man så aldrig læse det hele? Jo. At finde er godt, når du ved, hvad du mangler. Men du kan kun finde svar på {a:det, du spørger om}. Læser du det hele, møder du {b:det, du ikke vidste, at du kunne spørge om}."@da ]
+  ) ;
+  f:tasks (
+    f:finde-oplysninger-nyt-tag
+    f:finde-oplysninger-se-den-indefra
+    f:finde-oplysninger-faerdig
+    f:finde-oplysninger-hvem-vandt
+    f:finde-oplysninger-ali-blev
+    f:finde-oplysninger-billet-til-oeen
+    f:finde-oplysninger-hvilket-kapitel
+    f:finde-oplysninger-sider-om-ugler
+    f:finde-oplysninger-staar-der-ikke
+    f:finde-oplysninger-koster-skabet
+  ) .
+
+f:finde-oplysninger-nyt-tag a f:EvidenceTask ; f:exercises f:finde-oplysninger ;
+  f:prompt "Hvorfor fik møllen et nyt tag? Peg på den linje, der giver svaret."@da ;
+  f:passage f:tekst-oplysninger-moellen ;
+  f:evidence ( "I 1875 brændte taget."@da ) ;
+  f:hint "Der står ikke ordet hvorfor. Hvad skete der med det gamle?"@da ;
+  f:because "Teksten siger ikke fordi. Men det gamle tag brændte, og linjen efter siger, at møllen siden har haft et andet."@da .
+
+f:tekst-oplysninger-moellen a f:Passage ; f:lines (
+    "Møllen ved åen blev bygget af to brødre."@da
+    "De begyndte i 1820 og var færdige tre år efter."@da
+    "I 1875 brændte taget."@da
+    "Siden har møllen haft et tag af skifer."@da
+    "Den malede korn for hele egnen."@da
+    "I dag bor der flagermus på loftet."@da
+    "Om søndagen må man gå op ad trappen og kigge."@da
+  ) .
+
+f:finde-oplysninger-se-den-indefra a f:EvidenceTask ; f:exercises f:finde-oplysninger ;
+  f:prompt "Hvornår kan man se møllen indefra?"@da ;
+  f:passage f:tekst-oplysninger-moellen ;
+  f:evidence ( "Om søndagen må man gå op ad trappen og kigge."@da ) ;
+  f:hint "Ordet indefra står der ikke. Hvad gør man, når man ser noget indefra?"@da ;
+  f:because "Går man op ad trappen, er man inde i møllen. Teksten brugte bare nogle andre ord end spørgsmålet."@da .
+
+f:finde-oplysninger-faerdig a f:EvidenceTask ; f:exercises f:finde-oplysninger ;
+  f:prompt "Hvilket år var møllen færdig? Peg på den linje, du skal bruge."@da ;
+  f:passage f:tekst-oplysninger-moellen ;
+  f:evidence ( "De begyndte i 1820 og var færdige tre år efter."@da ) ;
+  f:hint "Der står to årstal i teksten. Det ene hører til en helt anden ting."@da ;
+  f:because "1820 er lokkemad, for dér begyndte de. Tæl tre år frem: 1821, 1822, 1823. Svaret er der, men du må selv gå det sidste stykke."@da .
+
+f:finde-oplysninger-hvem-vandt a f:EvidenceTask ; f:exercises f:finde-oplysninger ;
+  f:prompt "Hvem vandt løbet i år? Peg på linjen."@da ;
+  f:passage f:tekst-oplysninger-loebet ;
+  f:evidence ( "Ea overhalede ham og kom først i mål."@da ) ;
+  f:hint "Der står noget om at vinde to steder. Hvilket år handler de om?"@da ;
+  f:because "Den, der leder efter ordet vundet, finder Bo. Men det var året før."@da .
+
+f:tekst-oplysninger-loebet a f:Passage ; f:lines (
+    "Løbet begyndte klokken ti."@da
+    "Ali førte det meste af vejen."@da
+    "Ved broen faldt han over en rod."@da
+    "Ea overhalede ham og kom først i mål."@da
+    "Bo blev nummer to."@da
+    "Bo havde vundet året før."@da
+    "Bagefter fik alle suppe."@da
+  ) .
+
+f:finde-oplysninger-ali-blev a f:NumberTask ; f:exercises f:finde-oplysninger ;
+  f:prompt "Læs igen: Ea overhalede Ali og kom først i mål. Bo blev nummer to. Der var kun tre med i løbet, og alle kom i mål. Hvilket nummer blev Ali?"@da ;
+  f:answer 3 ;
+  f:hint "Hvilke pladser er taget?"@da ;
+  f:because "Det står ingen steder, at Ali blev nummer tre. Du lagde to linjer sammen, og så var der kun én plads tilbage."@da .
+
+f:finde-oplysninger-billet-til-oeen a f:NumberTask ; f:exercises f:finde-oplysninger ;
+  f:figure "find-task-table" ;
+  f:prompt "Hvor mange kroner koster en billet til øen for et barn?"@da ;
+  f:answer 25 ;
+  f:hint "Find rækken først. Gå så hen ad den, til du står i den rigtige kolonne."@da ;
+  f:because "Rækken Øen og kolonnen Barn mødes i ét felt. De andre tal er rigtige svar på andre spørgsmål."@da .
+
+f:finde-oplysninger-hvilket-kapitel a f:NumberTask ; f:exercises f:finde-oplysninger ;
+  f:figure "find-task-contents" ;
+  f:prompt "Du vil vide, hvordan en hval får luft. På hvilken side begynder det kapitel, du skal slå op i?"@da ;
+  f:answer 24 ;
+  f:hint "Tænk på, hvor hvalen bor, og ikke på, hvad den gør."@da ;
+  f:because "Luft er lokkemad. Kapitlet om luften handler om dem, der lever dér, og hvalen lever i havet."@da .
+
+f:finde-oplysninger-sider-om-ugler a f:NumberTask ; f:exercises f:finde-oplysninger ;
+  f:figure "find-task-index" ;
+  f:prompt "Her er et stykke af et stikordsregister. På hvor mange sider står der noget om ugler?"@da ;
+  f:answer 3 ;
+  f:hint "Tallene efter ordet er sider. Hvor mange er der ud for uglen?"@da ;
+  f:because "Der står tre tal ud for ugle, og hvert tal er en side. Tallene siger ikke, hvor mange ugler der er."@da .
+
+f:finde-oplysninger-staar-der-ikke a f:EvidenceTask ; f:exercises f:finde-oplysninger ;
+  f:prompt "Læs: Ali købte en grøn kano i maj. Den kostede 900 kroner. Han fik den hjem på taget af en bil. Her er seks spørgsmål. Hvilket svarer teksten ikke på?"@da ;
+  f:passage f:tekst-oplysninger-kanoen ;
+  f:evidence ( "Hvor blev den købt?"@da ) ;
+  f:hint "Tag ét spørgsmål ad gangen, og find svaret i teksten. Hvor finder du intet?"@da ;
+  f:because "Du kan gætte på en butik eller en nabo. Men teksten siger det ikke, og så skal du sige: Det står der ikke."@da .
+
+f:tekst-oplysninger-kanoen a f:Passage ; f:lines (
+    "Hvem købte kanoen?"@da
+    "Hvilken farve har den?"@da
+    "Hvornår blev den købt?"@da
+    "Hvad kostede den?"@da
+    "Hvordan kom den hjem?"@da
+    "Hvor blev den købt?"@da
+  ) .
+
+f:finde-oplysninger-koster-skabet a f:EvidenceTask ; f:exercises f:finde-oplysninger ;
+  f:prompt "Koster det noget at bruge et skab i svømmehallen? Du skal bruge to linjer for at svare. Hvilke?"@da ;
+  f:passage f:tekst-oplysninger-hallen ;
+  f:evidence ( "Skabet låser, når du lægger en mønt i."@da "Mønten falder ud igen, når du låser op."@da ) ;
+  f:hint "Den ene linje får det til at lyde, som om det koster noget. Læs videre."@da ;
+  f:because "Du skal bruge en mønt, men du får den igen. Så det er gratis. Havde du stoppet ved den første linje, havde du svaret forkert."@da .
+
+f:tekst-oplysninger-hallen a f:Passage ; f:lines (
+    "Hallen åbner klokken otte."@da
+    "Alle skal vaskes, før de går i vandet."@da
+    "Man må ikke løbe på fliserne."@da
+    "Har du glemt et håndklæde, kan du låne et."@da
+    "Skabet låser, når du lægger en mønt i."@da
+    "Mønten falder ud igen, når du låser op."@da
+    "Børnebassinet er varmest."@da
+  ) .
