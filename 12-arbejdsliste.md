@@ -7,14 +7,14 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 | | Emner |
 |---|---|
 | På kortet | 1206 |
-| Har et modul | 196 |
-| Mangler til 1.0 | 156 |
+| Har et modul | 206 |
+| Mangler til 1.0 | 146 |
 | Venter til efter 1.0 | 854 |
 
 ```mermaid
 flowchart LR
   A["Bølge 1: alle krav er bygget<br/>32 emner"]
-  B["Bølge 2: står på bølge 1<br/>88 emner"]
+  B["Bølge 2: står på bølge 1<br/>78 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
   V(("1.0"))
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 101 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 91 |
 | Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 76 |
-| Mindst én af dem | | 156 |
+| Mindst én af dem | | 146 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -39,12 +39,12 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 
 | Mål | Emner på vejen | Mangler |
 |---|---|---|
-| Opfinder | 80 | 0 |
+| Astronaut | 86 | 0 |
+| Opfinder | 96 | 0 |
+| Brandmand | 88 | 4 |
 | Racerkører | 68 | 4 |
-| Brandmand | 88 | 8 |
-| Astronaut | 86 | 9 |
 | Spiludvikler | 80 | 11 |
-| Dyrlæge | 69 | 15 |
+| Dyrlæge | 77 | 15 |
 | Skiskytte | 48 | 15 |
 | Pilot | 78 | 18 |
 | Jægersoldat | 69 | 21 |
@@ -86,7 +86,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **B1 Grafer og acceleration** (0) | ~~Koordinatsystemet~~, ~~Grafer~~, ~~Grafer over bevægelse~~, ~~Funktioner~~, ~~Ligefrem proportionalitet~~, ~~Lineære funktioner~~, ~~Acceleration~~ | A3, A4 |
 | **B2 Måle, målestok og sandsynlighed** (6) | Måle vinkler, Udfald og sandsynlighed, Omregne enheder, Sammensat sandsynlighed, Målestoksforhold, Afstande på kort | A1, A2, A3, A13 |
 | **B3 Tryk, vejr og differentiale** (8) | Vejret i dag, Måle vejret, Tryk, Hvorfor det blæser, Snekke, kegle og tandstang, Differentialet, Hydraulik, Lufttryk og fronter | A1, A3, A5, A6 |
-| **B4 Kemiens sprog og batterier** (10) | Grundstoffer, Det periodiske system, Ioner, Kemiens alfabet, Salte, Reaktionsskemaer, Forbrænding, Rust og redox, Batteri, Elektrolyse | A4, A6, A7 |
+| **B4 Kemiens sprog og batterier** (0) | ~~Grundstoffer~~, ~~Det periodiske system~~, ~~Ioner~~, ~~Kemiens alfabet~~, ~~Salte~~, ~~Reaktionsskemaer~~, ~~Forbrænding~~, ~~Rust og redox~~, ~~Batteri~~, ~~Elektrolyse~~ | A4, A6, A7 |
 | **B5 Celler og gener** (8) | Se det meget små, Cellen, Celledeling, DNA, Immunforsvaret, Gener, Kønsceller, Mutationer | A8, A9 |
 | **B6 Sanser, følelser og hukommelse** (0) | ~~Følelsernes navne~~, ~~Hvad ved de andre?~~, ~~Følelser i kroppen~~, ~~Hvor meget kan jeg huske?~~, ~~Sanserne~~, ~~De fem smage~~, ~~Hvordan øver man bedst?~~, ~~Når følelsen er for stor~~, ~~Synsbedrag~~, ~~Opmærksomhed~~, ~~Sanser, vi ikke har~~, ~~Hvorfor gør dyr sådan?~~ | A8, A9 |
 | **B7 Løkker, koder, køkken og værksted** (9) | Sikkert værksted °, Skære sikkert °, Stærkt papir °, Følge en opskrift °, Mærke materialer °, Flette og knytte °, Gentagelser, Hemmelige koder, Variable i kode | A4, A7, A10 |
@@ -122,7 +122,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Hjernen og sindet | 27 | 8 | 0 | 19 |
 | Håndværk og design | 30 | 0 | 4 | 26 |
 | Idræt | 35 | 1 | 12 | 22 |
-| Kemi | 58 | 15 | 10 | 33 |
+| Kemi | 58 | 25 | 0 | 33 |
 | Madkundskab | 29 | 2 | 2 | 25 |
 | Matematik | 184 | 77 | 13 | 94 |
 | Musik | 35 | 0 | 5 | 30 |
@@ -235,9 +235,9 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 - *Blande og skille:* Sikkert i laboratoriet, Krystaller, Sortere og genbruge, Farvernes hemmelighed
 - *Partikler:* Surt og basisk, Rent vand, Stoffers fingeraftryk
-- *Atomer og grundstoffer:* **Grundstoffer**, **Det periodiske system**, **Ioner**, Hvorfor metaller leder, Jagten på grundstofferne, **Kemiens alfabet**, **Salte**, Hvad er luft lavet af?
-- *Reaktioner:* Diamant og grafit, Kulbrinter, Vand er mærkeligt, Hurtige og langsomme reaktioner, Kemisk detektiv, Koncentration, Reaktioner med varme, pH-skalaen, Reaktioner begge veje, **Reaktionsskemaer**, **Forbrænding**, **Rust og redox**, Syre møder base, Fyrværkeri
-- *Kemi i verden:* Vi er lavet af stjerner, Alkoholer og organiske syrer, Kvælstoffets kredsløb, Ozonlaget, Plast, Gødning, Katalysator, Madens molekyler, Materialer, der husker, **Batteri**, Fra råstof til produkt, Kulstoffets kredsløb, Drivhusgasser, **Elektrolyse**
+- *Atomer og grundstoffer:* Hvorfor metaller leder, Jagten på grundstofferne, Hvad er luft lavet af?
+- *Reaktioner:* Diamant og grafit, Kulbrinter, Vand er mærkeligt, Hurtige og langsomme reaktioner, Kemisk detektiv, Koncentration, Reaktioner med varme, pH-skalaen, Reaktioner begge veje, Syre møder base, Fyrværkeri
+- *Kemi i verden:* Vi er lavet af stjerner, Alkoholer og organiske syrer, Kvælstoffets kredsløb, Ozonlaget, Plast, Gødning, Katalysator, Madens molekyler, Materialer, der husker, Fra råstof til produkt, Kulstoffets kredsløb, Drivhusgasser
 
 ### Madkundskab
 
