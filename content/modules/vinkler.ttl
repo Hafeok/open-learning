@@ -2,15 +2,14 @@
 
 # Kontrol af facit: vinklerne på kortene er tegnet ud fra deres gradtal, og et script har delt dem i spids, ret og stump.
 # Vinklen mellem urets visere er regnet ud af klokkeslættet. Den lille viser flytter sig 30 grader i timen. Trekanternes største vinkel er regnet ud af hjørnerne.
-# Stige på cirka 75 grader: https://humanfocus.co.uk/blog/ladder-angle-what-is-the-rule-for-safe-ladder-work
-# 1 ud og 4 op giver 76 grader (regnet). Den regel er kun set i søgeresultater.
-# Det skæve tårn i Pisa hælder cirka 4 grader (3,97): https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa
-# At en omgang er 360 grader, og hvorfor, står i Omdrejning, som emnet kræver. Kilderne er fundet med en søgning og ikke åbnet.
+# At en omgang er 360 grader, og hvorfor, står i Omdrejning, som emnet kræver.
+# Kilden til et faktum står ved det trin, der bruger det. »Læst« er åbnet og læst. »Ikke åbnet« er kun set i en søgning.
 
 f:modul-vinkler a f:Module ;
   f:teaches f:vinkler ;
   f:question "Bliver en vinkel større, når dens ben bliver længere?"@da ;
   f:steps (
+    # Kilde: toppunkt, og hvad en vinkel er: https://lex.dk/vinkel (læst)
     [ f:figure "angle-parts" ;
       f:text "Tegn to lige streger fra det samme punkt. {a:Åbningen} mellem dem er en vinkel. Stregerne hedder vinkelben, og punktet hedder {b:toppunktet}. I hvert hjørne af en mangekant er der en vinkel."@da ]
     [ f:figure "angle-turn" ;
@@ -21,10 +20,12 @@ f:modul-vinkler a f:Module ;
       f:text "En kvart omgang har sit eget navn: {a:en ret vinkel}. Du finder den i hjørnet på et ark papir, en dør og et vindue. På tegninger viser man den med en lille firkant."@da ]
     [ f:figure "angle-fold" ;
       f:text "Har du ikke noget hjørne at måle med? Fold et iturevet stykke papir. {b:Folden} er lige, altså en halv omgang. Fold så folden midt over, så kanten ligger oven på sig selv. Halvdelen af en halv omgang er {a:en kvart omgang}."@da ]
+    # Kilde: spids og stump: https://lex.dk/vinkel (læst)
     [ f:figure "angle-kinds" ;
       f:text "Alle andre vinkler sammenligner man med den rette. Er vinklen mindre, hedder den {a:spids}. Er den større, hedder den {b:stump}. Tænk på en blyant: er den spids, er vinklen lille."@da ]
     [ f:figure "angle-straight" ;
       f:text "Hvor stor kan en stump vinkel blive? Den må ikke nå {a:en halv omgang}. For så ligger de to ben på én lige linje, og hjørnet er væk. Den vinkel hedder en lige vinkel."@da ]
+    # Kilde: 360, 180 og 90 grader: https://lex.dk/vinkel (læst)
     [ f:figure "angle-degrees" ;
       f:text "En hel omgang er 360 grader. Så er en ret vinkel 90 grader, og en halv omgang er 180. {a:En spids vinkel} er under 90. {b:En stump vinkel} ligger mellem 90 og 180."@da ]
     [ f:figure "angle-hak" ;
@@ -41,12 +42,16 @@ f:modul-vinkler a f:Module ;
       f:text "Hvordan ved du, at {a:siderne} aldrig mødes? Gør dem lange begge veje, og vend tegningen på hovedet. Den ser ens ud. Mødtes de foroven, så mødtes de altså også forneden. Men to lige linjer kan kun krydse ét sted, så de mødes slet ikke."@da ]
     [ f:figure "angle-around" ;
       f:text "Gå rundt om et kvadrat. I hvert hjørne {a:drejer} du en kvart omgang. Når du er tilbage, vender du samme vej som før. Så har du drejet præcis én hel omgang. Derfor passer det med fire rette hjørner."@da ]
+    # Kilde: 75 grader: https://humanfocus.co.uk/blog/ladder-angle-what-is-the-rule-for-safe-ladder-work (ikke åbnet)
     [ f:figure "angle-ladder" ;
       f:text "En stige skal stå rigtigt. Er den {b:for flad}, kan foden glide væk. Er den for stejl, kan den vælte bagud. Den bedste vinkel med jorden er {a:cirka 75 grader}. Den er spids, men tæt på at være ret."@da ]
+    # Kilde: 4 op og 1 ud: https://humanfocus.co.uk/blog/ladder-angle-what-is-the-rule-for-safe-ladder-work (ikke åbnet). Regnet: det giver 76 grader
     [ f:figure "angle-ladder" ;
       f:text "Hvorfor netop 75? Det er et sted midt imellem de to farer. Du kan finde {a:vinklen} uden at måle den. Når stigen 4 meter op ad muren, skal foden stå 1 meter ude."@da ]
     [ f:figure "angle-pizza" ;
       f:text "Del en pizza mellem flere, og hvert stykke får en mindre vinkel. {a:4 stykker} giver rette vinkler. {b:8 stykker} giver halvt så store. En større pizza har de samme vinkler, men der er meget mere at spise."@da ]
+    # Kilde: hældningen er 3,97 grader: https://da.wikipedia.org/wiki/Det_sk%C3%A6ve_t%C3%A5rn_i_Pisa (læst)
+    # Kilde: tårnet er 55 m højt: https://lex.dk/Pisa (læst). Regnet: så er toppen knap 4 m ude
     [ f:figure "angle-pisa" ;
       f:text "Små vinkler kan betyde meget. Det skæve tårn i Pisa hælder kun {a:cirka 4 grader}. Det er næsten ingenting på en tegning. Men tårnet er højt, så toppen er flere meter ude til siden. Vinklen er lille, men benene er lange."@da ]
   ) ;
@@ -153,23 +158,23 @@ f:vinkler-robot-sekskant a f:NumberTask ; f:exercises f:vinkler ;
   f:hint "Den skal stadig dreje 360 grader i alt. Tæl 60 frem."@da ;
   f:because "60, 120, 180, 240, 300, 360. Der er 6 drej og 6 sider. Små drej giver mange sider."@da .
 
-f:vinkel-a a f:Card ; f:label "vinkel 1"@da ; f:figure "angle-card-a" ; f:source <https://en.wikipedia.org/wiki/Angle> .
-f:vinkel-d a f:Card ; f:label "vinkel 4"@da ; f:figure "angle-card-d" ; f:source <https://en.wikipedia.org/wiki/Angle> .
-f:vinkel-g a f:Card ; f:label "vinkel 7"@da ; f:figure "angle-card-g" ; f:source <https://en.wikipedia.org/wiki/Angle> .
-f:vinkel-b a f:Card ; f:label "vinkel 2"@da ; f:figure "angle-card-b" ; f:source <https://en.wikipedia.org/wiki/Angle> .
-f:vinkel-e a f:Card ; f:label "vinkel 5"@da ; f:figure "angle-card-e" ; f:source <https://en.wikipedia.org/wiki/Angle> .
-f:vinkel-c a f:Card ; f:label "vinkel 3"@da ; f:figure "angle-card-c" ; f:source <https://en.wikipedia.org/wiki/Angle> .
-f:vinkel-f a f:Card ; f:label "vinkel 6"@da ; f:figure "angle-card-f" ; f:source <https://en.wikipedia.org/wiki/Angle> .
-f:trekantvinkel-spids a f:Card ; f:label "trekant 3"@da ; f:figure "angle-card-tri-spids" ; f:source <https://en.wikipedia.org/wiki/Triangle> .
-f:trekantvinkel-spids2 a f:Card ; f:label "trekant 6"@da ; f:figure "angle-card-tri-spids2" ; f:source <https://en.wikipedia.org/wiki/Triangle> .
-f:trekantvinkel-ret a f:Card ; f:label "trekant 1"@da ; f:figure "angle-card-tri-ret" ; f:source <https://en.wikipedia.org/wiki/Triangle> .
-f:trekantvinkel-ret2 a f:Card ; f:label "trekant 4"@da ; f:figure "angle-card-tri-ret2" ; f:source <https://en.wikipedia.org/wiki/Triangle> .
-f:trekantvinkel-stump a f:Card ; f:label "trekant 2"@da ; f:figure "angle-card-tri-stump" ; f:source <https://en.wikipedia.org/wiki/Triangle> .
-f:trekantvinkel-stump2 a f:Card ; f:label "trekant 5"@da ; f:figure "angle-card-tri-stump2" ; f:source <https://en.wikipedia.org/wiki/Triangle> .
-f:urvinkel-0330 a f:Card ; f:label "halv fire"@da ; f:figure "angle-clock-0330" ; f:source <https://en.wikipedia.org/wiki/Clock_angle_problem> .
-f:urvinkel-1215 a f:Card ; f:label "kvart over 12"@da ; f:figure "angle-clock-1215" ; f:source <https://en.wikipedia.org/wiki/Clock_angle_problem> .
-f:urvinkel-0200 a f:Card ; f:label "klokken 2"@da ; f:figure "angle-clock-0200" ; f:source <https://en.wikipedia.org/wiki/Clock_angle_problem> .
-f:urvinkel-0900 a f:Card ; f:label "klokken 9"@da ; f:figure "angle-clock-0900" ; f:source <https://en.wikipedia.org/wiki/Clock_angle_problem> .
-f:urvinkel-0300 a f:Card ; f:label "klokken 3"@da ; f:figure "angle-clock-0300" ; f:source <https://en.wikipedia.org/wiki/Clock_angle_problem> .
-f:urvinkel-0930 a f:Card ; f:label "halv ti"@da ; f:figure "angle-clock-0930" ; f:source <https://en.wikipedia.org/wiki/Clock_angle_problem> .
-f:urvinkel-0615 a f:Card ; f:label "kvart over 6"@da ; f:figure "angle-clock-0615" ; f:source <https://en.wikipedia.org/wiki/Clock_angle_problem> .
+f:vinkel-a a f:Card ; f:label "vinkel 1"@da ; f:figure "angle-card-a" ; f:source <https://lex.dk/vinkel> .
+f:vinkel-d a f:Card ; f:label "vinkel 4"@da ; f:figure "angle-card-d" ; f:source <https://lex.dk/vinkel> .
+f:vinkel-g a f:Card ; f:label "vinkel 7"@da ; f:figure "angle-card-g" ; f:source <https://lex.dk/vinkel> .
+f:vinkel-b a f:Card ; f:label "vinkel 2"@da ; f:figure "angle-card-b" ; f:source <https://lex.dk/vinkel> .
+f:vinkel-e a f:Card ; f:label "vinkel 5"@da ; f:figure "angle-card-e" ; f:source <https://lex.dk/vinkel> .
+f:vinkel-c a f:Card ; f:label "vinkel 3"@da ; f:figure "angle-card-c" ; f:source <https://lex.dk/vinkel> .
+f:vinkel-f a f:Card ; f:label "vinkel 6"@da ; f:figure "angle-card-f" ; f:source <https://lex.dk/vinkel> .
+f:trekantvinkel-spids a f:Card ; f:label "trekant 3"@da ; f:figure "angle-card-tri-spids" ; f:source <https://lex.dk/trekant> .
+f:trekantvinkel-spids2 a f:Card ; f:label "trekant 6"@da ; f:figure "angle-card-tri-spids2" ; f:source <https://lex.dk/trekant> .
+f:trekantvinkel-ret a f:Card ; f:label "trekant 1"@da ; f:figure "angle-card-tri-ret" ; f:source <https://lex.dk/trekant> .
+f:trekantvinkel-ret2 a f:Card ; f:label "trekant 4"@da ; f:figure "angle-card-tri-ret2" ; f:source <https://lex.dk/trekant> .
+f:trekantvinkel-stump a f:Card ; f:label "trekant 2"@da ; f:figure "angle-card-tri-stump" ; f:source <https://lex.dk/trekant> .
+f:trekantvinkel-stump2 a f:Card ; f:label "trekant 5"@da ; f:figure "angle-card-tri-stump2" ; f:source <https://lex.dk/trekant> .
+f:urvinkel-0330 a f:Card ; f:label "halv fire"@da ; f:figure "angle-clock-0330" ; f:source <https://lex.dk/vinkel> .
+f:urvinkel-1215 a f:Card ; f:label "kvart over 12"@da ; f:figure "angle-clock-1215" ; f:source <https://lex.dk/vinkel> .
+f:urvinkel-0200 a f:Card ; f:label "klokken 2"@da ; f:figure "angle-clock-0200" ; f:source <https://lex.dk/vinkel> .
+f:urvinkel-0900 a f:Card ; f:label "klokken 9"@da ; f:figure "angle-clock-0900" ; f:source <https://lex.dk/vinkel> .
+f:urvinkel-0300 a f:Card ; f:label "klokken 3"@da ; f:figure "angle-clock-0300" ; f:source <https://lex.dk/vinkel> .
+f:urvinkel-0930 a f:Card ; f:label "halv ti"@da ; f:figure "angle-clock-0930" ; f:source <https://lex.dk/vinkel> .
+f:urvinkel-0615 a f:Card ; f:label "kvart over 6"@da ; f:figure "angle-clock-0615" ; f:source <https://lex.dk/vinkel> .
