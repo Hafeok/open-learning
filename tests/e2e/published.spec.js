@@ -158,6 +158,11 @@ test('damaged content is not used', async ({ page }) => {
 });
 
 test('a new app takes over when the old one is closed', async ({ page, context }) => {
+    // Without the figures and recordings: the browser waits until they are fetched before it looks for a new app.
+    const manifest = JSON.parse(await published('content/manifest.json'));
+    manifest.files = manifest.files.filter(f => !/^(speech|figures)\//.test(f.path));
+    host.changed['content/manifest.json'] = JSON.stringify(manifest);
+
     const title = p => p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--app-test'));
     await page.goto(host.url);
     await expect(page.getByRole('heading', { name: 'Hvem er du?' })).toBeVisible();
