@@ -1,0 +1,30 @@
+@inject AppState State
+
+<section>
+    <h2 class="label">Lyd på denne enhed</h2>
+    <p class="f-measure2">
+        Her vælger du, hvilke fag der kan læses højt på denne enhed. Lyden hentes i baggrunden og virker derefter uden netværk.
+        Slår du et fag fra, slettes dets lyd her, så der bliver mere plads. Knapper og spørgsmålene på kortene kan altid læses højt.
+    </p>
+    <div class="f-row label" role="group" aria-label="Fag med lyd">
+        @foreach ((Subject subject, long size) in subjects)
+        {
+            <button class="f-btn" @key="subject.Id" aria-pressed="@(State.HasSpeechIn(subject.Id) ? "true" : "false")"
+                    @onclick="() => State.ChooseSpeechAsync(subject.Id, !State.HasSpeechIn(subject.Id))">
+                <Icon Name="@subject.Id" />@subject.Label, @Megabytes(size)
+            </button>
+        }
+    </div>
+    <p role="status">Valgt: @Megabytes(subjects.Where(s => State.HasSpeechIn(s.Subject.Id)).Sum(s => s.Size)) af @Megabytes(subjects.Sum(s => s.Size)).</p>
+    <p class="f-measure2">
+        Valget gælder alle profiler på enheden og ændrer sig aldrig efter, hvad barnet åbner.
+    </p>
+</section>
+
+@code {
+    private IReadOnlyList<(Subject Subject, long Size)> subjects = [];
+
+    protected override void OnInitialized() => subjects = State.SpeechSizes();
+
+    private static string Megabytes(long bytes) => $"{Math.Max(1, (int)Math.Round(bytes / 1e6))} MB";
+}
