@@ -46,7 +46,11 @@ App'en må ikke blive langsommere at åbne, når der kommer flere moduler. Derfo
 | Emner, mål, dyr, stoffer og `index.json` | Før app'en åbner | Når den åbner |
 | Moduler | Før app'en åbner | Når modulet åbnes. Kortene på oversigterne tager spørgsmål og figur fra `index.json` |
 | Figurer | I baggrunden, eller når de vises | Når de vises |
-| Lydfiler og arter | I baggrunden efter figurerne | Når de bruges |
+| Lydfiler og arter | I baggrunden efter figurerne, undtagen lyd til fravalgte fag | Når de bruges |
+
+Al lyden bliver flere hundrede MB. En voksen kan derfor slå fag fra under *Forældre* og *Lyd*. Så slettes fagets lyd på enheden, og ny lyd til det hentes ikke. Knapperne og spørgsmålene på kortene har altid lyd. Hvad der hentes i baggrunden, må aldrig følge, hvad et barn åbner, for så kan værten se det.
+
+Bruges en figur eller lydfil, før baggrunden er nået til den, hentes den med det samme. Det sker kun, til alt er hentet.
 
 Ved en opdatering hentes de nye figurer, og de ændrede moduler læses, før det nye indhold tages i brug. Går noget galt, bliver det gamle.
 
