@@ -7,13 +7,13 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 | | Emner |
 |---|---|
 | På kortet | 1206 |
-| Har et modul | 196 |
-| Mangler til 1.0 | 156 |
+| Har et modul | 205 |
+| Mangler til 1.0 | 147 |
 | Venter til efter 1.0 | 854 |
 
 ```mermaid
 flowchart LR
-  A["Bølge 1: alle krav er bygget<br/>32 emner"]
+  A["Bølge 1: alle krav er bygget<br/>23 emner"]
   B["Bølge 2: står på bølge 1<br/>88 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 101 |
-| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 76 |
-| Mindst én af dem | | 156 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 96 |
+| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 69 |
+| Mindst én af dem | | 147 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -43,12 +43,12 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 | Racerkører | 68 | 4 |
 | Brandmand | 88 | 8 |
 | Astronaut | 86 | 9 |
-| Spiludvikler | 80 | 11 |
+| Spiludvikler | 80 | 9 |
 | Dyrlæge | 69 | 15 |
 | Skiskytte | 48 | 15 |
 | Pilot | 78 | 18 |
 | Jægersoldat | 69 | 21 |
-| Forfatter | 57 | 30 |
+| Forfatter | 61 | 25 |
 
 ## Platformen først
 
@@ -74,7 +74,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | **A8 Kroppen** (0) | ~~Kroppens dele~~, ~~Skelettet~~, ~~Vask hænder~~, ~~Vejrtrækning~~, ~~Muskler og led~~, ~~Bakterier, virus og svampe~~, ~~Hjertet og blodet~~, ~~Rent køkken~~, ~~Kondition og motion~~, ~~Udholdenhed~~ | - |
 | **A9 Dyr, planter og arv** (0) | ~~Levesteder~~, ~~Naturen året rundt~~, ~~Plantens dele~~, ~~Fødekæder~~, ~~Ingen er helt ens~~, ~~Livets gang~~, ~~Hvordan nyt liv opstår~~, ~~Tilpasning~~, ~~Unger ligner deres forældre~~, ~~Naturlig udvælgelse~~ | - |
 | **A10 Programmer og opfindelser** (0) | ~~En opskrift i trin~~, ~~Et spørgsmål, man kan undersøge~~, ~~Hvad er teknologi?~~, ~~Et problem, der er værd at løse~~, ~~Ind og ud~~, ~~Rækkefølgen betyder noget~~, ~~Åbne, lukke, dreje~~, ~~Finde fejlen~~, ~~Hvis, så~~, ~~Prototyper~~ | - |
-| **A11 Ord og deres betydning** (9) | Først, så, til sidst, Hvad ord betyder, Rim °, Stavelser °, Alfabetisk orden, Ord med to betydninger °, Overbegreber, Synonymer og modsætninger °, Slå op i ordbogen | - |
+| **A11 Ord og deres betydning** (0) | ~~Først, så, til sidst~~, ~~Hvad ord betyder~~, ~~Rim~~, ~~Stavelser~~, ~~Alfabetisk orden~~, ~~Ord med to betydninger~~, ~~Overbegreber~~, ~~Slå op i ordbogen~~, ~~Synonymer og modsætninger~~ | - |
 | **A12 Sætninger og tegn** (0) | ~~Hvad er en sætning?~~, ~~Bindeord~~, ~~Navneord~~, ~~Punktum og stort bogstav~~, ~~Udsagnsord~~, ~~Grundled og udsagnsled~~, ~~Stedord~~, ~~Tillægsord~~, ~~Udsagnsleddets faste plads~~, ~~Hovedsætning og ledsætning~~, ~~Komma~~ | - |
 | **A13 Kort og steder** (6) | By og land °, Hvor kommer det fra? °, Set oppefra, Kortets tegn, Sten og jord °, Højdekurver | - |
 | **A14 Før i tiden og store fortællinger** (9) | Fortællinger om Jesus °, Før og nu °, Hellige steder °, Hvordan begyndte verden? °, Hvorfor fejrer vi det? °, Odin, Thor og Loke °, At være barn før °, Hvad fortæller en ting? °, Min families historie ° | - |
@@ -112,7 +112,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 |---|---|---|---|---|
 | Billedkunst | 31 | 0 | 5 | 26 |
 | Biologi | 92 | 23 | 11 | 58 |
-| Dansk | 120 | 19 | 37 | 64 |
+| Dansk | 120 | 28 | 28 | 64 |
 | Engelsk | 47 | 0 | 11 | 36 |
 | Filosofi | 36 | 0 | 5 | 31 |
 | Fransk | 30 | 0 | 3 | 27 |
@@ -149,9 +149,9 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Dansk
 
-- *Lyd, ord og fortælling:* **Først, så, til sidst**, **Hvad ord betyder**, **Lytte efter**, **Rim**, **Sige hvorfor**, **Stavelser**, **Fortælle**, **Genfortælle**, **Ord med to betydninger**, **Overbegreber**, **Samtale**, **Synonymer og modsætninger**, **Hvad føler personen?**, **Regne ud, hvad der ikke bliver sagt**, **Virkelig eller opdigtet**, **Hvad vil personen?**
-- *Læse og stave:* **Alfabetisk orden**, Hemmelig kode, **Påstand og belæg**, Vokaler og konsonanter, Bogstaver, der skifter lyd, Digitale spor, Dobbelt konsonant, Give respons, Stumme bogstaver, **Søge information**, **Historiens problem**, **Læse med forståelse**, **Skrive en sætning**, Spørgsmål og udråb, Eventyr
-- *Ordets og sætningens dele:* Rytme i digte, Faste udtryk, **Slå op i ordbogen**, Stamme og endelse, Forstavelser, Fremlægge, Knæk et ukendt sprog, Låneord, Ordfamilier, Sidste led bestemmer, Bydeform, En eller et, Fagord fra græsk og latin, Forholdsord, Nutid og datid, **Beskrive en ting**, Direkte tale, Genstandsled, Navneords bøjning, Nutids-r, Ordklasser, Stærk som en bjørn, Tillægsords bøjning, Udsagnsord, der skifter vokal, Nye ord med endelser
+- *Lyd, ord og fortælling:* **Lytte efter**, **Sige hvorfor**, **Fortælle**, **Genfortælle**, **Samtale**, **Hvad føler personen?**, **Regne ud, hvad der ikke bliver sagt**, **Virkelig eller opdigtet**, **Hvad vil personen?**
+- *Læse og stave:* Hemmelig kode, **Påstand og belæg**, Vokaler og konsonanter, Bogstaver, der skifter lyd, Digitale spor, Dobbelt konsonant, Give respons, Stumme bogstaver, **Søge information**, **Historiens problem**, **Læse med forståelse**, **Skrive en sætning**, Spørgsmål og udråb, Eventyr
+- *Ordets og sætningens dele:* Rytme i digte, Faste udtryk, Stamme og endelse, Forstavelser, Fremlægge, Knæk et ukendt sprog, Låneord, Ordfamilier, Sidste led bestemmer, Bydeform, En eller et, Fagord fra græsk og latin, Forholdsord, Nutid og datid, **Beskrive en ting**, Direkte tale, Genstandsled, Navneords bøjning, Nutids-r, Ordklasser, Stærk som en bjørn, Tillægsords bøjning, Udsagnsord, der skifter vokal, Nye ord med endelser
 - *Tekst:* **Afsender og modtager**, **Afsnit**, **Finde oplysninger i en tekst**, **Historiens form**, **Hvem fortæller?**, **Læse mellem linjerne**, Norsk og svensk, Ord ud fra sammenhængen, Kort fortalt, Metafor, **Ord, der binder teksten sammen**, **Skrive en historie**, Skrive en vejledning, **Skrive til en bestemt læser**, Teksttyper, Tid og sted, **Skrive en fagtekst**, **Rette sin egen tekst**
 - *Tolkning og argument:* Argumentets dele, Modargument, Aktiv og passiv, Hvad handler det egentlig om?, **Kan man stole på det?**, Ords farve, Sige ét og mene noget andet, **Synsvinkel**, En tolkning med belæg, Ironi, Overtalelse, Stemning, Symbol, Læse et digt, Skrive overbevisende, To tolkninger af samme tekst
 - *Sprog om sprog:* Fejlslutninger, Andre måder at skrive på, Ords historie, Sprogfamilier, Sætningens træ, Tekst fra en maskine, Sprog til maskiner, Teksten i sin tid, Tekster, der taler sammen, En fortæller, man ikke kan stole på, Sprog ændrer sig
