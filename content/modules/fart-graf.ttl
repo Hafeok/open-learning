@@ -1,0 +1,170 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: farter og afstande er regnet fra de samme punkter, som graferne er tegnet af.
+
+f:modul-fart-graf a f:Module ;
+  f:teaches f:fart-graf ;
+  f:question "Hvordan kan en graf afsløre, at nogen holdt pause?"@da ;
+  f:steps (
+    [ f:figure "journey-trip" ;
+      f:text "Nogen går ned ad en vej. Hvert sekund skriver du, hvor langt de er nået. Det bliver til en graf. Tiden går hen ad, og afstanden går op. Hele turen er nu {a:én streg}."@da ]
+    [ f:figure "journey-trip-pause" ;
+      f:text "Hvor holdt de pause? Se på {b:det flade stykke}. Fra 3 til 5 sekunder går tiden, men afstanden er 15 meter hele vejen. Så de stod stille. En pause er altså ikke et hul i grafen, for tiden holder aldrig pause."@da ]
+    [ f:figure "journey-steep" ;
+      f:text "{a:Den stejle linje} når 40 meter på 8 sekunder. {b:Den anden} når kun 20 på 10 sekunder. Jo stejlere grafen er, jo hurtigere går det. På ét sekund kommer den stejle længere op."@da ]
+    [ f:figure "journey-triangle" ;
+      f:text "Du kan regne farten ud fra grafen. Vælg {b:to punkter}. Her går der 2 sekunder, og der bliver kørt {a:20 meter}. Farten er 20 delt med 2, altså 10 meter på et sekund. Det hedder også 10 meter i sekundet."@da ;
+      f:sources (
+        [ f:claim "Hældningen på en graf over sted og tid er farten."@da ; f:title "Position vs. Time Graphs (OpenStax Physics)" ; f:url <https://openstax.org/books/physics/pages/2-3-position-vs-time-graphs> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "journey-map" ;
+      f:text "Grafen er ikke et kort. Vejen kan slå sving, og {a:grafen} kan stadig være helt ret. Grafen ved ikke, om du drejede til højre. Den ved kun, hvor langt du var nået, og hvornår."@da ]
+    [ f:figure "journey-home" ;
+      f:text "Nogen går på en lige vej, og tallet er afstanden til døren. {a:Først} går nogen væk, og så står de stille. {b:Så} går grafen ned. Det er ikke ned ad en bakke. De er på vej hjem, og ved 0 meter er de tilbage."@da ]
+    [ f:figure "journey-total" ;
+      f:text "Spørg altid, hvad der bliver målt. {a:Afstanden fra døren} kan blive mindre igen. Men {b:det, du har gået i alt}, bliver aldrig mindre. Efter turen er du 0 meter fra døren, og du har gået 40. Går du i en ring om et hus, kan afstanden til huset være den samme, selv om du går."@da ]
+    [ f:figure "journey-impossible" ;
+      f:text "Nogle grafer kan ikke være en rejse. {a:En lodret streg} ville betyde, at du er alle steder på samme tid. {b:En streg, der bøjer tilbage}, ville betyde, at tiden gik baglæns. Til hvert tidspunkt hører der kun ét sted."@da ]
+    [ f:figure "journey-overtake" ;
+      f:text "To, der løber samme vej, kan stå i det samme koordinatsystem. {a:A} fik 10 meters forspring. {b:B} løber hurtigere. Hvor de krydser, er de samme sted på samme tid. Dér bliver A overhalet, efter 5 sekunder og 20 meter."@da ]
+    [ f:figure "journey-meet" ;
+      f:text "{a:A} går væk fra døren, og {b:B} går hjem ad den samme vej. Krydset er dér, hvor de møder hinanden. Kan de undgå det? Nej. Først er A tættest på døren, og til sidst er B, så et sted imellem er de lige langt."@da ]
+    [ f:figure "journey-curve" ;
+      f:text "Hvad betyder det, når {a:grafen} krummer? Så ændrer farten sig. Her bliver den stejlere og stejlere, så det går hurtigere og hurtigere. En ret linje er den samme fart hele tiden."@da ]
+    [ f:figure "journey-zoom" ;
+      f:text "Men hvad er farten lige nu på en krum graf? Zoom ind på {b:et lille stykke}. Så ser {a:kurven} næsten ret ud, og du kan finde farten. Jo mindre stykke, jo bedre passer det. Det hedder differentialregning, når man regner med det."@da ;
+      f:sources (
+        [ f:claim "Hastigheden i et øjeblik er hældningen på grafen lige i det punkt."@da ; f:title "Position vs. Time Graphs (OpenStax Physics)" ; f:url <https://openstax.org/books/physics/pages/2-3-position-vs-time-graphs> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "journey-trip" ;
+      f:text "Den her graf har skarpe hjørner. De findes ikke i virkeligheden. Ingen kan gå fra stille til fuld fart på ingen tid. Zoomer du nok ind, er hjørnet en lille bue. En ret streg er en god nok tegning af det, der skete."@da ]
+    [ f:figure "journey-speed" ;
+      f:text "Du kan også tegne farten selv. Nu er det {b:farten}, der går op. Først er den 5 meter på et sekund. Så er der pause, og den er 0. Så er den 5 igen."@da ]
+    [ f:figure "journey-two-flat" ;
+      f:text "{a:Til venstre} er grafen over stedet flad, så her står nogen stille. {b:Til højre} er grafen over farten flad. Her kører nogen med 4 meter på et sekund hele tiden. Den samme streg betyder to forskellige ting. Læs, hvad der står på aksen."@da ]
+    [ f:figure "journey-area" ;
+      f:text "I en graf over farten gemmer der sig også en afstand. Farten er 4 i 5 sekunder, og det giver 20 meter. Tæl {a:ternene} under linjen. Der er også 20. Hvert tern er 1 sekund med 1 meter på et sekund, altså 1 meter."@da ;
+      f:sources (
+        [ f:claim "Arealet under en graf over fart og tid er den afstand, man har bevæget sig."@da ; f:title "Velocity vs. Time Graphs (OpenStax Physics)" ; f:url <https://openstax.org/books/physics/pages/2-4-velocity-vs-time-graphs> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "journey-slices" ;
+      f:text "Hvad nu, hvis farten ændrer sig hele tiden? Skær tiden i meget små stykker. I hvert stykke når {b:farten} næsten ikke at ændre sig. Så er det næsten {a:et smalt rektangel}, og det er meter. Læg dem alle sammen, og du har hele feltet."@da ]
+    [ f:figure "journey-area-slope" ;
+      f:text "Her kan du tælle hele feltet. Farten går fra 0 til 6 på 4 sekunder. {a:Trekanten} er halvdelen af et felt på 4 gange 6 tern. Det er 12 tern, så det er 12 meter. Det er det samme, som hvis farten var 3 hele tiden."@da ]
+    [ f:figure "journey-area-slope" ;
+      f:text "Det fandt nogle lærde i Oxford ud af i 1300-tallet. Vokser farten jævnt, kommer du lige så langt som med den midterste fart. Nicole Oresme tegnede det og viste, at det måtte passe. Men det gælder kun, når den vokser jævnt."@da ;
+      f:sources (
+        [ f:claim "Oresme brugte en figur til at vise reglen fra Merton College i Oxford: jævnt voksende fart giver samme afstand som middelfarten."@da ; f:title "Nicole Oresme (MacTutor)" ; f:url <https://mathshistory.st-andrews.ac.uk/Biographies/Oresme/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "journey-negative" ;
+      f:text "Fart kan ikke være under nul. Men hastighed kan, for den har også en retning. {a:Fremad} er 4, og {b:tilbage} skriver man som minus 4. Farten er 4 begge gange. Her ender du, hvor du begyndte."@da ]
+    [ f:figure "journey-trains" ;
+      f:text "Folk, der laver køreplaner til tog, bruger sådan en graf. Stationerne står op ad siden. {a:Nogle tog} kører den ene vej, og {b:andre} kører den anden. Hvor stregerne krydser, mødes togene. Her er kun ét spor, så det skal ske på en station, hvor der er to."@da ;
+      f:sources (
+        [ f:claim "Køreplaner kan tegnes som grafer over tid og sted, hvor hver linje er et tog."@da ; f:title "Time–distance diagram (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Time%E2%80%93distance_diagram> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:fart-graf-pausens-laengde
+    f:fart-graf-hurtigst-hjem
+    f:fart-graf-gaaet-i-alt
+    f:fart-graf-fortsaet-turen
+    f:fart-graf-vaek-stille-hjem
+    f:fart-graf-afstand-fra-fart
+    f:fart-graf-hvornaar-overhalet
+    f:fart-graf-langsomst-foerst
+    f:fart-graf-fart-til-sted
+    f:fart-graf-voksende-fart
+    f:fart-graf-frem-og-tilbage
+    f:fart-graf-gennemsnit-for-tog
+  ) .
+
+f:fart-graf-pausens-laengde a f:NumberTask ; f:exercises f:fart-graf ;
+  f:figure "journey-task-trip" ;
+  f:prompt "Nogen går en tur ad en lige vej. Hvor mange minutter varede pausen?"@da ;
+  f:answer 3 ;
+  f:hint "Find det stykke, hvor afstanden ikke ændrer sig."@da ;
+  f:because "Den er flad fra 2 til 5 minutter. Det er 3 minutter."@da .
+
+f:fart-graf-hurtigst-hjem a f:NumberTask ; f:exercises f:fart-graf ;
+  f:figure "journey-task-trip" ;
+  f:prompt "Nogen går en tur ad en lige vej. Hvor hurtigt gik det på vej hjem? Svar i meter på et minut."@da ;
+  f:answer 15 ;
+  f:hint "Hvor mange meter er der hjem, og hvor mange minutter tog det?"@da ;
+  f:because "30 meter på 2 minutter er 15 meter på et minut."@da .
+
+f:fart-graf-gaaet-i-alt a f:NumberTask ; f:exercises f:fart-graf ;
+  f:figure "journey-task-trip" ;
+  f:prompt "Nogen går en tur ad en lige vej. Hvor mange meter blev der gået i alt på hele turen?"@da ;
+  f:answer 60 ;
+  f:hint "Hjemvejen tæller også med."@da ;
+  f:because "30 meter ud og 30 meter hjem er 60 meter."@da .
+
+f:fart-graf-fortsaet-turen a f:PointTask ; f:exercises f:fart-graf ;
+  f:prompt "Nogen er 6 meter væk efter 3 sekunder. De står stille i 2 sekunder. Så går de hjem på 2 sekunder. Sæt de tre punkter, hvor noget ændrer sig."@da ;
+  f:points ( "3 6" "5 6" "7 0" ) ; f:across ( 0 8 1 ) ; f:up ( 0 8 1 ) ; f:given ( "0 0" ) ;
+  f:acrossName "sekunder"@da ; f:upName "meter"@da ;
+  f:hint "Hvor langt væk er de, når pausen slutter? Og når de er hjemme?"@da ;
+  f:because "Ved 3 og 5 sekunder er de 6 meter væk. Ved 7 sekunder er de hjemme på 0."@da .
+
+f:fart-graf-vaek-stille-hjem a f:SortTask ; f:exercises f:fart-graf ;
+  f:prompt "Nogen går på en lige vej, der begynder ved et hus. Graferne viser afstanden til huset. Hvad sker der?"@da ;
+  f:groups (
+    [ f:label "På vej væk"@da ; f:cards ( f:kort-bevaegelse-a f:kort-bevaegelse-e ) ]
+    [ f:label "Står stille"@da ; f:cards ( f:kort-bevaegelse-b f:kort-bevaegelse-d ) ]
+    [ f:label "På vej hjem"@da ; f:cards ( f:kort-bevaegelse-c f:kort-bevaegelse-f ) ]
+  ) ;
+  f:hint "Bliver afstanden større, mindre eller den samme?"@da ;
+  f:because "Går grafen op, vokser afstanden. Er den flad, står man stille. Går den ned, er man på vej hjem."@da .
+
+f:fart-graf-afstand-fra-fart a f:NumberTask ; f:exercises f:fart-graf ;
+  f:figure "journey-task-speed" ;
+  f:prompt "Grafen viser farten. Hvor mange meter kom de i alt?"@da ;
+  f:answer 27 ;
+  f:hint "Tæl ternene under linjen, eller gang fart med tid for hvert stykke."@da ;
+  f:because "3 gange 4 er 12, og 5 gange 3 er 15. Det er 27 meter i alt."@da .
+
+f:fart-graf-hvornaar-overhalet a f:NumberTask ; f:exercises f:fart-graf ;
+  f:prompt "A har 24 meters forspring og løber 5 meter på et sekund. B løber 8 meter på et sekund. Efter hvor mange sekunder når B op til A?"@da ;
+  f:answer 8 ;
+  f:hint "Hvor mange meter henter B hvert sekund?"@da ;
+  f:because "B henter 3 meter hvert sekund. 24 delt med 3 er 8."@da .
+
+f:fart-graf-langsomst-foerst a f:OrderTask ; f:exercises f:fart-graf ;
+  f:prompt "Fire linjer begynder i origo. Læg den langsomste først."@da ;
+  f:order ( "30 meter efter 10 sekunder" "20 meter efter 5 sekunder" "12 meter efter 2 sekunder" "32 meter efter 4 sekunder" ) ;
+  f:hint "Hvor langt kommer hver af dem på ét sekund?"@da ;
+  f:because "De kører 3, 4, 6 og 8 meter på et sekund."@da .
+
+f:fart-graf-fart-til-sted a f:PointTask ; f:exercises f:fart-graf ;
+  f:prompt "Farten er 2 meter på et sekund i 3 sekunder. Så er den 0 i 2 sekunder. Så er den 1 i 3 sekunder. Turen begynder ved 0 meter. Sæt punkterne for 3, 5 og 8 sekunder."@da ;
+  f:points ( "3 6" "5 6" "8 9" ) ; f:across ( 0 8 1 ) ; f:up ( 0 10 1 ) ; f:given ( "0 0" ) ;
+  f:acrossName "sekunder"@da ; f:upName "meter"@da ;
+  f:hint "Hvor langt er der gået efter de første 3 sekunder?"@da ;
+  f:because "2 gange 3 er 6. Så sker der intet i 2 sekunder. Så kommer der 3 meter mere."@da .
+
+f:fart-graf-voksende-fart a f:NumberTask ; f:exercises f:fart-graf ;
+  f:prompt "Farten vokser jævnt fra 0 til 10 meter på et sekund. Det tager 6 sekunder. Hvor mange meter kommer man?"@da ;
+  f:answer 30 ;
+  f:hint "Tegn det. Hvor stor en del af rektanglet er trekanten?"@da ;
+  f:because "Rektanglet er 6 gange 10, altså 60. Halvdelen er 30 meter."@da .
+
+f:fart-graf-frem-og-tilbage a f:NumberTask ; f:exercises f:fart-graf ;
+  f:prompt "Fremad er plus. Hastigheden er 6 meter i sekundet i 5 sekunder. Så er den minus 4 i 5 sekunder. Hvor mange meter fra begyndelsen ender man?"@da ;
+  f:answer 10 ;
+  f:hint "Hvad betyder minus her?"@da ;
+  f:because "30 meter frem og 20 meter den anden vej. 30 minus 20 er 10."@da .
+
+f:fart-graf-gennemsnit-for-tog a f:NumberTask ; f:exercises f:fart-graf ;
+  f:prompt "Et tog kører 3 timer med 80 kilometer i timen. Så kører det 1 time med 40 kilometer i timen. Hvad er gennemsnitsfarten for hele turen?"@da ;
+  f:answer 70 ;
+  f:hint "Hvor langt når det i alt? Og hvor mange timer tager det?"@da ;
+  f:because "280 kilometer på 4 timer er 70. Det er ikke 60, for toget kørte længst tid med 80."@da .
+
+f:kort-bevaegelse-a a f:Card ; f:label "A"@da ; f:figure "journey-card-away" ; f:source <https://openstax.org/books/physics/pages/2-3-position-vs-time-graphs> .
+f:kort-bevaegelse-e a f:Card ; f:label "E"@da ; f:figure "journey-card-away-curve" ; f:source <https://openstax.org/books/physics/pages/2-3-position-vs-time-graphs> .
+f:kort-bevaegelse-b a f:Card ; f:label "B"@da ; f:figure "journey-card-still-high" ; f:source <https://openstax.org/books/physics/pages/2-3-position-vs-time-graphs> .
+f:kort-bevaegelse-d a f:Card ; f:label "D"@da ; f:figure "journey-card-still-low" ; f:source <https://openstax.org/books/physics/pages/2-3-position-vs-time-graphs> .
+f:kort-bevaegelse-c a f:Card ; f:label "C"@da ; f:figure "journey-card-home" ; f:source <https://openstax.org/books/physics/pages/2-3-position-vs-time-graphs> .
+f:kort-bevaegelse-f a f:Card ; f:label "F"@da ; f:figure "journey-card-home-curve" ; f:source <https://openstax.org/books/physics/pages/2-3-position-vs-time-graphs> .
