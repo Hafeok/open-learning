@@ -6,15 +6,15 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 
 | | Emner |
 |---|---|
-| På kortet | 1205 |
-| Har et modul | 176 |
-| Mangler til 1.0 | 175 |
+| På kortet | 1206 |
+| Har et modul | 184 |
+| Mangler til 1.0 | 168 |
 | Venter til efter 1.0 | 854 |
 
 ```mermaid
 flowchart LR
   A["Bølge 1: alle krav er bygget<br/>32 emner"]
-  B["Bølge 2: står på bølge 1<br/>107 emner"]
+  B["Bølge 2: står på bølge 1<br/>100 emner"]
   C["Bølge 3: står på bølge 2<br/>36 emner"]
   P["Platform: P3"]
   V(("1.0"))
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 118 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 111 |
 | Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 83 |
-| Mindst én af dem | | 175 |
+| Mindst én af dem | | 168 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -40,10 +40,10 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 | Mål | Emner på vejen | Mangler |
 |---|---|---|
 | Opfinder | 80 | 0 |
-| Brandmand | 71 | 8 |
+| Racerkører | 68 | 7 |
+| Brandmand | 88 | 8 |
 | Astronaut | 84 | 9 |
-| Spiludvikler | 78 | 12 |
-| Racerkører | 68 | 14 |
+| Spiludvikler | 80 | 11 |
 | Dyrlæge | 69 | 18 |
 | Pilot | 78 | 18 |
 | Skiskytte | 48 | 20 |
@@ -83,7 +83,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 | Pakke | Emner | Står på |
 |---|---|---|
-| **B1 Grafer og acceleration** (7) | Koordinatsystemet, Grafer, Grafer over bevægelse, Funktioner, Ligefrem proportionalitet, Lineære funktioner, Acceleration | A3, A4 |
+| **B1 Grafer og acceleration** (0) | ~~Koordinatsystemet~~, ~~Grafer~~, ~~Grafer over bevægelse~~, ~~Funktioner~~, ~~Ligefrem proportionalitet~~, ~~Lineære funktioner~~, ~~Acceleration~~ | A3, A4 |
 | **B2 Måle, målestok og sandsynlighed** (6) | Måle vinkler, Udfald og sandsynlighed, Omregne enheder, Sammensat sandsynlighed, Målestoksforhold, Afstande på kort | A1, A2, A3, A13 |
 | **B3 Tryk, vejr og differentiale** (8) | Vejret i dag, Måle vejret, Tryk, Hvorfor det blæser, Snekke, kegle og tandstang, Differentialet, Hydraulik, Lufttryk og fronter | A1, A3, A5, A6 |
 | **B4 Kemiens sprog og batterier** (10) | Grundstoffer, Det periodiske system, Ioner, Kemiens alfabet, Salte, Reaktionsskemaer, Forbrænding, Rust og redox, Batteri, Elektrolyse | A4, A6, A7 |
@@ -116,7 +116,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Engelsk | 47 | 0 | 11 | 36 |
 | Filosofi | 36 | 0 | 5 | 31 |
 | Fransk | 30 | 0 | 3 | 27 |
-| Fysik | 129 | 40 | 8 | 81 |
+| Fysik | 129 | 42 | 6 | 81 |
 | Geografi | 72 | 0 | 11 | 61 |
 | Historie | 73 | 0 | 4 | 69 |
 | Hjernen og sindet | 27 | 0 | 8 | 19 |
@@ -124,7 +124,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Idræt | 35 | 1 | 12 | 22 |
 | Kemi | 58 | 15 | 10 | 33 |
 | Madkundskab | 29 | 1 | 3 | 25 |
-| Matematik | 183 | 71 | 18 | 94 |
+| Matematik | 184 | 77 | 13 | 94 |
 | Musik | 35 | 0 | 5 | 30 |
 | Religion | 33 | 0 | 5 | 28 |
 | Samfund | 52 | 0 | 6 | 46 |
@@ -188,8 +188,8 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 - *Opdage:* **Flyde eller synke**, **Lyd er noget, der ryster**
 - *Måle og forudsige:* Gæt med en grund, Høje og dybe toner, Hjul og aksel, Skråplan, Hvorfor falder snurretoppen ikke?, Lys og spejle, Månens former, Trisse og talje, Gynger og penduler
 - *Sammenhænge:* Farver i lyset, Modeller af virkeligheden, Et fair forsøg, Knaster og krumtap, Magnetfelter, Energikæder, Formørkelser, Hvorfor vi har årstider, Varme får ting til at fylde mere, Energikilder, Massefylde, **Snekke, kegle og tandstang**, Broer, der holder, Kæde, rem og cykelgear, Urværket
-- *Love:* Bølger, Arbejde, Fra Jorden i midten til Solen i midten, Konkludere ud fra data, **Tryk**, Dampmaskinen, Elektromagnet, Energi forsvinder ikke, Hvor præcist måler vi?, Linser og brydning, Lydens fart, Resonans, Tidevand, **Differentialet**, Enheder bygget af enheder, **Grafer over bevægelse**, Hvorfor skibe flyder, **Hydraulik**, Maskinernes gyldne regel, Sol, vind og vand, Effekt
-- *Det usynlige:* Bølger, der lægger sammen, Usynligt lys, Jordens magnetfelt og nordlys, Galakser og lysår, Isotoper, Kaos, Motoren i en bil, Elmotor, Hvorfor går tiden kun én vej?, Induktion, Radioaktivitet, Beliggenheds- og bevægelsesenergi, Fra energikilde til stikkontakt, Hvor meget varme skal der til?, Vekselstrøm, Ohms lov, **Acceleration**, Bølgeligningen, Elektroniske komponenter, Nyttevirkning, Watt og kilowatt-timer, Newtons love
+- *Love:* Bølger, Arbejde, Fra Jorden i midten til Solen i midten, Konkludere ud fra data, **Tryk**, Dampmaskinen, Elektromagnet, Energi forsvinder ikke, Hvor præcist måler vi?, Linser og brydning, Lydens fart, Resonans, Tidevand, **Differentialet**, Enheder bygget af enheder, Hvorfor skibe flyder, **Hydraulik**, Maskinernes gyldne regel, Sol, vind og vand, Effekt
+- *Det usynlige:* Bølger, der lægger sammen, Usynligt lys, Jordens magnetfelt og nordlys, Galakser og lysår, Isotoper, Kaos, Motoren i en bil, Elmotor, Hvorfor går tiden kun én vej?, Induktion, Radioaktivitet, Beliggenheds- og bevægelsesenergi, Fra energikilde til stikkontakt, Hvor meget varme skal der til?, Vekselstrøm, Ohms lov, Bølgeligningen, Elektroniske komponenter, Nyttevirkning, Watt og kilowatt-timer, Newtons love
 - *Store systemer:* Bølge og partikel på én gang, Liv andre steder?, Superledere, Mindre end atomet, Raketter og sammenstød, Big Bang, Kernesammensmeltning, Satellitter og rumfart, Sorte huller, Stjerners liv, Tiden går ikke lige hurtigt, Tyngdekraft som krumt rum, Halveringstid, Kernespaltning, Stråling, der skader og helbreder, Kernekraft, Transformator, Trådløs kommunikation, Gemme energi, Danmarks energiforsyning
 
 ### Geografi
@@ -252,9 +252,9 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 ### Matematik
 
 - *Regnearter:* Broerne i Königsberg, Cirklen, Omkreds, Fire farver er nok, Foldning, Gemte klodser, **Plus og minus med store tal**, Tal på andre måder, Afrunding og overslag, Egen undersøgelse, **Gange og dele store tal**, Gennemsnit, Kaninernes tal, Magiske kvadrater, Median, typetal og variationsbredde, **Måle vinkler**, Og, eller, ikke, Trekanttal og kvadrattal, Flytninger, Polygoner, Mønstre, der dækker gulvet, Polyedre og cylindre
-- *Talområder og forhold:* Den korteste vej, **Brøker**, **Koordinatsystemet**, Linjer i cirkler, Papiret med kun én side, Pascals trekant, Spil med to vindere, **Decimaltal**, Der må være to ens, **Forlænge og forkorte**, Kvadratrod, Kvartiler og boksplot, Primtal og faktorer, **Udfald og sandsynlighed**, Vinkler ved linjer, Areal af trekanter og firkanter, **Gange og dele med brøker**, Kongruens, Linjer i trekanter, Plus og minus med brøker, **Procent**, **Regne med decimaltal**, Tricks med delelighed, Vinkelsum, Brøk, decimaltal og procent, De fem perfekte legemer, Hjørner, kanter og flader, Hyppighed og frekvens, **Omregne enheder**, Penge og budget, Pi og cirklens omkreds, Procentvis ændring, Præcise konstruktioner, Tegne rum på papir, Cirkeldiagram, Grupperede data, **Målestoksforhold**, Rente, Sammensatte enheder, Simulere chance, Stikprøver, Sumkurver, Teori mod forsøg
-- *Algebra og formler:* **Grafer**, Gange ind i parenteser, Potensregler, Uligheder, Læg 1 til 100 sammen, Meget store og små tal, Sætte uden for parentes, Cirklens areal, Overfladeareal, Rumfang af prismer og cylindre, Rumfang af kegler, pyramider og kugler
-- *Sammenhænge:* Det gyldne snit, Fraktaler, **Funktioner**, Ligedannethed, Pythagoras, Afstand mellem punkter, Irrationelle og reelle tal, **Ligefrem proportionalitet**, **Lineære funktioner**, Omvendt proportionalitet, Længde-, areal- og rumfangsforhold, Sammenhæng mellem datasæt, To ligninger med to ubekendte, Kritisk blik på statistik
+- *Talområder og forhold:* Den korteste vej, **Brøker**, Linjer i cirkler, Papiret med kun én side, Pascals trekant, Spil med to vindere, **Decimaltal**, Der må være to ens, **Forlænge og forkorte**, Kvadratrod, Kvartiler og boksplot, Primtal og faktorer, **Udfald og sandsynlighed**, Vinkler ved linjer, Areal af trekanter og firkanter, **Gange og dele med brøker**, Kongruens, Linjer i trekanter, Plus og minus med brøker, **Procent**, **Regne med decimaltal**, Tricks med delelighed, Vinkelsum, Brøk, decimaltal og procent, De fem perfekte legemer, Hjørner, kanter og flader, Hyppighed og frekvens, **Omregne enheder**, Penge og budget, Pi og cirklens omkreds, Procentvis ændring, Præcise konstruktioner, Tegne rum på papir, Cirkeldiagram, Grupperede data, **Målestoksforhold**, Rente, Sammensatte enheder, Simulere chance, Stikprøver, Sumkurver, Teori mod forsøg
+- *Algebra og formler:* Gange ind i parenteser, Potensregler, Uligheder, Læg 1 til 100 sammen, Meget store og små tal, Sætte uden for parentes, Cirklens areal, Overfladeareal, Rumfang af prismer og cylindre, Rumfang af kegler, pyramider og kugler
+- *Sammenhænge:* Det gyldne snit, Fraktaler, Ligedannethed, Pythagoras, Afstand mellem punkter, Irrationelle og reelle tal, Omvendt proportionalitet, Længde-, areal- og rumfangsforhold, Sammenhæng mellem datasæt, To ligninger med to ubekendte, Kritisk blik på statistik
 - *Modeller:* Den fjerde dimension, **Sammensat sandsynlighed**, Kan spillet betale sig?, Trigonometri, Eksponentiel vækst, Parabler, Sandsynlighedsmodeller, Andengradsligninger, Hvor stejl er kurven lige her?, Renters rente, lån og opsparing
 - *Beviser og uendelighed:* Hilberts hotel, En halv plus en kvart plus, Et bevis, Bevis ved modstrid, Dominobeviset, Symmetriens regning, Ét modeksempel er nok, Der er altid et primtal mere, Større end uendelig, Bevis for Pythagoras, Tallet, der ikke er en brøk, Et tal, der ganget med sig selv giver minus 1
 
