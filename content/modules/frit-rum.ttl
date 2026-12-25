@@ -1,0 +1,138 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit:
+# - Et script finder det nærmeste felt til hver spiller og tæller felterne med mindst fire skridt til begge forsvarere.
+# - Skyggekortene er regnet ud: forsvareren dækker, når der er under 15 punkter ind til linjen mellem bold og spiller.
+# - Tid og vej er regnet som i Aflevere i fart. Fire punkter har seks linjer, når hver linje tælles én gang.
+# - Et trin uden kilde siger noget, man selv kan se, prøve eller tænke sig til.
+
+f:modul-frit-rum a f:Module ;
+  f:teaches f:frit-rum ;
+  f:question "Hvorfor er det dumt, at alle løber hen til bolden?"@da ;
+  f:steps (
+    [ f:figure "space-swarm-spread" ;
+      f:text "Når man er ny i fodbold, løber man let hen til bolden. Gør alle det, ligner det en bisværm. Alle vil gerne hjælpe. Men bolden kommer næsten aldrig ud af klumpen. Hvad er der galt, når alle er der, hvor det sker?"@da ]
+    [ f:figure "space-my-patch" ;
+      f:text "Se på {a:pletten}. Det er alle de steder, hvor den midterste spiller når først frem. Midt i klumpen er den lille, for naboerne tager resten. De yderste får store pletter, men det meste af dem er langt væk. Spreder I jer, er der ingen steder på banen, hvor der er langt til en af jer."@da ]
+    [ f:figure "space-fire-station" ;
+      f:text "Sådan deler man også en by mellem brandstationer. Hvert hus hører til {a:den nærmeste} station. Grænsen går dér, hvor der er lige langt til to stationer. Står to stationer side om side, hjælper den ene næsten ikke. Den skulle have stået et andet sted."@da ]
+    [ f:figure "space-share" ;
+      f:text "Med 48 felter og 8 spillere er der {a:6 felter til hver}. Går to spillere ud, får de andre mere. Gør man banen mindre, får alle mindre og må tænke hurtigere. Derfor træner man tit på små baner."@da ]
+    [ f:figure "space-value" ;
+      f:text "Alt frit rum er ikke lige godt. Spiller {a:1} er helt fri, men langt væk. Spiller {a:2} er fri i et hjørne, og derfra er målet kun en smal sprække. Spiller {a:3} er fri foran målet. Du leder efter et sted, der er både frit og farligt."@da ]
+    [ f:figure "space-shadow" ;
+      f:text "Bolden skal også kunne nå dig langs jorden. Tænk på bolden som en lampe. Bag forsvareren er der en skygge. Står du i skyggen, kan du ikke få bolden. Et par skridt til siden, og {a:du} er ude i lyset."@da ]
+    [ f:figure "space-shadow-near" ;
+      f:text "Hvor stor er skyggen? Hold en hånd tæt på en lampe, og skyggen på væggen bliver kæmpestor. Hold den tæt på væggen, og skyggen er lille. En forsvarer helt tæt på bolden dækker derfor meget. Så skal du løbe langt for at komme ud."@da ]
+    [ f:figure "space-line" ;
+      f:text "Står to af dine medspillere på række bag en forsvarer, dækker {b:forsvareren} for dem begge. Du har to venner og ingen veje. Det er spild. {a:Den ene} må flytte sig til siden, så du får en vej mere."@da ]
+    [ f:figure "space-triangle" ;
+      f:text "Derfor elsker trænere trekanter. Den, der har bolden, har altid to veje i hver sin retning. {b:Forsvareren} kan kun stå på den ene. Så er {a:den anden} fri. Når bolden flytter sig, må de to andre flytte sig med, så der igen er en trekant."@da ]
+    [ f:figure "space-width" ;
+      f:text "Gå helt ud til siderne, også når bolden er på den anden side. Så skal {b:forsvarerne} vælge. Bliver de i midten, er du fri. Følger de med dig, bliver der huller mellem dem. Dem kan {a:en anden} løbe igennem."@da ]
+    [ f:figure "space-depth" ;
+      f:text "Bredde er ikke nok. Der skal også være {a:dybde}, altså nogen foran og nogen bagved. Bagved er der ofte fri vej, for modspillerne vil helst stå mellem bolden og deres eget mål. En aflevering tilbage er ikke et nederlag. Den giver tid og en ny vinkel."@da ]
+    [ f:figure "space-compact" ;
+      f:text "Forsvaret gør det modsatte. De vil have så lidt plads som muligt. Derfor står {b:de} tæt sammen foran målet. Angriberne trækker banen stor, og forsvarerne trykker den sammen. Hele kampen er et tovtrækkeri om plads."@da ;
+      f:sources (
+        [ f:claim "Et angribende hold strækker sig for at skabe plads, og et forsvarende hold trykker sig sammen for at lukke den."@da ; f:title "The influence of scoring targets and outer-floaters on creation of space during small-sided soccer games" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC5260558/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "space-decoy" ;
+      f:text "Du kan lave plads uden at røre bolden. {a:Du løber} til siden, og {b:din forsvarer} følger med. Der, hvor I stod, er der nu et hul til en anden. Du får måske ingen klap, men uden dit løb blev der ikke noget mål."@da ]
+    [ f:figure "space-timing" ;
+      f:text "Løber du for tidligt, når forsvareren at følge med. Så gå først roligt den forkerte vej, {a:1}, så {b:forsvareren} går med. Løb så hurtigt den anden vej, {a:2}. Forsvareren skal først stoppe og vende. Det stop er dit forspring."@da ]
+    [ f:figure "space-scan" ;
+      f:text "Du kan ikke finde plads, du ikke har set. Øjnene ser {a:fremad} og lidt til siderne, men aldrig {b:bagved}. Så drej hovedet, mens bolden er hos en anden. Gode spillere gør det igen og igen. Billedet bliver nemlig gammelt på få sekunder, fordi alle løber."@da ;
+      f:sources (
+        [ f:claim "Spillere, der så sig mere omkring, afleverede lidt oftere rigtigt."@da ; f:title "Scanning, Contextual Factors, and Association With Performance in English Premier League Footballers" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC7573254/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "space-offside" ;
+      f:text "Kunne man så ikke bare vente helt oppe ved målet? Nej, for i fodbold er der en regel om offside. Den gælder på modstandernes halvdel. Står {a:du} foran både bolden og den næstsidste modspiller, når den sendes, må du ikke spille med."@da ;
+      f:sources (
+        [ f:claim "En spiller er offside på modstanderens halvdel, hvis spilleren er nærmere mållinjen end både bolden og den næstsidste modspiller."@da ; f:title "Offside (association football), Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Offside_(association_football)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "space-offside" ;
+      f:text "Hvorfor har man den regel? Tænk dig spillet uden reglen. Så ville en angriber blive stående ved målet, og en forsvarer måtte blive der også. Banen blev revet midt over, og folk sparkede bare langt. Med reglen skal {a:man} løbe i det rigtige øjeblik."@da ]
+    [ f:figure "space-offside" ;
+      f:text "Men hvorfor den næstsidste og ikke den sidste? Den sidste er næsten altid målmanden. Så i virkeligheden måler man fra den bageste {a:markspiller}. Løber hele forsvaret frem på én gang, flytter linjen med. Så kan en angriber pludselig stå offside uden at have rørt sig."@da ;
+      f:sources (
+        [ f:claim "En spiller er offside, hvis spilleren er nærmere mållinjen end både bolden og den næstsidste modspiller."@da ; f:title "Offside (association football), Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Offside_(association_football)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "space-my-patch" ;
+      f:text "Løb ikke for langt væk. Er bolden 3 sekunder undervejs, kan en modspiller løbe langt på den tid. Dit rum skrumper, mens bolden flyver. {a:Pletten} skal altså være fri, også når bolden lander."@da ]
+    [ f:figure "space-swarm-spread" ;
+      f:text "Så hvorfor er det dumt, at alle løber hen til bolden? Fordi I så er langt væk fra resten af banen. Modspillerne skal kun passe på ét sted. Spreder I jer, skal de passe på det hele. Én går til bolden, og de andre løber derhen, hvor den kan komme."@da ]
+  ) ;
+  f:tasks (
+    f:frit-rum-naermest
+    f:frit-rum-linjer
+    f:frit-rum-skyggen
+    f:frit-rum-frie-felter
+    f:frit-rum-plads-til-hver
+    f:frit-rum-bedste-sted
+    f:frit-rum-naar-frem
+    f:frit-rum-loebet
+  ) .
+
+f:frit-rum-naermest a f:NumberTask ; f:exercises f:frit-rum ;
+  f:figure "space-task-line" ;
+  f:prompt "Spiller A står ved 3, og spiller B står ved 10. Hvor mange af de 14 numre er tættest på A?"@da ;
+  f:answer 6 ;
+  f:hint "Find grænsen midt imellem dem. Tæl også numrene på den anden side af A."@da ;
+  f:because "Grænsen ligger mellem 6 og 7. Numrene 1 til 6 er tættest på A."@da .
+
+f:frit-rum-linjer a f:NumberTask ; f:exercises f:frit-rum ;
+  f:figure "space-task-lines" ;
+  f:prompt "Fire spillere skal alle kunne aflevere til hinanden. Den ene linje er tegnet. Hvor mange linjer er der i alt?"@da ;
+  f:answer 6 ;
+  f:hint "Tæl linjerne fra A først. Tæl så dem fra B, som du ikke allerede har."@da ;
+  f:because "A har 3 linjer. B har 2 nye, og C har 1 ny. 3 og 2 og 1 er 6."@da .
+
+f:frit-rum-skyggen a f:SortTask ; f:exercises f:frit-rum ;
+  f:prompt "Firkanten er en forsvarer. Kan bolden komme lige over til den runde spiller?"@da ;
+  f:groups (
+    [ f:label "Vejen er fri"@da ; f:cards ( f:frit-rum-f3 f:frit-rum-f4 f:frit-rum-f5 ) ]
+    [ f:label "Spærret"@da ; f:cards ( f:frit-rum-f1 f:frit-rum-f2 ) ]
+  ) ;
+  f:hint "Læg en finger fra bolden til den runde. Rammer du firkanten?"@da ;
+  f:because "Forsvareren dækker kun, når firkanten står på linjen fra bolden til den runde. Et par skridt til siden gør vejen fri igen."@da .
+
+f:frit-rum-frie-felter a f:NumberTask ; f:exercises f:frit-rum ;
+  f:figure "space-task-grid" ;
+  f:prompt "En spiller er fri, når der er mindst 4 skridt til begge forsvarere. Hvor mange felter er frie?"@da ;
+  f:answer 8 ;
+  f:hint "Tæl skridt fra hver forsvarer. Et felt skal være langt nok fra dem begge."@da ;
+  f:because "De frie felter ligger ude i to hjørner og ved kanten midt imellem forsvarerne. Der er 8 felter."@da .
+
+f:frit-rum-plads-til-hver a f:NumberTask ; f:exercises f:frit-rum ;
+  f:figure "space-share" ;
+  f:prompt "Banen har 48 felter og 8 spillere. To spillere går ud. Hvor mange felter ekstra får hver af de andre?"@da ;
+  f:answer 2 ;
+  f:hint "Find pladsen til hver før og efter."@da ;
+  f:because "48 delt med 8 er 6. 48 delt med 6 er 8. Det er 2 mere til hver."@da .
+
+f:frit-rum-bedste-sted a f:NumberTask ; f:exercises f:frit-rum ;
+  f:figure "space-task-spots" ;
+  f:prompt "Du vil stå, hvor der er længst til den nærmeste forsvarer. Hvilket nummer vælger du?"@da ;
+  f:answer 5 ;
+  f:hint "Find den nærmeste firkant for hvert nummer. Den nærmeste er den, der betyder noget."@da ;
+  f:because "Nummer 5 har længst til sin nærmeste forsvarer. Alle de andre har en firkant tættere på."@da .
+
+f:frit-rum-naar-frem a f:NumberTask ; f:exercises f:frit-rum ;
+  f:prompt "Bolden skal 20 meter og flyver 10 meter i sekundet. En forsvarer står 15 meter fra dig og løber 6 meter i sekundet. Hvor mange meter mangler forsvareren, når bolden når dig?"@da ;
+  f:answer 3 ;
+  f:hint "Hvor mange sekunder har forsvareren?"@da ;
+  f:because "20 delt med 10 er 2 sekunder. Forsvareren når 2 gange 6, altså 12 meter. 15 minus 12 er 3."@da .
+
+f:frit-rum-loebet a f:OrderTask ; f:exercises f:frit-rum ;
+  f:prompt "Du vil være fri foran målet. Hvad gør du først, og hvad så?"@da ;
+  f:order ( "ser dig over skulderen"@da "går roligt den forkerte vej"@da "skifter retning og løber stærkt"@da "får bolden i dit nye rum"@da ) ;
+  f:hint "Hvornår skal forsvareren tage fejl?"@da ;
+  f:because "Først skal du vide, hvor pladsen er. Så lokker du forsvareren væk fra den. Farten kommer til sidst, når forsvareren er på vej den forkerte vej."@da .
+
+f:frit-rum-f3 a f:Card ; f:label "billede B"@da ; f:figure "space-card-shadow-3" ; f:source <https://en.wikipedia.org/wiki/Offside_(association_football)> .
+f:frit-rum-f4 a f:Card ; f:label "billede D"@da ; f:figure "space-card-shadow-4" ; f:source <https://en.wikipedia.org/wiki/Offside_(association_football)> .
+f:frit-rum-f5 a f:Card ; f:label "billede E"@da ; f:figure "space-card-shadow-5" ; f:source <https://en.wikipedia.org/wiki/Offside_(association_football)> .
+f:frit-rum-f1 a f:Card ; f:label "billede A"@da ; f:figure "space-card-shadow-1" ; f:source <https://en.wikipedia.org/wiki/Offside_(association_football)> .
+f:frit-rum-f2 a f:Card ; f:label "billede C"@da ; f:figure "space-card-shadow-2" ; f:source <https://en.wikipedia.org/wiki/Offside_(association_football)> .
