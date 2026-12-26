@@ -7,15 +7,15 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 | | Emner |
 |---|---|
 | På kortet | 1215 |
-| Har et modul | 345 |
-| Mangler til 1.0 | 15 |
+| Har et modul | 360 |
+| Mangler til 1.0 | 0 |
 | Venter til efter 1.0 | 855 |
 
 ```mermaid
 flowchart LR
   A["Bølge 1: alle krav er bygget<br/>0 emner"]
   B["Bølge 2: står på bølge 1<br/>0 emner"]
-  C["Bølge 3: står på bølge 2<br/>15 emner"]
+  C["Bølge 3: står på bølge 2<br/>0 emner"]
   P["Platform: P3"]
   V(("1.0"))
   A --> B --> C --> V
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 13 |
-| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 3 |
-| Mindst én af dem | | 15 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 0 |
+| Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 0 |
+| Mindst én af dem | | 0 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -40,15 +40,15 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 | Mål | Emner på vejen | Mangler |
 |---|---|---|
 | Astronaut | 105 | 0 |
+| Brandmand | 91 | 0 |
+| Dyrlæge | 89 | 0 |
+| Forfatter | 74 | 0 |
 | Jægersoldat | 81 | 0 |
 | Opfinder | 118 | 0 |
 | Pilot | 80 | 0 |
 | Racerkører | 73 | 0 |
 | Skiskytte | 57 | 0 |
-| Spiludvikler | 112 | 0 |
-| Brandmand | 91 | 1 |
-| Dyrlæge | 89 | 1 |
-| Forfatter | 73 | 12 |
+| Spiludvikler | 114 | 0 |
 
 ## Platformen først
 
@@ -100,7 +100,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Pakke | Emner | Står på |
 |---|---|---|
 | **C1 Arv og evolution** (0) | ~~Krydsningsskemaer~~, ~~Evolution med gener~~, ~~Resistente bakterier~~ | A9, B2, B5 |
-| **C2 Skrive og undersøge kilder** (15) | Fortælle °, Samtale, Bestemme sammen °, Søge information, Skrive en sætning, Afsender og modtager, Afsnit, Beskrive en ting, Finde oplysninger i en tekst, Kan man stole på det?, Ord, der binder teksten sammen, Skrive en historie, Skrive til en bestemt læser, Skrive en fagtekst, Rette sin egen tekst | A11, A12, B8 |
+| **C2 Skrive og undersøge kilder** (0) | ~~Fortælle~~, ~~Samtale~~, ~~Bestemme sammen~~, ~~Søge information~~, ~~Skrive en sætning~~, ~~Afsender og modtager~~, ~~Afsnit~~, ~~Beskrive en ting~~, ~~Finde oplysninger i en tekst~~, ~~Kan man stole på det?~~, ~~Ord, der binder teksten sammen~~, ~~Skrive en historie~~, ~~Skrive til en bestemt læser~~, ~~Skrive en fagtekst~~, ~~Rette sin egen tekst~~ | A11, A12, B8 |
 | **C3 Engelsk** (0) | ~~Engelsk omkring mig~~, ~~Hello!~~, ~~Sange og rim~~, ~~Tal, farver og dyr~~, ~~Please and thank you~~, ~~This is me~~, ~~Hvem gør hvad~~, ~~Where is it?~~, ~~He runs~~, ~~Do you like it?~~, ~~Holde samtalen i gang~~ | P3, A11, A12, B8 |
 | **C4 Fransk, tysk og sang** (0) | ~~Synge sammen~~, ~~Bonjour!~~, ~~Fransk, du allerede kan~~, ~~Hallo!~~, ~~Ord, der ligner~~, ~~Lyde i næsen~~, ~~Tyske lyde~~ | P3, A11, B8 |
 
@@ -112,7 +112,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 |---|---|---|---|---|
 | Billedkunst | 32 | 6 | 0 | 26 |
 | Biologi | 92 | 34 | 0 | 58 |
-| Dansk | 120 | 42 | 14 | 64 |
+| Dansk | 120 | 56 | 0 | 64 |
 | Engelsk | 47 | 11 | 0 | 36 |
 | Filosofi | 36 | 5 | 0 | 31 |
 | Fransk | 30 | 3 | 0 | 27 |
@@ -127,7 +127,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Matematik | 187 | 94 | 0 | 93 |
 | Musik | 35 | 5 | 0 | 30 |
 | Religion | 33 | 5 | 0 | 28 |
-| Samfund | 52 | 5 | 1 | 46 |
+| Samfund | 52 | 6 | 0 | 46 |
 | Teknologi | 61 | 13 | 0 | 48 |
 | Tysk | 33 | 3 | 0 | 30 |
 
@@ -148,11 +148,10 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Dansk
 
-- *Lyd, ord og fortælling:* **Fortælle**, **Samtale**
-- *Læse og stave:* Hemmelig kode, Vokaler og konsonanter, Bogstaver, der skifter lyd, Digitale spor, Dobbelt konsonant, Give respons, Stumme bogstaver, **Søge information**, **Skrive en sætning**, Spørgsmål og udråb, Eventyr
-- *Ordets og sætningens dele:* Rytme i digte, Faste udtryk, Stamme og endelse, Forstavelser, Fremlægge, Knæk et ukendt sprog, Låneord, Ordfamilier, Sidste led bestemmer, Bydeform, En eller et, Fagord fra græsk og latin, Forholdsord, Nutid og datid, **Beskrive en ting**, Direkte tale, Genstandsled, Navneords bøjning, Nutids-r, Ordklasser, Stærk som en bjørn, Tillægsords bøjning, Udsagnsord, der skifter vokal, Nye ord med endelser
-- *Tekst:* **Afsender og modtager**, **Afsnit**, **Finde oplysninger i en tekst**, Norsk og svensk, Ord ud fra sammenhængen, Kort fortalt, Metafor, **Ord, der binder teksten sammen**, **Skrive en historie**, Skrive en vejledning, **Skrive til en bestemt læser**, Teksttyper, Tid og sted, **Skrive en fagtekst**, **Rette sin egen tekst**
-- *Tolkning og argument:* Argumentets dele, Modargument, Aktiv og passiv, Hvad handler det egentlig om?, **Kan man stole på det?**, Ords farve, Sige ét og mene noget andet, En tolkning med belæg, Ironi, Overtalelse, Stemning, Symbol, Læse et digt, Skrive overbevisende, To tolkninger af samme tekst
+- *Læse og stave:* Hemmelig kode, Vokaler og konsonanter, Bogstaver, der skifter lyd, Digitale spor, Dobbelt konsonant, Give respons, Stumme bogstaver, Spørgsmål og udråb, Eventyr
+- *Ordets og sætningens dele:* Rytme i digte, Faste udtryk, Stamme og endelse, Forstavelser, Fremlægge, Knæk et ukendt sprog, Låneord, Ordfamilier, Sidste led bestemmer, Bydeform, En eller et, Fagord fra græsk og latin, Forholdsord, Nutid og datid, Direkte tale, Genstandsled, Navneords bøjning, Nutids-r, Ordklasser, Stærk som en bjørn, Tillægsords bøjning, Udsagnsord, der skifter vokal, Nye ord med endelser
+- *Tekst:* Norsk og svensk, Ord ud fra sammenhængen, Kort fortalt, Metafor, Skrive en vejledning, Teksttyper, Tid og sted
+- *Tolkning og argument:* Argumentets dele, Modargument, Aktiv og passiv, Hvad handler det egentlig om?, Ords farve, Sige ét og mene noget andet, En tolkning med belæg, Ironi, Overtalelse, Stemning, Symbol, Læse et digt, Skrive overbevisende, To tolkninger af samme tekst
 - *Sprog om sprog:* Fejlslutninger, Andre måder at skrive på, Ords historie, Sprogfamilier, Sætningens træ, Tekst fra en maskine, Sprog til maskiner, Teksten i sin tid, Tekster, der taler sammen, En fortæller, man ikke kan stole på, Sprog ændrer sig
 
 ### Engelsk
@@ -263,7 +262,6 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Samfund
 
-- *Sammen:* **Bestemme sammen**
 - *Samfundets dele:* Kultur, Behov og ønsker, Handel, Kommunen, Når folk vil noget forskelligt, Spørge mange
 - *Systemer:* Hvordan bliver vi, som vi er?, Demokrati, Hvorfor koster det det?, Folketinget og regeringen, Forbruger, Magtens tredeling, Grundloven i dag, Løn, pris og overskud, Retssikkerhed, Skat, Valg og mandater, Menneskerettigheder, Ytringsfrihed, Min egen økonomi
 - *Sammenhænge:* Ideologier, Stereotyper, Når kulturer mødes, Arbejdsmarkedet, Lighed og ulighed, Marked og stat, Partierne, Banken, Diktatur og demokrati, Medier og magt, Velfærdsstaten, Det økonomiske kredsløb, Undersøge et samfundsproblem
