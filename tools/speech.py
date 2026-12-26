@@ -260,6 +260,7 @@ def main() -> None:
     parser.add_argument("--finished", action="store_true", help="only make files from sentences already recorded")
     parser.add_argument("--first", default="", help="modules to record before the others, such as laese-ord,taelle")
     parser.add_argument("--share", default="1/1", help="record only this part of the sentences, such as 3/20, and make no files")
+    parser.add_argument("--recorded", type=Path, help="a list of files another machine has recorded, so they are left out")
     options, passed_on = parser.parse_known_args()
 
     # Without --no-cache, a build from before the domain library changed is used again.
@@ -279,7 +280,8 @@ def main() -> None:
     missing.sort(key=lambda m: 0 if last[m[1]] in first or last[m[1]] not in everything else 1)
 
     CACHE.mkdir(parents=True, exist_ok=True)
-    todo = [p for p in dict.fromkeys(p for _, text in missing for p, _ in pieces(text)) if not cached(p).exists()]
+    elsewhere = set(options.recorded.read_text().split()) if options.recorded else set()
+    todo = [p for p in dict.fromkeys(p for _, text in missing for p, _ in pieces(text)) if not cached(p).exists() and cached(p).name not in elsewhere]
     # Every share gets some of the first sentences, so the texts that matter most are ready first.
     share, shares = map(int, options.share.split("/"))
     todo = todo[share - 1::shares]
