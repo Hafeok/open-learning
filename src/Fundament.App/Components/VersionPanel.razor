@@ -1,0 +1,94 @@
+@implements IDisposable
+@inject AppState State
+@inject AppUpdate App
+
+@* What this device has of the newest version, so an adult can see whether to wait. *@
+<section>
+    <h2 class="label">Ny udgave</h2>
+    <p>App'en: @AppText</p>
+    @if (App.Phase == AppUpdatePhase.Fetching && App.Files.All > 0)
+    {
+        <ProgressBar Name="App'en" Done="App.Files.Done" All="App.Files.All" />
+    }
+    @if (App.Phase == AppUpdatePhase.Ready)
+    {
+        <button class="f-btn f-btn--main label" @onclick="App.TakeOverAsync">Skift til den nye udgave</button>
+        <p class="f-measure2">Svar og profiler bliver på enheden. Et svar, der er halvt skrevet, går tabt.</p>
+    }
+    @if (App.Phase is AppUpdatePhase.Failed or AppUpdatePhase.Unreachable)
+    {
+        <button class="f-btn label" @onclick="App.CheckAsync">Prøv igen</button>
+    }
+
+    <p>Indhold: @State.ContentVersion, med @State.Package.Summaries.Count() af @State.Package.Graph.Concepts.Count koncepter klar til at øve. @ContentText</p>
+    @if (State.ContentCheck == ContentCheck.Checking && State.UpdateFiles.All > 0)
+    {
+        <ProgressBar Name="Nyt indhold" Done="State.UpdateFiles.Done" All="State.UpdateFiles.All" />
+    }
+
+    @if (State.RestFiles is { All: > 0 } rest)
+    {
+        <p>Billeder og lyd: @RestText(rest)</p>
+        @if (rest.Done < rest.All)
+        {
+            <ProgressBar Name="Billeder og lyd" Done="rest.Done" All="rest.All" />
+        }
+    }
+</section>
+
+@code {
+    private string AppText => App.Phase switch
+    {
+        AppUpdatePhase.UpToDate => "Det er den nyeste.",
+        AppUpdatePhase.Fetching when App.Files.All > 0 => $"Henter, {Count(App.Files)} filer. Lad app'en stå åben.",
+        AppUpdatePhase.Fetching => "Henter …",
+        AppUpdatePhase.Ready => "En ny udgave er hentet og klar.",
+        AppUpdatePhase.Failed => "Den nye udgave blev ikke hentet færdig. Det, der er hentet, er gemt.",
+        AppUpdatePhase.Unreachable => "Der er ikke forbindelse, så app'en kan ikke se efter en ny udgave.",
+        AppUpdatePhase.Unavailable => "Browseren kan ikke gemme app'en, så den hentes hver gang.",
+        _ => "Ser efter en ny udgave …",
+    };
+
+    private string ContentText => State.ContentCheck switch
+    {
+        ContentCheck.UpToDate => "Det er det nyeste.",
+        ContentCheck.Ready => "Nyt indhold er hentet og bruges fra næste skærm.",
+        ContentCheck.Unreachable => "Der er ikke forbindelse, så app'en bruger det, der ligger her.",
+        ContentCheck.Rejected => "Det nyeste passer ikke til denne udgave af app'en. Det bliver prøvet igen, når app'en er skiftet.",
+        _ when State.UpdateFiles.All > 0 => $"Henter nyt indhold, {Count(State.UpdateFiles)} filer.",
+        _ => "Ser efter nyt …",
+    };
+
+    private string RestText((int Done, int All) rest) =>
+        rest.Done == rest.All ? "Alt er hentet."
+        : State.IsFetchingRest ? $"Henter i baggrunden, {Count(rest)} filer. Man kan bruge app'en imens."
+        : State.ContentCheck == ContentCheck.Checking ? $"{Count(rest)} filer er her."
+        : $"{Count(rest)} filer er her. Resten hentes, næste gang app'en åbnes.";
+
+    private static string Count((int Done, int All) files) => $"{Number(files.Done)} af {Number(files.All)}";
+
+    // Decision 53: a full stop from five digits. The app runs without the cultures of the browser.
+    private static string Number(int number) => number < 10_000 ? $"{number}" : $"{number / 1000}.{number % 1000:000}";
+
+    protected override void OnInitialized()
+    {
+        App.Changed += Refresh;
+        State.ContentChecked += Refresh;
+        State.FilesFetched += Refresh;
+
+        // The app can have been open for days, and nobody has looked since.
+        if (App.Phase == AppUpdatePhase.UpToDate)
+        {
+            _ = App.CheckAsync();
+        }
+    }
+
+    private void Refresh() => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        App.Changed -= Refresh;
+        State.ContentChecked -= Refresh;
+        State.FilesFetched -= Refresh;
+    }
+}

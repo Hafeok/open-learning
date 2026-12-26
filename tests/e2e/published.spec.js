@@ -63,6 +63,23 @@ const cached = page => page.evaluate(async () => (await (await caches.open('fund
 const version = page => page.getByText(/^Indhold: /);
 const ready = page => page.evaluate(() => navigator.serviceWorker.ready.then(r => r.active.state));
 
+/** Publishes the content without the figures and recordings: there are thousands. */
+const publishWithoutTheRest = async () => {
+    const manifest = JSON.parse(await published('content/manifest.json'));
+    manifest.files = manifest.files.filter(f => !/^(speech|figures)\//.test(f.path));
+    host.changed['content/manifest.json'] = JSON.stringify(manifest);
+};
+/** Publishes a new app, where one file is different. */
+const publishApp = async () => {
+    const css = `${await published('app.css')}\n:root{--app-test:new}`;
+    const assets = JSON.parse((await published('service-worker-assets.js')).replace(/^[^{]*|;\s*$/g, ''));
+    assets.version = 'new';
+    assets.assets.find(a => a.url === 'app.css').hash = `sha256-${sha256(css, 'base64')}`;
+    host.changed['app.css'] = css;
+    host.changed['service-worker-assets.js'] = `self.assetsManifest = ${JSON.stringify(assets)};`;
+};
+const title = page => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--app-test'));
+
 test.beforeEach(() => host.start());
 test.afterEach(() => host.server.listening ? host.stop() : undefined);
 
@@ -204,23 +221,14 @@ test('damaged content is not used', async ({ page }) => {
 });
 
 test('a new app takes over when the old one is closed', async ({ page, context }) => {
-    // Without the figures and recordings: the browser waits until they are fetched before it looks for a new app.
-    const manifest = JSON.parse(await published('content/manifest.json'));
-    manifest.files = manifest.files.filter(f => !/^(speech|figures)\//.test(f.path));
-    host.changed['content/manifest.json'] = JSON.stringify(manifest);
+    await publishWithoutTheRest();
 
-    const title = p => p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--app-test'));
     await page.goto(host.url);
     await expect(page.getByRole('heading', { name: 'Hvem er du?' })).toBeVisible();
     await ready(page);
     await page.reload();
 
-    const css = `${await published('app.css')}\n:root{--app-test:new}`;
-    const assets = JSON.parse((await published('service-worker-assets.js')).replace(/^[^{]*|;\s*$/g, ''));
-    assets.version = 'new';
-    assets.assets.find(a => a.url === 'app.css').hash = `sha256-${sha256(css, 'base64')}`;
-    host.changed['app.css'] = css;
-    host.changed['service-worker-assets.js'] = `self.assetsManifest = ${JSON.stringify(assets)};`;
+    await publishApp();
 
     await page.reload();
     await page.evaluate(async () => {
@@ -243,6 +251,38 @@ test('a new app takes over when the old one is closed', async ({ page, context }
         expect(await title(next)).toBe('new');
     }).toPass();
     await expect(next.getByRole('heading', { name: 'Hvem er du?' })).toBeVisible();
+});
+
+test('the page for parents shows how far a new app is, continues after a break and lets it take over', async ({ page }) => {
+    await publishWithoutTheRest();
+    await page.goto(`${host.url}foraeldre`);
+    const app = page.getByText(/^App'en: /);
+    await expect(app).toContainText('Det er den nyeste.');
+
+    // One file does not arrive, so the new app cannot be complete.
+    await publishApp();
+    const css = host.changed['app.css'];
+    host.changed['app.css'] = 'damaged';
+    await page.reload();
+    await expect(app).toContainText('blev ikke hentet færdig');
+    await expect(page.getByRole('button', { name: 'Skift til den nye udgave' })).toHaveCount(0);
+
+    let release;
+    host.changed['app.css'] = new Promise(resolve => { release = () => resolve(css); });
+    host.requests = [];
+    await page.getByRole('button', { name: 'Prøv igen' }).click();
+    await expect(app).toContainText(/Henter, \d+ af \d+ filer/);
+    const bar = page.getByRole('progressbar', { name: "App'en" });
+    await expect.poll(() => bar.evaluate(b => b.max - b.value)).toBe(1);
+    release();
+
+    await expect(app).toContainText('hentet og klar');
+    // The rest was kept from the first try.
+    expect(host.requests.filter(r => r.startsWith('_framework/'))).toEqual([]);
+    expect(await title(page)).toBe('');
+    await page.getByRole('button', { name: 'Skift til den nye udgave' }).click();
+    await expect.poll(() => title(page).catch(() => '')).toBe('new');
+    await expect(app).toContainText('Det er den nyeste.');
 });
 
 test('the page of the design system is not published', async ({ page }) => {

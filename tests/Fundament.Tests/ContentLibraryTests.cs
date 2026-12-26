@@ -109,6 +109,39 @@ public class ContentLibraryTests
     }
 
     [Fact]
+    public async Task An_update_tells_how_many_of_the_new_files_are_here()
+    {
+        await NewLibrary().FetchUpdateAsync();
+        source.Publish("2", ("a.ttl", ""), ("figures/x.svg", "<svg>2</svg>"), ("figures/y.svg", "<svg>3</svg>"));
+        ContentLibrary library = NewLibrary();
+        List<(int, int)> told = [];
+        library.FilesFetched += () => told.Add(library.UpdateFiles);
+
+        await library.FetchUpdateAsync();
+
+        Assert.Equal([(0, 2), (1, 2), (2, 2)], told);
+    }
+
+    [Fact]
+    public async Task The_rest_counts_what_is_here_and_not_what_is_damaged_or_unwanted()
+    {
+        source.Publish("1", ("a.ttl", ""), ("figures/x.svg", "x"), ("speech/y.mp3", "y"), ("speech/z.mp3", "z"));
+        source.Files["figures/x.svg"] = "damaged";
+        ContentLibrary library = NewLibrary();
+        LoadedContent content = (await library.FetchUpdateAsync())!;
+        Assert.Equal((0, 0), library.RestFiles);
+
+        library.Unwanted = new HashSet<string> { content.Speech["speech/z.mp3"].Sha256 };
+        await library.FetchTheRestAsync(content);
+        Assert.Equal((1, 2), library.RestFiles);
+        Assert.False(library.IsFetchingRest);
+
+        library.Unwanted = new HashSet<string> { content.Speech["speech/y.mp3"].Sha256 };
+        await library.RemoveUnwantedAsync();
+        Assert.Equal((0, 1), library.RestFiles);
+    }
+
+    [Fact]
     public async Task The_version_in_use_is_not_an_update()
     {
         await NewLibrary().FetchUpdateAsync();

@@ -86,14 +86,6 @@
     {
         <p class="f-measure2">Smelte- og kogepunkterne i det periodiske system er fra CRC Handbook of Chemistry and Physics.</p>
     }
-    <p>Indhold: @State.ContentVersion, med @State.Package.Summaries.Count() af @State.Package.Graph.Concepts.Count koncepter klar til at øve. @(State.ContentCheck switch
-    {
-        ContentCheck.UpToDate => "Det er det nyeste.",
-        ContentCheck.Ready => "Nyt indhold er hentet og bruges fra næste skærm.",
-        ContentCheck.Unreachable => "Der er ikke forbindelse, så app'en bruger det, der ligger her.",
-        ContentCheck.Rejected => "Det nyeste passer ikke til denne udgave af app'en. Luk den helt, og åbn den igen.",
-        _ => "Ser efter nyt …",
-    })</p>
     <p>Lager: @(Device.IsPersistent ? "browseren har lovet ikke at slette det." : "browseren kan slette det, hvis disken bliver fuld. Gem en kopi jævnligt.")</p>
     <p>Oplæsning: @speech.Recorded af @speech.All tekster i modulerne er indtalt. @(Device.Voice is { } voice ? $"Resten læses af enhedens stemme, {voice}." : "Enheden har ingen dansk stemme, så højttaleren er skjult ved resten.")</p>
 </section>
@@ -113,11 +105,7 @@
 
     [Parameter] public EventCallback Renamed { get; set; }
 
-    protected override void OnInitialized()
-    {
-        State.ContentChecked += StateHasChanged;
-        Device.VoiceFound += StateHasChanged;
-    }
+    protected override void OnInitialized() => Device.VoiceFound += StateHasChanged;
 
     protected override void OnParametersSet()
     {
@@ -167,9 +155,5 @@
         OnParametersSet();
     }
 
-    public void Dispose()
-    {
-        State.ContentChecked -= StateHasChanged;
-        Device.VoiceFound -= StateHasChanged;
-    }
+    public void Dispose() => Device.VoiceFound -= StateHasChanged;
 }

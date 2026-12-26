@@ -31,10 +31,10 @@ Pilene går kun én vej. Serveren får aldrig noget om børnene, og den skriver 
 | Hvad | Hvornår skifter det | Hvor ligger det |
 |---|---|---|
 | Indhold | Hentes ved hver åbning, hash kontrolleres, og alt skifter samlet ved næste skærm | Cache Storage, fundet på hash |
-| App'en | Hentes i baggrunden og slår igennem, når alle vinduer har været lukket | Service worker, kun i den udgivne app |
+| App'en | Hentes i baggrunden og slår igennem, når alle vinduer har været lukket, eller når en voksen trykker *Skift til den nye udgave* | Service worker, kun i den udgivne app |
 | Fremskridt | Aldrig af en opdatering | Varve i IndexedDB |
 
-Kan det nye ikke bruges (forkert hash, nyere `schema`, ingen forbindelse), bliver det gamle. Siden *Forældre* viser, hvordan det gik.
+Kan det nye ikke bruges (forkert hash, nyere `schema`, ingen forbindelse), bliver det gamle. Siden *Forældre* viser under *Ny udgave*, hvor langt enheden er med app'en, indholdet og billeder og lyd. Afbrydes hentningen, bliver det, der er hentet, og resten hentes næste gang.
 Byggeriet finder selv filerne og kører `Fundament.Publishing`, som skriver `index.json` og `manifest.json`. Manifestet har hver fils hash. De ligger ikke i repoet, så to nye moduler støder aldrig sammen i dem. Indholdets version er udregnet af filerne.
 
 ### Hvad der hentes hvornår

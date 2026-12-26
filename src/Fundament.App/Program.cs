@@ -17,6 +17,7 @@ builder.Services.AddSingleton<IContentCache, BrowserContentCache>();
 builder.Services.AddSingleton<ContentLibrary>();
 builder.Services.AddSingleton<Device>();
 builder.Services.AddSingleton<AppState>();
+builder.Services.AddSingleton<AppUpdate>();
 
 // What the components of the design system need from the app.
 builder.Services.AddSingleton<Gestures>();
