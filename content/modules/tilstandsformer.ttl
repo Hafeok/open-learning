@@ -1,0 +1,199 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit:
+# - Sortering: et fakta ved almindelig stuetemperatur. Kilden står på hvert kort som f:source, og kortene er
+#   kontrolleret mod en særskilt tabel. Definitionen er fra noget fast holder sin
+#   form, en væske holder sit rumfang, og en gas gør ingen af delene.
+# - Tal: masse og rumfang af en væske ændrer sig ikke, når den hældes om.
+# Tågen over en gryde er dråber og ikke damp.
+#
+
+f:modul-tilstandsformer a f:Module ;
+  f:teaches f:tilstandsformer ;
+  f:question "Kan det samme stof være hårdt, vådt og usynligt?"@da ;
+  f:steps (
+    [ f:figure "phases-three" ;
+      f:text "Næsten alt omkring dig er i en af tre former. De hedder fast, flydende og gas."@da ]
+    [ f:figure "phase-solid" ;
+      f:text "Noget {a:fast} holder selv på sin form. En klods er en klods, uanset hvor du lægger den."@da ]
+    [ f:figure "phase-liquid" ;
+      f:text "Noget {b:flydende} får form efter det, der er omkring det. Men der bliver ikke mere eller mindre af det. 1 liter er 1 liter, både i en høj kande og i en bred skål."@da ]
+    [ f:figure "phase-gas" ;
+      f:text "En {a:gas} breder sig ud i hele rummet. Derfor kan du lugte maden, selv om du er i et andet rum. Luft er en gas."@da ]
+    [ f:figure "water-three-ways" ;
+      f:text "Vand kan være alle tre ting. Is er fast. Vand er flydende. Vanddamp er en gas, og den er usynlig."@da ]
+    [ f:figure "water-heat-cold" ;
+      f:text "{a:Varme} smelter isen til vand og får vandet til at fordampe. {b:Kulde} får det til at gå tilbage igen. Dampen fortætter til vand, og vandet fryser til is."@da ]
+    [ f:figure "phase-dry-ice" ;
+      f:text "Nogle stoffer springer over at være flydende. Tøris er frossen kuldioxid. Det er meget koldt, og det bliver til {a:gas} uden at blive vådt. Det hedder at sublimere."@da ;
+      f:sources (
+        [ f:claim "Tøris går direkte fra fast stof til gas."@da ; f:title "Fordampning" ; f:url <https://lex.dk/fordampning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "phase-frost" ;
+      f:text "Is kan også springe over. Sne kan forsvinde på en frostdag uden at smelte. Og {b:isblomster} på en kold rude er damp, der er blevet til is med det samme."@da ]
+    [ f:figure "kettle-steam" ;
+      f:text "Den hvide tåge over en kedel er ikke damp. Den er små dråber af {b:vand}. Den rigtige {a:damp} er lige ved tuden, hvor du ikke ser noget. Den er meget varm, så hold hånden væk."@da ;
+      f:sources (
+        [ f:claim "Tåge er små dråber af vand."@da ; f:title "Tåge" ; f:url <https://lex.dk/tåge> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sand-grains" ;
+      f:text "Sand kan løbe gennem dine fingre. Er det så flydende? Se på et enkelt korn. Det holder selv på sin form. Sand er mange små, faste ting."@da ]
+    [ f:figure "phase-oobleck" ;
+      f:text "Nogle ting er drilske. Rør {b:kartoffelmel} op med lidt vand. {a:Slår} du til det, er det hårdt. {a:Hviler} du hånden, synker den i. Der er små, faste korn i vandet. De låser sig fast i hinanden, når det går hurtigt."@da ;
+      f:sources (
+        [ f:claim "Stivelse rørt op i vand bliver tykkere, når man rører hårdt i det."@da ; f:title "Oobleck" ; f:url <https://en.wikipedia.org/wiki/Oobleck_(non-Newtonian_fluid)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "phase-plasma" ;
+      f:text "Der findes en form mere. Bliver en gas meget, meget varm, begynder den at lyse, og der kan løbe strøm i den. Det hedder plasma. Lyn er plasma, og {a:Solen} er plasma. Det er næsten alt det, vi kan se i universet."@da ;
+      f:sources (
+        [ f:claim "Over 99 procent af det stof, vi kan se i universet, er plasma. Et lyn er også plasma."@da ; f:title "Plasma" ; f:url <https://lex.dk/plasma> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Plasma bliver kaldt den fjerde tilstandsform."@da ; f:title "Tilstandsformer" ; f:url <https://lex.dk/tilstandsformer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:tilstandsformer-tre-kasser
+    f:tilstandsformer-kande-og-skaal
+    f:tilstandsformer-snyder
+    f:tilstandsformer-taelle-faste
+    f:tilstandsformer-vand
+    f:tilstandsformer-isterning
+    f:tilstandsformer-varme-eller-kulde
+    f:tilstandsformer-koekkenet
+    f:tilstandsformer-snefnug
+    f:tilstandsformer-smelte-eller-stoerkne
+    f:tilstandsformer-toeris
+    f:tilstandsformer-rim
+    f:tilstandsformer-varmere
+    f:tilstandsformer-lukket-flaske
+  ) .
+
+f:tilstandsformer-tre-kasser a f:SortTask ; f:exercises f:tilstandsformer ;
+  f:prompt "Her er luft, mælk, en sten, et søm og vand. Hvad er fast, hvad er flydende, og hvad er en gas?"@da ;
+  f:groups (
+    [ f:label "Fast"@da ; f:cards ( f:ting-sten f:ting-soem ) ]
+    [ f:label "Flydende"@da ; f:cards ( f:stof-maelk f:stof-vand ) ]
+    [ f:label "Gas"@da ; f:cards ( f:stof-luft ) ]
+  ) ;
+  f:hint "Hvad holder selv på sin form? Hvad får form efter glasset? Hvad breder sig ud i hele rummet?"@da ;
+  f:because "Stenen og sømmet holder selv på formen. Mælk og vand får form efter glasset. Luft breder sig ud overalt."@da .
+
+f:tilstandsformer-kande-og-skaal a f:NumberTask ; f:exercises f:tilstandsformer ;
+  f:figure "jug-to-bowl" ;
+  f:prompt "Du hælder 5 kopper vand fra en høj kande over i en bred skål. Du spilder ikke. Hvor mange kopper vand er der i skålen?"@da ;
+  f:answer 5 ;
+  f:hint "Vandet får en ny form. Kommer der mere eller mindre af det?"@da ;
+  f:because "Vandet står lavere i skålen, men der er stadig 5 kopper."@da .
+
+f:tilstandsformer-snyder a f:SortTask ; f:exercises f:tilstandsformer ;
+  f:prompt "Her er flydende honning, olie, sand og sukker. De kan alle fire løbe ud af en krukke. Hvad er fast, og hvad er flydende?"@da ;
+  f:groups (
+    [ f:label "Fast"@da ; f:cards ( f:stof-sand f:stof-sukker ) ]
+    [ f:label "Flydende"@da ; f:cards ( f:stof-honning f:stof-olie ) ]
+  ) ;
+  f:hint "Forestil dig, at du ser det i et forstørrelsesglas. Er der små korn?"@da ;
+  f:because "Sand og sukker er små, faste korn. Honning løber langsomt, men den får til sidst form efter krukken."@da .
+
+f:tilstandsformer-taelle-faste a f:NumberTask ; f:exercises f:tilstandsformer ;
+  f:figure "count-solids" ;
+  f:prompt "Her er 8 ting. Der er en isterning, en ballon med luft, en bunke sand, et glas mælk, en sten, en dråbe vand, et søm og en flaske olie. Hvor mange af stofferne er faste?"@da ;
+  f:answer 4 ;
+  f:hint "Kig efter det, der selv holder på sin form. Husk at se på et enkelt korn."@da ;
+  f:because "Isen, sandet, stenen og sømmet er faste. Det er 4."@da .
+
+f:tilstandsformer-vand a f:SortTask ; f:exercises f:tilstandsformer ;
+  f:prompt "Her er dug, is, regn, sne og vanddamp. Det er vand alt sammen. Hvilken form er det i?"@da ;
+  f:groups (
+    [ f:label "Fast"@da ; f:cards ( f:vand-is f:vand-sne ) ]
+    [ f:label "Flydende"@da ; f:cards ( f:vand-dug f:vand-regn ) ]
+    [ f:label "Gas"@da ; f:cards ( f:vand-damp ) ]
+  ) ;
+  f:hint "Dug er de små dråber, der sidder på græsset om morgenen."@da ;
+  f:because "Is og sne er frosset vand. Dug og regn er dråber. Vanddamp er en gas, som du ikke kan se."@da .
+
+f:tilstandsformer-isterning a f:NumberTask ; f:exercises f:tilstandsformer ;
+  f:figure "ice-on-scale" ;
+  f:prompt "En isterning på 20 gram ligger i et glas med låg på. Den smelter. Hvor mange gram vejer vandet?"@da ;
+  f:answer 20 ;
+  f:hint "Der er låg på glasset. Er der noget, der er kommet til eller forsvundet?"@da ;
+  f:because "Isen har skiftet form, men der er lige meget af den. Vandet vejer også 20 gram."@da .
+
+f:tilstandsformer-varme-eller-kulde a f:SortTask ; f:exercises f:tilstandsformer ;
+  f:prompt "Hvad sker der her? En is smelter, en pyt tørrer ud, en rude dugger, og en sø fryser til. Hvor er det varme, der gør det, og hvor er det kulde?"@da ;
+  f:groups (
+    [ f:label "Varme"@da ; f:cards ( f:sker-is-smelter f:sker-pyt-toerrer ) ]
+    [ f:label "Kulde"@da ; f:cards ( f:sker-rude-dugger f:sker-soe-fryser ) ]
+  ) ;
+  f:hint "Rudens glas er koldt. Damp i luften rammer det og bliver til dråber."@da ;
+  f:because "Varme smelter isen og får pytten til at fordampe. Kulde fortætter dampen på ruden og fryser søen til is."@da .
+
+f:tilstandsformer-koekkenet a f:SortTask ; f:exercises f:tilstandsformer ;
+  f:prompt "Du er i et køkken. Her er boblerne i en sodavand, en isterning, olie, sukker og vand. Hvilken form er de i?"@da ;
+  f:groups (
+    [ f:label "Fast"@da ; f:cards ( f:vand-is f:stof-sukker ) ]
+    [ f:label "Flydende"@da ; f:cards ( f:stof-olie f:stof-vand ) ]
+    [ f:label "Gas"@da ; f:cards ( f:stof-bobler ) ]
+  ) ;
+  f:hint "Hvad er der inde i en boble?"@da ;
+  f:because "Boblerne er gas, der slipper ud af sodavanden. Isterningen og sukkeret er faste. Olie og vand er flydende."@da .
+
+f:tilstandsformer-snefnug a f:NumberTask ; f:exercises f:tilstandsformer ;
+  f:prompt "Et snefnug lander på din hånd og bliver til vand. Vandet tørrer væk. Senere bliver det til dug på et græsstrå. Om natten fryser duggen til is. Hvor mange gange har vandet skiftet form?"@da ;
+  f:answer 4 ;
+  f:hint "Tæl hver gang, det skifter mellem fast, flydende og gas."@da ;
+  f:because "Fast til flydende, flydende til gas, gas til flydende og flydende til fast. Det er 4 gange."@da .
+
+f:tilstandsformer-smelte-eller-stoerkne a f:SortTask ; f:exercises f:tilstandsformer ;
+  f:prompt "Chokolade i en varm hånd, smør på en varm pande, vand i en fryser og dryp fra et stearinlys. Hvad smelter, og hvad bliver fast?"@da ;
+  f:groups (
+    [ f:label "Smelter"@da ; f:cards ( f:sker-chokolade f:sker-smoer ) ]
+    [ f:label "Bliver fast"@da ; f:cards ( f:sker-vand-i-fryser f:sker-stearin ) ]
+  ) ;
+  f:hint "Er der varmere eller koldere dér, hvor tingen er på vej hen?"@da ;
+  f:because "Hånden og panden er varme nok til at smelte chokolade og smør. Vandet fryser, og stearinen størkner, når den bliver kold."@da .
+
+f:stof-luft a f:Card ; f:label "luft"@da ; f:figure "thing-air" ; f:source <https://lex.dk/luft> .
+f:stof-vand a f:Card ; f:label "vand"@da ; f:figure "thing-water" ; f:source <https://lex.dk/vand> .
+f:stof-maelk a f:Card ; f:label "mælk"@da ; f:figure "thing-milk" ; f:source <https://lex.dk/tilstandsformer> .
+f:stof-honning a f:Card ; f:label "honning"@da ; f:figure "thing-honey" ; f:source <https://lex.dk/tilstandsformer> .
+f:stof-olie a f:Card ; f:label "olie"@da ; f:figure "thing-oil" ; f:source <https://lex.dk/tilstandsformer> .
+f:stof-sand a f:Card ; f:label "sand"@da ; f:figure "thing-sand" ; f:source <https://lex.dk/tilstandsformer> .
+f:stof-sukker a f:Card ; f:label "sukker"@da ; f:figure "thing-sugar" ; f:source <https://lex.dk/tilstandsformer> .
+f:stof-bobler a f:Card ; f:label "boblerne"@da ; f:figure "thing-soda" ; f:source <https://lex.dk/tilstandsformer> .
+f:vand-is a f:Card ; f:label "is"@da ; f:figure "thing-ice" ; f:source <https://lex.dk/vand> .
+f:vand-sne a f:Card ; f:label "sne"@da ; f:figure "thing-snow" ; f:source <https://lex.dk/vand> .
+f:vand-regn a f:Card ; f:label "regn"@da ; f:figure "thing-rain" ; f:source <https://lex.dk/vand> .
+f:vand-dug a f:Card ; f:label "dug"@da ; f:figure "thing-dew" ; f:source <https://lex.dk/vand> .
+f:vand-damp a f:Card ; f:label "vanddamp"@da ; f:figure "thing-steam" ; f:source <https://lex.dk/damp> .
+f:sker-is-smelter a f:Card ; f:label "is smelter"@da ; f:figure "event-ice-melts" ; f:source <https://lex.dk/tilstandsformer> .
+f:sker-pyt-toerrer a f:Card ; f:label "pyt tørrer ud"@da ; f:figure "event-puddle" ; f:source <https://lex.dk/fordampning> .
+f:sker-rude-dugger a f:Card ; f:label "rude dugger"@da ; f:figure "event-window" ; f:source <https://lex.dk/damp> .
+f:sker-soe-fryser a f:Card ; f:label "sø fryser til"@da ; f:figure "event-lake" ; f:source <https://lex.dk/frysepunkt> .
+f:sker-chokolade a f:Card ; f:label "chokolade i hånden"@da ; f:figure "event-chocolate" ; f:source <https://en.wikipedia.org/wiki/Cocoa_butter> .
+f:sker-smoer a f:Card ; f:label "smør på panden"@da ; f:figure "event-butter" ; f:source <https://lex.dk/tilstandsformer> .
+f:sker-vand-i-fryser a f:Card ; f:label "vand i fryseren"@da ; f:figure "event-freezer" ; f:source <https://lex.dk/frysepunkt> .
+f:sker-stearin a f:Card ; f:label "dryp fra et lys"@da ; f:figure "event-candle" ; f:source <https://lex.dk/stearin> .
+
+f:tilstandsformer-toeris a f:NumberTask ; f:exercises f:tilstandsformer ;
+  f:prompt "Tøris bliver til gas i en varm stue. Senere bliver gassen frosset til tøris igen. Hvor mange gange har stoffet været flydende?"@da ;
+  f:answer 0 ;
+  f:hint "Hvad er særligt ved den måde, tøris forsvinder på?"@da ;
+  f:because "Tøris springer over at være flydende, både på vej til gas og på vej tilbage."@da .
+
+f:tilstandsformer-rim a f:NumberTask ; f:exercises f:tilstandsformer ;
+  f:prompt "En sø er frosset til is. En tør, kold dag bliver noget af isen til damp uden at smelte. Dampen bliver til isblomster på en rude, også uden at blive våd. Solen smelter dem til vand. Hvor mange gange har vandet skiftet form?"@da ;
+  f:answer 3 ;
+  f:hint "Følg det fra isen på søen, og skriv den nye form op hver gang."@da ;
+  f:because "Fast til gas, gas til fast og fast til flydende. Det er 3 gange."@da .
+
+f:tilstandsformer-varmere a f:OrderTask ; f:exercises f:tilstandsformer ;
+  f:prompt "Man varmer et stykke is op, længere og længere. Læg formerne i rækkefølge."@da ;
+  f:order ( "is"@da "vand"@da "damp"@da "plasma"@da ) ;
+  f:hint "Hvad kommer efter gas, når det bliver helt vildt varmt?"@da ;
+  f:because "Is smelter til vand, og vand bliver til damp. Ved mange tusind grader bliver gassen til plasma."@da .
+
+f:tilstandsformer-lukket-flaske a f:NumberTask ; f:exercises f:tilstandsformer ;
+  f:prompt "En lukket flaske med luft og is vejer 500 gram. Isen smelter, og lidt af vandet bliver til damp. Flasken er stadig lukket. Hvor mange gram vejer den nu?"@da ;
+  f:answer 500 ;
+  f:hint "Kan noget slippe ud? Hvad ved du om luft og vægt?"@da ;
+  f:because "Den vejer stadig 500 gram. En gas vejer også noget, og der er ikke sluppet noget ud."@da .

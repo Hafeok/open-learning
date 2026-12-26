@@ -1,0 +1,262 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Konceptet kræver ingenting. Derfor er der ingen regning.
+#
+# Kontrol af facit: hver sortering og hver rækkefølge er et fakta med kilde på kortet eller ved trinnet.
+# - Sætningerne er prøvet med alle seks ord i hvert hul. Kun ét passer.
+# - Kilderne er uenige om bakelit: 1905, 1907 og 1909. Derfor siger teksten kun lidt over 100 år.
+
+f:modul-materialer a f:Module ;
+  f:teaches f:materialer ;
+  f:question "Kan en sten blive til et vindue?"@da ;
+  f:steps (
+    [ f:figure "mat-spoons" ;
+      f:text "En ske er en ting. Det, den er lavet af, hedder et materiale. De tre skeer her har samme form. Men de er af {a:træ}, metal og {b:plast}."@da ]
+    [ f:figure "mat-wood" ;
+      f:text "{a:Træ} har vokset. Hvert år lagde træet en ny ring uden på den gamle. Den er lys fra foråret, hvor træet vokser hurtigt, og mørk fra sommeren. Saver man et bræt ud, bliver ringene til striber, der hedder årer. En knast er der, hvor en gren sad."@da ;
+      f:sources (
+        [ f:claim "Et træ danner en ny ring hver vækstsæson."@da ; f:title "Årring" ; f:url <https://lex.dk/%C3%A5rring> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Den lyse del af ringen bliver dannet først på året, og den mørke bliver dannet til sidst."@da ; f:title "Årring" ; f:url <https://da.wikipedia.org/wiki/%C3%85rring> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mat-metal" ;
+      f:text "Metal skinner, når det er {b:blankt}. Slår du på det, klinger det. Meget metal kan bøjes uden at knække. Det føles også koldt, for det tager hurtigt varmen fra din hånd. Hvorfor det kan bøjes, når glas knækker, kommer i Materialers egenskaber."@da ;
+      f:sources (
+        [ f:claim "Metaller skinner, leder varme og kan bøjes uden at knække."@da ; f:title "Metal" ; f:url <https://lex.dk/metal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mat-glass" ;
+      f:text "Man kan se lige igennem {b:glas}. Det er hårdt og glat. Falder det, går det i skarpe skår. Klar plast ligner glas, men den er lettere. Og den siger bump og ikke kling, når du banker på den."@da ;
+      f:sources (
+        [ f:claim "Glas er et hårdt og skørt materiale, der lader lyset gå igennem."@da ; f:title "Glas" ; f:url <https://lex.dk/glas> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mat-plastic" ;
+      f:text "{a:Plast} kan have alle farver og former. Mange ting af plast bliver presset ind i en form, mens plasten er varm og blød. Kig efter {a:en tynd streg}. Dér mødtes formens to halvdele. Poser bliver pustet op som en ballon, så de har ingen streg."@da ;
+      f:sources (
+        [ f:claim "Varm, blød plast bliver presset ind i en form."@da ; f:title "Sprøjtestøbning" ; f:url <https://lex.dk/spr%C3%B8jtest%C3%B8bning> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Plast til poser og folie bliver pustet op uden en form."@da ; f:title "Blæseformning" ; f:url <https://lex.dk/bl%C3%A6seformning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mat-stone" ;
+      f:text "En sten er bygget af korn. Hvert korn er et mineral. Det er et fast stof, som naturen har lavet, uden at det har været levende."@da ]
+    [ f:figure "mat-stone" ;
+      f:text "I granit kan du se tre slags. {b:Kvarts} er den ene. De to andre hedder feldspat og glimmer."@da ;
+      f:sources (
+        [ f:claim "Granit består mest af kvarts og feldspat og lidt mørke korn."@da ; f:title "Granit" ; f:url <https://lex.dk/granit> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Glimmer findes i granit. Der er både lys og mørk glimmer."@da ; f:title "Glimmergruppen" ; f:url <https://lex.dk/glimmergruppen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mat-origins" ;
+      f:text "Hvor kommer materialerne fra? {a:Et bræt} kommer fra et træ. {a:Et søm} kommer fra en slags sten, der hedder malm. Det meste plast kommer fra råolie. {a:En rude} kommer fra sand."@da ;
+      f:sources (
+        [ f:claim "Plast laves mest af råolie og naturgas."@da ; f:title "Plast" ; f:url <https://lex.dk/plast> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mat-ore" ;
+      f:text "Ilt er en del af luften. Det er den del, din krop bruger, når du trækker vejret. Ilt kan også sætte sig fast på andre stoffer. Det har den gjort i malm."@da ]
+    [ f:figure "mat-ore" ;
+      f:text "Malm ligner ikke metal. {b:Jernet} sidder nemlig sammen med ilt. Varm malmen op sammen med kul. Når det er varmt nok, trækker kullet hårdere i ilten, end jernet gør. Ilten går med kullet, og {b:jernet} er alene tilbage."@da ;
+      f:sources (
+        [ f:claim "Malm er jern og ilt. Man bruger trækul eller koks til at tage ilten og give varme."@da ; f:title "Højovn" ; f:url <https://lex.dk/h%C3%B8jovn> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mat-ore" ;
+      f:text "Guld behøver man ikke gøre det ved. Guld holder næsten ikke fast i ilt. Derfor kan man finde klumper af guld i en flod. Der er tit lidt sølv i."@da ;
+      f:sources (
+        [ f:claim "Ilt og vand har svært ved at angribe guld. Klumper fra naturen har ofte sølv i."@da ; f:title "Guld" ; f:url <https://lex.dk/guld> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mat-ore" ;
+      f:text "Jern uden ilt findes næsten kun i meteoritter, der er faldet ned fra rummet. Dér er det blandet med et andet metal, nikkel. Før man lærte at smelte malm, var jern derfor sjældent og kostbart."@da ;
+      f:sources (
+        [ f:claim "Jern fra meteoritter er blandet med nikkel."@da ; f:title "Meteorit" ; f:url <https://lex.dk/meteorit> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Meget gammelt jern var sjældent, og noget af det kom fra meteoritter."@da ; f:title "Jern" ; f:url <https://lex.dk/jern_-_historie> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mat-oil" ;
+      f:text "Hvad er råolie? Engang levede der bittesmå planter og dyr i havet. De døde og sank til bunds. {a:Laget} blev begravet, trykket og varmet i millioner af år. Så blev det til olie."@da ;
+      f:sources (
+        [ f:claim "Råolie er dannet af alger og planterester, der blev begravet og varmet op i flere millioner år."@da ; f:title "Olie" ; f:url <https://lex.dk/olie> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Dødt stof fra havets levende ting kan ende på havbunden, blive begravet og med tiden blive til olie."@da ; f:title "Kulstofkredsløb" ; f:url <https://lex.dk/kulstofkredsl%C3%B8b> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Råolie er rester af bittesmå dyr og alger, der sank til bunds i have og søer."@da ; f:title "Petroleum" ; f:url <https://en.wikipedia.org/wiki/Petroleum> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mat-oil" ;
+      f:text "Hvordan bliver sort, flydende olie til en hård klods? Olie er bygget af bittesmå dele. På en fabrik laver man dem om til små led. Leddene bliver hægtet sammen til meget lange kæder, der filtrer sig ind i hinanden. Så er det plast."@da ;
+      f:sources (
+        [ f:claim "Små dele af olie bliver lavet om og hægtet sammen til lange kæder."@da ; f:title "Plast" ; f:url <https://lex.dk/plast> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mat-oil" ;
+      f:text "Plast er altså lavet af noget, der har levet. De levende ting er bare så gamle, at ingen kan kende dem mere."@da ]
+    [ f:figure "mat-sand-glass" ;
+      f:text "Nu kan du svare på spørgsmålet. Sandkorn er bittesmå sten, mest af kvarts. Smelt dem i en ovn på cirka {a:1500 grader}, og lad det køle af. Så har du {b:glas}."@da ;
+      f:sources (
+        [ f:claim "Glas bliver smeltet af mest sand ved cirka 1500 grader."@da ; f:title "Glas" ; f:url <https://lex.dk/glas> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mat-sand-glass" ;
+      f:text "Rent sand smelter først ved cirka 1700 grader. Derfor rører man soda i, så det smelter lettere. Man rører også kalk i. Uden kalk ville vand langsomt opløse glasset."@da ;
+      f:sources (
+        [ f:claim "Rent kvarts smelter først ved cirka 1700 grader."@da ; f:title "Eutektikum" ; f:url <https://lex.dk/eutektikum> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Soda bruges til at lave glas."@da ; f:title "Soda" ; f:url <https://lex.dk/soda> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Soda får sandet til at smelte ved en lavere temperatur, og kalk gør, at vand ikke opløser glasset."@da ; f:title "Soda–lime glass" ; f:url <https://en.wikipedia.org/wiki/Soda%E2%80%93lime_glass> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mat-sand-glass" ;
+      f:text "Hvorfor bliver det ikke til sand igen? I kvarts sidder delene i et fast mønster. Når glasset køler af, når delene ikke at finde på plads. De stivner i uorden. Det er glas."@da ;
+      f:sources (
+        [ f:claim "Glas er stivnet, uden at delene har sat sig i et fast mønster."@da ; f:title "Glas" ; f:url <https://lex.dk/glas> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mat-clear" ;
+      f:text "Hvorfor kan man se gennem en rude og ikke gennem sand? Inde i {b:ruden} er der ingen kanter. {a:Lyset} går lige igennem. I en bunke sand er der tusindvis af kanter. Ved hver kant bliver lyset bøjet eller kastet tilbage."@da ;
+      f:sources (
+        [ f:claim "Glas er gennemsigtigt, fordi der ikke er kanter indeni, som kaster lyset tilbage."@da ; f:title "Glas" ; f:url <https://lex.dk/glas> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mat-clear" ;
+      f:text "Derfor er knust glas hvidt. Men metal har heller ingen kanter indeni. I metal er der bittesmå dele, der farer frit rundt. De kaster {a:lyset} tilbage, og derfor skinner metal. I {b:glas} sidder de dele fast og tager næsten ikke imod lyset."@da ;
+      f:sources (
+        [ f:claim "I metal er der elektroner, som kan bevæge sig frit. De giver metal dets glans."@da ; f:title "Metal" ; f:url <https://lex.dk/metal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mat-time" ;
+      f:text "Mennesker og deres forfædre har brugt sten i over 2 millioner år. Kobber har man brugt i cirka 7000 år. Så kom glas og senere jern. Jern kræver en varmere ovn. Den første helt kunstige plast er kun lidt over 100 år gammel."@da ;
+      f:sources (
+        [ f:claim "Mennesker og deres forfædre lavede redskaber af sten for over 2 millioner år siden."@da ; f:title "Stenalder" ; f:url <https://lex.dk/stenalder> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kobber har været brugt i cirka 7000 år."@da ; f:title "Kobber" ; f:url <https://lex.dk/kobber> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Folk har lavet ting af glas i over 4000 år."@da ; f:title "Glas" ; f:url <https://lex.dk/glas> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Jern blev almindeligt for cirka 3000 år siden."@da ; f:title "Jernalderen" ; f:url <https://lex.dk/jernalderen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Bakelit fra begyndelsen af 1900-tallet var den første plast på verdensmarkedet."@da ; f:title "Leo Hendrik Baekeland" ; f:url <https://lex.dk/Leo_Hendrik_Baekeland> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Bakelit var den første helt kunstige plast."@da ; f:title "Bakelite" ; f:url <https://en.wikipedia.org/wiki/Bakelite> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mat-more" ;
+      f:text "Der er mange flere materialer. Papir er træets tråde, presset flade. Uld er hår fra får. Bomuld sidder om en plantes frø."@da ;
+      f:sources (
+        [ f:claim "Papir er lavet af trådene fra planter."@da ; f:title "Papir" ; f:url <https://lex.dk/papir> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Uld er hår fra får."@da ; f:title "Uld" ; f:url <https://lex.dk/uld> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Bomuld er tråde, der vokser rundt om plantens frø."@da ; f:title "Bomuld" ; f:url <https://da.wikipedia.org/wiki/Bomuld> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mat-more" ;
+      f:text "En kop er ler, der er brændt hårdt. I ovnen vokser lerets korn sammen, så det ikke bliver blødt af vand igen. Beton er sten og sand, limet sammen med cement."@da ;
+      f:sources (
+        [ f:claim "Når ler bliver brændt, vokser kornene sammen."@da ; f:title "Keramik" ; f:url <https://lex.dk/keramik> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Beton er sten og sand, der er limet sammen med cement og vand."@da ; f:title "Beton" ; f:url <https://lex.dk/beton> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sep-magnet" ;
+      f:text "En magnet kan hjælpe dig. Den trækker i jern og i det meste stål. Den trækker ikke i guld, kobber eller aluminium. Trækker den, er det næsten altid jern eller stål. Trækker den ikke, kan det godt være et andet metal."@da ;
+      f:sources (
+        [ f:claim "Jern, kobolt og nikkel er stærkt magnetiske."@da ; f:title "Magnetisme" ; f:url <https://lex.dk/magnetisme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sep-magnet" ;
+      f:text "Hvorfor lige jern? Inde i jern er der bittesmå områder, der hver er en magnet. De peger hver sin vej. En magnet kan få dem til at pege samme vej, og så trækker de. Guld har ingen af den slags områder."@da ;
+      f:sources (
+        [ f:claim "I jern er der små områder, der hver er en magnet, og en magnet udefra kan få dem til at pege samme vej."@da ; f:title "Magnetisme" ; f:url <https://lex.dk/magnetisme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:materialer-tre-slags
+    f:materialer-ord
+    f:materialer-kommer-fra
+    f:materialer-glas-eller-plast
+    f:materialer-magnet
+    f:materialer-lave-glas
+    f:materialer-jern
+    f:materialer-foerst-i-tiden
+    f:materialer-har-levet
+    f:materialer-naturen-eller-mennesker
+  ) .
+
+f:materialer-tre-slags a f:SortTask ; f:exercises f:materialer ;
+  f:prompt "Her er et bræt, en gren, en mønt, en nøgle, en rude og et søm. Hvad er de lavet af?"@da ;
+  f:groups (
+    [ f:label "Træ"@da ; f:cards ( f:mat-braet f:mat-gren ) ]
+    [ f:label "Metal"@da ; f:cards ( f:mat-moent f:mat-noegle f:ting-soem ) ]
+    [ f:label "Glas"@da ; f:cards ( f:mat-rude ) ]
+  ) ;
+  f:hint "Hvad skinner og klinger? Hvad har vokset?"@da ;
+  f:because "Grenen og brættet har vokset. Mønten, nøglen og sømmet skinner og klinger. Ruden er klar."@da .
+
+f:materialer-ord a f:FillSentencesTask ; f:exercises f:materialer ;
+  f:prompt "Læg et materiale i hvert hul. To er for meget."@da ;
+  f:sentences (
+    [ f:text "Der er årringe i _ fra skoven."@da ; f:word "træ"@da ; f:figure "mat-tile-log" ]
+    [ f:text "Mønten er af _ og klinger."@da ; f:word "metal"@da ; f:figure "mat-tile-coin" ]
+    [ f:text "Smeltet sand kan blive til _ i et vindue."@da ; f:word "glas"@da ; f:figure "mat-tile-window" ]
+    [ f:text "Råolie kan blive til en pose af _ til varer."@da ; f:word "plast"@da ; f:figure "mat-tile-bag" ]
+  ) ;
+  f:distractors ( "sten"@da "uld"@da ) ;
+  f:hint "Tænk på, hvor hvert materiale kommer fra. Hvad bliver sand til? Hvad bliver olie til?"@da ;
+  f:because "Årringe er træ, der har vokset. Mønter er af metal. Sand bliver til glas, og råolie bliver til plast."@da .
+
+f:materialer-kommer-fra a f:SortTask ; f:exercises f:materialer ;
+  f:prompt "Her er en avis, en klods af plast, et bræt, en nøgle, en plastpose og et søm. Hvor kommer materialet fra?"@da ;
+  f:groups (
+    [ f:label "Fra træer"@da ; f:cards ( f:mat-avis f:mat-braet ) ]
+    [ f:label "Fra malm"@da ; f:cards ( f:mat-noegle f:ting-soem ) ]
+    [ f:label "Fra råolie"@da ; f:cards ( f:mat-klods f:mat-pose ) ]
+  ) ;
+  f:hint "Papir er lavet af tråde. Hvilken plante kommer trådene fra?"@da ;
+  f:because "Papir og brædder kommer fra træer. Metallet er smeltet ud af malm. Plasten er lavet af råolie."@da .
+
+f:materialer-glas-eller-plast a f:SortTask ; f:exercises f:materialer ;
+  f:prompt "To klare kopper ligner hinanden. Den ene er af glas, den anden af plast. Hvilken kop passer sætningerne på?"@da ;
+  f:groups (
+    [ f:label "Glas"@da ; f:cards ( f:mat-kling f:mat-skaar f:mat-tungest ) ]
+    [ f:label "Plast"@da ; f:cards ( f:mat-bump f:mat-klemme ) ]
+  ) ;
+  f:hint "Hvad sker der, når du banker på dem? Og hvad sker der, hvis de falder?"@da ;
+  f:because "Glas klinger, er tungest og går i skår. Plast siger bump, og siden giver sig, når du klemmer."@da .
+
+f:materialer-magnet a f:SortTask ; f:exercises f:materialer ;
+  f:prompt "Her er en dåse af aluminium, en glaskugle, en ring af guld, en saks af stål og et søm af jern. Hvad trækker en magnet i?"@da ;
+  f:groups (
+    [ f:label "Magneten trækker"@da ; f:cards ( f:mat-saks f:ting-soem ) ]
+    [ f:label "Magneten trækker ikke"@da ; f:cards ( f:mat-daase f:spire-glaskugle f:mat-ring ) ]
+  ) ;
+  f:hint "Er det nok at være af metal?"@da ;
+  f:because "Magneten trækker i jern og stål. Guld og aluminium er også metal, men dem trækker den ikke i."@da .
+
+f:materialer-lave-glas a f:OrderTask ; f:exercises f:materialer ;
+  f:prompt "Læg det i den rækkefølge, man laver glas."@da ;
+  f:order ( "grav sand op"@da "bland soda og kalk i"@da "smelt det i en ovn"@da "form det, mens det er blødt"@da "lad det køle af"@da ) ;
+  f:hint "Hvornår er det blødt nok til at få en form?"@da ;
+  f:because "Sodaen skal i, før det smelter, for den hjælper sandet med at smelte. Glasset kan kun formes, mens det er varmt."@da .
+
+f:materialer-jern a f:OrderTask ; f:exercises f:materialer ;
+  f:prompt "Følg jernet fra jorden til et søm."@da ;
+  f:order ( "jernet sidder i malmen"@da "malmen bliver varmet op med kul"@da "ilten går med kullet"@da "jernet er alene"@da "jernet bliver formet til et søm"@da ) ;
+  f:hint "Hvad skal væk, før man har rent jern?"@da ;
+  f:because "Først skal det være varmt. Så kan kullet tage ilten. Når ilten er væk, er jernet klar til at blive formet."@da .
+
+f:materialer-foerst-i-tiden a f:OrderTask ; f:exercises f:materialer ;
+  f:prompt "Hvad lærte mennesker først at bruge? Læg det ældste først."@da ;
+  f:order ( "sten"@da "smeltet kobber"@da "smeltet jern"@da "plast"@da ) ;
+  f:hint "Hvad kan man bruge uden ild? Og hvad kræver den varmeste ovn?"@da ;
+  f:because "Sten kan bruges, som den er. Kobber smelter lettere ud af malm end jern. Plast er lidt over 100 år gammelt."@da .
+
+f:materialer-har-levet a f:SortTask ; f:exercises f:materialer ;
+  f:prompt "Følg materialet helt tilbage til begyndelsen. Er det lavet af noget, der har levet? Her er en avis, en guldklump, granit, en plastpose og en trøje af uld."@da ;
+  f:groups (
+    [ f:label "Har levet"@da ; f:cards ( f:mat-avis f:mat-pose f:mat-uld ) ]
+    [ f:label "Har aldrig levet"@da ; f:cards ( f:mat-guld f:mat-granit ) ]
+  ) ;
+  f:hint "Hvad var råolien, før den blev til olie?"@da ;
+  f:because "Avisen var et træ, og ulden sad på et får. Plastposen var engang små planter og dyr i havet. Granit og guld har aldrig levet."@da .
+
+f:materialer-naturen-eller-mennesker a f:SortTask ; f:exercises f:materialer ;
+  f:prompt "Her er beton, en gren, en guldklump, granit og en plastpose. Hvad kan man finde i naturen, uden at mennesker har lavet det?"@da ;
+  f:groups (
+    [ f:label "Naturen"@da ; f:cards ( f:mat-gren f:mat-guld f:mat-granit ) ]
+    [ f:label "Mennesker"@da ; f:cards ( f:mat-beton f:mat-pose ) ]
+  ) ;
+  f:hint "Hvilket metal holder næsten ikke fast i ilt?"@da ;
+  f:because "Granit og guldklumper ligger i naturen, og grenen har vokset. Beton og plast laver vi selv."@da .
+
+f:mat-braet a f:Card ; f:label "bræt"@da ; f:figure "card-woodblock" ; f:source <https://lex.dk/tr%C3%A6_-_materiale> .
+f:mat-gren a f:Card ; f:label "gren"@da ; f:figure "card-branch" ; f:source <https://lex.dk/tr%C3%A6_-_materiale> .
+f:mat-moent a f:Card ; f:label "mønt"@da ; f:figure "card-coin" ; f:source <https://lex.dk/m%C3%B8nt> .
+f:mat-noegle a f:Card ; f:label "nøgle"@da ; f:figure "key" ; f:source <https://lex.dk/metal> .
+f:mat-rude a f:Card ; f:label "rude"@da ; f:figure "card-window" ; f:source <https://lex.dk/glas> .
+f:mat-avis a f:Card ; f:label "avis"@da ; f:figure "card-paper" ; f:source <https://lex.dk/papir> .
+f:mat-klods a f:Card ; f:label "klods af plast"@da ; f:figure "card-brick" ; f:source <https://lex.dk/ABS-plast> .
+f:mat-pose a f:Card ; f:label "plastpose"@da ; f:figure "card-bag" ; f:source <https://lex.dk/plast> .
+f:mat-uld a f:Card ; f:label "trøje af uld"@da ; f:figure "card-sweater" ; f:source <https://lex.dk/uld> .
+f:mat-kling a f:Card ; f:label "klinger ved et bank"@da ; f:figure "card-knock-ring" ; f:source <https://lex.dk/glas> .
+f:mat-bump a f:Card ; f:label "siger bump ved et bank"@da ; f:figure "card-knock-dull" ; f:source <https://lex.dk/plast> .
+f:mat-skaar a f:Card ; f:label "går i skarpe skår"@da ; f:figure "card-shards" ; f:source <https://lex.dk/glas> .
+f:mat-klemme a f:Card ; f:label "giver sig ved et klem"@da ; f:figure "card-squeeze" ; f:source <https://lex.dk/plast> .
+f:mat-tungest a f:Card ; f:label "er den tungeste"@da ; f:figure "card-heavy" ; f:source <https://lex.dk/densitet_-_massefylde> .
+f:mat-saks a f:Card ; f:label "saks af stål"@da ; f:figure "card-scissors" ; f:source <https://lex.dk/st%C3%A5l> .
+f:mat-daase a f:Card ; f:label "dåse af aluminium"@da ; f:figure "card-can" ; f:source <https://lex.dk/aluminium> .
+f:mat-ring a f:Card ; f:label "ring af guld"@da ; f:figure "card-ring" ; f:source <https://lex.dk/guld> .
+f:mat-granit a f:Card ; f:label "granit"@da ; f:figure "card-granite" ; f:source <https://lex.dk/granit> .
+f:mat-guld a f:Card ; f:label "guldklump"@da ; f:figure "card-nugget" ; f:source <https://lex.dk/guld> .
+f:mat-beton a f:Card ; f:label "beton"@da ; f:figure "card-concrete" ; f:source <https://lex.dk/beton> .

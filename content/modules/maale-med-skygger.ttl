@@ -1,0 +1,122 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kobling: forhold, længde og ubekendte sammen med lys og skygge.
+# Kontrol af facit: alle svar er regnet efter i et særskilt script.
+# Fortællingen om Thales står hos Diogenes Laertios.
+
+f:modul-maale-med-skygger a f:Module ;
+  f:teaches f:maale-med-skygger ;
+  f:question "Hvordan kan man måle et højt træ uden at klatre op i det?"@da ;
+  f:steps (
+    [ f:figure "tree-high" ;
+      f:text "Du kan ikke nå toppen med et målebånd. Men træet har en skygge, og {b:skyggen} ligger på jorden. Den kan du måle."@da ]
+    [ f:figure "tree-stick" ;
+      f:text "Stil en pind lige op og ned i solen. {a:Pinden} er 1 meter høj, og {b:skyggen} er 2 meter lang. Lige nu er skyggen 2 gange så lang som pinden."@da ]
+    [ f:figure "tree-rays" ;
+      f:text "Solen er meget langt væk. Derfor kommer strålerne næsten i samme retning overalt i haven. De rammer pinden og træet lige skråt. Så er forholdet mellem {a:højde} og {b:skygge} det samme for dem begge."@da ]
+    [ f:figure "tree-unknown" ;
+      f:text "Træets skygge er {b:12 meter}. Træet er den ubekendte. 2 gange træet er 12. Så er træet {a:6 meter} højt."@da ]
+    [ f:figure "tree-table" ;
+      f:text "Her er pinden 2 meter, og dens skygge er 3 meter. Træets skygge er {b:15 meter}. Det er 5 gange så langt som 3. Så er træet også 5 gange så højt som pinden. Det er {a:10 meter}."@da ]
+    [ f:figure "tree-same-time" ;
+      f:text "Mål begge skygger lige efter hinanden. Solen flytter sig på himlen, og skyggerne bliver længere eller kortere. En pind fra i morges passer ikke til et træ midt på dagen."@da ]
+    [ f:figure "tree-flat" ;
+      f:text "Jorden skal være flad, og både pind og træ skal stå lige op. Går det ned ad bakke, bliver skyggen for lang. Så regner du træet for højt."@da ]
+    [ f:figure "tree-thales" ;
+      f:text "På et tidspunkt er din skygge præcis lige så lang som dig. Så er alle andres det også. Man fortæller, at Thales ventede på det øjeblik og målte en pyramide. Det er cirka 2600 år siden."@da ;
+      f:sources (
+        [ f:claim "Man fortæller, at Thales målte en pyramide ved hjælp af dens skygge."@da ; f:title "Thales of Miletus" ; f:url <https://mathshistory.st-andrews.ac.uk/Biographies/Thales.html> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "tree-pyramid" ;
+      f:text "En pyramide er svær, for den er bred. Spidsen er inde over midten. Derfor skal du lægge {a:den halve side} til {b:den skygge, du kan se}. Det passer, når skyggen peger lige væk fra siden."@da ]
+    [ f:figure "tree-photo" ;
+      f:text "Ideen virker også uden sol. På et billede er alting skrumpet lige meget, når det står lige langt fra kameraet. Kender du én ting på billedet, kan du regne de andre ud."@da ]
+  ) ;
+  f:tasks (
+    f:maale-med-skygger-flagstang
+    f:maale-med-skygger-hus
+    f:maale-med-skygger-kort-skygge
+    f:maale-med-skygger-to-til-tre
+    f:maale-med-skygger-lygtepael
+    f:maale-med-skygger-halv-meter
+    f:maale-med-skygger-orden
+    f:maale-med-skygger-skyggen-soeges
+    f:maale-med-skygger-to-tider
+    f:maale-med-skygger-pyramide
+    f:maale-med-skygger-foto
+    f:maale-med-skygger-to-traeer
+  ) .
+
+f:maale-med-skygger-flagstang a f:NumberTask ; f:exercises f:maale-med-skygger ;
+  f:prompt "En pind på 1 meter har en skygge på 3 meter. En flagstangs skygge er 18 meter. Hvor mange meter høj er flagstangen?"@da ;
+  f:answer 6 ;
+  f:hint "Hvor mange gange så lang som pinden er pindens skygge? Det gælder også flagstangen."@da ;
+  f:because "Skyggen er 3 gange så lang som tingen. 18 delt med 3 er 6."@da .
+
+f:maale-med-skygger-hus a f:NumberTask ; f:exercises f:maale-med-skygger ;
+  f:figure "tree-task-house" ;
+  f:prompt "Pinden er 1 meter høj. Se på tegningen. Hvor mange meter højt er huset med det flade tag?"@da ;
+  f:answer 7 ;
+  f:hint "Pindens skygge er 2 meter. Hvad er forholdet?"@da ;
+  f:because "Skyggen er 2 gange så lang som tingen. 14 delt med 2 er 7."@da .
+
+f:maale-med-skygger-kort-skygge a f:NumberTask ; f:exercises f:maale-med-skygger ;
+  f:prompt "Midt på dagen har en pind på 2 meter en skygge på 1 meter. Et træs skygge er 4 meter. Hvor mange meter højt er træet?"@da ;
+  f:answer 8 ;
+  f:hint "Nu er skyggen kortere end tingen."@da ;
+  f:because "Tingen er 2 gange så høj, som skyggen er lang. 2 gange 4 er 8."@da .
+
+f:maale-med-skygger-to-til-tre a f:NumberTask ; f:exercises f:maale-med-skygger ;
+  f:prompt "En pind på 2 meter har en skygge på 3 meter. Træets skygge er 21 meter. Hvor mange meter højt er træet?"@da ;
+  f:answer 14 ;
+  f:hint "Hvor mange gange går 3 op i 21?"@da ;
+  f:because "21 er 7 gange 3. Så er træet 7 gange 2 meter. Det er 14 meter."@da .
+
+f:maale-med-skygger-lygtepael a f:NumberTask ; f:exercises f:maale-med-skygger ;
+  f:prompt "Du er 130 centimeter høj, og din skygge er 260 centimeter. En lygtepæls skygge er 8 meter. Hvor mange meter høj er lygtepælen?"@da ;
+  f:answer 4 ;
+  f:hint "Hvor mange gange så lang som dig er din skygge?"@da ;
+  f:because "260 er 2 gange 130. 8 delt med 2 er 4."@da .
+
+f:maale-med-skygger-halv-meter a f:NumberTask ; f:exercises f:maale-med-skygger ;
+  f:prompt "En pind på 50 centimeter har en skygge på 1 meter. Et tårns skygge er 40 meter. Hvor mange meter højt er tårnet?"@da ;
+  f:answer 20 ;
+  f:hint "Lav begge pindens tal om til centimeter først."@da ;
+  f:because "50 og 100 centimeter er forholdet 1 til 2. 40 delt med 2 er 20."@da .
+
+f:maale-med-skygger-orden a f:OrderTask ; f:exercises f:maale-med-skygger ;
+  f:prompt "Fire pinde er målt på fire forskellige tidspunkter. Læg det tidspunkt først, hvor Solen stod lavest."@da ;
+  f:order ( "1 m høj, 5 m skygge" "2 m høj, 6 m skygge" "3 m høj, 6 m skygge" "4 m høj, 4 m skygge" ) ;
+  f:hint "Lav Sol gør skyggen lang i forhold til tingen. Hvor mange gange så lang er hver skygge?"@da ;
+  f:because "Skyggerne er 5, 3, 2 og 1 gange så lange som pindene. Den længste hører til den laveste Sol."@da .
+
+f:maale-med-skygger-skyggen-soeges a f:NumberTask ; f:exercises f:maale-med-skygger ;
+  f:prompt "Et træ er 12 meter højt. En pind på 1 meter har en skygge på 3 meter. Hvor mange meter lang er træets skygge?"@da ;
+  f:answer 36 ;
+  f:hint "Denne gang kender du højden og mangler skyggen."@da ;
+  f:because "Skyggen er 3 gange så lang som tingen. 3 gange 12 er 36."@da .
+
+f:maale-med-skygger-to-tider a f:NumberTask ; f:exercises f:maale-med-skygger ;
+  f:prompt "Klokken 9 har en pind på 1 meter en skygge på 4 meter. Klokken 12 er pindens skygge 2 meter. Klokken 12 er træets skygge 10 meter. Hvor mange meter højt er træet?"@da ;
+  f:answer 5 ;
+  f:hint "Hvilken af pindens skygger er målt samtidig med træets?"@da ;
+  f:because "Klokken 12 er skyggen 2 gange så lang som tingen. 10 delt med 2 er 5. Tallet fra klokken 9 skal ikke bruges."@da .
+
+f:maale-med-skygger-pyramide a f:NumberTask ; f:exercises f:maale-med-skygger ;
+  f:prompt "Lige nu er alle skygger lige så lange som tingene. En pyramides side er 20 meter. Den skygge, du kan se, er 15 meter. Hvor mange meter høj er pyramiden?"@da ;
+  f:answer 25 ;
+  f:hint "En del af skyggen er gemt inde under pyramiden. Hvor langt er der fra midten ud til kanten?"@da ;
+  f:because "Fra midten til kanten er der 10 meter. 10 plus 15 er 25."@da .
+
+f:maale-med-skygger-foto a f:NumberTask ; f:exercises f:maale-med-skygger ;
+  f:prompt "En mand og et træ står lige langt fra kameraet. På billedet er manden 2 centimeter, og træet er 9 centimeter. Manden er 180 centimeter i virkeligheden. Hvor mange centimeter højt er træet?"@da ;
+  f:answer 810 ;
+  f:hint "Hvor mange rigtige centimeter er 1 centimeter på billedet?"@da ;
+  f:because "180 delt med 2 er 90. 9 gange 90 er 810. Det er lidt over 8 meter."@da .
+
+f:maale-med-skygger-to-traeer a f:NumberTask ; f:exercises f:maale-med-skygger ;
+  f:prompt "To træer står ved siden af hinanden. Det ene er 6 meter og har en skygge på 9 meter. Det andet har en skygge på 15 meter. Hvor mange meter højt er det?"@da ;
+  f:answer 10 ;
+  f:hint "3 meter skygge svarer til et bestemt antal meter træ. Hvilket?"@da ;
+  f:because "9 delt med 3 er 3, og 6 delt med 3 er 2. Så giver 3 meter skygge 2 meter træ. 5 gange 2 er 10."@da .

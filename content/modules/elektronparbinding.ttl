@@ -1,0 +1,150 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit:
+# - Antallet af fælles par følger af de tomme pladser i den yderste skal: brint 1, ilt og svovl 2, kvælstof 3,
+#   kulstof og silicium 4. Det passer med H2, H2O, O2, N2, F2, Cl2, CO2, CH4, SiH4 og H2S.
+# - Prikkerne på figurerne er tegnet af et script og talt efter i svg-filerne.
+# - Vand er knækket, 104,5 grader, fordi de frie par skubber.
+# Kun den yderste skal er tegnet. Farven på en prik viser, hvilket atom elektronen kom fra.
+
+f:modul-elektronparbinding a f:Module ;
+  f:teaches f:elektronparbinding ;
+  f:question "Hvad holder atomerne i et molekyle sammen?"@da ;
+  f:sources (
+    [ f:claim "De fleste atomer binder sig, så de har otte elektroner i den yderste skal."@da ; f:title "Oktetreglen" ; f:url <https://lex.dk/oktetreglen> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
+  f:steps (
+    [ f:figure "share-hydrogen-alone" ;
+      f:text "Et brintatom har én {a:elektron}. I skallen er der plads til 2, så der er en tom plads."@da ]
+    [ f:figure "share-hydrogen" ;
+      f:text "To brintatomer kan dele deres {a:elektroner}. Så tæller begge elektroner med hos begge atomer, og begge skaller er fulde."@da ]
+    [ f:figure "share-glue" ;
+      f:text "Hvorfor holder det? {a:Kernerne} er plus, og de to {b:elektroner} imellem dem er minus. Begge kerner trækker i det samme par. Det holder dem sammen."@da ;
+      f:sources (
+        [ f:claim "I en elektronparbinding deler to atomer et par elektroner."@da ; f:title "Kemisk binding" ; f:url <https://lex.dk/kemisk_binding> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "share-line" ;
+      f:text "To elektroner, som to atomer deler, hedder et elektronpar. Det er det, en streg mellem to atomer betyder."@da ]
+    [ f:figure "share-water" ;
+      f:text "{b:Ilt} har 6 elektroner yderst og mangler 2. Derfor deler det et par med hvert af to {a:brintatomer}. Nu er der 8 rundt om ilten."@da ]
+    [ f:figure "share-missing" ;
+      f:text "Kan du huske armene? Antallet af arme er antallet af elektroner, der mangler. Brint mangler 1, ilt mangler 2, og kulstof mangler 4."@da ]
+    [ f:figure "share-oxygen" ;
+      f:text "To iltatomer mangler 2 hver. De deler to par, og derfor er der to streger mellem dem."@da ]
+    [ f:figure "share-bent" ;
+      f:text "Ilten i vand har også to par for sig selv. Alle fire par er minus, så de skubber til hinanden. De to egne par fylder mest. Derfor er vandmolekylet knækket og ikke en lige linje."@da ]
+    [ f:figure "share-uneven" ;
+      f:text "De deler ikke altid lige. {b:Ilt} trækker hårdere i elektronerne end {a:brint}. Derfor er vandmolekylet lidt minus ved ilten og lidt plus ved brinten."@da ;
+      f:sources (
+        [ f:claim "I et vandmolekyle er der lidt minus ved ilten og lidt plus ved de to brintatomer."@da ; f:title "Vand" ; f:url <https://lex.dk/vand> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "share-drop" ;
+      f:text "Så trækker vandmolekyler i hinanden. {a:Brinten} i det ene vender mod {b:ilten} i det næste. Det er derfor, vand samler sig i dråber. Uden det ville vand være en gas i din stue."@da ;
+      f:sources (
+        [ f:claim "Hydrogenbindinger mellem vandmolekyler gør, at vand koger ved en meget højere temperatur end ventet."@da ; f:title "Hydrogenbinding" ; f:url <https://lex.dk/hydrogenbinding> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "share-other-ways" ;
+      f:text "Der er også andre måder at sidde sammen på. I salt er {a:en elektron} hoppet helt over til naboen. Så er den ene plus og den anden minus, og de trækker i hinanden. I metal er mange elektroner fælles for alle atomerne."@da ;
+      f:sources (
+        [ f:claim "I et metal kan en del af elektronerne bevæge sig frit."@da ; f:title "Metal" ; f:url <https://lex.dk/metal> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I en ionbinding trækker plus og minus i hinanden."@da ; f:title "Kemisk binding" ; f:url <https://lex.dk/kemisk_binding> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:elektronparbinding-metan
+    f:elektronparbinding-svovl
+    f:elektronparbinding-deler
+    f:elektronparbinding-kvaelstof
+    f:elektronparbinding-et-eller-to
+    f:elektronparbinding-vand
+    f:elektronparbinding-silicium
+    f:elektronparbinding-fluor
+    f:elektronparbinding-kuldioxid
+    f:elektronparbinding-vandpar
+  ) .
+
+f:elektronparbinding-metan a f:NumberTask ; f:exercises f:elektronparbinding ;
+  f:figure "share-task-methane" ;
+  f:prompt "Her er metan. Hvor mange elektroner er der rundt om kulstof, når du tæller alle dem med, det deler?"@da ;
+  f:answer 8 ;
+  f:hint "Der er et par ved hvert brintatom."@da ;
+  f:because "Der er 4 par med 2 i hver, så det er 8. Kulstof er kommet med 4 af dem, og brint er kommet med 4."@da .
+
+f:elektronparbinding-svovl a f:NumberTask ; f:exercises f:elektronparbinding ;
+  f:figure "share-task-sulfur" ;
+  f:prompt "Svovl har 6 elektroner i den yderste skal. Hvor mange brintatomer skal det dele med, før skallen er fuld?"@da ;
+  f:answer 2 ;
+  f:hint "Der er plads til 8. Hvert brintatom kommer med 1."@da ;
+  f:because "Svovl mangler 2 elektroner, så det deler med 2 brintatomer. Stoffet lugter af rådne æg."@da .
+
+f:elektronparbinding-deler a f:SortTask ; f:exercises f:elektronparbinding ;
+  f:prompt "Tallet er atomets nummer. Hvilke atomer mangler elektroner yderst og kan dele med andre?"@da ;
+  f:groups (
+    [ f:label "Kan dele"@da ; f:cards ( f:atom-brint f:atom-kulstof f:atom-klor ) ]
+    [ f:label "Mangler ingen"@da ; f:cards ( f:atom-helium f:atom-neon f:atom-argon ) ]
+  ) ;
+  f:hint "Fyld skallerne op med 2, 8 og 8. Går det lige op?"@da ;
+  f:because "Brint mangler 1, kulstof mangler 4, og klor mangler 1. Helium, neon og argon har fulde skaller."@da .
+
+f:elektronparbinding-kvaelstof a f:NumberTask ; f:exercises f:elektronparbinding ;
+  f:figure "share-task-nitrogen" ;
+  f:prompt "To kvælstofatomer har 5 elektroner hver i den yderste skal. Hvor mange par skal de dele, før begge har 8?"@da ;
+  f:answer 3 ;
+  f:hint "Hvor mange mangler hvert atom? For hvert par, de deler, får hvert atom 1 mere at tælle med."@da ;
+  f:because "Hvert atom mangler 3, så de deler 3 par. Det er de 3 streger mellem kvælstofatomerne i luften."@da .
+
+f:elektronparbinding-et-eller-to a f:SortTask ; f:exercises f:elektronparbinding ;
+  f:prompt "Hvor mange par deler de to atomer? Ilt og brint sidder i vand. Kulstof og ilt sidder i kuldioxid, hvor kulstof deler lige meget med to iltatomer."@da ;
+  f:groups (
+    [ f:label "1 par"@da ; f:cards ( f:binding-brint-brint f:binding-ilt-brint f:binding-klor-klor ) ]
+    [ f:label "2 par"@da ; f:cards ( f:binding-ilt-ilt f:binding-kulstof-ilt ) ]
+  ) ;
+  f:hint "Brint og klor mangler 1. Ilt mangler 2, og kulstof mangler 4."@da ;
+  f:because "Brint og klor mangler kun 1, så de deler ét par. De to iltatomer deler 2 par. Kulstof deler 2 par med hvert af sine to iltatomer."@da .
+
+f:elektronparbinding-vand a f:NumberTask ; f:exercises f:elektronparbinding ;
+  f:figure "share-task-water" ;
+  f:prompt "Ilt har 6 elektroner yderst. Hvor mange af dem deler det ikke med brint?"@da ;
+  f:answer 4 ;
+  f:hint "Ilt giver én elektron til hvert par. Hvor mange par deler det?"@da ;
+  f:because "Ilt bruger 2 af sine 6 elektroner i de to fælles par. Så er der 4, det har for sig selv."@da .
+
+f:elektronparbinding-silicium a f:NumberTask ; f:exercises f:elektronparbinding ;
+  f:figure "share-task-silicon" ;
+  f:prompt "Silicium har nummer 14. Hvor mange brintatomer kan ét siliciumatom dele elektroner med?"@da ;
+  f:answer 4 ;
+  f:hint "Det er kun den yderste skal, der tæller. Hvor mange tomme pladser er der?"@da ;
+  f:because "Silicium har 4 elektroner yderst og mangler 4, ligesom kulstof. Så det kan dele med 4 brintatomer."@da .
+
+f:elektronparbinding-fluor a f:NumberTask ; f:exercises f:elektronparbinding ;
+  f:figure "share-task-fluorine" ;
+  f:prompt "To fluoratomer har 7 elektroner yderst hver. Nu deler de ét par. Tæl hver elektron én gang. Hvor mange er der yderst i alt?"@da ;
+  f:answer 14 ;
+  f:hint "Kommer der nye elektroner til, når man deler?"@da ;
+  f:because "7 og 7 er 14. Hvert atom har 8 omkring sig, men de 2 fælles er de samme for begge."@da .
+
+f:elektronparbinding-kuldioxid a f:NumberTask ; f:exercises f:elektronparbinding ;
+  f:prompt "I kuldioxid er der to streger mellem kulstof og hvert af de to iltatomer. Hvor mange elektroner bliver delt i hele molekylet?"@da ;
+  f:answer 8 ;
+  f:hint "Hvor mange streger er der i alt? Hvor mange elektroner betyder én streg?"@da ;
+  f:because "Der er 4 streger, og hver er et par. 2, 4, 6, 8."@da .
+
+f:elektronparbinding-vandpar a f:SortTask ; f:exercises f:elektronparbinding ;
+  f:prompt "Her er 4 par vandmolekyler. Hvilke par trækker i hinanden, og hvilke skubber?"@da ;
+  f:groups (
+    [ f:label "Trækker"@da ; f:cards ( f:vandpar-1 f:vandpar-4 ) ]
+    [ f:label "Skubber"@da ; f:cards ( f:vandpar-2 f:vandpar-3 ) ]
+  ) ;
+  f:hint "Se på de to ender, der er tættest på hinanden. Er de ens?"@da ;
+  f:because "I par 1 og 4 vender plus mod minus. I par 2 vender plus mod plus, og i par 3 vender minus mod minus."@da .
+
+f:binding-brint-brint a f:Card ; f:label "brint og brint"@da ; f:figure "bond-card-hh" ; f:source <https://lex.dk/hydrogen> .
+f:binding-ilt-ilt a f:Card ; f:label "ilt og ilt"@da ; f:figure "bond-card-oo" ; f:source <https://lex.dk/oxygen> .
+f:binding-kulstof-ilt a f:Card ; f:label "kulstof og ilt"@da ; f:figure "bond-card-co" ; f:source <https://lex.dk/oktetreglen> .
+f:binding-ilt-brint a f:Card ; f:label "ilt og brint"@da ; f:figure "bond-card-oh" ; f:source <https://lex.dk/vand> .
+f:binding-klor-klor a f:Card ; f:label "klor og klor"@da ; f:figure "bond-card-clcl" ; f:source <https://lex.dk/oktetreglen> .
+f:vandpar-1 a f:Card ; f:label "par 1"@da ; f:figure "water-pair-card-1" ; f:source <https://lex.dk/hydrogenbinding> .
+f:vandpar-2 a f:Card ; f:label "par 2"@da ; f:figure "water-pair-card-2" ; f:source <https://lex.dk/hydrogenbinding> .
+f:vandpar-3 a f:Card ; f:label "par 3"@da ; f:figure "water-pair-card-3" ; f:source <https://lex.dk/hydrogenbinding> .
+f:vandpar-4 a f:Card ; f:label "par 4"@da ; f:figure "water-pair-card-4" ; f:source <https://lex.dk/hydrogenbinding> .

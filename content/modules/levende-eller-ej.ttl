@@ -1,0 +1,230 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Konceptet kræver ingenting. Ordet celle bliver forklaret her og får sit eget koncept senere (f:celle).
+#
+# Kontrol af facit: hver sortering er et fakta, og kilden står på hvert kort som f:source.
+# - Kendetegnet er: alle levende organismer er bygget af én eller flere celler.
+#   Derfor lever ild ikke. Ild er forbrænding.
+# - Virus er forskerne ikke enige om. Derfor er virus ikke med.
+# - Frø, kartofler og løg lever og hviler, til de får vand.
+# - Koraller er dyr, og gær er encellede svampe.
+# - Tegningen dinosaur er et skelet. Fossile knogler er rester af noget, der har levet.
+#
+# Et menneske har cirka 30 til 37 billioner celler, altså 30.000 milliarder eller lidt flere.
+# Teksten siger over 3,5 milliarder år. Kilden siger mere end 3,8.
+
+f:modul-levende-eller-ej a f:Module ;
+  f:teaches f:levende-eller-ej ;
+  f:question "Er ild levende?"@da ;
+  f:steps (
+    [ f:figure "fire-alive" ;
+      f:text "Et bål {a:bevæger sig}. Det kan vokse, og det skal have træ for at blive ved. Uden luft går det ud. Er det så levende?"@da ;
+      f:sources (
+        [ f:claim "En ild skal have brændsel og ilt."@da ; f:title "Ild" ; f:url <https://lex.dk/ild> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "alive-signs" ;
+      f:text "En hund lever. Den spiser, den vokser, og den mærker, hvad der sker omkring den. Når den er voksen, kan den få unger."@da ]
+    [ f:figure "life-seven" ;
+      f:text "Forskere ser efter flere ting på én gang. Det skal {a:få energi}, vokse, mærke, bevæge sig, kunne få unger, ånde og komme af med affald. Én ting er ikke nok. Bålet kan vokse, og robotten kan bevæge sig."@da ]
+    [ f:figure "tree-lives" ;
+      f:text "Et træ lever også, selv om det bliver stående. Det drikker {b:vand} med rødderne og bruger {a:lyset} fra solen. Det vokser og laver frø, der kan blive til nye træer."@da ]
+    [ f:figure "cells-zoom" ;
+      f:text "Alt levende er bygget af {b:celler}. En celle er så lille, at du ikke kan se den. Din krop har flere celler, end du kan nå at tælle hele dit liv."@da ;
+      f:sources (
+        [ f:claim "Levende organismer er enkelte celler eller bygget af celler."@da ; f:title "Liv" ; f:url <https://lex.dk/liv> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "life-hooke" ;
+      f:text "Hvordan ved vi det? I 1665 kiggede Robert Hooke på et tyndt stykke kork i et mikroskop. Han så {b:små rum}, side om side. Dem kaldte han celler. Siden har man fundet celler i alt levende, man har undersøgt."@da ;
+      f:sources (
+        [ f:claim "Robert Hooke så i 1665 små rum i et tyndt stykke kork gennem et mikroskop."@da ; f:title "Celle" ; f:url <https://lex.dk/celle> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "life-split" ;
+      f:text "Hvor kommer nye celler fra? Kun fra andre celler. En celle deler sig i to, og de deler sig igen. Du begyndte selv som én eneste celle. Et voksent menneske har over 30.000 milliarder."@da ;
+      f:sources (
+        [ f:claim "Et voksent menneske har cirka 30 til 40 billioner celler."@da ; f:title "List of human cell types" ; f:url <https://en.wikipedia.org/wiki/List_of_distinct_cell_types_in_the_adult_human_body> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "fire-no-cells" ;
+      f:text "{a:Bålet} har ingen celler. Derfor er ild ikke levende, selv om den ligner lidt. {b:Træet} har celler, så det lever."@da ]
+    [ f:figure "three-kinds" ;
+      f:text "Noget har levet engang. En stol af træ er lavet af et træ, der levede. Nu lever det ikke mere. En sten har aldrig levet."@da ]
+    [ f:figure "seed-waits" ;
+      f:text "Et tørt frø ser dødt ud, men det lever. Det venter. Når det får vand, vågner det og {b:spirer}."@da ;
+      f:sources (
+        [ f:claim "Frø har ofte en hvileperiode, før de spirer."@da ; f:title "Frø" ; f:url <https://lex.dk/frø> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "life-virus" ;
+      f:text "Så er der de svære. {a:En virus} kan gøre dig syg, men den er ikke bygget af celler. Den kan kun lave flere af sig selv inde i {b:en andens celle}. Er den levende? Det er forskerne uenige om."@da ;
+      f:sources (
+        [ f:claim "Virus kan kun lave flere af sig selv inde i en celle."@da ; f:title "Virus" ; f:url <https://lex.dk/virus> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Virus har ikke sit eget stofskifte, og det er omdiskuteret, om virus er levende."@da ; f:title "Virus" ; f:url <https://lex.dk/virus> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "tree-lives" ;
+      f:text "Reglerne har også undtagelser. Et muldyr kan næsten aldrig få unger, men det lever helt sikkert. Derfor ser man på det hele: er det bygget af celler, der arbejder?"@da ;
+      f:sources (
+        [ f:claim "Muldyr kan næsten aldrig få unger."@da ; f:title "Muldyr" ; f:url <https://lex.dk/muldyr> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "life-origin" ;
+      f:text "{a:Det første liv} på Jorden var bittesmå celler. Det er over 3,5 milliarder år siden. Hvordan det begyndte, ved ingen endnu. Og ingen ved, om der er liv andre steder i rummet."@da ;
+      f:sources (
+        [ f:claim "Livet opstod på Jorden for mere end 3,8 milliarder år siden."@da ; f:title "Liv" ; f:url <https://lex.dk/liv> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:levende-eller-ej-lever-det
+    f:levende-eller-ej-bevaeger-sig
+    f:levende-eller-ej-staar-stille
+    f:levende-eller-ej-bliver-stoerre
+    f:levende-eller-ej-har-levet
+    f:levende-eller-ej-tre-slags
+    f:levende-eller-ej-hvad-kan-spire
+    f:levende-eller-ej-i-havet
+    f:levende-eller-ej-i-koekkenet
+    f:levende-eller-ej-celler-deler-sig
+    f:levende-eller-ej-stoerrelse
+    f:levende-eller-ej-froeet
+  ) .
+
+f:levende-eller-ej-lever-det a f:SortTask ; f:exercises f:levende-eller-ej ;
+  f:prompt "Her er en bil, en blomst, en hund, en sten og et træ. Hvad lever?"@da ;
+  f:groups (
+    [ f:label "Lever"@da ; f:cards ( f:liv-blomst f:liv-hund f:liv-trae ) ]
+    [ f:label "Lever ikke"@da ; f:cards ( f:liv-bil f:liv-sten ) ]
+  ) ;
+  f:hint "Hvad er bygget af celler og kan vokse af sig selv?"@da ;
+  f:because "Blomsten, hunden og træet er bygget af celler. Bilen og stenen er ikke."@da .
+
+f:levende-eller-ej-bevaeger-sig a f:SortTask ; f:exercises f:levende-eller-ej ;
+  f:prompt "Her er en bi, et bål, en regnorm, regn og en robot. De bevæger sig alle sammen. Hvem lever?"@da ;
+  f:groups (
+    [ f:label "Lever"@da ; f:cards ( f:liv-bi f:liv-regnorm ) ]
+    [ f:label "Lever ikke"@da ; f:cards ( f:liv-baal f:liv-regn f:liv-robot ) ]
+  ) ;
+  f:hint "At bevæge sig er ikke nok. Hvem er bygget af celler?"@da ;
+  f:because "Bien og regnormen er dyr. Bålet, regnen og robotten bevæger sig, men de har ingen celler."@da .
+
+f:levende-eller-ej-staar-stille a f:SortTask ; f:exercises f:levende-eller-ej ;
+  f:prompt "Her er græs, et hus af sten, en paddehat, en sten og et træ. De bliver alle stående. Hvad lever?"@da ;
+  f:groups (
+    [ f:label "Lever"@da ; f:cards ( f:liv-graes f:liv-paddehat f:liv-trae ) ]
+    [ f:label "Lever ikke"@da ; f:cards ( f:liv-hus f:liv-sten ) ]
+  ) ;
+  f:hint "Hvad bliver større, hvis du venter et år?"@da ;
+  f:because "Græsset, paddehatten og træet vokser, bare langsomt. Huset og stenen vokser ikke."@da .
+
+f:levende-eller-ej-bliver-stoerre a f:SortTask ; f:exercises f:levende-eller-ej ;
+  f:prompt "Her er en ballon, der bliver pustet op, et barn, et bål, en istap og et træ. De bliver alle større. Hvem lever?"@da ;
+  f:groups (
+    [ f:label "Lever"@da ; f:cards ( f:liv-barn f:liv-trae ) ]
+    [ f:label "Lever ikke"@da ; f:cards ( f:liv-ballon f:liv-baal f:liv-istap ) ]
+  ) ;
+  f:hint "Hvem vokser, fordi der kommer flere celler?"@da ;
+  f:because "Barnet og træet får flere celler. I ballonen kommer der mere luft, på istappen mere is, og bålet får fat i mere træ."@da .
+
+f:levende-eller-ej-har-levet a f:SortTask ; f:exercises f:levende-eller-ej ;
+  f:prompt "Her er en fjer, et glas, en sten, en stol af træ og et tørt blad. Ingen af dem lever nu. Hvad har været en del af noget levende?"@da ;
+  f:groups (
+    [ f:label "Har levet"@da ; f:cards ( f:foer-fjer f:foer-stol f:foer-blad ) ]
+    [ f:label "Har aldrig levet"@da ; f:cards ( f:foer-glas f:foer-sten ) ]
+  ) ;
+  f:hint "Hvor kommer de fra? Fra et dyr, fra et træ eller fra ingen af delene?"@da ;
+  f:because "Fjeren sad på en fugl, og bladet sad på et træ. Stolen er lavet af et træ. Glas og sten har aldrig levet."@da .
+
+f:levende-eller-ej-tre-slags a f:SortTask ; f:exercises f:levende-eller-ej ;
+  f:prompt "Her er skelettet af en dinosaur, is, en krokodille, en sten og et træ. Hvad lever, hvad har levet, og hvad har aldrig levet?"@da ;
+  f:groups (
+    [ f:label "Lever"@da ; f:cards ( f:liv-krokodille f:liv-trae ) ]
+    [ f:label "Har levet"@da ; f:cards ( f:foer-dinosaur ) ]
+    [ f:label "Har aldrig levet"@da ; f:cards ( f:foer-is f:foer-sten ) ]
+  ) ;
+  f:hint "En af dem levede for meget længe siden."@da ;
+  f:because "Krokodillen og træet lever. Dinosauren levede engang. Is og sten har aldrig levet."@da .
+
+f:levende-eller-ej-hvad-kan-spire a f:SortTask ; f:exercises f:levende-eller-ej ;
+  f:prompt "Du lægger en glaskugle, en kartoffel, et løg, en sten og solsikkefrø i jorden og vander dem. Hvad kan der vokse en plante op af?"@da ;
+  f:groups (
+    [ f:label "Kan spire"@da ; f:cards ( f:spire-kartoffel f:spire-loeg f:spire-solsikke ) ]
+    [ f:label "Kan ikke spire"@da ; f:cards ( f:spire-glaskugle f:spire-sten ) ]
+  ) ;
+  f:hint "Tre af dem ligger bare og venter på vand."@da ;
+  f:because "Kartoflen, løget og frøene lever, også når de ser helt stille ud. Glaskuglen og stenen lever ikke."@da .
+
+f:levende-eller-ej-i-havet a f:SortTask ; f:exercises f:levende-eller-ej ;
+  f:prompt "Her er koraller, en krabbe, en sten, tang og en tom muslingeskal. Hvad lever?"@da ;
+  f:groups (
+    [ f:label "Lever"@da ; f:cards ( f:hav-koral f:hav-krabbe f:hav-tang ) ]
+    [ f:label "Lever ikke"@da ; f:cards ( f:hav-sten f:hav-skal ) ]
+  ) ;
+  f:hint "Koraller ligner sten, men de er bygget af mange små dyr."@da ;
+  f:because "Koraller er dyr, og tang laver selv sin mad af lyset. I den tomme skal boede der en musling. Den er væk nu."@da ;
+  f:sources (
+    [ f:claim "Et koralrev er bygget af koraldyr."@da ; f:title "Koraldyr og koralrev" ; f:url <https://lex.dk/koraldyr_og_koralrev> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:levende-eller-ej-i-koekkenet a f:SortTask ; f:exercises f:levende-eller-ej ;
+  f:prompt "Her er gær, en kartoffel, salt og vand. Noget af det lever, også selv om det ligger i køkkenet. Hvad?"@da ;
+  f:groups (
+    [ f:label "Lever"@da ; f:cards ( f:spire-kartoffel f:mad-gaer ) ]
+    [ f:label "Lever ikke"@da ; f:cards ( f:mad-salt f:mad-vand ) ]
+  ) ;
+  f:hint "Gær er bittesmå svampe. Hvad er salt?"@da ;
+  f:because "Gær er levende svampe, der hver er én celle. Kartoflen kan spire. Salt og vand har ingen celler."@da ;
+  f:sources (
+    [ f:claim "Gær er svampe, der næsten altid har én celle."@da ; f:title "Gær" ; f:url <https://lex.dk/gær> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:liv-bil a f:Card ; f:label "bil"@da ; f:figure "word-car" ; f:source <https://lex.dk/celle> .
+f:liv-blomst a f:Card ; f:label "blomst"@da ; f:figure "word-flower" ; f:source <https://lex.dk/organisme> .
+f:liv-hund a f:Card ; f:label "hund"@da ; f:figure "animal-dog" ; f:source <https://lex.dk/organisme> .
+f:liv-sten a f:Card ; f:label "sten"@da ; f:figure "thing-stone" ; f:source <https://lex.dk/celle> .
+f:liv-trae a f:Card ; f:label "træ"@da ; f:figure "live-tree" ; f:source <https://lex.dk/organisme> .
+f:liv-bi a f:Card ; f:label "bi"@da ; f:figure "animal-bee" ; f:source <https://lex.dk/organisme> .
+f:liv-baal a f:Card ; f:label "bål"@da ; f:figure "camp-fire" ; f:source <https://lex.dk/ild> .
+f:liv-regnorm a f:Card ; f:label "regnorm"@da ; f:figure "animal-earthworm" ; f:source <https://lex.dk/organisme> .
+f:liv-regn a f:Card ; f:label "regn"@da ; f:figure "thing-rain" ; f:source <https://lex.dk/vand> .
+f:liv-robot a f:Card ; f:label "robot"@da ; f:figure "robot" ; f:source <https://lex.dk/celle> .
+f:liv-graes a f:Card ; f:label "græs"@da ; f:figure "grass" ; f:source <https://lex.dk/organisme> .
+f:liv-hus a f:Card ; f:label "hus af sten"@da ; f:figure "word-house" ; f:source <https://lex.dk/celle> .
+f:liv-paddehat a f:Card ; f:label "paddehat"@da ; f:figure "mushroom" ; f:source <https://lex.dk/svampe_-_generel_oversigt> .
+f:liv-ballon a f:Card ; f:label "ballon"@da ; f:figure "thing-balloon" ; f:source <https://lex.dk/luft> .
+f:liv-barn a f:Card ; f:label "barn"@da ; f:figure "hot-body" ; f:source <https://lex.dk/organisme> .
+f:liv-istap a f:Card ; f:label "istap"@da ; f:figure "icicle" ; f:source <https://lex.dk/vand> .
+f:foer-fjer a f:Card ; f:label "fjer"@da ; f:figure "thing-feather" ; f:source <https://lex.dk/fugle> .
+f:foer-glas a f:Card ; f:label "glas"@da ; f:figure "thing-empty-glass" ; f:source <https://lex.dk/celle> .
+f:foer-sten a f:Card ; f:label "sten"@da ; f:figure "thing-stone" ; f:source <https://lex.dk/celle> .
+f:foer-stol a f:Card ; f:label "stol af træ"@da ; f:figure "word-chair" ; f:source <https://lex.dk/celle> .
+f:foer-blad a f:Card ; f:label "tørt blad"@da ; f:figure "thing-leaf" ; f:source <https://lex.dk/celle> .
+f:foer-dinosaur a f:Card ; f:label "dinosaur"@da ; f:figure "dino-bones" ; f:source <https://lex.dk/fossiler> .
+f:foer-is a f:Card ; f:label "is"@da ; f:figure "thing-ice" ; f:source <https://lex.dk/vand> .
+f:liv-krokodille a f:Card ; f:label "krokodille"@da ; f:figure "animal-crocodile" ; f:source <https://lex.dk/krybdyr> .
+f:spire-glaskugle a f:Card ; f:label "glaskugle"@da ; f:figure "marble" ; f:source <https://lex.dk/celle> .
+f:spire-kartoffel a f:Card ; f:label "kartoffel"@da ; f:figure "potato" ; f:source <https://lex.dk/kartoffel> .
+f:spire-loeg a f:Card ; f:label "løg"@da ; f:figure "bulb" ; f:source <https://lex.dk/oplagsn%C3%A6ring> .
+f:spire-sten a f:Card ; f:label "sten"@da ; f:figure "thing-stone" ; f:source <https://lex.dk/celle> .
+f:spire-solsikke a f:Card ; f:label "solsikkefrø"@da ; f:figure "seeds" ; f:source <https://lex.dk/fr%C3%B8> .
+f:hav-koral a f:Card ; f:label "koraller"@da ; f:figure "coral" ; f:source <https://lex.dk/koraldyr_og_koralrev> .
+f:hav-krabbe a f:Card ; f:label "krabbe"@da ; f:figure "animal-crab" ; f:source <https://lex.dk/krabber> .
+f:hav-sten a f:Card ; f:label "sten"@da ; f:figure "thing-stone" ; f:source <https://lex.dk/celle> .
+f:hav-tang a f:Card ; f:label "tang"@da ; f:figure "seaweed" ; f:source <https://lex.dk/alger> .
+f:hav-skal a f:Card ; f:label "tom skal"@da ; f:figure "empty-shell" ; f:source <https://lex.dk/fossiler> .
+f:mad-gaer a f:Card ; f:label "gær"@da ; f:figure "yeast" ; f:source <https://lex.dk/g%C3%A6r> .
+f:mad-salt a f:Card ; f:label "salt"@da ; f:figure "salt" ; f:source <https://lex.dk/celle> .
+f:mad-vand a f:Card ; f:label "vand"@da ; f:figure "thing-water" ; f:source <https://lex.dk/vand> .
+
+f:levende-eller-ej-celler-deler-sig a f:NumberTask ; f:exercises f:levende-eller-ej ;
+  f:prompt "Der er 1 celle. Hvert kvarter deler hver celle sig i to. Hvor mange celler er der efter tre kvarter?"@da ;
+  f:answer 8 ;
+  f:hint "Tegn cellerne, og del dem alle sammen én gang ad gangen."@da ;
+  f:because "1 bliver til 2, 2 bliver til 4, og 4 bliver til 8."@da .
+
+f:levende-eller-ej-stoerrelse a f:OrderTask ; f:exercises f:levende-eller-ej ;
+  f:prompt "Læg det mindste først."@da ;
+  f:order ( "en virus"@da "en celle"@da "en myre"@da "en hund"@da "et træ"@da ) ;
+  f:hint "Hvad kan kun leve inde i noget andet?"@da ;
+  f:because "En virus er meget mindre end en celle. Myren er bygget af mange celler, hunden af flere og træet af endnu flere."@da .
+
+f:levende-eller-ej-froeet a f:OrderTask ; f:exercises f:levende-eller-ej ;
+  f:prompt "Læg solsikkens liv i rækkefølge."@da ;
+  f:order ( "et tørt frø venter"@da "frøet får vand"@da "en spire kommer op"@da "planten vokser"@da "blomsten laver nye frø"@da ) ;
+  f:hint "Hvad skal der til, før frøet vågner?"@da ;
+  f:because "Frøet lever hele tiden, men det venter. Vandet sætter det i gang, og til sidst er der nye frø."@da .

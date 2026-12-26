@@ -1,0 +1,157 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: knapper, streger og terninger er talt op i SVG-filen med et særskilt script. Bogstaver er talt i ordet.
+# Dyrekortene ligger i dyregrupper.ttl. Ben og vinger kan ses på tegningerne.
+
+# Ingen kilder: alt i modulet kan tælles på figurerne eller følger af det.
+
+f:modul-sortere-data a f:Module ;
+  f:teaches f:sortere-data ;
+  f:question "Hvordan tæller man biler, når de bliver ved med at køre væk?"@da ;
+  f:steps (
+    [ f:figure "data-pile" ;
+      f:text "Her er en bunke knapper. Vil du vide noget om dem, må du først vælge, hvad du sorterer efter."@da ]
+    [ f:figure "data-by-shape" ;
+      f:text "Du kan sortere efter form. Så får du {a:runde} og {b:firkantede}."@da ]
+    [ f:figure "data-by-holes" ;
+      f:text "Du kan også sortere de samme knapper efter huller. Så bliver grupperne nogle andre: {a:2 huller} og {b:4 huller}."@da ]
+    [ f:figure "data-both" ;
+      f:text "Du kan sortere efter to ting på én gang. Lav et skema med fire felter. {a:Runde} øverst og {b:firkantede} nederst. 2 huller til venstre og 4 til højre. Nu har hver knap præcis én plads."@da ]
+    [ f:figure "data-counted" ;
+      f:text "Hver knap skal ligge i præcis én gruppe. Tæl så hver gruppe: {a:8 runde} og {b:5 firkantede}."@da ]
+    [ f:figure "data-counted" ;
+      f:text "Hvad med noget, der ikke passer i nogen gruppe? Så laver du en gruppe, der hedder andet. Er der meget i den, har du nok valgt forkerte grupper. Tæl til sidst alle grupper sammen. Det skal give det samme som bunken."@da ]
+    [ f:figure "data-tally" ;
+      f:text "Biler kører væk, mens du tæller. Sæt en streg for hver bil. {a:Den femte streg} går på tværs."@da ]
+    [ f:figure "data-tally-17" ;
+      f:text "Nu kan du tælle bagefter. Tæl bundterne: {a:5, 10, 15}. Tæl så resten: {b:16, 17}. Der kom 17 biler."@da ]
+    [ f:figure "data-bars" ;
+      f:text "Stil det, du har talt, op i {a:søjler}. Så kan du se svaret uden at læse tallene. Der er flest hunde og færrest fisk. Søjlerne skal være lige brede, ellers snyder de øjet."@da ]
+    [ f:figure "data-asked" ;
+      f:text "Pas på, hvem du spørger. Spørger du kun børn på en fodboldbane, hvad de bedst kan lide, siger næsten alle fodbold. Du har talt rigtigt, men svaret gælder ikke for alle børn."@da ]
+    [ f:figure "data-pile" ;
+      f:text "Begynd altid med et spørgsmål. Hvad vil du vide? Så ved du, hvad du skal sortere efter. En læge, en butik og en fuglekender sorterer den samme verden på hver sin måde."@da ]
+  ) ;
+  f:tasks (
+    f:sortere-data-firkantede
+    f:sortere-data-fire-huller
+    f:sortere-data-ben
+    f:sortere-data-vinger
+    f:sortere-data-streger-13
+    f:sortere-data-to-ting
+    f:sortere-data-cykler
+    f:sortere-data-terninger
+    f:sortere-data-fugle
+    f:sortere-data-abrakadabra
+    f:sortere-data-hverken-eller
+    f:sortere-data-mississippi
+    f:sortere-data-skema
+    f:sortere-data-bundter
+    f:sortere-data-glemt
+  ) .
+
+f:sortere-data-firkantede a f:NumberTask ; f:exercises f:sortere-data ;
+  f:figure "data-pile-task" ;
+  f:prompt "Hvor mange knapper er firkantede?"@da ;
+  f:answer 5 ;
+  f:hint "Se kun på formen. Hullerne er lige meget."@da ;
+  f:because "Der er 5 firkantede knapper."@da .
+
+f:sortere-data-fire-huller a f:NumberTask ; f:exercises f:sortere-data ;
+  f:figure "data-pile-task" ;
+  f:prompt "Hvor mange knapper har 4 huller?"@da ;
+  f:answer 8 ;
+  f:hint "Se kun på hullerne. Formen er lige meget."@da ;
+  f:because "Der er 8 knapper med 4 huller, både runde og firkantede."@da .
+
+f:sortere-data-ben a f:SortTask ; f:exercises f:sortere-data ;
+  f:prompt "Her er en and, en bi, en hund, en ko, en myre og en ugle. Sorter dem efter, hvor mange ben de har."@da ;
+  f:groups (
+    [ f:label "2 ben"@da ; f:cards ( f:dyr-and f:dyr-ugle ) ]
+    [ f:label "4 ben"@da ; f:cards ( f:dyr-hund f:dyr-ko ) ]
+    [ f:label "6 ben"@da ; f:cards ( f:dyr-bi f:dyr-myre ) ]
+  ) ;
+  f:hint "Tæl benene på hvert dyr. Følehorn er ikke ben."@da ;
+  f:because "Anden og uglen har 2 ben, hunden og koen har 4, og bien og myren har 6."@da .
+
+f:sortere-data-vinger a f:SortTask ; f:exercises f:sortere-data ;
+  f:prompt "Her er de samme seks dyr. Sorter dem nu efter, om de har vinger på tegningen."@da ;
+  f:groups (
+    [ f:label "Vinger"@da ; f:cards ( f:dyr-and f:dyr-bi f:dyr-ugle ) ]
+    [ f:label "Ingen vinger"@da ; f:cards ( f:dyr-hund f:dyr-ko f:dyr-myre ) ]
+  ) ;
+  f:hint "Nu er benene lige meget. Hvem har vinger?"@da ;
+  f:because "Anden, bien og uglen har vinger. Dyrene er de samme, men grupperne er blevet nogle andre."@da .
+
+f:sortere-data-streger-13 a f:NumberTask ; f:exercises f:sortere-data ;
+  f:figure "data-tally-13" ;
+  f:prompt "Der er sat en streg for hver bil. Hvor mange biler er der kommet?"@da ;
+  f:answer 13 ;
+  f:hint "Tæl bundterne først: 5, 10."@da ;
+  f:because "To bundter er 10. Så kommer 11, 12, 13."@da .
+
+f:sortere-data-to-ting a f:NumberTask ; f:exercises f:sortere-data ;
+  f:figure "data-pile-task" ;
+  f:prompt "Hvor mange knapper er runde og har 2 huller?"@da ;
+  f:answer 4 ;
+  f:hint "Find først de runde. Se så på hullerne i dem."@da ;
+  f:because "4 af de runde knapper har 2 huller."@da .
+
+f:sortere-data-cykler a f:NumberTask ; f:exercises f:sortere-data ;
+  f:figure "data-traffic" ;
+  f:prompt "Hvor mange cykler er der sat streg for?"@da ;
+  f:answer 18 ;
+  f:hint "Find rækken med cykler. Tæl bundterne først."@da ;
+  f:because "5, 10, 15 og så 16, 17, 18."@da .
+
+f:sortere-data-terninger a f:NumberTask ; f:exercises f:sortere-data ;
+  f:figure "data-dice" ;
+  f:prompt "Her er alle kast med en terning. Hvor mange gange blev det en sekser?"@da ;
+  f:answer 4 ;
+  f:hint "En sekser har 6 prikker. Gå én række igennem ad gangen."@da ;
+  f:because "Der er 4 terninger med 6 prikker."@da .
+
+f:sortere-data-fugle a f:NumberTask ; f:exercises f:sortere-data ;
+  f:figure "data-birds" ;
+  f:prompt "Der er sat en streg for hver fugl ved et foderbræt. Hvor mange fugle er der i alt?"@da ;
+  f:answer 21 ;
+  f:hint "Saml bundterne fra alle rækker først. Tæl så den streg, der er alene."@da ;
+  f:because "Der er 4 bundter: 5, 10, 15, 20. Så er der en streg til. Det er 21."@da .
+
+f:sortere-data-abrakadabra a f:NumberTask ; f:exercises f:sortere-data ;
+  f:prompt "Hvor mange gange er bogstavet a med i ordet abrakadabra?"@da ;
+  f:answer 5 ;
+  f:hint "Skriv ordet på papir, og sæt en streg for hvert a."@da ;
+  f:because "a, b, r, a, k, a, d, a, b, r, a. Der er 5 af dem."@da .
+
+f:sortere-data-hverken-eller a f:NumberTask ; f:exercises f:sortere-data ;
+  f:figure "data-pile-task" ;
+  f:prompt "Hvor mange knapper er ikke runde og har heller ikke 2 huller?"@da ;
+  f:answer 2 ;
+  f:hint "Er de ikke runde, må de være firkantede. Hvor mange huller har de så?"@da ;
+  f:because "Det er de firkantede med 4 huller. Dem er der 2 af."@da .
+
+f:sortere-data-mississippi a f:NumberTask ; f:exercises f:sortere-data ;
+  f:prompt "Hvor mange forskellige bogstaver er der i ordet mississippi?"@da ;
+  f:answer 4 ;
+  f:hint "Lav en gruppe for hvert bogstav. Tæl grupperne, ikke bogstaverne."@da ;
+  f:because "Der er grupperne m, i, s og p. Det er 4."@da .
+
+f:sortere-data-skema a f:NumberTask ; f:exercises f:sortere-data ;
+  f:figure "data-both" ;
+  f:prompt "Se på skemaet. Hvor mange knapper har 2 huller?"@da ;
+  f:answer 4 ;
+  f:hint "Find den rigtige side af skemaet. Tag både de øverste og de nederste med."@da ;
+  f:because "Der er 3 runde og 1 firkantet. Det er 4."@da .
+
+f:sortere-data-bundter a f:NumberTask ; f:exercises f:sortere-data ;
+  f:prompt "Du har sat streger for biler. Der er 6 hele bundter med 5 og 3 streger til sidst. Hvor mange biler er det?"@da ;
+  f:answer 33 ;
+  f:hint "Tæl 5 ad gangen for hvert bundt."@da ;
+  f:because "5, 10, 15, 20, 25, 30. Og så 31, 32, 33."@da .
+
+f:sortere-data-glemt a f:NumberTask ; f:exercises f:sortere-data ;
+  f:prompt "Der er 20 børn i en klasse. 8 kan bedst lide hunde, 6 kan bedst lide katte, og 3 kan bedst lide fisk. Resten er i gruppen andet. Hvor mange er det?"@da ;
+  f:answer 3 ;
+  f:hint "Tæl videre fra 8. Først 6 mere, så 3 mere. Hvor langt er der op til 20?"@da ;
+  f:because "8 og 6 er 14, og 3 mere er 17. 18, 19, 20: der er 3 i gruppen andet."@da .

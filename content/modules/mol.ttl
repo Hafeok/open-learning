@@ -1,0 +1,133 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: 1 mol er 602.214.076.000.000.000.000.000 enheder. Det er her rundet af til 602 og 21 nuller.
+# Masser af 1 mol: brint 1,008 gram, kulstof 12,011 gram og ilt 15,999 gram. De er rundet af til 1, 12 og 16.
+# Vand er 1 + 1 + 16 = 18 gram, og kuldioxid er 16 + 12 + 16 = 44 gram. Regnet efter i et script.
+# Farverne er de samme som i Atomer: brint er orange, ilt blågrøn. Formlen for vand står i Atomer.
+#
+# Laget af terninger er regnet efter: 6,02 gange 10 i 23. kubikcentimeter på Jordens 510 millioner kvadratkilometer giver 1,2 kilometer.
+# Avogadros konstant blev fastlagt præcist i 2019. Jern: 55,8 gram pr. mol, her rundet af til 56.
+
+f:modul-mol a f:Module ;
+  f:teaches f:mol ;
+  f:question "Hvordan tæller man noget, der er så småt, at man ikke kan se det?"@da ;
+  f:steps (
+    [ f:figure "mol-dozen" ;
+      f:text "12 af noget kalder man et dusin. Det er lige meget, om det er æg eller søm. Et dusin er bare et antal."@da ]
+    [ f:figure "mol-number" ;
+      f:text "Atomer er så små, at man skal bruge et meget større antal. Det hedder et mol. Det er tallet {a:602} med 21 nuller bagefter."@da ;
+      f:sources (
+        [ f:claim "Et mol er 6,02214076 gange 10 i treogtyvende. Det er 602 med 21 nuller, når man runder af."@da ; f:title "Avogadros konstant" ; f:url <https://lex.dk/Avogadros_konstant> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mol-earth" ;
+      f:text "Så stort er det. Tag 1 mol {a:sukkerterninger} på 1 centimeter. Læg dem ud over hele {b:Jorden}, også havene. Så bliver laget over 1 kilometer højt. Men 1 mol atomer kan ligge i din hånd."@da ]
+    [ f:figure "mol-weigh" ;
+      f:text "Ingen kan tælle så langt. Man vejer i stedet. Vejer 1 søm 5 gram, og vejer {a:hele posen} 500 gram, så er der 100 søm."@da ]
+    [ f:figure "mol-carbon" ;
+      f:text "Sådan gør man også med atomer. 1 mol {a:brint} vejer cirka 1 gram, 1 mol kulstof 12 gram og 1 mol {b:ilt} 16 gram. Antallet er det samme, men atomerne er ikke lige tunge."@da ]
+    [ f:figure "mol-why-12" ;
+      f:text "Hvorfor passer tallene så pænt? Et kulstofatom har 12 tunge dele i midten, og et brintatom har kun 1. Så vejer kulstof 12 gange så meget. Man valgte tallet for et mol sådan, at 1 mol kulstof vejer 12 gram."@da ;
+      f:sources (
+        [ f:claim "Et mol blev valgt, så 12 gram kulstof-12 er 1 mol."@da ; f:title "Mol (enhed for stofmængde)" ; f:url <https://lex.dk/mol_-_enhed_for_stofmængde> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mol-glass" ;
+      f:text "{b:En lille mundfuld vand} vejer 18 gram. Det er 1 mol vandpartikler. Så mange er der i én mundfuld."@da ]
+    [ f:figure "mol-number" ;
+      f:text "Tallet hedder også Avogadros tal efter italieneren Amedeo Avogadro. Han kendte det ikke selv. Det blev først målt længe efter hans død. Siden 2019 er tallet bestemt helt præcist, så det aldrig ændrer sig."@da ;
+      f:sources (
+        [ f:claim "Tallet blev først bestemt i 1865."@da ; f:title "Avogadros konstant" ; f:url <https://lex.dk/Avogadros_konstant> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Amedeo Avogadro døde i 1856."@da ; f:title "Amedeo Avogadro" ; f:url <https://lex.dk/Amedeo_Avogadro> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Siden 2019 er tallet i et mol bestemt helt præcist."@da ; f:title "SI base unit: mole" ; f:url <https://www.bipm.org/en/si-base-units/mole> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:mol-dusin
+    f:mol-soem
+    f:mol-cifre
+    f:mol-tre-mol-kulstof
+    f:mol-vand
+    f:mol-lige-mange
+    f:mol-hvor-mange-mol
+    f:mol-kuldioxid
+    f:mol-brint-i-vand
+    f:mol-glas-vand
+    f:mol-jern
+    f:mol-samme-antal-vand
+  ) .
+
+f:mol-dusin a f:NumberTask ; f:exercises f:mol ;
+  f:figure "mol-task-trays" ;
+  f:prompt "Hvor mange æg er 3 dusin?"@da ;
+  f:answer 36 ;
+  f:hint "Hvor mange er der i ét dusin?"@da ;
+  f:because "3 gange 12 er 36."@da .
+
+f:mol-soem a f:NumberTask ; f:exercises f:mol ;
+  f:prompt "Et søm vejer 2 gram. En pose med ens søm vejer 40 gram. Posen selv vejer næsten ingenting. Hvor mange søm er der?"@da ;
+  f:answer 20 ;
+  f:hint "Hvor mange gange går 2 op i 40?"@da ;
+  f:because "40 delt med 2 er 20 søm. Du talte dem uden at åbne posen."@da .
+
+f:mol-cifre a f:NumberTask ; f:exercises f:mol ;
+  f:figure "mol-task-zeros" ;
+  f:prompt "1 mol skrives som 602 med 21 nuller bagefter. Hvor mange cifre har tallet?"@da ;
+  f:answer 24 ;
+  f:hint "Et ciffer er et tegn fra 0 til 9. Husk de tre første."@da ;
+  f:because "3 cifre og 21 nuller er 24 cifre."@da .
+
+f:mol-tre-mol-kulstof a f:NumberTask ; f:exercises f:mol ;
+  f:prompt "1 mol kulstof vejer 12 gram. Hvor mange gram vejer 3 mol kulstof?"@da ;
+  f:answer 36 ;
+  f:hint "12 gram for hvert mol."@da ;
+  f:because "3 gange 12 er 36 gram."@da .
+
+f:mol-vand a f:NumberTask ; f:exercises f:mol ;
+  f:figure "mol-task-water" ;
+  f:prompt "Tallene viser, hvor mange gram 1 mol af hvert atom vejer. Hvor mange gram vejer 1 mol af hele vandpartiklen?"@da ;
+  f:answer 18 ;
+  f:hint "Læg de tre tal sammen."@da ;
+  f:because "1 plus 1 plus 16 er 18 gram."@da .
+
+f:mol-lige-mange a f:NumberTask ; f:exercises f:mol ;
+  f:prompt "Du har 1 mol kulstof, der vejer 12 gram, og 1 mol ilt, der vejer 16 gram. Hvor mange flere atomer er der i ilten?"@da ;
+  f:answer 0 ;
+  f:hint "Hvad betyder 1 mol?"@da ;
+  f:because "1 mol er altid det samme antal. Iltatomerne er tungere, men der er ikke flere af dem."@da .
+
+f:mol-hvor-mange-mol a f:NumberTask ; f:exercises f:mol ;
+  f:prompt "1 mol kulstof vejer 12 gram. Hvor mange mol er der i 60 gram kulstof?"@da ;
+  f:answer 5 ;
+  f:hint "Hvor mange gange går 12 op i 60?"@da ;
+  f:because "60 delt med 12 er 5 mol."@da .
+
+f:mol-kuldioxid a f:NumberTask ; f:exercises f:mol ;
+  f:figure "mol-task-co2" ;
+  f:prompt "Kuldioxid er bygget af 1 kulstofatom og 2 iltatomer. Tallene viser gram for 1 mol. Hvor mange gram vejer 1 mol kuldioxid?"@da ;
+  f:answer 44 ;
+  f:hint "Læg alle tre tal sammen."@da ;
+  f:because "16 plus 12 plus 16 er 44 gram."@da .
+
+f:mol-brint-i-vand a f:NumberTask ; f:exercises f:mol ;
+  f:prompt "Der er 2 brintatomer i hver vandpartikel. Hvor mange mol brintatomer er der i 4 mol vandpartikler?"@da ;
+  f:answer 8 ;
+  f:hint "Tænk på 4 vandpartikler først. Hvor mange brintatomer har de?"@da ;
+  f:because "2 for hver vandpartikel. 2 gange 4 er 8 mol."@da .
+
+f:mol-glas-vand a f:NumberTask ; f:exercises f:mol ;
+  f:prompt "1 mol vand vejer 18 gram. Hvor mange mol vand er der i 180 gram?"@da ;
+  f:answer 10 ;
+  f:hint "Hvor mange gange går 18 op i 180?"@da ;
+  f:because "180 delt med 18 er 10 mol. Det er cirka et lille glas vand."@da .
+
+f:mol-jern a f:NumberTask ; f:exercises f:mol ;
+  f:prompt "1 mol jern vejer 56 gram. Et søm af jern vejer 28 gram. Hvor mange søm skal der til for at få 1 mol jern?"@da ;
+  f:answer 2 ;
+  f:hint "Hvor mange gange kan du tage 28 ud af 56?"@da ;
+  f:because "56 delt med 28 er 2 søm. Så ligger der 602 med 21 nuller jernatomer i din hånd."@da .
+
+f:mol-samme-antal-vand a f:NumberTask ; f:exercises f:mol ;
+  f:prompt "Du har 36 gram vand og 24 gram kulstof. 1 mol vand vejer 18 gram, og 1 mol kulstof vejer 12 gram. Hvor mange mol er der i alt?"@da ;
+  f:answer 4 ;
+  f:hint "Regn hver for sig først."@da ;
+  f:because "36 delt med 18 er 2 mol, og 24 delt med 12 er 2 mol. Det er 4 mol i alt."@da .

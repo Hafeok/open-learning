@@ -1,0 +1,197 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: rækkefølger og ledeord er sorteret med den danske rækkefølge (æ, ø, å til sidst) i et lille script.
+#
+# Hver kilde er åbnet og læst, før den blev skrevet ind. Ordnet.dk kunne ikke åbnes, så udtale og betydninger herfra er ikke brugt.
+
+f:modul-ordbog a f:Module ;
+  f:teaches f:ordbog ;
+  f:question "Hvordan slår man et ord op, når man ikke ved, hvordan det staves?"@da ;
+  f:steps (
+    [ f:figure "dict-entry" ;
+      f:text "Her er et stykke af en ordbog. Det tykke ord forrest er {a:opslagsordet}. Efter det kommer noget om selve ordet. Så kommer {b:forklaringerne}, og de har hver sit nummer."@da ;
+      f:sources (
+        [ f:claim "Opslagsordet er det ord, man slår op under i en ordbog."@da ; f:title "Opslagsord" ; f:url <https://da.wikipedia.org/wiki/Opslagsord> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dict-two" ;
+      f:text "Der er to slags at vælge imellem. {a:Retskrivningsordbogen} fortæller, hvordan et ord bliver stavet og bøjet. {b:Den Danske Ordbog} fortæller også, hvad det betyder. Begge ligger på nettet. Søger du dér, finder maskinen pladsen, men du skal stadig vælge den rigtige forklaring."@da ;
+      f:sources (
+        [ f:claim "Retskrivningsordbogen ligger gratis på nettet og viser, hvordan ord staves og bøjes."@da ; f:title "Retskrivningsordbogen" ; f:url <https://da.wikipedia.org/wiki/Retskrivningsordbogen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Den Danske Ordbog forklarer ords betydning."@da ; f:title "Den Danske Ordbog" ; f:url <https://da.wikipedia.org/wiki/Den_Danske_Ordbog> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dict-find" ;
+      f:text "Ordene står i alfabetisk orden. Så slå op cirka dér, hvor du tror, ordet er. Er du kommet for langt, så gå tilbage. Øverst står sidens {a:første} og {b:sidste} ord. Ligger dit ord imellem dem, er du på den rigtige side."@da ]
+    [ f:figure "dict-base" ;
+      f:text "Du leder efter bøgerne, men det har ikke sin egen plads. Ordbogen samler alle former ét sted, under grundformen {b:bog}. Ellers skulle bogen være mange gange så tyk. Så spørg: Hvad hedder én af dem, eller hvad vil man gøre? Og hedder det større, så led under stor, for det er samme ord."@da ;
+      f:sources (
+        [ f:claim "Større er en bøjet form af stor."@da ; f:title "større" ; f:url <https://da.wiktionary.org/wiki/større> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dict-short" ;
+      f:text "Lige efter ordet står en lille {a:forkortelse}. Den siger, hvad det er for en slags ord. Med sb er det et substantiv, altså navn på noget. Med vb er det et verbum, altså noget, man gør. Med adj er det et adjektiv, og det fortæller, hvordan noget er."@da ;
+      f:sources (
+        [ f:claim "Ordbogen forkorter substantiv til sb., verbum til vb. og adjektiv til adj."@da ; f:title "Retskrivningsordbogen" ; f:url <https://ro.dsn.dk/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dict-endings" ;
+      f:text "Så kommer nogle små {a:endelser} med en streg foran. Sæt dem på ordet, én ad gangen. Hus, huset, huse, husene. Sådan ser du, om det hedder en eller et. Er det et substantiv, og ender den første på t, så hedder det et hus."@da ;
+      f:sources (
+        [ f:claim "Hus bliver bøjet hus, huset, huse, husene."@da ; f:title "Substantiv" ; f:url <https://da.wikipedia.org/wiki/Substantiv> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dict-numbers" ;
+      f:text "Har et ord flere betydninger, får de hvert sit {b:nummer}. Tag den sætning, du kom fra, og prøv numrene ét ad gangen. Som regel giver kun ét af dem mening. Passer to, må du læse lidt mere af teksten. Ordbogen kender ikke din sætning."@da ]
+    [ f:figure "dict-paradox" ;
+      f:text "Hvad nu, hvis du skriver {a:val} og ikke finder dyret? Så har du allerede lært noget. Sådan staves det nemlig ikke! Ordbogen svarer altså også, når ordet ikke er der. Du skal bare gætte igen."@da ]
+    [ f:figure "dict-suspects" ;
+      f:text "Det er de samme lyde, der snyder igen og igen. Hører du j først, så prøv også {a:hj} og {a:gj}. Hører du v, så prøv {b:hv}. Hører du sj, så prøv {a:ch} og {a:sh}. Og hører du s eller k, så prøv {b:c}."@da ]
+    [ f:figure "dict-who" ;
+      f:text "Hvem bestemmer, hvordan ord staves? Det gør Dansk Sprognævn. De laver {a:Retskrivningsordbogen}. Skoler og kontorer i stat og kommuner skal følge den, for det siger loven. I et brev til en ven må du stave, som du vil."@da ;
+      f:sources (
+        [ f:claim "Dansk Sprognævn bestemmer stavemåden, og skoler og det offentlige skal følge den."@da ; f:title "Retskrivningsloven" ; f:url <https://da.wikipedia.org/wiki/Retskrivningsloven> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dict-why-one" ;
+      f:text "Hvorfor skal alle stave ens? Manden bag en ordbog fra 1872 ville skrive {a:sitron} og {a:stasjon}, for det ligner lyden. Vi endte med {b:citron} og {b:station}, som ligner de sprog, ordene kom fra. Det vigtigste er, at vi er enige. Ellers kan man ikke finde ordet i ordbogen."@da ;
+      f:sources (
+        [ f:claim "Svend Grundtvig ville stave sitron og stasjon, men de står ikke i hans ordbog fra 1872, for det måtte han ikke."@da ; f:title "Retskrivning" ; f:url <https://lex.dk/retskrivning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dict-double" ;
+      f:text "Er der så altid kun én rigtig måde? Næsten altid. Nogle ord må staves på to måder, og så står {a:begge} i ordbogen. I 1986 måtte man begynde at skrive majonæse ved siden af mayonnaise. Siden er der blevet færre af den slags ord."@da ;
+      f:sources (
+        [ f:claim "Majonæse kom med i 1986 ved siden af mayonnaise. I 2001 og 2012 blev der færre ord med to stavemåder."@da ; f:title "Retskrivningsordbogen" ; f:url <https://lex.dk/Retskrivningsordbogen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dict-meaning" ;
+      f:text "Hvem bestemmer så, hvad ord betyder? Det gør alle, der bruger dem. De, der laver ordbogen, samler {a:tekster med millioner af ord}: bøger, aviser og breve. Så ser de efter, hvordan ordet bliver brugt, og skriver det ned. De er mere som forskere end som dommere."@da ;
+      f:sources (
+        [ f:claim "Ordbogen bygger på tekster med cirka 40 millioner ord, også private breve."@da ; f:title "Den Danske Ordbog" ; f:url <https://da.wikipedia.org/wiki/Den_Danske_Ordbog> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dict-new" ;
+      f:text "Derfor bliver en ordbog aldrig færdig. Hvert år kommer der cirka 150 {a:nye ord} med i Retskrivningsordbogen. Et ord skal være almindeligt, før det kommer med, så bogen halter altid lidt bagefter. Ord, som næsten ingen bruger mere, kan ryge ud."@da ;
+      f:sources (
+        [ f:claim "Der kommer cirka 150 nye opslag om året."@da ; f:title "Retskrivningsordbogen" ; f:url <https://da.wikipedia.org/wiki/Retskrivningsordbogen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "De ord, der er mest brugt i dag, er med. Ord, der ikke længere er almindelige, kan blive fjernet."@da ; f:title "Hvilke ord er med i Retskrivningsordbogen?" ; f:url <https://ro.dsn.dk/hvilke-ord-er-med-i-retskrivningsordbogen/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dict-missing" ;
+      f:text "Kan et ord være rigtigt, selv om det ikke er der? På dansk må man sætte ord sammen, som man har brug for. En {a:flodheste}{b:flødebolle} står ikke i nogen ordbog, men du forstod det med det samme. Mangler et kort, almindeligt ord, er det nok stavet forkert. Mangler et langt ord, så slå delene op hver for sig."@da ;
+      f:sources (
+        [ f:claim "Der kan altid dannes nye sammensatte ord på dansk."@da ; f:title "Dansk" ; f:url <https://lex.dk/dansk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "dict-big" ;
+      f:text "Der findes en dansk ordbog på 28 bind. Den blev trykt fra 1918 til 1956. Man blev ved med at samle små stykker af rigtige tekster. Til sidst var der cirka to en halv million. Nu ligger den på nettet, og dér er det hurtigere at bladre."@da ;
+      f:sources (
+        [ f:claim "Ordbogen er på 28 bind fra 1918 til 1956 og bygger på cirka 2,5 millioner citater."@da ; f:title "Ordbog over det danske Sprog" ; f:url <https://lex.dk/Ordbog_over_det_danske_Sprog> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:ordbog-hj-ord
+    f:ordbog-ledeord
+    f:ordbog-grundform-boern
+    f:ordbog-grundform-gik
+    f:ordbog-grundform-foedder
+    f:ordbog-stumt-hjul
+    f:ordbog-stumt-hvid
+    f:ordbog-chokolade
+    f:ordbog-blad-robaad
+    f:ordbog-blad-bog
+    f:ordbog-blad-sav
+    f:ordbog-former-af-hest
+    f:ordbog-taelle-substantiver
+  ) .
+
+f:ordbog-hj-ord a f:OrderTask ; f:exercises f:ordbog ;
+  f:prompt "Læg ordene, som de står i ordbogen."@da ;
+  f:order ( "hjelm"@da "hjul"@da "hjælp"@da "hjørne"@da ) ;
+  f:hint "De to første bogstaver er ens hele vejen. Hvor er der forskel? Husk, hvor æ og ø hører til."@da ;
+  f:because "Du kendte allerede alfabetisk orden. Den er nøglen til hele bogen."@da .
+
+f:ordbog-ledeord a f:NumberTask ; f:exercises f:ordbog ;
+  f:prompt "Øverst på siden står hjort og hoved. Alle ord på siden ligger mellem de to. Her er fem ord: hjul, hop, honning, hjem og hund. Hvor mange af dem er på den side?"@da ;
+  f:answer 3 ;
+  f:hint "Et ord skal komme efter hjort og før hoved. Se på det andet bogstav og så det tredje."@da ;
+  f:because "Hjul, hop og honning er der. Hjem kommer før hjort, og hund kommer efter hoved."@da .
+
+f:ordbog-grundform-boern a f:BuildWordTask ; f:exercises f:ordbog ;
+  f:prompt "Du vil slå ordet børnene op. Byg det ord, du skal lede efter."@da ;
+  f:word "barn" ; f:parts ( "b" "a" "r" "n" ) ; f:distractors ( "ø" "e" ) ;
+  f:hint "Sæt en eller et foran. Hvad hedder det, når der kun er én?"@da ;
+  f:because "Man siger et barn. Vokalen skifter, når der er flere, så man leder et helt andet sted i bogen."@da .
+
+f:ordbog-grundform-gik a f:BuildWordTask ; f:exercises f:ordbog ;
+  f:prompt "Du vil slå ordet gik op. Byg det ord, du skal lede efter."@da ;
+  f:word "gå" ; f:parts ( "g" "å" ) ; f:distractors ( "i" "k" ) ;
+  f:hint "Sæt i dag vil jeg foran. Hvad gør du så?"@da ;
+  f:because "I går gik jeg, men i dag vil jeg gå. Ordbøger har aftalt at bruge den form, der kan stå efter vil."@da .
+
+f:ordbog-grundform-foedder a f:BuildWordTask ; f:exercises f:ordbog ;
+  f:prompt "Du vil slå ordet fødder op. Byg det ord, du skal lede efter."@da ;
+  f:word "fod" ; f:parts ( "f" "o" "d" ) ; f:distractors ( "ø" "e" ) ;
+  f:hint "Du har to af dem. Hvad hedder den ene?"@da ;
+  f:because "Man siger en fod. Her skifter ordet også vokal, når der er flere."@da .
+
+f:ordbog-stumt-hjul a f:BuildWordTask ; f:exercises f:ordbog ;
+  f:prompt "Du har ledt under ju, men ordet er der ikke. Det er rundt, og der er to på en cykel. Byg ordet."@da ;
+  f:word "hjul" ; f:parts ( "hj" "u" "l" ) ; f:distractors ( "j" "gj" ) ;
+  f:hint "Ordet begynder med samme lyd som jul. Hvilke andre måder kan den lyd skrives på?"@da ;
+  f:because "Der er et stumt h foran. Nu ved du, hvor du skal slå op næste gang."@da .
+
+f:ordbog-stumt-hvid a f:BuildWordTask ; f:exercises f:ordbog ;
+  f:prompt "Du har ledt under vi, men ordet er der ikke. Det er farven på sne. Byg ordet."@da ;
+  f:word "hvid" ; f:parts ( "hv" "i" "d" ) ; f:distractors ( "v" "t" ) ;
+  f:hint "Mange spørgeord begynder på samme måde, for eksempel hvor og hvem."@da ;
+  f:because "Man kan ikke høre h, men det står der. Det gør det også i hval og hvalp."@da .
+
+f:ordbog-chokolade a f:BuildWordTask ; f:exercises f:ordbog ;
+  f:prompt "Du har ledt under sj, men ordet er der ikke. Det er brunt og sødt og lavet af kakaobønner. Byg ordet."@da ;
+  f:word "chokolade" ; f:parts ( "ch" "o" "ko" "la" "de" ) ; f:distractors ( "sj" "sh" ) ;
+  f:hint "Det begynder med de samme to bogstaver som chef."@da ;
+  f:because "Ordet er kommet langvejs fra og har beholdt sit ch. Derfor passer lyden og bogstaverne dårligt sammen."@da ;
+  f:sources (
+    [ f:claim "Ordet kommer via spansk fra chocolatl på det aztekiske sprog nahuatl."@da ; f:title "Chokolade" ; f:url <https://lex.dk/chokolade> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:tekst-blad a f:Passage ; f:lines (
+    "Den grønne, flade del af en plante."@da
+    "Et hæfte med tekst og billeder, som kommer hver uge."@da
+    "Et stykke papir, der sidder i en bog."@da
+    "Den brede ende af en åre."@da
+    "Den tynde del af en sav, som har tænder."@da
+    "Den del af en kniv, man skærer med."@da
+  ) .
+
+f:ordbog-blad-robaad a f:EvidenceTask ; f:exercises f:ordbog ;
+  f:prompt "Vi roede så hårdt, at bladet på den ene åre knækkede. Hvilken betydning er det? Peg på den."@da ;
+  f:passage f:tekst-blad ;
+  f:evidence ( "Den brede ende af en åre."@da ) ;
+  f:hint "Sæt forklaringerne ind i sætningen, én ad gangen."@da ;
+  f:because "Man ror med en åre, så sammenhængen peger på den. Ordbogen gav dig valgene, og sætningen valgte."@da ;
+  f:sources (
+    [ f:claim "Enden af en åre hedder et åreblad."@da ; f:title "Åre" ; f:url <https://da.wikipedia.org/wiki/Åre_(roning)> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:ordbog-blad-bog a f:EvidenceTask ; f:exercises f:ordbog ;
+  f:prompt "Et blad var revet ud, så side 11 og 12 manglede. Hvilken betydning er det? Peg på den."@da ;
+  f:passage f:tekst-blad ;
+  f:evidence ( "Et stykke papir, der sidder i en bog."@da ) ;
+  f:hint "Hvad er det, der har sidetal på?"@da ;
+  f:because "Et blad i en bog har to sider, og de har hver sit tal. Det har bladet på et træ ikke."@da .
+
+f:ordbog-blad-sav a f:EvidenceTask ; f:exercises f:ordbog ;
+  f:prompt "Bladet er sløvt, så vi kan ikke komme gennem brættet. Hvilken betydning er det? Peg på den."@da ;
+  f:passage f:tekst-blad ;
+  f:evidence ( "Den tynde del af en sav, som har tænder."@da ) ;
+  f:hint "Hvad bruger man, når man vil gennem et bræt?"@da ;
+  f:because "Man kommer gennem et bræt med en sav og ikke med en kniv. Bladet på en sav er tyndt og fladt ligesom et blad på et træ."@da ;
+  f:sources (
+    [ f:claim "En sav har et savblad med tænder."@da ; f:title "Sav" ; f:url <https://da.wikipedia.org/wiki/Sav> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:ordbog-former-af-hest a f:NumberTask ; f:exercises f:ordbog ;
+  f:figure "dict-task-hest" ;
+  f:prompt "Her er et opslag. Sæt endelserne på. Hvor mange forskellige former af ordet får du, når du tæller det første med?"@da ;
+  f:answer 4 ;
+  f:hint "Hver streg står i stedet for ordet. Skriv dem ned eller sig dem højt."@da ;
+  f:because "Hest, hesten, heste og hestene. Det er fire former, men de har kun ét opslag."@da .
+
+f:ordbog-taelle-substantiver a f:NumberTask ; f:exercises f:ordbog ;
+  f:prompt "Fem ord skal have en forkortelse: cykel, skrive, rød, hund og læse. Hvor mange af dem skal have sb?"@da ;
+  f:answer 2 ;
+  f:hint "Et substantiv er navn på noget. Kan du sætte en eller et foran?"@da ;
+  f:because "Man siger en cykel og en hund. Skrive og læse er noget, man gør, og rød fortæller, hvordan noget er."@da .

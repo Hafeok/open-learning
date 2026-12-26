@@ -1,0 +1,211 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Konceptet kræver ingenting. Derfor er der ingen tal, man skal tælle eller regne med.
+#
+# Kontrol af facit:
+# - Pilene på kasse 1-10 og bold 1-5 er tegnet ud fra tal. Et særskilt script lægger kræfterne sammen med fortegn
+#   og finder samme facit: nul er stille, ellers glider kassen den vej, summen peger.
+# - Kasserne står på glat is, så gnidning ikke kan holde dem fast.
+# - Hverdagsting: et skub flytter væk fra den, der gør det, og et træk flytter hen mod. Kilden på hvert kort er
+#   definitionen af kraft (størrelse og retning) eller inertiens lov (uden kraft ingen ændring).
+#
+# De nye trin: inertiens lov, kraft og modkraft og friktion er Newtons love.
+# Voyager 1 blev sendt op 5. september 1977 og har kun små dyser til at dreje sig med.
+
+f:modul-skubbe-traekke a f:Module ;
+  f:teaches f:skubbe-traekke ;
+  f:question "Hvordan kan vinden flytte et helt skib?"@da ;
+  f:steps (
+    [ f:figure "ball-still" ;
+      f:text "En bold ligger helt stille. Den bliver liggende, indtil noget skubber eller trækker i den."@da ]
+    [ f:figure "push-or-pull" ;
+      f:text "Når du {a:skubber}, flytter du noget væk fra dig. Når du {b:trækker}, flytter du det hen mod dig."@da ]
+    [ f:figure "push-start-stop" ;
+      f:text "{a:Et skub} kan få en bold til at starte. Triller bolden allerede, kan et skub imod den bremse den, så den stopper."@da ]
+    [ f:figure "push-turn" ;
+      f:text "{a:Et skub} fra siden får bolden til at skifte retning."@da ]
+    [ f:figure "push-small-big" ;
+      f:text "{a:Et stort skub} giver mere fart end et lille. På tegningerne viser pilen skubbet. Jo længere pilen er, jo større er skubbet."@da ]
+    [ f:figure "force-heavy" ;
+      f:text "Skub lige hårdt til to vogne. Den {b:lette vogn} får mest fart. Jo tungere noget er, jo sværere er det at sætte i gang. Det er også sværere at stoppe igen."@da ]
+    [ f:figure "push-both-sides" ;
+      f:text "To kan skubbe på samme tid. Er {a:det ene skub} og {b:det andet skub} lige store og lige imod hinanden, bliver kassen stående."@da ]
+    [ f:figure "force-shape" ;
+      f:text "To skub kan også ændre på formen. {a:Leret} bliver fladt, når det får {b:et skub} fra hver side. Kassen gør det samme, bare så lidt, at du ikke kan se det."@da ]
+    [ f:figure "force-back" ;
+      f:text "Tag rulleskøjter på, og {a:skub til en væg}. Så triller du baglæns. {b:Væggen skubber} nemlig igen, lige så hårdt som dig. Alt, du skubber til, skubber tilbage."@da ]
+    [ f:figure "force-no-touch" ;
+      f:text "Nogle træk virker, uden at noget rører. Jorden {a:trækker} i æblet, så det falder. En magnet {a:trækker} i sømmet, før de rører hinanden."@da ]
+    [ f:figure "force-grass-ice" ;
+      f:text "Hvorfor stopper bolden så af sig selv på græs? Det gør den heller ikke. Græsset gnider mod den og bremser den. Is gnider meget lidt, så dér glider {a:pucken} langt."@da ]
+    [ f:figure "force-voyager" ;
+      f:text "Hvad nu, hvis slet intet bremsede? Så ville tingen aldrig stoppe. {b:Rumsonden} Voyager 1 blev sendt op i 1977. Den flyver stadig {a:lige ud}, og ingen motor skubber på."@da ;
+      f:sources (
+        [ f:claim "En ting i bevægelse fortsætter med samme fart i en ret linje, når ingen ydre kraft virker på den."@da ; f:title "Inertiens lov" ; f:url <https://lex.dk/inertiens_lov> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Voyager 1 blev sendt op i 1977."@da ; f:title "Rumfart" ; f:url <https://lex.dk/rumfart> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "ship-in-wind" ;
+      f:text "Skub og træk hedder med ét ord kræfter. Vinden kan også skubbe. {a:Sejlet} er stort, så der er plads til, at meget vind skubber på én gang. Sådan flytter vinden et helt skib."@da ]
+  ) ;
+  f:tasks (
+    f:skubbe-traekke-til-hverdag
+    f:skubbe-traekke-i-huset
+    f:skubbe-traekke-maskiner
+    f:skubbe-traekke-starte-stoppe
+    f:skubbe-traekke-fodbold
+    f:skubbe-traekke-stort-og-lille
+    f:skubbe-traekke-to-skub
+    f:skubbe-traekke-skub-og-traek-sammen
+    f:skubbe-traekke-snor-og-stok
+    f:skubbe-traekke-vogne
+    f:skubbe-traekke-puck
+    f:skubbe-traekke-rulleskoejter
+  ) .
+
+f:skubbe-traekke-til-hverdag a f:SortTask ; f:exercises f:skubbe-traekke ;
+  f:prompt "Her er en barnevogn, en fiskestang, en slæde med snor og en trillebør. Hvad skubber man, og hvad trækker man i?"@da ;
+  f:groups (
+    [ f:label "Skubber"@da ; f:cards ( f:skub-barnevogn f:skub-trilleboer ) ]
+    [ f:label "Trækker"@da ; f:cards ( f:traek-fiskestang f:traek-slaede ) ]
+  ) ;
+  f:hint "Kommer tingen foran dig, eller kommer den efter dig?"@da ;
+  f:because "Barnevognen og trillebøren skubber man foran sig. Slæden og fisken trækker man hen mod sig."@da .
+
+f:skubbe-traekke-i-huset a f:SortTask ; f:exercises f:skubbe-traekke ;
+  f:prompt "Lukke en skuffe, plukke et æble, ringe på en dør, tage en sok af og åbne en skuffe. Skubber du, eller trækker du?"@da ;
+  f:groups (
+    [ f:label "Skubber"@da ; f:cards ( f:skub-luk-skuffe f:skub-doerklokke ) ]
+    [ f:label "Trækker"@da ; f:cards ( f:traek-aeble f:traek-sok f:traek-aabn-skuffe ) ]
+  ) ;
+  f:hint "Flytter din hånd tingen væk fra dig eller hen mod dig?"@da ;
+  f:because "Når du lukker skuffen og ringer på, skubber du væk fra dig. Æblet, sokken og den lukkede skuffe trækker du hen mod dig."@da .
+
+f:skubbe-traekke-maskiner a f:SortTask ; f:exercises f:skubbe-traekke ;
+  f:prompt "En kran løfter, et lokomotiv og en traktor har vogne, en sejlbåd får vind, og en sneplov rydder sne. Er det skub eller træk?"@da ;
+  f:groups (
+    [ f:label "Et skub"@da ; f:cards ( f:skub-sejlbaad f:skub-sneplov ) ]
+    [ f:label "Et træk"@da ; f:cards ( f:traek-kran f:traek-lokomotiv f:traek-traktor ) ]
+  ) ;
+  f:hint "Er det, der flytter, foran eller bagved? Kranen har kun en wire."@da ;
+  f:because "Vinden skubber til sejlet, og sneploven skubber sneen foran sig. Kranen, lokomotivet og traktoren trækker."@da .
+
+f:skubbe-traekke-starte-stoppe a f:SortTask ; f:exercises f:skubbe-traekke ;
+  f:prompt "Sort pil: den vej triller bolden. Ingen sort pil: bolden ligger stille. Orange pil: et skub. Hvad gør skubbet?"@da ;
+  f:groups (
+    [ f:label "Starter den"@da ; f:cards ( f:bold-2 f:bold-5 ) ]
+    [ f:label "Bremser den"@da ; f:cards ( f:bold-3 ) ]
+    [ f:label "Skifter dens retning"@da ; f:cards ( f:bold-1 f:bold-4 ) ]
+  ) ;
+  f:hint "Se først, om bolden triller. Se så, om skubbet kommer imod den eller fra siden."@da ;
+  f:because "Bold 2 og 5 lå stille, så de starter. Bold 3 får skubbet lige imod sig. Bold 1 og 4 får det fra siden."@da .
+
+f:skubbe-traekke-fodbold a f:SortTask ; f:exercises f:skubbe-traekke ;
+  f:prompt "Et afspark, en bold i nettet, et frispark, en målmand og et skud på stolpen. Hvad sker der med bolden?"@da ;
+  f:groups (
+    [ f:label "Starter"@da ; f:cards ( f:fodbold-afspark f:fodbold-frispark ) ]
+    [ f:label "Stopper"@da ; f:cards ( f:fodbold-i-nettet f:fodbold-maalmand ) ]
+    [ f:label "Skifter retning"@da ; f:cards ( f:fodbold-stolpen ) ]
+  ) ;
+  f:hint "Hvor ligger bolden stille, før nogen rører den?"@da ;
+  f:because "Ved afspark og frispark ligger bolden stille først. Nettet og målmanden stopper den. Stolpen sender den en anden vej."@da .
+
+f:skubbe-traekke-stort-og-lille a f:SortTask ; f:exercises f:skubbe-traekke ;
+  f:prompt "Fire ens bolde ligger stille. Pilen viser skubbet. Hvilke bolde får mest fart?"@da ;
+  f:groups (
+    [ f:label "Mest fart"@da ; f:cards ( f:skud-2 f:skud-4 ) ]
+    [ f:label "Mindst fart"@da ; f:cards ( f:skud-1 f:skud-3 ) ]
+  ) ;
+  f:hint "Jo længere pil, jo større skub."@da ;
+  f:because "Bold 2 og 4 får et stort skub. Et stort skub giver mere fart."@da .
+
+f:skubbe-traekke-to-skub a f:SortTask ; f:exercises f:skubbe-traekke ;
+  f:prompt "Fem kasser står på glat is. Pilene er skub. Jo længere pil, jo større skub. Hvad gør kasserne?"@da ;
+  f:groups (
+    [ f:label "Glider til venstre"@da ; f:cards ( f:kasse-1 ) ]
+    [ f:label "Bliver stående"@da ; f:cards ( f:kasse-2 f:kasse-4 ) ]
+    [ f:label "Glider til højre"@da ; f:cards ( f:kasse-3 f:kasse-5 ) ]
+  ) ;
+  f:hint "Er de to skub lige store? Hvis ikke, vinder det største."@da ;
+  f:because "Kasse 2 og 4 får to lige store skub mod hinanden. De andre glider den vej, det største skub peger."@da .
+
+f:skubbe-traekke-skub-og-traek-sammen a f:SortTask ; f:exercises f:skubbe-traekke ;
+  f:prompt "Fem kasser står på glat is. Pile ind mod kassen er skub. Pile væk fra kassen er træk. Hvad gør kasserne?"@da ;
+  f:groups (
+    [ f:label "Glider til venstre"@da ; f:cards ( f:kasse-8 f:kasse-10 ) ]
+    [ f:label "Bliver stående"@da ; f:cards ( f:kasse-7 ) ]
+    [ f:label "Glider til højre"@da ; f:cards ( f:kasse-6 f:kasse-9 ) ]
+  ) ;
+  f:hint "Se på, hvilken vej pilene peger. Peger de samme vej, hjælper de hinanden."@da ;
+  f:because "Kasse 7 får to lige store træk hver sin vej. Ved kasse 8 og 9 peger begge pile samme vej. Ved kasse 6 og 10 vinder den længste pil."@da .
+
+f:skubbe-traekke-snor-og-stok a f:SortTask ; f:exercises f:skubbe-traekke ;
+  f:prompt "Du har en kost, en kæde, en lineal, en snor og en stok. Hvilke kan skubbe til en bold, og hvilke kan kun trække?"@da ;
+  f:groups (
+    [ f:label "Kan skubbe"@da ; f:cards ( f:ting-kost f:ting-lineal f:ting-stok ) ]
+    [ f:label "Kan kun trække"@da ; f:cards ( f:ting-kaede f:ting-snor ) ]
+  ) ;
+  f:hint "Prøv at skubbe med en snor. Hvad gør den?"@da ;
+  f:because "Kosten, linealen og stokken er stive. Kæden og snoren bukker sammen, når man skubber, så de kan kun trække."@da .
+
+f:skub-barnevogn a f:Card ; f:label "barnevogn"@da ; f:figure "push-pram" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
+f:skub-trilleboer a f:Card ; f:label "trillebør"@da ; f:figure "push-barrow" ; f:source <https://lex.dk/trilleb%C3%B8r> .
+f:traek-fiskestang a f:Card ; f:label "fiskestang"@da ; f:figure "pull-fishing" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
+f:traek-slaede a f:Card ; f:label "slæde med snor"@da ; f:figure "pull-sledge" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
+f:skub-luk-skuffe a f:Card ; f:label "lukke en skuffe"@da ; f:figure "drawer-close" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
+f:skub-doerklokke a f:Card ; f:label "ringe på en dør"@da ; f:figure "door-bell" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
+f:traek-aeble a f:Card ; f:label "plukke et æble"@da ; f:figure "apple-tree" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
+f:traek-sok a f:Card ; f:label "tage en sok af"@da ; f:figure "sock-off" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
+f:traek-aabn-skuffe a f:Card ; f:label "åbne en skuffe"@da ; f:figure "drawer-open" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
+f:skub-sejlbaad a f:Card ; f:label "sejlbåd"@da ; f:figure "sail-boat" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
+f:skub-sneplov a f:Card ; f:label "sneplov"@da ; f:figure "snow-plough" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
+f:traek-kran a f:Card ; f:label "kran"@da ; f:figure "crane" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
+f:traek-lokomotiv a f:Card ; f:label "lokomotiv"@da ; f:figure "locomotive" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
+f:traek-traktor a f:Card ; f:label "traktor med vogn"@da ; f:figure "tractor" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
+f:bold-1 a f:Card ; f:label "bold 1"@da ; f:figure "ball-a" ; f:source <https://lex.dk/inertiens_lov> .
+f:bold-2 a f:Card ; f:label "bold 2"@da ; f:figure "ball-b" ; f:source <https://lex.dk/inertiens_lov> .
+f:bold-3 a f:Card ; f:label "bold 3"@da ; f:figure "ball-c" ; f:source <https://lex.dk/inertiens_lov> .
+f:bold-4 a f:Card ; f:label "bold 4"@da ; f:figure "ball-d" ; f:source <https://lex.dk/inertiens_lov> .
+f:bold-5 a f:Card ; f:label "bold 5"@da ; f:figure "ball-e" ; f:source <https://lex.dk/inertiens_lov> .
+f:fodbold-afspark a f:Card ; f:label "afspark"@da ; f:figure "kick-start" ; f:source <https://lex.dk/inertiens_lov> .
+f:fodbold-frispark a f:Card ; f:label "frispark"@da ; f:figure "kick-penalty" ; f:source <https://lex.dk/inertiens_lov> .
+f:fodbold-i-nettet a f:Card ; f:label "bold i nettet"@da ; f:figure "ball-in-net" ; f:source <https://lex.dk/inertiens_lov> .
+f:fodbold-maalmand a f:Card ; f:label "målmand"@da ; f:figure "keeper" ; f:source <https://lex.dk/inertiens_lov> .
+f:fodbold-stolpen a f:Card ; f:label "skud på stolpen"@da ; f:figure "hit-post" ; f:source <https://lex.dk/inertiens_lov> .
+f:skud-1 a f:Card ; f:label "bold 1"@da ; f:figure "speed-a" ; f:source <https://lex.dk/impulss%C3%A6tningen> .
+f:skud-2 a f:Card ; f:label "bold 2"@da ; f:figure "speed-b" ; f:source <https://lex.dk/impulss%C3%A6tningen> .
+f:skud-3 a f:Card ; f:label "bold 3"@da ; f:figure "speed-c" ; f:source <https://lex.dk/impulss%C3%A6tningen> .
+f:skud-4 a f:Card ; f:label "bold 4"@da ; f:figure "speed-d" ; f:source <https://lex.dk/impulss%C3%A6tningen> .
+f:kasse-1 a f:Card ; f:label "kasse 1"@da ; f:figure "crate-a" ; f:source <https://lex.dk/inertiens_lov> .
+f:kasse-2 a f:Card ; f:label "kasse 2"@da ; f:figure "crate-b" ; f:source <https://lex.dk/inertiens_lov> .
+f:kasse-3 a f:Card ; f:label "kasse 3"@da ; f:figure "crate-c" ; f:source <https://lex.dk/inertiens_lov> .
+f:kasse-4 a f:Card ; f:label "kasse 4"@da ; f:figure "crate-d" ; f:source <https://lex.dk/inertiens_lov> .
+f:kasse-5 a f:Card ; f:label "kasse 5"@da ; f:figure "crate-e" ; f:source <https://lex.dk/inertiens_lov> .
+f:kasse-6 a f:Card ; f:label "kasse 6"@da ; f:figure "crate-f" ; f:source <https://lex.dk/inertiens_lov> .
+f:kasse-7 a f:Card ; f:label "kasse 7"@da ; f:figure "crate-g" ; f:source <https://lex.dk/inertiens_lov> .
+f:kasse-8 a f:Card ; f:label "kasse 8"@da ; f:figure "crate-h" ; f:source <https://lex.dk/inertiens_lov> .
+f:kasse-9 a f:Card ; f:label "kasse 9"@da ; f:figure "crate-i" ; f:source <https://lex.dk/inertiens_lov> .
+f:kasse-10 a f:Card ; f:label "kasse 10"@da ; f:figure "crate-j" ; f:source <https://lex.dk/inertiens_lov> .
+f:ting-kost a f:Card ; f:label "kost"@da ; f:figure "tool-broom" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
+f:ting-lineal a f:Card ; f:label "lineal"@da ; f:figure "tool-ruler" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
+f:ting-stok a f:Card ; f:label "stok"@da ; f:figure "tool-stick" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
+f:ting-kaede a f:Card ; f:label "kæde"@da ; f:figure "tool-chain" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
+f:ting-snor a f:Card ; f:label "snor"@da ; f:figure "tool-string" ; f:source <https://lex.dk/kraft_-_fysisk_begreb> .
+
+f:skubbe-traekke-vogne a f:OrderTask ; f:exercises f:skubbe-traekke ;
+  f:prompt "Fire ens vogne får det samme skub. De har ikke lige mange tunge kasser på. Læg den vogn først, der får mest fart."@da ;
+  f:order ( "1 kasse"@da "2 kasser"@da "4 kasser"@da "7 kasser"@da ) ;
+  f:hint "Hvilken vogn er lettest at sætte i gang?"@da ;
+  f:because "Den letteste vogn får mest fart af det samme skub. Vognen med 7 kasser får mindst."@da .
+
+f:skubbe-traekke-puck a f:OrderTask ; f:exercises f:skubbe-traekke ;
+  f:prompt "Du skubber en puck af sted fem steder med det samme skub. Læg det sted først, hvor den glider længst."@da ;
+  f:order ( "ingenting bremser, langt ude i rummet"@da "blank is"@da "et glat trægulv"@da "kort græs"@da "højt græs"@da ) ;
+  f:hint "Hvad gnider mod pucken, og hvor meget?"@da ;
+  f:because "Jo mindre der gnider, jo længere glider den. I rummet er der ingenting, så dér stopper den slet ikke."@da .
+
+f:skubbe-traekke-rulleskoejter a f:OrderTask ; f:exercises f:skubbe-traekke ;
+  f:prompt "To børn på rulleskøjter står over for hinanden. Det ene skubber til det andet. Læg det, der sker, i rækkefølge."@da ;
+  f:order ( "de står stille"@da "det ene barn skubber"@da "begge børn triller hver sin vej"@da "hjulene gnider, og børnene stopper"@da ) ;
+  f:hint "Når du skubber til noget, skubber det tilbage. Hvem får så fart?"@da ;
+  f:because "Det barn, der bliver skubbet, skubber tilbage på det andet. Derfor triller de begge, hver sin vej."@da .

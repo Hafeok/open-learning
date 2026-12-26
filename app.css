@@ -1,0 +1,400 @@
+/* Screens only. The components and their css are in Fundament.Design, and so are the values. */
+.app-message{padding:var(--space-4);max-width:34em;margin:0 auto}
+#blazor-error-ui{display:none;position:fixed;inset:auto 0 0 0;padding:var(--space-2) var(--space-3);background:var(--ground)}
+
+/* The design draws its screens at 1080 x 810. Here they fill the window and grow with what is on them. */
+.f-app{--target:inherit;width:auto;height:auto;min-height:var(--screen);overflow:visible}
+.f-app h1,.f-app h2{margin:0}
+.f-top{flex-wrap:wrap}
+a.f-door,a.f-goal,a.f-node{text-decoration:none}
+a.f-door,a.f-goal{color:inherit}
+.f-door .f-pic>svg:only-child{max-height:250px}
+.f-goal .f-pic svg[viewBox="0 0 24 24"],.f-goal .f-pic svg[viewBox="0 0 30 30"]{height:110px;width:auto}
+.f-app .f-near{flex:1;height:auto}
+.f-app>.app-map{overflow-x:auto;background:var(--ground);display:grid;align-content:end}
+.app-map>.app-scroll{overflow:visible}
+.f-map .f-node.is-unbuilt{background:var(--surface)}
+.f-app .f-world{height:auto;min-height:100%;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.f-app>main.f-fill{display:grid;align-content:end}
+.app-area{padding:var(--space-2) var(--space-3)}
+.app-area>div{gap:12px}
+@media(max-width:900px){
+  .f-strata{grid-template-columns:110px repeat(var(--cols),minmax(0,1fr))}
+  .f-strata .label,.f-world .f-node{font-size:16px;line-height:20px}
+  .f-goals{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .f-goal{grid-template-rows:minmax(150px,auto) auto}
+}
+
+/* The animals, and a tree that grows to the right */
+.f-door .app-parade{display:flex;justify-content:center;gap:var(--space-2)}
+.f-pic.app-parade svg{height:80px;width:80px}
+.app-search{display:flex;align-items:center;gap:var(--space-2);flex:1;max-width:560px}
+.app-search input{flex:1;min-width:0;font:inherit;min-height:var(--target);padding:0 var(--space-3);border:3px solid var(--ink);border-radius:var(--radius-soft);background:var(--surface);color:var(--ink)}
+.app-shelves{padding:0 var(--space-3) var(--space-4);display:grid;gap:var(--space-3);align-content:start}
+.app-shelves section{display:grid;gap:var(--space-1)}
+.app-animals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--space-2)}
+.app-animalcard{display:grid;grid-template-rows:84px auto;gap:var(--space-1);justify-items:center;align-content:start;text-align:center;padding:var(--space-2) var(--space-1);border-radius:var(--radius-soft);background:var(--ground);color:var(--ink);text-decoration:none;hyphens:auto;overflow-wrap:anywhere}
+.app-animalcard.is-plain{grid-template-rows:auto auto;align-content:center}
+.app-animalcard .app-animal{width:84px}
+.app-animalcard i{font-weight:400;font-style:normal;font-size:17px}
+.app-tree{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,1.9fr);gap:var(--space-4);align-items:start;padding:0 var(--space-3) var(--space-3)}
+.app-trunk{position:sticky;top:var(--space-2);display:grid;gap:var(--space-2)}
+.app-trunk>.app-animal{height:200px;width:200px}
+.app-trunk p{margin:0}
+.app-dispute{padding:var(--space-2);border:3px dashed var(--ink-soft);border-radius:var(--radius-soft)}
+.app-branches,.app-siblings{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-2)}
+.app-siblings{margin-top:var(--space-2)}
+.app-branches>li{position:relative;padding-left:var(--space-4)}
+.app-branches>li::before{content:"";position:absolute;left:0;top:calc(-1*var(--space-2));height:calc(50% + var(--space-2));width:var(--space-4);border:solid var(--ink);border-width:0 0 5px 5px;border-bottom-left-radius:var(--radius-soft)}
+.app-branches>li:not(:last-child)::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:5px solid var(--ink)}
+.app-branches>li:first-child::before{top:50%;height:0;left:calc(-1*var(--space-3));width:calc(var(--space-4) + var(--space-3));border-width:5px 0 0;border-radius:0}
+.app-branches>li:first-child:not(:last-child)::after{top:50%}
+.app-branch{display:grid;grid-template:"figure name inside" 1fr "figure latin inside" 1fr/72px minmax(0,1fr) auto;column-gap:var(--space-2);min-height:var(--target);padding:var(--space-1) var(--space-2);border:3px solid var(--ink);border-radius:var(--radius-soft);background:var(--surface);color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.app-branch>.app-animal{grid-area:figure;height:72px;align-self:center}
+.app-branch>.label{grid-area:name;align-self:end}
+.app-branch.is-plain{grid-template:"name inside" 1fr "latin inside" 1fr/minmax(0,1fr) auto;border-color:var(--ink-soft)}
+.app-branch>.label:has(+.app-latin:empty){grid-row:1/-1;align-self:center}
+.app-latin{grid-area:latin;font-size:17px;line-height:24px;color:var(--ink-soft)}
+.app-latin i{font-style:normal;margin-right:var(--space-1)}
+.app-inside{grid-area:inside;display:flex;gap:var(--space-1);align-items:center}
+.app-inside .app-animal{width:36px;height:36px;color:var(--ink-soft)}
+.app-tree .f-btn{margin-top:var(--space-2)}
+.app-tree .f-read .f-btn{margin:0}
+.f-app:has(.app-tree)>footer{position:sticky;bottom:0}
+.f-app:has(.app-tree)>footer .f-btn{min-height:64px}
+@media(max-width:900px){
+  .app-tree{grid-template-columns:200px minmax(0,1fr);gap:var(--space-3)}
+  .app-trunk>.app-animal{height:140px;width:140px}
+  .app-trunk .question{font-size:26px;line-height:34px;overflow-wrap:anywhere;hyphens:auto}
+  .app-inside{display:none}
+}
+
+/* Cards for what is ready */
+.app-home{display:grid;grid-template-rows:minmax(230px,1fr) auto auto;gap:var(--space-2);padding:0 var(--space-3) var(--space-3)}
+.app-onward{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:var(--space-2)}
+.app-onward>.app-ways:only-child{grid-column:1/-1}
+.app-ways{display:grid;gap:var(--space-2);grid-auto-rows:minmax(0,1fr)}
+.app-ways .f-door{align-content:center;grid-template-rows:minmax(0,auto) auto;padding:var(--space-1) var(--space-2)}
+.app-ways .f-pic svg{height:clamp(44px,calc((var(--screen) - 520px)/3),110px)}
+.app-subjects,.app-worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-2)}
+.app-subjects .f-node{min-height:104px;padding:var(--space-1);flex-direction:column;justify-content:center;text-align:center;gap:4px}
+.app-subjects .f-node:not(.is-place){border-color:var(--ink)}
+.app-subjects .f-node:not(.is-place) svg{color:var(--ink)}
+.app-subjects .f-node svg{width:36px;height:36px}
+.app-worlds .f-door{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:var(--space-1) var(--space-3)}
+.app-modules{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:var(--space-2)}
+.app-module{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--space-2);padding:var(--space-2);border:3px solid var(--e);border-radius:var(--radius-soft);background:var(--surface)}
+.app-module>a{display:grid;gap:var(--space-1);color:var(--ink);text-decoration:none}
+.app-module>a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.app-module>a:focus-visible{outline:none}
+.app-module:has(>a:focus-visible){outline:4px solid var(--ink);outline-offset:3px}
+.app-module>a>.read-medium{font-weight:700;line-height:30px}
+.app-module>a>.label{color:var(--e)}
+.app-module>a>.label svg{width:26px;height:26px;margin-right:6px;vertical-align:-6px}
+.app-module>.f-pic{height:150px}
+.app-module>.f-pic svg{width:100%;height:100%}
+.app-module>.f-btn,.app-goal>.f-btn{--target:72px}
+.app-module:has(>.f-btn)>.f-pic{padding-right:72px}
+.app-module>.f-btn{position:absolute;right:var(--space-1);bottom:var(--space-1);z-index:1}
+.app-module>.f-track{min-height:30px}
+.app-module .f-track li{width:26px;height:20px}
+.app-module.is-main{grid-template:"text picture" 1fr "track picture" auto/minmax(0,1.2fr) minmax(0,1fr);background:var(--t);padding:var(--space-3)}
+.app-module.is-main>a{grid-area:text;align-content:start}
+.app-module.is-main>.f-pic{grid-area:picture;height:auto;max-height:300px}
+.app-module.is-main>.f-track{grid-area:track}
+.app-goal{position:relative;display:grid}
+.app-goal>.f-goal{color:inherit;padding:var(--space-2)}
+.app-goal:has(>.f-btn) .f-pic{padding:0 72px}
+.f-goals .f-pic svg{max-height:130px}
+.app-goal>.f-btn{position:absolute;right:var(--space-1);top:var(--space-1)}
+.f-app .f-goals{grid-template-rows:auto;grid-auto-rows:minmax(0,1fr)}
+.f-app .f-goal{grid-template-rows:minmax(110px,1fr) auto}
+.app-legend{display:inline-flex;gap:var(--space-1);align-items:center}
+.app-legend svg{width:26px;height:26px}
+.app-tomap{margin-left:auto}
+.f-area .is-later{border-color:var(--e)}
+@media(max-width:900px){.app-onward,.app-worlds{grid-template-columns:minmax(0,1fr)}.app-subjects{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* The parents' side */
+.f-parentmain{width:100%;flex:1}
+.f-parentmain label:not(.f-btn){display:inline-flex;gap:var(--space-1);align-items:center}
+.f-parentmain input:is([type=text],[type=number]){font:inherit;min-height:48px;padding:6px 10px;border:2px solid var(--ink-soft);border-radius:var(--radius-block)}
+.f-parentmain input[type=number]{width:5em}
+.f-parentmain span.f-node{cursor:default}
+.f-parentmain .f-node[aria-pressed=true]{background:var(--t);color:var(--ink)}
+.f-parentmain input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.f-parentmain label:focus-within:has([type=file]){outline:4px solid var(--ink);outline-offset:3px}
+
+[hidden]{display:none!important}
+
+/* The ground lies under all the subjects on the world page */
+.app-ground{width:auto;margin:0 12px 12px;justify-content:center}
+
+/* Where the child is: a screen of a subject has its colours at the top, and its sign in full colour.
+   The working area stays white, because the colours in a figure mean something else. */
+.app-in-subject>header,.app-in-subject>.f-near>header{background:var(--t);box-shadow:inset 0 8px var(--c)}
+.app-in-subject>.f-near>header{padding-top:20px}
+@media(max-height:820px){.f-screen.app-in-subject>header,.app-elements.app-in-subject>header{box-shadow:inset 0 5px var(--c)}}
+.f-app.app-in-subject:has(.app-modules){background:var(--t)}
+.app-here{cursor:default}
+.app-here.f-node svg{width:40px;height:40px}
+.app-chosen{border-top:8px solid var(--c)}
+.app-ladder h2{padding-top:var(--space-1);border-top:8px solid var(--c)}
+.app-ladder h2 svg{color:var(--e)}
+/* A subject on the drawing board keeps its colours, but only the light one. */
+.f-world .f-node.is-unbuilt{background:var(--t);color:var(--ink)}
+.f-world .f-node.is-unbuilt svg{color:var(--e)}
+.f-world .f-node{position:relative}
+@media(max-width:900px){.f-app .f-world section{grid-template-columns:minmax(0,1fr)}.f-app .f-world .f-node{gap:4px;padding-inline:7px 4px}.f-world .f-node>svg{width:22px;height:22px}}
+.f-node .app-draft{position:absolute;right:8px;top:5px;line-height:0}
+.f-node .app-draft svg{width:16px;height:16px}
+
+/* A calculation has no figure, so its text may use the whole width. Then pad and buttons fit on a sideways iPad. */
+.f-screen main.is-single:has(.f-pad)>.f-stack>.f-read p{max-width:none}
+@media(max-height:820px){.f-screen main.is-single:has(.f-pad)>.f-stack{gap:10px}}
+
+/* The page of the kaleidoscope, and the door to it */
+.app-mirrors{height:var(--screen);background:#0d0716;color:#fff}
+.app-mirrors>main{flex:1;min-height:0;display:flex}
+.app-mirrors .app-kaleidoscope{height:auto;border-radius:0;--target:72px}
+@media(max-height:820px){.app-mirrors .app-kaleidoscope{--target:60px}.app-mirrors>.f-top{padding-block:var(--space-1)}}
+@media(min-width:901px){.app-worlds{grid-template-columns:auto auto auto}}
+@media(min-width:901px) and (max-width:1340px){.app-worlds .f-pic.app-parade>*{width:54px;height:54px;font-size:24px}.app-worlds .f-door{padding-inline:var(--space-2)}}
+.app-worlds .f-pic{align-items:center;align-content:center}
+.app-kaleidoscope-door i{display:block;width:72px;height:72px;border-radius:50%;border:3px solid var(--ink);
+  background:radial-gradient(circle,#fff 0 7%,#fff0 8%),repeating-conic-gradient(#ffffff59 0 15deg,#fff0 0 30deg),repeating-radial-gradient(circle,#ff7a1f 0 7px,#c2305c 0 13px,#7a2bd6 0 20px,#1b5fe0 0 27px,#0fb5a8 0 34px)}
+
+/* The elements */
+.f-pic.app-parade .app-element{width:72px;height:72px;font-size:30px}
+.app-elements{--target:64px;--cell:clamp(44px,calc((var(--screen) - 330px)/10),76px)}
+.app-elements p{margin:0}
+.app-elements>.f-top{padding-block:var(--space-1);justify-content:start}
+.app-phases{list-style:none;margin:0 0 0 auto;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-2)}
+.app-phases li{display:flex;align-items:center;gap:var(--space-1)}
+.app-phases .app-element{width:48px;height:40px}
+.app-elements>main{padding:0 var(--space-3) var(--space-1);display:grid;gap:var(--space-1);align-content:start}
+.app-periodic{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:repeat(7,var(--cell)) 4px repeat(2,var(--cell));gap:3px}
+.app-pick{padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;font-size:clamp(17px,1.9vw,22px);line-height:1;border-radius:var(--radius-block)}
+.app-pick[aria-pressed=true]{position:relative;z-index:1;outline:4px solid var(--ink);outline-offset:2px}
+.app-pick .is-gas{text-shadow:0 0 3px var(--surface),0 0 3px var(--surface),0 0 3px var(--surface)}
+.app-below{display:grid;place-items:center;font-size:clamp(11px,1.3vw,15px);color:var(--ink-soft)}
+.app-substance{grid-area:1/3/4/13;padding:0 var(--space-1);display:grid;align-content:space-between;font-size:17px;line-height:22px}
+.app-substance .f-row{gap:var(--space-1);flex-wrap:nowrap}
+.app-substance h2{font-size:26px;line-height:30px}
+.app-substance h2 span{color:var(--ink-soft)}
+.app-substance .f-btn{--target:44px;font-weight:700}
+.app-substance .f-btn .app-element{width:28px;height:24px}
+.app-substance .app-now{margin-left:auto;font-size:26px;font-weight:700}
+.app-span{position:relative;display:flex;height:22px}
+.app-span>b{position:absolute;top:-5px;bottom:-5px;width:8px;margin-left:-4px;border:2px solid var(--surface);border-radius:4px;background:var(--language)}
+.app-others{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1)}
+.app-others .app-pick{width:88px;height:var(--cell)}
+.app-others p{font-size:17px;line-height:22px}
+.app-elements>footer{position:sticky;bottom:0;z-index:2;display:grid;gap:var(--space-1);padding:var(--space-1) var(--space-3);background:var(--ground)}
+.app-heat{display:grid;grid-template-columns:128px var(--target) minmax(0,1fr) var(--target);gap:var(--space-2);align-items:center}
+.app-heat .number{font-size:40px;white-space:nowrap}
+.app-heat .f-btn:disabled{border-color:var(--ink-soft);color:var(--ink-soft);opacity:.45;cursor:default}
+.app-heat input{appearance:none;width:100%;height:var(--target);margin:0;background:none;cursor:pointer;touch-action:none}
+.app-heat input::-webkit-slider-runnable-track{height:16px;border-radius:8px;background:linear-gradient(90deg,var(--math),var(--surface) 33%,var(--physics) 60%,var(--language))}
+.app-heat input::-moz-range-track{height:16px;border-radius:8px;background:linear-gradient(90deg,var(--math),var(--surface) 33%,var(--physics) 60%,var(--language))}
+.app-heat input::-webkit-slider-thumb{appearance:none;width:44px;height:52px;margin-top:-18px;border:4px solid var(--surface);border-radius:var(--radius-soft);background:var(--ink)}
+.app-heat input::-moz-range-thumb{width:36px;height:44px;border:4px solid var(--surface);border-radius:var(--radius-soft);background:var(--ink)}
+.app-landmarks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--space-1)}
+.app-landmarks button{min-height:56px;padding:4px;border:2px solid var(--ink-soft);border-radius:var(--radius-block);background:var(--surface);font-size:15px;line-height:18px;font-weight:400;cursor:pointer;touch-action:manipulation}
+.app-landmarks b{display:block;font-size:17px}
+.app-landmarks [aria-pressed=true]{background:var(--bedrock);color:var(--on-bedrock)}
+@media(max-width:900px){
+  .app-elements{--cell:clamp(52px,calc((var(--screen) - 460px)/10),76px)}
+  .app-landmarks{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* The parents' ladders, one for each subject. They stand on the same line, like the ground of the map. */
+.app-ladders{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--space-4) var(--space-3)}
+.f-parentmain .app-ladder{display:flex;flex-direction:column;justify-items:stretch;gap:var(--space-1)}
+.app-ladder h2{display:flex;align-items:center;gap:var(--space-1)}
+.app-ladder h2 svg{width:28px;height:28px;flex:none}
+.app-rungs{display:grid;gap:6px;margin-top:auto}
+.app-rung{min-height:var(--target);padding:6px var(--space-2);border:3px solid var(--ink-soft);border-radius:var(--radius-block);background:var(--surface);text-align:left;cursor:pointer;touch-action:manipulation}
+.app-rung b,.app-rung span{display:block}
+.app-rung span{font-size:15px;line-height:20px}
+.app-rung.is-below{border-color:var(--correct);background:var(--correct-tint)}
+.app-rung[aria-pressed=true]{border-color:var(--ink)}
+.app-later summary{min-height:var(--target);display:flex;align-items:center;cursor:pointer}
+.app-later summary::before{content:"▸";margin-right:var(--space-1)}
+.app-later[open] summary::before{content:"▾"}
+
+/* A question over a wide answer may use the whole width, so the answer and its button stay on the screen. */
+.f-screen main:has(.app-line,.app-order,.app-sort):not(.is-step)>.f-stack>.f-read p{max-width:none}
+/* The choice between number and figure takes room in the header too, so icons are enough there. */
+@container(max-width:1200px){.f-screen header:has(.f-switch) :is(.app-trail .f-node span,.f-track .label){display:none}.f-screen header:has(.f-switch) .f-track li{width:36px}.f-screen header:has(.f-switch) .app-trail .f-node{width:var(--target);justify-content:center;padding:0}}
+
+/* A sideways iPad in Safari is only about 700 high. There the text runs wider and the way around is smaller,
+   so the question, the answer and the button stand on the screen together. */
+@media(min-width:901px) and (max-height:800px){
+  .f-screen .f-stack{gap:12px}
+  .f-screen .f-read{--target:64px;gap:var(--space-2);align-items:center}
+  .f-screen .f-read .read-large{line-height:40px}
+  .f-screen main.is-single:not(:has(.f-pad))>.f-stack{max-width:1040px}
+  .f-screen main.is-single:has(.app-match,.app-sort){grid-template-columns:minmax(0,1040px)}
+  .f-screen main.is-single :is(.f-read,.f-feedback) p{max-width:none}
+  .f-screen .f-feedback{grid-template-columns:44px minmax(0,1fr) auto;gap:var(--space-2);padding:12px var(--space-2);align-items:center}
+  .f-screen .f-feedback>svg{width:44px;height:44px}
+  .f-screen .f-feedback:not(:has(.f-row>:nth-child(2)))>.f-row{grid-column:3}
+  .f-screen .f-feedback>.f-row{grid-column:1/-1;gap:var(--space-1)}
+  .f-screen .f-feedback .f-btn{padding-inline:var(--space-2)}
+  .app-match .app-slot svg{height:112px}
+  /* The figure gives room to the text beside it, and more when the reply comes. */
+  .f-screen main.is-step>.f-stack{max-width:none;width:100%}
+  .f-screen main.is-step:has(.f-pad){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+  .f-screen main.is-step:has(.app-sort,.f-feedback){grid-template-columns:minmax(0,.55fr) minmax(0,1fr)}
+  .f-screen main.is-step :is(.f-read,.f-feedback) p{max-width:none}
+  .app-box{min-height:160px}
+  .app-card{width:120px;min-height:104px;grid-template-rows:60px auto}
+  .app-card svg{width:104px;height:60px}
+  .f-screen .f-base{gap:var(--space-1) var(--space-2)}
+}
+/* In a narrow window the way around stays on one line, whatever it holds. On the smallest iPad the drawing of the subject is enough. */
+@media(max-width:900px){.f-screen>header{--target:64px}.f-screen header .f-track .label{display:none}.f-screen header .f-track li{width:36px}}
+@media(max-width:800px){.f-screen header .app-trail:has(~:nth-child(3)) .f-node{width:var(--target);justify-content:center;padding:0}.f-screen header .app-trail:has(~:nth-child(3)) .f-node span{display:none}}
+/* On touch the way around is smaller than what the child answers with, on any iPad. */
+@media(pointer:coarse){.f-screen>:is(header,footer){--target:64px}}
+@media(pointer:coarse) and (min-width:901px) and (max-height:800px){:root{--target:80px}}
+
+/* An upright iPad: the text uses the whole width, and the way down stands beside the way on. */
+@media(pointer:coarse) and (max-width:900px){
+  :root{--target:88px}
+  .f-screen .f-stack{gap:var(--space-2)}
+  .f-screen .f-read{--target:72px;gap:var(--space-2);align-items:center}
+  .f-screen main>.f-stack{max-width:none;width:100%}
+  .f-screen :is(.f-read,.f-feedback) p{max-width:none}
+  .f-screen .f-feedback{grid-template-columns:44px minmax(0,1fr);gap:var(--space-2);padding:var(--space-2);align-items:center}
+  .f-screen .f-feedback>svg{width:44px;height:44px}
+  .f-screen .f-feedback>.f-row{grid-column:1/-1;gap:var(--space-1)}
+  .f-screen .f-base{gap:var(--space-1) var(--space-2)}
+  .f-screen .f-base .f-node{padding-inline:8px}
+  .f-screen main.is-step .app-figure svg{max-height:clamp(180px,var(--screen) - 760px,420px)}
+  .f-screen main.is-step:has(.f-pad) .app-figure svg{max-height:clamp(170px,var(--screen) - 880px,260px)}
+}
+
+/* Mastered: the child's stone falls into place, and the one it carries appears on top. Shown once, never as a prize. */
+@media(prefers-reduced-motion:no-preference){
+  .f-done .f-raise>.f-node:last-child{animation:app-land .8s cubic-bezier(.3,0,.6,1) both}
+  .f-done .f-raise>.f-node:first-child:not(:last-child){animation:app-appear .5s .9s both}
+  .f-done .f-track{animation:app-appear .4s .7s both}
+}
+@keyframes app-land{0%{transform:translateY(-160px);opacity:0}25%{opacity:1}60%{transform:none}76%{transform:translateY(-12px)}100%{transform:none}}
+@keyframes app-appear{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+
+/* A finger that taps twice or rests must not zoom the page, mark text or open a menu. */
+body{touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+/* A large screen with a mouse is seen from further away than an iPad in the hands: everything grows. */
+:root{--zoom:1;--screen:calc(100dvh / var(--zoom))}
+@media(pointer:fine) and (min-width:1500px) and (min-height:850px){:root{--zoom:1.25}}
+@media(pointer:fine) and (min-width:2200px) and (min-height:1250px){:root{--zoom:1.6}}
+html{zoom:var(--zoom)}
+.f-stack>.f-row:has(>[data-aside]){justify-self:stretch;align-self:stretch}
+/* The large card on the home screen: the picture uses the room on a large screen, and a long question still leaves the foot of the page on a lying iPad. */
+@media(min-height:850px){.app-module.is-main>.f-pic{max-height:440px;align-self:center}}
+@media(max-height:760px){.app-module.is-main .question{font-size:30px;line-height:38px}.app-home{grid-template-rows:minmax(200px,1fr) auto auto}.app-subjects .f-node{min-height:88px}}
+/* Why the platform is there: one column of text, wide enough to read aloud from. */
+.app-why{display:grid;align-content:start;gap:var(--space-2);--measure:36em;padding:0 var(--space-3) var(--space-4)}
+.app-why h2{margin:var(--space-2) 0 0}
+.app-new{margin:var(--space-3) 0 0}
+/* Their own door: the animal the child chose, above the child's name. */
+.f-who{grid-template-rows:minmax(0,1fr) auto;gap:var(--space-1)}
+.f-who .app-animal{width:auto;height:100%;max-height:170px;color:inherit;justify-self:start}
+.f-top>.app-mine{margin-left:auto;padding:6px}
+.f-top>.app-mine .app-animal{width:auto;height:calc(var(--target) - 20px)}
+.app-me{display:grid;align-content:start;gap:var(--space-3);padding:0 var(--space-3) var(--space-3)}
+.app-me-shapes{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:var(--space-3)}
+.app-me-shapes .f-who{height:150px;padding:var(--space-2)}
+.app-me-shapes .f-who--physics{padding-left:44px;padding-bottom:28px}
+.app-me :is(.f-who,.app-animalcard)[aria-pressed=true]{outline:5px solid var(--ink);outline-offset:4px}
+.app-me .app-animalcard{border:0;cursor:pointer;font:inherit;min-height:120px;grid-template-rows:auto}
+/* The map: the names of the stones the child can practise now. */
+.f-strata .f-area>b{flex-basis:100%;font-size:15px;line-height:18px;font-weight:700;text-align:left;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* The animals: one button for each group, always within reach. */
+.app-jump{position:sticky;top:0;z-index:2;display:flex;gap:var(--space-1);overflow-x:auto;padding:var(--space-1) 0;background:var(--surface)}
+.app-jump .f-btn{flex:none;--target:64px;gap:8px;padding:0 var(--space-2)}
+.app-jump .app-animal{width:40px;height:40px}
+.app-shelves section{scroll-margin-top:96px}
+.app-mastered{display:grid;gap:4px;justify-items:center}
+
+/* The child's own tree, like the skill tree of a game: it begins at the top, what the child can is lit, and what is next glows. */
+.app-skills{height:var(--screen);display:grid;grid-template-rows:auto minmax(0,1fr)}
+.app-skills>main{display:grid;grid-template-columns:minmax(0,1fr) 330px;min-height:0}
+.app-canvas{position:relative;--sky:#241a2e;overflow:auto;background:var(--sky);display:grid;cursor:grab;overscroll-behavior:contain}
+.app-canvas.is-held{cursor:grabbing;user-select:none}
+.app-canvas-inner{position:relative;margin:auto}
+.app-canvas-inner>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.app-canvas-inner>svg path{fill:none;stroke:#6d6079;stroke-width:3;stroke-linecap:round}
+.app-canvas-inner>svg path.is-lit{stroke:#fff;stroke-width:4}
+.app-canvas-inner>svg path.is-way{stroke:var(--spoken);stroke-width:7}
+.app-skill{position:absolute;transform:translateX(-50%);width:124px;padding:0;border:0;background:none;font:inherit;color:#fff;cursor:pointer;display:grid;justify-items:center;gap:5px}
+.app-skill>b{background:var(--sky);padding:0 4px;font-size:16px;line-height:19px;border-radius:var(--radius-block)}
+.app-skill:focus-visible{outline:none}
+.app-skill:focus-visible>.app-skill-tile{outline:5px solid #fff;outline-offset:4px}
+.app-skill-tile{position:relative;width:88px;height:88px;display:grid;place-items:center;box-sizing:border-box;border:5px solid var(--c);border-radius:var(--r,var(--radius-block));background:var(--t)}
+.app-skill .f-pic{width:62px;height:62px}
+.app-skill .f-pic svg{width:100%;height:100%;color:var(--e)}
+.app-skill:is(.is-mastered,.is-known) .app-skill-tile{box-shadow:0 0 0 3px #fff}
+/* What is next is a white tile with a play sign, so its glow is never taken for a subject that is yellow. */
+.app-skill.is-open .app-skill-tile{background:#fff;border-color:#fff;box-shadow:0 0 22px 7px color-mix(in srgb,var(--spoken) 65%,transparent)}
+.app-skill.is-later .app-skill-tile{background:#4a3b56;border:3px dashed #8c7f99}
+.app-skill.is-later .f-pic{filter:grayscale(1) brightness(1.8);opacity:.65}
+.app-skill.is-later>b{color:#c9bfd3;font-weight:400}
+.app-skill[aria-pressed=true] .app-skill-tile{outline:5px solid #fff;outline-offset:5px}
+.app-skill-badge{position:absolute;right:-14px;top:-14px;width:34px;height:34px;display:grid;place-items:center;border-radius:var(--radius-round);background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.app-skill-badge.is-next{background:var(--c);color:var(--on);border-color:#fff}
+.app-skill-badge.is-done{background:var(--correct);color:#fff;border-color:#fff}
+.app-skill-badge svg{width:22px;height:22px}
+.app-pips{display:flex;gap:3px;background:var(--sky);padding:2px 3px}
+.app-pips i{width:13px;height:9px;border-radius:2px;border:2px solid #fff}
+.app-pips .is-laid{background:var(--spoken);border-color:var(--spoken)}
+.app-chosen{overflow-y:auto;display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-2)}
+.app-chosen p,.app-chosen h2{margin:0}
+.app-chosen>.f-pic{flex:0 1 170px;min-height:100px}
+.app-chosen>.f-pic svg{width:100%;height:100%}
+.app-chosen .read-medium{font-weight:700;line-height:30px}
+.app-chosen .f-track li{width:26px;height:20px}
+.app-first{display:grid;gap:var(--space-1)}
+.app-first .f-node{min-height:56px}
+.app-chosen-buttons{display:flex;gap:var(--space-1);margin-top:auto;--target:72px}
+@media(max-width:900px){
+  .app-skills>main{grid-template-columns:none;grid-template-rows:minmax(0,1fr) auto}
+  .app-chosen{display:grid;grid-template-columns:170px minmax(0,1fr) auto;align-items:center;max-height:45vh}
+  .app-chosen>.f-pic{height:120px}
+  .app-chosen>:is(.f-track,.app-first,p){grid-column:1/3}
+  .app-first{display:flex;flex-wrap:wrap;align-items:center}
+  .app-chosen-buttons{grid-column:3;grid-row:1/4;flex-direction:column;margin:0}
+}
+
+/* What the child wants to be: it frames the modules */
+.f-goals h2{grid-column:1/-1;margin:var(--space-2) 0 0}
+.f-goal.is-chosen{outline:4px solid var(--ink);outline-offset:4px}
+.app-dream{display:grid;gap:var(--space-4);padding:0 var(--space-3) var(--space-4)}
+.app-dream>section{display:grid;gap:var(--space-2)}
+.app-dream-top{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center}
+.app-dream .app-dream-top{gap:var(--space-4)}
+.app-dream-top>.f-pic svg{height:auto;width:100%;max-height:300px}
+.app-dream .f-read p,.app-frame .f-read p{max-width:none}
+.app-uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:var(--space-2)}
+.app-use{display:grid;gap:var(--space-2);align-content:start;justify-items:start;padding:var(--space-2);border-radius:var(--radius-soft);background:var(--ground)}
+.app-frame{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--space-3);align-items:center;padding:var(--space-2);border-radius:var(--radius-soft);background:var(--ground);width:100%;box-sizing:border-box}
+.app-frame p{margin:0}
+.app-frame .f-pic svg{width:100%;height:auto}
+.app-frame .f-read .f-btn,.app-use .f-read .f-btn{--target:64px}
+.app-frame .f-read .read-medium{line-height:32px}
+.app-users{gap:var(--space-1) var(--space-2)}
+.app-user{display:inline-flex;align-items:center;gap:var(--space-1);min-height:56px;padding:4px 14px 4px 6px;border:3px solid var(--ink);border-radius:var(--radius-soft);background:var(--surface);color:var(--ink);text-decoration:none}
+.app-user .f-pic svg{width:64px;height:44px}
+@media(max-width:900px){.app-dream-top{grid-template-columns:minmax(0,1fr)}.app-frame{grid-template-columns:100px minmax(0,1fr)}}
+
+/* The page that shows the design system */
+.app-design{display:grid;gap:var(--space-5);padding:0 var(--space-3) var(--space-5)}
+.app-design>section{display:grid;gap:var(--space-2);justify-items:start;container-type:inline-size}
+.app-swatch,.app-sign{display:inline-flex;align-items:center;gap:var(--space-1);min-width:150px}
+.app-swatch i{width:40px;height:40px;border:2px solid var(--ink);border-radius:var(--radius-block)}
+.app-sign svg{width:36px;height:36px}
+.app-samples>span{width:72px;height:72px}

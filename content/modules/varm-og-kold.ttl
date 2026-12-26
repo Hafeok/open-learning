@@ -1,0 +1,211 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Konceptet kræver ingenting. Derfor er der ingen grader og ingen tal. De kommer i Måle temperatur.
+#
+# Kontrol af facit: hver sortering er et fakta, og kilden står på hvert kort som f:source.
+# - Hver opgave er kontrolleret mod en særskilt tabel over cirkatemperaturer: is og sne 0 grader eller koldere,
+#   køleskab 5, vand fra den kolde hane 10, stue 20, hud cirka 33, badevand 38, varm te 60, sauna 80-100,
+#   kogende vand 100, bageovn 200, bål over 600.
+# - Træ føles varmere end metal, selv om begge har stået i samme rum.
+# - De tre skåle er et kendt forsøg (John Locke 1690).
+# - Pattedyr og fugle holder selv varmen. De fleste fisk og krebsdyr har næsten samme
+#   temperatur som vandet. Tun og sværdfisk er undtagelser og er ikke med.
+#
+# Chili og mynte virker på de samme følere som varme og kulde.
+
+f:modul-varm-og-kold a f:Module ;
+  f:teaches f:varm-og-kold ;
+  f:question "Kan din hånd tage fejl af, hvad der er koldest?"@da ;
+  f:steps (
+    [ f:figure "cold-to-hot" ;
+      f:text "Is er {b:koldt}. Vand fra hanen er varmere end is. Din krop er varmere end vandet, og te kan være endnu {a:varmere}. Man kan stille ting på række fra koldest til varmest."@da ]
+    [ f:figure "heat-flows" ;
+      f:text "Varme flytter sig altid fra det varme til det kolde. Læg {b:is} i saft. Isen sender ikke kulde ud. Det er {a:saftens varme}, der løber ind i isen. Kulde er bare, at der er mindre varme."@da ]
+    [ f:figure "heat-even" ;
+      f:text "En varm kop bliver kold helt af sig selv, for {a:varmen} løber ud i stuen. Når koppen og stuen er lige varme, stopper det. Koppen bliver aldrig koldere end stuen af at stå der."@da ]
+    [ f:figure "hand-feels" ;
+      f:text "Din hånd mærker forskellen. Er noget {b:koldere} end hånden, føles det koldt. Er det {a:varmere} end hånden, føles det varmt."@da ]
+    [ f:figure "three-bowls" ;
+      f:text "Prøv det her. Hold den ene hånd i {b:koldt vand} og den anden i {a:varmt vand}, mens en voksen langsomt tæller til tres. Vandet må ikke brænde. Put så begge hænder i det lunkne vand."@da ]
+    [ f:figure "three-bowls" ;
+      f:text "Det lunkne vand føles varmt for den hånd, der var kold, og koldt for den hånd, der var varm. Det er det samme vand! Så ja, din hånd kan tage fejl."@da ;
+      f:sources (
+        [ f:claim "Lunkent vand føles både varmt og koldt, når hænderne kommer fra koldt og varmt vand."@da ; f:title "Contrast effect" ; f:url <https://en.wikipedia.org/wiki/Contrast_effect> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "spoon-and-wood" ;
+      f:text "En ske af {b:metal} og en klods af {a:træ} har ligget i den samme stue. De er lige varme. Men metal tager hurtigt varmen fra din hånd, så metallet føles koldest."@da ;
+      f:sources (
+        [ f:claim "Træ føles varmere end metal, selv om de har stået i samme rum."@da ; f:title "Varme" ; f:url <https://lex.dk/varme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "warm-inside" ;
+      f:text "Nogle dyr {a:laver selv varme}. En hval er varm indeni, også i iskoldt vand. En torsk er næsten lige så kold som {b:vandet}."@da ;
+      f:sources (
+        [ f:claim "Pattedyr og fugle holder selv varmen, og fisk gør som regel ikke."@da ; f:title "Homotermi" ; f:url <https://lex.dk/homotermi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "hand-feels" ;
+      f:text "Hvordan mærker huden det? Der sidder bittesmå følere i den. Nogle melder {a:varmere}, og andre melder {b:koldere}. De melder mest, når noget ændrer sig. Derfor føles badevandet kun rigtig varmt i begyndelsen."@da ]
+    [ f:figure "heat-chili" ;
+      f:text "Din tunge kan også blive snydt. {a:Chili} føles brændende, og {b:mynte} føles kold. Men de er lige så varme som stuen. De har stoffer i sig, der tænder de samme følere, som varme og kulde gør."@da ;
+      f:sources (
+        [ f:claim "Mentol fra mynte virker på de følere i huden, der mærker kulde."@da ; f:title "Mentol" ; f:url <https://lex.dk/mentol> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Chili tænder den føler, der mærker varme."@da ; f:title "David Julius" ; f:url <https://lex.dk/David_Julius> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "hat-keeps-warm" ;
+      f:text "Din krop laver også selv varme. En hue laver ingen varme. Den holder på {a:varmen fra kroppen}, så den ikke slipper væk."@da ]
+    [ f:figure "heat-rub" ;
+      f:text "Man kan også lave varme med bevægelse. {a:Gnid hænderne} hårdt mod hinanden, og tæl til tyve. De bliver varme. En hammer bliver også varm, når man slår mange gange."@da ]
+    [ f:figure "heat-sweat" ;
+      f:text "Bliver kroppen for varm, sveder du. Når {b:sveden} tørrer, tager den {a:varme} med sig væk fra huden. Slik på håndryggen, og pust. Kan du mærke det?"@da ;
+      f:sources (
+        [ f:claim "Når sved fordamper, fjerner den varme fra kroppen."@da ; f:title "Sved" ; f:url <https://lex.dk/sved> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:varm-og-kold-haanden
+    f:varm-og-kold-vand
+    f:varm-og-kold-steder
+    f:varm-og-kold-sol-og-skygge
+    f:varm-og-kold-samme-stue
+    f:varm-og-kold-lunkent-vand
+    f:varm-og-kold-dyr-i-koldt-vand
+    f:varm-og-kold-laver-selv-varme
+    f:varm-og-kold-hvilken-vej
+    f:varm-og-kold-kop-koeler-orden
+    f:varm-og-kold-tre-glas-orden
+  ) .
+
+f:varm-og-kold-haanden a f:SortTask ; f:exercises f:varm-og-kold ;
+  f:prompt "Her er et bål, is, sne, vand fra den kolde hane og varm te. Hvad er koldere end din hånd, og hvad er varmere?"@da ;
+  f:groups (
+    [ f:label "Koldere end hånden"@da ; f:cards ( f:varme-is f:varme-sne f:varme-hane ) ]
+    [ f:label "Varmere end hånden"@da ; f:cards ( f:varme-baal f:varme-te ) ]
+  ) ;
+  f:hint "Hvad ville føles koldt, hvis du rørte ved det?"@da ;
+  f:because "Is, sne og vand fra den kolde hane føles koldt, fordi det er koldere end hånden. Bålet og teen er varmere."@da .
+
+f:varm-og-kold-vand a f:SortTask ; f:exercises f:varm-og-kold ;
+  f:prompt "Badevand, is, kogende vand, sne og vand fra den kolde hane. Alt er vand. Hvad er koldest, og hvad er varmest?"@da ;
+  f:groups (
+    [ f:label "Koldest"@da ; f:cards ( f:varme-is f:varme-sne ) ]
+    [ f:label "Midt imellem"@da ; f:cards ( f:varme-badevand f:varme-hane ) ]
+    [ f:label "Varmest"@da ; f:cards ( f:varme-kogende ) ]
+  ) ;
+  f:hint "To af dem er frosset. Én af dem bobler og damper."@da ;
+  f:because "Is og sne er frosset vand. Kogende vand er så varmt, at det brænder. De to andre er midt imellem."@da .
+
+f:varm-og-kold-steder a f:SortTask ; f:exercises f:varm-og-kold ;
+  f:prompt "En tændt bageovn, en frossen sø, en fryser, et køleskab og en varm sauna. Hvor er der koldere end i en stue?"@da ;
+  f:groups (
+    [ f:label "Koldere end stuen"@da ; f:cards ( f:varme-fryser f:varme-koeleskab f:varme-soe ) ]
+    [ f:label "Varmere end stuen"@da ; f:cards ( f:varme-ovn f:varme-sauna ) ]
+  ) ;
+  f:hint "Hvor ville du tage jakke på?"@da ;
+  f:because "I fryseren, i køleskabet og på den frosne sø er der koldt. I saunaen og bageovnen er der meget varmere end i stuen."@da .
+
+f:varm-og-kold-sol-og-skygge a f:SortTask ; f:exercises f:varm-og-kold ;
+  f:prompt "Det er en varm sommerdag. Her er sand og sten i skyggen, og sand og sten i solen. Hvad er varmest at gå på med bare fødder?"@da ;
+  f:groups (
+    [ f:label "Varmest"@da ; f:cards ( f:varme-sand-sol f:varme-sten-sol ) ]
+    [ f:label "Koldest"@da ; f:cards ( f:varme-sand-skygge f:varme-sten-skygge ) ]
+  ) ;
+  f:hint "Det er ikke det samme, om det er sand eller sten. Hvad er der ellers forskel på?"@da ;
+  f:because "Solen varmer sandet og stenen op. I skyggen får de ikke solens varme."@da .
+
+f:varm-og-kold-samme-stue a f:SortTask ; f:exercises f:varm-og-kold ;
+  f:prompt "En hue af uld, en klods af træ, en nøgle, en ske af metal og et søm er lige varme. Hvilke føles alligevel koldest?"@da ;
+  f:groups (
+    [ f:label "Føles koldest"@da ; f:cards ( f:varme-noegle f:varme-ske f:varme-soem ) ]
+    [ f:label "Føles ikke så kolde"@da ; f:cards ( f:varme-hue-stue f:varme-klods ) ]
+  ) ;
+  f:hint "Hvilke er af metal? Metal tager hurtigt varmen fra hånden."@da ;
+  f:because "Nøglen, skeen og sømmet er af metal. De tager hurtigt varmen fra din hånd. Uld og træ gør det langsomt."@da .
+
+f:varm-og-kold-lunkent-vand a f:SortTask ; f:exercises f:varm-og-kold ;
+  f:prompt "Du putter hånden i lunkent vand lige efter et varmt bad, en varm kop, isvand eller sne. Hvordan føles vandet?"@da ;
+  f:groups (
+    [ f:label "Føles varmt"@da ; f:cards ( f:foer-isvand f:foer-sne ) ]
+    [ f:label "Føles koldt"@da ; f:cards ( f:foer-kop f:foer-bad ) ]
+  ) ;
+  f:hint "Er hånden koldere eller varmere end det lunkne vand?"@da ;
+  f:because "Efter isvand og sne er hånden kold, så vandet føles varmt. Efter koppen og badet er hånden varm, så det samme vand føles koldt."@da .
+
+f:varm-og-kold-dyr-i-koldt-vand a f:SortTask ; f:exercises f:varm-og-kold ;
+  f:prompt "Her er en delfin, en hval, en krabbe, en pingvin og en torsk. De er alle i iskoldt vand. Hvem er varm indeni?"@da ;
+  f:groups (
+    [ f:label "Varm indeni"@da ; f:cards ( f:varm-delfin f:varm-hval f:varm-pingvin ) ]
+    [ f:label "Næsten som vandet"@da ; f:cards ( f:kold-krabbe f:kold-torsk ) ]
+  ) ;
+  f:hint "Fugle laver selv varme, og det gør alle dyr, der drikker mælk som små."@da ;
+  f:because "Delfinen og hvalen drikker mælk som små, og pingvinen er en fugl. De laver selv varme. Det gør krabben og torsken næsten ikke."@da .
+
+f:varm-og-kold-laver-selv-varme a f:SortTask ; f:exercises f:varm-og-kold ;
+  f:prompt "Her er et bål, en dyne, en hue, en krop og et tændt lys. Hvem laver selv varme, og hvem holder kun på den?"@da ;
+  f:groups (
+    [ f:label "Laver varme"@da ; f:cards ( f:laver-baal f:laver-krop f:laver-lys ) ]
+    [ f:label "Holder på varme"@da ; f:cards ( f:holder-dyne f:holder-hue ) ]
+  ) ;
+  f:hint "Læg en hue på et bord. Bliver bordet varmt af det?"@da ;
+  f:because "Bålet, kroppen og lyset laver varme. Dynen og huen er kun varme, når der er en krop i dem."@da .
+
+f:varme-is a f:Card ; f:label "is"@da ; f:figure "thing-ice" ; f:source <https://lex.dk/vand> .
+f:varme-sne a f:Card ; f:label "sne"@da ; f:figure "thing-snow" ; f:source <https://lex.dk/vand> .
+f:varme-hane a f:Card ; f:label "vand fra hanen"@da ; f:figure "tap-water" ; f:source <https://lex.dk/temperatur_-_fysisk_begreb> .
+f:varme-baal a f:Card ; f:label "bål"@da ; f:figure "camp-fire" ; f:source <https://lex.dk/ild> .
+f:varme-te a f:Card ; f:label "varm te"@da ; f:figure "hot-tea" ; f:source <https://lex.dk/temperatur_-_fysisk_begreb> .
+f:varme-badevand a f:Card ; f:label "badevand"@da ; f:figure "hot-bath" ; f:source <https://lex.dk/temperatur_-_fysisk_begreb> .
+f:varme-kogende a f:Card ; f:label "kogende vand"@da ; f:figure "boiling-pot" ; f:source <https://lex.dk/celsius> .
+f:varme-fryser a f:Card ; f:label "fryser"@da ; f:figure "event-freezer" ; f:source <https://lex.dk/frysepunkt> .
+f:varme-koeleskab a f:Card ; f:label "køleskab"@da ; f:figure "fridge" ; f:source <https://lex.dk/temperatur_-_fysisk_begreb> .
+f:varme-soe a f:Card ; f:label "frossen sø"@da ; f:figure "event-lake" ; f:source <https://lex.dk/frysepunkt> .
+f:varme-ovn a f:Card ; f:label "bageovn"@da ; f:figure "hot-oven" ; f:source <https://lex.dk/temperatur_-_fysisk_begreb> .
+f:varme-sauna a f:Card ; f:label "sauna"@da ; f:figure "sauna" ; f:source <https://lex.dk/sauna> .
+f:varme-sand-sol a f:Card ; f:label "sand i solen"@da ; f:figure "sun-sand" ; f:source <https://lex.dk/varme> .
+f:varme-sten-sol a f:Card ; f:label "sten i solen"@da ; f:figure "sun-stone" ; f:source <https://lex.dk/varme> .
+f:varme-sand-skygge a f:Card ; f:label "sand i skyggen"@da ; f:figure "shade-sand" ; f:source <https://lex.dk/varme> .
+f:varme-sten-skygge a f:Card ; f:label "sten i skyggen"@da ; f:figure "shade-stone" ; f:source <https://lex.dk/varme> .
+f:varme-noegle a f:Card ; f:label "nøgle"@da ; f:figure "key" ; f:source <https://lex.dk/varme> .
+f:varme-ske a f:Card ; f:label "ske af metal"@da ; f:figure "metal-spoon" ; f:source <https://lex.dk/varme> .
+f:varme-soem a f:Card ; f:label "søm"@da ; f:figure "thing-nail" ; f:source <https://lex.dk/varme> .
+f:varme-hue-stue a f:Card ; f:label "hue af uld"@da ; f:figure "wool-hat" ; f:source <https://lex.dk/varmeisolering> .
+f:varme-klods a f:Card ; f:label "klods af træ"@da ; f:figure "wood-block" ; f:source <https://lex.dk/varme> .
+f:foer-isvand a f:Card ; f:label "efter isvand"@da ; f:figure "ice-water" ; f:source <https://fi.edu/node/3214> .
+f:foer-sne a f:Card ; f:label "efter sne"@da ; f:figure "thing-snow" ; f:source <https://fi.edu/node/3214> .
+f:foer-kop a f:Card ; f:label "efter en varm kop"@da ; f:figure "hot-tea" ; f:source <https://fi.edu/node/3214> .
+f:foer-bad a f:Card ; f:label "efter et varmt bad"@da ; f:figure "hot-bath" ; f:source <https://fi.edu/node/3214> .
+f:varm-delfin a f:Card ; f:label "delfin"@da ; f:figure "animal-dolphin" ; f:source <https://lex.dk/homotermi> .
+f:varm-hval a f:Card ; f:label "hval"@da ; f:figure "animal-whale" ; f:source <https://lex.dk/homotermi> .
+f:varm-pingvin a f:Card ; f:label "pingvin"@da ; f:figure "animal-penguin" ; f:source <https://lex.dk/homotermi> .
+f:kold-krabbe a f:Card ; f:label "krabbe"@da ; f:figure "animal-crab" ; f:source <https://lex.dk/poikiloterm> .
+f:kold-torsk a f:Card ; f:label "torsk"@da ; f:figure "animal-cod" ; f:source <https://lex.dk/poikiloterm> .
+f:laver-baal a f:Card ; f:label "bål"@da ; f:figure "camp-fire" ; f:source <https://lex.dk/ild> .
+f:laver-krop a f:Card ; f:label "krop"@da ; f:figure "hot-body" ; f:source <https://lex.dk/kropstemperatur> .
+f:laver-lys a f:Card ; f:label "tændt lys"@da ; f:figure "event-candle" ; f:source <https://lex.dk/flamme> .
+f:holder-dyne a f:Card ; f:label "dyne"@da ; f:figure "quilt" ; f:source <https://lex.dk/varmeisolering> .
+f:holder-hue a f:Card ; f:label "hue"@da ; f:figure "wool-hat" ; f:source <https://lex.dk/varmeisolering> .
+
+f:varm-og-kold-hvilken-vej a f:SortTask ; f:exercises f:varm-og-kold ;
+  f:prompt "Du holder om noget is, noget sne, en kop varm te og et varmt bad. Hvilken vej løber varmen?"@da ;
+  f:groups (
+    [ f:label "Ud af hånden"@da ; f:cards ( f:varme-is f:varme-sne ) ]
+    [ f:label "Ind i hånden"@da ; f:cards ( f:varme-te f:varme-bad ) ]
+  ) ;
+  f:hint "Varmen løber altid fra det varmeste til det koldeste. Hvad er varmest, hånden eller tingen?"@da ;
+  f:because "Hånden er varmere end is og sne, så varmen løber ud af den. Te og badevand er varmere end hånden, så dér løber varmen ind."@da .
+
+f:varm-og-kold-kop-koeler-orden a f:OrderTask ; f:exercises f:varm-og-kold ;
+  f:prompt "En kop te står på bordet hele dagen. Læg det, der sker, i rækkefølge."@da ;
+  f:order ( "teen koger"@da "teen er for varm at drikke"@da "teen er lige til at drikke"@da "teen er lige så varm som stuen"@da ) ;
+  f:hint "Varmen løber ud i stuen hele tiden. Hvornår stopper den?"@da ;
+  f:because "Teen giver varme til stuen, til de er lige varme. Så stopper det."@da .
+
+f:varm-og-kold-tre-glas-orden a f:OrderTask ; f:exercises f:varm-og-kold ;
+  f:prompt "Fire ens glas varmt vand står fire steder. Læg det glas først, der bliver koldt hurtigst."@da ;
+  f:order ( "ude i frostvejr"@da "i køleskabet"@da "i stuen"@da "i en varm sauna"@da ) ;
+  f:hint "Hvor er forskellen på vandet og stedet størst?"@da ;
+  f:because "Jo koldere stedet er, jo hurtigere løber varmen ud af vandet. I saunaen går det meget langsomt."@da .
+
+f:varme-is a f:Card ; f:label "is"@da ; f:figure "thing-ice" ; f:source <https://lex.dk/varme> .
+f:varme-sne a f:Card ; f:label "sne"@da ; f:figure "thing-snow" ; f:source <https://lex.dk/varme> .
+f:varme-te a f:Card ; f:label "varm te"@da ; f:figure "hot-tea" ; f:source <https://lex.dk/varme> .
+f:varme-bad a f:Card ; f:label "varmt bad"@da ; f:figure "hot-bath" ; f:source <https://lex.dk/varme> .

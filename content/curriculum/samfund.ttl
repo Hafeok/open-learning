@@ -1,0 +1,283 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kilde til grafen for Samfund. Se 08-fag.md.
+# gradeBand 3/6/9 = cirka efter hvilket klassetrin. Mangler den, ligger konceptet uden for skolens mål.
+# requires = kan ikke forstås uden. related = hænger sammen, men er ikke et krav.
+
+f:samfund-stage-0 a f:Stage ; f:label "Sammen"@da ; f:order 0 .
+f:samfund-stage-1 a f:Stage ; f:label "Samfundets dele"@da ; f:order 1 .
+f:samfund-stage-2 a f:Stage ; f:label "Systemer"@da ; f:order 2 .
+f:samfund-stage-3 a f:Stage ; f:label "Sammenhænge"@da ; f:order 3 .
+f:samfund-stage-4 a f:Stage ; f:label "Verden og fremtiden"@da ; f:order 4 .
+f:samfund-strand-politik a f:Strand ; f:label "Politik"@da .
+f:samfund-strand-ret a f:Strand ; f:label "Regler og rettigheder"@da .
+f:samfund-strand-oekonomi a f:Strand ; f:label "Penge og økonomi"@da .
+f:samfund-strand-faellesskab a f:Strand ; f:label "Fællesskab"@da .
+f:samfund-strand-metode a f:Strand ; f:label "Undersøge samfundet"@da .
+
+f:regler-og-love a f:Concept ; f:label "Regler og love"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-ret ; f:stage f:samfund-stage-0 ; f:gradeBand 3 ;
+  f:requires f:retfaerdigt ;
+  f:goal "Jeg kan forklare, hvorfor et spil uden regler går galt"@da .
+
+f:bestemme-sammen a f:Concept ; f:label "Bestemme sammen"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-politik ; f:stage f:samfund-stage-0 ; f:gradeBand 3 ;
+  f:requires f:samtale , f:sammenligne-tal , f:plus ;
+  f:goal "Jeg kan sammenligne at stemme, at trække lod og at blive enige"@da .
+
+f:bytte a f:Concept ; f:label "Bytte og penge"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-oekonomi ; f:stage f:samfund-stage-0 ; f:gradeBand 3 ;
+  f:requires f:sammenligne-tal ;
+  f:goal "Jeg kan forklare, hvorfor man fandt på penge"@da .
+
+f:hjaelpere a f:Concept ; f:label "Hvem gør hvad i byen?"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-faellesskab ; f:stage f:samfund-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan nævne job, som andre er afhængige af"@da .
+
+f:boerns-rettigheder a f:Concept ; f:label "Børns rettigheder"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-ret ; f:stage f:samfund-stage-0 ; f:gradeBand 3 ;
+  f:requires f:regler-og-love ;
+  f:goal "Jeg kan nævne rettigheder, alle børn har"@da .
+
+f:faellesskaber a f:Concept ; f:label "Mine fællesskaber"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-faellesskab ; f:stage f:samfund-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-creation ;
+  f:goal "Jeg kan fortælle om de grupper, jeg er med i, og deres regler"@da .
+
+f:oenske-eller-behov a f:Concept ; f:label "Behov og ønsker"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-oekonomi ; f:stage f:samfund-stage-1 ; f:gradeBand 3 ;
+  f:requires f:bytte ;
+  f:goal "Jeg kan vælge, når der ikke er råd til alt"@da .
+
+f:handel a f:Concept ; f:label "Handel"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-oekonomi ; f:stage f:samfund-stage-1 ; f:gradeBand 6 ;
+  f:requires f:bytte, f:minus ;
+  f:goal "Jeg kan forklare, hvordan begge kan vinde ved at bytte"@da .
+
+f:kommune a f:Concept ; f:label "Kommunen"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-politik ; f:stage f:samfund-stage-1 ; f:gradeBand 6 ;
+  f:requires f:bestemme-sammen, f:hjaelpere ;
+  f:goal "Jeg kan finde ud af, hvem der bestemmer over legepladsen"@da .
+
+f:interessekonflikt a f:Concept ; f:label "Når folk vil noget forskelligt"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-politik ; f:stage f:samfund-stage-1 ; f:gradeBand 6 ;
+  f:requires f:bestemme-sammen, f:venner-og-konflikt ;
+  f:goal "Jeg kan forklare en sag fra tre sider"@da .
+
+f:kultur a f:Concept ; f:label "Kultur"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-faellesskab ; f:stage f:samfund-stage-1 ; f:gradeBand 6 ;
+  f:requires f:faellesskaber ;
+  f:goal "Jeg kan finde vaner, jeg ikke vidste var vaner"@da .
+
+f:spoergeskema a f:Concept ; f:label "Spørge mange"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-metode ; f:stage f:samfund-stage-1 ; f:gradeBand 6 ;
+  f:requires f:undersoegelse ;
+  f:goal "Jeg kan lave spørgsmål, der ikke lægger svaret i munden på folk"@da .
+
+f:demokrati a f:Concept ; f:label "Demokrati"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-politik ; f:stage f:samfund-stage-2 ; f:gradeBand 9 ;
+  f:requires f:interessekonflikt ;
+  f:goal "Jeg kan forklare forskellen på flertal og demokrati"@da .
+
+f:folketinget a f:Concept ; f:label "Folketinget og regeringen"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-politik ; f:stage f:samfund-stage-2 ; f:gradeBand 9 ;
+  f:requires f:demokrati, f:kommune ;
+  f:goal "Jeg kan følge et forslag, til det bliver en lov"@da .
+
+f:valg a f:Concept ; f:label "Valg og mandater"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-politik ; f:stage f:samfund-stage-2 ; f:gradeBand 9 ;
+  f:requires f:demokrati, f:procent ;
+  f:goal "Jeg kan fordele mandater efter stemmer"@da .
+
+f:magtens-tredeling a f:Concept ; f:label "Magtens tredeling"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-ret ; f:stage f:samfund-stage-2 ; f:gradeBand 9 ;
+  f:requires f:folketinget, f:regler-og-love ;
+  f:goal "Jeg kan forklare, hvorfor den, der laver loven, ikke også må dømme"@da .
+
+f:retsstat a f:Concept ; f:label "Retssikkerhed"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-ret ; f:stage f:samfund-stage-2 ; f:gradeBand 9 ;
+  f:requires f:magtens-tredeling ;
+  f:goal "Jeg kan forklare, hvorfor man er uskyldig, til det er bevist"@da .
+
+f:grundloven a f:Concept ; f:label "Grundloven i dag"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-ret ; f:stage f:samfund-stage-2 ; f:gradeBand 9 ;
+  f:requires f:magtens-tredeling ;
+  f:goal "Jeg kan finde en rettighed i grundloven og bruge den på en sag"@da .
+
+f:ytringsfrihed a f:Concept ; f:label "Ytringsfrihed"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-ret ; f:stage f:samfund-stage-2 ; f:gradeBand 9 ;
+  f:requires f:grundloven, f:etisk-dilemma ;
+  f:goal "Jeg kan finde en grænse for, hvad man må sige, og forsvare den"@da .
+
+f:menneskerettigheder a f:Concept ; f:label "Menneskerettigheder"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-ret ; f:stage f:samfund-stage-2 ; f:gradeBand 9 ;
+  f:requires f:boerns-rettigheder, f:retsstat ;
+  f:goal "Jeg kan afgøre, om en sag bryder en rettighed"@da .
+
+f:udbud-og-eftersporgsel a f:Concept ; f:label "Hvorfor koster det det?"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-oekonomi ; f:stage f:samfund-stage-2 ; f:gradeBand 9 ;
+  f:requires f:handel ;
+  f:related f:grafer ;
+  f:goal "Jeg kan forudsige prisen, når der bliver mangel"@da .
+
+f:privatoekonomi a f:Concept ; f:label "Min egen økonomi"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-oekonomi ; f:stage f:samfund-stage-2 ; f:gradeBand 9 ;
+  f:requires f:penge, f:oenske-eller-behov, f:rente ;
+  f:goal "Jeg kan lægge et budget og vurdere et lån"@da .
+
+f:overskud a f:Concept ; f:label "Løn, pris og overskud"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-oekonomi ; f:stage f:samfund-stage-2 ; f:gradeBand 9 ;
+  f:requires f:handel, f:procent ;
+  f:goal "Jeg kan beregne, hvad en saftevandsbod tjener"@da .
+
+f:forbruger a f:Concept ; f:label "Forbruger"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-oekonomi ; f:stage f:samfund-stage-2 ; f:gradeBand 9 ;
+  f:requires f:oenske-eller-behov, f:udbud-og-eftersporgsel ;
+  f:goal "Jeg kan bruge mine rettigheder, når noget er gået i stykker"@da .
+
+f:skat a f:Concept ; f:label "Skat"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-oekonomi ; f:stage f:samfund-stage-2 ; f:gradeBand 9 ;
+  f:requires f:procent, f:kommune ;
+  f:goal "Jeg kan forklare, hvad skatten går til"@da .
+
+f:socialisering a f:Concept ; f:label "Hvordan bliver vi, som vi er?"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-faellesskab ; f:stage f:samfund-stage-2 ; f:gradeBand 9 ;
+  f:requires f:kultur ;
+  f:goal "Jeg kan forklare, hvad jeg har lært uden at nogen underviste"@da .
+
+f:ideologier a f:Concept ; f:label "Ideologier"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-politik ; f:stage f:samfund-stage-3 ; f:gradeBand 9 ;
+  f:requires f:demokrati, f:retfaerdigt ;
+  f:related f:bastillen ;
+  f:goal "Jeg kan sammenligne liberalisme, konservatisme og socialisme"@da .
+
+f:partier a f:Concept ; f:label "Partierne"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-politik ; f:stage f:samfund-stage-3 ; f:gradeBand 9 ;
+  f:requires f:ideologier, f:valg ;
+  f:goal "Jeg kan placere partier ud fra det, de vil"@da .
+
+f:styreformer a f:Concept ; f:label "Diktatur og demokrati"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-politik ; f:stage f:samfund-stage-3 ; f:gradeBand 9 ;
+  f:requires f:ytringsfrihed ;
+  f:goal "Jeg kan vurdere, hvor frit et land er"@da .
+
+f:medier-og-magt a f:Concept ; f:label "Medier og magt"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-politik ; f:stage f:samfund-stage-3 ; f:gradeBand 9 ;
+  f:requires f:ytringsfrihed, f:kildekritik ;
+  f:goal "Jeg kan forklare, hvordan medier vælger, hvad vi taler om"@da .
+
+f:bank a f:Concept ; f:label "Banken"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-oekonomi ; f:stage f:samfund-stage-3 ; f:gradeBand 9 ;
+  f:requires f:rente, f:overskud ;
+  f:goal "Jeg kan forklare, hvad banken gør med mine penge"@da .
+
+f:kredsloebet-i-oekonomien a f:Concept ; f:label "Det økonomiske kredsløb"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-oekonomi ; f:stage f:samfund-stage-3 ; f:gradeBand 9 ;
+  f:requires f:skat, f:bank ;
+  f:goal "Jeg kan følge en krone gennem samfundet"@da .
+
+f:markedsoekonomi a f:Concept ; f:label "Marked og stat"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-oekonomi ; f:stage f:samfund-stage-3 ; f:gradeBand 9 ;
+  f:requires f:udbud-og-eftersporgsel, f:skat ;
+  f:goal "Jeg kan sige, hvad markedet er godt til, og hvad det er dårligt til"@da .
+
+f:arbejdsmarked a f:Concept ; f:label "Arbejdsmarkedet"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-oekonomi ; f:stage f:samfund-stage-3 ; f:gradeBand 9 ;
+  f:requires f:overskud, f:interessekonflikt ;
+  f:goal "Jeg kan forklare en overenskomst"@da .
+
+f:velfaerdsstat a f:Concept ; f:label "Velfærdsstaten"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-oekonomi ; f:stage f:samfund-stage-3 ; f:gradeBand 9 ;
+  f:requires f:markedsoekonomi ;
+  f:goal "Jeg kan sammenligne tre måder at hjælpe på"@da .
+
+f:ulighed a f:Concept ; f:label "Lighed og ulighed"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-faellesskab ; f:stage f:samfund-stage-3 ; f:gradeBand 9 ;
+  f:requires f:skat, f:median, f:socialisering ;
+  f:goal "Jeg kan læse en figur over indkomst og forklare den"@da .
+
+f:stereotyper a f:Concept ; f:label "Stereotyper"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-faellesskab ; f:stage f:samfund-stage-3 ; f:gradeBand 9 ;
+  f:requires f:kultur, f:hjernens-genveje ;
+  f:goal "Jeg kan finde en stereotyp og vise, hvad den skjuler"@da .
+
+f:kulturmoeder a f:Concept ; f:label "Når kulturer mødes"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-faellesskab ; f:stage f:samfund-stage-3 ; f:gradeBand 9 ;
+  f:requires f:stereotyper ;
+  f:related f:migration ;
+  f:goal "Jeg kan forklare forskellige opfattelser af integration"@da .
+
+f:samfundsundersoegelse a f:Concept ; f:label "Undersøge et samfundsproblem"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-metode ; f:stage f:samfund-stage-3 ; f:gradeBand 9 ;
+  f:requires f:spoergeskema, f:stikproever, f:soege-information ;
+  f:goal "Jeg kan lave en undersøgelse og sige, hvor sikker den er"@da .
+
+f:eu a f:Concept ; f:label "EU"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-politik ; f:stage f:samfund-stage-4 ; f:gradeBand 9 ;
+  f:requires f:folketinget, f:lande-og-byer ;
+  f:goal "Jeg kan forklare, hvad EU bestemmer, og hvad Danmark selv bestemmer"@da .
+
+f:fn-og-nato a f:Concept ; f:label "FN, NATO og andre alliancer"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-politik ; f:stage f:samfund-stage-4 ; f:gradeBand 9 ;
+  f:requires f:eu, f:menneskerettigheder ;
+  f:goal "Jeg kan forklare, hvad lande kan sammen, som de ikke kan alene"@da .
+
+f:krig-og-fred a f:Concept ; f:label "Krig, diplomati og fred"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-politik ; f:stage f:samfund-stage-4 ; f:gradeBand 9 ;
+  f:requires f:interessekonflikt, f:lande-og-byer ;
+  f:related f:fn-og-nato, f:spilteori ;
+  f:goal "Jeg kan foreslå en aftale, begge parter kan leve med"@da .
+
+f:konjunkturer a f:Concept ; f:label "Opsving og krise"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-oekonomi ; f:stage f:samfund-stage-4 ; f:gradeBand 9 ;
+  f:requires f:kredsloebet-i-oekonomien ;
+  f:related f:grafer ;
+  f:goal "Jeg kan forklare, hvorfor mange kan blive arbejdsløse på én gang"@da .
+
+f:inflation a f:Concept ; f:label "Når penge taber værdi"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-oekonomi ; f:stage f:samfund-stage-4 ;
+  f:requires f:kredsloebet-i-oekonomien ;
+  f:goal "Jeg kan beregne, hvad en krone kunne købe engang"@da .
+
+f:aktier a f:Concept ; f:label "Aktier og bobler"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-oekonomi ; f:stage f:samfund-stage-4 ;
+  f:requires f:overskud, f:forventet-vaerdi ;
+  f:goal "Jeg kan forklare, hvordan tulipaner engang kunne koste et hus"@da .
+
+f:faelleseje a f:Concept ; f:label "Græsmarken, der blev spist op"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-oekonomi ; f:stage f:samfund-stage-4 ;
+  f:requires f:spilteori, f:interessekonflikt ;
+  f:goal "Jeg kan forklare, hvorfor fælles ting kan blive ødelagt, og hvad der hjælper"@da .
+
+f:vaekst-og-baeredygtighed a f:Concept ; f:label "Vækst og klodens grænser"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-oekonomi ; f:stage f:samfund-stage-4 ; f:gradeBand 9 ;
+  f:requires f:kredsloebet-i-oekonomien, f:baeredygtighed ;
+  f:related f:konjunkturer ;
+  f:goal "Jeg kan vurdere, om et land kan blive rigere uden at bruge mere"@da .
+
+f:social-mobilitet a f:Concept ; f:label "Bryde mønstre"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-faellesskab ; f:stage f:samfund-stage-4 ; f:gradeBand 9 ;
+  f:requires f:ulighed ;
+  f:related f:punktdiagram ;
+  f:goal "Jeg kan forklare, hvad der hjælper og hæmmer"@da .
+
+f:globalisering a f:Concept ; f:label "Globalisering"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-oekonomi ; f:stage f:samfund-stage-4 ; f:gradeBand 9 ;
+  f:requires f:global-arbejdsdeling, f:markedsoekonomi ;
+  f:goal "Jeg kan forklare fordele og ulemper for tre forskellige mennesker"@da .
+
+f:stemmesystemer a f:Concept ; f:label "Findes et perfekt valg?"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-politik ; f:stage f:samfund-stage-4 ;
+  f:requires f:valg, f:spilteori ;
+  f:goal "Jeg kan vise, at vinderen kan skifte, når reglen skifter"@da .
+
+f:misinformation a f:Concept ; f:label "Falske nyheder"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-metode ; f:stage f:samfund-stage-4 ; f:gradeBand 9 ;
+  f:requires f:medier-og-magt, f:bekraeftelse ;
+  f:goal "Jeg kan spore en påstand tilbage til dens kilde"@da .
+
+f:byg-et-land a f:Concept ; f:label "Byg dit eget land"@da ; f:subject f:Samfund ;
+  f:strand f:samfund-strand-politik ; f:stage f:samfund-stage-4 ;
+  f:requires f:demokrati, f:regler-og-love ;
+  f:related f:grundloven, f:retfaerdigt-samfund ;
+  f:goal "Jeg kan skrive en forfatning og afprøve den på en krise"@da .

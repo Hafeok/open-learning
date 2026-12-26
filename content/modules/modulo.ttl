@@ -1,0 +1,139 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kobling: at dele med rest sammen med klokken og tid.
+# Kontrol af facit: alle svar er regnet efter i et særskilt script.
+
+f:modul-modulo a f:Module ;
+  f:teaches f:modulo ;
+  f:question "Hvad er klokken om 100 timer?"@da ;
+  f:steps (
+    [ f:figure "ring-clock" ;
+      f:text "Klokken er {a:10}. Om 5 timer viser uret {b:3}. På en tallinje er 10 plus 5 lig med 15. Men på uret går tallene i ring."@da ]
+    [ f:figure "ring-roll" ;
+      f:text "Rul en tallinje sammen til en ring med 12 tal. Så lander 13 oven i 1, og 14 lander oven i 2. {b:15} lander oven i {a:3}."@da ]
+    [ f:figure "ring-hundred" ;
+      f:text "Efter 24 timer viser uret det samme igen. 100 delt med 24 er {a:4} med rest {b:4}. De fire hele døgn flytter ingenting. Så om 100 timer er klokken det samme som om {b:4 timer}."@da ]
+    [ f:figure "ring-week" ;
+      f:text "Ugen er også en ring. Den har 7 dage. Om 30 dage er der gået {a:4 hele uger} og {b:2 dage}. Er det mandag i dag, så er det onsdag."@da ]
+    [ f:figure "ring-name" ;
+      f:text "Det har et navn. 30 modulo 7 er {b:2}. Modulo betyder, at du kun beholder resten. Tallet efter modulo er, hvor stor ringen er."@da ]
+    [ f:figure "ring-add" ;
+      f:text "Du må tage resten, før du lægger sammen. 30 dage og 15 dage er 45 dage. Modulo 7 er 30 og 15 bare {a:2} og {b:1}. Så er 45 modulo 7 lig med 3."@da ]
+    [ f:figure "ring-times" ;
+      f:text "Det gælder også gange. 10 modulo 7 er 3. 10 gange 10 er 100. {a:3 gange 3} er 9, og 9 modulo 7 er 2. Prøv efter: 98 er 14 gange 7, og 100 er 2 mere."@da ]
+    [ f:figure "ring-back" ;
+      f:text "Man kan gå baglæns i en ring. Klokken er {a:3}. For 5 timer siden viste uret {b:10}. På en tallinje kommer du under 0. I en ring går du bare forbi 12."@da ]
+    [ f:figure "ring-last-digit" ;
+      f:text "Det sidste ciffer er også en ring. Den har 10 tal. Begynd med 2, og fordobl igen og igen. De sidste cifre er 2, 4, 8, 6 og så 2 igen. De går i en ring med kun 4 tal."@da ]
+    [ f:figure "ring-jump" ;
+      f:text "Spring rundt på uret. Med {a:spring på 5} når du alle 12 tal, før du er hjemme. Med {b:spring på 4} når du kun 3 tal. 4 går op i 12, så ringen lukker sig for tidligt."@da ]
+    [ f:figure "ring-year" ;
+      f:text "Et almindeligt år har 365 dage. Det er 52 uger og {b:1 dag}. Derfor flytter din fødselsdag én ugedag for hvert år. Er der en 29. februar imellem, flytter den to."@da ]
+    [ f:figure "ring-codes" ;
+      f:text "Computere bruger ringe til at lave hemmelige koder. De ringe har så mange tal, at tallet har flere hundrede cifre. Det er let at gå frem og meget svært at finde tilbage. Hvordan det virker, kræver primtal og potenser."@da ;
+      f:sources (
+        [ f:claim "Hemmelige koder på computere bruger regning i ringe med meget store tal."@da ; f:title "RSA cryptosystem" ; f:url <https://en.wikipedia.org/wiki/RSA_cryptosystem> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:modulo-9-plus-7
+    f:modulo-50-modulo-7
+    f:modulo-fem-timer-siden
+    f:modulo-75-timer
+    f:modulo-ring-paa-5
+    f:modulo-orden
+    f:modulo-mandage
+    f:modulo-perle-50
+    f:modulo-spring-3
+    f:modulo-spring-7
+    f:modulo-gange-modulo
+    f:modulo-tyve-toere
+    f:modulo-hundrede-syvere
+    f:modulo-to-rester
+  ) .
+
+f:modulo-9-plus-7 a f:NumberTask ; f:exercises f:modulo ;
+  f:prompt "Klokken er 9. Hvilket tal peger den korte viser på om 7 timer?"@da ;
+  f:answer 4 ;
+  f:hint "Hvor langt er der til 12? Hvor mange timer er der så tilbage?"@da ;
+  f:because "9 plus 7 er 16. 16 er 4 mere end 12."@da .
+
+f:modulo-50-modulo-7 a f:NumberTask ; f:exercises f:modulo ;
+  f:prompt "Hvad er 50 modulo 7?"@da ;
+  f:answer 1 ;
+  f:hint "Hvor tæt på 50 kan du komme i 7-tabellen?"@da ;
+  f:because "7 gange 7 er 49. Der er 1 tilbage."@da .
+
+f:modulo-fem-timer-siden a f:NumberTask ; f:exercises f:modulo ;
+  f:prompt "Klokken er 2. Hvilket tal pegede den korte viser på for 5 timer siden?"@da ;
+  f:answer 9 ;
+  f:hint "Gå 2 timer tilbage til 12 først."@da ;
+  f:because "Fra 2 til 12 er der 2 timer. 3 timer mere tilbage er 9."@da .
+
+f:modulo-75-timer a f:NumberTask ; f:exercises f:modulo ;
+  f:prompt "Klokken er 8 om morgenen. Hvad er klokken om 75 timer?"@da ;
+  f:answer 11 ;
+  f:hint "Hvor mange hele døgn er der i 75 timer?"@da ;
+  f:because "3 døgn er 72 timer. Der er 3 timer tilbage. 8 plus 3 er 11."@da .
+
+f:modulo-ring-paa-5 a f:NumberTask ; f:exercises f:modulo ;
+  f:figure "ring-task-5" ;
+  f:prompt "Ringen har pladserne 0 til 4. 5 lander på 0, og 6 lander på 1. Hvilken plads lander 23 på?"@da ;
+  f:answer 3 ;
+  f:hint "Ringen har 5 pladser. Hvad er resten, når du deler med 5?"@da ;
+  f:because "23 delt med 5 er 4 med rest 3. 23 står samme sted som 3."@da .
+
+f:modulo-orden a f:OrderTask ; f:exercises f:modulo ;
+  f:prompt "Tag hvert tal modulo 5. Læg det først, der har den mindste rest."@da ;
+  f:order ( "15" "21" "7" "38" "44" ) ;
+  f:hint "Find resten, når du deler hvert tal med 5."@da ;
+  f:because "Resterne er 0, 1, 2, 3 og 4."@da .
+
+f:modulo-mandage a f:NumberTask ; f:exercises f:modulo ;
+  f:prompt "Den 3. i måneden er en mandag. Hvilken dato er månedens fjerde mandag?"@da ;
+  f:answer 24 ;
+  f:hint "Den næste mandag er 7 dage senere."@da ;
+  f:because "Mandagene er den 3., 10., 17. og 24."@da .
+
+f:modulo-perle-50 a f:NumberTask ; f:exercises f:modulo ;
+  f:prompt "En kæde har fire farver, der kommer igen og igen: 1 rød, 2 blå, 3 grøn, 4 gul. Hvilket nummer har farven på perle 50?"@da ;
+  f:answer 2 ;
+  f:hint "Hvad er 50 modulo 4?"@da ;
+  f:because "4 gange 12 er 48. Perle 49 er rød, og perle 50 er blå. Den har nummer 2."@da .
+
+f:modulo-spring-3 a f:NumberTask ; f:exercises f:modulo ;
+  f:prompt "Du begynder ved 12 på uret og springer 3 timer ad gangen, til du er hjemme. Hvor mange forskellige tal rammer du?"@da ;
+  f:answer 4 ;
+  f:hint "Skriv de tal ned, du lander på."@da ;
+  f:because "3, 6, 9 og 12. 3 går 4 gange op i 12."@da .
+
+f:modulo-spring-7 a f:NumberTask ; f:exercises f:modulo ;
+  f:prompt "Du begynder ved 12 på uret og springer 7 timer ad gangen, til du er hjemme. Hvor mange forskellige tal rammer du?"@da ;
+  f:answer 12 ;
+  f:hint "Prøv det på et ur. Bliv ved, til du er tilbage ved 12."@da ;
+  f:because "7, 2, 9, 4, 11, 6, 1, 8, 3, 10, 5 og 12. Du rammer dem alle."@da .
+
+f:modulo-gange-modulo a f:NumberTask ; f:exercises f:modulo ;
+  f:prompt "23 er 2 modulo 7, og 38 er 3 modulo 7. Hvad er 23 gange 38 modulo 7?"@da ;
+  f:answer 6 ;
+  f:hint "Du behøver ikke gange de store tal."@da ;
+  f:because "2 gange 3 er 6. Prøv efter: 23 gange 38 er 874, og det er 6 mere end 868."@da .
+
+f:modulo-tyve-toere a f:NumberTask ; f:exercises f:modulo ;
+  f:prompt "Du ganger tyve 2-taller sammen. Hvad er det sidste ciffer?"@da ;
+  f:answer 6 ;
+  f:hint "De sidste cifre går i ring: 2, 4, 8, 6. Hvor ender nummer 20?"@da ;
+  f:because "4 går op i 20. Så ender du på den fjerde plads i ringen, og det er 6."@da .
+
+f:modulo-hundrede-syvere a f:NumberTask ; f:exercises f:modulo ;
+  f:prompt "Du ganger hundrede 7-taller sammen. Hvad er det sidste ciffer?"@da ;
+  f:answer 1 ;
+  f:hint "Find ringen først. 7 gange 7 ender på 9. Gang kun det sidste ciffer videre."@da ;
+  f:because "De sidste cifre er 7, 9, 3 og 1, og så forfra. 4 går op i 100, så det er 1."@da .
+
+f:modulo-to-rester a f:NumberTask ; f:exercises f:modulo ;
+  f:prompt "Et tal er mindre end 15. Modulo 3 er det 2, og modulo 5 er det 3. Hvilket tal er det?"@da ;
+  f:answer 8 ;
+  f:hint "Skriv de tal ned, der er 3 modulo 5. Prøv dem med 3."@da ;
+  f:because "3, 8 og 13 er 3 modulo 5. Kun 8 er også 2 modulo 3."@da .

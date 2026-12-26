@@ -1,0 +1,166 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# {a:...} og {b:...} farver de to dele ens i figur og tekst.
+# Kontrol af facit: hvert ord står som selvstændigt opslag i den danske Hunspell-ordbog
+# (Ubuntu-pakken hunspell-da), og ingen anden rækkefølge af brikkerne passer til spørgsmålet.
+# Delene samlet skal give ordet; det kontrolleres af testene.
+#
+# Flagermus, boldspil og fodboldhold står i den danske Hunspell-ordbog.
+
+f:modul-sammensatte-ord a f:Module ;
+  f:teaches f:sammensatte-ord ;
+  f:question "Hvorfor er en husbåd en båd, når et bådehus er et hus?"@da ;
+  f:steps (
+    [ f:figure "house-and-boat" ;
+      f:text "Her er to ord: {a:hus} og {b:båd}."@da ]
+    [ f:figure "houseboat" ;
+      f:text "Sæt dem sammen, så får du et nyt ord: {a:hus}{b:båd}. En husbåd er en båd, man kan bo på."@da ]
+    [ f:figure "boathouse" ;
+      f:text "Byt om på ordene, så bliver det noget andet: {b:båd}e{a:hus}. Et bådehus er et hus til både."@da ]
+    [ f:figure "both" ;
+      f:text "Det sidste ord siger, hvad det er. Det første ord siger, hvilken slags."@da ]
+    [ f:figure "compound-et-en" ;
+      f:text "Det sidste ord bestemmer mere endnu. Man siger {a:et hus}, og derfor siger man {a:et bådehus}. Man siger {b:en båd}, og derfor siger man {b:en husbåd}. Det første ord har ikke noget at skulle have sagt."@da ]
+    [ f:figure "joining-letter" ;
+      f:text "Nogle gange kommer der et bogstav imellem. Der er et e i bådehus og et s i skibsmotor."@da ]
+    [ f:figure "joining-letter" ;
+      f:text "Hvornår kommer der et e eller et s? Der er ingen regel, der altid virker. Man hører det, fordi man har hørt mange ord. Er det første ord selv sat sammen, kommer der tit et s."@da ;
+      f:sources (
+        [ f:claim "Der er ingen fast regel for, hvornår der kommer et e eller et s imellem."@da ; f:title "Fugeelement" ; f:url <https://lex.dk/fugeelement> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "compound-long" ;
+      f:text "Hvor langt kan et ord blive? Der er ingen grænse. En fodboldstøvle har et snørebånd. Så har du et {a:fod}{b:bold}{a:støvle}{b:snøre}{a:bånd}. Alle på dansk kan forstå det, også selv om de aldrig har set det før."@da ]
+    [ f:figure "compound-space" ;
+      f:text "Pas på mellemrummet. {a:En dansk lærer} kommer fra Danmark. {b:En dansklærer} underviser i dansk. Sig dem højt. I det ene er begge ord stærke. I det andet er det kun det første."@da ]
+    [ f:figure "compound-liars" ;
+      f:text "Nogle ord snyder. En flagermus er ikke en mus, en skildpadde er ikke en padde, og en hvalros er ikke en hval. Et navn er ikke altid en forklaring. Så reglen gælder for sprog, ikke for dyr."@da ;
+      f:sources (
+        [ f:claim "En skildpadde er et krybdyr."@da ; f:title "Krybdyr" ; f:url <https://lex.dk/krybdyr> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En hvalros er en sæl."@da ; f:title "Hvalros" ; f:url <https://lex.dk/hvalros> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En flagermus er ikke en mus, men hører til sin egen gruppe af pattedyr."@da ; f:title "Flagermus" ; f:url <https://lex.dk/flagermus> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "houseboat" ;
+      f:text "På engelsk skriver man tit ordene hver for sig, som i fire truck. På tysk sætter man dem sammen ligesom på dansk. Derfor er der meget lange ord på dansk og tysk. Tanken bagved er den samme."@da ]
+  ) ;
+  f:tasks (
+    f:sammensatte-ord-snemand
+    f:sammensatte-ord-regnbue
+    f:sammensatte-ord-brandbil
+    f:sammensatte-ord-flaskevand
+    f:sammensatte-ord-vandflaske
+    f:sammensatte-ord-hundehus
+    f:sammensatte-ord-jordbaer
+    f:sammensatte-ord-cykelhjelm
+    f:sammensatte-ord-julemand
+    f:sammensatte-ord-regnorm
+    f:sammensatte-ord-roesukker
+    f:sammensatte-ord-sukkerroe
+    f:sammensatte-ord-foedselsdag
+    f:sammensatte-ord-haandklaede
+    f:sammensatte-ord-flagermus
+    f:sammensatte-ord-boldspil
+    f:sammensatte-ord-fodboldhold
+  ) .
+
+f:sammensatte-ord-snemand a f:BuildWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "Byg ordet for en mand af sne."@da ;
+  f:word "snemand" ; f:parts ( "sne" "mand" ) ; f:distractors ( "ko" "bus" ) ;
+  f:hint "Det sidste ord siger, hvad det er. Er det en slags sne eller en slags mand?"@da ;
+  f:because "En snemand er en slags mand. Han er lavet af sne."@da .
+
+f:sammensatte-ord-regnbue a f:BuildWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "Byg ordet for den bue, du kan se på himlen, når solen skinner i regn."@da ;
+  f:word "regnbue" ; f:parts ( "regn" "bue" ) ; f:distractors ( "sol" "pil" ) ;
+  f:hint "Det er en slags bue. Hvor skal det ord stå?"@da ;
+  f:because "En regnbue er en bue. Den kommer, når solen skinner i regn."@da .
+
+f:sammensatte-ord-brandbil a f:SplitWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "Her er to ord sat sammen. Tryk på det sidste bogstav i det første ord."@da ;
+  f:word "brandbil" ; f:parts ( "brand" "bil" ) ;
+  f:hint "Læs hvert stykke for sig. Er de begge to rigtige ord?"@da ;
+  f:because "Brand og bil. En brandbil er en bil, der kører ud til brand."@da .
+
+f:sammensatte-ord-flaskevand a f:BuildWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "Byg ordet for vand, man køber i en flaske."@da ;
+  f:word "flaskevand" ; f:parts ( "flaske" "vand" ) ; f:distractors ( "kop" "sko" ) ;
+  f:hint "Er det vand, eller er det en flaske? Det ord skal stå sidst."@da ;
+  f:because "Flaskevand er vand. Det er den slags, man køber i en flaske."@da .
+
+f:sammensatte-ord-vandflaske a f:BuildWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "Byg ordet for en flaske, man hælder vand i."@da ;
+  f:word "vandflaske" ; f:parts ( "vand" "flaske" ) ; f:distractors ( "kop" "sko" ) ;
+  f:hint "Er det vand, eller er det en flaske? Det ord skal stå sidst."@da ;
+  f:because "En vandflaske er en flaske. Den er til vand."@da .
+
+f:sammensatte-ord-hundehus a f:BuildWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "Byg ordet for et hus til en hund."@da ;
+  f:word "hundehus" ; f:parts ( "hund" "e" "hus" ) ; f:distractors ( "s" "ko" ) ;
+  f:hint "Der skal et bogstav imellem. Sig ordet højt, og lyt efter det."@da ;
+  f:because "Et hundehus er et hus. Der er et e imellem hund og hus."@da .
+
+f:sammensatte-ord-jordbaer a f:SplitWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "Her er to ord sat sammen. Tryk på det sidste bogstav i det første ord."@da ;
+  f:word "jordbær" ; f:parts ( "jord" "bær" ) ;
+  f:hint "Det sidste ord siger, hvad det er. Hvad er et jordbær for en slags?"@da ;
+  f:because "Jord og bær. Et jordbær er et bær, der gror nær jorden."@da .
+
+f:sammensatte-ord-cykelhjelm a f:BuildWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "Byg ordet for en hjelm, man har på, når man cykler."@da ;
+  f:word "cykelhjelm" ; f:parts ( "cykel" "hjelm" ) ; f:distractors ( "hat" "bil" ) ;
+  f:hint "Hvad er det for en ting? Det ord skal stå sidst."@da ;
+  f:because "En cykelhjelm er en hjelm. Den er til, når man cykler."@da .
+
+f:sammensatte-ord-julemand a f:BuildWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "Byg ordet for den mand, der kommer med gaver til jul."@da ;
+  f:word "julemand" ; f:parts ( "jul" "e" "mand" ) ; f:distractors ( "s" "sol" ) ;
+  f:hint "Der skal et bogstav imellem. Sig ordet højt, og lyt efter det."@da ;
+  f:because "En julemand er en mand. Der er et e imellem jul og mand."@da .
+
+f:sammensatte-ord-regnorm a f:SplitWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "Her er to ord sat sammen. Tryk på det sidste bogstav i det første ord."@da ;
+  f:word "regnorm" ; f:parts ( "regn" "orm" ) ;
+  f:hint "Læs hvert stykke for sig. Er de begge to rigtige ord?"@da ;
+  f:because "Regn og orm. En regnorm er en orm."@da .
+
+f:sammensatte-ord-roesukker a f:BuildWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "En roe er en plante med en tyk rod. Byg ordet for sukker, der er lavet af roer."@da ;
+  f:word "roesukker" ; f:parts ( "roe" "sukker" ) ; f:distractors ( "mel" "kage" ) ;
+  f:hint "Er det en roe, eller er det sukker? Det ord skal stå sidst."@da ;
+  f:because "Roesukker er sukker. Det er lavet af roer."@da .
+
+f:sammensatte-ord-sukkerroe a f:BuildWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "En roe er en plante med en tyk rod. Byg ordet for en roe med meget sukker i."@da ;
+  f:word "sukkerroe" ; f:parts ( "sukker" "roe" ) ; f:distractors ( "mel" "kage" ) ;
+  f:hint "Er det en roe, eller er det sukker? Det ord skal stå sidst."@da ;
+  f:because "En sukkerroe er en roe. Den har meget sukker i sig."@da .
+
+f:sammensatte-ord-foedselsdag a f:BuildWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "Når et barn bliver født, hedder det en fødsel. Byg ordet for den dag, det sker."@da ;
+  f:word "fødselsdag" ; f:parts ( "fødsel" "s" "dag" ) ; f:distractors ( "e" "nat" ) ;
+  f:hint "Der skal et bogstav imellem. Sig ordet højt, og lyt efter det."@da ;
+  f:because "En fødselsdag er en dag. Der er et s imellem fødsel og dag."@da .
+
+f:sammensatte-ord-haandklaede a f:SplitWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "Her er to ord sat sammen. Tryk på det sidste bogstav i det første ord."@da ;
+  f:word "håndklæde" ; f:parts ( "hånd" "klæde" ) ;
+  f:hint "Et klæde er et stykke stof. Hvor begynder det ord?"@da ;
+  f:because "Hånd og klæde. Et klæde er et stykke stof, og det her er til hænderne."@da .
+
+f:sammensatte-ord-flagermus a f:SplitWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "Her er to ord sat sammen. Tryk på det sidste bogstav i det første ord."@da ;
+  f:word "flagermus" ; f:parts ( "flager" "mus" ) ;
+  f:hint "Find det lille dyr til sidst i ordet."@da ;
+  f:because "Flager og mus. Den flagrer, men den er ikke en mus. Navnet er ældre end det, vi ved om dyrene."@da .
+
+f:sammensatte-ord-boldspil a f:BuildWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "Byg ordet for et spil, hvor man bruger en bold."@da ;
+  f:word "boldspil" ; f:parts ( "bold" "spil" ) ; f:distractors ( "fod" "kort" ) ;
+  f:hint "Er det en slags bold eller en slags spil? Det ord skal stå sidst."@da ;
+  f:because "Et boldspil er et spil. Byt om, så får du en spillebold. Den er en bold."@da .
+
+f:sammensatte-ord-fodboldhold a f:BuildWordTask ; f:exercises f:sammensatte-ord ;
+  f:prompt "Byg ordet for et hold, der spiller fodbold. Der skal tre ord til."@da ;
+  f:word "fodboldhold" ; f:parts ( "fod" "bold" "hold" ) ; f:distractors ( "hånd" "kamp" ) ;
+  f:hint "Byg fodbold først. Hvad er det så for noget? Det kommer sidst."@da ;
+  f:because "Et fodboldhold er et hold. Hvilken slags? Fodbold, og det er selv sat sammen af to ord."@da .

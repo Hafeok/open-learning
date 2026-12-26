@@ -1,0 +1,105 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: emnet har ikke noget facit, for ingen kan sige, at en fortælling er forkert. Derfor er alle opgaver TryTask.
+# Det, der er kontrolleret, er fakta om bankeforsøget og de græske digte. De har kilder ved deres trin. Resten kan man selv prøve.
+
+f:modul-fortaelle a f:Module ;
+  f:teaches f:fortaelle ;
+  f:question "Hvorfor griner de andre ikke ad det, du selv lo sådan af?"@da ;
+  f:steps (
+    [ f:figure "tell-movie" ;
+      f:text "Du fortæller om hunden, der løb med pølsen. Du griner, så du næsten ikke kan tale. De andre ser på dig og venter. I {a:dit hoved} kører der en film med billeder og lyd. I {b:deres} er der kun det, du har sagt."@da ]
+    [ f:figure "tell-tap" ;
+      f:text "Prøv at banke en sang med fingeren. Kan den anden gætte den? Du hører melodien i hovedet, mens du banker. Den anden hører kun bank, bank, bank. I et forsøg skulle de, der bankede, sige, hvor mange der ville kende sangen. De gættede for højt. Når man ved noget, er det svært at forestille sig, at andre ikke ved det."@da ;
+      f:sources (
+        [ f:claim "I et forsøg bankede folk kendte sange med fingeren. De troede, at flere ville kende sangene, end der gjorde."@da ; f:title "Curse of knowledge, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Curse_of_knowledge> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "tell-four" ;
+      f:text "Hvad mangler den, der ikke var med? Hvem er det? Hvor er vi? Hvornår var det? I går stod Bo og jeg ved pølsevognen. Den ene sætning svarer på alle tre. Nu kan filmen begynde hos de andre."@da ]
+    [ f:figure "tell-who" ;
+      f:text "Han havde taget den fra ham! Du ved, hvem der er hvem. Det gør de andre ikke. Sig navnene, og sig, hvem de er. {a:Ali}, som bor ovenpå, havde taget bolden fra {b:Bo}. Nu har de nogen at sætte ordene på."@da ]
+    [ f:figure "tell-rewind" ;
+      f:text "Hunden sprang op og tog pølsen. Nå ja, den var altså ikke i snor! Nu må de andre spole filmen tilbage og lave den om. Tænk derfor historien igennem, før du begynder. Hvad skal de vide, før {b:det bedste} kommer?"@da ]
+    [ f:figure "tell-peak" ;
+      f:text "Hvad er det bedste? Det er grunden til, at du overhovedet vil fortælle det. Det kan være sjovt, farligt eller mærkeligt. Alt det andet er på vej derhen. Kan du ikke finde det, så spørg dig selv: Hvad er det, jeg glæder mig til at sige?"@da ]
+    [ f:figure "tell-cut" ;
+      f:text "Først stod jeg op. Så tog jeg støvler på. Så drak jeg kakao. Det er sandt, men det er ikke på vej mod pølsen. Tag et stykke ud, og spørg: Forstår de stadig slutningen, og er den lige så god? Er svaret ja begge gange, kan du undvære det."@da ]
+    [ f:figure "tell-small" ;
+      f:text "Skal alt det små så væk? Nej. Pølsen hang ud af munden på begge sider. Den lille ting gør, at de andre kan se det. Det var så sjovt! De ord viser ingenting. Én ting, man kan se, høre eller lugte, er bedre end tre gange meget."@da ]
+    [ f:figure "tell-pause" ;
+      f:text "Stemmen fortæller også. Så åbnede hunden munden, og ... Hold en pause lige dér. Hvorfor virker det? I pausen begynder de andre selv at gætte. Når du fortsætter, venter de på svaret."@da ]
+    [ f:figure "tell-look" ;
+      f:text "En bog kan ikke se, hvem der læser den. Du kan se den, der lytter. Rynker den anden panden, mangler der noget. Kigger den anden væk, er du måske gået en omvej. Så kan du lave historien om, mens du er i gang. Derfor bliver den aldrig helt ens to gange."@da ]
+    [ f:figure "tell-true" ;
+      f:text "Må man pynte på en historie? Siger du, at det er sket, så tror de andre på det. Var der én hund, skal der ikke være tre. Ved de, at du finder på, må der gerne være hundrede. Er der noget, du ikke kan huske, så sig: Det tror jeg nok."@da ]
+    [ f:figure "tell-homer" ;
+      f:text "Iliaden og Odysseen er to meget lange digte fra det gamle Grækenland. Mange forskere mener, at de voksede frem hos folk, der fortalte dem højt. {b:De samme vendinger} kommer igen og igen. De faste stykker havde fortælleren lært. Dem kunne han bygge videre med, mens han fortalte."@da ;
+      f:sources (
+        [ f:claim "Mange forskere mener, at Iliaden og Odysseen bygger på mundtlig fortælling. Digtene gentager mange vendinger, og de var en hjælp for den, der digtede."@da ; f:title "Homeric Question, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Homeric_Question> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "tell-end" ;
+      f:text "Hvornår er du færdig? Når det bedste er kommet, og de andre ved, hvordan det gik. Mange slutter sådan her: Nå, men det var egentlig bare det. Så falder luften ud. Find på den sidste sætning, før du begynder: Og nu spiser Bo altid sin pølse med ryggen mod hunden."@da ]
+  ) ;
+  f:tasks (
+    f:fortaelle-en-der-ikke-var-med
+    f:fortaelle-bank-en-sang
+    f:fortaelle-foerste-saetning
+    f:fortaelle-slutningen-foerst
+    f:fortaelle-en-dag-i-tre
+    f:fortaelle-stedet-uden-navn
+    f:fortaelle-pausen
+    f:fortaelle-haanden-op
+    f:fortaelle-tre-tegninger
+    f:fortaelle-samme-to-lyttere
+  ) .
+
+f:fortaelle-en-der-ikke-var-med a f:TryTask ; f:exercises f:fortaelle ;
+  f:prompt "Fortæl om noget, der skete i dag, til en, som ikke var med. Bed så den anden om at fortælle det tilbage til dig."@da ;
+  f:hint "Begynd med hvem, hvor og hvornår. Det behøver ikke være noget stort. En væltet kop er nok."@da ;
+  f:because "Hvor blev historien anderledes, da du fik den tilbage? Dér manglede der måske noget i dine ord."@da .
+
+f:fortaelle-bank-en-sang a f:TryTask ; f:exercises f:fortaelle ;
+  f:prompt "Bank en sang, som den anden kender, med fingeren i bordet. Gæt først, om den anden finder den. Byt bagefter."@da ;
+  f:hint "Tag en sang, du kan høre tydeligt i hovedet. Du må ikke nynne."@da ;
+  f:because "Var det sværere at gætte, end du troede? Sådan er det også for den, der hører din historie uden at have været der."@da .
+
+f:fortaelle-foerste-saetning a f:TryTask ; f:exercises f:fortaelle ;
+  f:prompt "Tænk på en gang, du blev overrasket. Lav den første sætning, så man ved, hvem det handler om, hvor det var, og hvornår. Fortæl så resten."@da ;
+  f:hint "Hvad ville den anden ellers spørge om efter ti sekunder?"@da ;
+  f:because "Kunne den anden se stedet for sig fra begyndelsen? Blev du afbrudt af et spørgsmål, så læg svaret ind i den første sætning næste gang."@da .
+
+f:fortaelle-slutningen-foerst a f:TryTask ; f:exercises f:fortaelle ;
+  f:prompt "Begynd med slutningen: Og så sad jeg dér med grød i håret. Fortæl nu, hvordan det kom så vidt. Det må gerne være fundet på."@da ;
+  f:hint "Spørg baglæns: Hvad skete lige før? Og hvad skete før det?"@da ;
+  f:because "Ville den anden gerne vide, hvordan det gik til? Når man kender slutningen, venter man på noget andet: grunden."@da .
+
+f:fortaelle-en-dag-i-tre a f:TryTask ; f:exercises f:fortaelle ;
+  f:prompt "Fortæl om hele din dag i tre sætninger. Den ene skal være om noget, der kun skete i dag."@da ;
+  f:hint "Hvad ville du stadig kunne huske om en måned?"@da ;
+  f:because "Hvad smed du ud? Var der noget, du ville have haft med alligevel, så er det måske en historie for sig."@da .
+
+f:fortaelle-stedet-uden-navn a f:TryTask ; f:exercises f:fortaelle ;
+  f:prompt "Vælg et sted, du har været. Fortæl kun, hvad man kan høre, lugte og mærke dér. Kan den anden gætte stedet?"@da ;
+  f:hint "Luk øjnene, og stå der igen i tankerne. Hvad lægger du først mærke til?"@da ;
+  f:because "Hvilken ting fik den anden til at gætte det? Den er god at have med, næste gang du fortæller om stedet."@da .
+
+f:fortaelle-pausen a f:TryTask ; f:exercises f:fortaelle ;
+  f:prompt "Fortæl den samme korte historie to gange. Anden gang holder du en pause lige før det bedste."@da ;
+  f:hint "Find først det bedste i historien. Tæl til to i hovedet, når du når dertil."@da ;
+  f:because "Hvad gjorde den andens ansigt i pausen? Var den for lang eller for kort?"@da .
+
+f:fortaelle-haanden-op a f:TryTask ; f:exercises f:fortaelle ;
+  f:prompt "Fortæl en historie, mens den anden rækker hånden op, hver gang der mangler noget. Giv svaret, og fortæl videre."@da ;
+  f:hint "Vælg noget med flere personer i. Så er der mere, man kan komme til at glemme."@da ;
+  f:because "Hvor mange gange kom hånden op? Fortæl den igen en anden dag, og se, om der bliver færre."@da .
+
+f:fortaelle-tre-tegninger a f:TryTask ; f:exercises f:fortaelle ;
+  f:prompt "Tegn tre små billeder: først, så og til sidst. Fortæl historien ud fra dem. Læg så det midterste væk, og fortæl den igen."@da ;
+  f:hint "En pind med et hoved er nok. Billederne skal kun hjælpe dig med at huske."@da ;
+  f:because "Forstod man den uden det midterste billede? Ja, hvis du selv sagde det, der manglede."@da .
+
+f:fortaelle-samme-to-lyttere a f:TryTask ; f:exercises f:fortaelle ;
+  f:prompt "Fortæl den samme historie til to forskellige. Den ene kender dem, den handler om. Den anden gør ikke."@da ;
+  f:hint "Er der kun én at fortælle til, så lad som om en bamse er den, der ikke kender nogen."@da ;
+  f:because "Hvad måtte du sige til den ene, som du sprang over hos den anden? Det var det samme, der skete, men to forskellige film skulle i gang."@da .

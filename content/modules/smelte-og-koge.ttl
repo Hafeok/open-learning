@@ -1,0 +1,222 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit:
+# - Sorteringsopgaverne om jern, ilt, kviksølv, kvælstof og vand er regnet ud af tabellen herunder i et særskilt
+#   script: koldere end smeltepunktet er fast, mellem de to er flydende, varmere end kogepunktet er gas.
+#
+#   Stof      Smelter   Koger
+#   jern        1538     2861 (Lex har 1535 og 2750)
+#   kviksølv     -39      357 (-38,87 og 356,58)
+#   vand           0      100
+#   ilt         -219     -183 (smeltepunkt -218,79, PDG 2023)
+#   kvælstof    -210     -196 (smeltepunkt -210,00, PDG 2023)
+#
+#   Tallene er afrundet til hele grader og gælder ved almindeligt lufttryk.
+# - Is fylder cirka 9 procent mere end vandet: massefylden er 0,917 mod 1,000.
+#   10 liter bliver til 10,9.
+# - Kurven er tegnet ud fra tallene i opgaven.
+#
+# Vands kogepunkt på Mount Everest er 68 til 70 grader. En trykkoger når cirka 120.
+# Fordampning koster 2257 kilojoule for 1 kilo vand, og opvarmning fra 0 til 100 koster 419. Det er 5,4 gange så meget.
+# Hver partikel i is har fire naboer. Tegningen viser gitteret fladt.
+
+f:modul-faseovergange a f:Module ;
+  f:teaches f:faseovergange ;
+  f:question "Kan jern koge?"@da ;
+  f:steps (
+    [ f:figure "melting-particles" ;
+      f:text "Varm et stykke is op. Partiklerne ryster mere og mere. Ved {a:0 grader} ryster de så meget, at de slipper deres pladser. Isen smelter."@da ]
+    [ f:figure "boiling-particles" ;
+      f:text "Varm vandet videre. Ved {a:100 grader} river partiklerne sig løs, også inde i vandet. Der bliver bobler af damp. Vandet koger."@da ]
+    [ f:figure "boil-bubble" ;
+      f:text "For at koge skal {a:dampboblen} kunne holde sig åben. {b:Luften} over vandet trykker den sammen. Først ved 100 grader er dampen stærk nok til at skubbe igen. Derfor koger det ikke før."@da ]
+    [ f:figure "boil-heights" ;
+      f:text "Så 100 grader gælder ikke alle steder. På toppen af Mount Everest er der mindre luft til at trykke. Dér koger vand ved cirka {a:70 grader}. I en trykkoger er trykket højt, og vandet når cirka {a:120}. Så bliver maden hurtigt færdig."@da ;
+      f:sources (
+        [ f:claim "Vand koger ved en lavere temperatur, når trykket er lavere, for eksempel i bjergene."@da ; f:title "Kogepunkt" ; f:url <https://lex.dk/kogepunkt> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I en trykkoger når vandet cirka 120 grader."@da ; f:title "Kød (fødevare)" ; f:url <https://lex.dk/kød_-_fødevare> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "På toppen af Mount Everest koger vand ved cirka 70 grader."@da ; f:title "Boiling point" ; f:url <https://en.wikipedia.org/wiki/Boiling_point> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "heating-curve" ;
+      f:text "Mens isen smelter, bliver den ved 0 grader. Mens vandet koger, bliver det ved 100. Al varmen bliver brugt til at {a:løsne partiklerne}, og derfor stiger temperaturen ikke."@da ]
+    [ f:figure "heating-curve" ;
+      f:text "Det koster meget varme at rive partiklerne løs. At få kogende vand til at dampe helt væk koster over 5 gange så meget som at varme det fra 0 til 100 grader. Derfor kan en gryde koge længe, før den er tom."@da ;
+      f:sources (
+        [ f:claim "Det koster 2257 kilojoule at lave 1 kilogram kogende vand om til damp."@da ; f:title "Fordampningsvarme" ; f:url <https://lex.dk/fordampningsvarme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "both-ways" ;
+      f:text "{b:Kulde} går den modsatte vej, ved de samme temperaturer. Damp fortætter ved 100 grader. Vand fryser ved 0. Når andre stoffer bliver faste, siger man, at de størkner."@da ]
+    [ f:figure "mercury-ranges" ;
+      f:text "Hvert stof har sit eget smeltepunkt og kogepunkt. Kviksølv er et metal. Det smelter ved {b:minus 39 grader} og koger ved {a:357 grader}. Derfor er det flydende i en stue."@da ;
+      f:sources (
+        [ f:claim "Kviksølv smelter ved minus 38,87 grader og koger ved 356,58 grader."@da ; f:title "Kviksølv" ; f:url <https://lex.dk/kviksølv> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "iron-ranges" ;
+      f:text "Jern smelter ved {b:1538 grader}. Og ja, jern kan koge. Det sker først ved cirka {a:2860 grader}."@da ;
+      f:sources (
+        [ f:claim "Jern smelter ved 1538 grader og koger ved 2861 grader."@da ; f:title "Iron" ; f:url <https://en.wikipedia.org/wiki/Iron> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "air-freezes" ;
+      f:text "Luft kan også blive flydende. Den er mest kvælstof. Køl kvælstof ned til {b:minus 196 grader}, så løber det som vand."@da ;
+      f:sources (
+        [ f:claim "Ilt koger ved minus 183 grader og kvælstof ved minus 196."@da ; f:title "Luftdestillation" ; f:url <https://lex.dk/luftdestillation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "puddle-evaporates" ;
+      f:text "En pyt tørrer ud uden at koge. De hurtigste partikler slipper væk fra overfladen, lidt efter lidt. Det hedder at fordampe."@da ]
+    [ f:figure "puddle-evaporates" ;
+      f:text "Når {b:de hurtigste partikler} går, er de langsomme tilbage. Derfor bliver resten af vandet lidt koldere. Det er sådan, sved køler dig."@da ]
+    [ f:figure "ice-bigger" ;
+      f:text "Vand er mærkeligt. De fleste stoffer fylder mindre, når de bliver faste, men is fylder mere end vand. 10 liter vand bliver til næsten 11 liter is. Derfor kan en fyldt flaske revne i fryseren."@da ;
+      f:sources (
+        [ f:claim "En kubikmeter is vejer kun 920 kilogram, og en kubikmeter vand vejer 1000. Derfor fylder isen mest."@da ; f:title "Is" ; f:url <https://lex.dk/is_-_vand_i_fast_form> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Is er lettere end vand, og derfor flyder den."@da ; f:title "Is" ; f:url <https://lex.dk/is_-_vand_i_fast_form> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "ice-lattice" ;
+      f:text "Hvorfor fylder is mere? Når vand fryser, sætter {a:partiklerne} sig i sekskanter med huller i midten. I vandet ligger de tættere. Derfor er is let nok til at flyde, og derfor har snefnug seks arme."@da ]
+    [ f:figure "salt-road" ;
+      f:text "{a:Salt} gør det sværere for vandet at fryse. Saltets dele er i vejen, når vandets partikler vil sætte sig på plads. Så smelter isen på vejen, også når det er lidt under nul. Bliver det for koldt, virker det ikke mere."@da ]
+    [ f:figure "chocolate-soft" ;
+      f:text "Et rent stof har ét bestemt smeltepunkt. Smør og chokolade er blandinger af mange stoffer, der smelter ved hver sin temperatur. Derfor bliver smør {a:blødt lidt efter lidt} og ikke på én gang."@da ;
+      f:sources (
+        [ f:claim "Et rent stof med krystaller smelter ved én bestemt temperatur, smeltepunktet."@da ; f:title "Smeltning" ; f:url <https://lex.dk/smeltning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:faseovergange-stue
+    f:faseovergange-bliver-ved-med-at-koge
+    f:faseovergange-kurve
+    f:faseovergange-frost
+    f:faseovergange-isvand
+    f:faseovergange-varm-ovn
+    f:faseovergange-jernet
+    f:faseovergange-kviksoelv
+    f:faseovergange-meget-koldt
+    f:faseovergange-is-i-spand
+    f:faseovergange-kvaelstof
+    f:faseovergange-meget-varmt
+    f:faseovergange-steder
+    f:faseovergange-pasta
+    f:faseovergange-over-kogepunkt
+  ) .
+
+f:faseovergange-stue a f:SortTask ; f:exercises f:faseovergange ;
+  f:figure "table-melt-boil" ;
+  f:prompt "Du er i en stue på 20 grader. Hvilken form er ilt, jern, kviksølv, kvælstof og vand i?"@da ;
+  f:groups (
+    [ f:label "Fast"@da ; f:cards ( f:smp-jern ) ]
+    [ f:label "Flydende"@da ; f:cards ( f:smp-kviksoelv f:smp-vand ) ]
+    [ f:label "Gas"@da ; f:cards ( f:smp-ilt f:smp-kvaelstof ) ]
+  ) ;
+  f:hint "Er 20 grader under smeltepunktet, mellem de to tal eller over kogepunktet?"@da ;
+  f:because "Jern er ikke varmt nok til at smelte. Kviksølv og vand er smeltet, men koger ikke. Ilt og kvælstof er over deres kogepunkt."@da .
+
+f:faseovergange-bliver-ved-med-at-koge a f:NumberTask ; f:exercises f:faseovergange ;
+  f:prompt "En gryde vand koger ved 100 grader. Du lader den koge 5 minutter mere på fuldt blus. Hvor mange grader er vandet nu?"@da ;
+  f:answer 100 ;
+  f:hint "Hvad bliver varmen brugt til, mens vandet koger?"@da ;
+  f:because "Varmen bliver brugt til at lave damp. Så længe der er vand, der koger, bliver det ved 100 grader."@da .
+
+f:faseovergange-kurve a f:NumberTask ; f:exercises f:faseovergange ;
+  f:figure "curve-minutes" ;
+  f:prompt "Kurven viser is, der bliver varmet op. Hvor mange minutter tager det isen at smelte?"@da ;
+  f:answer 4 ;
+  f:hint "Temperaturen står stille, mens isen smelter. Find det flade stykke ved 0 grader."@da ;
+  f:because "Kurven er flad ved 0 grader fra minut 1 til minut 5. Det er 4 minutter."@da .
+
+f:faseovergange-frost a f:SortTask ; f:exercises f:faseovergange ;
+  f:figure "table-melt-boil" ;
+  f:prompt "Nu er vi et af Jordens koldeste steder. Der er minus 50 grader. Hvilken form er de 5 stoffer i?"@da ;
+  f:groups (
+    [ f:label "Fast"@da ; f:cards ( f:smp-jern f:smp-kviksoelv f:smp-vand ) ]
+    [ f:label "Gas"@da ; f:cards ( f:smp-ilt f:smp-kvaelstof ) ]
+  ) ;
+  f:hint "Hvad er koldest, minus 39 eller minus 50?"@da ;
+  f:because "Minus 50 er koldere end kviksølvs smeltepunkt, så nu er det også fast. Ilt og kvælstof er stadig gasser."@da .
+
+f:faseovergange-isvand a f:NumberTask ; f:exercises f:faseovergange ;
+  f:figure "ice-water-glass" ;
+  f:prompt "I et glas ligger der is i vand. Du har rørt længe, og der er stadig lidt is tilbage. Hvor mange grader er vandet?"@da ;
+  f:answer 0 ;
+  f:hint "Ved hvilken temperatur kan is og vand være der på samme tid?"@da ;
+  f:because "Så længe isen smelter, bliver det ved 0 grader. Først når isen er væk, bliver vandet varmere."@da .
+
+f:faseovergange-varm-ovn a f:SortTask ; f:exercises f:faseovergange ;
+  f:figure "table-melt-boil" ;
+  f:prompt "Forestil dig de 5 stoffer i en ovn på 200 grader. Hvilken form er de i?"@da ;
+  f:groups (
+    [ f:label "Fast"@da ; f:cards ( f:smp-jern ) ]
+    [ f:label "Flydende"@da ; f:cards ( f:smp-kviksoelv ) ]
+    [ f:label "Gas"@da ; f:cards ( f:smp-ilt f:smp-kvaelstof f:smp-vand ) ]
+  ) ;
+  f:hint "Hvilke af stofferne har et kogepunkt, der er lavere end 200?"@da ;
+  f:because "Vand er kogt væk ved 100 grader. Kviksølv koger først ved 357, så det er stadig flydende. Jern er langt fra at smelte."@da .
+
+f:faseovergange-jernet a f:NumberTask ; f:exercises f:faseovergange ;
+  f:prompt "I en stor ovn er jern varmet op til 1500 grader. Jern smelter ved 1538 grader. Hvor mange grader mere skal der til?"@da ;
+  f:answer 38 ;
+  f:hint "Hvor langt er der fra 1500 til 1538?"@da ;
+  f:because "1500 plus 38 er 1538. Så begynder jernet at smelte."@da .
+
+f:faseovergange-kviksoelv a f:NumberTask ; f:exercises f:faseovergange ;
+  f:prompt "Kviksølv er 20 grader varmt og flydende. Det størkner ved minus 39 grader. Hvor mange grader skal det køles ned, før det begynder at blive fast?"@da ;
+  f:answer 59 ;
+  f:hint "Gå først ned til nul, og så videre ned til minus 39."@da ;
+  f:because "20 grader ned til nul og 39 videre er 59."@da .
+
+f:faseovergange-meget-koldt a f:SortTask ; f:exercises f:faseovergange ;
+  f:figure "table-melt-boil" ;
+  f:prompt "I et laboratorium er der minus 190 grader. Hvilken form er de 5 stoffer i?"@da ;
+  f:groups (
+    [ f:label "Fast"@da ; f:cards ( f:smp-jern f:smp-kviksoelv f:smp-vand ) ]
+    [ f:label "Flydende"@da ; f:cards ( f:smp-ilt ) ]
+    [ f:label "Gas"@da ; f:cards ( f:smp-kvaelstof ) ]
+  ) ;
+  f:hint "Minus 190 ligger mellem minus 183 og minus 196. Tegn en tallinje, hvis det driller."@da ;
+  f:because "Ilt bliver flydende ved minus 183, så det er det nu. Kvælstof bliver først flydende ved minus 196, så det er stadig en gas."@da .
+
+f:faseovergange-is-i-spand a f:NumberTask ; f:exercises f:faseovergange ;
+  f:prompt "10 liter vand bliver til cirka 11 liter is. Du har 30 liter vand, som skal fryse. Hvor mange liter plads skal der cirka være til isen?"@da ;
+  f:answer 33 ;
+  f:hint "Hver gang der er 10 liter vand, kommer der 1 liter ekstra."@da ;
+  f:because "30 liter er 10 og 10 og 10. Hver af dem giver 1 liter ekstra. 30 plus 3 er 33."@da .
+
+f:faseovergange-kvaelstof a f:NumberTask ; f:exercises f:faseovergange ;
+  f:prompt "Flydende kvælstof koger ved minus 196 grader. Stuen er 20 grader. Hvor mange grader varmere er stuen?"@da ;
+  f:answer 216 ;
+  f:hint "Hvor langt er der op til nul? Og hvor langt videre til 20?"@da ;
+  f:because "196 op til nul og 20 videre er 216. For kvælstof er stuen så varm, at det koger."@da .
+
+f:faseovergange-meget-varmt a f:SortTask ; f:exercises f:faseovergange ;
+  f:figure "table-melt-boil" ;
+  f:prompt "I en smelteovn er der 2000 grader. Hvilken form er de 5 stoffer i?"@da ;
+  f:groups (
+    [ f:label "Flydende"@da ; f:cards ( f:smp-jern ) ]
+    [ f:label "Gas"@da ; f:cards ( f:smp-ilt f:smp-kviksoelv f:smp-kvaelstof f:smp-vand ) ]
+  ) ;
+  f:hint "Er 2000 over eller under kogepunktet for hvert stof?"@da ;
+  f:because "Jern er smeltet, men koger ikke endnu. Alle de andre er langt over deres kogepunkt."@da .
+
+f:smp-jern a f:Card ; f:label "jern"@da ; f:figure "element-iron" ; f:source <https://en.wikipedia.org/wiki/Melting_points_of_the_elements_(data_page)>, <https://en.wikipedia.org/wiki/Boiling_points_of_the_elements_(data_page)> .
+f:smp-kviksoelv a f:Card ; f:label "kviksølv"@da ; f:figure "element-mercury" ; f:source <https://lex.dk/kviks%C3%B8lv> .
+f:smp-vand a f:Card ; f:label "vand"@da ; f:figure "element-water" ; f:source <https://lex.dk/vand> .
+f:smp-ilt a f:Card ; f:label "ilt"@da ; f:figure "element-oxygen" ; f:source <https://lex.dk/luftdestillation>, <https://pdgweb.lbl.gov/2023/AtomicNuclearProperties/properties8.dat> .
+f:smp-kvaelstof a f:Card ; f:label "kvælstof"@da ; f:figure "element-nitrogen" ; f:source <https://lex.dk/luftdestillation>, <https://pdgweb.lbl.gov/2023/AtomicNuclearProperties/properties8.dat> .
+
+f:faseovergange-steder a f:OrderTask ; f:exercises f:faseovergange ;
+  f:prompt "Man koger vand fire steder. Læg det sted først, hvor vandet koger ved den laveste temperatur."@da ;
+  f:order ( "på toppen af Mount Everest"@da "i en by højt oppe i bjergene"@da "på en strand ved havet"@da "i en lukket trykkoger"@da ) ;
+  f:hint "Hvor trykker luften mindst på vandet?"@da ;
+  f:because "Jo mindre tryk, jo lettere kan boblerne holde sig åbne. Det er cirka 70, 90, 100 og 120 grader."@da .
+
+f:faseovergange-pasta a f:NumberTask ; f:exercises f:faseovergange ;
+  f:prompt "Du koger pasta. Vandet koger ved 100 grader. Så skruer du op på det højeste. Hvor mange grader er vandet nu?"@da ;
+  f:answer 100 ;
+  f:hint "Hvad bruger vandet den ekstra varme til, når det koger?"@da ;
+  f:because "Vandet bliver ved 100 grader. Den ekstra varme laver bare mere damp. Pastaen bliver ikke hurtigere færdig."@da .
+
+f:faseovergange-over-kogepunkt a f:NumberTask ; f:exercises f:faseovergange ;
+  f:prompt "Sprit koger ved 78 grader, og vand koger ved 100. Du varmer en blanding op til 85 grader. Hvor mange af de to stoffer er nået over deres eget kogepunkt?"@da ;
+  f:answer 1 ;
+  f:hint "Sæt 78, 85 og 100 på en tallinje."@da ;
+  f:because "85 er over 78, men under 100. Kun spritten er nået over sit kogepunkt. Sådan kan man skille de to ad."@da .

@@ -1,0 +1,184 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kilde til grafen for Tysk. Se 08-fag.md.
+# gradeBand 3/6/9 = cirka efter hvilket klassetrin. Mangler den, ligger konceptet uden for skolens mål.
+# requires = kan ikke forstås uden. related = hænger sammen, men er ikke et krav.
+
+f:tysk-stage-0 a f:Stage ; f:label "Lytte og lege"@da ; f:order 0 .
+f:tysk-stage-1 a f:Stage ; f:label "Faste sætninger"@da ; f:order 1 .
+f:tysk-stage-2 a f:Stage ; f:label "Bygge sætninger"@da ; f:order 2 .
+f:tysk-stage-3 a f:Stage ; f:label "Fortælle"@da ; f:order 3 .
+f:tysk-stage-4 a f:Stage ; f:label "Nuancer"@da ; f:order 4 .
+f:tysk-stage-5 a f:Stage ; f:label "Sprog i brug"@da ; f:order 5 .
+f:tysk-strand-ord a f:Strand ; f:label "Ord og lyde"@da .
+f:tysk-strand-grammatik a f:Strand ; f:label "Sådan er sproget bygget"@da .
+f:tysk-strand-samtale a f:Strand ; f:label "Tale og lytte"@da .
+f:tysk-strand-tekst a f:Strand ; f:label "Læse og skrive"@da .
+f:tysk-strand-verden a f:Strand ; f:label "Lande, der taler tysk"@da .
+
+f:ty-hilse a f:Concept ; f:label "Hallo!"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-samtale ; f:stage f:tysk-stage-0 ; f:gradeBand 9 ;
+  f:requires f:lytte, f:laese-ord ;
+  f:goal "Jeg kan hilse og præsentere mig"@da .
+
+f:ty-ligner-dansk a f:Concept ; f:label "Ord, der ligner"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-ord ; f:stage f:tysk-stage-0 ; f:gradeBand 9 ;
+  f:requires f:laese-ord ;
+  f:goal "Jeg kan gætte Haus, Milch og Finger"@da .
+
+f:ty-lyde a f:Concept ; f:label "Tyske lyde"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-ord ; f:stage f:tysk-stage-0 ; f:gradeBand 9 ;
+  f:requires f:ty-hilse, f:ty-ligner-dansk ;
+  f:goal "Jeg kan regne ud, hvordan ch, z og ü siges i et tysk ord"@da .
+
+f:ty-tal a f:Concept ; f:label "Eins, zwei, drei"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-ord ; f:stage f:tysk-stage-1 ; f:gradeBand 9 ;
+  f:requires f:ty-hilse, f:taelle ;
+  f:goal "Jeg kan tælle og forklare, hvorfor man siger fire og tyve på begge sprog"@da .
+
+f:ty-om-mig a f:Concept ; f:label "Ich heiße"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-samtale ; f:stage f:tysk-stage-1 ; f:gradeBand 9 ;
+  f:requires f:ty-hilse, f:ty-ligner-dansk ;
+  f:goal "Jeg kan fortælle om mig og min familie"@da .
+
+f:ty-spoergeord a f:Concept ; f:label "Wer, wie, was"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-samtale ; f:stage f:tysk-stage-1 ; f:gradeBand 9 ;
+  f:requires f:ty-om-mig ;
+  f:goal "Jeg kan stille spørgsmål og svare"@da .
+
+f:ty-laese-ord a f:Concept ; f:label "Fra lyd til skrift"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-tekst ; f:stage f:tysk-stage-1 ; f:gradeBand 9 ;
+  f:requires f:ty-lyde ;
+  f:goal "Jeg kan læse et nyt ord rigtigt op, fordi reglerne næsten altid holder"@da .
+
+f:ty-lange-ord a f:Concept ; f:label "Verdens længste ord"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-ord ; f:stage f:tysk-stage-1 ;
+  f:requires f:ty-ligner-dansk, f:sammensatte-ord ;
+  f:goal "Jeg kan dele Donaudampfschifffahrt op i dele"@da .
+
+f:ty-koen a f:Concept ; f:label "Der, die, das"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-grammatik ; f:stage f:tysk-stage-2 ; f:gradeBand 9 ;
+  f:requires f:ty-om-mig, f:navneord ;
+  f:goal "Jeg kan lære et ord sammen med dets artikel"@da .
+
+f:ty-nutid a f:Concept ; f:label "Ich spiele, du spielst"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-grammatik ; f:stage f:tysk-stage-2 ; f:gradeBand 9 ;
+  f:requires f:ty-om-mig, f:udsagnsord ;
+  f:goal "Jeg kan bøje et regelmæssigt udsagnsord"@da .
+
+f:ty-sein-haben a f:Concept ; f:label "Sein og haben"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-grammatik ; f:stage f:tysk-stage-2 ; f:gradeBand 9 ;
+  f:requires f:ty-nutid ;
+  f:goal "Jeg kan bruge at være og at have"@da .
+
+f:ty-udsagnsord-to a f:Concept ; f:label "Udsagnsordet på plads to"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-grammatik ; f:stage f:tysk-stage-2 ; f:gradeBand 9 ;
+  f:requires f:ty-nutid, f:udsagnsled ;
+  f:goal "Jeg kan flytte rundt på en sætning uden at flytte udsagnsordet"@da .
+
+f:ty-stort-bogstav a f:Concept ; f:label "Alle navneord er store"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-tekst ; f:stage f:tysk-stage-2 ; f:gradeBand 9 ;
+  f:requires f:ty-koen ;
+  f:goal "Jeg kan bruge store bogstaver til at finde navneord i en tekst"@da .
+
+f:ty-hoeflig a f:Concept ; f:label "Du og Sie"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-samtale ; f:stage f:tysk-stage-2 ; f:gradeBand 9 ;
+  f:requires f:ty-spoergeord ;
+  f:goal "Jeg kan vælge mellem du og De"@da .
+
+f:ty-lytte a f:Concept ; f:label "Fange det vigtigste"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-samtale ; f:stage f:tysk-stage-2 ; f:gradeBand 9 ;
+  f:requires f:ty-spoergeord, f:ty-tal ;
+  f:goal "Jeg kan finde hovedindholdet i en kort dialog"@da .
+
+f:ty-lande a f:Concept ; f:label "Tyskland, Østrig og Schweiz"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-verden ; f:stage f:tysk-stage-2 ; f:gradeBand 9 ;
+  f:requires f:lande-og-byer ;
+  f:goal "Jeg kan placere landene og finde floder og byer"@da .
+
+f:ty-genstand a f:Concept ; f:label "Den og ham"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-grammatik ; f:stage f:tysk-stage-3 ; f:gradeBand 9 ;
+  f:requires f:ty-koen, f:ty-udsagnsord-to, f:genstandsled ;
+  f:goal "Jeg kan bruge akkusativ, når nogen bliver gjort noget"@da .
+
+f:ty-modalverber a f:Concept ; f:label "Können og müssen"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-grammatik ; f:stage f:tysk-stage-3 ; f:gradeBand 9 ;
+  f:requires f:ty-udsagnsord-to ;
+  f:goal "Jeg kan sætte det andet udsagnsord sidst"@da .
+
+f:ty-foernutid a f:Concept ; f:label "Ich habe gespielt"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-grammatik ; f:stage f:tysk-stage-3 ; f:gradeBand 9 ;
+  f:requires f:ty-sein-haben, f:ty-modalverber, f:verbets-tider ;
+  f:goal "Jeg kan fortælle, hvad jeg har gjort"@da .
+
+f:ty-koebe-ind a f:Concept ; f:label "Købe ind og spise ude"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-samtale ; f:stage f:tysk-stage-3 ; f:gradeBand 9 ;
+  f:requires f:ty-hoeflig, f:ty-tal ;
+  f:goal "Jeg kan bestille mad og betale"@da .
+
+f:ty-kort-tekst a f:Concept ; f:label "Læse en kort tekst"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-tekst ; f:stage f:tysk-stage-3 ; f:gradeBand 9 ;
+  f:requires f:ty-laese-ord, f:ty-udsagnsord-to ;
+  f:goal "Jeg kan forstå en tekst uden at kende alle ord"@da .
+
+f:ty-hverdag a f:Concept ; f:label "Ung i Tyskland"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-verden ; f:stage f:tysk-stage-3 ; f:gradeBand 9 ;
+  f:requires f:ty-lande, f:ty-kort-tekst ;
+  f:goal "Jeg kan sammenligne skole og fritid"@da .
+
+f:ty-skrive a f:Concept ; f:label "Skrive en besked"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-tekst ; f:stage f:tysk-stage-3 ; f:gradeBand 9 ;
+  f:requires f:ty-foernutid ;
+  f:goal "Jeg kan skrive en lille tekst om en oplevelse"@da .
+
+f:ty-hensynsled a f:Concept ; f:label "Dativ"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-grammatik ; f:stage f:tysk-stage-4 ; f:gradeBand 9 ;
+  f:requires f:ty-genstand ;
+  f:goal "Jeg kan bruge dem og der efter mit, bei og von"@da .
+
+f:ty-forholdsord a f:Concept ; f:label "Ind i eller inde i?"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-grammatik ; f:stage f:tysk-stage-4 ; f:gradeBand 9 ;
+  f:requires f:ty-hensynsled ;
+  f:goal "Jeg kan vælge kasus efter, om noget bevæger sig"@da .
+
+f:ty-ledsaetning a f:Concept ; f:label "Weil og dass"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-grammatik ; f:stage f:tysk-stage-4 ; f:gradeBand 9 ;
+  f:requires f:ty-modalverber, f:ledsaetning ;
+  f:goal "Jeg kan sætte udsagnsordet sidst i en ledsætning"@da .
+
+f:ty-mening a f:Concept ; f:label "Ich finde, dass"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-samtale ; f:stage f:tysk-stage-4 ; f:gradeBand 9 ;
+  f:requires f:ty-ledsaetning ;
+  f:goal "Jeg kan sige min mening og give en grund"@da .
+
+f:ty-datid a f:Concept ; f:label "Es war einmal"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-grammatik ; f:stage f:tysk-stage-4 ; f:gradeBand 9 ;
+  f:requires f:ty-foernutid ;
+  f:goal "Jeg kan læse datid i eventyr"@da .
+
+f:ty-grimm a f:Concept ; f:label "Brødrene Grimm"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-tekst ; f:stage f:tysk-stage-4 ;
+  f:requires f:ty-datid, f:eventyr ;
+  f:goal "Jeg kan læse et kort eventyr på originalsproget"@da .
+
+f:ty-to-tysklande a f:Concept ; f:label "Øst og Vest"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-verden ; f:stage f:tysk-stage-5 ; f:gradeBand 9 ;
+  f:requires f:ty-hverdag ;
+  f:related f:murens-fald ;
+  f:goal "Jeg kan fortælle, hvad muren gjorde ved en familie"@da .
+
+f:ty-graenselandet a f:Concept ; f:label "Dansk og tysk i grænselandet"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-verden ; f:stage f:tysk-stage-5 ; f:gradeBand 9 ;
+  f:requires f:ty-lande ;
+  f:related f:genforeningen ;
+  f:goal "Jeg kan fortælle om to mindretal"@da .
+
+f:ty-digt-og-sang a f:Concept ; f:label "Sange og digte"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-tekst ; f:stage f:tysk-stage-5 ; f:gradeBand 9 ;
+  f:requires f:ty-kort-tekst, f:sprogbilleder ;
+  f:goal "Jeg kan oversætte et vers og sammenligne"@da .
+
+f:ty-slaegtskab a f:Concept ; f:label "Dansk, tysk og engelsk er fætre"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-ord ; f:stage f:tysk-stage-5 ;
+  f:requires f:ty-ligner-dansk, f:en-ligner-dansk, f:sproghistorie ;
+  f:goal "Jeg kan finde den regel, der gør p til f og t til z"@da .

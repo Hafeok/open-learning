@@ -1,0 +1,171 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Konceptet kræver Dele og dermed Gange, Plus og Tælle. Længder er i klodser, så Måle længde ikke er nødvendig.
+# "Saft" er den søde saft, før den er blandet med vand. Forhold skrives altid i den rækkefølge, teksten nævner tingene.
+#
+# Kontrol af facit: et særskilt script tæller glas, klodser og perler i SVG-filerne og regner hvert forhold ud som brøk.
+#
+# Beton er blandet i forholdet 1 til 2 til 3.
+
+f:modul-forhold a f:Module ;
+  f:teaches f:forhold ;
+  f:question "Hvordan kan en hel spand saft smage præcis som et glas saft?"@da ;
+  f:steps (
+    [ f:figure "ratio-one-four" ;
+      f:text "Saften i flasken er så sød, at den skal blandes med vand. Til {a:1 glas saft} skal der {b:4 glas vand}."@da ]
+    [ f:figure "ratio-sign" ;
+      f:text "Det kalder man et forhold. Forholdet mellem {a:saft} og {b:vand} er {a:1} til {b:4}. Rækkefølgen betyder noget: 4 til 1 ville være meget sødt."@da ]
+    [ f:figure "ratio-parts" ;
+      f:text "Et forhold og en del er ikke det samme. 1 til 4 er {a:1 del saft} og {b:4 dele vand}. Det er 5 dele i alt. Så saften er en femtedel af det hele, ikke en fjerdedel. Det er let at tage fejl af."@da ]
+    [ f:figure "ratio-doubled" ;
+      f:text "Tag dobbelt så meget af begge dele: {a:2 glas saft} og {b:8 glas vand}. Det smager ens, for der er stadig {b:4 glas vand} til hvert glas saft."@da ]
+    [ f:figure "ratio-bucket" ;
+      f:text "Til en spand kan du gange begge tal med 10: {a:10 glas saft} og {b:40 glas vand}. Forholdet er stadig 1 til 4, så det smager ens."@da ]
+    [ f:figure "ratio-divide" ;
+      f:text "Du kan også finde et forhold ved at dele. Det ene tårn har {a:12 klodser}, det andet har {b:4}. 12 delt med 4 er 3. Forholdet er 3 til 1, så det høje tårn er 3 gange så højt."@da ]
+    [ f:figure "ratio-difference" ;
+      f:text "Forhold er noget andet end forskel. {b:4} er 2 mere end {a:2}, og {b:12} er 2 mere end {a:10}. Forskellen er den samme. Men 4 er dobbelt så meget som 2. 12 er næsten det samme som 10."@da ]
+    [ f:figure "ratio-add-one" ;
+      f:text "Pas på: Læg 1 glas til af hver, så har du {a:2 glas saft} og {b:5 glas vand}. Nu er der mindre end 4 glas vand til hvert glas saft. Det smager sødere. Du skal gange, ikke lægge til."@da ]
+    [ f:figure "ratio-three" ;
+      f:text "Der må godt være flere end to tal. Beton kan laves af {a:1 del cement}, 2 dele sand og {b:3 dele sten}. Skal du bruge dobbelt så meget, ganger du alle tre tal med 2. Glemmer du det ene, bliver betonen dårlig."@da ;
+      f:sources (
+        [ f:claim "Beton er sand og sten limet sammen med cement og vand."@da ; f:title "Beton" ; f:url <https://lex.dk/beton> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Beton kan blandes af 1 del cement, 2 dele sand og 3 dele sten."@da ; f:title "Types of concrete" ; f:url <https://en.wikipedia.org/wiki/Types_of_concrete> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "ratio-map" ;
+      f:text "Et kort er et forhold. Alt er gjort mindre lige mange gange. Her er {a:1 centimeter} på kortet 1 kilometer i virkeligheden. Derfor har søen den rigtige form. Et kort, hvor kun bredden var gjort mindre, ville se helt mast ud."@da ]
+    [ f:figure "ratio-doubled" ;
+      f:text "Hvordan ser du, om to forhold er ens? Gør dem så små som muligt. 6 til 9 kan deles med 3 og bliver 2 til 3. 10 til 15 kan deles med 5 og bliver også 2 til 3. Så smager de ens."@da ]
+  ) ;
+  f:tasks (
+    f:forhold-tre-glas
+    f:forhold-taarne
+    f:forhold-tyve-vand
+    f:forhold-smager-ens
+    f:forhold-seks-til-fire
+    f:forhold-mere-saft
+    f:forhold-loever
+    f:forhold-soedest
+    f:forhold-perler
+    f:forhold-kort
+    f:forhold-skygge
+    f:forhold-mus
+    f:forhold-dele-i-alt
+    f:forhold-beton
+    f:forhold-landkort
+    f:forhold-foer-og-efter
+  ) .
+
+f:forhold-tre-glas a f:NumberTask ; f:exercises f:forhold ;
+  f:figure "ratio-one-four" ;
+  f:prompt "Til 1 glas saft skal der 4 glas vand. Du tager 3 glas saft. Hvor mange glas vand skal der i?"@da ;
+  f:answer 12 ;
+  f:hint "Hvert glas saft skal have sine egne 4 glas vand."@da ;
+  f:because "3 gange 4 er 12. Der er stadig 4 glas vand til hvert glas saft."@da .
+
+f:forhold-taarne a f:NumberTask ; f:exercises f:forhold ;
+  f:figure "ratio-towers" ;
+  f:prompt "Tæl klodserne i de to tårne. Hvor mange gange så højt er det høje tårn?"@da ;
+  f:answer 3 ;
+  f:hint "Hvor mange af de lave tårne skal du stable for at nå det høje?"@da ;
+  f:because "12 delt med 4 er 3. Forholdet mellem tårnene er 3 til 1."@da .
+
+f:forhold-tyve-vand a f:NumberTask ; f:exercises f:forhold ;
+  f:prompt "Forholdet mellem saft og vand skal være 1 til 4. Du har 20 glas vand. Hvor mange glas saft skal du bruge?"@da ;
+  f:answer 5 ;
+  f:hint "Del vandet op i bunker med 4 glas. Hver bunke skal have 1 glas saft."@da ;
+  f:because "20 delt med 4 er 5. 5 til 20 er det samme forhold som 1 til 4."@da .
+
+f:forhold-smager-ens a f:SortTask ; f:exercises f:forhold ;
+  f:prompt "Orange glas er saft, og blågrønne glas er vand. I hvilke kander er forholdet 1 til 2, og i hvilke er det 1 til 3?"@da ;
+  f:groups (
+    [ f:label "1 til 2"@da ; f:cards ( f:kande-1 f:kande-4 f:kande-5 ) ]
+    [ f:label "1 til 3"@da ; f:cards ( f:kande-2 f:kande-3 f:kande-6 ) ]
+  ) ;
+  f:hint "Del vandet lige ud til hvert glas saft. Hvor mange glas vand får hvert?"@da ;
+  f:because "I kande 1, 4 og 5 er der 2 glas vand til hvert glas saft. I kande 2, 3 og 6 er der 3."@da .
+
+f:forhold-seks-til-fire a f:NumberTask ; f:exercises f:forhold ;
+  f:prompt "Der er 6 katte og 4 hunde. Forholdet 6 til 4 er det samme som 3 til et andet tal. Hvilket tal?"@da ;
+  f:answer 2 ;
+  f:hint "Hvad skal du dele 6 med for at få 3? Del 4 med det samme tal."@da ;
+  f:because "Begge tal er delt med 2. For hver 3 katte er der 2 hunde."@da .
+
+f:forhold-mere-saft a f:NumberTask ; f:exercises f:forhold ;
+  f:figure "ratio-more-juice" ;
+  f:prompt "I en spand er der 2 glas saft og 6 glas vand. Du hælder 1 glas saft mere i. Hvor mange glas vand skal du så hælde i, så det smager som før?"@da ;
+  f:answer 3 ;
+  f:hint "Hvor mange glas vand var der til hvert glas saft fra starten?"@da ;
+  f:because "Der var 3 glas vand til hvert glas saft. Det nye glas saft skal også have 3."@da .
+
+f:forhold-loever a f:NumberTask ; f:exercises f:forhold ;
+  f:prompt "I en dyrepark er der 3 aber for hver 2 løver. Der er 10 løver. Hvor mange aber er der?"@da ;
+  f:answer 15 ;
+  f:hint "Sæt løverne sammen to og to. Hvor mange par bliver det?"@da ;
+  f:because "10 løver er 5 par, og hvert par har 3 aber. 5 gange 3 er 15."@da .
+
+f:forhold-soedest a f:OrderTask ; f:exercises f:forhold ;
+  f:prompt "Her er fire blandinger. Det første tal er saft, og det andet er vand. Læg dem i rækkefølge. Den sødeste skal ligge først."@da ;
+  f:order ( "3 til 6" "2 til 6" "5 til 20" "1 til 5" ) ;
+  f:hint "Regn ud, hvor meget vand der er til 1 glas saft i hver blanding."@da ;
+  f:because "Til 1 glas saft er der 2, 3, 4 og 5 glas vand. Mindst vand smager sødest."@da .
+
+f:forhold-perler a f:NumberTask ; f:exercises f:forhold ;
+  f:figure "ratio-beads" ;
+  f:prompt "I kæden kommer der 2 orange perler og så 3 blå, igen og igen. Den færdige kæde skal have 20 perler. Hvor mange af dem er orange?"@da ;
+  f:answer 8 ;
+  f:hint "2 orange og 3 blå er en bunke med 5 perler. Hvor mange bunker er der i 20?"@da ;
+  f:because "20 delt med 5 er 4 bunker. Der er 2 orange i hver, og 4 gange 2 er 8."@da .
+
+f:forhold-kort a f:NumberTask ; f:exercises f:forhold ;
+  f:prompt "To børn deler 24 kort i forholdet 3 til 1. Hvor mange kort får det barn, der får færrest?"@da ;
+  f:build "Tag 24 klodser. Giv 3 til den ene og 1 til den anden, igen og igen."@da ;
+  f:answer 6 ;
+  f:hint "Hver gang der er delt ud én gang, er der brugt 4 kort."@da ;
+  f:because "24 delt med 4 er 6. Det ene barn får 6 kort, og det andet får 3 gange så mange, 18."@da .
+
+f:forhold-skygge a f:NumberTask ; f:exercises f:forhold ;
+  f:figure "ratio-shadow" ;
+  f:prompt "Et tårn på 2 klodser har en skygge, der er 3 klodser lang. På samme tid har et højt tårn en skygge på 12 klodser. Hvor mange klodser højt er det høje tårn?"@da ;
+  f:answer 8 ;
+  f:hint "Hvor mange gange så lang er den lange skygge?"@da ;
+  f:because "Skyggen er 4 gange så lang, så tårnet er 4 gange så højt. 4 gange 2 er 8. Sådan kan du måle et træ uden at klatre op."@da .
+
+f:forhold-mus a f:NumberTask ; f:exercises f:forhold ;
+  f:prompt "På en gård er der 2 katte for hver hund og 3 mus for hver kat. Hvor mange mus er der for hver hund?"@da ;
+  f:answer 6 ;
+  f:hint "Begynd med 1 hund. Hvor mange katte er der så? Giv hver kat sine mus."@da ;
+  f:because "1 hund har 2 katte, og de har 3 mus hver. 2 gange 3 er 6."@da .
+
+f:kande-1 a f:Card ; f:label "kande 1"@da ; f:figure "ratio-card-a" ; f:source <https://lex.dk/proportion_-_matematisk_begreb> .
+f:kande-2 a f:Card ; f:label "kande 2"@da ; f:figure "ratio-card-b" ; f:source <https://lex.dk/proportion_-_matematisk_begreb> .
+f:kande-3 a f:Card ; f:label "kande 3"@da ; f:figure "ratio-card-c" ; f:source <https://lex.dk/proportion_-_matematisk_begreb> .
+f:kande-4 a f:Card ; f:label "kande 4"@da ; f:figure "ratio-card-d" ; f:source <https://lex.dk/proportion_-_matematisk_begreb> .
+f:kande-5 a f:Card ; f:label "kande 5"@da ; f:figure "ratio-card-e" ; f:source <https://lex.dk/proportion_-_matematisk_begreb> .
+f:kande-6 a f:Card ; f:label "kande 6"@da ; f:figure "ratio-card-f" ; f:source <https://lex.dk/proportion_-_matematisk_begreb> .
+
+f:forhold-dele-i-alt a f:NumberTask ; f:exercises f:forhold ;
+  f:prompt "Saft og vand skal blandes i forholdet 1 til 4. Kanden skal have 30 glas i alt. Hvor mange af dem skal være saft?"@da ;
+  f:answer 6 ;
+  f:hint "Hvor mange dele er der i alt? Del 30 med det tal."@da ;
+  f:because "1 del og 4 dele er 5 dele. 30 delt med 5 er 6. Så er der 24 glas vand."@da .
+
+f:forhold-beton a f:NumberTask ; f:exercises f:forhold ;
+  f:prompt "Beton skal have 1 del cement, 2 dele sand og 3 dele sten. Du vil lave 60 spande i alt. Hvor mange spande sten skal du bruge?"@da ;
+  f:answer 30 ;
+  f:hint "Læg delene sammen først. Hvor mange spande er én del?"@da ;
+  f:because "1, 2 og 3 dele er 6 dele. 60 delt med 6 er 10 spande for hver del. 3 gange 10 er 30."@da .
+
+f:forhold-landkort a f:NumberTask ; f:exercises f:forhold ;
+  f:prompt "På et kort er 2 centimeter 5 kilometer i virkeligheden. To byer ligger 8 centimeter fra hinanden på kortet. Hvor mange kilometer er der mellem dem?"@da ;
+  f:answer 20 ;
+  f:hint "Hvor mange gange går 2 op i 8?"@da ;
+  f:because "8 er 4 gange 2. Så er der 4 gange 5 kilometer, altså 20."@da .
+
+f:forhold-foer-og-efter a f:NumberTask ; f:exercises f:forhold ;
+  f:prompt "Forholdet mellem katte og hunde er 2 til 3. Der er 5 flere hunde end katte. Hvor mange katte er der?"@da ;
+  f:answer 10 ;
+  f:hint "Hvor mange dele flere er hundene? Så ved du, hvor stor en del er."@da ;
+  f:because "Hundene er 1 del mere, så 1 del er 5 dyr. Kattene er 2 dele, og det er 10. Hundene er 15."@da .

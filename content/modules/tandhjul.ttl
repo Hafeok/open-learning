@@ -1,0 +1,236 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Konceptet kræver Omdrejning og Maskinord. Det kræver ikke gange eller dele. Derfor handler det om retning,
+# og om at tænderne følges ad én for én. Hvor mange omgange det bliver til, kommer i Udveksling.
+#
+# Kontrol af facit: et særskilt script finder på tegningerne, hvilke tandhjul der rører hinanden, og farver dem skiftevis.
+# Kan det ikke lade sig gøre, sidder de fast. To tandhjul, der griber ind i hinanden, drejer hver sin vej.
+#
+# Et planetgear er regnet for sig, for et hjul i en ring drejer samme vej som ringen. Med 12 tænder i midten, 9 på de små og 30 i ringen:
+# faste aksler: midten +1, de små -4/3, ringen -2/5. Ringen holdt fast: midten +1, akslerne +2/7. Plus er med uret.
+#
+# Mekanismen fra Antikythera: fundet 1901, 30 bevarede tandhjul, i et vrag fra cirka 60 før vor tidsregning.
+# Insektet er Issus coleoptratus (Burrows og Sutton 2013).
+# Et hjul i en ring med tænder indvendigt drejer samme vej som ringen. En snekke er tit selvspærrende, men ikke altid. Derfor står der tit.
+
+f:modul-tandhjul a f:Module ;
+  f:teaches f:tandhjul ;
+  f:question "Hvorfor sidder tre tandhjul fast, når de alle tre rører hinanden?"@da ;
+  f:steps (
+    [ f:figure "gears-two" ;
+      f:text "Tænderne på {a:det ene hjul} sidder i hullerne på {b:det andet}. Når det ene drejer, må det andet følge med."@da ]
+    [ f:figure "gears-turn" ;
+      f:text "Der, hvor hjulene mødes, skal tænderne samme vej. Derfor drejer hjulene hver sin vej: {a:med uret} og {b:mod uret}."@da ]
+    [ f:figure "gears-three" ;
+      f:text "Sæt et hjul mere på. Det drejer {a:med uret} igen. På en række skifter det hver gang: {a:med}, {b:mod}, {a:med}."@da ]
+    [ f:figure "gears-one-tooth" ;
+      f:text "Hjulene behøver ikke være lige store. Når {a:det store} flytter sig 1 tand, flytter {b:det lille} sig også 1 tand. Tænderne følges altid ad."@da ]
+    [ f:figure "gears-ring-three" ;
+      f:text "Nu rører alle tre hinanden. {a:Det første} vil have det sidste til at dreje mod uret. {b:Det andet} vil have det til at dreje med uret. Det kan ikke begge dele, så alle sidder fast."@da ]
+    [ f:figure "gears-ring-four" ;
+      f:text "Med fire i en ring går det godt. {a:Med}, {b:mod}, {a:med}, {b:mod}, og så passer det igen med det første."@da ]
+    [ f:figure "gears-ring-four" ;
+      f:text "Så er reglen: er der lige mange hjul med uret og mod uret i ringen, kan den dreje. Det går med 4, 6 og 8. Med 3, 5 og 7 bliver ét hjul til overs, og ringen låser."@da ]
+    [ f:figure "gears-three" ;
+      f:text "Et hjul imellem kan altså bruges til noget. Skal {a:det første og det sidste} dreje samme vej, sætter man {b:ét hjul} imellem. Det hedder et mellemhjul."@da ]
+    [ f:figure "gears-inner" ;
+      f:text "Der er en undtagelse. Her har {b:ringen} tænderne på indersiden. {a:Hjulet} kører indeni, og så drejer de to samme vej. Dér, hvor de mødes, skal tænderne stadig samme vej."@da ;
+      f:sources (
+        [ f:claim "Sidder tænderne på indersiden af ringen, drejer de to hjul samme vej."@da ; f:title "Tandhjul" ; f:url <https://lex.dk/tandhjul> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gears-planet" ;
+      f:text "Nu kan du sætte de to regler sammen. De små hjul sidder her på faste aksler. {a:Hjulet i midten} drejer med uret. {b:De små hjul} rører det udefra og drejer mod uret. {b:Ringen} rører de små hjul med tænderne indad, så den drejer også mod uret."@da ]
+    [ f:figure "gears-planet-held" ;
+      f:text "Hvad sker der, hvis du holder ringen fast? {a:Hjulet i midten} skubber stadig til {b:de små hjul}. Hvis deres aksler er løse, ruller de hen ad ringen. Så vandrer de rundt om midten, samme vej som hjulet i midten drejer."@da ;
+      f:sources (
+        [ f:claim "Holder man ringhjulet fast, vandrer de små hjul rundt om hjulet i midten."@da ; f:title "Planetgear" ; f:url <https://lex.dk/planetgear> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gears-planet-held" ;
+      f:text "Hvorfor vandrer de samme vej? {a:Hjulet i midten} skubber på den inderste side af {b:de små hjul}. Ringen holder igen på den yderste side. Så må de rulle med. Prøv selv: Læg en lineal oven på en rund blyant, og skub til linealen."@da ]
+    [ f:figure "gears-planet-held" ;
+      f:text "De små hjul kredser om det i midten, som planeter om Solen. Derfor passer navnet planetgear. {a:Hjulet i midten} hedder solhjulet, og {b:de små} hedder planethjul. Der sidder planetgear i mange biler med automatgear."@da ;
+      f:sources (
+        [ f:claim "Et planetgear har et solhjul, planethjul og et ringhjul. Det bruges i biler med automatgear."@da ; f:title "Planetgear" ; f:url <https://lex.dk/planetgear> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gears-planet-held" ;
+      f:text "Hvad er det smarte? Tænderne sidder i hinanden hele tiden. Bilen kan holde én del fast og slippe en anden. Så drejer resten med en ny fart, og bilen har skiftet gear."@da ;
+      f:sources (
+        [ f:claim "Tandhjulene i et planetgear griber hele tiden ind i hinanden."@da ; f:title "Planetgear" ; f:url <https://lex.dk/planetgear> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Et automatgear skifter gear ved at holde nogle dele af planetgearet fast og slippe andre."@da ; f:title "Epicyclic gearing" ; f:url <https://en.wikipedia.org/wiki/Epicyclic_gearing> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gears-rack" ;
+      f:text "{b:En lige stang} med tænder hedder en tandstang. Når {a:hjulet} drejer, flytter stangen sig lige ud. Sådan bliver rundt til lige. Det sidder i mange biler, når man drejer på rattet."@da ;
+      f:sources (
+        [ f:claim "En tandstang sidder i styretøjet i biler."@da ; f:title "Tandhjul" ; f:url <https://lex.dk/tandhjul> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gears-bevel" ;
+      f:text "{a:Skrå tandhjul} kan mødes i et hjørne. Så kan den ene aksel stå op, mens {b:den anden} ligger ned. Kig på en hjulpisker med håndsving, så ser du det."@da ]
+    [ f:figure "gears-worm" ;
+      f:text "{b:En skrue} kan også drive et tandhjul. Hver gang skruen drejer 1 omgang, flytter {a:hjulet} sig 1 tand. Tit kan hjulet slet ikke drive skruen tilbage. Derfor bliver en guitarstreng ved med at være stram."@da ;
+      f:sources (
+        [ f:claim "En snekke med ét gevind flytter hjulet én tand for hver omgang."@da ; f:title "Snekkegear" ; f:url <https://lex.dk/snekkegear> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gears-antikythera" ;
+      f:text "Tandhjul er gamle. I 1901 fandt dykkere en klump bronze i et skibsvrag ved Grækenland. Den er cirka 2000 år gammel og har mindst 30 tandhjul. Med den kunne man regne ud, hvor Solen og Månen ville stå."@da ;
+      f:sources (
+        [ f:claim "Bronzeklumpen fra vraget ved Grækenland blev fundet i 1901 og har 30 bevarede tandhjul."@da ; f:title "Forskningsartikel om Antikytheramekanismen" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC7955085/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "gears-insect" ;
+      f:text "Naturen fandt på det før os. Et lille insekt, der hedder Issus, har {a:tænder} på {b:bagbenene}, mens det er ungt. De griber ind i hinanden, så benene sparker på præcis samme tid. Når det bliver voksent, forsvinder tænderne."@da ;
+      f:sources (
+        [ f:claim "Unge Issus har tænder på bagbenene, der griber ind i hinanden."@da ; f:title "Issus coleoptratus" ; f:url <https://en.wikipedia.org/wiki/Issus_coleoptratus> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:tandhjul-raekke-5
+    f:tandhjul-sidste-hjul
+    f:tandhjul-tand-for-tand
+    f:tandhjul-store-og-smaa
+    f:tandhjul-ni-hjul
+    f:tandhjul-ringe
+    f:tandhjul-navet
+    f:tandhjul-raekke-7
+    f:tandhjul-grene
+    f:tandhjul-byg-seks
+    f:tandhjul-syv-i-ring
+    f:tandhjul-seks-ringe
+    f:tandhjul-tandstang
+    f:tandhjul-skruen
+    f:tandhjul-indeni
+    f:tandhjul-planetgear
+    f:tandhjul-planetgear-fem
+    f:tandhjul-planetgear-laast
+  ) .
+
+f:tandhjul-raekke-5 a f:GearTask ; f:exercises f:tandhjul ;
+  f:prompt "Det første hjul drejer med uret. Hvilken vej drejer de andre? Tryk på dem."@da ;
+  f:teeth ( 9 9 9 9 9 ) ;
+  f:hint "Tag ét hjul ad gangen. Det drejer modsat det hjul, der står lige før."@da ;
+  f:because "To hjul, der rører hinanden, drejer hver sin vej. Derfor skifter det hele vejen."@da .
+
+f:tandhjul-sidste-hjul a f:SortTask ; f:exercises f:tandhjul ;
+  f:prompt "Hjulet med pilen drejer med uret. Hvilken vej drejer hjulet med spørgsmålstegnet?"@da ;
+  f:groups (
+    [ f:label "Med uret"@da ; f:cards ( f:hjulraekke-2 f:hjulraekke-4 f:hjulraekke-5 ) ]
+    [ f:label "Mod uret"@da ; f:cards ( f:hjulraekke-1 f:hjulraekke-3 f:hjulraekke-6 ) ]
+  ) ;
+  f:hint "Sig det højt for hvert hjul: med, mod, med. Hvad siger du ved det sidste?"@da ;
+  f:because "I række 2, 4 og 5 er der 3 eller 5 hjul, så det sidste drejer som det første. I de andre er der 2, 4 eller 6."@da .
+
+f:tandhjul-tand-for-tand a f:NumberTask ; f:exercises f:tandhjul ;
+  f:figure "gears-four-sizes" ;
+  f:prompt "Du drejer det første hjul, til det har flyttet sig 3 tænder. Hvor mange tænder har hjul 4 så flyttet sig?"@da ;
+  f:answer 3 ;
+  f:hint "Hver gang en tand skubber, flytter det næste hjul sig 1 tand. Følg det fra hjul til hjul."@da ;
+  f:because "Tænderne følges ad hele vejen. Hjulenes størrelse gør ingen forskel."@da .
+
+f:tandhjul-store-og-smaa a f:GearTask ; f:exercises f:tandhjul ;
+  f:prompt "Her er hjulene ikke lige store. Det første drejer med uret. Hvilken vej drejer de andre?"@da ;
+  f:teeth ( 12 9 9 14 10 ) ;
+  f:hint "Betyder størrelsen noget for, hvilken vej tænderne skubber?"@da ;
+  f:because "Store og små hjul gør det samme. Hvert hjul drejer modsat det, det rører."@da .
+
+f:tandhjul-ni-hjul a f:NumberTask ; f:exercises f:tandhjul ;
+  f:prompt "9 tandhjul står på en lang række. Det første drejer med uret. Hvor mange af de 9 hjul drejer med uret?"@da ;
+  f:answer 5 ;
+  f:hint "Tegn 9 streger, og skriv med og mod på skift. Husk at tælle det første hjul med."@da ;
+  f:because "Hjul 1, 3, 5, 7 og 9 drejer med uret. Det er 5 hjul."@da .
+
+f:tandhjul-ringe a f:SortTask ; f:exercises f:tandhjul ;
+  f:prompt "Du vil dreje et af hjulene. Hvor kan alle hjulene dreje, og hvor sidder de fast?"@da ;
+  f:groups (
+    [ f:label "Kan dreje"@da ; f:cards ( f:hjulring-1 f:hjulring-4 ) ]
+    [ f:label "Sidder fast"@da ; f:cards ( f:hjulring-2 f:hjulring-3 f:hjulring-5 ) ]
+  ) ;
+  f:hint "Gå rundt i ringen, og sig med, mod, med, mod. Passer det, når du er tilbage ved starten?"@da ;
+  f:because "Med 4 eller 6 i ringen passer det. Med 3 eller 5 skal ét hjul dreje to veje på én gang. I nummer 5 er der også en ring med 3."@da .
+
+f:tandhjul-navet a f:NumberTask ; f:exercises f:tandhjul ;
+  f:figure "gears-hub" ;
+  f:prompt "Hjulet i midten drejer med uret. De andre hjul rører kun hjulet i midten. Hvor mange hjul drejer mod uret?"@da ;
+  f:answer 5 ;
+  f:hint "Hvert af de yderste hjul rører hjulet i midten. Hvilken vej må de så dreje?"@da ;
+  f:because "Alle 5 hjul rundt om rører hjulet i midten. Derfor drejer de alle 5 modsat det."@da .
+
+f:tandhjul-raekke-7 a f:GearTask ; f:exercises f:tandhjul ;
+  f:prompt "Nu er der 7 hjul. Det første drejer med uret. Hvilken vej drejer de andre?"@da ;
+  f:teeth ( 9 11 9 12 9 10 9 ) ;
+  f:hint "Hjul nummer 3 drejer som det første. Hvad med nummer 5 og 7?"@da ;
+  f:because "Hvert andet hjul drejer samme vej. Hjul 1, 3, 5 og 7 drejer med uret."@da .
+
+f:tandhjul-grene a f:NumberTask ; f:exercises f:tandhjul ;
+  f:figure "gears-branch" ;
+  f:prompt "Her går hjulene ud til flere sider. Hjulet med pilen drejer med uret. Hvor mange hjul drejer med uret i alt?"@da ;
+  f:answer 3 ;
+  f:hint "Begynd ved pilen, og gå ud ad én gren ad gangen. Skift mellem med og mod."@da ;
+  f:because "Hjulet med pilen, hjulet midt i det hele til højre og det yderste hjul til højre drejer med uret. De andre 5 drejer mod uret."@da .
+
+f:tandhjul-byg-seks a f:NumberTask ; f:exercises f:tandhjul ;
+  f:prompt "6 tandhjul står på en række. Hvor mange af dem drejer modsat det første?"@da ;
+  f:build "Har du tandhjul til dine klodser, så sæt 6 på en række, og drej det første. Ellers kan du tegne dem."@da ;
+  f:answer 3 ;
+  f:hint "Hjul nummer 2 drejer modsat det første. Hvad gør nummer 3?"@da ;
+  f:because "Hjul 2, 4 og 6 drejer modsat det første. Det er 3 hjul."@da .
+
+f:tandhjul-syv-i-ring a f:NumberTask ; f:exercises f:tandhjul ;
+  f:figure "gears-seven-ring" ;
+  f:prompt "7 tandhjul står i en ring og sidder fast. Hvor mange hjul skal du mindst tage væk, så resten kan dreje?"@da ;
+  f:answer 1 ;
+  f:hint "Hvorfor sidder ringen fast? Hvad skal der til, for at den ikke er en ring mere?"@da ;
+  f:because "Tager du 1 hjul væk, er ringen brudt. Så er det en række, og en række kan altid dreje."@da .
+
+f:hjulraekke-1 a f:Card ; f:label "række 1"@da ; f:figure "gears-last-a" ; f:source <https://lex.dk/tandhjul> .
+f:hjulraekke-2 a f:Card ; f:label "række 2"@da ; f:figure "gears-last-b" ; f:source <https://lex.dk/tandhjul> .
+f:hjulraekke-3 a f:Card ; f:label "række 3"@da ; f:figure "gears-last-c" ; f:source <https://lex.dk/tandhjul> .
+f:hjulraekke-4 a f:Card ; f:label "række 4"@da ; f:figure "gears-last-d" ; f:source <https://lex.dk/tandhjul> .
+f:hjulraekke-5 a f:Card ; f:label "række 5"@da ; f:figure "gears-last-e" ; f:source <https://lex.dk/tandhjul> .
+f:hjulraekke-6 a f:Card ; f:label "række 6"@da ; f:figure "gears-last-f" ; f:source <https://lex.dk/tandhjul> .
+f:hjulring-1 a f:Card ; f:label "nummer 1"@da ; f:figure "gears-ring-card-a" ; f:source <https://lex.dk/tandhjul> .
+f:hjulring-2 a f:Card ; f:label "nummer 2"@da ; f:figure "gears-ring-card-b" ; f:source <https://lex.dk/tandhjul> .
+f:hjulring-3 a f:Card ; f:label "nummer 3"@da ; f:figure "gears-ring-card-c" ; f:source <https://lex.dk/tandhjul> .
+f:hjulring-4 a f:Card ; f:label "nummer 4"@da ; f:figure "gears-ring-card-d" ; f:source <https://lex.dk/tandhjul> .
+f:hjulring-5 a f:Card ; f:label "nummer 5"@da ; f:figure "gears-ring-card-e" ; f:source <https://lex.dk/tandhjul> .
+
+f:tandhjul-seks-ringe a f:NumberTask ; f:exercises f:tandhjul ;
+  f:prompt "Du bygger seks ringe af tandhjul. De har 3, 4, 5, 6, 7 og 8 hjul. Hvor mange af ringene kan dreje?"@da ;
+  f:answer 3 ;
+  f:hint "Gå rundt i hver ring med ordene med og mod. Hvornår passer det med det første hjul?"@da ;
+  f:because "Ringene med 4, 6 og 8 hjul kan dreje. I de andre er der ét hjul til overs."@da .
+
+f:tandhjul-tandstang a f:NumberTask ; f:exercises f:tandhjul ;
+  f:prompt "Et tandhjul med 10 tænder står på en tandstang. Det drejer 1 hel omgang. Hvor mange tænder har stangen så flyttet sig?"@da ;
+  f:answer 10 ;
+  f:hint "Hver tand på hjulet skubber 1 tand på stangen."@da ;
+  f:because "Alle 10 tænder har skubbet én gang hver. Så har stangen flyttet sig 10 tænder."@da .
+
+f:tandhjul-skruen a f:NumberTask ; f:exercises f:tandhjul ;
+  f:prompt "En skrue driver et tandhjul med 20 tænder. Hver gang skruen drejer 1 omgang, flytter hjulet sig 1 tand. Hvor mange omgange skal skruen dreje, før hjulet er kommet hele vejen rundt?"@da ;
+  f:answer 20 ;
+  f:hint "Hvor mange tænder skal forbi, før hjulet er tilbage?"@da ;
+  f:because "Hjulet har 20 tænder, og skruen flytter 1 ad gangen. Det er 20 omgange. Derfor bruger man en skrue, når noget skal dreje meget langsomt."@da .
+
+f:tandhjul-indeni a f:NumberTask ; f:exercises f:tandhjul ;
+  f:prompt "En ring har tænder på indersiden. Indeni kører der 3 små hjul. De rører alle ringen, men de rører ikke hinanden. Ringen drejer med uret. Hvor mange af de små hjul drejer med uret?"@da ;
+  f:answer 3 ;
+  f:hint "Et hjul inde i ringen er undtagelsen. Hvilken vej drejer det?"@da ;
+  f:because "Alle 3 rører ringen indefra. Derfor drejer de samme vej som ringen."@da .
+
+f:tandhjul-planetgear a f:NumberTask ; f:exercises f:tandhjul ;
+  f:figure "gears-planet-task" ;
+  f:prompt "Nu drejer du ringen med uret. De små hjul sidder på faste aksler. Hvor mange af de 5 dele drejer mod uret?"@da ;
+  f:answer 1 ;
+  f:hint "Begynd yderst, og gå indad. Hvilken regel gælder mellem ringen og de små hjul?"@da ;
+  f:because "De 3 små hjul drejer samme vej som ringen, for de rører den indefra. Kun hjulet i midten drejer mod uret."@da .
+
+f:tandhjul-planetgear-fem a f:NumberTask ; f:exercises f:tandhjul ;
+  f:prompt "Et planetgear har et hjul i midten, 5 små hjul på faste aksler og en ring. Hjulet i midten drejer med uret. Hvor mange af de 7 dele drejer mod uret?"@da ;
+  f:answer 6 ;
+  f:hint "Hvilken vej drejer de små hjul? Og hvilken vej tager de ringen med?"@da ;
+  f:because "De 5 små hjul drejer modsat hjulet i midten, og ringen følger de små. Det er 5 og 1, altså 6 dele."@da .
+
+f:tandhjul-planetgear-laast a f:NumberTask ; f:exercises f:tandhjul ;
+  f:prompt "Et planetgear har et hjul i midten, 3 små hjul og en ring. Du holder ringen fast. De små hjuls aksler sidder også fast. Hvor mange af de 5 dele kan dreje?"@da ;
+  f:answer 0 ;
+  f:hint "Begynd ved ringen. Kan et lille hjul dreje rundt, når ringens tænder står stille?"@da ;
+  f:because "Ringens tænder låser de små hjul, og de små hjul låser det i midten. Er akslerne løse, kan de små hjul rulle hen ad ringen i stedet."@da .

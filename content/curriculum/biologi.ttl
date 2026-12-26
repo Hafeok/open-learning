@@ -1,0 +1,492 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kilde til grafen for Biologi. Se 08-fag.md.
+# gradeBand 3/6/9 = cirka efter hvilket klassetrin. Mangler den, ligger konceptet uden for skolens mål.
+# requires = kan ikke forstås uden. related = hænger sammen, men er ikke et krav.
+# minAge = skjult for yngre børn, fordi emnet er tungt. Den arves af alt, der kræver konceptet.
+
+f:biologi-stage-0 a f:Stage ; f:label "Se og sortere"@da ; f:order 0 .
+f:biologi-stage-1 a f:Stage ; f:label "Organismer"@da ; f:order 1 .
+f:biologi-stage-2 a f:Stage ; f:label "Samspil"@da ; f:order 2 .
+f:biologi-stage-3 a f:Stage ; f:label "Celler og stofskifte"@da ; f:order 3 .
+f:biologi-stage-4 a f:Stage ; f:label "Arv og udvikling"@da ; f:order 4 .
+f:biologi-stage-5 a f:Stage ; f:label "Liv i forandring"@da ; f:order 5 .
+f:biologi-strand-natur a f:Strand ; f:label "Natur og økosystemer"@da .
+f:biologi-strand-krop a f:Strand ; f:label "Kroppen"@da .
+f:biologi-strand-celler a f:Strand ; f:label "Celler og små organismer"@da .
+f:biologi-strand-udvikling a f:Strand ; f:label "Arv og evolution"@da .
+f:biologi-strand-sundhed a f:Strand ; f:label "Sundhed"@da .
+
+f:levende-eller-ej a f:Concept ; f:label "Levende eller ikke"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan afgøre, om noget lever, og sige hvorfor"@da .
+
+f:dyregrupper a f:Concept ; f:label "Dyregrupper"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-0 ; f:gradeBand 3 ;
+  f:requires f:levende-eller-ej, f:sortere-data ;
+  f:goal "Jeg kan sortere dyr efter det, de har til fælles"@da .
+
+f:plantens-dele a f:Concept ; f:label "Plantens dele"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-0 ; f:gradeBand 3 ;
+  f:requires f:levende-eller-ej ;
+  f:goal "Jeg kan finde rod, stængel, blad og blomst og sige, hvad de gør"@da .
+
+f:levesteder a f:Concept ; f:label "Levesteder"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-0 ; f:gradeBand 3 ;
+  f:requires f:levende-eller-ej ;
+  f:goal "Jeg kan finde ud af, hvor et dyr bor, og hvad det har brug for"@da .
+
+f:aarets-gang a f:Concept ; f:label "Naturen året rundt"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-0 ; f:gradeBand 3 ;
+  f:requires f:levende-eller-ej ;
+  f:goal "Jeg kan forudsige, hvad dyr og planter gør i den næste årstid"@da .
+
+f:kroppens-dele a f:Concept ; f:label "Kroppens dele"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-krop ; f:stage f:biologi-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan pege på de vigtigste dele uden på og inde i kroppen"@da .
+
+f:sanser a f:Concept ; f:label "Sanserne"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-krop ; f:stage f:biologi-stage-0 ; f:gradeBand 3 ;
+  f:requires f:kroppens-dele ;
+  f:goal "Jeg kan undersøge, hvad jeg kan finde ud af med én sans ad gangen"@da .
+
+f:bestemme-arter a f:Concept ; f:label "Hvilken art er det?"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:dyregrupper, f:plantens-dele ;
+  f:goal "Jeg kan bruge en nøgle til at finde navnet på et dyr eller en plante"@da .
+
+f:foedekaede a f:Concept ; f:label "Fødekæder"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:levesteder ;
+  f:goal "Jeg kan vise, hvem der spiser hvem, og hvor det begynder"@da .
+
+f:nedbrydere a f:Concept ; f:label "Svampe, orme og andre oprydere"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:foedekaede ;
+  f:goal "Jeg kan forklare, hvorfor skoven ikke drukner i blade"@da .
+
+f:plantevaekst a f:Concept ; f:label "Hvad planter har brug for"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:plantens-dele ;
+  f:goal "Jeg kan undersøge, hvad der sker uden lys, vand eller luft"@da .
+
+f:livscyklus a f:Concept ; f:label "Livets gang"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:dyregrupper ;
+  f:goal "Jeg kan tegne en sommerfugls og en frøs liv som en ring"@da .
+
+f:variation a f:Concept ; f:label "Ingen er helt ens"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:dyregrupper, f:sammenligne-tal ;
+  f:goal "Jeg kan finde forskelle mellem dyr af samme slags"@da .
+
+f:arv-lighed a f:Concept ; f:label "Unger ligner deres forældre"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:livscyklus ;
+  f:goal "Jeg kan sige, hvad man får fra sine forældre, og hvad man lærer"@da .
+
+f:skelet a f:Concept ; f:label "Skelettet"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-krop ; f:stage f:biologi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:kroppens-dele ;
+  f:goal "Jeg kan finde de store knogler og forklare, hvad de er gode for"@da .
+
+f:muskler a f:Concept ; f:label "Muskler og led"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-krop ; f:stage f:biologi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:skelet, f:skubbe-traekke ;
+  f:related f:vaegtstang ;
+  f:goal "Jeg kan bygge en arm, hvor musklerne trækker hver sin vej"@da .
+
+f:aandedraet a f:Concept ; f:label "Vejrtrækning"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-krop ; f:stage f:biologi-stage-1 ; f:gradeBand 6 ;
+  f:requires f:kroppens-dele, f:luft-er-noget ;
+  f:goal "Jeg kan bygge en model af lungerne og forklare, hvordan luften kommer ind"@da .
+
+f:hjerte-og-blod a f:Concept ; f:label "Hjertet og blodet"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-krop ; f:stage f:biologi-stage-1 ; f:gradeBand 6 ;
+  f:requires f:kroppens-dele, f:tid ;
+  f:goal "Jeg kan måle min puls og følge blodet rundt"@da .
+
+f:fordoejelse a f:Concept ; f:label "Madens vej gennem kroppen"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-krop ; f:stage f:biologi-stage-1 ; f:gradeBand 6 ;
+  f:requires f:kroppens-dele ;
+  f:goal "Jeg kan følge en bid mad fra mund til toilet"@da .
+
+f:haandhygiejne a f:Concept ; f:label "Vask hænder"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-sundhed ; f:stage f:biologi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:kroppens-dele ;
+  f:goal "Jeg kan forklare, hvorfor sæbe hjælper mod det, man ikke kan se"@da .
+
+f:soevn-og-hvile a f:Concept ; f:label "Søvn og hvile"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-sundhed ; f:stage f:biologi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:kroppens-dele ;
+  f:goal "Jeg kan forklare, hvad kroppen bruger søvn til"@da .
+
+f:dyrs-sanser a f:Concept ; f:label "Sanser, vi ikke har"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-krop ; f:stage f:biologi-stage-1 ;
+  f:requires f:sanser, f:dyregrupper ;
+  f:goal "Jeg kan forklare, hvordan en flagermus ser med lyd"@da .
+
+f:dyrespor a f:Concept ; f:label "Læse spor"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-1 ;
+  f:requires f:bestemme-arter ;
+  f:goal "Jeg kan finde ud af, hvem der har været her, og hvad de lavede"@da .
+
+f:foedenet a f:Concept ; f:label "Fødenet"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:nedbrydere ;
+  f:goal "Jeg kan forudsige, hvad der sker, når ét dyr forsvinder"@da .
+
+f:livsbetingelser a f:Concept ; f:label "Livsbetingelser"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:levesteder, f:plantevaekst ;
+  f:goal "Jeg kan måle lys, vand og temperatur på et levested"@da .
+
+f:tilpasning a f:Concept ; f:label "Tilpasning"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:levesteder, f:variation ;
+  f:goal "Jeg kan forklare, hvordan et næb eller en pels passer til et levested"@da .
+
+f:oekosystem a f:Concept ; f:label "Økosystemer"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:foedenet, f:livsbetingelser ;
+  f:goal "Jeg kan tegne et økosystem med det levende og det ikke-levende"@da .
+
+f:feltundersoegelse a f:Concept ; f:label "Undersøge et stykke natur"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:bestemme-arter, f:livsbetingelser, f:undersoegelse, f:fair-forsoeg ;
+  f:goal "Jeg kan sammenligne to steder i naturen med tal"@da .
+
+f:naturlig-udvaelgelse a f:Concept ; f:label "Naturlig udvælgelse"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:arv-lighed, f:tilpasning, f:foedekaede ;
+  f:goal "Jeg kan forklare, hvordan en flok dyr ændrer sig over mange generationer"@da .
+
+f:slaegtskab a f:Concept ; f:label "Livets familie"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:bestemme-arter, f:arv-lighed ;
+  f:goal "Jeg kan ordne arter i grupper inden i grupper"@da .
+
+f:fossiler a f:Concept ; f:label "Fossiler"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:dyregrupper ;
+  f:related f:aarhundreder, f:geologisk-tid ;
+  f:goal "Jeg kan forklare, hvad fossiler kan og ikke kan fortælle"@da .
+
+f:mikroskop a f:Concept ; f:label "Se det meget små"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-celler ; f:stage f:biologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:levende-eller-ej, f:dele, f:laengde ;
+  f:related f:linser ;
+  f:goal "Jeg kan regne ud, hvor stor en ting i mikroskopet er i virkeligheden"@da .
+
+f:smaa-organismer a f:Concept ; f:label "Bakterier, virus og svampe"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-celler ; f:stage f:biologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:levende-eller-ej, f:haandhygiejne, f:minus ;
+  f:goal "Jeg kan kende forskel på bakterier, virus og svampe"@da .
+
+f:nervesystem a f:Concept ; f:label "Nerver og hjerne"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-krop ; f:stage f:biologi-stage-2 ; f:gradeBand 9 ;
+  f:requires f:sanser, f:muskler ;
+  f:goal "Jeg kan måle min reaktionstid og forklare signalets vej"@da .
+
+f:forplantning a f:Concept ; f:label "Hvordan nyt liv opstår"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-krop ; f:stage f:biologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:livscyklus, f:plantens-dele ;
+  f:goal "Jeg kan sammenligne, hvordan planter, dyr og mennesker får afkom"@da .
+
+f:pubertet a f:Concept ; f:label "Pubertet"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-krop ; f:stage f:biologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:forplantning ;
+  f:minAge 10 ;
+  f:goal "Jeg kan forklare, hvad der sker med kroppen, og at det sker forskelligt"@da .
+
+f:kost a f:Concept ; f:label "Hvad kroppen bruger mad til"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-sundhed ; f:stage f:biologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:fordoejelse, f:energiformer ;
+  f:goal "Jeg kan sætte et måltid sammen og begrunde det"@da .
+
+f:motion a f:Concept ; f:label "Kondition og motion"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-sundhed ; f:stage f:biologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:hjerte-og-blod, f:aandedraet, f:muskler ;
+  f:goal "Jeg kan undersøge, hvad der sker med pulsen, når jeg træner"@da .
+
+f:trivsel a f:Concept ; f:label "Have det godt"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-sundhed ; f:stage f:biologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:soevn-og-hvile ;
+  f:goal "Jeg kan finde ting, der gør dage gode, og vide, hvem man kan tale med"@da .
+
+f:samtykke a f:Concept ; f:label "Grænser og samtykke"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-sundhed ; f:stage f:biologi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:trivsel ;
+  f:goal "Jeg kan sige nej og høre et nej, også når det ikke bliver sagt med ord"@da .
+
+f:dyreadfaerd a f:Concept ; f:label "Hvorfor gør dyr sådan?"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-2 ;
+  f:requires f:tilpasning, f:dyrs-sanser ;
+  f:goal "Jeg kan skelne mellem medfødt og lært adfærd"@da .
+
+f:myrer-og-bier a f:Concept ; f:label "Superorganismer"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-2 ;
+  f:requires f:dyreadfaerd ;
+  f:related f:korteste-vej, f:cellulaere-automater ;
+  f:goal "Jeg kan forklare, hvordan myrer finder den korteste vej uden en chef"@da .
+
+f:samarbejde-i-naturen a f:Concept ; f:label "Arter, der hjælper hinanden"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-2 ;
+  f:requires f:foedenet, f:tilpasning ;
+  f:goal "Jeg kan kende forskel på venskab, gæst og snylter i naturen"@da .
+
+f:dinosaurer a f:Concept ; f:label "Dinosaurer"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-2 ;
+  f:requires f:fossiler, f:tilpasning ;
+  f:goal "Jeg kan slutte, hvordan en dinosaur levede, ud fra tænder og fødder"@da .
+
+f:dybhavet a f:Concept ; f:label "Livet i dybhavet"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-2 ;
+  f:requires f:tilpasning, f:foedekaede ;
+  f:goal "Jeg kan forklare, hvordan der kan være liv uden sollys"@da .
+
+f:celle a f:Concept ; f:label "Cellen"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-celler ; f:stage f:biologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:mikroskop ;
+  f:goal "Jeg kan tegne en celle og vise, at alt levende er bygget af dem"@da .
+
+f:plante-og-dyrecelle a f:Concept ; f:label "Plante-, dyre- og bakterieceller"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-celler ; f:stage f:biologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:celle, f:smaa-organismer ;
+  f:goal "Jeg kan sammenligne tre celletyper"@da .
+
+f:organsystemer a f:Concept ; f:label "Fra celle til krop"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-krop ; f:stage f:biologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:celle, f:hjerte-og-blod, f:fordoejelse, f:aandedraet ;
+  f:goal "Jeg kan vise, hvordan celler, væv og organer arbejder sammen"@da .
+
+f:fotosyntese a f:Concept ; f:label "Fotosyntese"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-celler ; f:stage f:biologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:plantevaekst, f:plante-og-dyrecelle, f:molekyler, f:energiformer ;
+  f:goal "Jeg kan forklare, hvordan planter bygger sig selv af luft, vand og lys"@da .
+
+f:respiration a f:Concept ; f:label "Respiration"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-celler ; f:stage f:biologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:celle, f:aandedraet, f:molekyler, f:energiformer ;
+  f:goal "Jeg kan forklare, hvor kroppens varme kommer fra"@da .
+
+f:gaering a f:Concept ; f:label "Gæring"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-celler ; f:stage f:biologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:smaa-organismer, f:respiration ;
+  f:goal "Jeg kan få gær til at puste en ballon op og forklare det"@da .
+
+f:oejet a f:Concept ; f:label "Øjet"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-krop ; f:stage f:biologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:sanser, f:linser ;
+  f:goal "Jeg kan forklare, hvorfor billedet står på hovedet inde i øjet"@da .
+
+f:oeret a f:Concept ; f:label "Øret"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-krop ; f:stage f:biologi-stage-3 ; f:gradeBand 6 ;
+  f:requires f:sanser, f:toner-svingninger ;
+  f:goal "Jeg kan følge en lyd fra luften til hjernen"@da .
+
+f:hormoner a f:Concept ; f:label "Hormoner"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-krop ; f:stage f:biologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:hjerte-og-blod, f:nervesystem ;
+  f:related f:pubertet ;
+  f:goal "Jeg kan forklare forskellen på et nervesignal og et hormon"@da .
+
+f:immunforsvar a f:Concept ; f:label "Immunforsvaret"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-krop ; f:stage f:biologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:smaa-organismer, f:celle, f:hjerte-og-blod ;
+  f:goal "Jeg kan fortælle, hvordan kroppen genkender en fjende og husker den"@da .
+
+f:graviditet a f:Concept ; f:label "Fra æg til barn"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-krop ; f:stage f:biologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:forplantning, f:celle ;
+  f:goal "Jeg kan vise de vigtigste trin fra befrugtning til fødsel"@da .
+
+f:seksuel-sundhed a f:Concept ; f:label "Prævention og sygdomme"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-sundhed ; f:stage f:biologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:pubertet, f:graviditet, f:smaa-organismer ;
+  f:minAge 13 ;
+  f:goal "Jeg kan forklare, hvordan man beskytter sig selv og andre"@da .
+
+f:seksuel-udvaelgelse a f:Concept ; f:label "Hvorfor har påfuglen en hale?"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:naturlig-udvaelgelse ;
+  f:goal "Jeg kan forklare et træk, der gør livet farligere, men giver flere unger"@da .
+
+f:foraedling a f:Concept ; f:label "Fra ulv til hund"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-3 ; f:gradeBand 6 ;
+  f:requires f:arv-lighed, f:variation ;
+  f:goal "Jeg kan forklare, hvordan mennesker ændrer dyr og planter ved at vælge"@da .
+
+f:biodiversitet a f:Concept ; f:label "Biodiversitet"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-3 ; f:gradeBand 6 ;
+  f:requires f:oekosystem, f:slaegtskab ;
+  f:goal "Jeg kan forklare, hvorfor mange arter gør naturen mere robust"@da .
+
+f:rusmidler a f:Concept ; f:label "Nikotin, alkohol og hjernen"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-sundhed ; f:stage f:biologi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:nervesystem, f:trivsel ;
+  f:minAge 10 ;
+  f:goal "Jeg kan forklare, hvad afhængighed er"@da .
+
+f:hjernen a f:Concept ; f:label "Hjernens dele"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-krop ; f:stage f:biologi-stage-3 ;
+  f:requires f:nervesystem ;
+  f:goal "Jeg kan pege på, hvilke dele af hjernen der arbejder, når jeg ser og husker"@da .
+
+f:bioefterligning a f:Concept ; f:label "Tekniske idéer fra naturen"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-3 ;
+  f:requires f:tilpasning, f:designproces ;
+  f:goal "Jeg kan finde en løsning i naturen og bruge den i en opfindelse"@da .
+
+f:celledeling a f:Concept ; f:label "Celledeling"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-celler ; f:stage f:biologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:celle ;
+  f:goal "Jeg kan vise, hvordan én celle bliver til to ens"@da .
+
+f:dna a f:Concept ; f:label "DNA"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:celle, f:arv-lighed ;
+  f:related f:molekyler ;
+  f:goal "Jeg kan bygge en DNA-streng og aflæse parrene"@da .
+
+f:gener a f:Concept ; f:label "Gener"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:dna ;
+  f:goal "Jeg kan forklare et gen som en opskrift"@da .
+
+f:koensceller a f:Concept ; f:label "Kønsceller"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:celledeling, f:gener, f:forplantning ;
+  f:goal "Jeg kan forklare, hvorfor søskende ikke er ens"@da .
+
+f:arvegang a f:Concept ; f:label "Krydsningsskemaer"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:koensceller, f:udfaldsrum ;
+  f:goal "Jeg kan beregne chancen for et arvet træk hos ærteplanter"@da .
+
+f:mutation a f:Concept ; f:label "Mutationer"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:gener, f:celledeling ;
+  f:goal "Jeg kan forklare, hvordan en fejl kan være skadelig, ligegyldig eller nyttig"@da .
+
+f:arters-opstaaen a f:Concept ; f:label "Nye arter"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:naturlig-udvaelgelse, f:slaegtskab ;
+  f:goal "Jeg kan forklare, hvordan én art kan blive til to"@da .
+
+f:livets-historie a f:Concept ; f:label "Livets historie"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:fossiler ;
+  f:related f:geologisk-tid, f:arters-opstaaen ;
+  f:goal "Jeg kan placere store hændelser på en tidslinje for Jorden"@da .
+
+f:indre-balance a f:Concept ; f:label "Kroppen i balance"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-krop ; f:stage f:biologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:hormoner, f:organsystemer ;
+  f:goal "Jeg kan forklare, hvordan kroppen holder temperatur og blodsukker stabilt"@da .
+
+f:vaccine a f:Concept ; f:label "Vacciner"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-sundhed ; f:stage f:biologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:immunforsvar ;
+  f:goal "Jeg kan forklare, hvordan en vaccine øver kroppen"@da .
+
+f:livsstil a f:Concept ; f:label "Livsstil og levevilkår"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-sundhed ; f:stage f:biologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:kost, f:motion, f:trivsel, f:frekvens ;
+  f:goal "Jeg kan skelne mellem det, man selv vælger, og det, man ikke gør"@da .
+
+f:populationer a f:Concept ; f:label "Bestande, der vokser og falder"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:foedenet, f:grafer ;
+  f:goal "Jeg kan forklare en kurve over ræve og harer"@da .
+
+f:energi-i-naturen a f:Concept ; f:label "Energi gennem naturen"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:foedenet, f:fotosyntese, f:respiration, f:procent ;
+  f:goal "Jeg kan beregne, hvorfor der er få rovdyr"@da .
+
+f:stofkredsloeb a f:Concept ; f:label "Stoffer går i ring"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:fotosyntese, f:respiration, f:oekosystem ;
+  f:goal "Jeg kan vise, at naturen genbruger de samme atomer"@da .
+
+f:landbrug-og-natur a f:Concept ; f:label "Landbrug og natur"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:biodiversitet ;
+  f:goal "Jeg kan sammenligne økologisk og konventionelt landbrug"@da .
+
+f:epidemier a f:Concept ; f:label "Når sygdom breder sig"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-sundhed ; f:stage f:biologi-stage-4 ;
+  f:requires f:smaa-organismer, f:simulering ;
+  f:related f:eksponentiel-vaekst ;
+  f:goal "Jeg kan simulere en epidemi og finde det, der stopper den"@da .
+
+f:udryddelser a f:Concept ; f:label "De store udryddelser"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-4 ;
+  f:requires f:livets-historie, f:plader ;
+  f:goal "Jeg kan sammenligne årsager til, at livet næsten forsvandt"@da .
+
+f:proteinsyntese a f:Concept ; f:label "Fra gen til protein"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:gener ;
+  f:related f:madens-molekyler ;
+  f:goal "Jeg kan oversætte en kode til en kæde af aminosyrer"@da .
+
+f:gener-og-evolution a f:Concept ; f:label "Evolution med gener"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:naturlig-udvaelgelse, f:mutation, f:arvegang ;
+  f:goal "Jeg kan forklare evolution som gener, der bliver hyppigere"@da .
+
+f:menneskets-udvikling a f:Concept ; f:label "Menneskets udvikling"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:livets-historie, f:naturlig-udvaelgelse ;
+  f:related f:gener-og-evolution ;
+  f:goal "Jeg kan forklare, at mennesker og chimpanser har fælles forfædre"@da .
+
+f:antibiotika-resistens a f:Concept ; f:label "Resistente bakterier"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-sundhed ; f:stage f:biologi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:gener-og-evolution, f:immunforsvar ;
+  f:goal "Jeg kan forklare, hvorfor man ikke skal bruge antibiotika uden grund"@da .
+
+f:kraeft a f:Concept ; f:label "Kræft"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-sundhed ; f:stage f:biologi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:mutation ;
+  f:minAge 10 ;
+  f:goal "Jeg kan forklare kræft som celler, der ikke stopper med at dele sig"@da .
+
+f:genteknologi a f:Concept ; f:label "Ændre gener"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:proteinsyntese, f:foraedling ;
+  f:goal "Jeg kan forklare, hvordan man flytter eller retter et gen"@da .
+
+f:bioteknologi a f:Concept ; f:label "Levende fabrikker"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-celler ; f:stage f:biologi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:gaering, f:genteknologi ;
+  f:goal "Jeg kan forklare, hvordan bakterier kan lave insulin"@da .
+
+f:genetik-etik a f:Concept ; f:label "Må vi?"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:genteknologi, f:etisk-dilemma ;
+  f:goal "Jeg kan vurdere et dilemma om gener fra flere sider"@da .
+
+f:truede-arter a f:Concept ; f:label "Når arter forsvinder"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:biodiversitet, f:populationer, f:arters-opstaaen ;
+  f:goal "Jeg kan forklare årsager og foreslå, hvad der kan hjælpe"@da .
+
+f:naturforvaltning a f:Concept ; f:label "Hvem bestemmer over naturen?"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-natur ; f:stage f:biologi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:truede-arter, f:landbrug-og-natur, f:interessekonflikt ;
+  f:goal "Jeg kan afveje forskellige interesser i et konkret område"@da .
+
+f:livets-oprindelse a f:Concept ; f:label "Hvordan begyndte livet?"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-5 ;
+  f:requires f:celle, f:livets-historie ;
+  f:related f:dna, f:madens-molekyler ;
+  f:goal "Jeg kan sammenligne flere idéer og sige, hvad vi ikke ved"@da .
+
+f:genomer a f:Concept ; f:label "Læse et helt genom"@da ; f:subject f:Biologi ;
+  f:strand f:biologi-strand-udvikling ; f:stage f:biologi-stage-5 ;
+  f:requires f:dna, f:slaegtskab ;
+  f:related f:soege-og-sortere ;
+  f:goal "Jeg kan sammenligne DNA og tegne et slægtstræ"@da .

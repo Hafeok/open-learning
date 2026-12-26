@@ -1,0 +1,59 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Barnet vælger selv talstørrelsen (sizes). Ingen tal i et stykke er større, heller ikke svaret.
+# Kontrol af facit: det regnes ud af calculation, og testene regner efter med en anden regnemaskine.
+
+# Ingen kilder: alt i modulet kan regnes efter.
+
+f:modul-plus-og-minus a f:Module ;
+  f:teaches f:plus-og-minus ;
+  f:question "Er 9 minus 4 plus 3 det samme som 9 minus 7?"@da ;
+  f:steps (
+    [ f:figure "mix-back" ;
+      f:text "Gå fra venstre mod højre, ét tegn ad gangen. 9 {a:minus 4} er 5."@da ]
+    [ f:figure "mix-forward" ;
+      f:text "Så kommer {b:plus 3}. 5 plus 3 er 8."@da ]
+    [ f:figure "mix-line" ;
+      f:text "På en tallinje er minus {a:tilbage}, og plus er {b:frem}. Fra 9 går du 4 tilbage og 3 frem. Du ender på 8. I alt er du gået 1 tilbage. Derfor er minus 4 plus 3 det samme som minus 1."@da ]
+    [ f:figure "mix-signs" ;
+      f:text "9 minus 7 er kun 2. Så det er ikke det samme. Tegnet foran et tal hører til det tal. {a:4 skal væk}, men {b:3 skal lægges til}."@da ]
+    [ f:figure "mix-swapped" ;
+      f:text "Du må gerne bytte om, når tegnet følger med. 9 {b:plus 3} {a:minus 4} er også 8."@da ]
+    [ f:figure "mix-signs" ;
+      f:text "Er der to minusser, kan du samle dem. 20 minus 6 minus 4 er 20 minus 10. Du tager først 6 væk og så 4 væk. Det er 10 i alt. Mange laver fejlen at sige 6 minus 4 først. Så får de 18."@da ]
+    [ f:figure "mix-cancel" ;
+      f:text "Led efter noget, der går ud mod hinanden. 25 plus 17 minus 17 er bare 25. Og 38 plus 50 minus 49 er 39, for 50 minus 49 er 1. Se på hele stykket, før du regner."@da ]
+    [ f:figure "mix-swapped" ;
+      f:text "Hvorfor går man fra venstre mod højre? Det er en aftale. Alle skal få det samme, når de læser det samme stykke. Vil du have regnet noget andet først, sætter du en parentes om det. Dem kan du lære om senere."@da ]
+  ) ;
+  f:sizes ( 10 20 50 100 200 500 1000 2000 ) ;
+  f:templates (
+    f:plus-saa-minus
+    f:minus-saa-plus
+    f:plus-minus-tog
+    f:minus-saa-minus
+  ) .
+
+f:plus-saa-minus a f:CalculationTemplate ; f:exercises f:plus-og-minus ;
+  f:calculation "{a} + {b} − {c}" ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Regn {a} + {b} først. Så minus {c}."@da ;
+  f:because "{a} + {b} = {a + b}, og {a + b} − {c} = {svar}."@da .
+
+f:minus-saa-plus a f:CalculationTemplate ; f:exercises f:plus-og-minus ;
+  f:calculation "{a} − {b} + {c}" ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Regn {a} − {b} først. {c} skal lægges til."@da ;
+  f:because "{a} − {b} = {a − b}, og {a − b} + {c} = {svar}."@da .
+
+f:plus-minus-tog a f:CalculationTemplate ; f:exercises f:plus-og-minus ;
+  f:calculation "{a} − {b} + {c}" ;
+  f:prompt "Der er {a} i toget. {b} står af, og {c} står på. Hvor mange er der nu?"@da ;
+  f:hint "Tag det i samme rækkefølge som i toget."@da ;
+  f:because "{a} − {b} = {a − b}, og {a − b} + {c} = {svar}."@da .
+
+f:minus-saa-minus a f:CalculationTemplate ; f:exercises f:plus-og-minus ;
+  f:calculation "{a} − {b} − {c}" ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Begge tal skal væk. Tag ét ad gangen."@da ;
+  f:because "{a} − {b} = {a − b}, og {a − b} − {c} = {svar}."@da .

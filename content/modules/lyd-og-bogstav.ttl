@@ -1,0 +1,198 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hvert bogstav er det første i tegningens ord, og ordet begynder med den lyd,
+# bogstavet plejer at have, i den danske lydskrift i espeak-ng. Hver tegning er set igennem, så den
+# heller ikke passer til bogstavet for meget, hvis man kalder den noget andet. Derfor står f ikke ved
+# and og ugle (fugl), r ikke ved mus (rotte) og h ikke ved bi (hveps).
+# C, q, w, x og z er sjældne i danske ord. E, o, y og å er ikke i facit: de begynder ikke noget ord, der
+# både er let at tegne og har den lyd, bogstavet plejer at have. Hjul er ikke med, for h er stumt.
+# Brikkerne er store bogstaver, for et stort i og et lille l kan ligne hinanden (ønsket af redaktøren).
+# Bogstaverne i brikkerne må ikke læses højt, for så er opgaven løst.
+#
+# Hat, lampe, ø og saks begynder i espeak-ng med den lyd, bogstavet plejer at have. M passer ikke til nogen af tegningerne.
+
+f:modul-lyd-og-bogstav a f:Module ;
+  f:teaches f:lyd-og-bogstav ;
+  f:question "Hvorfor kan man ikke læse med bogstavernes navne?"@da ;
+  f:steps (
+    [ f:figure "letter-name-and-sound" ;
+      f:text "Et bogstav har både et navn og en lyd. Navnet bruger du, når du siger alfabetet."@da ]
+    [ f:figure "read-with-names" ;
+      f:text "Prøv at læse sol med navnene: æs, o, æl. Det lyder ikke som noget, der skinner."@da ]
+    [ f:figure "first-in-the-word" ;
+      f:text "Du skal bruge lyden. Sig mus langsomt, og stop, så snart du er begyndt. Så har du lyden til bogstavet her."@da ]
+    [ f:figure "mouth-closed-and-open" ;
+      f:text "Mærk også efter i din mund. Når du begynder på mus, er læberne lukkede. Når du begynder på sol, er de åbne."@da ]
+    [ f:figure "letter-throat" ;
+      f:text "Læg en hånd på halsen, og sig begyndelsen af mus. Halsen summer. Sig så begyndelsen af sol. Nu er den helt stille. Det, der summer, er stemmen. To lyde kan laves samme sted i munden, og kun stemmen gør forskellen."@da ]
+    [ f:figure "letter-nose" ;
+      f:text "Sig begyndelsen af mus igen, og hold den. Knib dig så i {a:næsen}. Lyden stopper! Ved m og n er der lukket inde i munden, og luften kommer ud af næsen. Derfor lyder du sjov, når du er forkølet."@da ]
+    [ f:figure "big-and-small-letter" ;
+      f:text "Her er bogstaverne store. Et lille bogstav kan se helt anderledes ud, men det har den samme lyd."@da ]
+    [ f:figure "one-letter-two-sounds" ;
+      f:text "Nogle bogstaver har mere end én lyd. Lyt til sko og ost. Det er det samme bogstav, men det lyder forskelligt. Her øver du den lyd, et bogstav plejer at have."@da ]
+    [ f:figure "letter-vowels" ;
+      f:text "Nogle bogstaver er noget særligt. De ni {a:farvede} hedder vokaler. Når du siger dem, løber luften helt frit ud. Resten hedder konsonanter. Der er noget i vejen for luften: læberne, tænderne eller tungen."@da ]
+    [ f:figure "letter-vowels" ;
+      f:text "Prøv at sige et ord uden en vokal. Det er næsten umuligt. Næsten alle ord har mindst én. Vokalerne er dem, du kan råbe og synge på. Konsonanterne er dem, der skiller ordene fra hinanden."@da ]
+    [ f:figure "one-letter-two-sounds" ;
+      f:text "Hvorfor har hver lyd ikke bare sit eget bogstav? Vi har lånt bogstaverne af romerne. De talte latin og havde brug for færre. Dansk har mange flere vokallyde end vokaler. Så må bogstaverne arbejde på skift."@da ;
+      f:sources (
+        [ f:claim "Dansk har mange flere vokallyde end vokalbogstaver."@da ; f:title "Dansk udtale" ; f:url <https://lex.dk/dansk_udtale> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "letter-ox" ;
+      f:text "Bogstaverne begyndte som tegninger. Man mener, at {a:A} for mere end 3000 år siden var et hoved af en okse med horn. Folk skrev det hurtigere og hurtigere og drejede det. Vend et A på hovedet. Kan du se hornene?"@da ;
+      f:sources (
+        [ f:claim "Man har ment, at A begyndte som en tegning af et oksehoved."@da ; f:title "A, a (bogstav)" ; f:url <https://lex.dk/A,_a_-_bogstav> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "letter-vowels" ;
+      f:text "Bogstavet {a:å} er ungt. Det kom med i 1948. Før skrev man to a-er i stedet for. Det kan du stadig se i nogle navne på byer, for eksempel Aarhus. Et alfabet er ikke færdigt. Folk har lavet det om mange gange."@da ;
+      f:sources (
+        [ f:claim "Bogstavet å blev indført i 1948 i stedet for aa."@da ; f:title "Det danske alfabet" ; f:url <https://lex.dk/det_danske_alfabet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:lyd-og-bogstav-sol-mus-fisk-lampe
+    f:lyd-og-bogstav-bil-ko-hat-ring
+    f:lyd-og-bogstav-telt-noegle-doer-vindue
+    f:lyd-og-bogstav-gris-jordbaer-pil-maane
+    f:lyd-og-bogstav-pil-bus-saks-doer
+    f:lyd-og-bogstav-kat-gris-telt-doer
+    f:lyd-og-bogstav-fisk-vindue-mus-noegle
+    f:lyd-og-bogstav-is-ugle-oe-and
+    f:lyd-og-bogstav-aeg-ugle-and-is
+    f:lyd-og-bogstav-slange-maane-bi-ring
+    f:lyd-og-bogstav-hus-doer-noegle-gris
+    f:lyd-og-bogstav-and-aeble-jordbaer-vindue
+    f:lyd-og-bogstav-hat-lampe-oe-saks
+  ) .
+
+# sol, mus, fisk, lampe
+f:lyd-og-bogstav-sol-mus-fisk-lampe a f:MatchWordsTask ; f:exercises f:lyd-og-bogstav ;
+  f:prompt "Læg hvert bogstav ved den tegning, der begynder med dets lyd. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "S" ; f:figure "word-sun" ] [ f:word "M" ; f:figure "word-mouse" ]
+    [ f:word "F" ; f:figure "word-fish" ] [ f:word "L" ; f:figure "word-lamp" ] ) ;
+  f:distractors ( "B" ) ;
+  f:hint "Sig, hvad du ser på hver tegning. Træk den første lyd langt ud, og find dens bogstav."@da ;
+  f:because "Sol, mus, fisk og lampe begynder med lyde, du kan trække lige så langt, du har luft til."@da .
+
+# bil, ko, hat, ring
+f:lyd-og-bogstav-bil-ko-hat-ring a f:MatchWordsTask ; f:exercises f:lyd-og-bogstav ;
+  f:prompt "Læg hvert bogstav ved den tegning, der begynder med dets lyd. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "B" ; f:figure "word-car" ] [ f:word "K" ; f:figure "word-cow" ]
+    [ f:word "H" ; f:figure "word-hat" ] [ f:word "R" ; f:figure "word-ring" ] ) ;
+  f:distractors ( "N" ) ;
+  f:hint "Sig, hvad du ser på hver tegning. Lyt kun til det allerførste."@da ;
+  f:because "Bil, ko, hat og ring begynder med hver sin lyd, og hver lyd har sit bogstav."@da .
+
+# telt, nøgle, dør, vindue
+f:lyd-og-bogstav-telt-noegle-doer-vindue a f:MatchWordsTask ; f:exercises f:lyd-og-bogstav ;
+  f:prompt "Læg hvert bogstav ved den tegning, der begynder med dets lyd. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "T" ; f:figure "word-tent" ] [ f:word "N" ; f:figure "word-key" ]
+    [ f:word "D" ; f:figure "word-door" ] [ f:word "V" ; f:figure "word-window" ] ) ;
+  f:distractors ( "K" ) ;
+  f:hint "Sig, hvad du ser på hver tegning. Mærk, hvor din tunge er, når du begynder."@da ;
+  f:because "I telt, nøgle og dør begynder tungen lige bag tænderne. I vindue er det læben, der rører tænderne."@da .
+
+# gris, jordbær, pil, måne
+f:lyd-og-bogstav-gris-jordbaer-pil-maane a f:MatchWordsTask ; f:exercises f:lyd-og-bogstav ;
+  f:prompt "Læg hvert bogstav ved den tegning, der begynder med dets lyd. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "G" ; f:figure "word-pig" ] [ f:word "J" ; f:figure "word-strawberry" ]
+    [ f:word "P" ; f:figure "word-arrow" ] [ f:word "M" ; f:figure "word-moon" ] ) ;
+  f:distractors ( "H" ) ;
+  f:hint "Sig, hvad du ser på hver tegning. Begynd ordet, og stop med det samme."@da ;
+  f:because "Gris, jordbær, pil og måne begynder med hver sin lyd."@da .
+
+# pil, bus, saks, dør
+f:lyd-og-bogstav-pil-bus-saks-doer a f:MatchWordsTask ; f:exercises f:lyd-og-bogstav ;
+  f:prompt "Læg hvert bogstav ved den tegning, der begynder med dets lyd. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "P" ; f:figure "word-arrow" ] [ f:word "B" ; f:figure "word-bus" ]
+    [ f:word "S" ; f:figure "word-scissors" ] [ f:word "D" ; f:figure "word-door" ] ) ;
+  f:distractors ( "G" ) ;
+  f:hint "Sig ordene, og kig så godt på bogstaverne. Hvor mange buer har de, og hvor sidder buerne?"@da ;
+  f:because "Tre af bogstaverne er bygget af en lige streg og en eller to buer. De ligner hinanden, men har hver sin lyd."@da .
+
+# kat, gris, telt, dør
+f:lyd-og-bogstav-kat-gris-telt-doer a f:MatchWordsTask ; f:exercises f:lyd-og-bogstav ;
+  f:prompt "Læg hvert bogstav ved den tegning, der begynder med dets lyd. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "K" ; f:figure "word-cat" ] [ f:word "G" ; f:figure "word-pig" ]
+    [ f:word "T" ; f:figure "word-tent" ] [ f:word "D" ; f:figure "word-door" ] ) ;
+  f:distractors ( "P" ) ;
+  f:hint "Hold en hånd foran munden, og sig ordene. Nogle af dem begynder med et lille pust."@da ;
+  f:because "Kat og telt begynder med et pust. Det gør gris og dør ikke."@da .
+
+# fisk, vindue, mus, nøgle
+f:lyd-og-bogstav-fisk-vindue-mus-noegle a f:MatchWordsTask ; f:exercises f:lyd-og-bogstav ;
+  f:prompt "Læg hvert bogstav ved den tegning, der begynder med dets lyd. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "F" ; f:figure "word-fish" ] [ f:word "V" ; f:figure "word-window" ]
+    [ f:word "M" ; f:figure "word-mouse" ] [ f:word "N" ; f:figure "word-key" ] ) ;
+  f:distractors ( "L" ) ;
+  f:hint "Læg en hånd på halsen, og sig ordene. Brummer det helt fra begyndelsen?"@da ;
+  f:because "Fisk og vindue laver du samme sted i munden, men kun vindue brummer i halsen."@da .
+
+# is, ugle, ø, and
+f:lyd-og-bogstav-is-ugle-oe-and a f:MatchWordsTask ; f:exercises f:lyd-og-bogstav ;
+  f:prompt "Læg hvert bogstav ved den tegning, der begynder med dets lyd. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "I" ; f:figure "word-ice" ] [ f:word "U" ; f:figure "animal-owl" ]
+    [ f:word "Ø" ; f:figure "word-island" ] [ f:word "A" ; f:figure "animal-duck" ] ) ;
+  f:distractors ( "O" ) ;
+  f:hint "Sig, hvad du ser på hver tegning. Hold den første lyd, og mærk, hvordan din mund ser ud."@da ;
+  f:because "Is, ugle, ø og and begynder med lyde, hvor luften løber frit ud af munden."@da .
+
+# æg, ugle, and, is
+f:lyd-og-bogstav-aeg-ugle-and-is a f:MatchWordsTask ; f:exercises f:lyd-og-bogstav ;
+  f:prompt "Læg hvert bogstav ved den tegning, der begynder med dets lyd. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "Æ" ; f:figure "word-egg" ] [ f:word "U" ; f:figure "animal-owl" ]
+    [ f:word "A" ; f:figure "animal-duck" ] [ f:word "I" ; f:figure "word-ice" ] ) ;
+  f:distractors ( "Ø" ) ;
+  f:hint "Sig, hvad du ser på hver tegning. Hold den første lyd, og mærk, hvor meget munden er åben."@da ;
+  f:because "Æg, ugle, and og is begynder alle med en lyd, du kan synge på."@da .
+
+# slange, måne, bi, ring
+f:lyd-og-bogstav-slange-maane-bi-ring a f:MatchWordsTask ; f:exercises f:lyd-og-bogstav ;
+  f:prompt "Læg hvert bogstav ved den tegning, der begynder med dets lyd. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "S" ; f:figure "word-snake" ] [ f:word "M" ; f:figure "word-moon" ]
+    [ f:word "B" ; f:figure "word-bee" ] [ f:word "R" ; f:figure "word-ring" ] ) ;
+  f:distractors ( "L" ) ;
+  f:hint "Prøv at trække hver af de første lyde langt ud. Kan du det med dem alle?"@da ;
+  f:because "Slange, måne og ring begynder med lyde, du kan trække ud. Lyden først på bi er væk med det samme."@da .
+
+# hus, dør, nøgle, gris
+f:lyd-og-bogstav-hus-doer-noegle-gris a f:MatchWordsTask ; f:exercises f:lyd-og-bogstav ;
+  f:prompt "Læg hvert bogstav ved den tegning, der begynder med dets lyd. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "H" ; f:figure "word-house" ] [ f:word "D" ; f:figure "word-door" ]
+    [ f:word "N" ; f:figure "word-key" ] [ f:word "G" ; f:figure "word-pig" ] ) ;
+  f:distractors ( "T" ) ;
+  f:hint "Hold dig for næsen, og sig ordene. Hvilket af dem begynder forkert?"@da ;
+  f:because "Dør og nøgle begynder med tungen samme sted, men først på nøgle kommer lyden ud gennem næsen."@da .
+
+# and, æble, jordbær, vindue
+f:lyd-og-bogstav-and-aeble-jordbaer-vindue a f:MatchWordsTask ; f:exercises f:lyd-og-bogstav ;
+  f:prompt "Læg hvert bogstav ved den tegning, der begynder med dets lyd. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "A" ; f:figure "animal-duck" ] [ f:word "Æ" ; f:figure "word-apple" ]
+    [ f:word "J" ; f:figure "word-strawberry" ] [ f:word "V" ; f:figure "word-window" ] ) ;
+  f:distractors ( "Ø" ) ;
+  f:hint "Sig, hvad du ser på hver tegning. Hvilket bogstav hører til den første lyd?"@da ;
+  f:because "And og æble begynder næsten ens, men munden er mere åben, når du siger and."@da .
+
+f:lyd-og-bogstav-hat-lampe-oe-saks a f:MatchWordsTask ; f:exercises f:lyd-og-bogstav ;
+  f:prompt "Læg hvert bogstav ved den tegning, der begynder med dets lyd. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "H" ; f:figure "word-hat" ] [ f:word "L" ; f:figure "word-lamp" ]
+    [ f:word "Ø" ; f:figure "word-island" ] [ f:word "S" ; f:figure "word-scissors" ] ) ;
+  f:distractors ( "M" ) ;
+  f:hint "Sig hvert ord højt. Stop, så snart du er begyndt."@da ;
+  f:because "Kun ø er en vokal her. Hat, lampe og saks begynder med konsonanter."@da .

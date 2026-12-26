@@ -1,0 +1,63 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Barnet vælger selv talstørrelsen (sizes). Ingen tal i et stykke er større, heller ikke svaret.
+# Kontrol af facit: det regnes ud af calculation, og testene regner efter med en anden regnemaskine.
+
+# Ingen kilder: alt i modulet kan regnes efter. Lommeregnerne kan man selv prøve.
+
+f:modul-plus-og-gange a f:Module ;
+  f:teaches f:plus-og-gange ;
+  f:question "Hvorfor er 2 plus 3 gange 4 ikke 20?"@da ;
+  f:steps (
+    [ f:figure "order-rows" ;
+      f:text "3 gange 4 er {b:3 rækker med 4}. Det er 12."@da ]
+    [ f:figure "order-and-two" ;
+      f:text "2 plus 3 gange 4 er {a:2} og så {b:12}. Det er 14."@da ]
+    [ f:figure "order-five-rows" ;
+      f:text "Hvis det var 20, skulle der være 5 rækker med 4. Men der er kun 3 rækker."@da ]
+    [ f:figure "order-first" ;
+      f:text "Derfor regner man gange først og plus bagefter. Det gælder også, når gange står sidst."@da ]
+    [ f:figure "order-units" ;
+      f:text "Tænk på ting i poser. {a:2 æbler} og {b:3 poser med 4 æbler}. Du kan ikke lægge 2 æbler sammen med 3 poser. Først må du finde ud af, hvor mange æbler der er i poserne. Derfor passer aftalen så godt."@da ]
+    [ f:figure "order-brackets" ;
+      f:text "Vil du have plus først, kan du sige det med en parentes. Den betyder: regn det her først. Så bliver det {a:5 rækker med 4}, og det er 20. Uden parentes er det 14."@da ]
+    [ f:figure "order-rows" ;
+      f:text "Er der to gangestykker, regner du begge, før du lægger sammen. 3 gange 4 plus 2 gange 5 er 12 plus 10. Det er 22. Nogle gange kan du samle: 3 gange 7 plus 2 gange 7 er 5 gange 7."@da ]
+    [ f:figure "order-first" ;
+      f:text "Nogle lommeregnere kender ikke aftalen. De regner bare fra venstre. Tast 2 plus 3 gange 4 på flere lommeregnere. Får du 20 på en af dem, ved du nu hvorfor."@da ]
+  ) ;
+  f:sizes ( 10 20 50 100 200 500 1000 2000 ) ;
+  f:templates (
+    f:gange-saa-plus
+    f:plus-saa-gange
+    f:gange-plus-indkoeb
+    f:gange-plus-gange
+  ) .
+
+f:gange-saa-plus a f:CalculationTemplate ; f:exercises f:plus-og-gange ;
+  f:calculation "{a} · {b} + {c}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 10 ] ) ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Regn {a} · {b} først. Læg så {c} til."@da ;
+  f:because "{a} · {b} = {a · b}, og {a · b} + {c} = {svar}."@da .
+
+f:plus-saa-gange a f:CalculationTemplate ; f:exercises f:plus-og-gange ;
+  f:calculation "{c} + {a} · {b}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 10 ] ) ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Gange først, selv om det står sidst. Hvad er {a} · {b}?"@da ;
+  f:because "{a} · {b} = {a · b}, og {c} + {a · b} = {svar}."@da .
+
+f:gange-plus-indkoeb a f:CalculationTemplate ; f:exercises f:plus-og-gange ;
+  f:calculation "{a} · {b} + {c}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 10 ] ) ;
+  f:prompt "Du køber {a} æsker klodser til {b} kr. stykket og en bog til {c} kr. Hvor mange kr. koster det i alt?"@da ;
+  f:hint "Find først ud af, hvad de {a} æsker koster."@da ;
+  f:because "{a} · {b} = {a · b}, og {a · b} + {c} = {svar}."@da .
+
+f:gange-plus-gange a f:CalculationTemplate ; f:exercises f:plus-og-gange ;
+  f:calculation "{a} · {b} + {c} · {d}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 6 ] [ f:letter "c" ; f:from 2 ; f:to 6 ] ) ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Der er to gangestykker. Regn dem hver for sig, og læg dem sammen til sidst."@da ;
+  f:because "{a · b} + {c · d} = {svar}."@da .

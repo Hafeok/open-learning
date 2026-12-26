@@ -1,0 +1,137 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Konceptet kræver Større og mindre og dermed Tælle, ikke plus og gange. Alt kan løses ved at tælle eller sammenligne.
+# Kontrol af facit: viserens vinkel og antallet af lodder er læst i svg-filerne af et script. 1 kilogram er 1000 gram.
+# 1 liter mælk vejer 1,03 kilogram, derfor "cirka". En almindelig papirclips vejer mellem et halvt og halvandet gram.
+# Dyrekortene ligger i dyregrupper.ttl. Der er valgt dyr, der er langt fra 1 kilogram som udvoksne.
+#
+# Tyngdekraften på Månen er cirka en sjettedel af Jordens.
+
+f:modul-vaegt a f:Module ;
+  f:teaches f:vaegt ;
+  f:question "Vejer 1 kilo fjer lige så meget som 1 kilo sten?"@da ;
+  f:steps (
+    [ f:figure "weight-one-kilo" ;
+      f:text "En karton mælk med 1 liter vejer cirka {b:1 kilogram}. Man siger også et kilo, og man skriver kg."@da ]
+    [ f:figure "weight-gram" ;
+      f:text "Til lette ting er der gram. {a:En papirclips} vejer cirka 1 gram. {b:1 kilogram} er 1000 gram. Man skriver g."@da ]
+    [ f:figure "weight-tonne" ;
+      f:text "Til meget tunge ting er der et ton. {a:En lille bil} vejer cirka 1 ton. Det er 1000 kilogram. En elefant kan veje 6 ton, og en blåhval over 100."@da ;
+      f:sources (
+        [ f:claim "En blåhval kan veje op til 200 ton."@da ; f:title "Blåhval" ; f:url <https://lex.dk/blåhval> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weight-read-4" ;
+      f:text "På en vægt med viser peger {a:viseren} på tallet. Her står den på 4, så {b:melonen} vejer 4 kilogram."@da ]
+    [ f:figure "weight-balance" ;
+      f:text "Man kan også veje med en vippe. {a:Posen} er lige så tung som 3 lodder på 1 kilogram. Den vejer 3 kilogram."@da ]
+    [ f:figure "weight-press" ;
+      f:text "De fleste vægte har noget indeni, der giver sig. Læg {a:en pose} på, så bliver {b:fjederen} trykket sammen. Jo tungere posen er, jo længere går den ned. Viseren viser hvor langt."@da ]
+    [ f:figure "weight-feathers" ;
+      f:text "1 kilo {a:fjer} og 1 kilo sten vejer lige meget. Fjerene fylder bare mere. Hvor stor en ting er, siger ikke, hvor tung den er."@da ]
+    [ f:figure "weight-choose" ;
+      f:text "Vælg et mål, der passer til tingen. {a:Et brev} vejer man i gram og {b:en cykel} i kilogram."@da ]
+    [ f:figure "weight-moon" ;
+      f:text "Hvad er det, der trykker? Det er Jorden, der trækker i dig. Månen trækker meget mindre. Står der 60 på vægten her, står der kun 10 på Månen. Men du er ikke blevet mindre. Der er lige så meget af dig."@da ;
+      f:sources (
+        [ f:claim "Månen trækker cirka 6 gange mindre end Jorden."@da ; f:title "Månen" ; f:url <https://lex.dk/Månen> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "weight-balance" ;
+      f:text "Hvor meget der er af dig, hedder din masse. Den er ens overalt, og det er den, man måler i kilogram. En vippe med lodder snyder ikke på Månen, for Månen trækker lige lidt i begge sider."@da ;
+      f:sources (
+        [ f:claim "Massen kan findes ved at sammenligne tyngdekraften på to ting på en balancevægt."@da ; f:title "Masse" ; f:url <https://lex.dk/masse> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:vaegt-aflaes-7
+    f:vaegt-lodder
+    f:vaegt-under-over-kilo
+    f:vaegt-appelsin
+    f:vaegt-kilo-i-gram
+    f:vaegt-mellem
+    f:vaegt-letteste-foerst
+    f:vaegt-fjer-og-sten
+    f:vaegt-melpose
+    f:vaegt-maanen-vippe
+    f:vaegt-store-enheder
+    f:vaegt-spor
+  ) .
+
+f:vaegt-aflaes-7 a f:NumberTask ; f:exercises f:vaegt ;
+  f:figure "weight-read-7" ;
+  f:prompt "Her mangler de fleste tal. Der er 1 kilogram mellem hver streg. Hvor mange kilogram vejer posen?"@da ;
+  f:answer 7 ;
+  f:hint "Find 5, og tæl stregerne videre til viseren."@da ;
+  f:because "Viseren står 2 streger efter 5. Det er 7 kilogram."@da .
+
+f:vaegt-lodder a f:NumberTask ; f:exercises f:vaegt ;
+  f:figure "weight-lods" ;
+  f:prompt "Hvert lod vejer 100 gram, og vippen står lige. Hvor mange gram vejer posen?"@da ;
+  f:answer 400 ;
+  f:hint "Tæl 100 for hvert lod."@da ;
+  f:because "100, 200, 300, 400. Posen vejer 400 gram."@da .
+
+f:vaegt-under-over-kilo a f:SortTask ; f:exercises f:vaegt ;
+  f:prompt "Her er en myre, en frø, en ko, en hval og en krokodille. Tænk på et rigtigt, udvokset dyr. Vejer det mindre eller mere end 1 kilogram?"@da ;
+  f:groups (
+    [ f:label "Mindre end 1 kg"@da ; f:cards ( f:dyr-myre f:dyr-froe ) ]
+    [ f:label "Mere end 1 kg"@da ; f:cards ( f:dyr-ko f:dyr-hval f:dyr-krokodille ) ]
+  ) ;
+  f:hint "Tænk på en karton mælk. Er dyret lettere eller tungere?"@da ;
+  f:because "En myre og en frø er meget lettere end en karton mælk. En ko, en hval og en krokodille er meget tungere."@da .
+
+f:vaegt-appelsin a f:NumberTask ; f:exercises f:vaegt ;
+  f:figure "weight-read-300" ;
+  f:prompt "Der er 100 gram mellem hver streg. Hvor mange gram vejer appelsinen?"@da ;
+  f:answer 300 ;
+  f:hint "Begynd ved nul, og tæl 100 for hver streg."@da ;
+  f:because "Viseren står på den tredje streg efter nul. 100, 200, 300."@da .
+
+f:vaegt-kilo-i-gram a f:NumberTask ; f:exercises f:vaegt ;
+  f:prompt "Hvor mange gram er 1 kilogram?"@da ;
+  f:answer 1000 ;
+  f:hint "Tænk på papirclipsene og kartonen med mælk."@da ;
+  f:because "1 kilogram er 1000 gram."@da .
+
+f:vaegt-mellem a f:NumberTask ; f:exercises f:vaegt ;
+  f:figure "weight-between" ;
+  f:prompt "Posen er tungere end 5 kilogram, men lettere end 7 kilogram. Den vejer et helt antal kilogram. Hvor mange?"@da ;
+  f:answer 6 ;
+  f:hint "Hvilket tal ligger mellem de to?"@da ;
+  f:because "Kun 6 er større end 5 og mindre end 7."@da .
+
+f:vaegt-letteste-foerst a f:OrderTask ; f:exercises f:vaegt ;
+  f:prompt "Tænk på en myre, en mus, en kat, en ko og en elefant. De er voksne. Læg den letteste først."@da ;
+  f:order ( "myre" "mus" "kat" "ko" "elefant" ) ;
+  f:hint "Hvem kan du løfte med én finger? Og hvem med to hænder?"@da ;
+  f:because "En myre vejer langt under 1 gram, en mus cirka 20 gram og en kat cirka 4 kilogram. Koen vejer flere hundrede kilogram og elefanten flere tusinde."@da .
+
+f:vaegt-fjer-og-sten a f:NumberTask ; f:exercises f:vaegt ;
+  f:prompt "Du har 1 kilogram fjer og 1000 gram sten. Hvor mange gram tungere er stenene?"@da ;
+  f:answer 0 ;
+  f:hint "Hvor mange gram er 1 kilogram?"@da ;
+  f:because "1 kilogram er 1000 gram. De vejer lige meget, så forskellen er 0."@da .
+
+f:vaegt-melpose a f:NumberTask ; f:exercises f:vaegt ;
+  f:prompt "En pose mel vejer 2 kilogram. Hvor mange gram er det?"@da ;
+  f:answer 2000 ;
+  f:hint "Tæl 1000 for hvert kilogram."@da ;
+  f:because "1000 gram for det første kilogram og 1000 for det næste. Det er 2000."@da .
+
+f:vaegt-maanen-vippe a f:NumberTask ; f:exercises f:vaegt ;
+  f:prompt "På Jorden holder en pose balancen med 3 lodder på en vippe. Nu tager du det hele med til Månen. Hvor mange lodder skal der til deroppe?"@da ;
+  f:answer 3 ;
+  f:hint "Månen trækker mindre. Men i hvilken side af vippen?"@da ;
+  f:because "Månen trækker mindre i både posen og lodderne. Vippen er stadig i balance med 3."@da .
+
+f:vaegt-store-enheder a f:OrderTask ; f:exercises f:vaegt ;
+  f:prompt "Læg det letteste først."@da ;
+  f:order ( "5 gram"@da "500 gram"@da "1 kilogram"@da "900 kilogram"@da "1 ton"@da ) ;
+  f:hint "Hvilke enheder er små, og hvilke er store?"@da ;
+  f:because "1 kilogram er 1000 gram, og 1 ton er 1000 kilogram. Så 900 kilogram er lige under 1 ton."@da .
+
+f:vaegt-spor a f:OrderTask ; f:exercises f:vaegt ;
+  f:prompt "Melonen er tungere end ananassen. Æblet er lettere end citronen. Citronen er lettere end ananassen. Læg den letteste først."@da ;
+  f:order ( "æble"@da "citron"@da "ananas"@da "melon"@da ) ;
+  f:hint "Begynd med to, du kender. Hvor skal den næste ind?"@da ;
+  f:because "Æblet er lettere end citronen, og citronen er lettere end ananassen. Så er æblet også lettere end melonen, selv om ingen har sagt det."@da .

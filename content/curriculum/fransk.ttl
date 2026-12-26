@@ -1,0 +1,170 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kilde til grafen for Fransk. Se 08-fag.md.
+# gradeBand 3/6/9 = cirka efter hvilket klassetrin. Mangler den, ligger konceptet uden for skolens mål.
+# requires = kan ikke forstås uden. related = hænger sammen, men er ikke et krav.
+
+f:fransk-stage-0 a f:Stage ; f:label "Lytte og lege"@da ; f:order 0 .
+f:fransk-stage-1 a f:Stage ; f:label "Faste sætninger"@da ; f:order 1 .
+f:fransk-stage-2 a f:Stage ; f:label "Bygge sætninger"@da ; f:order 2 .
+f:fransk-stage-3 a f:Stage ; f:label "Fortælle"@da ; f:order 3 .
+f:fransk-stage-4 a f:Stage ; f:label "Nuancer"@da ; f:order 4 .
+f:fransk-stage-5 a f:Stage ; f:label "Sprog i brug"@da ; f:order 5 .
+f:fransk-strand-ord a f:Strand ; f:label "Ord og lyde"@da .
+f:fransk-strand-grammatik a f:Strand ; f:label "Sådan er sproget bygget"@da .
+f:fransk-strand-samtale a f:Strand ; f:label "Tale og lytte"@da .
+f:fransk-strand-tekst a f:Strand ; f:label "Læse og skrive"@da .
+f:fransk-strand-verden a f:Strand ; f:label "Lande, der taler fransk"@da .
+
+f:fr-hilse a f:Concept ; f:label "Bonjour!"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-samtale ; f:stage f:fransk-stage-0 ; f:gradeBand 9 ;
+  f:requires f:lytte, f:laese-ord ;
+  f:goal "Jeg kan hilse og præsentere mig"@da .
+
+f:fr-kendte-ord a f:Concept ; f:label "Fransk, du allerede kan"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-ord ; f:stage f:fransk-stage-0 ; f:gradeBand 9 ;
+  f:requires f:laese-ord, f:stavelser ;
+  f:goal "Jeg kan finde franske ord i dansk, fx i køkkenet"@da .
+
+f:fr-lyde a f:Concept ; f:label "Lyde i næsen"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-ord ; f:stage f:fransk-stage-0 ; f:gradeBand 9 ;
+  f:requires f:fr-hilse ;
+  f:goal "Jeg kan finde de franske ord, der siges gennem næsen"@da .
+
+f:fr-tal a f:Concept ; f:label "Un, deux, trois"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-ord ; f:stage f:fransk-stage-1 ; f:gradeBand 9 ;
+  f:requires f:fr-hilse, f:taelle ;
+  f:goal "Jeg kan tælle og regne ud, hvorfor 80 hedder fire tyvere"@da .
+
+f:fr-om-mig a f:Concept ; f:label "Je m'appelle"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-samtale ; f:stage f:fransk-stage-1 ; f:gradeBand 9 ;
+  f:requires f:fr-hilse, f:fr-kendte-ord ;
+  f:goal "Jeg kan fortælle om mig og min familie"@da .
+
+f:fr-spoergeord a f:Concept ; f:label "Qui, où, quand"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-samtale ; f:stage f:fransk-stage-1 ; f:gradeBand 9 ;
+  f:requires f:fr-om-mig ;
+  f:goal "Jeg kan stille spørgsmål og svare"@da .
+
+f:fr-melodi a f:Concept ; f:label "Fransk melodi"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-ord ; f:stage f:fransk-stage-1 ; f:gradeBand 9 ;
+  f:requires f:fr-lyde ;
+  f:goal "Jeg kan høre forskel på et spørgsmål og et svar på tonen"@da .
+
+f:fr-stumme-lyde a f:Concept ; f:label "Bogstaver, man ikke siger"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-tekst ; f:stage f:fransk-stage-1 ; f:gradeBand 9 ;
+  f:requires f:fr-lyde ;
+  f:goal "Jeg kan læse et ord op og springe de stumme bogstaver over"@da .
+
+f:fr-koen a f:Concept ; f:label "Le og la"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-grammatik ; f:stage f:fransk-stage-2 ; f:gradeBand 9 ;
+  f:requires f:fr-om-mig, f:navneord ;
+  f:goal "Jeg kan lære et ord sammen med dets artikel"@da .
+
+f:fr-nutid a f:Concept ; f:label "Je parle, tu parles"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-grammatik ; f:stage f:fransk-stage-2 ; f:gradeBand 9 ;
+  f:requires f:fr-om-mig, f:udsagnsord ;
+  f:goal "Jeg kan bøje et udsagnsord, der ender på -er"@da .
+
+f:fr-etre-avoir a f:Concept ; f:label "Être og avoir"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-grammatik ; f:stage f:fransk-stage-2 ; f:gradeBand 9 ;
+  f:requires f:fr-nutid ;
+  f:goal "Jeg kan bruge at være og at have"@da .
+
+f:fr-naegtelse a f:Concept ; f:label "Ne og pas"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-grammatik ; f:stage f:fransk-stage-2 ; f:gradeBand 9 ;
+  f:requires f:fr-nutid ;
+  f:goal "Jeg kan sige nej med to små ord"@da .
+
+f:fr-tillaegsord a f:Concept ; f:label "Un chat noir"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-grammatik ; f:stage f:fransk-stage-2 ; f:gradeBand 9 ;
+  f:requires f:fr-koen, f:tillaegsord ;
+  f:goal "Jeg kan sætte farven efter dyret og bøje den"@da .
+
+f:fr-hoeflig a f:Concept ; f:label "Tu og vous"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-samtale ; f:stage f:fransk-stage-2 ; f:gradeBand 9 ;
+  f:requires f:fr-spoergeord ;
+  f:goal "Jeg kan vælge mellem du og De"@da .
+
+f:fr-lytte a f:Concept ; f:label "Fange det vigtigste"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-samtale ; f:stage f:fransk-stage-2 ; f:gradeBand 9 ;
+  f:requires f:fr-melodi, f:fr-spoergeord ;
+  f:goal "Jeg kan finde hovedindholdet i en kort dialog"@da .
+
+f:fr-lande a f:Concept ; f:label "Fransk på fem kontinenter"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-verden ; f:stage f:fransk-stage-2 ; f:gradeBand 9 ;
+  f:requires f:lande-og-byer ;
+  f:goal "Jeg kan finde lande, hvor man taler fransk"@da .
+
+f:fr-koebe-ind a f:Concept ; f:label "Hos bageren"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-samtale ; f:stage f:fransk-stage-3 ; f:gradeBand 9 ;
+  f:requires f:fr-hoeflig, f:fr-tal ;
+  f:goal "Jeg kan købe ind og betale"@da .
+
+f:fr-uregelmaessige a f:Concept ; f:label "Aller, faire, vouloir"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-grammatik ; f:stage f:fransk-stage-3 ; f:gradeBand 9 ;
+  f:requires f:fr-etre-avoir ;
+  f:goal "Jeg kan bruge de vigtigste uregelmæssige udsagnsord"@da .
+
+f:fr-fremtid a f:Concept ; f:label "Je vais"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-grammatik ; f:stage f:fransk-stage-3 ; f:gradeBand 9 ;
+  f:requires f:fr-uregelmaessige ;
+  f:goal "Jeg kan fortælle, hvad jeg skal"@da .
+
+f:fr-foernutid a f:Concept ; f:label "J'ai mangé"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-grammatik ; f:stage f:fransk-stage-3 ; f:gradeBand 9 ;
+  f:requires f:fr-etre-avoir, f:verbets-tider ;
+  f:goal "Jeg kan fortælle, hvad jeg har gjort"@da .
+
+f:fr-kort-tekst a f:Concept ; f:label "Læse en kort tekst"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-tekst ; f:stage f:fransk-stage-3 ; f:gradeBand 9 ;
+  f:requires f:fr-stumme-lyde, f:fr-nutid ;
+  f:goal "Jeg kan forstå en tekst uden at kende alle ord"@da .
+
+f:fr-skrive a f:Concept ; f:label "Skrive en besked"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-tekst ; f:stage f:fransk-stage-3 ; f:gradeBand 9 ;
+  f:requires f:fr-foernutid ;
+  f:goal "Jeg kan skrive en lille tekst om en oplevelse"@da .
+
+f:fr-hverdag a f:Concept ; f:label "Ung i Frankrig og Senegal"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-verden ; f:stage f:fransk-stage-3 ; f:gradeBand 9 ;
+  f:requires f:fr-lande, f:fr-kort-tekst ;
+  f:goal "Jeg kan sammenligne to hverdage med min"@da .
+
+f:fr-genstand a f:Concept ; f:label "Je le vois"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-grammatik ; f:stage f:fransk-stage-4 ; f:gradeBand 9 ;
+  f:requires f:fr-uregelmaessige, f:genstandsled ;
+  f:goal "Jeg kan sætte ham, hende og den foran udsagnsordet"@da .
+
+f:fr-mening a f:Concept ; f:label "Je pense que"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-samtale ; f:stage f:fransk-stage-4 ; f:gradeBand 9 ;
+  f:requires f:fr-foernutid, f:ledsaetning ;
+  f:goal "Jeg kan sige min mening og give en grund"@da .
+
+f:fr-prins a f:Concept ; f:label "Den lille prins"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-tekst ; f:stage f:fransk-stage-4 ;
+  f:requires f:fr-kort-tekst, f:fr-foernutid ;
+  f:goal "Jeg kan læse et kapitel og tale om det"@da .
+
+f:fr-oversaette a f:Concept ; f:label "Digt og sang"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-tekst ; f:stage f:fransk-stage-4 ; f:gradeBand 9 ;
+  f:requires f:fr-kort-tekst, f:sprogbilleder ;
+  f:goal "Jeg kan oversætte et vers og sige, hvad der gik tabt"@da .
+
+f:fr-verdenssprog a f:Concept ; f:label "Hvorfor taler man fransk i Afrika?"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-verden ; f:stage f:fransk-stage-5 ; f:gradeBand 9 ;
+  f:requires f:fr-lande ;
+  f:related f:kolonier ;
+  f:goal "Jeg kan forklare sprogets rejse med historien"@da .
+
+f:fr-revolution a f:Concept ; f:label "Frihed, lighed, broderskab"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-verden ; f:stage f:fransk-stage-5 ; f:gradeBand 9 ;
+  f:requires f:fr-hverdag ;
+  f:related f:bastillen ;
+  f:goal "Jeg kan forklare tre ord, der stadig står på bygninger"@da .
+
+f:fr-latin a f:Concept ; f:label "Latins børn"@da ; f:subject f:Fransk ;
+  f:strand f:fransk-strand-ord ; f:stage f:fransk-stage-5 ;
+  f:requires f:fr-kendte-ord, f:sproghistorie ;
+  f:related f:rom ;
+  f:goal "Jeg kan genkende det samme ord på fransk, spansk og italiensk"@da .

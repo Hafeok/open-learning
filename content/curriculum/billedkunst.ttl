@@ -1,0 +1,181 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kilde til grafen for Billedkunst. Se 08-fag.md.
+# gradeBand 3/6/9 = cirka efter hvilket klassetrin. Mangler den, ligger konceptet uden for skolens mål.
+# requires = kan ikke forstås uden. related = hænger sammen, men er ikke et krav.
+
+f:billedkunst-stage-0 a f:Stage ; f:label "Se og prøve"@da ; f:order 0 .
+f:billedkunst-stage-1 a f:Stage ; f:label "Grundgreb"@da ; f:order 1 .
+f:billedkunst-stage-2 a f:Stage ; f:label "Virkemidler"@da ; f:order 2 .
+f:billedkunst-stage-3 a f:Stage ; f:label "Rum og idé"@da ; f:order 3 .
+f:billedkunst-stage-4 a f:Stage ; f:label "Kunst i verden"@da ; f:order 4 .
+f:billedkunst-strand-tegne a f:Strand ; f:label "Tegne"@da .
+f:billedkunst-strand-farve a f:Strand ; f:label "Farve og maleri"@da .
+f:billedkunst-strand-form a f:Strand ; f:label "Form og rum"@da .
+f:billedkunst-strand-billeder a f:Strand ; f:label "Forstå billeder"@da .
+f:billedkunst-strand-medier a f:Strand ; f:label "Foto, film og digitalt"@da .
+
+f:streger a f:Concept ; f:label "Streger"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-tegne ; f:stage f:billedkunst-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-creation ;
+  f:goal "Jeg kan lave en vred, en rolig og en hurtig streg"@da .
+
+f:farver a f:Concept ; f:label "Farver"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-farve ; f:stage f:billedkunst-stage-0 ; f:gradeBand 3 ;
+  f:related f:farver-i-lys ;
+  f:goal "Jeg kan sortere farver efter kulør, lyshed og mætning"@da .
+
+f:farver-og-stemning a f:Concept ; f:label "Farver og stemning"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-farve ; f:stage f:billedkunst-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-creation ;
+  f:requires f:farver ;
+  f:goal "Jeg kan vælge farver, der passer til en stemning"@da .
+
+f:modellere a f:Concept ; f:label "Modellere"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-form ; f:stage f:billedkunst-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-creation ;
+  f:related f:balance ;
+  f:goal "Jeg kan forme en figur, der kan stå selv"@da .
+
+f:se-billede a f:Concept ; f:label "Hvad ser du?"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-billeder ; f:stage f:billedkunst-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan skille det, jeg ser på et billede, fra det, jeg gætter"@da .
+
+f:collage a f:Concept ; f:label "Klippe og sætte sammen"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-farve ; f:stage f:billedkunst-stage-0 ; f:gradeBand 3 ;
+  f:related f:billedmanipulation ;
+  f:answerKind f:answer-creation ;
+  f:goal "Jeg kan lave noget nyt af gamle billeder"@da .
+
+f:blande-farver a f:Concept ; f:label "Blande farver"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-farve ; f:stage f:billedkunst-stage-1 ; f:gradeBand 3 ;
+  f:requires f:farver ;
+  f:goal "Jeg kan blande alle farver ud fra tre"@da .
+
+f:former-i-ting a f:Concept ; f:label "Former i alting"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-tegne ; f:stage f:billedkunst-stage-1 ; f:gradeBand 3 ;
+  f:requires f:streger, f:plane-figurer ;
+  f:goal "Jeg kan tegne et dyr ved at begynde med simple former"@da .
+
+f:tegne-det-man-ser a f:Concept ; f:label "Tegne det, man ser"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-tegne ; f:stage f:billedkunst-stage-1 ; f:gradeBand 3 ;
+  f:requires f:streger ;
+  f:goal "Jeg kan tegne en ting på hovedet og se, at det bliver bedre"@da .
+
+f:tryk-grafik a f:Concept ; f:label "Tryk"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-farve ; f:stage f:billedkunst-stage-1 ; f:gradeBand 3 ;
+  f:requires f:spejling ;
+  f:goal "Jeg kan trykke et billede og huske, at det bliver spejlvendt"@da .
+
+f:skulptur a f:Concept ; f:label "Skulptur"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-form ; f:stage f:billedkunst-stage-1 ; f:gradeBand 3 ;
+  f:requires f:modellere, f:balance ;
+  f:goal "Jeg kan bygge noget, der ser godt ud fra alle sider"@da .
+
+f:fotografere a f:Concept ; f:label "Tage et billede"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-medier ; f:stage f:billedkunst-stage-1 ; f:gradeBand 3 ;
+  f:requires f:se-billede ;
+  f:goal "Jeg kan vælge, hvad der skal med, og hvad der ikke skal"@da .
+
+f:lys-og-form a f:Concept ; f:label "Lys og skygge på papir"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-tegne ; f:stage f:billedkunst-stage-2 ; f:gradeBand 6 ;
+  f:requires f:former-i-ting, f:lys-og-skygge ;
+  f:goal "Jeg kan få en cirkel til at ligne en kugle"@da .
+
+f:komposition-billede a f:Concept ; f:label "Hvor skal øjet hen?"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-billeder ; f:stage f:billedkunst-stage-2 ; f:gradeBand 6 ;
+  f:requires f:fotografere ;
+  f:goal "Jeg kan placere tingene, så man ser det vigtige først"@da .
+
+f:farvekontrast a f:Concept ; f:label "Farver, der arbejder"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-farve ; f:stage f:billedkunst-stage-2 ; f:gradeBand 6 ;
+  f:requires f:blande-farver ;
+  f:goal "Jeg kan få en farve til at se forskellig ud ved at skifte naboen"@da .
+
+f:forgrund-baggrund a f:Concept ; f:label "Foran og bagved"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-tegne ; f:stage f:billedkunst-stage-2 ; f:gradeBand 6 ;
+  f:requires f:former-i-ting ;
+  f:goal "Jeg kan vise afstand ved at dække, gøre mindre og gøre lysere"@da .
+
+f:ansigt a f:Concept ; f:label "Ansigter"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-tegne ; f:stage f:billedkunst-stage-2 ; f:gradeBand 9 ;
+  f:requires f:tegne-det-man-ser, f:forhold ;
+  f:goal "Jeg kan finde ansigtets forhold og tegne et portræt"@da .
+
+f:billedfortaelling a f:Concept ; f:label "Tegneserier"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-medier ; f:stage f:billedkunst-stage-2 ; f:gradeBand 6 ;
+  f:requires f:streger, f:fortaelling-opbygning ;
+  f:goal "Jeg kan fortælle en historie i fire billeder"@da .
+
+f:arkitektur a f:Concept ; f:label "Huse og rum"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-form ; f:stage f:billedkunst-stage-2 ; f:gradeBand 6 ;
+  f:requires f:skulptur, f:set-oppefra ;
+  f:goal "Jeg kan bygge en model af et rum, der føles stort eller trygt"@da .
+
+f:stopmotion a f:Concept ; f:label "Stopmotion"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-medier ; f:stage f:billedkunst-stage-2 ; f:gradeBand 6 ;
+  f:requires f:fotografere, f:modellere ;
+  f:goal "Jeg kan få en figur til at gå med tolv billeder i sekundet"@da .
+
+f:perspektiv a f:Concept ; f:label "Perspektiv"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-tegne ; f:stage f:billedkunst-stage-3 ; f:gradeBand 6 ;
+  f:requires f:forgrund-baggrund, f:linjer ;
+  f:goal "Jeg kan tegne en vej, der forsvinder i horisonten"@da .
+
+f:symbol-billede a f:Concept ; f:label "Tegn og symboler i billeder"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-billeder ; f:stage f:billedkunst-stage-3 ; f:gradeBand 6 ;
+  f:requires f:se-billede ;
+  f:related f:symboler ;
+  f:goal "Jeg kan finde det, der betyder mere end det ligner"@da .
+
+f:ide-kunst a f:Concept ; f:label "Når idéen er kunsten"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-billeder ; f:stage f:billedkunst-stage-3 ; f:gradeBand 6 ;
+  f:requires f:kunst-hvad-er ;
+  f:goal "Jeg kan lave et værk ud fra en regel"@da .
+
+f:filmiske-valg a f:Concept ; f:label "Kamera og klip"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-medier ; f:stage f:billedkunst-stage-3 ; f:gradeBand 9 ;
+  f:requires f:komposition-billede, f:stopmotion ;
+  f:goal "Jeg kan vælge vinkel og klip, der ændrer en scene"@da .
+
+f:grafisk-design a f:Concept ; f:label "Plakat og logo"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-medier ; f:stage f:billedkunst-stage-3 ; f:gradeBand 6 ;
+  f:requires f:komposition-billede, f:farvekontrast ;
+  f:goal "Jeg kan lave en plakat, der kan læses på tre sekunder"@da .
+
+f:islamisk-moenster a f:Concept ; f:label "Mønstre uden ende"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-form ; f:stage f:billedkunst-stage-3 ;
+  f:requires f:fliser ;
+  f:related f:konstruktion, f:islams-guldalder ;
+  f:goal "Jeg kan tegne et stjernemønster med passer og lineal"@da .
+
+f:udstilling a f:Concept ; f:label "Lave en udstilling"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-billeder ; f:stage f:billedkunst-stage-3 ; f:gradeBand 6 ;
+  f:requires f:komposition-billede ;
+  f:goal "Jeg kan hænge værker op, så rækkefølgen fortæller noget"@da .
+
+f:kunsthistorie a f:Concept ; f:label "Kunst gennem tiden"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-billeder ; f:stage f:billedkunst-stage-4 ; f:gradeBand 9 ;
+  f:requires f:symbol-billede, f:aarhundreder ;
+  f:goal "Jeg kan kende seks perioder på deres billeder"@da .
+
+f:abstrakt a f:Concept ; f:label "Billeder uden ting"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-farve ; f:stage f:billedkunst-stage-4 ;
+  f:requires f:farvekontrast, f:ide-kunst ;
+  f:goal "Jeg kan lave et billede, der kun virker med form og farve"@da .
+
+f:anamorfose a f:Concept ; f:label "Umulige billeder"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-tegne ; f:stage f:billedkunst-stage-4 ;
+  f:requires f:perspektiv, f:synsbedrag ;
+  f:goal "Jeg kan tegne et hul i gulvet, som kun findes ét sted fra"@da .
+
+f:billedmanipulation a f:Concept ; f:label "Billeder, der lyver"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-medier ; f:stage f:billedkunst-stage-4 ; f:gradeBand 9 ;
+  f:requires f:filmiske-valg, f:kildekritik ;
+  f:goal "Jeg kan finde ud af, om et billede er ændret eller lavet af en AI"@da .
+
+f:billeders-magt a f:Concept ; f:label "Billeder og magt"@da ; f:subject f:Billedkunst ;
+  f:strand f:billedkunst-strand-billeder ; f:stage f:billedkunst-stage-4 ; f:gradeBand 9 ;
+  f:requires f:kunsthistorie ;
+  f:related f:medier-og-magt ;
+  f:goal "Jeg kan forklare, hvad et portræt af en konge skal få folk til at tro"@da .

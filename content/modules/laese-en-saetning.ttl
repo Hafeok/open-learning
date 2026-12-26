@@ -1,0 +1,220 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: tegningerne er lavet ud fra sætningerne og set igennem én for én af Claude. I hver
+# opgave passer hver tegning kun til én af de fem sætninger, og den femte passer ikke til nogen af dem.
+# Ordene står i den danske Hunspell-ordbog (Ubuntu-pakken hunspell-da).
+# Sætningerne i brikkerne må ikke læses højt, for så er opgaven løst.
+#
+# Hver sætning er holdt op mod de fire tegninger i opgaven og passer til netop én. Sætningen, der er for meget, passer til ingen.
+
+f:modul-laese-en-saetning a f:Module ;
+  f:teaches f:laese-en-saetning ;
+  f:question "Hvorfor er det ikke nok at kende ordene?"@da ;
+  f:steps (
+    [ f:figure "three-words-no-picture" ;
+      f:text "Her er tre ord: gris, på og bil. Du kan læse dem alle, men du ved ikke, hvad der sker."@da ]
+    [ f:figure "same-words-two-pictures" ;
+      f:text "En {a:gris} er på en {b:bil}. En {b:bil} er på en {a:gris}. Det er de samme ord, men to helt forskellige historier."@da ]
+    [ f:figure "sentence-parts" ;
+      f:text "Mange danske sætninger er bygget ens. Først kommer {a:den, der gør noget}. Så kommer det, der bliver gjort. Til sidst kommer {b:den, det går ud over}. Byt katten og musen om, så er det musen, der jager."@da ;
+      f:sources (
+        [ f:claim "Ordene i en dansk sætning har en ret fast rækkefølge."@da ; f:title "Sætningsskema" ; f:url <https://lex.dk/sætningsskema> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sentence-question" ;
+      f:text "Flyt et enkelt ord, så bliver det til et {b:spørgsmål}. Musen er på koen. Er musen på koen? Tegnet til sidst hjælper dig. Så ved du, hvordan stemmen skal lyde."@da ]
+    [ f:figure "picture-in-the-head" ;
+      f:text "Læs hele sætningen, og lav et billede af den inde i hovedet: En mus er på en ko. Kan du se det?"@da ]
+    [ f:figure "one-small-word-changes" ;
+      f:text "Passer dit billede ikke, så læs igen. Tit er det et lille ord, du er kommet til at springe over."@da ]
+    [ f:figure "sentence-comma" ;
+      f:text "Selv en lille streg kan ændre alt. {b:Vi spiser, farmor!} Her kalder man på farmor. {a:Vi spiser farmor!} Den tager vi ikke. Når man taler, holder man en lille pause. Når man skriver, sætter man et komma."@da ]
+    [ f:figure "sentence-two-ways" ;
+      f:text "Nogle sætninger kan forstås på to måder. Manden så katten med kikkerten. Hvem har kikkerten? Begge tegninger passer. Sætningen er ikke forkert, men den, der skrev den, burde have hjulpet dig."@da ]
+    [ f:figure "picture-in-the-head" ;
+      f:text "Du ved også mere, end der står. Musen tabte osten, og den blev ked af det. Hvem blev ked af det? Det var musen, for en ost kan ikke blive ked af det. Det stod der ikke. Det regnede du selv ud."@da ]
+  ) ;
+  f:tasks (
+    f:laese-en-saetning-stol
+    f:laese-en-saetning-hat
+    f:laese-en-saetning-hvem-er-paa-hvem
+    f:laese-en-saetning-hvor-mange
+    f:laese-en-saetning-drom
+    f:laese-en-saetning-stor-og-lille
+    f:laese-en-saetning-hus
+    f:laese-en-saetning-mellem
+    f:laese-en-saetning-giver
+    f:laese-en-saetning-hvem-har-hat
+    f:laese-en-saetning-dag-og-nat
+    f:laese-en-saetning-med-og-uden
+    f:laese-en-saetning-baade-og-hverken
+    f:laese-en-saetning-faar
+  ) .
+
+f:laese-en-saetning-stol a f:MatchWordsTask ; f:exercises f:laese-en-saetning ;
+  f:prompt "Læs sætningerne, og læg dem ved tegningerne. Én er for meget."@da ;
+  f:pictures (
+    [ f:word "En kat er på en stol." ; f:figure "say-cat-on-chair" ]
+    [ f:word "En mus er under en stol." ; f:figure "say-mouse-under-chair" ]
+    [ f:word "En mus er på en stol." ; f:figure "say-mouse-on-chair" ]
+    [ f:word "En kat er under en stol." ; f:figure "say-cat-under-chair" ]
+  ) ;
+  f:distractors ( "En mus er i en sko." ) ;
+  f:hint "Find først ud af, hvem det er. Se så på, hvor dyret er."@da ;
+  f:because "To ord afgør det hele: hvem det er, og om det er på eller under."@da .
+
+f:laese-en-saetning-hat a f:MatchWordsTask ; f:exercises f:laese-en-saetning ;
+  f:prompt "Læs sætningerne, og læg dem ved tegningerne. Én er for meget."@da ;
+  f:pictures (
+    [ f:word "En mus har en hat." ; f:figure "say-mouse-hat" ]
+    [ f:word "En gris har en hat." ; f:figure "say-pig-hat" ]
+    [ f:word "En ko har en hat." ; f:figure "say-cow-hat" ]
+    [ f:word "En kat har en hat." ; f:figure "say-cat-hat" ]
+  ) ;
+  f:distractors ( "En bi har en hat." ) ;
+  f:hint "Sætningerne er næsten ens. Find det ene ord, der er forskelligt."@da ;
+  f:because "Kun ét ord er forskelligt, og det fortæller, hvem der har hatten."@da .
+
+f:laese-en-saetning-hvem-er-paa-hvem a f:MatchWordsTask ; f:exercises f:laese-en-saetning ;
+  f:prompt "Læs sætningerne, og læg dem ved tegningerne. Én er for meget."@da ;
+  f:pictures (
+    [ f:word "En mus er på en ko." ; f:figure "say-mouse-on-cow" ]
+    [ f:word "En gris er på en bil." ; f:figure "say-pig-on-car" ]
+    [ f:word "En ko er på en mus." ; f:figure "say-cow-on-mouse" ]
+    [ f:word "En bil er på en gris." ; f:figure "say-car-on-pig" ]
+  ) ;
+  f:distractors ( "En ko er på en bil." ) ;
+  f:hint "Hvem er øverst? Det dyr eller den ting kommer først i sætningen."@da ;
+  f:because "Ordene er de samme, men rækkefølgen er byttet om. Så er det en helt anden historie."@da .
+
+f:laese-en-saetning-hvor-mange a f:MatchWordsTask ; f:exercises f:laese-en-saetning ;
+  f:prompt "Læs sætningerne, og læg dem ved tegningerne. Én er for meget."@da ;
+  f:pictures (
+    [ f:word "To mus og en sko." ; f:figure "say-2-mouse-1-shoe" ]
+    [ f:word "En mus og en sko." ; f:figure "say-1-mouse-1-shoe" ]
+    [ f:word "To mus og to sko." ; f:figure "say-2-mouse-2-shoe" ]
+    [ f:word "En mus og to sko." ; f:figure "say-1-mouse-2-shoe" ]
+  ) ;
+  f:distractors ( "En mus og tre sko." ) ;
+  f:hint "Tæl musene først. Tæl så skoene."@da ;
+  f:because "Mus og sko hedder det samme, om der er en eller to. Du må læse det lille ord foran."@da .
+
+f:laese-en-saetning-drom a f:MatchWordsTask ; f:exercises f:laese-en-saetning ;
+  f:prompt "Læs sætningerne, og læg dem ved tegningerne. Én er for meget."@da ;
+  f:pictures (
+    [ f:word "En mus drømmer om en kat." ; f:figure "say-mouse-dreams-cat" ]
+    [ f:word "En kat drømmer om en fisk." ; f:figure "say-cat-dreams-fish" ]
+    [ f:word "En mus drømmer om en ost." ; f:figure "say-mouse-dreams-cheese" ]
+    [ f:word "En kat drømmer om en mus." ; f:figure "say-cat-dreams-mouse" ]
+  ) ;
+  f:distractors ( "En fisk drømmer om en kat." ) ;
+  f:hint "Hvem ligger og drømmer, og hvad er inde i drømmen?"@da ;
+  f:because "Den, der drømmer, kommer først. Det, drømmen handler om, kommer sidst."@da .
+
+f:laese-en-saetning-stor-og-lille a f:MatchWordsTask ; f:exercises f:laese-en-saetning ;
+  f:prompt "Læs sætningerne, og læg dem ved tegningerne. Én er for meget."@da ;
+  f:pictures (
+    [ f:word "En stor mus og en lille kat." ; f:figure "say-big-mouse-small-cat" ]
+    [ f:word "En lille gris og en stor bil." ; f:figure "say-small-pig-big-car" ]
+    [ f:word "En stor gris og en lille bil." ; f:figure "say-big-pig-small-car" ]
+    [ f:word "En lille mus og en stor kat." ; f:figure "say-small-mouse-big-cat" ]
+  ) ;
+  f:distractors ( "En stor mus og en stor kat." ) ;
+  f:hint "Hvem er størst på tegningen? Læs, hvad der står lige foran navnet."@da ;
+  f:because "Stor og lille hører til det ord, der kommer lige efter."@da .
+
+f:laese-en-saetning-hus a f:MatchWordsTask ; f:exercises f:laese-en-saetning ;
+  f:prompt "Læs sætningerne, og læg dem ved tegningerne. Én er for meget."@da ;
+  f:pictures (
+    [ f:word "Koen er ved huset." ; f:figure "say-cow-by-house" ]
+    [ f:word "Koen er på huset." ; f:figure "say-cow-on-house" ]
+    [ f:word "Huset er på koen." ; f:figure "say-house-on-cow" ]
+    [ f:word "Koen er i huset." ; f:figure "say-cow-in-house" ]
+  ) ;
+  f:distractors ( "Grisen er i huset." ) ;
+  f:hint "Se på det lille ord midt i sætningen. Og hvem kommer først?"@da ;
+  f:because "I, på og ved er små ord, men de flytter en hel ko."@da .
+
+f:laese-en-saetning-mellem a f:MatchWordsTask ; f:exercises f:laese-en-saetning ;
+  f:prompt "Læs sætningerne, og læg dem ved tegningerne. Én er for meget."@da ;
+  f:pictures (
+    [ f:word "Musen er mellem katten og grisen." ; f:figure "say-cat-mouse-pig" ]
+    [ f:word "Koen er mellem musen og katten." ; f:figure "say-mouse-cow-cat" ]
+    [ f:word "Grisen er mellem musen og katten." ; f:figure "say-mouse-pig-cat" ]
+    [ f:word "Katten er mellem musen og grisen." ; f:figure "say-mouse-cat-pig" ]
+  ) ;
+  f:distractors ( "Koen er mellem grisen og katten." ) ;
+  f:hint "Find dyret i midten. Hvor i sætningen står det?"@da ;
+  f:because "Den, der er i midten, står først i sætningen."@da .
+
+f:laese-en-saetning-giver a f:MatchWordsTask ; f:exercises f:laese-en-saetning ;
+  f:prompt "Læs sætningerne, og læg dem ved tegningerne. Én er for meget."@da ;
+  f:pictures (
+    [ f:word "Musen giver katten en is." ; f:figure "say-mouse-gives-ice" ]
+    [ f:word "Katten giver musen en ost." ; f:figure "say-cat-gives-cheese" ]
+    [ f:word "Musen giver katten en ost." ; f:figure "say-mouse-gives-cheese" ]
+    [ f:word "Katten giver musen en is." ; f:figure "say-cat-gives-ice" ]
+  ) ;
+  f:distractors ( "Grisen giver musen en is." ) ;
+  f:hint "Pilen går fra den, der giver. Hvad er det, der bliver givet?"@da ;
+  f:because "Sætningen fortæller tre ting: hvem der giver, hvem der får, og hvad det er."@da .
+
+f:laese-en-saetning-hvem-har-hat a f:MatchWordsTask ; f:exercises f:laese-en-saetning ;
+  f:prompt "Læs sætningerne, og læg dem ved tegningerne. Én er for meget."@da ;
+  f:pictures (
+    [ f:word "Kun grisen har hat på." ; f:figure "say-hat-on-pig" ]
+    [ f:word "Grisen og koen har hat på." ; f:figure "say-hat-on-both" ]
+    [ f:word "Kun koen har hat på." ; f:figure "say-hat-on-cow" ]
+    [ f:word "Grisen og koen har ikke hat på." ; f:figure "say-hat-on-neither" ]
+  ) ;
+  f:distractors ( "Grisen har to hatte på." ) ;
+  f:hint "Tæl først hattene på tegningen. Se så på de små ord i sætningen."@da ;
+  f:because "Kun og ikke er korte ord, men de bestemmer, hvem der har hat på."@da .
+
+f:laese-en-saetning-dag-og-nat a f:MatchWordsTask ; f:exercises f:laese-en-saetning ;
+  f:prompt "Læs sætningerne, og læg dem ved tegningerne. Én er for meget."@da ;
+  f:pictures (
+    [ f:word "Solen skinner, og grisen sover." ; f:figure "say-sun-pig-sleeps" ]
+    [ f:word "Månen skinner, og grisen er vågen." ; f:figure "say-moon-pig-awake" ]
+    [ f:word "Solen skinner, og grisen er vågen." ; f:figure "say-sun-pig-awake" ]
+    [ f:word "Månen skinner, og grisen sover." ; f:figure "say-moon-pig-sleeps" ]
+  ) ;
+  f:distractors ( "Månen skinner, og koen sover." ) ;
+  f:hint "Der sker to ting på hver tegning. Begge skal passe."@da ;
+  f:because "Her er to små sætninger sat sammen med og. Tegningen skal passe til dem begge."@da .
+
+f:laese-en-saetning-med-og-uden a f:MatchWordsTask ; f:exercises f:laese-en-saetning ;
+  f:prompt "Læs sætningerne, og læg dem ved tegningerne. Én er for meget."@da ;
+  f:pictures (
+    [ f:word "Musen uden hat er på stolen." ; f:figure "say-mouse-on-chair" ]
+    [ f:word "Musen med hat er under stolen." ; f:figure "say-mouse-hat-under-chair" ]
+    [ f:word "Musen med hat er på stolen." ; f:figure "say-mouse-hat-on-chair" ]
+    [ f:word "Musen uden hat er under stolen." ; f:figure "say-mouse-under-chair" ]
+  ) ;
+  f:distractors ( "Katten med hat er på stolen." ) ;
+  f:hint "Du skal svare på to spørgsmål: Har musen hat på? Hvor er den?"@da ;
+  f:because "Med og uden fortæller, hvilken mus det er. På og under fortæller, hvor den er."@da .
+
+f:laese-en-saetning-baade-og-hverken a f:MatchWordsTask ; f:exercises f:laese-en-saetning ;
+  f:prompt "Læs sætningerne, og læg dem ved tegningerne. Én er for meget."@da ;
+  f:pictures (
+    [ f:word "Det er ikke koen, men grisen, der har hat på." ; f:figure "say-hat-on-pig" ]
+    [ f:word "Både grisen og koen har hat på." ; f:figure "say-hat-on-both" ]
+    [ f:word "Det er ikke grisen, men koen, der har hat på." ; f:figure "say-hat-on-cow" ]
+    [ f:word "Hverken grisen eller koen har hat på." ; f:figure "say-hat-on-neither" ]
+  ) ;
+  f:distractors ( "Både grisen og musen har hat på." ) ;
+  f:hint "Kig efter både, hverken og ikke. Hvem er det, der ikke har hat på?"@da ;
+  f:because "Både betyder dem begge, og hverken betyder ingen af dem. Ikke gælder kun den, der bliver nævnt lige efter."@da .
+
+f:laese-en-saetning-faar a f:MatchWordsTask ; f:exercises f:laese-en-saetning ;
+  f:prompt "Læs sætningerne, og læg dem ved tegningerne. Én er for meget."@da ;
+  f:pictures (
+    [ f:word "Katten får en is af musen." ; f:figure "say-mouse-gives-ice" ]
+    [ f:word "Musen får en ost af katten." ; f:figure "say-cat-gives-cheese" ]
+    [ f:word "Katten får en ost af musen." ; f:figure "say-mouse-gives-cheese" ]
+    [ f:word "Musen får en is af katten." ; f:figure "say-cat-gives-ice" ]
+  ) ;
+  f:distractors ( "Musen får en ost af grisen." ) ;
+  f:hint "Hvem står med tingen til sidst? Den, der får, er ikke den, der giver."@da ;
+  f:because "Nu står den, der får, først i sætningen. Ordet af viser, hvem der giver."@da .

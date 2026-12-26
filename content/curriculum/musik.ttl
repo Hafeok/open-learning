@@ -1,0 +1,197 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kilde til grafen for Musik. Se 08-fag.md.
+# gradeBand 3/6/9 = cirka efter hvilket klassetrin. Mangler den, ligger konceptet uden for skolens mål.
+# requires = kan ikke forstås uden. related = hænger sammen, men er ikke et krav.
+
+f:musik-stage-0 a f:Stage ; f:label "Mærke musikken"@da ; f:order 0 .
+f:musik-stage-1 a f:Stage ; f:label "Lege med lyd"@da ; f:order 1 .
+f:musik-stage-2 a f:Stage ; f:label "Spille sammen"@da ; f:order 2 .
+f:musik-stage-3 a f:Stage ; f:label "Sådan virker det"@da ; f:order 3 .
+f:musik-stage-4 a f:Stage ; f:label "Komponere"@da ; f:order 4 .
+f:musik-stage-5 a f:Stage ; f:label "Lyd som materiale"@da ; f:order 5 .
+f:musik-strand-rytme a f:Strand ; f:label "Puls og rytme"@da .
+f:musik-strand-toner a f:Strand ; f:label "Toner og klang"@da .
+f:musik-strand-spille a f:Strand ; f:label "Synge og spille"@da .
+f:musik-strand-skabe a f:Strand ; f:label "Lave musik"@da .
+f:musik-strand-lytte a f:Strand ; f:label "Lytte og forstå"@da .
+
+f:puls a f:Concept ; f:label "Puls"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-rytme ; f:stage f:musik-stage-0 ; f:gradeBand 3 ;
+  f:requires f:taelle ;
+  f:goal "Jeg kan forudsige, hvornår det næste slag i pulsen kommer"@da .
+
+f:hoej-dyb a f:Concept ; f:label "Høj og dyb"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-toner ; f:stage f:musik-stage-0 ; f:gradeBand 3 ;
+  f:requires f:lyd ;
+  f:related f:toner-svingninger ;
+  f:goal "Jeg kan forudsige, om en lyd bliver høj eller dyb"@da .
+
+f:kraftig-svag a f:Concept ; f:label "Kraftig og svag"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-toner ; f:stage f:musik-stage-0 ; f:gradeBand 3 ;
+  f:requires f:lyd ;
+  f:goal "Jeg kan forudsige, om en lyd bliver kraftigere eller svagere"@da .
+
+f:synge-sammen a f:Concept ; f:label "Synge sammen"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-spille ; f:stage f:musik-stage-0 ; f:gradeBand 3 ;
+  f:requires f:lytte ;
+  f:related f:puls, f:hoej-dyb ;
+  f:answerKind f:answer-creation ;
+  f:goal "Jeg kan synge en sang sammen med andre"@da .
+
+f:instrumenter a f:Concept ; f:label "Hvem spiller?"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-lytte ; f:stage f:musik-stage-0 ; f:gradeBand 3 ;
+  f:requires f:hoej-dyb ;
+  f:goal "Jeg kan regne ud, hvilken slags instrument der spiller, ud fra hvordan lyden er"@da .
+
+f:rytme a f:Concept ; f:label "Rytme"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-rytme ; f:stage f:musik-stage-1 ; f:gradeBand 3 ;
+  f:requires f:puls ;
+  f:goal "Jeg kan klappe en rytme, mens foden holder pulsen"@da .
+
+f:takt a f:Concept ; f:label "Takt"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-rytme ; f:stage f:musik-stage-1 ; f:gradeBand 3 ;
+  f:requires f:puls ;
+  f:goal "Jeg kan høre, om musikken går i tre eller fire"@da .
+
+f:melodi a f:Concept ; f:label "Melodi"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-toner ; f:stage f:musik-stage-1 ; f:gradeBand 3 ;
+  f:requires f:hoej-dyb, f:synge-sammen ;
+  f:goal "Jeg kan synge en melodi og tegne dens form"@da .
+
+f:musik-og-krop a f:Concept ; f:label "Bevægelse til musik"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-rytme ; f:stage f:musik-stage-1 ; f:gradeBand 3 ;
+  f:requires f:puls ;
+  f:goal "Jeg kan lave bevægelser, der passer til musikken"@da .
+
+f:bygge-instrument a f:Concept ; f:label "Byg et instrument"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-skabe ; f:stage f:musik-stage-1 ; f:gradeBand 6 ;
+  f:requires f:toner-svingninger ;
+  f:goal "Jeg kan bygge et instrument, der kan spille tre toner"@da .
+
+f:form a f:Concept ; f:label "Vers og omkvæd"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-lytte ; f:stage f:musik-stage-1 ; f:gradeBand 3 ;
+  f:requires f:moenstre, f:synge-sammen ;
+  f:goal "Jeg kan høre, hvornår noget kommer igen"@da .
+
+f:noder-rytme a f:Concept ; f:label "Rytme på papir"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-rytme ; f:stage f:musik-stage-2 ; f:gradeBand 6 ;
+  f:requires f:rytme, f:takt, f:broeker ;
+  f:goal "Jeg kan læse fjerdedele, ottendedele og pauser"@da .
+
+f:noder-toner a f:Concept ; f:label "Noder"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-toner ; f:stage f:musik-stage-2 ; f:gradeBand 6 ;
+  f:requires f:melodi, f:placering ;
+  f:goal "Jeg kan finde en tone på nodelinjerne"@da .
+
+f:skala a f:Concept ; f:label "Skalaer"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-toner ; f:stage f:musik-stage-2 ; f:gradeBand 6 ;
+  f:requires f:melodi ;
+  f:goal "Jeg kan spille en skala og høre, når en tone er forkert"@da .
+
+f:stemmebrug a f:Concept ; f:label "Stemmen som instrument"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-spille ; f:stage f:musik-stage-2 ; f:gradeBand 6 ;
+  f:requires f:synge-sammen, f:aandedraet ;
+  f:goal "Jeg kan bruge maven, når jeg synger"@da .
+
+f:sammenspil a f:Concept ; f:label "Spille sammen"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-spille ; f:stage f:musik-stage-2 ; f:gradeBand 6 ;
+  f:requires f:rytme, f:melodi ;
+  f:goal "Jeg kan holde min stemme, mens andre spiller noget andet"@da .
+
+f:improvisere a f:Concept ; f:label "Finde på undervejs"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-skabe ; f:stage f:musik-stage-2 ; f:gradeBand 6 ;
+  f:requires f:rytme, f:skala ;
+  f:goal "Jeg kan lave et svar på en musikalsk sætning"@da .
+
+f:synkope a f:Concept ; f:label "Rytmer, der skubber"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-rytme ; f:stage f:musik-stage-2 ;
+  f:requires f:rytme, f:takt ;
+  f:goal "Jeg kan spille ved siden af pulsen uden at tabe den"@da .
+
+f:akkord a f:Concept ; f:label "Akkorder"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-toner ; f:stage f:musik-stage-3 ; f:gradeBand 6 ;
+  f:requires f:skala ;
+  f:goal "Jeg kan bygge en akkord og høre dur og mol"@da .
+
+f:to-stemmer a f:Concept ; f:label "Synge i to stemmer"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-spille ; f:stage f:musik-stage-3 ; f:gradeBand 6 ;
+  f:requires f:stemmebrug, f:skala ;
+  f:goal "Jeg kan holde min stemme mod en anden"@da .
+
+f:genrer-musik a f:Concept ; f:label "Fra folkemusik til hiphop"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-lytte ; f:stage f:musik-stage-3 ; f:gradeBand 6 ;
+  f:requires f:instrumenter, f:form ;
+  f:goal "Jeg kan kende fire genrer på rytme og klang"@da .
+
+f:musik-og-foelelser a f:Concept ; f:label "Hvorfor bliver man rørt?"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-lytte ; f:stage f:musik-stage-3 ; f:gradeBand 6 ;
+  f:requires f:kraftig-svag, f:grundfoelelser ;
+  f:goal "Jeg kan forklare, hvad i musikken der gør mig glad eller trist"@da .
+
+f:filmmusik a f:Concept ; f:label "Musik til film"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-lytte ; f:stage f:musik-stage-3 ; f:gradeBand 6 ;
+  f:requires f:musik-og-foelelser ;
+  f:goal "Jeg kan ændre en scene ved at skifte musikken"@da .
+
+f:optage a f:Concept ; f:label "Optage og klippe"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-skabe ; f:stage f:musik-stage-3 ; f:gradeBand 6 ;
+  f:requires f:sammenspil ;
+  f:goal "Jeg kan optage lag på lag på en computer"@da .
+
+f:oktav-og-forhold a f:Concept ; f:label "Pythagoras' streng"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-toner ; f:stage f:musik-stage-3 ;
+  f:requires f:toner-svingninger, f:broeker ;
+  f:related f:skala ;
+  f:goal "Jeg kan forklare oktav og kvint med halve og to tredjedele"@da .
+
+f:polyrytme a f:Concept ; f:label "To mod tre"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-rytme ; f:stage f:musik-stage-3 ;
+  f:requires f:synkope, f:broeker ;
+  f:goal "Jeg kan klappe to og tre på samme tid"@da .
+
+f:komponere a f:Concept ; f:label "Skrive sit eget stykke"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-skabe ; f:stage f:musik-stage-4 ; f:gradeBand 6 ;
+  f:requires f:akkord, f:noder-toner, f:noder-rytme ;
+  f:goal "Jeg kan skrive et stykke, som andre kan spille"@da .
+
+f:sangskrivning a f:Concept ; f:label "Skrive en sang"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-skabe ; f:stage f:musik-stage-4 ; f:gradeBand 6 ;
+  f:requires f:form, f:akkord ;
+  f:goal "Jeg kan få tekst og melodi til at passe sammen"@da .
+
+f:kvintcirkel a f:Concept ; f:label "Kvintcirklen"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-toner ; f:stage f:musik-stage-4 ;
+  f:requires f:akkord, f:modulo ;
+  f:goal "Jeg kan finde de akkorder, der passer sammen"@da .
+
+f:fuga a f:Concept ; f:label "Kanon og fuga"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-lytte ; f:stage f:musik-stage-4 ;
+  f:requires f:to-stemmer ;
+  f:related f:flytninger ;
+  f:goal "Jeg kan vise, hvordan et tema spejles og flyttes"@da .
+
+f:musikhistorie a f:Concept ; f:label "Musik gennem tiden"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-lytte ; f:stage f:musik-stage-4 ; f:gradeBand 6 ;
+  f:requires f:genrer-musik, f:aarhundreder ;
+  f:goal "Jeg kan placere Bach, Mozart, jazz og rock på en tidslinje"@da .
+
+f:lydsyntese a f:Concept ; f:label "Lyd fra bunden"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-skabe ; f:stage f:musik-stage-5 ;
+  f:requires f:optage, f:boelger ;
+  f:goal "Jeg kan bygge en lyd af svingninger"@da .
+
+f:musik-i-kode a f:Concept ; f:label "Programmere musik"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-skabe ; f:stage f:musik-stage-5 ;
+  f:requires f:loekke, f:rytme ;
+  f:goal "Jeg kan få en computer til at spille mit mønster"@da .
+
+f:renstemning a f:Concept ; f:label "Hvorfor er klaveret lidt falsk?"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-toner ; f:stage f:musik-stage-5 ;
+  f:requires f:oktav-og-forhold, f:kvintcirkel ;
+  f:goal "Jeg kan forklare, hvorfor tolv kvinter ikke går op"@da .
+
+f:verdensmusik a f:Concept ; f:label "Andre skalaer"@da ; f:subject f:Musik ;
+  f:strand f:musik-strand-toner ; f:stage f:musik-stage-5 ;
+  f:requires f:skala, f:kultur ;
+  f:goal "Jeg kan høre og spille en skala fra et andet sted i verden"@da .

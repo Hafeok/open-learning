@@ -1,0 +1,149 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kobling: potenser af ti sammen med gange og dele.
+# Kontrol af facit: alle stykker er regnet efter med hele tal i et særskilt script.
+# Lysets fart er 299.792 km i sekundet. Solens lys er 490 til 507 sekunder om turen til Jorden og cirka 43,2 minutter (2592 sekunder) om turen til Jupiter:
+
+f:modul-store-tal-i-hovedet a f:Module ;
+  f:teaches f:store-tal-i-hovedet ;
+  f:question "Hvordan kan man gange 3 millioner med 20 tusind uden at tælle nuller hele vejen?"@da ;
+  f:steps (
+    [ f:figure "bighead-long" ;
+      f:text "Her er 3 millioner gange 20 tusind. Du kan allerede regne det ud. Men der er {b:10 nuller} at holde styr på. Mister du ét, bliver svaret 10 gange for lille."@da ]
+    [ f:figure "bighead-apart" ;
+      f:text "Potenser af ti holder styr på nullerne for dig. 3 millioner er {a:3} gange {b:10 i sjette}. 20 tusind er {a:2} gange {b:10 i fjerde}. Det lille tal i hjørnet hedder en eksponent."@da ]
+    [ f:figure "bighead-turn" ;
+      f:text "{a:3 rækker med 2} er lige så mange som {b:2 rækker med 3}. Når du kun ganger, er rækkefølgen lige meget. Det gælder også, når mange tal skal ganges."@da ]
+    [ f:figure "bighead-sorted" ;
+      f:text "Derfor må du bytte rundt. Saml {a:tallene foran} for sig og {b:10-tallerne} for sig."@da ]
+    [ f:figure "bighead-tens" ;
+      f:text "10 i sjette er seks 10-taller, der er ganget sammen. 10 i fjerde er fire. Tilsammen er det {b:ti 10-taller}. Derfor lægger du eksponenterne sammen."@da ]
+    [ f:figure "bighead-answer" ;
+      f:text "{a:3 gange 2} er 6. {b:6 plus 4} er 10. Svaret er 6 gange 10 i tiende. Det er 6 med 10 nuller, og du behøvede ikke skrive dem ud."@da ]
+    [ f:figure "bighead-carry" ;
+      f:text "Tallene foran kan give mere end 9. 5 gange 4 er {a:20}. Men 20 er 2 gange 10. Det ekstra 10-tal flytter over til de andre. Så bliver {b:10 i femte} til 10 i sjette."@da ]
+    [ f:figure "bighead-divide" ;
+      f:text "Dele er det modsatte af gange. Del først tallene foran. {a:8 delt med 2} er 4. Fjern så {b:tre} af de ni 10-taller. Der er seks tilbage, så svaret er 4 gange 10 i sjette."@da ]
+    [ f:figure "bighead-zero" ;
+      f:text "1000 delt med 1000 er 1. Men eksponenterne siger 3 minus 3, og det er 0. Derfor har man bestemt, at {b:10 i nulte} er {a:1}. Så passer reglen altid."@da ]
+    [ f:figure "bighead-below" ;
+      f:text "Her er der flest 10-taller i det tal, du deler med. Så er svaret mindre end 1. Det kan også skrives med en potens. Men det kræver decimaltal og negative tal, og de kommer senere."@da ]
+    [ f:figure "bighead-plus" ;
+      f:text "Pas på med plus. {a:3 millioner} plus {b:20 tusind} er ikke 5 af noget. De er to forskellige slags. Skriv tallene ud, så hvert ciffer står på sin plads. Det er 3.020.000."@da ]
+    [ f:figure "bighead-same" ;
+      f:text "Er potensen den samme, går det godt. {a:3 millioner} plus {b:4 millioner} er 7 millioner. Det er ligesom 3 æbler plus 4 æbler."@da ]
+    [ f:figure "bighead-sun" ;
+      f:text "Nu kan du regne ud, hvor langt der er til Solen. Lyset når cirka {a:3} gange {b:10 i femte} km på et sekund. Turen hertil tager cirka {a:5} gange {b:10 i anden} sekunder. Svaret er 15 gange 10 i syvende. Det er 150 millioner km."@da ;
+      f:sources (
+        [ f:claim "Lyset når cirka 300.000 kilometer på et sekund."@da ; f:title "Lysets hastighed" ; f:url <https://lex.dk/lysets_hastighed> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Sollyset er cirka 8,3 minutter om turen til Jorden."@da ; f:title "Sunlight" ; f:url <https://en.wikipedia.org/wiki/Sunlight> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:store-tal-i-hovedet-4-mio-2-tusind
+    f:store-tal-i-hovedet-300-2000
+    f:store-tal-i-hovedet-30000-2000
+    f:store-tal-i-hovedet-ekstra-tier
+    f:store-tal-i-hovedet-8-mio-delt-200
+    f:store-tal-i-hovedet-orden
+    f:store-tal-i-hovedet-samme-potens
+    f:store-tal-i-hovedet-pas-paa-plus
+    f:store-tal-i-hovedet-hjerteslag
+    f:store-tal-i-hovedet-riskorn
+    f:store-tal-i-hovedet-find-tallet
+    f:store-tal-i-hovedet-jupiter
+    f:store-tal-i-hovedet-fem-tyvere
+    f:store-tal-i-hovedet-en-million-kvadrat
+    f:store-tal-i-hovedet-ganget-med-sig-selv
+  ) .
+
+f:store-tal-i-hovedet-4-mio-2-tusind a f:NumberTask ; f:exercises f:store-tal-i-hovedet ;
+  f:prompt "4 millioner gange 2 tusind er 8 gange 10 med en eksponent. Hvilken eksponent er det?"@da ;
+  f:answer 9 ;
+  f:hint "Skriv de to tal med potenser af ti. Hvor mange 10-taller er der i alt?"@da ;
+  f:because "4 gange 2 er 8. 6 plus 3 er 9. Svaret er 8 gange 10 i niende."@da .
+
+f:store-tal-i-hovedet-300-2000 a f:NumberTask ; f:exercises f:store-tal-i-hovedet ;
+  f:prompt "Hvad er 3 gange 10 i anden gange 2 gange 10 i tredje? Skriv det som et helt tal."@da ;
+  f:answer 600000 ;
+  f:hint "Gang tallene foran for sig. Læg så eksponenterne sammen."@da ;
+  f:because "3 gange 2 er 6. 2 plus 3 er 5. 6 gange 10 i femte er 600.000."@da .
+
+f:store-tal-i-hovedet-30000-2000 a f:NumberTask ; f:exercises f:store-tal-i-hovedet ;
+  f:prompt "Hvad er 30.000 gange 2000?"@da ;
+  f:answer 60000000 ;
+  f:hint "30.000 er 3 gange 10 i fjerde. Hvordan kan du skrive 2000?"@da ;
+  f:because "3 gange 2 er 6, og 4 plus 3 er 7. 6 gange 10 i syvende er 60.000.000."@da .
+
+f:store-tal-i-hovedet-ekstra-tier a f:NumberTask ; f:exercises f:store-tal-i-hovedet ;
+  f:prompt "5 gange 10 i tredje gange 6 gange 10 i fjerde er 3 gange 10 med en eksponent. Hvilken eksponent er det?"@da ;
+  f:answer 8 ;
+  f:hint "5 gange 6 er mere end 9. Hvor mange 10-taller gemmer der sig i det tal?"@da ;
+  f:because "5 gange 6 er 30, og det er 3 gange 10. 3 plus 4 plus 1 er 8."@da .
+
+f:store-tal-i-hovedet-8-mio-delt-200 a f:NumberTask ; f:exercises f:store-tal-i-hovedet ;
+  f:prompt "Hvad er 8 millioner delt med 200?"@da ;
+  f:answer 40000 ;
+  f:hint "8 millioner er 8 gange 10 i sjette. 200 er 2 gange 10 i anden."@da ;
+  f:because "8 delt med 2 er 4. 6 minus 2 er 4. 4 gange 10 i fjerde er 40.000."@da .
+
+f:store-tal-i-hovedet-orden a f:OrderTask ; f:exercises f:store-tal-i-hovedet ;
+  f:prompt "Regn stykkerne i hovedet. Læg dem i rækkefølge. Det mindste resultat skal ligge først."@da ;
+  f:order ( "20 · 300" "50 · 400" "600 · 100" "4000 · 2000" "3000 · 3000" ) ;
+  f:hint "Tæl nullerne først. Husk, at 5 gange 4 giver et nul mere."@da ;
+  f:because "Resultaterne er 6000, 20.000, 60.000, 8.000.000 og 9.000.000."@da .
+
+f:store-tal-i-hovedet-samme-potens a f:NumberTask ; f:exercises f:store-tal-i-hovedet ;
+  f:prompt "Hvad er 10 i syvende delt med 10 i syvende?"@da ;
+  f:answer 1 ;
+  f:hint "Hvor mange gange går et tal op i sig selv?"@da ;
+  f:because "Et tal delt med sig selv er 1. 7 minus 7 er 0, og 10 i nulte er 1."@da .
+
+f:store-tal-i-hovedet-pas-paa-plus a f:NumberTask ; f:exercises f:store-tal-i-hovedet ;
+  f:prompt "Hvad er 4 gange 10 i sjette plus 3 gange 10 i tredje? Skriv det som et helt tal."@da ;
+  f:answer 4003000 ;
+  f:hint "Det er plus og ikke gange. Skriv begge tal ud først."@da ;
+  f:because "4.000.000 plus 3000 er 4.003.000. Eksponenterne må ikke lægges sammen, når det er plus."@da .
+
+f:store-tal-i-hovedet-hjerteslag a f:NumberTask ; f:exercises f:store-tal-i-hovedet ;
+  f:prompt "Et hjerte slår cirka 100.000 gange i døgnet. Hvor mange nuller er der i antallet af slag på 10.000 døgn?"@da ;
+  f:answer 9 ;
+  f:hint "Skriv begge tal som potenser af ti."@da ;
+  f:because "10 i femte gange 10 i fjerde er 10 i niende. Det tal har 9 nuller. 10.000 døgn er lidt over 27 år."@da .
+
+f:store-tal-i-hovedet-riskorn a f:NumberTask ; f:exercises f:store-tal-i-hovedet ;
+  f:prompt "Der er 50.000 riskorn i en pose. Hvor mange poser skal du bruge for at få en million riskorn?"@da ;
+  f:answer 20 ;
+  f:hint "Hvor mange poser giver 100.000 riskorn? Hvor mange gange 100.000 er en million?"@da ;
+  f:because "2 poser giver 100.000. En million er 10 gange så meget. Det er 20 poser."@da .
+
+f:store-tal-i-hovedet-find-tallet a f:NumberTask ; f:exercises f:store-tal-i-hovedet ;
+  f:prompt "Du ganger 2000 med et tal. Svaret er 8 gange 10 i ottende. Hvilket tal gangede du med?"@da ;
+  f:answer 400000 ;
+  f:hint "Gå baglæns. Del svaret med 2 gange 10 i tredje."@da ;
+  f:because "8 delt med 2 er 4. 8 minus 3 er 5. 4 gange 10 i femte er 400.000."@da .
+
+f:store-tal-i-hovedet-jupiter a f:NumberTask ; f:exercises f:store-tal-i-hovedet ;
+  f:prompt "Lyset når cirka 300.000 km på et sekund. Fra Solen til planeten Jupiter tager turen cirka 2600 sekunder. Hvor mange millioner km er der cirka?"@da ;
+  f:answer 780 ;
+  f:hint "Regn 3 gange 26 først. Tæl så nullerne i de to tal."@da ;
+  f:because "3 gange 26 er 78, og der er 5 plus 2 nuller. 78 gange 10 i syvende er 780 millioner."@da .
+
+f:store-tal-i-hovedet-fem-tyvere a f:NumberTask ; f:exercises f:store-tal-i-hovedet ;
+  f:prompt "Hvad er 20 gange 20 gange 20 gange 20 gange 20?"@da ;
+  f:answer 3200000 ;
+  f:hint "Hvert 20-tal er 2 gange 10. Saml 2-tallerne for sig og 10-tallerne for sig."@da ;
+  f:because "2 i femte er 32. 10 i femte er 100.000. Tilsammen er det 3.200.000."@da .
+
+f:store-tal-i-hovedet-en-million-kvadrat a f:NumberTask ; f:exercises f:store-tal-i-hovedet ;
+  f:prompt "Et kvadrat af små felter har en million felter i alt. Hvor mange felter er der langs den ene side?"@da ;
+  f:answer 1000 ;
+  f:hint "Siden ganget med sig selv skal give 10 i sjette. Hvor mange 10-taller får hver side?"@da ;
+  f:because "De seks 10-taller deles i to lige store bunker. Hver side får tre, og 10 i tredje er 1000."@da .
+
+f:store-tal-i-hovedet-ganget-med-sig-selv a f:NumberTask ; f:exercises f:store-tal-i-hovedet ;
+  f:prompt "Jeg tænker på et tal. Når jeg ganger det med sig selv, får jeg 9 gange 10 i ottende. Hvilket tal er det?"@da ;
+  f:answer 30000 ;
+  f:hint "Hvilket tal ganget med sig selv giver 9? Del så de otte 10-taller ligeligt."@da ;
+  f:because "3 gange 3 er 9. 10 i fjerde gange 10 i fjerde er 10 i ottende. Tallet er 3 gange 10.000."@da .

@@ -1,0 +1,271 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hvilken gruppe et dyr hører til, er et fakta. Kilden står på hvert kort som f:source.
+# Hver opgave er kontrolleret mod en særskilt tabel over dyrenes gruppe og levested.
+# Alle kort i en opgave passer i præcis én kasse. Benene på tegningerne kan tælles.
+#
+# Grupperne er biologernes: hvirveldyr (Vertebrata) med pattedyr (Mammalia), fugle (Aves), krybdyr (Reptilia),
+# padder (Amphibia), benfisk (Osteichthyes) og bruskfisk (Chondrichthyes), og leddyr (Arthropoda) med
+# insekter (Insecta), spindlere (Arachnida) og krebsdyr (Crustacea).
+# Krybdyr er her den klassiske gruppe uden fugle, selv om fugle er i nær familie med krokodiller.
+#
+# Antal arter: insekter knap 1 million beskrevne, pattedyr over 6.700, fugle cirka 10.000.
+
+f:modul-dyregrupper a f:Module ;
+  f:teaches f:dyregrupper ;
+  f:question "Hvorfor er en hval ikke en fisk?"@da ;
+  f:sources (
+    [ f:claim "Hvirveldyrene er blandt andet bruskfisk, benfisk, padder, krybdyr, fugle og pattedyr."@da ; f:title "Hvirveldyr" ; f:url <https://lex.dk/hvirveldyr> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Insekter, edderkopper og krebsdyr er leddyr."@da ; f:title "Leddyr" ; f:url <https://lex.dk/leddyr> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
+  f:steps (
+    [ f:figure "whale-and-cod" ;
+      f:text "Her er en {a:hval} og en {b:torsk}. De bor begge to i havet. Men biologer lægger dem i hver sin gruppe."@da ]
+    [ f:figure "whale-calf" ;
+      f:text "En hval har ingen gæller. Den skal op og trække vejret. Dens unge drikker mælk. Dyr, der drikker mælk som små, hedder pattedyr."@da ]
+    [ f:figure "kin-whale-legs" ;
+      f:text "Hvordan endte et pattedyr i havet? Hvalens forfædre gik på fire ben på land. Det er cirka 50 millioner år siden, og de så ikke helt ud som på tegningen. Lidt efter lidt blev forbenene til luffer. Inde i en hval sidder der stadig små rester af hofterne."@da ;
+      f:sources (
+        [ f:claim "De første hvaler havde både forben og bagben og levede for cirka 50 millioner år siden."@da ; f:title "Hvalernes evolution" ; f:url <https://lex.dk/hvalernes_evolution> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En hval har stadig to små knogler, der er rester af hofteben."@da ; f:title "Hvaler" ; f:url <https://lex.dk/hvaler> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "bony-and-cartilage" ;
+      f:text "Fisk ånder med gæller. Torskens skelet er af ben. Den er en {a:benfisk}. Hajens skelet er af brusk, ligesom det bøjelige i dit øre. Den er en {b:bruskfisk}."@da ]
+    [ f:figure "feathers" ;
+      f:text "Fugle har fjer. Det har strudsen og pingvinen også, selv om de ikke kan flyve."@da ]
+    [ f:figure "kin-bird-dino" ;
+      f:text "Fugle har en overraskende familie. De er dinosaurer. En gruppe små dinosaurer med fjer overlevede, da de andre uddøde. Krokodillen er nærmere i familie med anden end med firbenet."@da ;
+      f:sources (
+        [ f:claim "Fuglene stammer fra en gruppe små rovdinosaurer og er de eneste dinosaurer, der lever i dag."@da ; f:title "Dinosaurer" ; f:url <https://lex.dk/dinosaurer> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Krokodillernes nærmeste nulevende slægtninge er fuglene."@da ; f:title "Krokodiller" ; f:url <https://lex.dk/krokodiller> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "reptile-and-amphibian" ;
+      f:text "Et firben er et {a:krybdyr}. Krybdyr har skæl eller plader på huden. En salamander er en {b:padde}. Padder har våd hud."@da ]
+    [ f:figure "backbone" ;
+      f:text "Alle de dyr, du har set nu, har en {a:rygrad} inde i kroppen. Den er bygget af små stykker, der hedder hvirvler. Derfor hedder dyrene hvirveldyr."@da ]
+    [ f:figure "outer-skeleton" ;
+      f:text "En myre har ingen rygrad. Dens skelet sidder uden på kroppen, og dens ben er delt i led. Den er et leddyr."@da ]
+    [ f:figure "legs" ;
+      f:text "Der er flere slags leddyr. {a:Insekter}, som myren, har seks ben. {b:Spindlere}, som edderkoppen, har otte. Krabben er et krebsdyr. Den har ti med klosaksene."@da ]
+    [ f:figure "kin-molluscs" ;
+      f:text "Dyr uden rygrad er mange ting. Snegle, muslinger og blæksprutter er bløddyr. Regnorme er ledorme. Søstjerner er pighuder. Alle dyr uden rygrad kaldes tilsammen hvirvelløse dyr."@da ;
+      f:sources (
+        [ f:claim "Snegle, muslinger og blæksprutter er bløddyr."@da ; f:title "Bløddyr" ; f:url <https://lex.dk/bløddyr> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Søstjerner er pighuder."@da ; f:title "Pighuder" ; f:url <https://lex.dk/pighuder> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "kin-count" ;
+      f:text "Hvem er der flest slags af? Man har fundet cirka {a:1 million} slags insekter. Der er kun godt 6.700 slags pattedyr. Næsten alle dyr er små, og mange har ingen set endnu."@da ;
+      f:sources (
+        [ f:claim "Der er over 6.700 nulevende arter af pattedyr."@da ; f:title "Pattedyr" ; f:url <https://lex.dk/pattedyr> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Der er beskrevet knap 1 million arter af insekter."@da ; f:title "Insekter" ; f:url <https://lex.dk/insekter> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "kin-tree" ;
+      f:text "Hvorfor passer dyr overhovedet i grupper? Fordi de er i familie. {b:Hunden og hvalen} har en forfader sammen. Går du længere tilbage, er firbenet med, så torsken og til sidst myren. Alt levende er i familie."@da ]
+    [ f:figure "kin-tree" ;
+      f:text "Hvordan ved man det? Man ser på knogler, på fossiler og på dna. Dna er opskriften inde i cellerne. Jo mere to dyrs opskrifter ligner hinanden, jo nærmere i familie er de. Sådan fandt man hvalens nærmeste familie på land: flodhesten."@da ;
+      f:sources (
+        [ f:claim "Undersøgelser af dna tyder på, at hvalernes nærmeste nulevende slægtninge er flodhestene."@da ; f:title "Hvalernes evolution" ; f:url <https://lex.dk/hvalernes_evolution> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "reptile-and-amphibian" ;
+      f:text "Grupperne kan ændre sig, når man ved mere. Engang talte man hvaler med blandt fiskene. Og {a:krybdyr} er en lidt skæv gruppe. Skal den have hele familien med, hører fuglene også til. Det skriver mange biologer nu."@da ;
+      f:sources (
+        [ f:claim "Biologerne regner ikke krybdyrene for en naturlig gruppe."@da ; f:title "Krybdyr" ; f:url <https://lex.dk/krybdyr> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:dyregrupper-pattedyr-eller-fugl
+    f:dyregrupper-i-havet
+    f:dyregrupper-kan-flyve
+    f:dyregrupper-krybdyr-eller-padde
+    f:dyregrupper-insekt-eller-spindler
+    f:dyregrupper-hvirveldyr-eller-leddyr
+    f:dyregrupper-vand-eller-land
+    f:dyregrupper-samme-dyr-igen
+    f:dyregrupper-naebdyret
+    f:dyregrupper-leddyr
+    f:dyregrupper-fire-ben
+    f:dyregrupper-svoemmer
+    f:dyregrupper-leddyr-eller-ej
+    f:dyregrupper-fugl-eller-ej
+    f:dyregrupper-familie-med-hunden
+    f:dyregrupper-uden-rygrad
+    f:dyregrupper-ben-i-alt
+  ) .
+
+f:dyregrupper-pattedyr-eller-fugl a f:SortTask ; f:exercises f:dyregrupper ;
+  f:prompt "Her er en and, en hund, en ko og en ugle. Hvem er pattedyr, og hvem er fugle?"@da ;
+  f:groups (
+    [ f:label "Pattedyr"@da ; f:cards ( f:dyr-hund f:dyr-ko ) ]
+    [ f:label "Fugle"@da ; f:cards ( f:dyr-and f:dyr-ugle ) ]
+  ) ;
+  f:hint "Hvem drikker mælk som små? Og hvem har fjer?"@da ;
+  f:because "Hunden og koen drikker mælk som små, så de er pattedyr. Anden og uglen har fjer, så de er fugle."@da .
+
+f:dyregrupper-i-havet a f:SortTask ; f:exercises f:dyregrupper ;
+  f:prompt "Her er en delfin, en haj, en hval, en rokke og en torsk. De bor alle fem i havet. Hvem hører sammen?"@da ;
+  f:groups (
+    [ f:label "Pattedyr"@da ; f:cards ( f:dyr-delfin f:dyr-hval ) ]
+    [ f:label "Benfisk"@da ; f:cards ( f:dyr-torsk ) ]
+    [ f:label "Bruskfisk"@da ; f:cards ( f:dyr-haj f:dyr-rokke ) ]
+  ) ;
+  f:hint "To af dem skal op og trække vejret. Rokken er i familie med hajen."@da ;
+  f:because "Delfinen og hvalen drikker mælk som små. Torsken har et skelet af ben. Hajen og rokken har et skelet af brusk."@da .
+
+f:dyregrupper-kan-flyve a f:SortTask ; f:exercises f:dyregrupper ;
+  f:prompt "Her er en and, en bi, en flagermus, en sommerfugl og en ugle. De kan alle fem flyve. Hvem hører sammen?"@da ;
+  f:groups (
+    [ f:label "Pattedyr"@da ; f:cards ( f:dyr-flagermus ) ]
+    [ f:label "Fugle"@da ; f:cards ( f:dyr-and f:dyr-ugle ) ]
+    [ f:label "Insekter"@da ; f:cards ( f:dyr-bi f:dyr-sommerfugl ) ]
+  ) ;
+  f:hint "Vinger er ikke nok. Kig efter fjer, og tæl benene."@da ;
+  f:because "Flagermusen har pels, og dens unger drikker mælk. Anden og uglen har fjer. Bien og sommerfuglen har seks ben."@da .
+
+f:dyregrupper-krybdyr-eller-padde a f:SortTask ; f:exercises f:dyregrupper ;
+  f:prompt "Her er et firben, en frø, en salamander, en skildpadde og en slange. Hvem er krybdyr, og hvem er padder?"@da ;
+  f:groups (
+    [ f:label "Krybdyr"@da ; f:cards ( f:dyr-firben f:dyr-skildpadde f:dyr-slange ) ]
+    [ f:label "Padder"@da ; f:cards ( f:dyr-froe f:dyr-salamander ) ]
+  ) ;
+  f:hint "Krybdyr har skæl eller plader på huden. Padder har våd hud."@da ;
+  f:because "Firbenet, skildpadden og slangen har skæl eller plader. Frøen og salamanderen har våd hud."@da .
+
+f:dyregrupper-insekt-eller-spindler a f:SortTask ; f:exercises f:dyregrupper ;
+  f:prompt "Her er en bi, en edderkop, en mariehøne, en myre og en skorpion. Hvem er insekter, og hvem er spindlere?"@da ;
+  f:groups (
+    [ f:label "Insekter"@da ; f:cards ( f:dyr-bi f:dyr-mariehoene f:dyr-myre ) ]
+    [ f:label "Spindlere"@da ; f:cards ( f:dyr-edderkop f:dyr-skorpion ) ]
+  ) ;
+  f:hint "Tæl benene. Følehorn er ikke ben, og det er skorpionens klosakse heller ikke."@da ;
+  f:because "Bien, mariehønen og myren har seks ben. Edderkoppen og skorpionen har otte."@da .
+
+f:dyregrupper-hvirveldyr-eller-leddyr a f:SortTask ; f:exercises f:dyregrupper ;
+  f:prompt "Her er en edderkop, en frø, en krabbe, en slange og en sommerfugl. Hvem er hvirveldyr, og hvem er leddyr?"@da ;
+  f:groups (
+    [ f:label "Hvirveldyr"@da ; f:cards ( f:dyr-froe f:dyr-slange ) ]
+    [ f:label "Leddyr"@da ; f:cards ( f:dyr-edderkop f:dyr-krabbe f:dyr-sommerfugl ) ]
+  ) ;
+  f:hint "Hvem har en rygrad inde i kroppen? Og hvem har sit skelet uden på?"@da ;
+  f:because "Frøen og slangen har en rygrad. Edderkoppen, krabben og sommerfuglen har skelettet uden på kroppen."@da .
+
+f:dyregrupper-vand-eller-land a f:SortTask ; f:exercises f:dyregrupper ;
+  f:prompt "Her er en delfin, en hund, en hval, en ko og en torsk. Sorter dem efter, hvor de bor."@da ;
+  f:groups (
+    [ f:label "I vand"@da ; f:cards ( f:dyr-delfin f:dyr-hval f:dyr-torsk ) ]
+    [ f:label "På land"@da ; f:cards ( f:dyr-hund f:dyr-ko ) ]
+  ) ;
+  f:hint "Hvem kan bo i havet hele livet?"@da ;
+  f:because "Delfinen, hvalen og torsken bor i vand. Hunden og koen bor på land."@da .
+
+f:dyregrupper-samme-dyr-igen a f:SortTask ; f:exercises f:dyregrupper ;
+  f:prompt "Her er en delfin, en hund, en hval, en ko og en torsk. Sorter dem nu, som en biolog gør."@da ;
+  f:groups (
+    [ f:label "Pattedyr"@da ; f:cards ( f:dyr-delfin f:dyr-hund f:dyr-hval f:dyr-ko ) ]
+    [ f:label "Benfisk"@da ; f:cards ( f:dyr-torsk ) ]
+  ) ;
+  f:hint "En biolog ser ikke på, hvor de bor. Hvem drikker mælk som små?"@da ;
+  f:because "Delfinen, hunden, hvalen og koen er alle pattedyr. Kun torsken er en fisk."@da .
+
+f:dyregrupper-naebdyret a f:SortTask ; f:exercises f:dyregrupper ;
+  f:prompt "Her er en and, en hund, et næbdyr og en struds. Næbdyret har næb og lægger æg. Men det har pels, og dets unger drikker mælk. Hvor hører det til?"@da ;
+  f:groups (
+    [ f:label "Pattedyr"@da ; f:cards ( f:dyr-hund f:dyr-naebdyr ) ]
+    [ f:label "Fugle"@da ; f:cards ( f:dyr-and f:dyr-struds ) ]
+  ) ;
+  f:hint "Hvad har alle fugle? Har næbdyret også det?"@da ;
+  f:because "Næbdyret er et pattedyr, for ungerne drikker mælk. Det har ingen fjer, så det er ikke en fugl."@da .
+
+f:dyregrupper-leddyr a f:SortTask ; f:exercises f:dyregrupper ;
+  f:prompt "Her er en bi, en edderkop, en krabbe, en myre og en skorpion. De er alle fem leddyr. Hvilken slags?"@da ;
+  f:groups (
+    [ f:label "Insekter"@da ; f:cards ( f:dyr-bi f:dyr-myre ) ]
+    [ f:label "Spindlere"@da ; f:cards ( f:dyr-edderkop f:dyr-skorpion ) ]
+    [ f:label "Krebsdyr"@da ; f:cards ( f:dyr-krabbe ) ]
+  ) ;
+  f:hint "Tæl benene, og se godt på skorpionen. Dens klosakse er ikke ben."@da ;
+  f:because "Bien og myren har seks ben. Edderkoppen og skorpionen har otte. Krabben er et krebsdyr og har ti med klosaksene."@da .
+
+f:dyregrupper-fire-ben a f:SortTask ; f:exercises f:dyregrupper ;
+  f:prompt "Her er et firben, en hund, en ko, en krokodille og en salamander. De har alle fem fire ben. Hvem hører sammen?"@da ;
+  f:groups (
+    [ f:label "Pattedyr"@da ; f:cards ( f:dyr-hund f:dyr-ko ) ]
+    [ f:label "Krybdyr"@da ; f:cards ( f:dyr-firben f:dyr-krokodille ) ]
+    [ f:label "Padder"@da ; f:cards ( f:dyr-salamander ) ]
+  ) ;
+  f:hint "Benene hjælper dig ikke her. Se på huden: pels, skæl eller våd hud."@da ;
+  f:because "Hunden og koen har pels. Firbenet og krokodillen har skæl. Salamanderen har våd hud."@da .
+
+f:dyregrupper-svoemmer a f:SortTask ; f:exercises f:dyregrupper ;
+  f:prompt "Her er en and, en krokodille, en pingvin, en rokke og en skildpadde. De kan alle fem svømme. Hvem hører sammen?"@da ;
+  f:groups (
+    [ f:label "Fugle"@da ; f:cards ( f:dyr-and f:dyr-pingvin ) ]
+    [ f:label "Krybdyr"@da ; f:cards ( f:dyr-krokodille f:dyr-skildpadde ) ]
+    [ f:label "Bruskfisk"@da ; f:cards ( f:dyr-rokke ) ]
+  ) ;
+  f:hint "Hvem har fjer, hvem har skæl eller plader, og hvem har gæller?"@da ;
+  f:because "Anden og pingvinen har fjer. Krokodillen og skildpadden har skæl eller plader. Rokken har gæller og et skelet af brusk."@da .
+
+f:dyregrupper-leddyr-eller-ej a f:SortTask ; f:exercises f:dyregrupper ;
+  f:prompt "Her er en krabbe, en mariehøne, en regnorm, en skorpion og en slange. Hvem er leddyr?"@da ;
+  f:groups (
+    [ f:label "Leddyr"@da ; f:cards ( f:dyr-krabbe f:dyr-mariehoene f:dyr-skorpion ) ]
+    [ f:label "Ikke leddyr"@da ; f:cards ( f:dyr-regnorm f:dyr-slange ) ]
+  ) ;
+  f:hint "Et leddyr har ben med led og skelettet uden på kroppen."@da ;
+  f:because "Krabben, mariehønen og skorpionen er leddyr. Regnormen og slangen har slet ingen ben."@da .
+
+f:dyregrupper-fugl-eller-ej a f:SortTask ; f:exercises f:dyregrupper ;
+  f:prompt "Her er en flagermus, en pingvin, en sommerfugl, en struds og en ugle. Hvem er fugle?"@da ;
+  f:groups (
+    [ f:label "Fugle"@da ; f:cards ( f:dyr-pingvin f:dyr-struds f:dyr-ugle ) ]
+    [ f:label "Ikke fugle"@da ; f:cards ( f:dyr-flagermus f:dyr-sommerfugl ) ]
+  ) ;
+  f:hint "Alle fugle har fjer, også dem, der ikke kan flyve."@da ;
+  f:because "Pingvinen, strudsen og uglen har fjer. Flagermusen er et pattedyr, og sommerfuglen er et insekt."@da .
+
+f:dyr-and a f:Card ; f:label "and"@da ; f:figure "animal-duck" ; f:source <https://lex.dk/fugle> .
+f:dyr-ugle a f:Card ; f:label "ugle"@da ; f:figure "animal-owl" ; f:source <https://lex.dk/fugle> .
+f:dyr-struds a f:Card ; f:label "struds"@da ; f:figure "animal-ostrich" ; f:source <https://lex.dk/strudse> .
+f:dyr-pingvin a f:Card ; f:label "pingvin"@da ; f:figure "animal-penguin" ; f:source <https://lex.dk/pingviner> .
+f:dyr-hund a f:Card ; f:label "hund"@da ; f:figure "animal-dog" ; f:source <https://lex.dk/rovdyr> .
+f:dyr-ko a f:Card ; f:label "ko"@da ; f:figure "animal-cow" ; f:source <https://lex.dk/hovdyr> .
+f:dyr-hval a f:Card ; f:label "hval"@da ; f:figure "animal-whale" ; f:source <https://lex.dk/hvaler> .
+f:dyr-delfin a f:Card ; f:label "delfin"@da ; f:figure "animal-dolphin" ; f:source <https://lex.dk/hvaler> .
+f:dyr-flagermus a f:Card ; f:label "flagermus"@da ; f:figure "animal-bat" ; f:source <https://lex.dk/flagermus> .
+f:dyr-naebdyr a f:Card ; f:label "næbdyr"@da ; f:figure "animal-platypus" ; f:source <https://lex.dk/n%C3%A6bdyr> .
+f:dyr-slange a f:Card ; f:label "slange"@da ; f:figure "animal-snake" ; f:source <https://lex.dk/krybdyr> .
+f:dyr-krokodille a f:Card ; f:label "krokodille"@da ; f:figure "animal-crocodile" ; f:source <https://lex.dk/krybdyr> .
+f:dyr-skildpadde a f:Card ; f:label "skildpadde"@da ; f:figure "animal-turtle" ; f:source <https://lex.dk/krybdyr> .
+f:dyr-firben a f:Card ; f:label "firben"@da ; f:figure "animal-lizard" ; f:source <https://lex.dk/%C3%B8gler> .
+f:dyr-froe a f:Card ; f:label "frø"@da ; f:figure "animal-frog" ; f:source <https://lex.dk/padder> .
+f:dyr-salamander a f:Card ; f:label "salamander"@da ; f:figure "animal-salamander" ; f:source <https://lex.dk/padder> .
+f:dyr-torsk a f:Card ; f:label "torsk"@da ; f:figure "animal-cod" ; f:source <https://lex.dk/benfisk> .
+f:dyr-haj a f:Card ; f:label "haj"@da ; f:figure "animal-shark" ; f:source <https://lex.dk/hajer> .
+f:dyr-rokke a f:Card ; f:label "rokke"@da ; f:figure "animal-ray" ; f:source <https://lex.dk/bruskfisk> .
+f:dyr-myre a f:Card ; f:label "myre"@da ; f:figure "animal-ant" ; f:source <https://lex.dk/insekter> .
+f:dyr-mariehoene a f:Card ; f:label "mariehøne"@da ; f:figure "animal-ladybird" ; f:source <https://lex.dk/insekter> .
+f:dyr-bi a f:Card ; f:label "bi"@da ; f:figure "animal-bee" ; f:source <https://lex.dk/insekter> .
+f:dyr-sommerfugl a f:Card ; f:label "sommerfugl"@da ; f:figure "animal-butterfly" ; f:source <https://lex.dk/insekter> .
+f:dyr-edderkop a f:Card ; f:label "edderkop"@da ; f:figure "animal-spider" ; f:source <https://lex.dk/edderkopper> .
+f:dyr-skorpion a f:Card ; f:label "skorpion"@da ; f:figure "animal-scorpion" ; f:source <https://lex.dk/arachnider> .
+f:dyr-krabbe a f:Card ; f:label "krabbe"@da ; f:figure "animal-crab" ; f:source <https://lex.dk/krabber> .
+f:dyr-regnorm a f:Card ; f:label "regnorm"@da ; f:figure "animal-earthworm" ; f:source <https://lex.dk/saddelb%C3%B8rsteorme> .
+
+f:dyregrupper-familie-med-hunden a f:OrderTask ; f:exercises f:dyregrupper ;
+  f:prompt "Hvem er nærmest i familie med hunden? Læg den nærmeste først."@da ;
+  f:order ( "ulv"@da "kat"@da "hval"@da "firben"@da "torsk"@da "myre"@da ) ;
+  f:hint "Hvem er også et rovdyr? Hvem er også et pattedyr? Hvem har også en rygrad?"@da ;
+  f:because "Ulven er næsten en hund. Katten er også et rovdyr, og hvalen er et pattedyr. Firbenet og torsken har en rygrad, og det har myren ikke."@da .
+
+f:dyregrupper-uden-rygrad a f:NumberTask ; f:exercises f:dyregrupper ;
+  f:prompt "Her er otte dyr: snegl, haj, blæksprutte, frø, myre, struds, regnorm og slange. Hvor mange af dem har ingen rygrad?"@da ;
+  f:answer 4 ;
+  f:hint "Tag dem ét ad gangen. Er dyret blødt hele vejen igennem, eller har det skelet udenpå?"@da ;
+  f:because "Sneglen, blæksprutten, myren og regnormen har ingen rygrad. De fire andre er hvirveldyr."@da .
+
+f:dyregrupper-ben-i-alt a f:NumberTask ; f:exercises f:dyregrupper ;
+  f:prompt "På en sten sidder der 2 edderkopper, 3 myrer og 1 snegl. Hvor mange ben er der i alt?"@da ;
+  f:answer 34 ;
+  f:hint "Hvor mange ben har en edderkop, og hvor mange har en myre? Tæl dem på en tegning."@da ;
+  f:because "2 edderkopper har 16 ben, og 3 myrer har 18. Sneglen har ingen. Tæl videre fra 16, så er det 34."@da .
