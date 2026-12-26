@@ -1,0 +1,354 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Emnet kræver Evolution med gener og Immunforsvaret.
+#
+# Kontrol af facit:
+# - facit.py regner alle svar efter og tæller de mærkede på figurerne.
+# - 50 millioner delt med 10 millioner er 5. En halv time pr. deling i 3 timer er 6 fordoblinger: 64.
+# - 1 ud af 1000 tåler medicin 1, og 1 ud af 1000 af dem tåler også medicin 2: 1 ud af en million. 5 millioner giver 5. Det gælder, når de to træk ikke følges ad.
+# - Tallene i opgaverne er opfundne eksempler. Tallene i trinnene har kilder.
+# - Belæg: hver linje i teksterne er prøvet som svar.
+#
+# Rådene følger Region Hovedstadens folder på sundhed.dk. Kilderne står ved det trin eller den opgave, de er belæg for.
+
+f:modul-antibiotika-resistens a f:Module ;
+  f:teaches f:antibiotika-resistens ;
+  f:question "Antibiotika kan redde liv. Hvorfor giver lægen det så ikke hver gang, nogen er syg?"@da ;
+  f:steps (
+    [ f:figure "resist-question" ;
+      f:text "Antibiotika har reddet millioner af mennesker. Alligevel siger lægen tit: Det skal du ikke have. Er lægen nærig? Nej. Hver gang medicinen bliver brugt, sker der noget med bakterierne."@da ]
+    [ f:figure "resist-aim" ;
+      f:text "{b:Antibiotika} rammer noget, som bakterier har, og du ikke har. Penicillin stopper dem i at bygge deres væg, og så sprænger de. Andre slags rammer andre dele, fx den maskine, der laver bakteriens protein."@da ;
+      f:sources (
+        [ f:claim "Penicillin hæmmer cellevæggen, og andre antibiotika rammer bakteriens ribosomer."@da ; f:title "Antibiotika, Lex" ; f:url <https://lex.dk/antibiotika> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-one" ;
+      f:text "En fejl i et gen er sjælden. Men bakterier er så mange, at den alligevel sker et sted. I et sår kan der være 50 millioner. En enkelt af dem kan have en fejl, så {a:den tåler medicinen}. Sådan en bakterie kaldes resistent."@da ;
+      f:sources (
+        [ f:claim "Resistens kan opstå ved en mutation."@da ; f:title "Antibiotikaresistens, Lex" ; f:url <https://lex.dk/antibiotikaresistens> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-medicine" ;
+      f:text "Så kommer {b:medicinen}. Den rammer alle dem, der ikke tåler den. {a:Den ene} mærker næsten ingenting. Nu har den al maden og al pladsen for sig selv."@da ;
+      f:sources (
+        [ f:claim "Når det følsomme flertal bliver udryddet, har den resistente en fordel og kan formere sig."@da ; f:title "Antibiotikaresistens, Lex" ; f:url <https://lex.dk/antibiotikaresistens> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-double" ;
+      f:text "Den deler sig. {a:To, fire, otte.} Nogle bakterier kan nå det på en halv time. Da en bakterie kopierer hele sin opskrift, tåler de nye det også."@da ]
+    [ f:figure "resist-share" ;
+      f:text "Du kender ordet for det her: Hyppigheden i genpuljen er ændret. {a:Udgaven} gik fra næsten ingen til næsten alle. Hos birkemålerne tog det 50 år. Her kan det tage et døgn."@da ]
+    [ f:figure "resist-notmade" ;
+      f:text "{b:Medicinen} laver ikke fejlen i genet. Den var der først, ved et tilfælde. Medicinen vælger bare. Nye fejl sker også under kuren. Men medicinen bestemmer ikke, hvilken fejl der kommer."@da ]
+    [ f:figure "resist-helper" ;
+      f:text "Hvorfor bliver vi så raske? Fordi medicinen ikke er alene. Når der kun er få bakterier tilbage, kan dit eget immunforsvar tage resten. Det æder også dem, der er resistente. Tit er det nok, at medicinen kun holder bakterierne nede imens."@da ;
+      f:sources (
+        [ f:claim "Det er som regel nok, at medicinen hæmmer væksten, for patientens eget forsvar tager resten."@da ; f:title "Resistensbestemmelse, Lex" ; f:url <https://lex.dk/resistensbestemmelse> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-cut-pump" ;
+      f:text "En resistent bakterie kan have ét af fire tricks. Nogle har {a:et enzym}, altså et protein, der virker som et værktøj. Det klipper medicinen over. Andre har {a:en pumpe} i væggen. Den smider medicinen ud hurtigere, end den kommer ind."@da ;
+      f:sources (
+        [ f:claim "Bakterier kan nedbryde medicinen med enzymer eller pumpe den ud."@da ; f:title "Antibiotikaresistens, Lex" ; f:url <https://lex.dk/antibiotikaresistens> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-target-door" ;
+      f:text "Det tredje trick er at ændre det sted, medicinen skal gribe fat i. Så {a:passer den ikke}, ligesom en nøgle i en forkert lås. Det fjerde er at {a:lukke døren}. Medicinen kommer ind gennem små huller, og dem kan bakterien lave om."@da ;
+      f:sources (
+        [ f:claim "Bakterier kan ændre angrebsmålet eller de porer, medicinen kommer ind ad."@da ; f:title "Antibiotikaresistens, Lex" ; f:url <https://lex.dk/antibiotikaresistens> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-mould" ;
+      f:text "Hvor kommer så smarte tricks fra? Husk, hvem der fandt på penicillin. Det gjorde en skimmelsvamp, ikke et menneske. Svampe og bakterier har kæmpet om mad i jorden i millioner af år. Våben og skjold er vokset frem sammen."@da ;
+      f:sources (
+        [ f:claim "Antibiotika og de veje, de bliver bygget ad, menes at være udviklet over millioner af år."@da ; f:title "Antibiotic Resistance Is Prevalent in an Isolated Cave Microbiome, PLOS ONE 2012" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC3324550> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-cave" ;
+      f:text "Det er blevet undersøgt. En dyb grotte i New Mexico har været lukket af i over 4 millioner år. Forskere hentede bakterier derinde. Nogle af dem tålte 14 slags medicin, som ingen nogensinde havde givet dem. Måske brugte naboerne i grotten de samme våben."@da ;
+      f:sources (
+        [ f:claim "Bakterier fra Lechuguilla-grotten, isoleret i over 4 millioner år, tålte op til 14 kendte antibiotika."@da ; f:title "Antibiotic Resistance Is Prevalent in an Isolated Cave Microbiome, PLOS ONE 2012" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC3324550> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-fleming" ;
+      f:text "Penicillin blev fundet i 1928. Allerede i 1940 fandt to forskere {a:det enzym, der klipper det over}. Da var medicinen ikke i brug endnu. I 1945 advarede Alexander Fleming selv: Bruger man for lidt, kan de resistente brede sig."@da ;
+      f:sources (
+        [ f:claim "Enzymet blev fundet i 1940, før penicillin kom i brug."@da ; f:title "Beta-lactamase, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Beta-lactamase> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Fleming advarede i 1945 om, at forkert brug ville avle resistente bakterier."@da ; f:title "Alexander Fleming, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Alexander_Fleming> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-plasmid" ;
+      f:text "Nu kommer det mærkelige. Bakterier har ét stort stykke dna. Men mange har også {a:små løse ringe}. De hedder plasmider. Et plasmid bliver kopieret for sig, og der kan godt ligge et resistens-gen i det."@da ;
+      f:sources (
+        [ f:claim "Plasmider er små runde dna-molekyler, som kan bære gener for resistens."@da ; f:title "Plasmid, Lex" ; f:url <https://lex.dk/plasmid> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-share-ring" ;
+      f:text "En bakterie kan bygge en tynd tråd over til en nabo. Gennem den sender den {a:en kopi af ringen}. Så er der to, der har den. Tit har ringen selv generne til tråden. Så den ring, der sørger for at blive kopieret, bliver hyppig."@da ;
+      f:sources (
+        [ f:claim "Plasmidet bliver kopieret og ført over ved kontakt mellem to celler, så begge bliver resistente."@da ; f:title "Antibiotikaresistens, Lex" ; f:url <https://lex.dk/antibiotikaresistens> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Nogle plasmider har selv generne til den tråd, de bliver ført over med."@da ; f:title "Plasmid, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Plasmid> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-vertical" ;
+      f:text "I et krydsningsskema går gener kun én vej: fra forældre til barn. Her går de {a:på tværs}, mellem to voksne. Naboen behøver ikke engang være samme art. Det blev beskrevet i Japan i 1959. Forestil dig, at du kunne få en fugls vinger ved at give den hånden!"@da ;
+      f:sources (
+        [ f:claim "Overførsel af resistens mellem forskellige arter af bakterier blev beskrevet i Japan i 1959."@da ; f:title "Horizontal gene transfer, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Horizontal_gene_transfer> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-three-ways" ;
+      f:text "Gener kan komme på tværs på tre måder. En tråd er den ene. En død bakterie kan også tabe {a:en stump dna}, som en anden samler op. Og et virus, der angriber bakterier, kan få en stump med videre ved en fejl."@da ;
+      f:sources (
+        [ f:claim "Gener kan overføres ved kontakt, ved optagelse af frit dna og med bakteriers virus."@da ; f:title "Antibiotikaresistens, Lex" ; f:url <https://lex.dk/antibiotikaresistens> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-linked" ;
+      f:text "Der kan ligge flere gener på samme ring. Så følges de ad. Bruger man {a:medicin 1}, bliver hele ringen almindelig. Dermed kan flere også tåle {b:medicin 2}, selv om ingen har brugt den. Tåler en bakterie mange slags, kaldes den multiresistent."@da ;
+      f:sources (
+        [ f:claim "Bakterier, der tåler flere slags antibiotika, kaldes multiresistente."@da ; f:title "Multiresistens, Lex" ; f:url <https://lex.dk/multiresistens> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-hens" ;
+      f:text "Det er sket i danske stalde. Grise og kyllinger fik en slags antibiotika for at vokse hurtigere. Den blev forbudt i 1995. Hos {a:kyllingerne} var 42 ud af 100 prøver af en tarmbakterie resistente i 1996. I 2000 var det 6."@da ;
+      f:sources (
+        [ f:claim "Andelen af resistente prøver hos kyllinger faldt fra 42,5 procent i 1996 til 5,8 procent i 2000."@da ; f:title "Effect of Abolishment of the Use of Antimicrobial Agents for Growth Promotion, Antimicrobial Agents and Chemotherapy 2001" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC90599> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-pigs" ;
+      f:text "Men hos grisene blev den ved med at være der. Hvorfor? Grisene fik stadig {a:en anden medicin}, og de to gener sad sammen. Først da den også blev brugt mindre, faldt tallet. Man kan altså beholde ét skjold ved at bruge et helt andet sværd."@da ;
+      f:sources (
+        [ f:claim "Hos grise var de to resistensgener koblet, og faldet kom først, da brugen af tylosin faldt."@da ; f:title "Effect of Abolishment of the Use of Antimicrobial Agents for Growth Promotion, Antimicrobial Agents and Chemotherapy 2001" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC90599> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-gut" ;
+      f:text "Hvad har det med dig at gøre? {b:Medicinen} går rundt i hele kroppen. Den rammer også de bakterier, som bor i din tarm, og som du har glæde af. Blandt dem kan der være {a:en resistent}. Den får nu plads."@da ;
+      f:sources (
+        [ f:claim "Medicinen rammer også dine egne nyttige bakterier, og det kan give plads til andre."@da ; f:title "Mange infektioner går over af sig selv uden antibiotika, Region Hovedstaden på sundhed.dk" ; f:url <https://www.sundhed.dk/content/cms/65/129465_patientinformation-antibiotika-infektioner.pdf> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-virus" ;
+      f:text "Er du forkølet, er det et virus. Så rammer {b:medicinen} slet ikke det, der gør dig syg. Den rammer kun dine egne bakterier. Du får ingen gavn, men hele prisen. Og din nyttige tarmbakterie kan senere give {a:sin ring} til en farlig."@da ;
+      f:sources (
+        [ f:claim "Bliver en virussygdom behandlet med antibiotika, kan bakterierne i normalfloraen blive resistente og give genet videre."@da ; f:title "Antibiotikaresistens, Lex" ; f:url <https://lex.dk/antibiotikaresistens> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-spread" ;
+      f:text "{a:Resistente bakterier} er ikke stærkere end andre, kun sværere at behandle. Men de smitter ligesom andre bakterier. Så den ene får medicinen, og en helt anden kan betale. Forskere har regnet på, hvor mange der døde af det i 2019. Det var cirka 1,3 millioner mennesker i hele verden."@da ;
+      f:sources (
+        [ f:claim "1,27 millioner dødsfald i 2019 skyldtes, at bakterierne var resistente."@da ; f:title "Global burden of bacterial antimicrobial resistance in 2019, The Lancet 2022" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC8841637> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-disc" ;
+      f:text "Hvordan finder man ud af, hvad der virker? Man dækker en plade med bakterier og lægger {b:små skiver medicin} på. Næste dag er der en klar ring omkring dem, der virker. Vokser bakterierne helt ind til skiven, så er de resistente. Man måler også ringen, for en lille ring er ikke altid nok."@da ;
+      f:sources (
+        [ f:claim "Omkring en skive med virksomt antibiotikum opstår en zone uden vækst."@da ; f:title "Resistensbestemmelse, Lex" ; f:url <https://lex.dk/resistensbestemmelse> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-narrow" ;
+      f:text "Så kan lægen vælge {b:et smalt antibiotikum}. Det rammer kun få slags bakterier. {b:Et bredt} rammer mange. Det er godt, når det haster, og ingen ved, hvad det er. Men det koster flere af dine egne bakterier."@da ;
+      f:sources (
+        [ f:claim "Lægen vælger det mest smalspektrede middel, der virker, så færrest gode bakterier skades."@da ; f:title "Mange infektioner går over af sig selv uden antibiotika, Region Hovedstaden på sundhed.dk" ; f:url <https://www.sundhed.dk/content/cms/65/129465_patientinformation-antibiotika-infektioner.pdf> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-course" ;
+      f:text "Hvorfor skal man så ikke bare stoppe, når man har det bedre? Fordi der kan være bakterier tilbage, selv om man ikke mærker dem. Men længere er heller ikke bedre, for hver ekstra dag rammer {b:medicinen} dine egne bakterier. Hvor kort en kur kan være, forsker man stadig i. Lægen kender det bedste svar, så tag kuren som aftalt."@da ;
+      f:sources (
+        [ f:claim "Kuren skal tages som aftalt med lægen."@da ; f:title "Mange infektioner går over af sig selv uden antibiotika, Region Hovedstaden på sundhed.dk" ; f:url <https://www.sundhed.dk/content/cms/65/129465_patientinformation-antibiotika-infektioner.pdf> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-two" ;
+      f:text "Tuberkulose er svær at slå ihjel. Man begynder med fire slags medicin, og det hele tager et halvt år. Hvorfor flere på én gang? Fordi en bakterie skal have to fejl for at slippe fra to slags. Og det er meget sjældnere, end du måske tror."@da ;
+      f:sources (
+        [ f:claim "Tuberkulose behandles i seks måneder med en kombination af fire midler."@da ; f:title "Tuberkulose, Lex" ; f:url <https://lex.dk/tuberkulose> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-two" ;
+      f:text "Sig, at {a:1 ud af 1000} tåler den ene, og lige så få tåler den anden. Tag en million bakterier. 1000 af dem tåler den ene. Af de 1000 er der kun 1, der også tåler den anden. Det er 1 ud af en million."@da ]
+    [ f:figure "resist-sleep" ;
+      f:text "Nogle bakterier overlever uden at være resistente. De sover. Penicillin rammer kun en bakterie, der er i gang med at bygge væg. Den sovende bygger ikke. Når den vågner og deler sig, er dens unger lige så følsomme som før."@da ;
+      f:sources (
+        [ f:claim "Persister-celler er ikke mutanter, men celler i dvale, som næsten ikke vokser."@da ; f:title "Persister cells, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Persister_cells> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-film" ;
+      f:text "Andre gemmer sig sammen. De laver et lag slim, som {b:medicinen} har svært ved at komme igennem. Det kaldes en biofilm. Belægning på tænder er sådan en. Derfor skal den børstes væk, for den kan ikke bare skylles."@da ;
+      f:sources (
+        [ f:claim "Biofilm beskytter bakterierne inderst inde, og belægning på tænder er en biofilm."@da ; f:title "Biofilm, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Biofilm> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-mega" ;
+      f:text "Kan man se resistens opstå? I 2016 byggede forskere en plade på 120 gange 60 centimeter. Yderst var der ingen medicin. Længere inde kom der lidt. Så blev den {b:ti gange stærkere} for hvert felt."@da ;
+      f:sources (
+        [ f:claim "Pladen var 120 gange 60 centimeter med ti gange stærkere medicin for hvert trin."@da ; f:title "Spatiotemporal microbial evolution on antibiotic landscapes, Science 2016" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC5534434> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-fan" ;
+      f:text "Bakterierne bredte sig hen til den første grænse og gik i stå. Så kom der {a:én med en fejl}, og den bredte sig som en vifte. Det skete ved hver grænse. Efter 10 dage voksede de i midten. Nu tålte de 10.000 gange så meget som i starten."@da ;
+      f:sources (
+        [ f:claim "Efter 10 dage nåede bakterierne den højeste dosis af trimethoprim og tålte 10.000 gange så meget."@da ; f:title "Spatiotemporal microbial evolution on antibiotic landscapes, Science 2016" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC5534434> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-fan" ;
+      f:text "Ikke alle de bedste kom frem. Nogle tålte endnu mere, men de sad bag de andre og kunne ikke komme forbi. Det var de første, der vandt pladsen, og ikke altid de stærkeste. Så også her spiller tilfældet med."@da ;
+      f:sources (
+        [ f:claim "De mest resistente kunne blive fanget bag mindre resistente, der var kommet først."@da ; f:title "Spatiotemporal microbial evolution on antibiotic landscapes, Science 2016" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC5534434> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-slow" ;
+      f:text "Forsvinder resistens igen, hvis vi holder op? Tit bliver den sjældnere. {a:Et trick} koster noget. En pumpe bruger energi, og et ændret sted kan virke dårligere. Uden medicin vokser de almindelige lidt hurtigere og vinder."@da ;
+      f:sources (
+        [ f:claim "En mutation kan beskytte mod medicin, men give langsommere vækst."@da ; f:title "Antimicrobial resistance, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Antimicrobial_resistance> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-slow" ;
+      f:text "Men det går ikke altid sådan. En ny fejl kan gøre {a:tricket} billigere. Så har bakterien både skjold og fart. Og én enkelt overlevende er nok til at begynde forfra, næste gang medicinen bliver brugt."@da ;
+      f:sources (
+        [ f:claim "Mutationer, der opvejer prisen, gav bakterier, som både voksede bedre og tålte mere."@da ; f:title "Spatiotemporal microbial evolution on antibiotic landscapes, Science 2016" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC5534434> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-new" ;
+      f:text "Kan vi ikke bare opfinde {b:nyt}? Jo, men et nyt middel skal helst gemmes, til de andre ikke virker. Så sælger det næsten ikke, og det går langsomt. I 2020 lod forskere en computer lede blandt tusindvis af stoffer. Den fandt halicin, som også virkede på mus."@da ;
+      f:sources (
+        [ f:claim "Nye antibiotika gemmes, så salget er lille, og udviklingen går langsomt."@da ; f:title "Antibiotikaresistens, Lex" ; f:url <https://lex.dk/antibiotikaresistens> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En computermodel fandt halicin, som behandlede infektioner i mus."@da ; f:title "A Deep Learning Approach to Antibiotic Discovery, Cell 2020" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC8349178> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-phage" ;
+      f:text "En anden vej er {b:virusser, der kun angriber bakterier}. De er meget kræsne, så dine egne bakterier går fri. Det er også besværet: Man skal finde præcis den rigtige. Bakterier kan godt blive resistente mod dem. Men virusset laver også fejl og kan følge efter."@da ;
+      f:sources (
+        [ f:claim "Bakteriofager er meget mere kræsne end antibiotika, og man skal finde en, der passer til bakterien."@da ; f:title "Phage therapy, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Phage_therapy> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-wash" ;
+      f:text "Den bedste medicin er den, man ikke får brug for. En bakterie, der er vasket af hænderne, kan ikke smitte. Så er den også ligeglad med skjold. En vaccine virker på samme måde: Når færre bliver syge, bliver der brugt mindre medicin."@da ;
+      f:sources (
+        [ f:claim "God håndhygiejne mindsker risikoen for infektion."@da ; f:title "Mange infektioner går over af sig selv uden antibiotika, Region Hovedstaden på sundhed.dk" ; f:url <https://www.sundhed.dk/content/cms/65/129465_patientinformation-antibiotika-infektioner.pdf> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Bedre hygiejne og vacciner er en del af kampen mod resistens."@da ; f:title "Antimicrobial resistance, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Antimicrobial_resistance> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-same" ;
+      f:text "Mønstret er større end bakterier. Malaria kommer af en lille parasit på én celle, og den kan også blive {a:resistent}. Det kan hiv og gærsvampe også. Hver gang noget slår de fleste ihjel, men ikke alle, bliver de sidste til de første. Tænk på ukrudt og sprøjtegift."@da ;
+      f:sources (
+        [ f:claim "Også gærsvampen Candida, hiv og malariaparasitten er blevet multiresistente."@da ; f:title "Antibiotikaresistens, Lex" ; f:url <https://lex.dk/antibiotikaresistens> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "resist-scale" ;
+      f:text "Nu kan vi svare. {b:Antibiotika} er et værktøj, der bliver lidt dårligere, hver gang det bliver brugt. Er du alvorligt syg af bakterier, er det alle pengene værd. Er det et virus, eller klarer kroppen det selv, betaler vi for ingenting. Derfor spørger lægen altid først, om det er nødvendigt."@da ;
+      f:sources (
+        [ f:claim "Jo oftere vi bruger antibiotika, desto større er risikoen for resistens."@da ; f:title "Mange infektioner går over af sig selv uden antibiotika, Region Hovedstaden på sundhed.dk" ; f:url <https://www.sundhed.dk/content/cms/65/129465_patientinformation-antibiotika-infektioner.pdf> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:antibiotika-resistens-taaler-allerede
+    f:antibiotika-resistens-en-overlever
+    f:antibiotika-resistens-skiver-uden-ring
+    f:antibiotika-resistens-kopier-ringen
+    f:antibiotika-resistens-fire-tricks
+    f:antibiotika-resistens-ringens-gener
+    f:antibiotika-resistens-en-fjerdedel
+    f:antibiotika-resistens-begge-dele
+    f:antibiotika-resistens-unoedig-kur
+    f:antibiotika-resistens-hvem-faar-det-lettere
+    f:antibiotika-resistens-foer-medicinen
+    f:antibiotika-resistens-sov-de-bare
+    f:antibiotika-resistens-pladen
+    f:antibiotika-resistens-uden-medicin
+  ) .
+
+f:antibiotika-resistens-taaler-allerede a f:NumberTask ; f:exercises f:antibiotika-resistens ;
+  f:prompt "I et sår er der 50 millioner bakterier. 1 ud af hver 10 millioner tåler medicinen, før den er brugt. Hvor mange er det?"@da ;
+  f:answer 5 ;
+  f:hint "Hvor mange gange går 10 millioner op i 50 millioner?"@da ;
+  f:because "50 millioner delt med 10 millioner er 5. De var der, før medicinen kom."@da .
+
+f:antibiotika-resistens-en-overlever a f:NumberTask ; f:exercises f:antibiotika-resistens ;
+  f:prompt "Én resistent bakterie overlever. Den og alle dens unger deler sig hver halve time. Hvor mange er der efter 3 timer?"@da ;
+  f:answer 64 ;
+  f:hint "Hvor mange halve timer er der på 3 timer? Gør tallet dobbelt så stort for hver."@da ;
+  f:because "3 timer er 6 halve timer. 2, 4, 8, 16, 32, 64."@da .
+
+f:antibiotika-resistens-skiver-uden-ring a f:NumberTask ; f:exercises f:antibiotika-resistens ;
+  f:figure "resist-disc-task" ;
+  f:prompt "På pladen ligger 8 slags medicin. Hvor mange af dem tåler bakterien?"@da ;
+  f:answer 4 ;
+  f:hint "Hvor kan bakterierne vokse helt hen til skiven?"@da ;
+  f:because "Ved 4 af skiverne er der prikker helt ind til kanten. Dér gør medicinen ingenting ved bakterien. De andre 4 har en klar ring."@da .
+
+f:antibiotika-resistens-kopier-ringen a f:NumberTask ; f:exercises f:antibiotika-resistens ;
+  f:figure "resist-ring-copy" ;
+  f:prompt "I en skål har 1 bakterie ringen, og mange har den ikke. Hver time giver alle med ringen den videre til én nabo. Ingen deler sig. Hvor mange har ringen efter 5 timer?"@da ;
+  f:answer 32 ;
+  f:hint "Giveren beholder sin egen. Hvad sker der så med antallet hver time?"@da ;
+  f:because "Antallet bliver dobbelt så stort hver time: 2, 4, 8, 16, 32. Ringen breder sig lige så hurtigt som ved deling, men uden at nogen har fået unger."@da .
+
+f:antibiotika-resistens-fire-tricks a f:MatchWordsTask ; f:exercises f:antibiotika-resistens ;
+  f:prompt "Hvilket trick bruger hver bakterie?"@da ;
+  f:pictures (
+    [ f:word "klipper"@da ; f:figure "resist-cut" ]
+    [ f:word "pumper ud"@da ; f:figure "resist-pump" ]
+    [ f:word "passer ikke"@da ; f:figure "resist-target" ]
+    [ f:word "lukker døren"@da ; f:figure "resist-door" ]
+  ) ;
+  f:distractors ( "sover"@da ) ;
+  f:hint "Se, hvor medicinen er, og om den er hel."@da ;
+  f:because "Kun hos den ene er medicinen gået i stykker. Hos den anden er den på vej ud. Hos den tredje er den inde, men den passer ikke i formen. Hos den fjerde kom den aldrig ind."@da .
+
+f:antibiotika-resistens-ringens-gener a f:NumberTask ; f:exercises f:antibiotika-resistens ;
+  f:figure "resist-ring-task" ;
+  f:prompt "På ringen sidder tre gener. Hvert gen tåler én slags medicin: 1, 2 eller 3. En læge bruger kun medicin 2. Hvor mange af de tre gener bliver mere almindelige?"@da ;
+  f:answer 3 ;
+  f:hint "Hvad overlever, når bakterien overlever?"@da ;
+  f:because "Generne sidder på samme ring. Overlever bakterien på grund af gen 2, følger 1 og 3 med. Det var det, der skete hos grisene."@da .
+
+f:antibiotika-resistens-en-fjerdedel a f:NumberTask ; f:exercises f:antibiotika-resistens ;
+  f:figure "resist-left-task" ;
+  f:prompt "Medicinen er væk. Her er de bakterier, der er tilbage. Hvor stor en del af dem er resistente? Skriv en brøk."@da ;
+  f:answer "1/4" ;
+  f:hint "Tæl de mærkede. Tæl så alle."@da ;
+  f:because "10 ud af 40 er mærkede, og det er en fjerdedel. Før medicinen kunne det være én ud af en million."@da .
+
+f:antibiotika-resistens-begge-dele a f:NumberTask ; f:exercises f:antibiotika-resistens ;
+  f:figure "resist-two" ;
+  f:prompt "1 ud af 1000 bakterier tåler medicin 1. 1 ud af 1000 tåler medicin 2. Der er 5 millioner bakterier. Hvor mange tåler begge, hvis de to ting intet har med hinanden at gøre?"@da ;
+  f:answer 5 ;
+  f:hint "Find først dem, der tåler medicin 1. Hvor stor en del af dem tåler også medicin 2?"@da ;
+  f:because "5 millioner delt med 1000 er 5000. De 5000 delt med 1000 er 5. Med kun én slags medicin var der 5000 tilbage."@da .
+
+f:antibiotika-resistens-unoedig-kur a f:OrderTask ; f:exercises f:antibiotika-resistens ;
+  f:prompt "En forkølet får antibiotika. Sæt det, der sker, i rækkefølge."@da ;
+  f:order ( "en tarmbakterie får en fejl i et gen på sin ring"@da "den forkølede tager antibiotika"@da "de andre tarmbakterier dør"@da "den resistente får pladsen og deler sig"@da "en af de mange nye giver ringen til en farlig bakterie"@da "en anden bliver syg, og medicinen virker ikke"@da ) ;
+  f:hint "Hvad skal være der, før medicinen kan vælge?"@da ;
+  f:because "Fejlen kommer først, for medicinen laver den ikke. Medicinen gør kun den resistente almindelig. Og til sidst er det en anden, der betaler."@da .
+
+f:antibiotika-resistens-hvem-faar-det-lettere a f:SortTask ; f:exercises f:antibiotika-resistens ;
+  f:prompt "Hvad gør det lettere for resistente bakterier, og hvad gør det sværere?"@da ;
+  f:groups (
+    [ f:label "lettere"@da ; f:cards ( f:kort-antibiotika-resistens-forkoelelse f:kort-antibiotika-resistens-rest f:kort-antibiotika-resistens-raske-dyr ) ]
+    [ f:label "sværere"@da ; f:cards ( f:kort-antibiotika-resistens-saebe f:kort-antibiotika-resistens-vaccine f:kort-antibiotika-resistens-skiver ) ]
+  ) ;
+  f:hint "Bliver der brugt mere medicin, end der er grund til? Eller mindre?"@da ;
+  f:because "De resistente vinder kun, når medicinen fjerner de andre. Hver gang medicin bliver brugt uden grund, får de et skub. Hver gang nogen slipper for at blive syg, får de det ikke."@da .
+
+f:antibiotika-resistens-foer-medicinen a f:EvidenceTask ; f:exercises f:antibiotika-resistens ;
+  f:prompt "Peg på de to linjer, der tilsammen viser, at resistens ikke behøver menneskers medicin."@da ;
+  f:passage f:resistens-i-grotten ;
+  f:evidence ( "Klippen havde lukket stedet af i 4 millioner år."@da "Flere af dem tålte medicin, som læger bruger i dag."@da ) ;
+  f:hint "Find én om, hvor længe de har været alene, og én om, hvad de kan."@da ;
+  f:because "Den ene linje viser, at ingen medicin fra mennesker kan være kommet derind. Den anden viser, at de alligevel tåler den. Hver for sig beviser de ingenting."@da .
+
+f:antibiotika-resistens-sov-de-bare a f:EvidenceTask ; f:exercises f:antibiotika-resistens ;
+  f:prompt "Hvilken linje viser, at bakterierne sov og ikke var resistente?"@da ;
+  f:passage f:overlevende-i-skaalen ;
+  f:evidence ( "Næsten alle døde ligesom første gang."@da ) ;
+  f:hint "Hvis de ti var resistente, hvad ville deres unger så gøre, når medicinen kom igen?"@da ;
+  f:because "Var de ti resistente, havde deres unger arvet det og levet videre. Men de døde ligesom de første. Så det var ikke generne, der reddede de ti. At de overlevede én gang, siger det ikke."@da .
+
+f:antibiotika-resistens-pladen a f:OrderTask ; f:exercises f:antibiotika-resistens ;
+  f:prompt "Bakterierne begynder yderst på den store plade, hvor der ingen medicin er. Sæt det, der sker, i rækkefølge."@da ;
+  f:order ( "de fylder feltet uden medicin"@da "de går i stå ved første grænse"@da "én får en fejl og kommer over"@da "dens unger fylder næste felt"@da "de går i stå ved en grænse, der er ti gange stærkere"@da ) ;
+  f:hint "En vifte begynder altid med én, der kom over."@da ;
+  f:because "Mønstret er det samme ved hver grænse: fylde, gå i stå, én fejl, fylde. Hver fejl giver kun lidt. Men de lægger sig oven på hinanden."@da .
+
+f:antibiotika-resistens-uden-medicin a f:NumberTask ; f:exercises f:antibiotika-resistens ;
+  f:prompt "Der er 100 af hver slags i en skål uden medicin. På en dag bliver de almindelige 8 gange så mange. De resistente bliver 2 gange så mange. Hvor stor en del er resistente bagefter? Skriv en brøk."@da ;
+  f:answer "1/5" ;
+  f:hint "Regn først ud, hvor mange der er af hver. Læg dem så sammen."@da ;
+  f:because "Der er 800 almindelige og 200 resistente, altså 200 ud af 1000. Det er en femtedel. De er blevet flere, men de fylder mindre. Skjoldet koster, når ingen slår."@da .
+
+f:resistens-i-grotten a f:Passage ; f:lines (
+    "Holdet gik langt ned i en grotte i New Mexico."@da
+    "Der var mørkt, og luften var fugtig."@da
+    "Turen derned tog en hel dag."@da
+    "De tog bakterier fra væggen med hjem."@da
+    "Klippen havde lukket stedet af i 4 millioner år."@da
+    "I laboratoriet voksede bakterierne langsomt."@da
+    "Flere af dem tålte medicin, som læger bruger i dag."@da
+    "Holdet skrev en artikel om det."@da
+  ) .
+
+f:overlevende-i-skaalen a f:Passage ; f:lines (
+    "Forskeren dækkede en skål med bakterier."@da
+    "Så kom hun penicillin på."@da
+    "Næste dag var næsten alle døde."@da
+    "Ti bakterier var stadig i live."@da
+    "Hun flyttede de ti til en ny skål uden medicin."@da
+    "De voksede til flere millioner."@da
+    "Så kom hun penicillin på igen."@da
+    "Næsten alle døde ligesom første gang."@da
+    "Hun skrev det ned i sin bog."@da
+  ) .
+
+f:kort-antibiotika-resistens-forkoelelse a f:Card ; f:label "tage antibiotika mod forkølelse"@da ; f:figure "resist-card-cold" ; f:source <https://www.sundhed.dk/content/cms/65/129465_patientinformation-antibiotika-infektioner.pdf> .
+f:kort-antibiotika-resistens-rest a f:Card ; f:label "tage en andens gamle rest"@da ; f:figure "resist-card-leftover" ; f:source <https://www.sundhed.dk/content/cms/65/129465_patientinformation-antibiotika-infektioner.pdf> .
+f:kort-antibiotika-resistens-raske-dyr a f:Card ; f:label "få raske grise til at vokse med det"@da ; f:figure "resist-card-farm" ; f:source <https://lex.dk/vancomycinresistens> .
+f:kort-antibiotika-resistens-saebe a f:Card ; f:label "vaske hænder"@da ; f:figure "resist-card-soap" ; f:source <https://www.sundhed.dk/content/cms/65/129465_patientinformation-antibiotika-infektioner.pdf> .
+f:kort-antibiotika-resistens-vaccine a f:Card ; f:label "vaccinere mod sygdommen"@da ; f:figure "resist-card-vaccine" ; f:source <https://en.wikipedia.org/wiki/Antimicrobial_resistance> .
+f:kort-antibiotika-resistens-skiver a f:Card ; f:label "prøve på en plade først"@da ; f:figure "resist-card-test" ; f:source <https://lex.dk/resistensbestemmelse> .
