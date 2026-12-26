@@ -7,15 +7,15 @@ Skrevet af `tools/worklist.py` ud fra graferne. Ret ikke filen i hånden: et emn
 | | Emner |
 |---|---|
 | På kortet | 1215 |
-| Har et modul | 342 |
-| Mangler til 1.0 | 18 |
+| Har et modul | 345 |
+| Mangler til 1.0 | 15 |
 | Venter til efter 1.0 | 855 |
 
 ```mermaid
 flowchart LR
   A["Bølge 1: alle krav er bygget<br/>0 emner"]
   B["Bølge 2: står på bølge 1<br/>0 emner"]
-  C["Bølge 3: står på bølge 2<br/>18 emner"]
+  C["Bølge 3: står på bølge 2<br/>15 emner"]
   P["Platform: P3"]
   V(("1.0"))
   A --> B --> C --> V
@@ -29,9 +29,9 @@ Et emne er med i 1.0, når det opfylder mindst én af de to regler (beslutning 7
 
 | Regel | Hvorfor | Mangler |
 |---|---|---|
-| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 16 |
+| Et mål bruger emnet | Vælger et barn racerkører eller dyrlæge, må vejen ikke ende i et tomt emne | 13 |
 | Emnet ligger på fagets første trin | Alle 20 fag kan åbnes og har noget i | 3 |
-| Mindst én af dem | | 18 |
+| Mindst én af dem | | 15 |
 
 Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er ikke talt med.
 
@@ -47,7 +47,7 @@ Ny matematik skal også indgå i en kobling (K6). Koblingerne kommer oveni og er
 | Skiskytte | 57 | 0 |
 | Spiludvikler | 112 | 0 |
 | Brandmand | 91 | 1 |
-| Dyrlæge | 89 | 4 |
+| Dyrlæge | 89 | 1 |
 | Forfatter | 73 | 12 |
 
 ## Platformen først
@@ -99,7 +99,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 | Pakke | Emner | Står på |
 |---|---|---|
-| **C1 Arv og evolution** (3) | Krydsningsskemaer, Evolution med gener, Resistente bakterier | A9, B2, B5 |
+| **C1 Arv og evolution** (0) | ~~Krydsningsskemaer~~, ~~Evolution med gener~~, ~~Resistente bakterier~~ | A9, B2, B5 |
 | **C2 Skrive og undersøge kilder** (15) | Fortælle °, Samtale, Bestemme sammen °, Søge information, Skrive en sætning, Afsender og modtager, Afsnit, Beskrive en ting, Finde oplysninger i en tekst, Kan man stole på det?, Ord, der binder teksten sammen, Skrive en historie, Skrive til en bestemt læser, Skrive en fagtekst, Rette sin egen tekst | A11, A12, B8 |
 | **C3 Engelsk** (0) | ~~Engelsk omkring mig~~, ~~Hello!~~, ~~Sange og rim~~, ~~Tal, farver og dyr~~, ~~Please and thank you~~, ~~This is me~~, ~~Hvem gør hvad~~, ~~Where is it?~~, ~~He runs~~, ~~Do you like it?~~, ~~Holde samtalen i gang~~ | P3, A11, A12, B8 |
 | **C4 Fransk, tysk og sang** (0) | ~~Synge sammen~~, ~~Bonjour!~~, ~~Fransk, du allerede kan~~, ~~Hallo!~~, ~~Ord, der ligner~~, ~~Lyde i næsen~~, ~~Tyske lyde~~ | P3, A11, B8 |
@@ -111,7 +111,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Fag | På kortet | Har modul | Mangler til 1.0 | Venter |
 |---|---|---|---|---|
 | Billedkunst | 32 | 6 | 0 | 26 |
-| Biologi | 92 | 31 | 3 | 58 |
+| Biologi | 92 | 34 | 0 | 58 |
 | Dansk | 120 | 42 | 14 | 64 |
 | Engelsk | 47 | 11 | 0 | 36 |
 | Filosofi | 36 | 5 | 0 | 31 |
@@ -143,8 +143,8 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 - *Organismer:* Madens vej gennem kroppen, Søvn og hvile, Hvad planter har brug for, Hvilken art er det?, Svampe, orme og andre oprydere, Læse spor
 - *Samspil:* Have det godt, Fossiler, Grænser og samtykke, Livsbetingelser, Nerver og hjerne, Fødenet, Hvad kroppen bruger mad til, Arter, der hjælper hinanden, Dinosaurer, Livet i dybhavet, Livets familie, Pubertet, Undersøge et stykke natur, Økosystemer, Superorganismer
 - *Celler og stofskifte:* Øret, Hjernens dele, Nikotin, alkohol og hjernen, Fra ulv til hund, Hormoner, Tekniske idéer fra naturen, Biodiversitet, Fra celle til krop, Fra æg til barn, Hvorfor har påfuglen en hale?, Plante-, dyre- og bakterieceller, Respiration, Fotosyntese, Gæring, Prævention og sygdomme, Øjet
-- *Arv og udvikling:* Livets historie, Bestande, der vokser og falder, De store udryddelser, Nye arter, Kroppen i balance, Landbrug og natur, Vacciner, Energi gennem naturen, Livsstil og levevilkår, Stoffer går i ring, **Krydsningsskemaer**, Når sygdom breder sig
-- *Liv i forandring:* Hvordan begyndte livet?, Menneskets udvikling, Læse et helt genom, Når arter forsvinder, Fra gen til protein, Hvem bestemmer over naturen?, Kræft, Ændre gener, **Evolution med gener**, Levende fabrikker, Må vi?, **Resistente bakterier**
+- *Arv og udvikling:* Livets historie, Bestande, der vokser og falder, De store udryddelser, Nye arter, Kroppen i balance, Landbrug og natur, Vacciner, Energi gennem naturen, Livsstil og levevilkår, Stoffer går i ring, Når sygdom breder sig
+- *Liv i forandring:* Hvordan begyndte livet?, Menneskets udvikling, Læse et helt genom, Når arter forsvinder, Fra gen til protein, Hvem bestemmer over naturen?, Kræft, Ændre gener, Levende fabrikker, Må vi?
 
 ### Dansk
 
