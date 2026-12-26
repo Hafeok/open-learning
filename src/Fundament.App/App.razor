@@ -1,6 +1,7 @@
 @using Varve.Store
 @implements IDisposable
 @inject AppState State
+@inject AppUpdate Update
 @inject Gestures Gestures
 @inject NavigationManager Navigation
 @inject ILogger<App> Logger
@@ -45,6 +46,7 @@
             State.SwitchToNewContent();
             return ValueTask.CompletedTask;
         });
+        _ = Update.StartAsync(); // Not awaited: the app opens with what is here. It handles its own errors.
         return StartAsync();
     }
 

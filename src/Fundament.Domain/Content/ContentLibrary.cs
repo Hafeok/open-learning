@@ -104,7 +104,23 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
     // What is being fetched now, so a subject that is chosen meanwhile does not make two fetch the same.
     private readonly HashSet<string> underway = [];
 
+    // The figures, recordings and species this device should have, and those of them it lacks.
+    private readonly HashSet<string> wanted = [];
+    private readonly HashSet<string> lacking = [];
+    private int fetchingRest;
+
     private string? current;
+
+    /// <summary>The files fetched so far of a new version, and how many it has that the old one has not. All is 0 when there is none.</summary>
+    public (int Done, int All) UpdateFiles { get; private set; }
+
+    /// <summary>How many of the figures, recordings and species this device should have are here. All is 0 until it is counted.</summary>
+    public (int Done, int All) RestFiles => (wanted.Count - lacking.Count, wanted.Count);
+
+    public bool IsFetchingRest => fetchingRest > 0;
+
+    /// <summary>The numbers above changed.</summary>
+    public event Action? FilesFetched;
 
     /// <summary>
     /// Hashes of the recordings an adult chose not to have here. They are not fetched. The choice never follows what a
@@ -154,12 +170,15 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
         Manifest manifest = ReadManifest(text);
         HashSet<string>? before = await ReadHashesInUseAsync();
         ManifestFile[] needed = manifest.NeededToOpen.ToArray();
-        string[] files = await Task.WhenAll(needed.Select(FetchAndKeepAsync));
+        ManifestFile[] figures = before is null ? [] : [.. manifest.Files.Where(f => f.IsFigure && !before.Contains(f.Sha256))];
+        UpdateFiles = (0, needed.Count(IsNew) + figures.Length);
+        FilesFetched?.Invoke();
+        string[] files = await Task.WhenAll(needed.Select(FetchAndCountAsync));
         LoadedContent content = Load(manifest, files);
         if (before is not null)
         {
             // The old version works, so the new one must be whole before it takes over.
-            await Task.WhenAll(manifest.Files.Where(f => f.IsFigure && !before.Contains(f.Sha256)).Select(FetchAndKeepAsync));
+            await Task.WhenAll(figures.Select(FetchAndCountAsync));
             await ReadModulesAsync(content.Package, content.Index.Modules.Where(m => !before.IsSupersetOf(m.Files)));
         }
 
@@ -167,6 +186,20 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
         await cache.KeepOnlyAsync(manifest.Files.Select(f => f.Sha256).ToHashSet());
         current = text;
         return content;
+
+        bool IsNew(ManifestFile file) => before?.Contains(file.Sha256) != true;
+
+        async Task<string> FetchAndCountAsync(ManifestFile file)
+        {
+            string fetched = await FetchAndKeepAsync(file);
+            if (IsNew(file))
+            {
+                UpdateFiles = (UpdateFiles.Done + 1, UpdateFiles.All);
+                FilesFetched?.Invoke();
+            }
+
+            return fetched;
+        }
     }
 
     /// <summary>What the version on the device consists of, or null when there is none.</summary>
@@ -214,9 +247,24 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
             .. content.Species.Select(f => new ManifestFile(f.Key, f.Value)),
         ];
         HashSet<string> missing = [.. await cache.FindMissingAsync([.. rest.Select(f => f.Sha256)])];
-        foreach (ManifestFile[] some in rest.Where(f => missing.Contains(f.Sha256)).DistinctBy(f => f.Sha256).Where(f => !Unwanted.Contains(f.Sha256)).Chunk(AtOnce))
+        wanted.Clear();
+        wanted.UnionWith(rest.Select(f => f.Sha256).Where(f => !Unwanted.Contains(f)));
+        lacking.Clear();
+        lacking.UnionWith(wanted.Where(missing.Contains));
+        fetchingRest++;
+        FilesFetched?.Invoke();
+        try
         {
-            await Task.WhenAll(some.Select(KeepAsync));
+            foreach (ManifestFile[] some in rest.Where(f => lacking.Contains(f.Sha256)).DistinctBy(f => f.Sha256).ToArray().Chunk(AtOnce))
+            {
+                await Task.WhenAll(some.Select(KeepAsync));
+                FilesFetched?.Invoke();
+            }
+        }
+        finally
+        {
+            fetchingRest--;
+            FilesFetched?.Invoke();
         }
 
         async Task KeepAsync(ManifestFile file)
@@ -232,6 +280,7 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
                 if (HashOf(bytes) == file.Sha256 && !Unwanted.Contains(file.Sha256))
                 {
                     await (file.IsSpeech ? cache.WriteSpeechAsync(file.Sha256, bytes) : cache.WriteFileAsync(file.Sha256, Encoding.UTF8.GetString(bytes)));
+                    lacking.Remove(file.Sha256);
                 }
             }
             finally
@@ -242,7 +291,12 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
     }
 
     /// <summary>Removes the recordings that are unwanted now.</summary>
-    public Task RemoveUnwantedAsync() => cache.RemoveAsync(Unwanted);
+    public Task RemoveUnwantedAsync()
+    {
+        wanted.ExceptWith(Unwanted);
+        lacking.ExceptWith(Unwanted);
+        return cache.RemoveAsync(Unwanted);
+    }
 
     /// <summary>Reads a figure from the device, or from the source when it is not there yet. Null when the content has no such figure.</summary>
     public async Task<string?> ReadFigureAsync(LoadedContent content, string figure) =>

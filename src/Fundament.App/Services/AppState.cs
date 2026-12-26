@@ -52,6 +52,20 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
 
     public event Action? ContentChecked;
 
+    /// <summary>How far the device is with new content, in files. All is 0 until there is some.</summary>
+    public (int Done, int All) UpdateFiles => library.UpdateFiles;
+
+    /// <summary>How many of the figures, recordings and species this device wants are here. All is 0 until it is counted.</summary>
+    public (int Done, int All) RestFiles => library.RestFiles;
+
+    public bool IsFetchingRest => library.IsFetchingRest;
+
+    public event Action? FilesFetched
+    {
+        add => library.FilesFetched += value;
+        remove => library.FilesFetched -= value;
+    }
+
     public string ContentVersion => Content.Version;
 
     public ContentPackage Package => Content.Package;
