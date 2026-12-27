@@ -176,11 +176,36 @@ def load() -> None:
 
     torch.set_num_threads(1)  # the jobs are forked, and forking is only safe without threads
     folder = snapshot_download(VOICE_MODEL, allow_patterns=["*.pt", "t3_mtl23ls_v2.safetensors", "*.json"])
+    allow_short_texts()
     voice = ChatterboxMultilingualTTS.from_local(folder, "cpu")
     voice.prepare_conditionals(hf_hub_download(VOICE_MODEL, VOICE_SAMPLE))
     listener = Wav2Vec2ForCTC.from_pretrained(LISTENER).float().eval()
     listener_tokens = Wav2Vec2CTCTokenizer.from_pretrained(LISTENER)
     listener_input = Wav2Vec2FeatureExtractor.from_pretrained(LISTENER)
+
+
+def allow_short_texts() -> None:
+    """Lets the voice say a text of one or two letters, such as "En".
+
+    The voice has a check for words said twice, and it looks at all but the last five tokens of the text.
+    With so short a text there are none, and the check stops with an IndexError. No word can be said twice
+    there, so only the other sign of a bad ending is kept: the last sound going on for too long.
+    """
+    from chatterbox.models.t3.inference.alignment_stream_analyzer import AlignmentStreamAnalyzer
+
+    step = AlignmentStreamAnalyzer.step
+
+    def forgiving_step(self, logits, next_token=None):
+        try:
+            return step(self, logits, next_token=next_token)
+        except IndexError:
+            self.curr_frame_pos += 1
+            if self.alignment[self.completed_at:, -3:].sum(dim=0).max() >= 5:
+                logits = torch.full_like(logits, -(2**15))
+                logits[..., self.eos_idx] = 2**15
+            return logits
+
+    AlignmentStreamAnalyzer.step = forgiving_step
 
 
 def hear(audio) -> str:
