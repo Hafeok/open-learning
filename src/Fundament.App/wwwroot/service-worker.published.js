@@ -19,13 +19,22 @@ async function install() {
     let done = assets.length - missing.length;
     const fetchSome = async () => {
         for (let asset = missing.shift(); asset; asset = missing.shift()) {
-            await cache.add(new Request(asset.url, { integrity: asset.hash, cache: 'no-cache' }));
+            await keep(cache, new Request(asset.url, { integrity: asset.hash, cache: 'no-cache' }));
             done++;
             await tell(done);
         }
     };
     await tell(done);
     await Promise.all(Array.from({ length: 6 }, fetchSome));
+}
+
+/** Some hosts redirect index.html to the folder, and the browser refuses to open a page with a response that was redirected. */
+async function keep(cache, request) {
+    const response = await fetch(request);
+    if (!response.ok) {
+        throw new TypeError(`${request.url} answered ${response.status}`);
+    }
+    await cache.put(request, response.redirected ? new Response(response.body, { headers: { 'content-type': response.headers.get('content-type') } }) : response);
 }
 
 /** Tells the open windows how many files are here. js/app-update.js listens. */

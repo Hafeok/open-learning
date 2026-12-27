@@ -237,6 +237,21 @@ public class ContentLibraryTests
     }
 
     [Fact]
+    public async Task Recordings_in_a_pack_are_fetched_at_once_and_a_damaged_one_is_skipped()
+    {
+        static string Entry(string path, string text, int offset) =>
+            $$"""{ "path": "{{path}}", "sha256": "{{Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(text)))}}", "size": {{text.Length}}, "pack": "packs/1.bin", "offset": {{offset}} }""";
+        source.Files["packs/1.bin"] = "onetwoXXXXX";
+        source.Manifest = $$"""{ "version": "1", "schema": 1, "files": [{{Entry("speech/x.mp3", "one", 0)}}, {{Entry("speech/y.mp3", "two", 3)}}, {{Entry("speech/z.mp3", "three", 6)}}] }""";
+
+        LoadedContent content = (await NewLibrary().FetchUpdateAsync())!;
+        await NewLibrary().FetchTheRestAsync(content);
+
+        Assert.Equal(["packs/1.bin"], source.Fetched);
+        Assert.Equal(["one", "two"], cache.Files.Values.Order(StringComparer.Ordinal));
+    }
+
+    [Fact]
     public async Task A_subject_without_sound_keeps_the_question_and_what_is_used_elsewhere()
     {
         PublishModule("1", "Q?", "S.", recorded: ["Q?", "S.", "Hjem"]);

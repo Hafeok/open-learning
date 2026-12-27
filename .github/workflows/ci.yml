@@ -24,7 +24,7 @@ jobs:
           dotnet-version: 10.0.x
       - run: dotnet test
       - run: python3 -m unittest discover tools/figures
-      - run: shellcheck server/fundament.sh
+      - run: shellcheck server/fundament.sh server/cloudflare/prepare.sh
 
   browser:
     runs-on: ubuntu-24.04
@@ -83,3 +83,31 @@ jobs:
           git --work-tree=site add --all --force
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit --quiet --message "Site from $GITHUB_SHA"
           git push --force origin published
+
+  # Puts the same site on Cloudflare Pages. It waits until someone has made the project there: docs/drift.md.
+  cloudflare:
+    if: github.ref == 'refs/heads/main' && vars.CLOUDFLARE_PROJECT != ''
+    needs: publish
+    runs-on: ubuntu-24.04
+    concurrency: cloudflare
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: site
+      - run: bash server/cloudflare/prepare.sh site
+      # The branch makes it the real site and not a preview. Cloudflare gets no other text about the commit.
+      - run: npx --yes wrangler@4.177.0 pages deploy site --project-name "$PROJECT" --branch main --commit-hash "$GITHUB_SHA" --commit-message "Site from $GITHUB_SHA"
+        env:
+          PROJECT: ${{ vars.CLOUDFLARE_PROJECT }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

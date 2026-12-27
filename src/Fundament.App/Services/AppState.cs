@@ -376,7 +376,7 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
     /// <summary>The recording of a text, or null when none is published, or an adult chose not to have it here.</summary>
     public Recording? RecordingOf(string text) =>
         Content.Speech.TryGetValue(Speech.PathOf(text), out ManifestFile? file) && !library.Unwanted.Contains(file.Sha256)
-            ? new(file.Path, file.Sha256)
+            ? new(file)
             : null;
 
     /// <summary>The subjects with recordings in their modules, and how many bytes those take up.</summary>

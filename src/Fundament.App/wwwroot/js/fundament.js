@@ -1,6 +1,6 @@
 // The few things a page cannot do from .NET. No network calls belong here.
 
-import { readBlob } from './content-cache.js';
+import { fetchFromPack, readBlob } from './content-cache.js';
 
 // --- Speech -------------------------------------------------------------------------------------
 
@@ -9,9 +9,9 @@ const player = new Audio();
 let source = null;
 
 /** Plays a recording, from this device if it is there. Returns false when it cannot be played. */
-export async function play(path, sha256) {
+export async function play({ path, sha256, pack, offset, size }) {
     stopSpeaking();
-    const recording = await readBlob(sha256);
+    const recording = await readBlob(sha256) ?? (pack ? await fetchFromPack(pack, offset, size) : null);
     source = recording && URL.createObjectURL(recording);
     player.src = source ?? new URL(`content/${path}`, document.baseURI).href;
     try {
