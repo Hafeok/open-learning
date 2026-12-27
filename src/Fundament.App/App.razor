@@ -17,7 +17,10 @@
         </Router>
         break;
     case Status.Starting:
-        <p class="app-message read-large">Åbner …</p>
+        <div class="app-message">
+            <p class="read-large">Åbner …</p>
+            <div class="app-opening" role="progressbar" aria-label="Åbner" aria-valuenow="@Share" style="--share:@(Share)%"></div>
+        </div>
         break;
     default:
         <div class="app-message f-stack" role="alert">
@@ -37,6 +40,10 @@
 
     private Status status;
 
+    // The app itself was the first half, in index.html. On the first visit the content is fetched now. Then it is
+    // read, and the last tenth is the child's own log.
+    private int Share => State.IsContentOpen ? 90 : State.UpdateFiles is { All: > 0 } files ? 50 + (30 * files.Done / files.All) : 50;
+
     private IDisposable? beforeNavigation;
 
     protected override Task OnInitializedAsync()
@@ -55,6 +62,8 @@
     private async Task StartAsync()
     {
         status = Status.Starting;
+        State.FilesFetched += StateHasChanged;
+        State.ContentOpened += StateHasChanged;
         try
         {
             await Gestures.StartAsync();
@@ -69,6 +78,12 @@
         {
             Logger.LogError(e, "Fundament could not start");
             status = Status.Failed;
+        }
+        finally
+        {
+            // Files are fetched in the background from now on, and the screens must not be drawn again for each.
+            State.FilesFetched -= StateHasChanged;
+            State.ContentOpened -= StateHasChanged;
         }
     }
 }
