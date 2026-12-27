@@ -66,6 +66,11 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
         remove => library.FilesFetched -= value;
     }
 
+    /// <summary>Whether the content is read. What is left of the start is the log and the settings.</summary>
+    public bool IsContentOpen => content is not null;
+
+    public event Action? ContentOpened;
+
     public string ContentVersion => Content.Version;
 
     public ContentPackage Package => Content.Package;
@@ -99,6 +104,7 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
             }
         }
 
+        ContentOpened?.Invoke();
         await device.StartAsync();
         silent = [.. await device.ReadSilentSubjectsAsync()];
         library.Unwanted = Unwanted(Content);

@@ -105,6 +105,32 @@ test('opens and saves without a network after the first visit', async ({ page, c
     await expect(version(offline)).toContainText('Der er ikke forbindelse');
 });
 
+test('the first visit shows how far it is with opening', async ({ page }) => {
+    await publishWithoutTheRest();
+    const share = () => page.locator('.app-opening').evaluate(bar =>
+        Math.round(100 * parseFloat(getComputedStyle(bar, '::before').width) / bar.clientWidth));
+    const hold = async path => {
+        const body = await readFile(new URL(path, site));
+        let release;
+        host.changed[path] = new Promise(resolve => { release = () => resolve(body); });
+        return release;
+    };
+    const assembly = JSON.parse((await published('service-worker-assets.js')).replace(/^[^{]*|;\s*$/g, ''))
+        .assets.find(a => /Fundament\.Domain\..*wasm$/.test(a.url)).url;
+    const releaseApp = await hold(assembly);
+    const releaseContent = await hold('content/index.json');
+
+    await page.goto(host.url, { waitUntil: 'commit' });
+    await expect.poll(share).toBeGreaterThan(30);
+    expect(await share()).toBeLessThan(50);
+    releaseApp();
+    await expect.poll(share).toBeGreaterThan(70);
+    expect(await share()).toBeLessThan(80);
+    releaseContent();
+    await expect(page.getByRole('heading', { name: 'Hvem er du?' })).toBeVisible();
+    await expect(page.locator('.app-opening')).toHaveCount(0);
+});
+
 test('new content is used from the next screen, and only what changed is fetched', async ({ page }) => {
     await page.goto(`${host.url}foraeldre`);
     await expect(version(page)).toContainText('Det er det nyeste.');

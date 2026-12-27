@@ -20,7 +20,11 @@
 
 <body>
     <div id="app">
-        <p class="app-message read-large">Åbner …</p>
+        <!-- The first half of the bar: Blazor tells how much of the app is here. App.razor draws the other half. -->
+        <div class="app-message">
+            <p class="read-large">Åbner …</p>
+            <div class="app-opening" style="--share:calc(var(--blazor-load-percentage, 0%) / 2)"></div>
+        </div>
     </div>
 
     <div id="blazor-error-ui" class="label">
