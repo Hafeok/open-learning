@@ -11,7 +11,7 @@ on:
         description: How long each machine records, at most 325
         default: "325"
       earlier:
-        description: The number of an earlier run, whose sentences are used again. They are kept for three days
+        description: The numbers of earlier runs, with spaces between, whose sentences are used again. They are kept for three days
         default: ""
 
 permissions:
@@ -31,14 +31,13 @@ jobs:
     permissions:
       actions: read
     steps:
-      - uses: actions/download-artifact@v4
-        if: inputs.earlier != ''
-        with:
-          path: sentences
-          pattern: sentences-*
-          merge-multiple: true
-          run-id: ${{ inputs.earlier }}
-          github-token: ${{ github.token }}
+      - run: |
+          for run in $EARLIER; do
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" --pattern 'sentences-*' --dir "sentences/$run"
+          done
+        env:
+          EARLIER: ${{ inputs.earlier }}
+          GH_TOKEN: ${{ github.token }}
       - run: mkdir -p sentences && find sentences -name '*.wav' -printf '%f\n' > recorded.txt && wc -l recorded.txt
       - uses: actions/upload-artifact@v4
         with:
@@ -90,14 +89,16 @@ jobs:
           dotnet-version: 10.0.x
       - uses: astral-sh/setup-uv@v6
       - run: sudo apt-get update && sudo apt-get install --yes ffmpeg
-      - uses: actions/download-artifact@v4
-        if: inputs.earlier != ''
-        with:
-          path: ~/.cache/fundament-speech
-          pattern: sentences-*
-          merge-multiple: true
-          run-id: ${{ inputs.earlier }}
-          github-token: ${{ github.token }}
+      - run: |
+          mkdir -p ~/.cache/fundament-speech
+          for run in $EARLIER; do
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" --pattern 'sentences-*' --dir "$RUNNER_TEMP/earlier/$run"
+            # One at a time, because mv refuses two files of the same name in one go.
+            find "$RUNNER_TEMP/earlier/$run" -type f -exec mv -t ~/.cache/fundament-speech {} \;
+          done
+        env:
+          EARLIER: ${{ inputs.earlier }}
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:
           path: ~/.cache/fundament-speech

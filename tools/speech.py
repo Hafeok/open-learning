@@ -277,7 +277,9 @@ def main() -> None:
     # The app puts "Ja." and the like in front of some texts, so a text is known by its last sentence.
     # Texts outside the modules, such as the names of the buttons, are met on every page.
     last = {text: re.split(r"(?<=[.?!])\s+", text.strip())[-1] for _, text in missing}
-    missing.sort(key=lambda m: 0 if last[m[1]] in first or last[m[1]] not in everything else 1)
+    # The list comes in the order of the disk, which differs between machines. All shares need the same order,
+    # or some sentences are recorded twice and others by nobody, so the name of the file decides.
+    missing.sort(key=lambda m: (0 if last[m[1]] in first or last[m[1]] not in everything else 1, m[0]))
 
     CACHE.mkdir(parents=True, exist_ok=True)
     elsewhere = set(options.recorded.read_text().split()) if options.recorded else set()
