@@ -26,6 +26,32 @@ Pilene går kun én vej. Serveren får aldrig noget om børnene, og den skriver 
 - Tag en kopi af `/var/lib/fundament/ca`. Med den kan en ny server overtage, uden at enhederne skal godkende et nyt certifikat.
 - Fejlsøgning: `systemctl status fundament-web` og `journalctl -u fundament-update`.
 
+## Offentligt på Cloudflare Pages
+
+Samme side kan ligge åbent på nettet. Serveren derhjemme mærker intet til det og henter stadig `published`.
+
+```mermaid
+flowchart LR
+  M[main] -->|tests er grønne| P[published] --> S[Server derhjemme]
+  M -->|tests er grønne| K[prepare.sh<br/>pakker lyden] --> C[Cloudflare Pages]
+  C -->|app og indhold| E[Enheder]
+```
+
+| Trin | Hvor | Hvad |
+|---|---|---|
+| 1 | Cloudflare | Lav et Pages-projekt af typen *Direct Upload* med produktionsbranchen `main` |
+| 2 | Cloudflare | Lav et API-token, der kun har *Account, Cloudflare Pages, Edit* |
+| 3 | GitHub, *Settings*, *Secrets and variables*, *Actions* | Hemmelighederne `CLOUDFLARE_ACCOUNT_ID` og `CLOUDFLARE_API_TOKEN` og variablen `CLOUDFLARE_PROJECT` med projektets navn |
+| 4 | Cloudflare, projektets *Custom domains* | Tilføj dit eget domæne, og lav derefter den CNAME, siden viser. Et subdomæne kan blive hos den DNS-udbyder, det har |
+
+Uden variablen springes udlægningen over.
+
+- En ny enhed henter kun lyd til spørgsmål og knapper, til en voksen vælger fag under *Forældre* og *Lyd*. `prepare.sh` skriver det i manifestet. På serveren derhjemme hentes al lyd af sig selv.
+- Del kun dit eget domæne, ikke `pages.dev`-adressen. Browseren gemmer fremskridtet pr. adresse, så det følger ikke med, hvis adressen skiftes.
+- Slå ikke *Web Analytics* til. Det lægger et script i siden, og Fundament har ingen tracking.
+- Cloudflare ser IP-adresser og hvilke filer der hentes, som enhver anden vært, men aldrig navn, alder eller svar.
+- Gratisplanen tager højst 20.000 filer pr. side. `prepare.sh` samler derfor lydfilerne i pakker på højst 512 kB og fejler, hvis grænsen nås. Et moduls lyd ligger samlet, og manifestet siger, hvor i pakken hver fil er.
+
 ## Offline og nyt indhold
 
 | Hvad | Hvornår skifter det | Hvor ligger det |

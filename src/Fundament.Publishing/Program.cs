@@ -1,11 +1,19 @@
 // Run by the build of the app on the folder with the published content. Writes the index of the modules, and then the
 // manifest: every file with its hash. Neither is in the repository, so two modules never have to edit the same list.
+// With "pack" before the folder, it instead puts the recordings of a finished site together. See SpeechPacks.
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Fundament.Domain.Content;
+using Fundament.Publishing;
 
 const string Manifest = "manifest.json";
+if (args is ["pack", string folder])
+{
+    SpeechPacks.Pack(Path.GetFullPath(folder));
+    return;
+}
+
 string root = Path.GetFullPath(args.Single());
 
 File.WriteAllText(

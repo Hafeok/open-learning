@@ -15,9 +15,13 @@ const host = {
     async start() {
         this.changed = {};
         this.requests = [];
+        this.redirectsIndex = false;
         this.server = createServer(async (request, response) => {
             const path = new URL(request.url, 'http://localhost').pathname.slice(1);
             this.requests.push(path);
+            if (this.redirectsIndex && path === 'index.html') {
+                return response.writeHead(308, { location: '/' }).end();
+            }
             const read = async p => this.changed[p] ?? await readFile(new URL(p, site));
             const [file, body] = await read(path || 'index.html').then(b => [path || 'index.html', b])
                 .catch(async () => ['index.html', await read('index.html')]);
@@ -224,6 +228,80 @@ test('a subject without sound is not fetched, and its sound can be chosen again'
     await open();
     await expect(page.getByRole('button', { name: 'Læs op' }).first()).toBeVisible();
     expect(fetched()).toEqual([]);
+});
+
+test('a site that is open to all waits with the sound until an adult chooses it', async ({ page }) => {
+    const manifest = JSON.parse(await published('content/manifest.json'));
+    const names = JSON.parse(await published('content/index.json')).modules
+        .find(m => m.summary.conceptId === 'sammensatte-ord').recordings.map(n => `speech/${n}.mp3`);
+    const speech = manifest.files.filter(f => names.includes(f.path));
+    manifest.files = manifest.files.filter(f => !/^(speech|figures|tree\/species)\//.test(f.path)).concat(speech);
+    manifest.speechIsChosen = true;
+    host.changed['content/manifest.json'] = JSON.stringify(manifest);
+    const inside = speech.map(f => `content/${f.path}`).filter(p => p !== recording);
+    const fetched = () => host.requests.filter(r => r.startsWith('content/speech/')).sort();
+
+    await page.goto(host.url);
+    const choose = page.getByRole('link', { name: 'Til en voksen: Vælg, hvad der kan læses højt' });
+    await expect(choose).toBeVisible();
+    // The question is on the card, so it always has sound.
+    await expect.poll(fetched).toContain(recording);
+    await page.waitForTimeout(1000);
+    expect(fetched().filter(f => inside.includes(f))).toEqual([]);
+
+    await choose.click();
+    const all = page.getByRole('button', { name: /^Alle fag, \d+ MB$/ });
+    await expect(all).toHaveAttribute('aria-pressed', 'false');
+    await all.click();
+    await expect(all).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(fetched).toEqual(expect.arrayContaining(inside));
+
+    // The choice is remembered.
+    await page.goto(host.url);
+    await expect(page.getByRole('heading', { name: 'Hvem er du?' })).toBeVisible();
+    await expect(choose).toHaveCount(0);
+});
+
+test('a recording in a pack is played before it is on the device', async ({ page }) => {
+    await publishRecording();
+    const sound = host.changed[recording];
+    delete host.changed[recording];
+    const manifest = JSON.parse(host.changed['content/manifest.json']);
+    Object.assign(manifest.files.find(f => `content/${f.path}` === recording), { pack: 'packs/1.bin', offset: 3, size: sound.length });
+    host.changed['content/manifest.json'] = JSON.stringify(manifest);
+    // The background gets a damaged pack and keeps nothing of it, so the tap has to fetch it again.
+    host.changed['content/packs/1.bin'] = 'damaged';
+    await page.addInitScript(() => {
+        window.played = [];
+        window.Audio = class extends Audio {
+            constructor() {
+                super();
+                this.addEventListener('ended', () => window.played.push(this.src));
+            }
+        };
+    });
+    await page.goto(host.url);
+    await page.getByRole('button', { name: 'Profil 1' }).click();
+    await page.evaluate(() => Blazor.navigateTo('modul/sammensatte-ord'));
+    await expect.poll(() => host.requests).toContain('content/packs/1.bin');
+    host.changed['content/packs/1.bin'] = Buffer.concat([Buffer.from('abc'), sound, Buffer.from('def')]);
+    await page.getByRole('button', { name: 'Læs op' }).first().click();
+    await expect.poll(() => page.evaluate(() => window.played)).toEqual([expect.stringMatching(/^blob:/)]);
+    expect(host.requests).not.toContain(recording);
+});
+
+test('opens without a network from a host that redirects index.html', async ({ page, context }) => {
+    host.redirectsIndex = true;
+    await publishWithoutTheRest();
+    await page.goto(host.url);
+    await expect(page.getByRole('heading', { name: 'Hvem er du?' })).toBeVisible();
+    await ready(page);
+    await host.stop();
+    await page.close();
+
+    const offline = await context.newPage();
+    await offline.goto(`${host.url}foraeldre`);
+    await expect(version(offline)).toContainText('Der er ikke forbindelse');
 });
 
 test('a damaged recording does not stop new content', async ({ page }) => {

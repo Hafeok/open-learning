@@ -1,3 +1,4 @@
+using Fundament.Domain.Content;
 using Fundament.Domain.Learning;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
@@ -5,7 +6,7 @@ using Microsoft.JSInterop;
 namespace Fundament.App.Services;
 
 /// <summary>A recording in the published content.</summary>
-public sealed record Recording(string Path, string Sha256);
+public sealed record Recording(ManifestFile File);
 
 /// <summary>What the browser offers: speech, dragging, files and settings that stay on this device.</summary>
 public sealed class Device(IJSRuntime js)
@@ -55,9 +56,9 @@ public sealed class Device(IJSRuntime js)
 
     public Task WriteProfilesAsync(IEnumerable<string> profiles) => WriteAsync(ProfilesKey, string.Join(';', profiles));
 
-    /// <summary>The subjects this device fetches no recordings for.</summary>
-    public async Task<IReadOnlyList<string>> ReadSilentSubjectsAsync() =>
-        (await ReadAsync(SilentKey))?.Split(';', StringSplitOptions.RemoveEmptyEntries) ?? [];
+    /// <summary>The subjects this device fetches no recordings for, or null when no adult has chosen.</summary>
+    public async Task<IReadOnlyList<string>?> ReadSilentSubjectsAsync() =>
+        (await ReadAsync(SilentKey))?.Split(';', StringSplitOptions.RemoveEmptyEntries);
 
     public Task WriteSilentSubjectsAsync(IEnumerable<string> subjects) => WriteAsync(SilentKey, string.Join(';', subjects));
 
@@ -124,7 +125,7 @@ public sealed class Device(IJSRuntime js)
 
     /// <summary>Plays a recording. False when it cannot be played, such as when it was never fetched and there is no network.</summary>
     public ValueTask<bool> PlayAsync(Recording recording) =>
-        Module.InvokeAsync<bool>("play", recording.Path, recording.Sha256);
+        Module.InvokeAsync<bool>("play", recording.File);
 
     public ValueTask StopSpeakingAsync() => Module.InvokeVoidAsync("stopSpeaking");
 

@@ -37,7 +37,7 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
     private readonly Dictionary<(string Profile, string Concept), string> currentTasks = [];
     private readonly Dictionary<string, string> figures = [];
     private readonly TaskCompletionSource hasReadSilent = new();
-    private HashSet<string> silent = [];
+    private HashSet<string>? silent; // Null until an adult has chosen.
     private LoadedContent? content;
     private LoadedContent? update;
     private IProgressStore? store;
@@ -106,7 +106,7 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
 
         ContentOpened?.Invoke();
         await device.StartAsync();
-        silent = [.. await device.ReadSilentSubjectsAsync()];
+        silent = (await device.ReadSilentSubjectsAsync())?.ToHashSet();
         library.Unwanted = Unwanted(Content);
         hasReadSilent.TrySetResult();
         BrowserStorage storage = await BrowserStorage.OpenIndexedDbAsync(
@@ -376,7 +376,7 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
     /// <summary>The recording of a text, or null when none is published, or an adult chose not to have it here.</summary>
     public Recording? RecordingOf(string text) =>
         Content.Speech.TryGetValue(Speech.PathOf(text), out ManifestFile? file) && !library.Unwanted.Contains(file.Sha256)
-            ? new(file.Path, file.Sha256)
+            ? new(file)
             : null;
 
     /// <summary>The subjects with recordings in their modules, and how many bytes those take up.</summary>
@@ -385,15 +385,23 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
             .Select(s => (s, Content.SpeechOnlyIn(new HashSet<string> { s.Id }).Sum(f => f.Size)))
             .Where(s => s.Item2 > 0)];
 
-    /// <summary>Whether this device has the recordings in the modules of a subject. It has, until an adult says otherwise.</summary>
-    public bool HasSpeechIn(string subject) => !silent.Contains(subject);
+    /// <summary>Whether this device has the recordings in the modules of a subject.</summary>
+    public bool HasSpeechIn(string subject) => !SilentIn(Content).Contains(subject);
 
-    /// <summary>Chooses whether the modules of a subject have recordings here. Without, they are removed, and they can be fetched again.</summary>
-    public async Task ChooseSpeechAsync(string subject, bool isWanted)
+    /// <summary>Whether the recordings in the modules wait for an adult to choose them. They do where the site is open to all.</summary>
+    public bool SpeechWaitsForChoice => silent is null && Content.SpeechIsChosen;
+
+    /// <summary>Chooses whether the modules of some subjects have recordings here. Without, they are removed, and they can be fetched again.</summary>
+    public async Task ChooseSpeechAsync(IReadOnlyCollection<string> subjects, bool isWanted)
     {
-        if (!(isWanted ? silent.Remove(subject) : silent.Add(subject)))
+        silent = [.. SilentIn(Content)];
+        if (isWanted)
         {
-            return;
+            silent.ExceptWith(subjects);
+        }
+        else
+        {
+            silent.UnionWith(subjects);
         }
 
         await device.WriteSilentSubjectsAsync(silent);
@@ -409,8 +417,12 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
         }
     }
 
-    private IReadOnlySet<string> Unwanted(LoadedContent from) =>
-        silent.Count == 0 ? new HashSet<string>() : from.SpeechOnlyIn(silent).Select(f => f.Sha256).ToHashSet();
+    private HashSet<string> Unwanted(LoadedContent from) =>
+        SilentIn(from) is { Count: > 0 } subjects ? from.SpeechOnlyIn(subjects).Select(f => f.Sha256).ToHashSet() : [];
+
+    // Until an adult has chosen, a device has all of it, or none of it where the site says that it must be chosen.
+    private HashSet<string> SilentIn(LoadedContent from) =>
+        silent ?? (from.SpeechIsChosen ? from.Package.Graph.Subjects.Select(s => s.Id).ToHashSet() : []);
 
     /// <summary>How many of the texts in the modules have a recording.</summary>
     public (int Recorded, int All) SpeechCoverage()

@@ -17,6 +17,16 @@ export async function findMissing(keys) {
 
 export const readBlob = async key => await (await find(key))?.blob() ?? null;
 
+/** A recording that is published together with others and is not on the device yet. Null when it cannot be fetched. */
+export async function fetchFromPack(pack, offset, size) {
+    try {
+        const response = await fetch(new URL(`content/${pack}`, document.baseURI));
+        return response.ok ? (await response.blob()).slice(offset, offset + size, 'audio/mpeg') : null;
+    } catch {
+        return null;
+    }
+}
+
 export const read = async key => await (await find(key))?.text() ?? null;
 
 export const write = async (key, text) => { await (await open())?.put(url(key), new Response(text)); };

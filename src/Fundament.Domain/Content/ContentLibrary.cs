@@ -15,6 +15,12 @@ public sealed record LoadedContent(
     IReadOnlyDictionary<string, ManifestFile> Figures,
     IReadOnlyDictionary<string, ManifestFile> Speech)
 {
+    /// <summary>
+    /// Whether a device waits with the recordings in the modules until an adult chooses them. A site that is open to all
+    /// says so, because they take up hundreds of MB. See Fundament.Publishing.
+    /// </summary>
+    public bool SpeechIsChosen { get; init; }
+
     /// <summary>The animals, or null when the content has no tree.</summary>
     public AnimalTree? Tree { get; init; }
 
@@ -45,6 +51,16 @@ public sealed record ManifestFile(string Path, string Sha256)
 {
     /// <summary>How many bytes it takes up. 0 when the manifest does not tell.</summary>
     public long Size { get; init; }
+
+    /// <summary>The file it is published in together with others, or null when it is a file of its own. See Fundament.Publishing.</summary>
+    public string? Pack { get; init; }
+
+    /// <summary>Where in the pack it begins.</summary>
+    public long Offset { get; init; }
+
+    /// <summary>Reads it from the pack. Empty when the pack is too short, and then the hash is wrong.</summary>
+    public byte[] ReadFrom(byte[] pack) =>
+        Offset >= 0 && Size >= 0 && Offset + Size <= pack.Length ? pack[(int)Offset..(int)(Offset + Size)] : [];
 
     [JsonIgnore]
     public bool IsSpeech => Path.StartsWith(Speech.Folder, StringComparison.Ordinal);
@@ -255,9 +271,11 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
         FilesFetched?.Invoke();
         try
         {
-            foreach (ManifestFile[] some in rest.Where(f => lacking.Contains(f.Sha256)).DistinctBy(f => f.Sha256).ToArray().Chunk(AtOnce))
+            IGrouping<string, ManifestFile>[] published = [.. rest
+                .Where(f => lacking.Contains(f.Sha256)).DistinctBy(f => f.Sha256).GroupBy(f => f.Pack ?? f.Path)];
+            foreach (IGrouping<string, ManifestFile>[] some in published.Chunk(AtOnce))
             {
-                await Task.WhenAll(some.Select(KeepAsync));
+                await Task.WhenAll(some.Select(f => KeepAsync(f.Key, f)));
                 FilesFetched?.Invoke();
             }
         }
@@ -267,25 +285,30 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
             FilesFetched?.Invoke();
         }
 
-        async Task KeepAsync(ManifestFile file)
+        async Task KeepAsync(string path, IEnumerable<ManifestFile> files)
         {
-            if (!underway.Add(file.Sha256))
+            ManifestFile[] mine = [.. files.Where(f => underway.Add(f.Sha256))];
+            if (mine.Length == 0)
             {
                 return;
             }
 
             try
             {
-                byte[] bytes = await source.ReadFileAsync(file.Path);
-                if (HashOf(bytes) == file.Sha256 && !Unwanted.Contains(file.Sha256))
+                byte[] fetched = await source.ReadFileAsync(path);
+                foreach (ManifestFile file in mine)
                 {
-                    await (file.IsSpeech ? cache.WriteSpeechAsync(file.Sha256, bytes) : cache.WriteFileAsync(file.Sha256, Encoding.UTF8.GetString(bytes)));
-                    lacking.Remove(file.Sha256);
+                    byte[] bytes = file.Pack is null ? fetched : file.ReadFrom(fetched);
+                    if (HashOf(bytes) == file.Sha256 && !Unwanted.Contains(file.Sha256))
+                    {
+                        await (file.IsSpeech ? cache.WriteSpeechAsync(file.Sha256, bytes) : cache.WriteFileAsync(file.Sha256, Encoding.UTF8.GetString(bytes)));
+                        lacking.Remove(file.Sha256);
+                    }
                 }
             }
             finally
             {
-                underway.Remove(file.Sha256);
+                underway.ExceptWith(mine.Select(f => f.Sha256));
             }
         }
     }
@@ -361,6 +384,7 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
                 manifest.Files.Where(f => f.IsFigure).ToDictionary(f => Path.GetFileNameWithoutExtension(f.Path)),
                 manifest.Files.Where(f => f.IsSpeech).ToDictionary(f => f.Path))
             {
+                SpeechIsChosen = manifest.SpeechIsChosen,
                 Tree = AnimalTree.Read(byPath),
                 Elements = SubstanceTable.Read(byPath),
                 Index = index,
@@ -376,6 +400,8 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
 
     internal sealed record Manifest(string Version, int Schema, IReadOnlyList<ManifestFile> Files)
     {
+        public bool SpeechIsChosen { get; init; }
+
         [JsonIgnore]
         public IEnumerable<ManifestFile> NeededToOpen => Files.Where(f => f.IsNeededToOpen);
     }
