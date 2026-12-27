@@ -46,6 +46,7 @@ flowchart LR
 
 Uden variablen springes udlægningen over.
 
+- En ny enhed henter kun lyd til spørgsmål og knapper, til en voksen vælger fag under *Forældre* og *Lyd*. `prepare.sh` skriver det i manifestet. På serveren derhjemme hentes al lyd af sig selv.
 - Del kun dit eget domæne, ikke `pages.dev`-adressen. Browseren gemmer fremskridtet pr. adresse, så det følger ikke med, hvis adressen skiftes.
 - Slå ikke *Web Analytics* til. Det lægger et script i siden, og Fundament har ingen tracking.
 - Cloudflare ser IP-adresser og hvilke filer der hentes, som enhver anden vært, men aldrig navn, alder eller svar.

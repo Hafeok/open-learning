@@ -23,6 +23,7 @@ public sealed class SpeechPacksTests : IDisposable
         Dictionary<string, ManifestFile> files = ReadManifest();
         Assert.Equal(recordings.Keys.Append("a.ttl").Order(), files.Keys.Order());
         Assert.Null(files["a.ttl"].Pack);
+        Assert.Contains("\"speechIsChosen\":true", File.ReadAllText(Path.Combine(root, "manifest.json")));
         foreach ((string path, byte[] bytes) in recordings)
         {
             byte[] pack = File.ReadAllBytes(Path.Combine(root, files[path].Pack!));

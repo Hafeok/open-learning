@@ -230,6 +230,38 @@ test('a subject without sound is not fetched, and its sound can be chosen again'
     expect(fetched()).toEqual([]);
 });
 
+test('a site that is open to all waits with the sound until an adult chooses it', async ({ page }) => {
+    const manifest = JSON.parse(await published('content/manifest.json'));
+    const names = JSON.parse(await published('content/index.json')).modules
+        .find(m => m.summary.conceptId === 'sammensatte-ord').recordings.map(n => `speech/${n}.mp3`);
+    const speech = manifest.files.filter(f => names.includes(f.path));
+    manifest.files = manifest.files.filter(f => !/^(speech|figures|tree\/species)\//.test(f.path)).concat(speech);
+    manifest.speechIsChosen = true;
+    host.changed['content/manifest.json'] = JSON.stringify(manifest);
+    const inside = speech.map(f => `content/${f.path}`).filter(p => p !== recording);
+    const fetched = () => host.requests.filter(r => r.startsWith('content/speech/')).sort();
+
+    await page.goto(host.url);
+    const choose = page.getByRole('link', { name: 'Til en voksen: Vælg, hvad der kan læses højt' });
+    await expect(choose).toBeVisible();
+    // The question is on the card, so it always has sound.
+    await expect.poll(fetched).toContain(recording);
+    await page.waitForTimeout(1000);
+    expect(fetched().filter(f => inside.includes(f))).toEqual([]);
+
+    await choose.click();
+    const all = page.getByRole('button', { name: /^Alle fag, \d+ MB$/ });
+    await expect(all).toHaveAttribute('aria-pressed', 'false');
+    await all.click();
+    await expect(all).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(fetched).toEqual(expect.arrayContaining(inside));
+
+    // The choice is remembered.
+    await page.goto(host.url);
+    await expect(page.getByRole('heading', { name: 'Hvem er du?' })).toBeVisible();
+    await expect(choose).toHaveCount(0);
+});
+
 test('a recording in a pack is played before it is on the device', async ({ page }) => {
     await publishRecording();
     const sound = host.changed[recording];

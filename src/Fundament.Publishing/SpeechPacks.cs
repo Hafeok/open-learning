@@ -59,6 +59,9 @@ public static class SpeechPacks
             Write(root, pack);
         }
 
+        // Such a host is open to all, and a visitor should not get hundreds of MB without asking for them.
+        manifest["speechIsChosen"] = true;
+
         // The version tells what the content is, and that is the same.
         File.WriteAllText(manifestFile, manifest.ToJsonString(new JsonSerializerOptions { WriteIndented = false }));
     }

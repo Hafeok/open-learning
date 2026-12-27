@@ -5,7 +5,7 @@
 #   bash server/cloudflare/prepare.sh artifacts/site/wwwroot
 #
 # The free plan takes at most 20,000 files of at most 25 MiB each. Cloudflare compresses by itself, and the recordings
-# are put together in packs. The home server does not need this.
+# are put together in packs. A device then waits with the sound until an adult chooses it. The home server does not need this.
 set -euo pipefail
 
 site=${1:?"Which folder has the site?"}

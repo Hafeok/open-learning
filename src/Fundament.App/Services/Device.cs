@@ -56,9 +56,9 @@ public sealed class Device(IJSRuntime js)
 
     public Task WriteProfilesAsync(IEnumerable<string> profiles) => WriteAsync(ProfilesKey, string.Join(';', profiles));
 
-    /// <summary>The subjects this device fetches no recordings for.</summary>
-    public async Task<IReadOnlyList<string>> ReadSilentSubjectsAsync() =>
-        (await ReadAsync(SilentKey))?.Split(';', StringSplitOptions.RemoveEmptyEntries) ?? [];
+    /// <summary>The subjects this device fetches no recordings for, or null when no adult has chosen.</summary>
+    public async Task<IReadOnlyList<string>?> ReadSilentSubjectsAsync() =>
+        (await ReadAsync(SilentKey))?.Split(';', StringSplitOptions.RemoveEmptyEntries);
 
     public Task WriteSilentSubjectsAsync(IEnumerable<string> subjects) => WriteAsync(SilentKey, string.Join(';', subjects));
 

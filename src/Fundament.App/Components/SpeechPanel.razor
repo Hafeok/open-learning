@@ -7,10 +7,13 @@
         Slår du et fag fra, slettes dets lyd her, så der bliver mere plads. Knapper og spørgsmålene på kortene kan altid læses højt.
     </p>
     <div class="f-row label" role="group" aria-label="Fag med lyd">
+        <button class="f-btn" aria-pressed="@(HasAll ? "true" : "false")" @onclick="() => State.ChooseSpeechAsync(Ids, !HasAll)">
+            Alle fag, @Megabytes(subjects.Sum(s => s.Size))
+        </button>
         @foreach ((Subject subject, long size) in subjects)
         {
             <button class="f-btn" @key="subject.Id" aria-pressed="@(State.HasSpeechIn(subject.Id) ? "true" : "false")"
-                    @onclick="() => State.ChooseSpeechAsync(subject.Id, !State.HasSpeechIn(subject.Id))">
+                    @onclick="() => State.ChooseSpeechAsync([subject.Id], !State.HasSpeechIn(subject.Id))">
                 <Icon Name="@subject.Id" />@subject.Label, @Megabytes(size)
             </button>
         }
@@ -23,6 +26,10 @@
 
 @code {
     private IReadOnlyList<(Subject Subject, long Size)> subjects = [];
+
+    private string[] Ids => [.. subjects.Select(s => s.Subject.Id)];
+
+    private bool HasAll => subjects.All(s => State.HasSpeechIn(s.Subject.Id));
 
     protected override void OnInitialized() => subjects = State.SpeechSizes();
 

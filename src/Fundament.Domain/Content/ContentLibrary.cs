@@ -15,6 +15,12 @@ public sealed record LoadedContent(
     IReadOnlyDictionary<string, ManifestFile> Figures,
     IReadOnlyDictionary<string, ManifestFile> Speech)
 {
+    /// <summary>
+    /// Whether a device waits with the recordings in the modules until an adult chooses them. A site that is open to all
+    /// says so, because they take up hundreds of MB. See Fundament.Publishing.
+    /// </summary>
+    public bool SpeechIsChosen { get; init; }
+
     /// <summary>The animals, or null when the content has no tree.</summary>
     public AnimalTree? Tree { get; init; }
 
@@ -378,6 +384,7 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
                 manifest.Files.Where(f => f.IsFigure).ToDictionary(f => Path.GetFileNameWithoutExtension(f.Path)),
                 manifest.Files.Where(f => f.IsSpeech).ToDictionary(f => f.Path))
             {
+                SpeechIsChosen = manifest.SpeechIsChosen,
                 Tree = AnimalTree.Read(byPath),
                 Elements = SubstanceTable.Read(byPath),
                 Index = index,
@@ -393,6 +400,8 @@ public sealed partial class ContentLibrary(IContentSource source, IContentCache 
 
     internal sealed record Manifest(string Version, int Schema, IReadOnlyList<ManifestFile> Files)
     {
+        public bool SpeechIsChosen { get; init; }
+
         [JsonIgnore]
         public IEnumerable<ManifestFile> NeededToOpen => Files.Where(f => f.IsNeededToOpen);
     }
