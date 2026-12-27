@@ -41,7 +41,7 @@ Hvorfor den findes, og hvem den er til, står i [00-hvorfor.md](00-hvorfor.md).
 
 ### Hvor langt er den?
 
-Den kan bruges, men er ikke færdig. Kortet har omkring 1.200 emner i 20 fag. Knap 80 af dem har et modul, man kan øve sig i, og de ligger i matematik, dansk, fysik, kemi og biologi. Resten kan ses på kortet og venter. Nogle tekster mangler stadig en lydfil. Alt indhold er på dansk.
+Udgave 1.0 har 360 moduler i 20 fag og ti mål, og alle emner på vejen til et mål har et modul. Kortet har omkring 1.200 emner. De 855, der endnu ikke har et modul, kan ses på kortet og venter. Alle tekster har en lydfil. Alt indhold er på dansk.
 
 ## Ingen tracking
 
