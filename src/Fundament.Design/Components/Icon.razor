@@ -8,8 +8,8 @@ else if (Name == "check")
 }
 else if (Name == "source")
 {
-    @* An open book: where it is written. *@
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-13C17 4.5 14 5 12 6.5zM12 6.5v13" /></svg>
+    @* A page under a magnifying glass: looked up and checked. Not a book, which looks like reading aloud. *@
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 9V2.5H4v19h6M8 7h6.5M8 11.5h3" /><circle cx="15.5" cy="15.5" r="3.7" /><path d="M18.3 18.3l3.2 3.2" /></svg>
 }
 else if (Name == "hint")
 {
@@ -27,7 +27,8 @@ else if (Name == "tree")
 }
 else if (Name == "speaker")
 {
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" /><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18.2 6.3a8.5 8.5 0 0 1 0 11.4" /></svg>
+    @* Fills the field, so it is seen from across a table. *@
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9v6h3.8L12 20V4L5.8 9z" fill="currentColor" /><path d="M15.5 8.8a4.6 4.6 0 0 1 0 6.4M18.7 5.6a9.2 9.2 0 0 1 0 12.8" /></svg>
 }
 else if (Name == "down")
 {
@@ -64,7 +65,13 @@ else if (Name == "look")
 }
 else if (Name == "try")
 {
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13V4.8a1.7 1.7 0 0 1 3.4 0V11l5.2 1.1a2.3 2.3 0 0 1 1.8 2.7L18.5 21H10.5L5.4 15.2a1.7 1.7 0 0 1 2.4-2.4L9 14" /></svg>
+    @* A piece of a puzzle: something to solve. *@
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4.2a2.9 2.9 0 1 1 5.6 0H18v4.2a2.9 2.9 0 1 1 0 5.6v2.7H4z" fill="currentColor" /></svg>
+}
+else if (Name == "another")
+{
+    @* The same piece, and an arrow over it: leave this one and take the next. *@
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5a9.5 9.5 0 0 1 18 0M21.5 3v5.5H16" /><path d="M4 9h4.2a2.9 2.9 0 1 1 5.6 0H18v4.2a2.9 2.9 0 1 1 0 5.6v2.7H4z" transform="translate(3.2 7) scale(.74)" stroke-width="2" fill="currentColor" /></svg>
 }
 else if (Name == "play")
 {
@@ -222,7 +229,7 @@ else
     /// <summary>The drawings that are not a subject. What each one means is in the README of the design system.</summary>
     public static readonly IReadOnlyList<string> Signs =
     [
-        "home", "back", "next", "up", "down", "check", "not-yet", "retry", "die", "hint", "play", "try", "look", "built",
+        "home", "back", "next", "up", "down", "check", "not-yet", "retry", "another", "die", "hint", "play", "try", "look", "built",
         "map", "tree", "goal", "whole", "animals", "person", "number", "figure", "speaker", "pencil", "delete",
         "more", "less", "larger", "smaller", "slice", "turn", "pause", "erase", "paper", "clear", "source",
     ];
