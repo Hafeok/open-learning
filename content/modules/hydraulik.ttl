@@ -5,7 +5,7 @@
 # Regnet: 10.000 N på 500 cm2 er 20 N/cm2, så 1 cm2 skal have 20 N. 1 cm op på 500 cm2 er 500 cm3, altså 500 cm ned på 1 cm2.
 # Regnet: 200 bar er 2000 N/cm2, og på 50 cm2 giver det 100.000 N, altså som 10 ton.
 # Tallene regner uden gnidning. Trinnet om gnidning siger det.
-# Tre sprøjter: samme areal, så 6 centimeter delt i to lige store dele er 3.
+# Tre sprøjter: samme areal, så 8 centimeter delt i to lige store dele er 4.
 # Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 # hyd-pump: bilen løftes kun på vej ned, og tanken bliver lidt tommere for hvert pump. I hyd-car-way er røret og mennesket tegnet i samme mål.
 
@@ -55,7 +55,7 @@ f:modul-hydraulik a f:Module ;
       ) ]
     [ f:figure "hyd-pump" ; f:then ( f:hydraulik-pump ) ;
       f:text "Når stemplet går ned, lukker den første klap. Den anden {a:klap} åbner, og {b:olien} skubber bilen lidt op. Så forfra. Sådan virker en donkraft med et håndtag. 5 meter bliver til 50 små tryk på 10 centimeter. Håndtaget er selv en vippe, så du bliver stærk to gange."@da ]
-    [ f:figure "hyd-pump-out" ;
+    [ f:figure "hyd-pump-down" ;
       f:text "Hvordan kommer bilen så ned igen? Klapperne lader jo ikke olien løbe tilbage. Derfor er der en lille skrue ved siden af. Drejer man den, åbner der sig en vej hjem til tanken. Bilens vægt presser {b:olien} ud, og bilen synker langsomt ned."@da ]
     [ f:figure "hyd-digger" ; f:then ( f:hydraulik-gravemaskine ) ;
       f:text "I en gravemaskine pumper en motor i stedet for dig. Hver del af armen har sit eget {b:rør med stempel}. Det hedder en cylinder. Ét løfter, ét strækker, og ét drejer skovlen. Her ser du det, der løfter. Føreren åbner og lukker for olien med to håndtag."@da ;
@@ -279,7 +279,7 @@ f:tekst-hydraulik-bloed a f:Passage ; f:lines (
   ) .
 
 f:hydraulik-tre-sproejter a f:NumberTask ; f:exercises f:hydraulik ;
-  f:prompt "Tre ens sprøjter med vand sidder på den samme slange. Du trykker den ene 6 centimeter ind. De to andre glider lige let. Hvor mange centimeter går hver af dem ud?"@da ;
-  f:answer 3 ;
+  f:prompt "Tre ens sprøjter med vand sidder på den samme slange. Du trykker den ene 8 centimeter ind. De to andre glider lige let. Hvor mange centimeter går hver af dem ud?"@da ;
+  f:answer 4 ;
   f:hint "Vandet fra din sprøjte skal være et sted. Hvor mange er om at dele det?"@da ;
-  f:because "Vandet kan ikke klemmes, så alt det, du trykker ud, må ind i de to andre. De deler det lige, og det er 3 centimeter til hver."@da .
+  f:because "Vandet kan ikke klemmes, så alt det, du trykker ud, må ind i de to andre. De deler det lige, og det er 4 centimeter til hver."@da .
