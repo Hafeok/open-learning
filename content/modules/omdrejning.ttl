@@ -11,6 +11,8 @@
 # Månen drejer én omgang om sig selv på samme tid, som den kører én gang rundt om Jorden.
 # Omdrejninger i minuttet: plade 33 og en tredjedel, vaskemaskine cirka 1400, tandlægens turbinebor cirka 400.000.
 # Et døgn er regnet efter Solen. Efter stjernerne drejer Jorden én omgang på 23 timer og 56 minutter. Forskellen er for lille til at ændre svaret 7.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Et hjul, der ruller 1 omgang, kommer pi gange sin bredde frem. Sådan er alle hjul, der ruller, regnet.
 
 f:modul-omdrejning a f:Module ;
   f:teaches f:omdrejning ;
@@ -18,24 +20,24 @@ f:modul-omdrejning a f:Module ;
   f:steps (
     [ f:figure "turn-tractor" ;
       f:text "En traktor har {a:små hjul} foran og {b:store hjul} bagtil. De kører lige langt, men de små hjul drejer flest gange. Det kan du tælle dig til."@da ]
-    [ f:figure "turn-one" ;
+    [ f:figure "turn-one" ; f:then ( f:omdrejning-hele-vejen ) ;
       f:text "Sæt {a:et mærke} på hjulet. Når mærket er tilbage, hvor det startede, har hjulet drejet én omgang. Det hedder også en omdrejning."@da ]
-    [ f:figure "turn-half" ;
+    [ f:figure "turn-half" ; f:then ( f:omdrejning-halv-omgang f:omdrejning-syv-hele ) ;
       f:text "Er {a:mærket} lige modsat, har hjulet kun drejet en halv omgang. En halv omgang mere, så er det tilbage."@da ]
-    [ f:figure "turn-clock-degrees" ;
+    [ f:figure "turn-clock-degrees" ; f:then ( f:omdrejning-grader-tre ) ;
       f:text "Man deler en omgang i {a:360 grader}. En kvart omgang er 90, og en halv er 180. Det er en gammel aftale. 360 er et godt tal, fordi det kan deles lige på mange måder."@da ]
-    [ f:figure "turn-spots" ;
+    [ f:figure "turn-spots" ; f:then ( f:omdrejning-pletter f:omdrejning-snoren f:omdrejning-halve-omgange ) ;
       f:text "Mærket er våd maling. Hver gang det rører vejen, sætter det en plet. {a:Pletten ved starten} tæller ikke med, for dér har hjulet ikke drejet endnu. Her er 3 omgange."@da ]
-    [ f:figure "turn-ways" ;
+    [ f:figure "turn-ways" ; f:then ( f:omdrejning-med-uret f:omdrejning-to-pladser-mere ) ;
       f:text "Et hjul kan dreje to veje. {a:Med uret} er den vej, viserne på et ur går. {b:Mod uret} er den anden vej."@da ]
-    [ f:figure "turn-same-way" ;
+    [ f:figure "turn-same-way" ; f:then ( f:omdrejning-lille-og-stort ) ;
       f:text "Her har to hjul rullet lige langt. {b:Det store hjul} har drejet 1 omgang. {a:Det lille hjul} kommer et kortere stykke frem for hver omgang, så det må dreje 3 gange."@da ]
-    [ f:figure "turn-pi" ;
+    [ f:figure "turn-pi" ; f:then ( f:omdrejning-fire-hjul ) ;
       f:text "Hvor langt kommer hjulet på én omgang? Læg {b:hjulets bredde} ned ad vejen. Den er der 3 gange og så {a:lidt til}. Det gælder alle runde hjul, store og små. Tallet hedder pi, og det er lidt over 3."@da ;
       f:sources (
         [ f:claim "Tallet pi er cirka 3,14."@da ; f:title "Pi (matematisk begreb)" ; f:url <https://lex.dk/pi_-_matematisk_begreb> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "turn-disc-two" ;
+    [ f:figure "turn-disc-two" ; f:then ( f:omdrejning-fart-paa-skiven ) ;
       f:text "Du sidder {a:yderst} på en karrusel, og en ven sidder {b:inderst}. I drejer lige mange omgange. Men din ring er længere, så du kører hurtigst. Derfor suser det mest yderst."@da ]
     [ f:figure "turn-rpm" ;
       f:text "Hvor hurtigt noget drejer, siger man i omdrejninger i minuttet. En gammel plade drejer 33. En vaskemaskine kan dreje 1400, når den slynger. Et bor hos tandlægen kan dreje 400.000."@da ;
@@ -44,7 +46,7 @@ f:modul-omdrejning a f:Module ;
         [ f:claim "Vaskemaskiner i hjemmet slynger med 1000 til 1400 omdrejninger i minuttet."@da ; f:title "Washing machine" ; f:url <https://en.wikipedia.org/wiki/Washing_machine> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Et tandlægebor kan dreje 400.000 gange i minuttet."@da ; f:title "Dental drill" ; f:url <https://en.wikipedia.org/wiki/Dental_drill> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "turn-earth" ;
+    [ f:figure "turn-earth" ; f:then ( f:omdrejning-doegn ) ;
       f:text "Du sidder selv på noget, der drejer. {b:Jorden} drejer én omgang om sig selv på et døgn. Du mærker det ikke, for alt omkring dig følger med, også luften."@da ]
     [ f:figure "turn-moon-face" ;
       f:text "Månen kører rundt om {b:Jorden}. Imens drejer den også om sig selv, præcis én omgang for hver tur. Derfor vender {a:den samme side} altid mod os."@da ;
@@ -54,21 +56,21 @@ f:modul-omdrejning a f:Module ;
   ) ;
   f:tasks (
     f:omdrejning-hele-vejen
-    f:omdrejning-pletter
-    f:omdrejning-med-uret
     f:omdrejning-halv-omgang
-    f:omdrejning-lille-og-stort
     f:omdrejning-syv-hele
-    f:omdrejning-snoren
-    f:omdrejning-fire-hjul
-    f:omdrejning-karrusel
-    f:omdrejning-to-pladser-mere
-    f:omdrejning-halve-omgange
-    f:omdrejning-moenter
-    f:omdrejning-karrusel-inderst
     f:omdrejning-grader-tre
-    f:omdrejning-doegn
+    f:omdrejning-pletter
+    f:omdrejning-snoren
+    f:omdrejning-halve-omgange
+    f:omdrejning-med-uret
+    f:omdrejning-to-pladser-mere
+    f:omdrejning-lille-og-stort
+    f:omdrejning-fire-hjul
     f:omdrejning-fart-paa-skiven
+    f:omdrejning-doegn
+    f:omdrejning-karrusel-inderst
+    f:omdrejning-karrusel
+    f:omdrejning-moenter
   ) .
 
 f:omdrejning-hele-vejen a f:SortTask ; f:exercises f:omdrejning ;
@@ -155,7 +157,7 @@ f:omdrejning-moenter a f:NumberTask ; f:exercises f:omdrejning ;
   f:figure "turn-coins" ;
   f:prompt "Gæt først, og prøv så med to ens mønter. Den ene ligger stille, og den anden ruller hele vejen rundt om den. Hvor mange omgange drejer mønten, der ruller?"@da ;
   f:answer 2 ;
-  f:hint "Tæl, hver gang billedet på mønten vender rigtigt igen. Hvordan vender det, når du er halvvejs?"@da ;
+  f:hint "Tæl, hver gang billedet på mønten vender rigtigt igen. Mønten både ruller og kører rundt. Hvordan vender billedet, når du er halvvejs?"@da ;
   f:because "Halvvejs har mønten allerede drejet 1 hel omgang. Den ene omgang kommer af at rulle, og den anden kommer af, at den kører rundt i en ring."@da ;
   f:sources (
     [ f:claim "Mønten, der ruller rundt om en anden, er en kendt gåde."@da ; f:title "Coin rotation paradox" ; f:url <https://en.wikipedia.org/wiki/Coin_rotation_paradox> ; f:read "2026-12-25"^^xsd:date ]

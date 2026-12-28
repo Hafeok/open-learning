@@ -13,6 +13,8 @@
 # Underarmen er den tredje slags: støtten er albuen, og biceps sidder få centimeter fra den.
 # Arkimedes levede fra cirka 287 til 212 før vor tidsregning. Citatet er gengivet af Pappos og er ikke bevaret fra Arkimedes selv.
 # Lige meget arbejde på begge sider gælder uden gnidning.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Hånd og sten flytter sig i samme forhold som deres afstande til støtten. Pilens størrelse følger det tryk, der skal til.
 
 f:modul-vaegtstang a f:Module ;
   f:teaches f:vaegtstang ;
@@ -25,24 +27,24 @@ f:modul-vaegtstang a f:Module ;
       f:text "En vægtstang er en lang stang, der hviler på en støtte. Den virker som en vippe. Når {b:du trykker} den ene ende ned, går {a:stenen} op."@da ]
     [ f:figure "lever-near" ;
       f:text "{a:Stenen} ligger tæt på støtten, og {b:din hånd} er langt fra støtten. Så er det let at løfte, også selv om stenen er meget tung."@da ]
-    [ f:figure "lever-far" ;
+    [ f:figure "lever-far" ; f:then ( f:vaegtstang-let-eller-tungt f:vaegtstang-hvor-skal-stenen-ligge ) ;
       f:text "Her er støtten flyttet. Nu er {a:stenen} langt fra støtten, og {b:din hånd} er tæt på. Så er det meget tungt."@da ]
-    [ f:figure "lever-trade" ;
+    [ f:figure "lever-trade" ; f:then ( f:vaegtstang-hvem-flytter-sig-laengst ) ;
       f:text "Du får det ikke gratis. {b:Din hånd} skal trykke et langt stykke ned, men {a:stenen} kommer kun lidt op."@da ]
-    [ f:figure "lever-work" ;
+    [ f:figure "lever-work" ; f:then ( f:vaegtstang-hvor-hoejt ) ;
       f:text "Sådan er det altid. Du kan løfte {a:hårdt et kort stykke} eller trykke {b:let et langt stykke}. Det koster lige meget i alt. En vægtstang gør ikke arbejdet mindre, den gør det kun lettere hvert øjeblik."@da ]
-    [ f:figure "lever-tools" ;
+    [ f:figure "lever-tools" ; f:then ( f:vaegtstang-saksen ) ;
       f:text "Der er vægtstænger mange steder. I en saks sidder støtten i midten, hvor de to dele er samlet. På en trillebør er hjulet støtten, og det sidder for enden."@da ]
-    [ f:figure "lever-three-kinds" ;
+    [ f:figure "lever-three-kinds" ; f:then ( f:vaegtstang-hvor-er-stoetten ) ;
       f:text "{b:Pilen} er din hånd, og {a:kuglen} er det tunge. I en saks er støtten i midten. På en trillebør ligger det tunge i midten. Der er også en tredje slags, hvor hånden er i midten."@da ;
       f:sources (
         [ f:claim "En saks og en trillebør er to forskellige slags vægtstænger."@da ; f:title "Lever" ; f:url <https://en.wikipedia.org/wiki/Lever> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "lever-arm" ;
       f:text "Den tredje slags sidder på dig selv. Albuen er støtten. {b:Musklen} trækker lige ved albuen, og {a:kuglen} er langt ude. Så skal musklen trække meget hårdere, end kuglen er tung. Til gengæld flytter hånden sig langt og hurtigt."@da ]
-    [ f:figure "lever-door" ;
+    [ f:figure "lever-door" ; f:then ( f:vaegtstang-skub-til-doeren f:vaegtstang-doerens-afstande ) ;
       f:text "Prøv med en dør. Skub helt ude ved håndtaget, det er {a:let}. Skub så tæt på hængslet, det er {b:svært}. Pas på fingrene. Døren er lige tung begge gange. Kun afstanden er ny."@da ]
-    [ f:figure "lever-measure" ;
+    [ f:figure "lever-measure" ; f:then ( f:vaegtstang-maal-afstanden f:vaegtstang-hvor-skal-haanden-vaere ) ;
       f:text "Afstanden bliver målt fra støtten. Sæt nul på målebåndet ud for støtten, og se, hvor langt der er ud til {a:hånden}."@da ]
     [ f:figure "lever-archimedes" ;
       f:text "For over 2200 år siden skal Arkimedes have sagt: Giv mig et sted at stå, så kan jeg flytte {b:Jorden}. Ideen passer. Men hans hånd skulle flytte sig helt umuligt langt for at løfte Jorden et hår."@da ;
@@ -52,16 +54,16 @@ f:modul-vaegtstang a f:Module ;
   ) ;
   f:tasks (
     f:vaegtstang-let-eller-tungt
-    f:vaegtstang-maal-afstanden
-    f:vaegtstang-skub-til-doeren
-    f:vaegtstang-hvor-skal-haanden-vaere
     f:vaegtstang-hvor-skal-stenen-ligge
-    f:vaegtstang-hvor-er-stoetten
-    f:vaegtstang-hvor-hoejt
     f:vaegtstang-hvem-flytter-sig-laengst
+    f:vaegtstang-hvor-hoejt
     f:vaegtstang-saksen
-    f:vaegtstang-lineal-og-blyant
+    f:vaegtstang-hvor-er-stoetten
+    f:vaegtstang-skub-til-doeren
     f:vaegtstang-doerens-afstande
+    f:vaegtstang-maal-afstanden
+    f:vaegtstang-hvor-skal-haanden-vaere
+    f:vaegtstang-lineal-og-blyant
     f:vaegtstang-hvor-langt-ned
   ) .
 
