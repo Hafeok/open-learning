@@ -1,0 +1,214 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et script staver hvert ord med navnene fra engelsk Wikipedia om det engelske alfabet og sammenligner med prompten.
+# Rim er prøvet på de samme navnes lydskrift. Hver brik er prøvet ved hver tegning. Navnene er skrevet, som et dansk øre hører dem.
+
+f:modul-en-alfabet a f:Module ;
+  f:teaches f:en-alfabet ;
+  f:question "Hvorfor siger en englænder i, når der står E?"@da ;
+  f:steps (
+    [ f:figure "en-abc-row" ;
+      f:text "Det engelske alfabet har {b:26} bogstaver. Du kender dem alle, og de står i den samme rækkefølge som på dansk. Kun {a:Æ, Ø og Å} er ikke med. Træk dem væk, og se, hvad der er tilbage. Men bogstaverne har fået nye navne."@da ;
+      f:sources (
+        [ f:claim "Det engelske alfabet har 26 bogstaver, og hvert har en stor og en lille form."@da ; f:title "English alphabet, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/English_alphabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "en-abc-bee" ;
+      f:text "Lyt: {en:B, C, D, E, G, P, T, V}. Bi, si, di, i, dji, pi, ti, vi. De otte rimer alle sammen, og de rimer på {en:bee}, en bi. På dansk rimer de samme bogstaver også: bé, sé, dé. Der er bare skiftet én vokal ud, og så følger hele familien med."@da ;
+      f:sources (
+        [ f:claim "B, c, d, e, g, p, t og v har alle navne, der ender på den samme lange vokal."@da ; f:title "English alphabet, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/English_alphabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "en-abc-trap" ;
+      f:text "Her er fælden for danskere. {en:A} lyder næsten som æj, {en:E} lyder som det danske i, og {en:I} lyder som aj. Når englænderen siger i, vil din hånd altså skrive {a:I}. Men der skal stå {b:E}."@da ;
+      f:sources (
+        [ f:claim "Navnet på e siges med en lang i-lyd, og navnet på i siges som eye."@da ; f:title "English alphabet, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/English_alphabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:en-alfabet-is ) ]
+    [ f:figure "en-abc-shift" ;
+      f:text "Hvorfor er de byttet rundt? For 600 år siden sagde englænderne {b:E} næsten som os. Så begyndte alle de lange vokaler at flytte sig i munden, én efter én. {b:E} gled op til i og skubbede det gamle {a:I} væk, så det blev til aj. Træk, og se dem flytte."@da ;
+      f:sources (
+        [ f:claim "Fra cirka 1400 til 1700 ændrede alle de lange vokaler i engelsk sig."@da ; f:title "Great Vowel Shift, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Great_Vowel_Shift> ; f:read "2026-12-28"^^xsd:date ]
+        [ f:claim "Navnene på a, b, c og d viser den store vokalændring, når man sammenligner engelsk og fransk."@da ; f:title "Alphabet, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Alphabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "en-abc-stay" ;
+      f:text "Lyt så til {en:F, L, M, N, S, X}. De lyder næsten som på dansk: æf, æl, æm, æn, æs, æks. Hvorfor flyttede de ikke med? Vokalen i de navne er {b:kort}, og kun de {a:lange} vokaler flyttede sig. Et navn kan altså fortælle, hvad der skete for 600 år siden."@da ;
+      f:sources (
+        [ f:claim "Navnene på f, l, m, n og s er de samme i engelsk og fransk, fordi korte vokaler næsten ikke blev ændret."@da ; f:title "Alphabet, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Alphabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "en-abc-g-j" ;
+      f:text "{en:G} og {en:J} er lette at bytte om, for begge begynder med en lyd som dj. Lyt til slutningen. {en:G} ender som {en:bee}, for den er med i bi-familien. {en:J} ender som {en:K}, og de to er naboer i alfabetet: djæj, kæj."@da ;
+      f:sources (
+        [ f:claim "G hedder gee, j hedder jay, og k hedder kay."@da ; f:title "English alphabet, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/English_alphabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:en-alfabet-bi-familien ) ]
+    [ f:figure "en-abc-h" ;
+      f:text "{en:H} hedder æjtsj, og der er slet ingen h-lyd i navnet. Romerne sagde ha. Men folk holdt op med at sige h, og så lød ha næsten som a. For at høre forskel lavede de navnet om til noget med mere lyd i. Det endte som {en:aitch}."@da ;
+      f:sources (
+        [ f:claim "Lyden h forsvandt, så navnet ha blev svært at skille fra a. Navnet blev lavet om og endte som aitch på engelsk."@da ; f:title "History of the Latin alphabet, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/History_of_the_Latin_alphabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "en-abc-double-u" ;
+      f:text "{en:W} hedder {en:double u}, altså dobbelt-u. Vi siger dobbelt-vé, og begge har ret. Dengang W blev til, var U og V det samme bogstav, skrevet på to måder. Vi gav navn efter {a:den spidse}, og englænderne gav navn efter {b:den runde}."@da ;
+      f:sources (
+        [ f:claim "Navnet double u stammer fra en tid, hvor w var to u'er, og u og v var ikke skilt ad."@da ; f:title "W, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/W> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "en-abc-y-r" ;
+      f:text "{en:Y} hedder waj, som ordet {en:why}, hvorfor. {en:R} hedder næsten bare et langt a, som ordet {en:are}. I USA siger man r'et med til sidst."@da ;
+      f:sources (
+        [ f:claim "Y hedder wye, og r hedder ar, som i USA siges med et r til sidst."@da ; f:title "English alphabet, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/English_alphabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "en-abc-o-u-q" ;
+      f:text "{en:O} er ikke helt som vores. Det begynder næsten som å og glider over i u: åu. {en:U} hedder ju, og {en:Q} hedder kju. De to sidste rimer. Kan du høre, at der gemmer sig et lille j i dem begge?"@da ;
+      f:sources (
+        [ f:claim "O siges med en vokal, der glider, u siges med j foran, og q hedder cue."@da ; f:title "English alphabet, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/English_alphabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:en-alfabet-hoerer-du f:en-alfabet-fire-svaere ) ]
+    [ f:figure "en-abc-z" ;
+      f:text "{en:Z} har to navne. I England siger man {en:zed}, som kommer af det græske zeta. I USA siger man {en:zee}, så dér er det kommet med i bi-familien. Begge navne er rigtige, bare ikke det samme sted."@da ;
+      f:sources (
+        [ f:claim "Zed bruges mest på britisk engelsk, og zee bruges i USA, i familie med navnene på b, c og d."@da ; f:title "Z, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Z> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "en-abc-words" ;
+      f:text "Nogle af navnene lyder som hele ord. {en:C} lyder som {en:see}, at se. {en:U} lyder som {en:you}, dig. Skriver en ven {en:C U}, står der altså {en:see you}. Det betyder vi ses."@da ;
+      f:then ( f:en-alfabet-navn-som-ord f:en-alfabet-biens-te ) ]
+    [ f:figure "en-abc-spelling" ;
+      f:text "{en:How do you spell it?} Hvordan staver du det? Det spørger englændere tit hinanden om, for man kan ikke altid høre, hvordan et engelsk ord skrives. Prøv at stave dit eget navn højt på engelsk. Har du Æ, Ø eller Å i det, kan du sige AE, OE eller AA."@da ;
+      f:sources (
+        [ f:claim "Æ er opstået af a og e, ø af o og e, og å blev før skrevet aa."@da ; f:title "Det danske alfabet, Lex" ; f:url <https://lex.dk/det_danske_alfabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:en-alfabet-hund-staves ) ]
+    [ f:figure "en-abc-radio" ;
+      f:text "Bi-familien giver problemer i en radio, der knaser. Er det {en:B, D, P} eller {en:T}? Derfor siger piloter et helt ord i stedet: {en:Alfa, Bravo, Charlie, Delta, Echo}. Det første bogstav i ordet er det, man mener. {en:Bravo} og {en:Delta} kan ingen tage fejl af."@da ;
+      f:sources (
+        [ f:claim "Kodeordene Alfa, Bravo, Charlie, Delta og Echo bruges, så bogstaver ikke forveksles, når radioen støjer."@da ; f:title "NATO phonetic alphabet, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/NATO_phonetic_alphabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:en-alfabet-piloten f:en-alfabet-koderaekke ) ]
+  ) ;
+  f:tasks (
+    f:en-alfabet-is
+    f:en-alfabet-bi-familien
+    f:en-alfabet-hoerer-du
+    f:en-alfabet-fire-svaere
+    f:en-alfabet-navn-som-ord
+    f:en-alfabet-biens-te
+    f:en-alfabet-hund-staves
+    f:en-alfabet-piloten
+    f:en-alfabet-koderaekke
+    f:en-alfabet-ny-eller-gammel
+  ) .
+
+f:en-alfabet-is a f:BuildWordTask ; f:exercises f:en-alfabet ;
+  f:prompt "En englænder staver et ord højt. Du hører aj, si, i. Ordet betyder is. Byg det."@da ;
+  f:word "ICE"@da ;
+  f:parts ( "I"@da "C"@da "E"@da ) ;
+  f:distractors ( "S"@da "A"@da ) ;
+  f:hint "Hvilket bogstav hedder aj på engelsk? Og hvilket hedder i?"@da ;
+  f:because "{en:I, C, E} bliver {en:ice}. Skrev du, som et dansk øre hører det, blev det til noget helt andet."@da .
+
+f:en-alfabet-bi-familien a f:SortTask ; f:exercises f:en-alfabet ;
+  f:prompt "Sig bogstavets engelske navn. Hvad rimer det på?"@da ;
+  f:groups (
+    [ f:label "Rimer på bee"@da ; f:cards ( f:letter-en-p f:letter-en-v f:letter-en-g f:letter-en-t ) ]
+    [ f:label "Rimer på day"@da ; f:cards ( f:letter-en-j f:letter-en-k f:letter-en-a ) ]
+  ) ;
+  f:hint "{en:Bee} ender på et langt i. {en:Day} betyder dag og ender på æj. Sig navnet, og lyt til det sidste."@da ;
+  f:because "{en:P, V, G, T} ender på i. {en:J, K, A} ender på æj."@da .
+
+f:en-alfabet-hoerer-du a f:MatchWordsTask ; f:exercises f:en-alfabet ;
+  f:prompt "Hvordan lyder bogstavets engelske navn for et dansk øre? Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "i"@da ; f:figure "en-abc-c-e" ]
+    [ f:word "aj"@da ; f:figure "en-abc-c-i" ]
+    [ f:word "æj"@da ; f:figure "en-abc-c-a" ]
+    [ f:word "waj"@da ; f:figure "en-abc-c-y" ]
+  ) ;
+  f:distractors ( "é"@da ) ;
+  f:hint "{en:E} hører til bi-familien. {en:I} lyder som det engelske ord for et øje."@da ;
+  f:because "{en:A} er æj, {en:E} er i, {en:I} er aj, og {en:Y} er waj."@da .
+
+f:en-alfabet-fire-svaere a f:MatchWordsTask ; f:exercises f:en-alfabet ;
+  f:prompt "Læg det engelske navn ved bogstavet. Navnene er skrevet, som et dansk øre hører dem. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "dji"@da ; f:figure "en-abc-c-g" ]
+    [ f:word "djæj"@da ; f:figure "en-abc-c-j" ]
+    [ f:word "æjtsj"@da ; f:figure "en-abc-c-h" ]
+    [ f:word "kju"@da ; f:figure "en-abc-c-q" ]
+  ) ;
+  f:distractors ( "jåd"@da ) ;
+  f:hint "{en:G} er med i bi-familien. {en:J} ender som naboen {en:K}."@da ;
+  f:because "{en:G} er dji, {en:J} er djæj, {en:H} er æjtsj, og {en:Q} er kju. Jåd er det danske navn på J."@da .
+
+f:en-alfabet-navn-som-ord a f:MatchWordsTask ; f:exercises f:en-alfabet ;
+  f:prompt "Hvilket bogstavs navn lyder som det engelske ord for tegningen? Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "B"@da ; f:figure "word-bee" ]
+    [ f:word "T"@da ; f:figure "en-abc-c-tea" ]
+    [ f:word "I"@da ; f:figure "en-abc-c-eye" ]
+    [ f:word "P"@da ; f:figure "en-abc-c-peas" ]
+  ) ;
+  f:distractors ( "E"@da ) ;
+  f:hint "Sig, hvad tingen hedder på engelsk. Er der et bogstav, der lyder præcis sådan?"@da ;
+  f:because "{en:Bee, tea, eye, pea}. En bi, te, et øje og en ært lyder som {en:B, T, I, P}."@da .
+
+f:en-alfabet-biens-te a f:MarkWordsTask ; f:exercises f:en-alfabet ;
+  f:prompt "Mærk de fire ord, der lyder som navnet på et bogstav."@da ;
+  f:text "{en:[You] [see] my [bee] and the [tea].}"@da ;
+  f:hint "Sig ordene ét ad gangen. Lyder et af dem som noget fra alfabetet?"@da ;
+  f:because "{en:You} er {en:U}, {en:see} er {en:C}, {en:bee} er {en:B}, og {en:tea} er {en:T}. Du ser min bi og teen."@da .
+
+f:en-alfabet-hund-staves a f:BuildWordTask ; f:exercises f:en-alfabet ;
+  f:prompt "Du hører di, åu, dji. Det er et dyr, der gør. Byg ordet på engelsk."@da ;
+  f:word "DOG"@da ;
+  f:parts ( "D"@da "O"@da "G"@da ) ;
+  f:distractors ( "T"@da "J"@da "B"@da ) ;
+  f:hint "To af navnene er i bi-familien. Hvad er forskellen på dji og djæj?"@da ;
+  f:because "{en:D, O, G} staver {en:dog}, en hund. {en:J} ville have lydt som djæj."@da .
+
+f:en-alfabet-piloten a f:BuildWordTask ; f:exercises f:en-alfabet ;
+  f:prompt "En pilot staver i radioen: {en:Hotel, Alfa, Tango}. Byg ordet."@da ;
+  f:word "HAT"@da ;
+  f:parts ( "H"@da "A"@da "T"@da ) ;
+  f:distractors ( "O"@da "L"@da "G"@da ) ;
+  f:hint "Du skal kun bruge det første bogstav i hvert ord."@da ;
+  f:because "{en:H} fra {en:Hotel}, {en:A} fra {en:Alfa} og {en:T} fra {en:Tango}. En {en:hat} er en hat."@da ;
+  f:sources (
+    [ f:claim "Hotel, Alfa og Tango er kodeordene for h, a og t."@da ; f:title "NATO phonetic alphabet, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/NATO_phonetic_alphabet> ; f:read "2026-12-28"^^xsd:date ]
+  ) .
+
+f:en-alfabet-koderaekke a f:OrderTask ; f:exercises f:en-alfabet ;
+  f:prompt "Læg pilotens ord, som deres bogstaver står i alfabetet."@da ;
+  f:order (
+    "Bravo"@da
+    "Echo"@da
+    "Kilo"@da
+    "Mike"@da
+    "Sierra"@da
+    "Victor"@da
+  ) ;
+  f:hint "Se kun på det første bogstav i hvert ord. Rækkefølgen er den samme som på dansk."@da ;
+  f:because "B, E, K, M, S, V. Et alfabet er også en rækkefølge, og den deler dansk og engelsk."@da ;
+  f:sources (
+    [ f:claim "Bravo, Echo, Kilo, Mike, Sierra og Victor er kodeord for b, e, k, m, s og v."@da ; f:title "NATO phonetic alphabet, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/NATO_phonetic_alphabet> ; f:read "2026-12-28"^^xsd:date ]
+  ) .
+
+f:en-alfabet-ny-eller-gammel a f:SortTask ; f:exercises f:en-alfabet ;
+  f:prompt "Er bogstavets navn næsten det samme på engelsk og dansk, eller har vokalen flyttet sig?"@da ;
+  f:groups (
+    [ f:label "Næsten det samme"@da ; f:cards ( f:letter-en-f f:letter-en-m f:letter-en-s ) ]
+    [ f:label "Vokalen har flyttet sig"@da ; f:cards ( f:letter-en-b f:letter-en-e f:letter-en-a f:letter-en-d ) ]
+  ) ;
+  f:hint "Sig navnet på begge sprog lige efter hinanden. Er vokalen i det danske navn kort eller lang?"@da ;
+  f:because "Æf, æm og æs har en kort vokal, og den blev stående. De andre har en lang, og den flyttede."@da .
+
+f:letter-en-p a f:Card ; f:label "P"@da ; f:figure "en-abc-c-p" ; f:source <https://en.wikipedia.org/wiki/English_alphabet> .
+f:letter-en-v a f:Card ; f:label "V"@da ; f:figure "en-abc-c-v" ; f:source <https://en.wikipedia.org/wiki/English_alphabet> .
+f:letter-en-g a f:Card ; f:label "G"@da ; f:figure "en-abc-c-g" ; f:source <https://en.wikipedia.org/wiki/English_alphabet> .
+f:letter-en-t a f:Card ; f:label "T"@da ; f:figure "en-abc-c-t" ; f:source <https://en.wikipedia.org/wiki/English_alphabet> .
+f:letter-en-j a f:Card ; f:label "J"@da ; f:figure "en-abc-c-j" ; f:source <https://en.wikipedia.org/wiki/English_alphabet> .
+f:letter-en-k a f:Card ; f:label "K"@da ; f:figure "en-abc-c-k" ; f:source <https://en.wikipedia.org/wiki/English_alphabet> .
+f:letter-en-a a f:Card ; f:label "A"@da ; f:figure "en-abc-c-a" ; f:source <https://en.wikipedia.org/wiki/English_alphabet> .
+f:letter-en-f a f:Card ; f:label "F"@da ; f:figure "en-abc-c-f" ; f:source <https://en.wikipedia.org/wiki/English_alphabet> .
+f:letter-en-m a f:Card ; f:label "M"@da ; f:figure "en-abc-c-m" ; f:source <https://en.wikipedia.org/wiki/English_alphabet> .
+f:letter-en-s a f:Card ; f:label "S"@da ; f:figure "en-abc-c-s" ; f:source <https://en.wikipedia.org/wiki/English_alphabet> .
+f:letter-en-b a f:Card ; f:label "B"@da ; f:figure "en-abc-c-b" ; f:source <https://en.wikipedia.org/wiki/English_alphabet> .
+f:letter-en-e a f:Card ; f:label "E"@da ; f:figure "en-abc-c-e" ; f:source <https://en.wikipedia.org/wiki/English_alphabet> .
+f:letter-en-d a f:Card ; f:label "D"@da ; f:figure "en-abc-c-d" ; f:source <https://en.wikipedia.org/wiki/English_alphabet> .

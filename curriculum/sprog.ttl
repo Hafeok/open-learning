@@ -33,15 +33,22 @@ f:stavelser a f:Concept ; f:label "Stavelser"@da ; f:subject f:Sprog ;
   f:answerKind f:answer-rule ;
   f:goal "Jeg kan klappe stavelserne i et ord"@da .
 
+f:alfabet a f:Concept ; f:label "Alfabetet"@da ; f:subject f:Sprog ;
+  f:strand f:sprog-strand-laese ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
+  f:answerKind f:answer-convention ;
+  f:goal "Jeg kan alfabetet i rækkefølge og sige, hvad bogstaverne hedder"@da .
+
 f:lyde-i-ord a f:Concept ; f:label "Lydene i et ord"@da ; f:subject f:Sprog ;
   f:strand f:sprog-strand-laese ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
   f:answerKind f:answer-rule ;
+  f:requires f:lyd-og-bogstav ;
   f:related f:rim ;
   f:goal "Jeg kan høre, at sol har tre lyde"@da .
 
 f:lyd-og-bogstav a f:Concept ; f:label "Lyd og bogstav"@da ; f:subject f:Sprog ;
   f:strand f:sprog-strand-laese ; f:stage f:sprog-stage-0 ; f:gradeBand 3 ;
   f:answerKind f:answer-convention ;
+  f:requires f:alfabet ;
   f:goal "Jeg kan sige, hvilken lyd et bogstav plejer at have"@da .
 
 f:ordbetydning a f:Concept ; f:label "Hvad ord betyder"@da ; f:subject f:Sprog ;
@@ -127,14 +134,14 @@ f:samtale a f:Concept ; f:label "Samtale"@da ; f:subject f:Sprog ;
 f:laese-ord a f:Concept ; f:label "Læse ord"@da ; f:subject f:Sprog ;
   f:strand f:sprog-strand-laese ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
   f:answerKind f:answer-rule ;
-  f:requires f:lyde-i-ord, f:lyd-og-bogstav ;
+  f:requires f:lyde-i-ord ;
   f:related f:stave-lydret ;
   f:goal "Jeg kan sætte lydene sammen til et ord"@da .
 
 f:stave-lydret a f:Concept ; f:label "Stave efter lyden"@da ; f:subject f:Sprog ;
   f:strand f:sprog-strand-laese ; f:stage f:sprog-stage-1 ; f:gradeBand 3 ;
   f:answerKind f:answer-rule ;
-  f:requires f:lyde-i-ord, f:lyd-og-bogstav ;
+  f:requires f:lyde-i-ord ;
   f:goal "Jeg kan stave et ord, der skrives, som det lyder"@da .
 
 f:smaa-ord a f:Concept ; f:label "Små ord, du møder hele tiden"@da ; f:subject f:Sprog ;

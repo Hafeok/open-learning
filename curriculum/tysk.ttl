@@ -4,41 +4,50 @@
 # gradeBand 3/6/9 = cirka efter hvilket klassetrin. Mangler den, ligger konceptet uden for skolens mål.
 # requires = kan ikke forstås uden. related = hænger sammen, men er ikke et krav.
 
-f:tysk-stage-0 a f:Stage ; f:label "Lytte og lege"@da ; f:order 0 .
-f:tysk-stage-1 a f:Stage ; f:label "Faste sætninger"@da ; f:order 1 .
-f:tysk-stage-2 a f:Stage ; f:label "Bygge sætninger"@da ; f:order 2 .
-f:tysk-stage-3 a f:Stage ; f:label "Fortælle"@da ; f:order 3 .
-f:tysk-stage-4 a f:Stage ; f:label "Nuancer"@da ; f:order 4 .
-f:tysk-stage-5 a f:Stage ; f:label "Sprog i brug"@da ; f:order 5 .
+# Vejen er den samme i alle sprog: alfabet, lyde, ord, sætninger. Et barns startniveau peger på et trins id, så de gamle
+# trin har beholdt deres, og de to nederste er kommet til.
+f:tysk-stage-alfabet a f:Stage ; f:label "Alfabet"@da ; f:order 0 .
+f:tysk-stage-lyde a f:Stage ; f:label "Lyde"@da ; f:order 1 .
+f:tysk-stage-0 a f:Stage ; f:label "Ord"@da ; f:order 2 .
+f:tysk-stage-1 a f:Stage ; f:label "Faste sætninger"@da ; f:order 3 .
+f:tysk-stage-2 a f:Stage ; f:label "Bygge sætninger"@da ; f:order 4 .
+f:tysk-stage-3 a f:Stage ; f:label "Fortælle"@da ; f:order 5 .
+f:tysk-stage-4 a f:Stage ; f:label "Nuancer"@da ; f:order 6 .
+f:tysk-stage-5 a f:Stage ; f:label "Sprog i brug"@da ; f:order 7 .
 f:tysk-strand-ord a f:Strand ; f:label "Ord og lyde"@da .
 f:tysk-strand-grammatik a f:Strand ; f:label "Sådan er sproget bygget"@da .
 f:tysk-strand-samtale a f:Strand ; f:label "Tale og lytte"@da .
 f:tysk-strand-tekst a f:Strand ; f:label "Læse og skrive"@da .
 f:tysk-strand-verden a f:Strand ; f:label "Lande, der taler tysk"@da .
 
+f:ty-alfabet a f:Concept ; f:label "Det tyske alfabet"@da ; f:subject f:Tysk ;
+  f:strand f:tysk-strand-ord ; f:stage f:tysk-stage-alfabet ; f:gradeBand 9 ;
+  f:requires f:laese-ord ;
+  f:goal "Jeg kan de tyske bogstaver og høre et ord blive stavet på tysk"@da .
+
 f:ty-hilse a f:Concept ; f:label "Hallo!"@da ; f:subject f:Tysk ;
-  f:strand f:tysk-strand-samtale ; f:stage f:tysk-stage-0 ; f:gradeBand 9 ;
-  f:requires f:lytte, f:laese-ord ;
+  f:strand f:tysk-strand-samtale ; f:stage f:tysk-stage-1 ; f:gradeBand 9 ;
+  f:requires f:ty-ligner-dansk, f:lytte ;
   f:goal "Jeg kan hilse og præsentere mig"@da .
 
 f:ty-ligner-dansk a f:Concept ; f:label "Ord, der ligner"@da ; f:subject f:Tysk ;
   f:strand f:tysk-strand-ord ; f:stage f:tysk-stage-0 ; f:gradeBand 9 ;
-  f:requires f:laese-ord ;
+  f:requires f:ty-lyde ;
   f:goal "Jeg kan gætte Haus, Milch og Finger"@da .
 
 f:ty-lyde a f:Concept ; f:label "Tyske lyde"@da ; f:subject f:Tysk ;
-  f:strand f:tysk-strand-ord ; f:stage f:tysk-stage-0 ; f:gradeBand 9 ;
-  f:requires f:ty-hilse, f:ty-ligner-dansk ;
+  f:strand f:tysk-strand-ord ; f:stage f:tysk-stage-lyde ; f:gradeBand 9 ;
+  f:requires f:ty-alfabet ;
   f:goal "Jeg kan regne ud, hvordan ch, z og ü siges i et tysk ord"@da .
 
 f:ty-tal a f:Concept ; f:label "Eins, zwei, drei"@da ; f:subject f:Tysk ;
-  f:strand f:tysk-strand-ord ; f:stage f:tysk-stage-1 ; f:gradeBand 9 ;
-  f:requires f:ty-hilse, f:taelle ;
+  f:strand f:tysk-strand-ord ; f:stage f:tysk-stage-0 ; f:gradeBand 9 ;
+  f:requires f:ty-ligner-dansk, f:taelle ;
   f:goal "Jeg kan tælle og forklare, hvorfor man siger fire og tyve på begge sprog"@da .
 
 f:ty-om-mig a f:Concept ; f:label "Ich heiße"@da ; f:subject f:Tysk ;
   f:strand f:tysk-strand-samtale ; f:stage f:tysk-stage-1 ; f:gradeBand 9 ;
-  f:requires f:ty-hilse, f:ty-ligner-dansk ;
+  f:requires f:ty-hilse ;
   f:goal "Jeg kan fortælle om mig og min familie"@da .
 
 f:ty-spoergeord a f:Concept ; f:label "Wer, wie, was"@da ; f:subject f:Tysk ;
@@ -47,12 +56,12 @@ f:ty-spoergeord a f:Concept ; f:label "Wer, wie, was"@da ; f:subject f:Tysk ;
   f:goal "Jeg kan stille spørgsmål og svare"@da .
 
 f:ty-laese-ord a f:Concept ; f:label "Fra lyd til skrift"@da ; f:subject f:Tysk ;
-  f:strand f:tysk-strand-tekst ; f:stage f:tysk-stage-1 ; f:gradeBand 9 ;
+  f:strand f:tysk-strand-tekst ; f:stage f:tysk-stage-0 ; f:gradeBand 9 ;
   f:requires f:ty-lyde ;
   f:goal "Jeg kan læse et nyt ord rigtigt op, fordi reglerne næsten altid holder"@da .
 
 f:ty-lange-ord a f:Concept ; f:label "Verdens længste ord"@da ; f:subject f:Tysk ;
-  f:strand f:tysk-strand-ord ; f:stage f:tysk-stage-1 ;
+  f:strand f:tysk-strand-ord ; f:stage f:tysk-stage-0 ;
   f:requires f:ty-ligner-dansk, f:sammensatte-ord ;
   f:goal "Jeg kan dele Donaudampfschifffahrt op i dele"@da .
 

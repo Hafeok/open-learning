@@ -1,0 +1,216 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et script staver hvert ord med navnene fra engelsk Wikipedia om tysk retskrivning og sammenligner med prompten.
+# Ordrækken er sorteret af et script efter den regel, tyske ordbøger bruger (DIN 5007-1). Hver brik er prøvet ved hver tegning.
+
+f:modul-ty-alfabet a f:Module ;
+  f:teaches f:ty-alfabet ;
+  f:question "Hvorfor siger vi dobbelt-vé, når tyskerne bare siger vé?"@da ;
+  f:steps (
+    [ f:figure "de-abc-row" ;
+      f:text "Tysk har de samme 26 bogstaver, som du kender fra A til Z. Æ, Ø og Å er der ikke. I stedet er der fire andre: {a:Ä, Ö, Ü og ß}. De tre første ligner nogle, du kender, med prikker på hovedet. Den fjerde ligner et B, men er det slet ikke."@da ;
+      f:sources (
+        [ f:claim "Tysk har de 26 bogstaver og fire særlige tegn: ä, ö, ü og ß."@da ; f:title "German orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/German_orthography> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "de-abc-same" ;
+      f:text "De fleste navne lyder næsten som vores. {de:A, B, C, D, E, F, G}. {de:E} hedder é, og {de:I} hedder i, så her er ingen fælde som på engelsk. Men to har en anden vokal: {de:H} hedder ha, og {de:K} hedder ka. Vi siger hå og kå."@da ;
+      f:sources (
+        [ f:claim "På tysk hedder h ha og k ka, og e og i hedder det samme som deres lyd."@da ; f:title "German orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/German_orthography> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:ty-alfabet-hajen ) ]
+    [ f:figure "de-abc-dots" ;
+      f:text "Sæt prikkerne på, og hør, hvad der sker. {de:A} bliver til {de:Ä}, som er tæt på vores Æ. {de:O} bliver til {de:Ö}, og det er vores Ø. {de:U} bliver til {de:Ü}, og det er vores Y. Lydene kender du altså, de har bare fået andet tøj på."@da ;
+      f:sources (
+        [ f:claim "Lyden i det tyske ü er den samme slags som den, græsk engang skrev med y."@da ; f:title "Y, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Y> ; f:read "2026-12-28"^^xsd:date ]
+        [ f:claim "Ä, ö og ü har deres egne navne, som er lyden selv."@da ; f:title "German orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/German_orthography> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "de-abc-ae" ;
+      f:text "Hvorfor valgte de prikker, når vi valgte Æ og Ø? Alle stod med det samme problem: latin manglede bogstaver til lydene. Alle begyndte med at skrive et {b:e} ved siden af. Vi skubbede de to sammen til ét tegn. Tyskerne satte e'et op på taget, og der blev det til to prikker."@da ;
+      f:sources (
+        [ f:claim "Før skrev man et e efter vokalen. Så blev e'et sat over vokalen, og til sidst blev det til to prikker."@da ; f:title "German orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/German_orthography> ; f:read "2026-12-28"^^xsd:date ]
+        [ f:claim "Æ er opstået af a og e, og ø er opstået af o og e."@da ; f:title "Det danske alfabet, Lex" ; f:url <https://lex.dk/det_danske_alfabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "de-abc-missing-key" ;
+      f:text "Hvad gør en tysker, når tastaturet ikke har prikker? Han går tilbage til den gamle måde og skriver e bagefter. {de:Müller} bliver til Mueller. Man må ikke bare lade prikkerne være væk. Så står der et andet navn. Navne har stort bogstav, og på tysk har alle andre navneord det også."@da ;
+      f:sources (
+        [ f:claim "Kan man ikke skrive ä, ö og ü, skriver man ae, oe og ue. Kun at skrive a, o eller u er forkert."@da ; f:title "German orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/German_orthography> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:ty-alfabet-doer ) ]
+    [ f:figure "de-abc-order" ;
+      f:text "Hvor står Ä i en ordbog? På tysk får det ikke sin egen plads. Man lader, som om prikkerne ikke er der. {de:Äpfel} står lige ved {de:Apfel}, altså æbler ved æble. Hos os står Æ efter Z. Den samme slags tegn har fået to forskellige pladser."@da ;
+      f:sources (
+        [ f:claim "I ordbøger sorterer man helst ä, ö og ü, som om der ikke var prikker, så ordet står ved det ord, det kommer af."@da ; f:title "German orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/German_orthography> ; f:read "2026-12-28"^^xsd:date ]
+        [ f:claim "Æ, ø og å er de tre sidste bogstaver i det danske alfabet."@da ; f:title "Det danske alfabet, Lex" ; f:url <https://lex.dk/det_danske_alfabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:ty-alfabet-ordbogen ) ]
+    [ f:figure "de-abc-eszett" ;
+      f:text "{de:ß} hedder {de:Eszett}. Skub {a:de to bogstaver} sammen, så ser du hvorfor. Det første er et langt s, som man brugte engang, og det andet er et z. {de:Es} og {de:Zett} bliver til {de:Eszett}. Det siges som et stille s, som i {de:Fuß}, der betyder fod."@da ;
+      f:sources (
+        [ f:claim "Eszett er navnene på s og z sat sammen. Tegnet står for en s-lyd."@da ; f:title "ẞ, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/%E1%BA%9E> ; f:read "2026-12-28"^^xsd:date ]
+        [ f:claim "ß er opstået af et langt s og et z."@da ; f:title "German orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/German_orthography> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:ty-alfabet-hvem-har-prikker ) ]
+    [ f:figure "de-abc-eszett-2017" ;
+      f:text "Et ß står altid efter en vokal, der er lang, eller efter to vokaler sammen. Derfor kan det aldrig stå først i et ord. Så hvem har brug for et stort ß? Den, der skriver alt med store bogstaver, fx på et skilt. Det store {b:ẞ} blev først et officielt bogstav i 2017."@da ;
+      f:sources (
+        [ f:claim "ß bruges kun efter lange vokaler og diftonger, og det store ẞ blev officielt i 2017."@da ; f:title "German orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/German_orthography> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "de-abc-swiss" ;
+      f:text "I Schweiz taler mange også tysk, men dér har de droppet ß. De skriver bare {b:ss}. Det går fint, for der er kun ganske få ord, hvor man kan tage fejl. Et bogstav er altså ikke en naturlov. Man kan blive enige om at undvære det."@da ;
+      f:sources (
+        [ f:claim "I Schweiz skriver man ss i stedet for ß, og det giver næsten aldrig tvivl om betydningen."@da ; f:title "ẞ, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/%E1%BA%9E> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:ty-alfabet-gade-i-schweiz ) ]
+    [ f:figure "de-abc-v-w" ;
+      f:text "{de:W} hedder vé på tysk, og {de:V} hedder fau. Hvorfor? W siges som vores v, så det fik det navn, vores V har. V siges næsten altid som f, og derfor begynder dets navn med f. Bilen BMW siger de som bé, æm, vé, og hos os hedder den bé, æm, dobbelt-vé."@da ;
+      f:sources (
+        [ f:claim "På tysk blev v, kaldet fau, tegn for f-lyden, og w blev tegn for v-lyden. Det skete ikke i Norden."@da ; f:title "W, w - bogstav, Lex" ; f:url <https://lex.dk/W,_w_-_bogstav> ; f:read "2026-12-28"^^xsd:date ]
+        [ f:claim "På tysk hedder w We, og på dansk hedder det dobbelt-v."@da ; f:title "W, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/W> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:ty-alfabet-bilen f:ty-alfabet-danske-tvillinger ) ]
+    [ f:figure "de-abc-uvw" ;
+      f:text "Hvorfor gjorde tyskerne det, og ikke vi? I middelalderen brugte man u, v og w mellem hinanden. Så delte tyskerne dem: {a:W} blev til v-lyden, og {b:V} blev til f-lyden. Det skete ikke i Norden. Her gik w næsten ud af brug og beholdt navnet dobbelt-vé."@da ;
+      f:sources (
+        [ f:claim "U, v og w blev brugt uden forskel. På tysk blev de delt, men ikke i Norden, hvor w forsvandt fra danske ord i 1600-tallet."@da ; f:title "W, w - bogstav, Lex" ; f:url <https://lex.dk/W,_w_-_bogstav> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "de-abc-rest" ;
+      f:text "{de:J} hedder jot, og {de:X} hedder iks. {de:Z} hedder tsæt, og {de:C} hedder tsé, begge med en t-lyd foran. {de:Y} hedder {de:Ypsilon}, som er bogstavets gamle græske navn. Y står mest i fremmede ord, for lyden har jo allerede sit ü."@da ;
+      f:sources (
+        [ f:claim "Det græske navn upsilon er blevet til Ypsilon på tysk."@da ; f:title "Y, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Y> ; f:read "2026-12-28"^^xsd:date ]
+        [ f:claim "J hedder Jott, x hedder Ix, y hedder Ypsilon, og z hedder Zett med en ts-lyd først."@da ; f:title "German orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/German_orthography> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:ty-alfabet-fire-navne f:ty-alfabet-ulven ) ]
+    [ f:figure "de-abc-how-many" ;
+      f:text "Hvor mange bogstaver er der så i det tyske alfabet? Nogle siger {a:26}, for de mener, at Ä bare er et A med prikker. Andre siger {b:30}. Selv de, der ved mest om det, er ikke enige. Det kommer an på, hvad man vil kalde et bogstav."@da ;
+      f:sources (
+        [ f:claim "Der er uenighed om antallet af bogstaver i det tyske alfabet. Det går fra 26 til 30."@da ; f:title "German orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/German_orthography> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:ty-alfabet-hajen
+    f:ty-alfabet-danske-tvillinger
+    f:ty-alfabet-doer
+    f:ty-alfabet-ordbogen
+    f:ty-alfabet-hvem-har-prikker
+    f:ty-alfabet-gade-i-schweiz
+    f:ty-alfabet-bilen
+    f:ty-alfabet-fire-navne
+    f:ty-alfabet-ulven
+    f:ty-alfabet-samme-navn
+  ) .
+
+f:ty-alfabet-hajen a f:BuildWordTask ; f:exercises f:ty-alfabet ;
+  f:prompt "En tysker staver et stort dyr i havet: ha, a, i. Byg ordet."@da ;
+  f:word "HAI"@da ;
+  f:parts ( "H"@da "A"@da "I"@da ) ;
+  f:distractors ( "J"@da "K"@da "Å"@da ) ;
+  f:hint "Hvilket bogstav hedder ha på tysk? På dansk hedder det noget andet."@da ;
+  f:because "{de:H, A, I} staver {de:Hai}, en haj. Vi har puttet et j på til sidst."@da .
+
+f:ty-alfabet-danske-tvillinger a f:MatchWordsTask ; f:exercises f:ty-alfabet ;
+  f:prompt "Hvilket dansk bogstav har den samme lyd som det tyske? Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "Æ"@da ; f:figure "de-abc-c-ae" ]
+    [ f:word "Ø"@da ; f:figure "de-abc-c-oe" ]
+    [ f:word "Y"@da ; f:figure "de-abc-c-ue" ]
+    [ f:word "V"@da ; f:figure "de-abc-c-w" ]
+  ) ;
+  f:distractors ( "Å"@da ) ;
+  f:hint "Sig A, O og U med tungen længere fremme i munden. Og tænk på, hvordan tyskerne siger BMW."@da ;
+  f:because "Ä er tæt på æ, Ö er ø, og Ü er y. W siges som vores v. Lydene er fælles, men tegnene er forskellige."@da ;
+  f:sources (
+    [ f:claim "På tysk er w tegn for v-lyden."@da ; f:title "W, w - bogstav, Lex" ; f:url <https://lex.dk/W,_w_-_bogstav> ; f:read "2026-12-28"^^xsd:date ]
+    [ f:claim "Ä, ö og ü er vokaler, der siges længere fremme i munden end a, o og u."@da ; f:title "German orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/German_orthography> ; f:read "2026-12-28"^^xsd:date ]
+  ) .
+
+f:ty-alfabet-doer a f:BuildWordTask ; f:exercises f:ty-alfabet ;
+  f:prompt "{de:Tür} betyder dør. Skriv ordet på et tastatur, der ikke har noget ü."@da ;
+  f:word "Tuer"@da ;
+  f:parts ( "T"@da "ue"@da "r"@da ) ;
+  f:distractors ( "u"@da "ü"@da "y"@da ) ;
+  f:hint "Hvad stod der ved siden af vokalen, før der kom prikker?"@da ;
+  f:because "{de:Tür} bliver til Tuer. E'et er prikkerne, før de kom op på taget."@da ;
+  f:sources (
+    [ f:claim "Ü skrives ue, når man ikke kan skrive prikkerne."@da ; f:title "German orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/German_orthography> ; f:read "2026-12-28"^^xsd:date ]
+  ) .
+
+f:ty-alfabet-ordbogen a f:OrderTask ; f:exercises f:ty-alfabet ;
+  f:prompt "Læg ordene, som de står i en tysk ordbog."@da ;
+  f:order (
+    "Arm"@da
+    "Ärmel"@da
+    "Ball"@da
+    "Öl"@da
+    "Tür"@da
+    "Zug"@da
+  ) ;
+  f:hint "På dansk ville æ og ø stå bagest. Hvad gør tyskerne med prikkerne, når de leder i en ordbog?"@da ;
+  f:because "{de:Ärmel} er et ærme og står lige efter {de:Arm}. {de:Öl} står under O, og {de:Tür} står under T."@da ;
+  f:sources (
+    [ f:claim "I ordbøger sorterer man helst ä, ö og ü som a, o og u."@da ; f:title "German orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/German_orthography> ; f:read "2026-12-28"^^xsd:date ]
+  ) .
+
+f:ty-alfabet-hvem-har-prikker a f:MarkWordsTask ; f:exercises f:ty-alfabet ;
+  f:prompt "Mærk de tre ord, der har et bogstav, vi ikke har i det danske alfabet."@da ;
+  f:text "{de:Der [Bär] hat [süße] Milch und ein [Brötchen].}"@da ;
+  f:hint "Der er fire at lede efter: ä, ö, ü og ß. Et af ordene har to af dem."@da ;
+  f:because "Bjørnen har sød mælk og et rundstykke. {de:Süße} har både ü og ß."@da .
+
+f:ty-alfabet-gade-i-schweiz a f:BuildWordTask ; f:exercises f:ty-alfabet ;
+  f:prompt "{de:Straße} betyder gade. Skriv det, som man gør i Schweiz."@da ;
+  f:word "Strasse"@da ;
+  f:parts ( "Stra"@da "ss"@da "e"@da ) ;
+  f:distractors ( "ß"@da "sz"@da "s"@da ) ;
+  f:hint "I Schweiz bruger de ikke ß. Hvilken lyd står det for?"@da ;
+  f:because "I Schweiz skriver man Strasse. Det siges på samme måde."@da ;
+  f:sources (
+    [ f:claim "I Schweiz erstatter ss næsten altid ß."@da ; f:title "ẞ, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/%E1%BA%9E> ; f:read "2026-12-28"^^xsd:date ]
+  ) .
+
+f:ty-alfabet-bilen a f:BuildWordTask ; f:exercises f:ty-alfabet ;
+  f:prompt "Du hører fau, vé på tysk. Det er navnet på en bil. Byg det med store bogstaver."@da ;
+  f:word "VW"@da ;
+  f:parts ( "V"@da "W"@da ) ;
+  f:distractors ( "F"@da "N"@da "U"@da ) ;
+  f:hint "Hvilket bogstav siges som f på tysk? Det har f først i sit navn."@da ;
+  f:because "{de:VW} siges fau, vé. En dansker siger vé, dobbelt-vé om den samme bil."@da .
+
+f:ty-alfabet-fire-navne a f:MatchWordsTask ; f:exercises f:ty-alfabet ;
+  f:prompt "Læg det tyske navn ved bogstavet. Navnene er skrevet, som et dansk øre hører dem. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "fau"@da ; f:figure "de-abc-c-v" ]
+    [ f:word "vé"@da ; f:figure "de-abc-c-w" ]
+    [ f:word "ka"@da ; f:figure "de-abc-c-k" ]
+    [ f:word "tsæt"@da ; f:figure "de-abc-c-z" ]
+  ) ;
+  f:distractors ( "fé"@da ) ;
+  f:hint "Navnet begynder tit med den lyd, bogstavet har på tysk. Z har to lyde lige efter hinanden."@da ;
+  f:because "V er fau, W er vé, K er ka, og Z er tsæt."@da ;
+  f:sources (
+    [ f:claim "V hedder Vau, w hedder We, k hedder Ka, og z hedder Zett."@da ; f:title "German orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/German_orthography> ; f:read "2026-12-28"^^xsd:date ]
+  ) .
+
+f:ty-alfabet-ulven a f:BuildWordTask ; f:exercises f:ty-alfabet ;
+  f:prompt "En tysker staver et vildt dyr: vé, o, æl, æf. Byg det."@da ;
+  f:word "Wolf"@da ;
+  f:parts ( "W"@da "o"@da "l"@da "f"@da ) ;
+  f:distractors ( "V"@da "u"@da "ff"@da ) ;
+  f:hint "Det første bogstav hedder vé på tysk. Hvad kalder vi det på dansk?"@da ;
+  f:because "{de:W, O, L, F} staver {de:Wolf}. Det er en ulv."@da .
+
+f:ty-alfabet-samme-navn a f:SortTask ; f:exercises f:ty-alfabet ;
+  f:prompt "Sig bogstavets navn på tysk og på dansk. Lyder de to navne ens?"@da ;
+  f:groups (
+    [ f:label "Lyder ens"@da ; f:cards ( f:letter-de-m f:letter-de-b f:letter-de-e ) ]
+    [ f:label "Lyder anderledes"@da ; f:cards ( f:letter-de-w f:letter-de-v f:letter-de-y ) ]
+  ) ;
+  f:hint "Sig begge navne lige efter hinanden. Ét af bogstaverne har et langt græsk navn på tysk."@da ;
+  f:because "M, B og E lyder ens. W er vé og ikke dobbelt-vé, V er fau, og Y er {de:Ypsilon}."@da .
+
+f:letter-de-m a f:Card ; f:label "M"@da ; f:figure "de-abc-c-m" ; f:source <https://en.wikipedia.org/wiki/German_orthography> .
+f:letter-de-b a f:Card ; f:label "B"@da ; f:figure "de-abc-c-b" ; f:source <https://en.wikipedia.org/wiki/German_orthography> .
+f:letter-de-e a f:Card ; f:label "E"@da ; f:figure "de-abc-c-e" ; f:source <https://en.wikipedia.org/wiki/German_orthography> .
+f:letter-de-w a f:Card ; f:label "W"@da ; f:figure "de-abc-c-w" ; f:source <https://en.wikipedia.org/wiki/German_orthography> .
+f:letter-de-v a f:Card ; f:label "V"@da ; f:figure "de-abc-c-v" ; f:source <https://en.wikipedia.org/wiki/German_orthography> .
+f:letter-de-y a f:Card ; f:label "Y"@da ; f:figure "de-abc-c-y" ; f:source <https://en.wikipedia.org/wiki/German_orthography> .

@@ -4,30 +4,40 @@
 # gradeBand 3/6/9 = cirka efter hvilket klassetrin. Mangler den, ligger konceptet uden for skolens mål.
 # requires = kan ikke forstås uden. related = hænger sammen, men er ikke et krav.
 
-f:engelsk-stage-0 a f:Stage ; f:label "Lytte og lege"@da ; f:order 0 .
-f:engelsk-stage-1 a f:Stage ; f:label "Faste sætninger"@da ; f:order 1 .
-f:engelsk-stage-2 a f:Stage ; f:label "Bygge sætninger"@da ; f:order 2 .
-f:engelsk-stage-3 a f:Stage ; f:label "Fortælle"@da ; f:order 3 .
-f:engelsk-stage-4 a f:Stage ; f:label "Nuancer"@da ; f:order 4 .
-f:engelsk-stage-5 a f:Stage ; f:label "Sprog i brug"@da ; f:order 5 .
+# Vejen er den samme i alle sprog: alfabet, lyde, ord, sætninger. Et barns startniveau peger på et trins id, så de gamle
+# trin har beholdt deres, og de to nederste er kommet til.
+f:engelsk-stage-alfabet a f:Stage ; f:label "Alfabet"@da ; f:order 0 .
+f:engelsk-stage-lyde a f:Stage ; f:label "Lyde"@da ; f:order 1 .
+f:engelsk-stage-0 a f:Stage ; f:label "Ord"@da ; f:order 2 .
+f:engelsk-stage-1 a f:Stage ; f:label "Faste sætninger"@da ; f:order 3 .
+f:engelsk-stage-2 a f:Stage ; f:label "Bygge sætninger"@da ; f:order 4 .
+f:engelsk-stage-3 a f:Stage ; f:label "Fortælle"@da ; f:order 5 .
+f:engelsk-stage-4 a f:Stage ; f:label "Nuancer"@da ; f:order 6 .
+f:engelsk-stage-5 a f:Stage ; f:label "Sprog i brug"@da ; f:order 7 .
 f:engelsk-strand-ord a f:Strand ; f:label "Ord og lyde"@da .
 f:engelsk-strand-grammatik a f:Strand ; f:label "Sådan er sproget bygget"@da .
 f:engelsk-strand-samtale a f:Strand ; f:label "Tale og lytte"@da .
 f:engelsk-strand-tekst a f:Strand ; f:label "Læse og skrive"@da .
 f:engelsk-strand-verden a f:Strand ; f:label "Engelsk i verden"@da .
 
+f:en-alfabet a f:Concept ; f:label "Det engelske alfabet"@da ; f:subject f:Engelsk ;
+  f:strand f:engelsk-strand-ord ; f:stage f:engelsk-stage-alfabet ; f:gradeBand 3 ;
+  f:requires f:lyd-og-bogstav, f:rim ;
+  f:goal "Jeg kan høre et ord blive stavet på engelsk og skrive det rigtigt"@da .
+
 f:en-hilse a f:Concept ; f:label "Hello!"@da ; f:subject f:Engelsk ;
-  f:strand f:engelsk-strand-samtale ; f:stage f:engelsk-stage-0 ; f:gradeBand 3 ;
-  f:requires f:lytte ;
+  f:strand f:engelsk-strand-samtale ; f:stage f:engelsk-stage-1 ; f:gradeBand 3 ;
+  f:requires f:en-tal-og-farver ;
   f:goal "Jeg kan hilse og sige, hvad jeg hedder"@da .
 
 f:en-ord-omkring-mig a f:Concept ; f:label "Engelsk omkring mig"@da ; f:subject f:Engelsk ;
   f:strand f:engelsk-strand-ord ; f:stage f:engelsk-stage-0 ; f:gradeBand 3 ;
+  f:requires f:en-lyde ;
   f:goal "Jeg kan finde engelske ord, jeg allerede kan"@da .
 
 f:en-sange a f:Concept ; f:label "Sange og rim"@da ; f:subject f:Engelsk ;
-  f:strand f:engelsk-strand-ord ; f:stage f:engelsk-stage-0 ; f:gradeBand 3 ;
-  f:requires f:lytte, f:rim ;
+  f:strand f:engelsk-strand-ord ; f:stage f:engelsk-stage-lyde ; f:gradeBand 3 ;
+  f:requires f:en-alfabet, f:lytte ;
   f:goal "Jeg kan høre, hvilke engelske ord der rimer"@da .
 
 f:en-tal-og-farver a f:Concept ; f:label "Tal, farver og dyr"@da ; f:subject f:Engelsk ;
@@ -37,7 +47,7 @@ f:en-tal-og-farver a f:Concept ; f:label "Tal, farver og dyr"@da ; f:subject f:E
 
 f:en-om-mig a f:Concept ; f:label "This is me"@da ; f:subject f:Engelsk ;
   f:strand f:engelsk-strand-samtale ; f:stage f:engelsk-stage-1 ; f:gradeBand 3 ;
-  f:requires f:en-hilse, f:en-tal-og-farver ;
+  f:requires f:en-hilse ;
   f:goal "Jeg kan fortælle om mig selv med faste sætninger"@da .
 
 f:en-spoerge a f:Concept ; f:label "Where is it?"@da ; f:subject f:Engelsk ;
@@ -51,23 +61,23 @@ f:en-hoeflig a f:Concept ; f:label "Please and thank you"@da ; f:subject f:Engel
   f:goal "Jeg kan bede pænt om noget"@da .
 
 f:en-lyde a f:Concept ; f:label "Lyde, vi ikke har"@da ; f:subject f:Engelsk ;
-  f:strand f:engelsk-strand-ord ; f:stage f:engelsk-stage-1 ; f:gradeBand 3 ;
+  f:strand f:engelsk-strand-ord ; f:stage f:engelsk-stage-lyde ; f:gradeBand 3 ;
   f:requires f:en-sange ;
   f:goal "Jeg kan høre og sige forskellen på tree og three"@da .
 
 f:en-laese-ord a f:Concept ; f:label "Læse engelske ord"@da ; f:subject f:Engelsk ;
-  f:strand f:engelsk-strand-tekst ; f:stage f:engelsk-stage-1 ; f:gradeBand 3 ;
+  f:strand f:engelsk-strand-tekst ; f:stage f:engelsk-stage-0 ; f:gradeBand 3 ;
   f:requires f:en-ord-omkring-mig, f:laese-ord ;
   f:goal "Jeg kan læse korte ord, jeg kan sige i forvejen"@da .
 
 f:en-ligner-dansk a f:Concept ; f:label "Ord, der ligner"@da ; f:subject f:Engelsk ;
-  f:strand f:engelsk-strand-ord ; f:stage f:engelsk-stage-1 ; f:gradeBand 3 ;
+  f:strand f:engelsk-strand-ord ; f:stage f:engelsk-stage-0 ; f:gradeBand 3 ;
   f:requires f:en-ord-omkring-mig ;
   f:goal "Jeg kan gætte house, milk og ship og opdage en falsk ven"@da .
 
 f:en-hovedet-ryk a f:Concept ; f:label "Simon says"@da ; f:subject f:Engelsk ;
   f:strand f:engelsk-strand-samtale ; f:stage f:engelsk-stage-1 ; f:gradeBand 3 ;
-  f:requires f:lytte ;
+  f:requires f:en-hilse ;
   f:goal "Jeg kan følge beskeder på engelsk med kroppen"@da .
 
 f:en-ordstilling a f:Concept ; f:label "Hvem gør hvad"@da ; f:subject f:Engelsk ;
@@ -108,7 +118,7 @@ f:en-tillaegsord a f:Concept ; f:label "Big, bigger, biggest"@da ; f:subject f:E
 
 f:en-stavning a f:Concept ; f:label "Hvorfor staves det sådan?"@da ; f:subject f:Engelsk ;
   f:strand f:engelsk-strand-ord ; f:stage f:engelsk-stage-2 ; f:gradeBand 6 ;
-  f:requires f:en-laese-ord, f:en-lyde ;
+  f:requires f:en-laese-ord ;
   f:goal "Jeg kan finde mønstre i night, light og right"@da .
 
 f:en-lille-bog a f:Concept ; f:label "Læse en lille bog"@da ; f:subject f:Engelsk ;

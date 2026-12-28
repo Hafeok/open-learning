@@ -9,16 +9,16 @@ public class ConceptGraphTests
 
     [Theory]
     [InlineData("taelle", 0)]
-    [InlineData("sammensatte-ord", 2)]
+    [InlineData("sammensatte-ord", 4)]
     [InlineData("omdrejning", 1)]
-    [InlineData("tandhjul", 4)]
-    [InlineData("udveksling", 5)]
+    [InlineData("tandhjul", 6)]
+    [InlineData("udveksling", 7)]
     public void Depth_is_the_longest_way_down(string concept, int depth) => Assert.Equal(depth, Graph.Depth(concept));
 
     [Fact]
     public void Minus_is_not_part_of_the_foundation_of_udveksling()
     {
-        Assert.Equal(12, Graph.Foundation("udveksling").Count);
+        Assert.Equal(13, Graph.Foundation("udveksling").Count);
         Assert.DoesNotContain("minus", Graph.Foundation("udveksling"));
     }
 
