@@ -7,6 +7,8 @@
 # I stenen og bismeren står støtten ikke midt på. Derfor siger opgaven, at stangens egen vægt ikke regnes med.
 #
 # De nye opgaver er regnet efter i et script med kraft gange afstand. At to klodser kan flyttes lige langt hver sin vej, er Arkimedes egen begrundelse for reglen.
+# Vippen i figurerne tipper til den side, hvor antal gange plads er størst.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 
 f:modul-vaegtstangsreglen a f:Module ;
   f:teaches f:vaegtstangsreglen ;
@@ -19,43 +21,44 @@ f:modul-vaegtstangsreglen a f:Module ;
       f:text "Her er en vippe med pladser fra 1 til 6 på hver side. Der ligger {a:1 klods} på plads 3 og {b:1 klods} på plads 3. Vippen er i balance."@da ]
     [ f:figure "seesaw-further-out" ;
       f:text "Flyt {b:den ene klods} ud på plads 5. Den er ikke blevet tungere, men nu går den side ned. Jo længere ude den ligger, jo mere trækker den."@da ]
-    [ f:figure "seesaw-two-and-one" ;
+    [ f:figure "seesaw-two-and-one" ; f:then ( f:vaegtstangsreglen-halvt-saa-mange ) ;
       f:text "{a:2 klodser} på plads 2 holder balancen med {b:1 klods} på plads 4. Halvt så meget vægt, men dobbelt så langt ude."@da ]
-    [ f:figure "seesaw-rule" ;
+    [ f:figure "seesaw-rule" ; f:then ( f:vaegtstangsreglen-lineal ) ;
       f:text "Der er en regel. Gang antallet af klodser med pladsen. {a:2 gange 2} er 4, og {b:1 gange 4} er også 4. Når tallene er ens, er vippen i balance."@da ]
-    [ f:figure "seesaw-many" ;
+    [ f:figure "seesaw-many" ; f:then ( f:vaegtstangsreglen-to-bunker ) ;
       f:text "Ligger der flere bunker på samme side, så regn hver bunke for sig, og læg sammen. {a:1 gange 5} er 5, og {a:1 gange 1} er 1. Det er 6. På den anden side er {b:2 gange 3} også 6."@da ]
-    [ f:figure "seesaw-spread" ;
+    [ f:figure "seesaw-spread" ; f:then ( f:vaegtstangsreglen-ind-og-ud ) ;
       f:text "Hvorfor gange? Tag {a:2 klodser} på plads 3, og flyt den ene 1 plads ind og den anden 1 plads ud. Så er der stadig balance. Den ene mister lige så meget, som den anden vinder. Pladsen tæller altså for hver klods."@da ]
-    [ f:figure "seesaw-swing" ;
+    [ f:figure "seesaw-swing" ; f:then ( f:vaegtstangsreglen-vejen ) ;
       f:text "Der er en grund mere. Når vippen tipper, flytter en klods på {a:plads 3} sig 3 gange så langt som en klods på {b:plads 1}. Derfor kan 1 klods på plads 3 løfte 3 klodser på plads 1. Den betaler med vejen."@da ]
-    [ f:figure "seesaw-find-place" ;
+    [ f:figure "seesaw-find-place" ; f:then ( f:vaegtstangsreglen-hvor-mange ) ;
       f:text "Så kan du regne ud, hvor {a:2 klodser} skal ligge. På den anden side er der 3 gange 2, altså 6. 2 gange pladsen skal også være 6. Så er det plads 3."@da ]
-    [ f:figure "seesaw-child-and-adult" ;
+    [ f:figure "seesaw-child-and-adult" ; f:then ( f:vaegtstangsreglen-voksen-og-barn ) ;
       f:text "{b:Den voksne} vejer 3 gange så meget som {a:barnet}. Når barnet sidder 3 gange så langt ude, er de i balance. Sidder barnet lidt længere ude, går den voksne op."@da ]
-    [ f:figure "seesaw-bismer" ;
+    [ f:figure "seesaw-bismer" ; f:then ( f:vaegtstangsreglen-bismer ) ;
       f:text "Med reglen kan man veje. En gammel bismer har {b:varen} på en krog og {a:et lod}, der kan flyttes. Når stangen står lige, viser loddets plads, hvor tung varen er. Ét lille lod kan veje noget, der er meget tungere."@da ;
       f:sources (
         [ f:claim "En bismer er en vægt med et lod, der kan flyttes."@da ; f:title "Bismer" ; f:url <https://lex.dk/bismer> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "seesaw-equal" ;
+    [ f:figure "seesaw-rule" ; f:then ( f:vaegtstangsreglen-stenen ) ;
       f:text "Reglen er helt præcis, når stangen er lige og vejer lige meget på begge sider. Er stangen selv tung og skæv, skal dens egen vægt regnes med. Tallet, du får ved at gange, hedder et moment."@da ]
   ) ;
   f:tasks (
+    f:vaegtstangsreglen-halvt-saa-mange
+    f:vaegtstangsreglen-lineal
+    f:vaegtstangsreglen-to-bunker
+    f:vaegtstangsreglen-ind-og-ud
+    f:vaegtstangsreglen-vejen
+    f:vaegtstangsreglen-hvor-mange
+    f:vaegtstangsreglen-voksen-og-barn
+    f:vaegtstangsreglen-bismer
+    f:vaegtstangsreglen-stenen
     f:vaegtstangsreglen-fire-klodser
     f:vaegtstangsreglen-seks-klodser
-    f:vaegtstangsreglen-hvor-mange
-    f:vaegtstangsreglen-lineal
     f:vaegtstangsreglen-fem-klodser
-    f:vaegtstangsreglen-to-bunker
-    f:vaegtstangsreglen-voksen-og-barn
     f:vaegtstangsreglen-en-mere
     f:vaegtstangsreglen-fyld-op
-    f:vaegtstangsreglen-stenen
     f:vaegtstangsreglen-tre-bunker
-    f:vaegtstangsreglen-spredt
-    f:vaegtstangsreglen-bismer
-    f:vaegtstangsreglen-vejen
   ) .
 
 f:vaegtstangsreglen-fire-klodser a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
@@ -134,11 +137,11 @@ f:vaegtstangsreglen-tre-bunker a f:NumberTask ; f:exercises f:vaegtstangsreglen 
   f:hint "Regn de tre bunker ud hver for sig, og læg tallene sammen."@da ;
   f:because "6 plus 6 plus 2 er 14, og 7 gange 2 er også 14."@da .
 
-f:vaegtstangsreglen-spredt a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
-  f:prompt "Der ligger 4 klodser på plads 3. Du flytter 1 af dem ind på plads 1. Du vil flytte 1 anden klods udad, så vippen vipper præcis som før. Hvilken plads skal den ud på?"@da ;
-  f:answer 5 ;
+f:vaegtstangsreglen-ind-og-ud a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
+  f:prompt "Der ligger 4 klodser på plads 4. Du flytter 1 af dem ind på plads 2. Du vil flytte 1 anden klods udad, så vippen vipper præcis som før. Hvilken plads skal den ud på?"@da ;
+  f:answer 6 ;
   f:hint "Den ene klods flyttede 2 pladser ind. Hvor mange pladser skal den anden så flytte ud?"@da ;
-  f:because "1 gange 5 plus 1 gange 1 er 6. Det er det samme som 2 gange 3."@da .
+  f:because "1 gange 6 plus 1 gange 2 er 8. Det er det samme som 2 gange 4."@da .
 
 f:vaegtstangsreglen-bismer a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
   f:prompt "En vare hænger 5 centimeter fra støtten på en bismer. Loddet på 1 kilo står 40 centimeter fra støtten på den anden side, og stangen er i balance. Regn, som om stangen ikke vejer noget. Hvor mange kilo vejer varen?"@da ;
@@ -151,3 +154,10 @@ f:vaegtstangsreglen-vejen a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
   f:answer 10 ;
   f:hint "Hvor mange gange så langt ude ligger klodsen?"@da ;
   f:because "Klodsen er 3 gange så langt ude, så bunken flytter sig kun en tredjedel. 30 delt med 3 er 10."@da .
+
+f:vaegtstangsreglen-halvt-saa-mange a f:NumberTask ; f:exercises f:vaegtstangsreglen ;
+  f:figure "seesaw-4-at-3" ;
+  f:prompt "Der ligger 4 klodser på plads 3. Du har kun 2 klodser. På hvilken plads skal de ligge på den anden side, så vippen er i balance?"@da ;
+  f:answer 6 ;
+  f:hint "Du har halvt så mange klodser. Hvor meget længere ude skal de så ligge?"@da ;
+  f:because "Halvt så mange klodser skal ligge dobbelt så langt ude. Det dobbelte af 3 er 6."@da .

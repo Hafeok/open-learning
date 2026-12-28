@@ -9,6 +9,8 @@
 # Her bliver længere ude kun sammenlignet for klodser, der er lige tunge. Reglen med gange kommer i Vægtstangsreglen.
 #
 # En ting vælter, når tyngdepunktet ikke længere er over det, den står på.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Den høje kasse vælter, når dens tyngdepunkt kommer ud over kanten, ved 18 grader. Den brede skulle tippes 72 grader.
 
 f:modul-balance a f:Module ;
   f:teaches f:balance ;
@@ -19,43 +21,43 @@ f:modul-balance a f:Module ;
   f:steps (
     [ f:figure "balance-tips" ;
       f:text "Klodserne er lige tunge. Her ligger {a:5 klodser} på den ene side og {b:3 klodser} på den anden. Siden med flest går ned."@da ]
-    [ f:figure "balance-level" ;
+    [ f:figure "balance-level" ; f:then ( f:balance-hvilken-side f:balance-lige-mange ) ;
       f:text "Nu ligger der {a:4 klodser} og {b:4 klodser}. Ingen af siderne går ned. Vippen står lige, og det hedder balance."@da ]
-    [ f:figure "balance-push" ;
+    [ f:figure "balance-push" ; f:then ( f:balance-laeg-til f:balance-tag-vaek ) ;
       f:text "Klodserne skubber vippen nedad. Er {a:skubbet på den ene side} og {b:skubbet på den anden} lige store, bliver vippen stående."@da ]
-    [ f:figure "balance-size" ;
+    [ f:figure "balance-size" ; f:then ( f:balance-posen ) ;
       f:text "Stor og tung er ikke det samme. {a:Ballonen} er størst, men stenen er tungest. Derfor går stenen ned."@da ]
-    [ f:figure "balance-place" ;
+    [ f:figure "balance-place" ; f:then ( f:balance-hvor-langt-ude f:balance-hvilken-plads ) ;
       f:text "Det betyder også noget, hvor klodserne ligger. {b:Klodsen på plads 5} ligger længere ude end {a:klodsen på plads 2}. Derfor går dens side ned, selv om de er lige tunge."@da ]
-    [ f:figure "cog-ruler" ;
+    [ f:figure "cog-ruler" ; f:then ( f:balance-lige-pind ) ;
       f:text "Du kan også holde én ting i balance på en finger. {a:Prikken} er det sted, hvor det går. Det hedder tyngdepunktet. På en {b:lineal} er det lige i midten."@da ]
-    [ f:figure "cog-hammer" ;
+    [ f:figure "cog-hammer" ; f:then ( f:balance-kugle-for-enden ) ;
       f:text "På en {b:hammer} er tyngdepunktet ikke i midten. Hovedet er tungt. Derfor ligger {a:prikken} tæt på hovedet. Der er lige meget, der trækker ned, på hver side af fingeren."@da ]
     [ f:figure "cog-lean" ;
       f:text "Din krop har også {a:et tyngdepunkt}. Det er inde i maven. Så længe det er over dine fødder, står du. Kommer det udenfor, vælter du, eller du må flytte en fod."@da ]
     [ f:figure "cog-wall" ;
       f:text "Prøv det her. Stil dig med siden og foden helt op ad en væg. Løft så {b:det yderste ben}. Du kan ikke blive stående. Kroppen skal læne sig ind over den anden fod, men væggen er i vejen."@da ]
-    [ f:figure "cog-low-wide" ;
+    [ f:figure "cog-low-wide" ; f:then ( f:balance-vaelte-kasser ) ;
       f:text "Derfor vælter en {b:høj og smal} kasse let. {a:Tyngdepunktet} sidder højt, og der skal kun et lille skub til, før det er udenfor. En {b:lav og bred} kasse er svær at vælte."@da ]
     [ f:figure "cog-tightrope" ;
       f:text "En linedanser bruger en {b:lang stang}. Enderne er langt ude, så stangen er sen til at dreje. Så tipper danseren langsomt og kan nå at rette sig op."@da ]
-    [ f:figure "balance-ruler" ;
+    [ f:figure "balance-ruler" ; f:then ( f:balance-lineal-og-moenter ) ;
       f:text "Så er svaret: læg lige meget på hver side, lige langt fra midten. Prøv med en lineal, en rund blyant og nogle ens mønter."@da ]
   ) ;
   f:tasks (
     f:balance-hvilken-side
     f:balance-lige-mange
-    f:balance-posen
     f:balance-laeg-til
+    f:balance-tag-vaek
+    f:balance-posen
     f:balance-hvor-langt-ude
     f:balance-hvilken-plads
-    f:balance-tag-vaek
-    f:balance-vej-posen
-    f:balance-fire-poser
-    f:balance-lineal-og-moenter
     f:balance-lige-pind
     f:balance-kugle-for-enden
     f:balance-vaelte-kasser
+    f:balance-lineal-og-moenter
+    f:balance-vej-posen
+    f:balance-fire-poser
   ) .
 
 f:balance-hvilken-side a f:SortTask ; f:exercises f:balance ;
