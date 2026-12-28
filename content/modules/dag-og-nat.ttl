@@ -9,6 +9,7 @@
 #
 # Teksten siger over 17 og kun 7 timer. København har 17 timer 27 minutter og 6 timer 56 minutter.
 # Døgnet bliver cirka 1,8 millisekund længere på 100 år.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 
 f:modul-dag-og-nat a f:Module ;
   f:teaches f:dag-og-nat ;
@@ -16,33 +17,33 @@ f:modul-dag-og-nat a f:Module ;
   f:steps (
     [ f:figure "day-sun-down" ;
       f:text "Om aftenen forsvinder Solen. Den slukker ikke, og den gemmer sig ikke. Når du har nat, skinner den på den anden side af Jorden. Dér har nogle andre mennesker dag."@da ]
-    [ f:figure "day-half" ;
+    [ f:figure "day-half" ; f:then ( f:dag-og-nat-dag-eller-nat f:dag-og-nat-otte-prikker ) ;
       f:text "Jorden er en kugle. Solens lys går lige ud, så det kan kun ramme den ene halvdel. Dér er det {a:dag}. Den anden halvdel ligger i Jordens egen skygge. Dér er det {b:nat}."@da ]
     [ f:figure "day-round" ;
       f:text "Hvordan ved vi, at Jorden er en kugle? Når {a:et skib} sejler langt væk, forsvinder bunden først og masten sidst. Nogle gange falder Jordens skygge på Månen. {b:Kanten af skyggen} er rund hver eneste gang. Og i dag har mennesker set hele Jorden fra rummet."@da ]
-    [ f:figure "day-turn" ;
+    [ f:figure "day-turn" ; f:then ( f:dag-og-nat-kvarte-omgange f:dag-og-nat-mandag-soendag ) ;
       f:text "Jorden drejer om sig selv. Linjen, den drejer om, hedder aksen, og den går fra Nordpolen til Sydpolen. Målt efter Solen når Jorden én omgang på et døgn. Så bliver Danmark drejet ind i {a:lyset} og ud i {b:skyggen} igen."@da ]
     [ f:figure "day-try" ;
       f:text "Prøv selv i et mørkt rum. {a:Lampen} er Solen, og en bold er Jorden. Sæt en prik på bolden. Lad lampen stå stille, og drej bolden langsomt. Hvornår er prikken i lyset?"@da ]
-    [ f:figure "day-times" ;
+    [ f:figure "day-times" ; f:then ( f:dag-og-nat-oppefra ) ;
       f:text "Her ser du Jorden oppefra. Dér, hvor man bliver drejet ind i {a:lyset}, er det morgen. Midt i lyset er det middag. Dér, hvor man bliver drejet ind i {b:skyggen}, er det aften. Midt i skyggen er det midnat."@da ]
     [ f:figure "day-chair" ;
       f:text "Men det ligner jo, at Solen flytter sig hen over himlen? Sæt dig på {a:en stol, der kan dreje}. Når du drejer til den ene side, suser {b:rummet} forbi til den anden. Sådan er det også med Solen. Det er dig, der drejer."@da ]
-    [ f:figure "day-spin-east" ;
+    [ f:figure "day-spin-east" ; f:then ( f:dag-og-nat-foerst-lys ) ;
       f:text "Den vej, Jorden drejer, hedder {a:øst}. Den modsatte vej hedder vest. Du bliver drejet mod øst, så dér kommer Solen til syne om morgenen. Om aftenen forsvinder den i vest. Ser du lige ned på Nordpolen, drejer Jorden mod uret."@da ]
-    [ f:figure "day-sky-path" ;
+    [ f:figure "day-sky-path" ; f:then ( f:dag-og-nat-himlen ) ;
       f:text "Her er Solens vej i Danmark. Den står op omkring øst og går ned omkring vest. Midt på dagen er den højest, for dér er du drejet mest hen mod den. Så står den i syd."@da ]
     [ f:figure "day-sky-path" ;
       f:text "Hvorfor i syd? Midt mellem de to poler går en linje rundt om Jorden. Den hedder ækvator, og Solen står altid højt over et sted i nærheden. Danmark ligger nord for det sted, så vi kigger mod syd. New Zealand ligger syd for det, så dér står Solen i nord."@da ]
-    [ f:figure "time-zones" ;
+    [ f:figure "time-zones" ; f:then ( f:dag-og-nat-hvad-ser-du ) ;
       f:text "Når Danmark vender mod Solen, vender New Zealand næsten lige væk. Derfor kan klokken ikke være det samme overalt. Jorden er delt i tidszoner. Klokken 12 i Danmark er den for det meste 6 om morgenen i New York."@da ]
     [ f:figure "day-bus" ;
       f:text "Danmark suser rundt med over 900 kilometer i timen. Hvorfor mærker du det ikke? Fordi farten er helt jævn, og luften følger med. I {b:en bus} mærker du heller ikke farten. Du mærker kun, når den bremser eller sætter i gang."@da ]
-    [ f:figure "day-carousel" ;
+    [ f:figure "day-carousel" ; f:then ( f:dag-og-nat-dobbelt-fart ) ;
       f:text "På {a:en karrusel} mærker du godt, at du drejer. Den er rundt på få sekunder, så din vej bøjer hele tiden kraftigt. {b:Jorden} er et helt døgn om en omgang. Din vej bøjer så lidt, at du ikke mærker det. Jorden kan let holde på dig."@da ]
     [ f:figure "day-twilight" ;
       f:text "Det bliver ikke mørkt på et øjeblik. Når Solen lige er gået ned, rammer {a:dens stråler} stadig {b:luften} højt oppe. Luften sender noget af lyset ned til dig. Det hedder skumring om aftenen og dæmring om morgenen."@da ]
-    [ f:figure "day-stars" ;
+    [ f:figure "day-stars" ; f:then ( f:dag-og-nat-den-anden-vej ) ;
       f:text "Hvor er stjernerne om dagen? De er der hele tiden. Men luften spreder Solens lys, så hele himlen lyser. {a:Den lyse himmel} er meget stærkere end de små prikker. På {b:nattens} side kan man se dem."@da ]
     [ f:figure "day-tilt" ;
       f:text "Hvorfor er dagen lang om sommeren? Jordens akse står skævt. Ringen viser Danmarks tur på et døgn. Om sommeren ligger det meste af ringen i {a:lyset}. Om vinteren ligger det meste i {b:mørket}."@da ;
@@ -56,12 +57,12 @@ f:modul-dag-og-nat a f:Module ;
       f:sources (
         [ f:claim "I København varer dagen 17 timer og 27 minutter ved sommersolhverv og 6 timer og 56 minutter ved vintersolhverv."@da ; f:title "Dag" ; f:url <https://lex.dk/dag> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "day-pole" ;
+    [ f:figure "day-pole" ; f:then ( f:dag-og-nat-laengste-dag ) ;
       f:text "Ved Nordpolen er det helt vildt. Om sommeren vender den mod Solen, uanset hvor meget Jorden drejer. Så går Solen ikke ned i omkring et halvt år."@da ;
       f:sources (
         [ f:claim "Ved Nordpolen er Solen oppe fra forårsjævndøgn til efterårsjævndøgn."@da ; f:title "Midnatssol" ; f:url <https://lex.dk/midnatssol> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "day-pole" ;
+    [ f:figure "day-pole" ; f:then ( f:dag-og-nat-vinter-hos-os ) ;
       f:text "Om vinteren er Solen væk ved Nordpolen næsten lige så længe. Men i lang tid er der skumring. Helt mørkt er det kun i cirka 11 uger."@da ;
       f:sources (
         [ f:claim "Ved Nordpolen er det helt mørkt fra midt i november til sidst i januar."@da ; f:title "Polar night" ; f:url <https://en.wikipedia.org/wiki/Polar_night> ; f:read "2026-12-25"^^xsd:date ]
@@ -87,16 +88,16 @@ f:modul-dag-og-nat a f:Module ;
   ) ;
   f:tasks (
     f:dag-og-nat-dag-eller-nat
-    f:dag-og-nat-oppefra
-    f:dag-og-nat-himlen
     f:dag-og-nat-otte-prikker
-    f:dag-og-nat-foerst-lys
     f:dag-og-nat-kvarte-omgange
     f:dag-og-nat-mandag-soendag
-    f:dag-og-nat-laengste-dag
+    f:dag-og-nat-oppefra
+    f:dag-og-nat-foerst-lys
+    f:dag-og-nat-himlen
+    f:dag-og-nat-hvad-ser-du
     f:dag-og-nat-dobbelt-fart
     f:dag-og-nat-den-anden-vej
-    f:dag-og-nat-hvad-ser-du
+    f:dag-og-nat-laengste-dag
     f:dag-og-nat-vinter-hos-os
   ) .
 

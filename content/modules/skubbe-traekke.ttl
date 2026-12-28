@@ -12,6 +12,7 @@
 #
 # De nye trin: inertiens lov, kraft og modkraft og friktion er Newtons love.
 # Voyager 1 blev sendt op 5. september 1977 og har kun små dyser til at dreje sig med.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 
 f:modul-skubbe-traekke a f:Module ;
   f:teaches f:skubbe-traekke ;
@@ -19,27 +20,27 @@ f:modul-skubbe-traekke a f:Module ;
   f:steps (
     [ f:figure "ball-still" ;
       f:text "En bold ligger helt stille. Den bliver liggende, indtil noget skubber eller trækker i den."@da ]
-    [ f:figure "push-or-pull" ;
+    [ f:figure "push-or-pull" ; f:then ( f:skubbe-traekke-til-hverdag f:skubbe-traekke-i-huset ) ;
       f:text "Når du {a:skubber}, flytter du noget væk fra dig. Når du {b:trækker}, flytter du det hen mod dig."@da ]
     [ f:figure "push-start-stop" ;
       f:text "{a:Et skub} kan få en bold til at starte. Triller bolden allerede, kan et skub imod den bremse den, så den stopper."@da ]
-    [ f:figure "push-turn" ;
+    [ f:figure "push-turn" ; f:then ( f:skubbe-traekke-starte-stoppe f:skubbe-traekke-fodbold ) ;
       f:text "{a:Et skub} fra siden får bolden til at skifte retning."@da ]
-    [ f:figure "push-small-big" ;
+    [ f:figure "push-small-big" ; f:then ( f:skubbe-traekke-stort-og-lille ) ;
       f:text "{a:Et stort skub} giver mere fart end et lille. På tegningerne viser pilen skubbet. Jo længere pilen er, jo større er skubbet."@da ]
-    [ f:figure "force-heavy" ;
+    [ f:figure "force-heavy" ; f:then ( f:skubbe-traekke-vogne ) ;
       f:text "Skub lige hårdt til to vogne. Den {b:lette vogn} får mest fart. Jo tungere noget er, jo sværere er det at sætte i gang. Det er også sværere at stoppe igen."@da ]
-    [ f:figure "push-both-sides" ;
-      f:text "To kan skubbe på samme tid. Er {a:det ene skub} og {b:det andet skub} lige store og lige imod hinanden, bliver kassen stående."@da ]
+    [ f:figure "push-both-sides" ; f:then ( f:skubbe-traekke-to-skub f:skubbe-traekke-skub-og-traek-sammen ) ;
+      f:text "To kan skubbe på samme tid. Er {a:det ene skub} og {b:det andet skub} lige store og lige imod hinanden, bliver kassen stående. Er det ene skub størst, glider kassen den vej, det største skub peger."@da ]
     [ f:figure "force-shape" ;
       f:text "To skub kan også ændre på formen. {a:Leret} bliver fladt, når det får {b:et skub} fra hver side. Kassen gør det samme, bare så lidt, at du ikke kan se det."@da ]
     [ f:figure "force-back" ;
       f:text "Tag rulleskøjter på, og {a:skub til en væg}. Så triller du baglæns. {b:Væggen skubber} nemlig igen, lige så hårdt som dig. Alt, du skubber til, skubber tilbage."@da ]
     [ f:figure "force-no-touch" ;
       f:text "Nogle træk virker, uden at noget rører. Jorden {a:trækker} i æblet, så det falder. En magnet {a:trækker} i sømmet, før de rører hinanden."@da ]
-    [ f:figure "force-grass-ice" ;
+    [ f:figure "force-grass-ice" ; f:then ( f:skubbe-traekke-rulleskoejter ) ;
       f:text "Hvorfor stopper bolden så af sig selv på græs? Det gør den heller ikke. Græsset gnider mod den og bremser den. Is gnider meget lidt, så dér glider {a:pucken} langt."@da ]
-    [ f:figure "force-voyager" ;
+    [ f:figure "force-voyager" ; f:then ( f:skubbe-traekke-puck ) ;
       f:text "Hvad nu, hvis slet intet bremsede? Så ville tingen aldrig stoppe. {b:Rumsonden} Voyager 1 blev sendt op i 1977. Den flyver stadig {a:lige ud}, og ingen motor skubber på."@da ;
       f:sources (
         [ f:claim "En ting i bevægelse fortsætter med samme fart i en ret linje, når ingen ydre kraft virker på den."@da ; f:title "Inertiens lov" ; f:url <https://lex.dk/inertiens_lov> ; f:read "2026-12-25"^^xsd:date ]
@@ -51,16 +52,16 @@ f:modul-skubbe-traekke a f:Module ;
   f:tasks (
     f:skubbe-traekke-til-hverdag
     f:skubbe-traekke-i-huset
-    f:skubbe-traekke-maskiner
     f:skubbe-traekke-starte-stoppe
     f:skubbe-traekke-fodbold
     f:skubbe-traekke-stort-og-lille
+    f:skubbe-traekke-vogne
     f:skubbe-traekke-to-skub
     f:skubbe-traekke-skub-og-traek-sammen
-    f:skubbe-traekke-snor-og-stok
-    f:skubbe-traekke-vogne
-    f:skubbe-traekke-puck
     f:skubbe-traekke-rulleskoejter
+    f:skubbe-traekke-puck
+    f:skubbe-traekke-maskiner
+    f:skubbe-traekke-snor-og-stok
   ) .
 
 f:skubbe-traekke-til-hverdag a f:SortTask ; f:exercises f:skubbe-traekke ;
