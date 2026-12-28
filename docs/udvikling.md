@@ -29,6 +29,10 @@ Den står i [.claude/agents/laerer.md](../.claude/agents/laerer.md). Kontrollér
 
 En ny form er en ny record i `LearningTask.cs`, en gren i `ContentPackage`, en shape med formens regler og en med dens felter, en svarkomponent i `Fundament.Design` med en gren i `TaskAnswer` og et eksempel på siden `/design` og en linje i specifikationen. En test fejler, hvis specifikationen mangler et felt. Barnet kan gå tilbage til et svar, så en form skal kunne læse sit eget svar fra loggen igen (`CanShow`).
 
+Et trin kan pege på opgaver med `then`. `Lesson` lægger trin og opgaver på én vej, og `ModulePage` går ad den. Opgaver uden for vejen kommer til sidst.
+
+En figur med `data-live` kan barnet trække i. Se [Levende figurer](../src/Fundament.Design/README.md#levende-figurer).
+
 Et trin i en forklaring kan have `cells` og `side` i stedet for en `figure`. Så er det et spejl, barnet kan prøve: det, barnet fylder på den ene side, kommer også på den anden. Med `degrees` er det i stedet et kalejdoskop med den vinkel mellem spejlene. Det tegnes med WebGL 2 i `kaleidoscope.js`, og det samme kalejdoskop har sin egen side, `/kalejdoskop`. Med `word` og `sheet` er det et ark med et ord foran ét spejl. Barnet kan vende arket og skrive sit eget ord, som aldrig bliver gemt.
 
 Valget af tal eller figur huskes pr. profil og talstørrelsen pr. koncept og profil (beslutning 28 og 47).

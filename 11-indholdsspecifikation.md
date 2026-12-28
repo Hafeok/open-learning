@@ -226,7 +226,7 @@ Et nyt fag er en ny fil i `curriculum/` med trin (`Stage`: `label`, `order`) og 
 |---|---|---|
 | `teaches` | 1 | Emnet |
 | `question` | 1 | Det ægte spørgsmål, modulet åbner med |
-| `steps` | 1 liste | Forklaringen, ét tryk ad gangen. Hvert trin har `text` og en `figure`, og evt. `sources`. Et spejl har `cells` og `side` i stedet. Et kalejdoskop har `degrees`, vinklen mellem de to spejle: 180, 90, 60, 45, 36, 30, 20 eller 15. Et ord foran et spejl har `word`, højst 8 bogstaver, og `sheet`: `paper` eller `clear` |
+| `steps` | 1 liste | Forklaringen, ét tryk ad gangen. Hvert trin har `text` og en `figure`, og evt. `sources`. `then` er en liste med de opgaver fra `tasks`, barnet får lige efter trinnet (M10). Et spejl har `cells` og `side` i stedet. Et kalejdoskop har `degrees`, vinklen mellem de to spejle: 180, 90, 60, 45, 36, 30, 20 eller 15. Et ord foran et spejl har `word`, højst 8 bogstaver, og `sheet`: `paper` eller `clear` |
 | `tasks` | Mindst 8 | Opgaverne i den rækkefølge, barnet møder dem |
 | `templates` + `sizes` | I stedet for `tasks` | Regnestykker med nye tal hver gang |
 | `sources` | 0 eller 1 liste | Kilder, der ikke hører til ét trin eller én opgave. Se [Kilder](#kilder) |
@@ -243,6 +243,20 @@ f:modul-tandhjul a f:Module ;
   f:tasks ( f:tandhjul-raekke-5 f:tandhjul-sidste-hjul ) .  # ni mere
 ```
 
+Sådan skiftes forklaring og opgave:
+
+```mermaid
+flowchart LR
+  T1[Trin 1] --> T2[Trin 2] --> O1{{Opgave}} --> T3[Trin 3] --> O2{{Opgave}} --> T4[Trin 4] --> R{{Resten af opgaverne}}
+```
+
+```turtle
+    [ f:figure "gears-ring-count" ; f:then ( f:tandhjul-syv-i-ring ) ;
+      f:text "Så er reglen: er der lige mange hjul med uret og mod uret i ringen, kan den dreje."@da ]
+```
+
+Dybden er den samme (D1). Den er bare delt op, så barnet bruger hver tanke, før den næste kommer. Barnet kan altid gå direkte til den næste opgave. Opgaver i `then` vises i den form, de har, også når barnet ellers har valgt tal eller figur.
+
 Hele modulet ligger i `content/modules/tandhjul.ttl`. Brug det som forlæg.
 
 | # | Regel | Kontrol |
@@ -255,6 +269,7 @@ Hele modulet ligger i `content/modules/tandhjul.ttl`. Brug det som forlæg.
 | M6 | De første opgaver ligger tæt på forklaringen. De sidste kræver, at tanken bruges på noget nyt | Læs |
 | M7 | Mindst to former, når emnet tillader det, og helst én, hvor barnet bygger, drejer eller forudsiger | Læs |
 | M8 | Filen begynder med `# Kontrol af facit:` og siger, hvordan facit er kontrolleret | Findes: Test. Holder: Læs |
+| M10 | Forklaring og opgave skiftes. Den første opgave kommer senest efter trin 3, og der er højst 4 trin i træk uden en opgave. En opgave står efter det trin, der forklarer det, den spørger om, og aldrig før. De opgaver, der ikke står i `then`, kommer til sidst: dem, der samler det hele | Antal: Test, undtagen de moduler, der venter i `modules-without-turns.txt`. Resten: Læs |
 | M9 | Mindst én af de sidste opgaver bruger det nye sammen med noget, barnet kunne i forvejen. Er emnet helt uden fundament, gælder reglen ikke | Læs |
 
 ## Opgave
@@ -428,10 +443,12 @@ Sådan ser T12 ud: `"På engelsk siger man {en:Thank you}. Det er høfligt."@da`
 |---|---|---|
 | F1 | Hver figur, der er nævnt, findes som `content/figures/<navn>.svg`. Navnet er engelsk | Findes: Test |
 | F2 | Farverne kommer fra designsystemet: `var(--ink)`, `var(--part-a)`, `var(--part-b)`. Aldrig en fast farve. Handler figuren om selve farverne, hedder den `colour-…` og må bruge `var(--hue-red)` og de andre `hue`-farver. Farven står aldrig alene: et ord eller en form siger det samme | Navn og farve: Test. Aldrig alene: Læs |
-| F3 | Ingen scripts, stilark, billeder, bevægelse eller links ud | Test |
+| F3 | Ingen scripts, stilark, billeder eller links ud. Intet bevæger sig af sig selv: bevægelse står i `data-live` og de andre `data-`felter (F7) | Test |
 | F4 | En figur i et trin eller ved en opgave har `aria-label`. Den siger, hvad man ser, og aldrig svaret | Findes: Test. Røber svaret: Læs |
 | F5 | Tegningen passer: 24 tænder er 24 tænder, og en mængde, der skal tælles, kan tælles | Læs, og helst et script |
 | F6 | Kan figuren undværes, uden at tanken bliver sværere, så er den for meget | Læs |
+| F7 | Handler trinnet om noget, der drejer, flytter sig, vokser, bliver delt eller ændrer sig, så er figuren levende: barnet kan trække i den. Barnet skal opdage tanken ved at røre, ikke bare se en pil. En figur, der ikke bliver klarere af at bevæge sig, står stille | Formen: Test. Resten: Læs |
+| F8 | En levende figur er rigtig hele vejen, ikke kun ved start og slut: hjul følges tand for tand, og tal passer til det, man ser. Kontrollér den ved mindst tre værdier | Læs, og helst et script |
 
 Et kort og en tegning ved et ord har `aria-hidden`, fordi navnet står ved siden af, eller fordi tegningen er selve opgaven. Mål og udtryk står i [designsystemet](src/Fundament.Design/README.md). Tegn med `tools/figures`, som har farverne, reglerne og de ting, der går igen, så et modul ikke skal have sit eget tegneværktøj.
 

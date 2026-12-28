@@ -255,6 +255,98 @@ def steps(items, x=10, y=24, width=WIDTH - 20, colours=None, height=70, size=24,
     return body
 
 
+# --- Figures the child can move ------------------------------------------------------------------
+#
+# One number drives the whole figure: how far something is pulled, how many pieces, how many seconds. A track says what a
+# part does along the way, as {number: value}, and it moves in straight lines between them. live_figure() says how far the
+# number goes. The drawing shows how it looks at the start, so the figure also works where nothing moves.
+
+
+def sample(what, low, high, count=24):
+    """A track that follows a curve: `what` gives the value for each number."""
+    return {low + (high - low) * i / count: what(low + (high - low) * i / count) for i in range(count + 1)}
+
+
+def _track(stops):
+    def one(value):
+        return ",".join(f"{round(v, 2):g}" for v in (value if isinstance(value, tuple) else (value,)))
+    return " ".join(f"{round(at, 4):g}:{one(stops[at])}" for at in sorted(stops))
+
+
+def live(body, move=None, turn=None, around=(0, 0), size=None, show=None, way=None, grip=None, phase=0):
+    """A part that follows the number.
+
+    move, turn and size are tracks: {0: (0, 0), 10: (120, 0)}, {0: 0, 360: -480} in degrees with the clock, {0: (1, 1), 1: (.8, .8)}.
+    Turning and size are around the point `around`. show=(2, 5) is there from 2 up to, but not at, 5. way=1 is there while the
+    number grows, and way=-1 while it falls. grip=(x, y) puts a knob there, and then the part can be pulled. phase=.25 is a part that is a quarter ahead.
+    """
+    how = "".join(f' data-{name}="{_track(stops)}"' for name, stops in (("move", move), ("turn", turn), ("size", size)) if stops)
+    how += f' data-around="{number(around[0])},{number(around[1])}"' if turn or size else ""
+    how += f' data-show="{show[0]:g},{show[1]:g}"' if show else ""
+    how += f' data-way="{way}"' if way else ""
+    how += f' data-grip="{number(grip[0])},{number(grip[1])}"' if grip else ""
+    how += f' data-phase="{phase:g}"' if phase else ""
+    return f"<g{how}>{body}</g>"
+
+
+def counter(x, y, track, after="", before="", colour=INK, size=28, anchor="middle", decimals=0):
+    """A number that counts along, with words around it."""
+    count = f'<tspan data-count="{_track(track)}"' + (f' data-decimals="{decimals}"' if decimals else "") + ">0</tspan>"
+    return text(x, y, "@", colour, size, anchor).replace("@", f"{html.escape(before)}{count}{html.escape(after)}")
+
+
+def _at(stops, value):
+    """What a track says at a number, as live.js works it out."""
+    pairs = [(float(at), [float(v) for v in values.split(",")]) for at, values in (s.split(":") for s in stops.split())]
+    if value <= pairs[0][0]:
+        return pairs[0][1]
+    for (low, a), (high, b) in zip(pairs, pairs[1:]):
+        if value <= high:
+            return [x + (y - x) * (value - low) / (high - low) for x, y in zip(a, b)]
+    return pairs[-1][1]
+
+
+def _as_at(start, low, high):
+    """Puts the parts where they are at the start."""
+    def place(tag):
+        d = dict(re.findall(r'data-([a-z]+)="([^"]*)"', tag[0]))
+        value = start if "phase" not in d else low + (start - low + float(d["phase"]) * (high - low)) % (high - low)
+        x, y = (float(v) for v in d.get("around", "0,0").split(","))
+        how = []
+        if "move" in d:
+            how.append("translate({:g} {:g})".format(*_at(d["move"], value)))
+        if "turn" in d:
+            how.append(f"rotate({_at(d['turn'], value)[0]:g} {x:g} {y:g})")
+        if "size" in d:
+            how.append("translate({0:g} {1:g}) scale({2:g} {3:g}) translate({4:g} {5:g})".format(x, y, *_at(d["size"], value), -x, -y))
+        extra = f' transform="{" ".join(how)}"' if how else ""
+        if "show" in d or "way" in d:
+            first, last = (float(v) for v in d.get("show", "-inf,inf").split(","))
+            extra += f' visibility="{"visible" if first <= value < last and d.get("way") != "-1" else "hidden"}"'
+        return tag[0][:-1] + extra + ">"
+
+    def count(tag):
+        value = f"{_at(tag[2], start)[0]:.{int(tag[4] or 0)}f}".replace(".", ",").replace("-", "−")
+        return f"{tag[1]}{value}</tspan>"
+
+    return lambda body: re.sub(r'(<tspan data-count="([^"]*)"( data-decimals="(\d)")?>)0</tspan>', count, re.sub(r"<g data-[^>]*>", place, body))
+
+
+def live_figure(name, seen, low, high, *parts, start=None, step=None, loop=False, spring=False, time=5, width=WIDTH, height=HEIGHT, replace=False):
+    """Writes a figure the child can move, with a slider and a button under it.
+
+    The number goes from `low` to `high`, in whole `step`s if it is given. With `loop` it goes round for ever, so the figure must
+    look the same at both ends. With `spring` it jumps back when it is let go. The button takes `time` seconds for all of it.
+    """
+    if not seen:
+        raise ValueError(f"{name}: say what the figure shows")
+    start = low if start is None else start
+    how = f'data-live="{low:g},{high:g}" data-start="{start:g}"' + (f' data-step="{step:g}"' if step else "")
+    how += (' data-loop=""' if loop else "") + (' data-spring=""' if spring else "") + f' data-time="{time:g}"'
+    _write(name, f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(seen)}" {how}>',
+           [_as_at(start, low, high)("".join(parts))], replace)
+
+
 # --- Writing a figure ----------------------------------------------------------------------------
 
 

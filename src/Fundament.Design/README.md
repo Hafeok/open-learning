@@ -40,7 +40,7 @@ Lagene blandes ikke. En fagfarve bruges aldrig inde i en figur, og en delfarve b
 1. **Vis kun det, der forklarer.** Kan figuren undværes, uden at tanken bliver sværere, så fjern den. Ingen maskot, baggrundsbilleder eller mønstre.
 2. **Vis først tingen, så figuren, så tegnet.** Fold de første trin sammen, når barnet kan det.
 3. **Samme farve betyder samme del.** Højst to delfarver i en figur. `part-b` er også understreget, så farven aldrig står alene.
-4. **Barnet styrer tempoet.** Intet bevæger sig eller taler af sig selv. Ét tryk er ét skridt.
+4. **Barnet styrer tempoet.** Intet bevæger sig eller taler af sig selv. Ét tryk er ét skridt. Det, der kan bevæge sig, kan barnet selv trække i.
 5. **Vejen ned er altid synlig.** Fundamentet ligger nederst på alle opgaver. Intet er låst.
 
 ## Farver
@@ -139,7 +139,7 @@ Børnenes knapper er ikoner uden tekst. Samme handling har samme ikon overalt, o
 | `look` | Se hvordan |
 | `try` | Til opgaven, Prøv selv |
 | `hint` | Et vink |
-| `play` | Gå i gang |
+| `play` | Gå i gang, Sæt i gang (en levende figur) |
 | `next`, `back` | Næste, Tilbage |
 | `check`, `not-yet` | Svar og rigtigt, Ikke endnu |
 | `retry` | Prøv igen |
@@ -207,6 +207,44 @@ python3 tools/figures/sheet.py /tmp/ark.html magnet   # dem, der begynder med ma
 ```
 
 Skal et andet modul også bruge din del, så flyt den til `parts.py`, og giv den et eksempel i `sheet.py`. Dyr og ting, der er tegnet, ligger i `content/figures`: kig dér, før du tegner en ko.
+
+### Levende figurer
+
+En levende figur er en almindelig svg, der også siger, hvordan dens dele bevæger sig. Ét tal styrer det hele. Tænk på det som event sourcing for en tegning: tallet er positionen i strømmen, og hver del er en projektion af det.
+
+```mermaid
+flowchart LR
+  K[Knappen i tegningen] --> T((Ét tal))
+  S[Skyderen] --> T
+  P[Sæt i gang] --> T
+  T --> D1[Hjul 1 drejer]
+  T --> D2[Hjul 2 drejer den anden vej]
+  T --> D3[Tallet tæller tænder]
+```
+
+```python
+live_figure("gears-example", "To tandhjul", 0, 360,
+            live(gear(200, 150, 12, 2, A), turn={0: 0, 360: 360}, around=(200, 150), grip=(200, 90)),
+            live(gear(368, 150, 9, 2, B), turn={0: 0, 360: -480}, around=(368, 150)), loop=True)
+```
+
+| I Python | I svg'en | Betydning |
+|---|---|---|
+| `live_figure(…, low, high)` | `data-live="0,360"` på `<svg>` | Hvor langt tallet går |
+| `start`, `step`, `time` | `data-start`, `data-step`, `data-time` | Hvor det begynder, hele skridt, og hvor mange sekunder knappen tager |
+| `loop` | `data-loop` | Det går rundt for altid. De to ender skal se ens ud |
+| `spring` | `data-spring` | Det hopper tilbage, når barnet slipper |
+| `move` | `data-move="0:0,0 10:120,0"` | Et spor: ved 0 er delen flyttet 0,0, ved 10 er den flyttet 120,0. Lige linjer imellem |
+| `turn`, `size`, `around` | `data-turn`, `data-size`, `data-around` | Drejning i grader med uret og størrelse, omkring et punkt |
+| `show=(2, 5)` | `data-show="2,5"` | Er der fra 2 op til, men ikke med, 5 |
+| `way=1`, `way=-1` | `data-way` | Er der, mens tallet vokser eller falder. Så passer *med uret*, også når barnet trækker baglæns |
+| `counter(…)` | `data-count`, `data-decimals` | Et tal, der tæller med |
+| `grip=(x, y)` | `data-grip` | En knop, man kan trække i. Kun på en del med `move` eller `turn` |
+| `phase=.25` | `data-phase` | Delen er en kvart omgang foran de andre |
+
+- Tegningen i filen viser starten. Derfor virker figuren også på et kort og i en opgave, hvor den står stille.
+- Ved en opgave bliver figuren først levende, når svaret er rigtigt. Før ville den give svaret.
+- `sample` laver et spor af en kurve. `js/live.js` er det eneste, der læser felterne, og `LiveFigure` i testene kontrollerer dem.
 
 ## Det bruger vi ikke
 

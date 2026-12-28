@@ -7,13 +7,13 @@
         <header>
             <div class="f-row label">
                 <Trail Subject="State.Graph[Id].Subject" />
-                @if (showTasks)
+                @if (showTasks || Current?.Task is not null)
                 {
                     <ActionButton Icon="look" Name="Se hvordan" OnClick="Explain" />
                 }
-                else if (step >= 0)
+                else if (stop >= 0)
                 {
-                    <ActionButton Icon="try" Name="Til opgaven" OnClick="() => showTasks = true" />
+                    <ActionButton Icon="try" Name="Til opgaven" OnClick="ToTask" />
                 }
                 @if (module.AllSources.Count > 0 || module.Cards.Any(c => c.Source is not null))
                 {
@@ -39,48 +39,53 @@
         {
             <TaskPlayer @key="practice" ConceptId="@Id" Practice="practice" Answered="StateHasChanged" />
         }
-        else if (step < 0)
+        else if (Current is not { } here)
         {
             <main class="is-single">
                 <div class="f-stack">
                     <ReadAloud Text="@module.Question" Style="title" />
                     <DreamFrame Id="@Id" />
                     <div class="f-row label">
-                        <ActionButton Icon="look" Name="Se hvordan" IsMain OnClick="() => step = 0" />
-                        <ActionButton Icon="try" Name="Til opgaven" OnClick="() => showTasks = true" />
+                        <ActionButton Icon="look" Name="Se hvordan" IsMain OnClick="() => stop = 0" />
+                        <ActionButton Icon="try" Name="Til opgaven" OnClick="ToTask" />
                     </div>
                 </div>
             </main>
         }
+        else if (here.Task is { } task)
+        {
+            <TaskPlayer @key="task.Id" ConceptId="@Id" Practice="practice" Only="task" OnBack="() => stop--" OnForward="Forward" Answered="StateHasChanged" />
+        }
         else
         {
-            string? figure = State.HasFigure(module.Steps[step].Figure) ? module.Steps[step].Figure : null;
-            MirrorBoard? mirror = module.Steps[step].Mirror;
-            int? angle = module.Steps[step].KaleidoscopeAngle;
-            WordSheet? sheet = module.Steps[step].WordSheet;
-            bool isLast = step + 1 == module.Steps.Count;
+            ExplanationStep step = module.Steps[here.Step];
+            string? figure = State.HasFigure(step.Figure) ? step.Figure : null;
+            MirrorBoard? mirror = step.Mirror;
+            int? angle = step.KaleidoscopeAngle;
+            WordSheet? sheet = step.WordSheet;
+            bool isBeforeTask = lesson.After(stop, IsSolved) is not { } next || lesson.Stops[next].Task is not null;
             <main class="@(mirror is not null ? "is-grid" : figure is null && angle is null && sheet is null ? "is-single" : "is-step")">
                 @if (mirror is not null)
                 {
-                    <MirrorAnswer @key="step" Board="mirror" IsLive />
+                    <MirrorAnswer @key="here.Step" Board="mirror" IsLive />
                 }
                 @if (angle is not null)
                 {
-                    <KaleidoscopeView @key="step" Degrees="angle.Value" />
+                    <KaleidoscopeView @key="here.Step" Degrees="angle.Value" />
                 }
                 @if (sheet is not null)
                 {
-                    <WordMirror @key="step" Begin="sheet" />
+                    <WordMirror @key="here.Step" Begin="sheet" />
                 }
                 @if (figure is not null && mirror is null && angle is null && sheet is null)
                 {
-                    <div class="app-figure"><Figure Name="@figure" /></div>
+                    <div class="app-figure"><Figure @key="here.Step" Name="@figure" IsLive /></div>
                 }
                 <div class="f-stack">
-                    <ReadAloud @key="step" Text="@module.Steps[step].Text" />
+                    <ReadAloud @key="here.Step" Text="@step.Text" />
                     <div class="f-row label">
-                        <ActionButton Icon="back" Name="Tilbage" OnClick="() => step--" />
-                        <ActionButton Icon="@(isLast ? "try" : "next")" Name="@(isLast ? "Prøv selv" : "Næste")" IsMain OnClick="Forward" />
+                        <ActionButton Icon="back" Name="Tilbage" OnClick="() => stop--" />
+                        <ActionButton Icon="@(isBeforeTask ? "try" : "next")" Name="@(isBeforeTask ? "Prøv selv" : "Næste")" IsMain OnClick="Forward" />
                     </div>
                 </div>
             </main>
@@ -99,7 +104,10 @@ else if (HasProfile)
     private int size;
     private bool showTasks;
     private bool hasBothForms;
-    private int step = -1;
+
+    // The way through the explanation, and the place on it. Before the first place is the question.
+    private Lesson lesson = null!;
+    private int stop = -1;
 
     [Parameter] public string Id { get; set; } = "";
 
@@ -116,22 +124,27 @@ else if (HasProfile)
         module = State.ModuleFor(Id);
         hasBothForms = module?.Tasks.Select(t => t.Form).OfType<AnswerForm>().Distinct().Count() > 1;
 
-        // The explanation is for what is new. The child can always open it again.
-        showTasks = State.Progress.Laid(Id) > 0 || State.CurrentTask(Id) is not null;
+        if (module is null)
+        {
+            return;
+        }
+
+        // The explanation is for what is new. A child who has begun goes on from there, and can always open it again.
+        lesson = new Lesson(module);
+        bool hasBegun = State.Progress.Laid(Id) > 0 || State.CurrentTask(Id) is not null;
+        int? resume = lesson.Resume(State.CurrentTask(Id), hasBegun, IsSolved);
+        showTasks = resume is null;
 
         // The screen with the question is passed over, unless it also tells what the concept is for in the child's dream.
-        step = HasReadQuestion && module?.Steps.Count > 0 && State.Dream?.UseOf(Id, State.Graph) is null ? 0 : -1;
+        stop = hasBegun ? resume ?? 0 : HasReadQuestion && State.Dream?.UseOf(Id, State.Graph) is null ? 0 : -1;
         size = State.SizeFor(Id);
         SetPractice();
-        if (module is not null)
-        {
-            _ = State.PrepareFiguresAsync(module); // Not awaited: the page shows without them.
-        }
+        _ = State.PrepareFiguresAsync(module); // Not awaited: the page shows without them.
     }
 
     // Kept between renders, so a calculation does not change while the child solves it.
-    private void SetPractice() => practice = module is not { Templates.Count: > 0 }
-        ? new TaskList(module?.Tasks.Where(IsInForm).ToList() ?? [])
+    private void SetPractice() => practice = module!.Templates.Count == 0
+        ? new TaskList(module.Tasks.Where(IsInForm).ToList())
         : new Calculations(module.Templates, module.SizeUpTo(size), Random.Shared);
 
     private async Task ChooseFormAsync(AnswerForm form)
@@ -153,21 +166,24 @@ else if (HasProfile)
 
     private string Pressed(AnswerForm form) => State.AnswerForm == form ? "true" : "false";
 
+    private LessonStop? Current => stop < 0 ? null : lesson.Stops[stop];
+
+    private bool IsSolved(LearningTask task) => State.Progress.HasSolved(Id, task.Id);
+
     private void Explain()
     {
+        stop = showTasks ? 0 : lesson.ExplanationOf(stop);
         showTasks = false;
-        step = 0;
     }
 
-    private void Forward()
+    private void Forward() => GoTo(lesson.After(stop, IsSolved));
+
+    private void ToTask() => GoTo(lesson.TaskAfter(stop, IsSolved));
+
+    // After the way through the explanation come the tasks that are left.
+    private void GoTo(int? next)
     {
-        if (step + 1 < module!.Steps.Count)
-        {
-            step++;
-        }
-        else
-        {
-            showTasks = true;
-        }
+        showTasks = next is null;
+        stop = next ?? stop;
     }
 }

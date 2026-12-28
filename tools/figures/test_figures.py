@@ -52,6 +52,21 @@ class Figures(unittest.TestCase):
         f.card("colour-red", f.dot(1, 1, colour="var(--hue-red)"))
         f.card("words", f.text(1, 1, "nan #123456"))
 
+    def test_a_figure_that_moves_is_drawn_as_it_is_at_the_start(self):
+        f.live_figure("living", "En prik", 0, 10, f.live(f.dot(0, 0), move={0: (0, 0), 10: (100, 0)}, grip=(0, 0)),
+                      f.live(f.dot(0, 0), turn={0: 0, 10: 90}, around=(5, 5), phase=.5), f.live(f.dot(0, 0), show=(3, 9)),
+                      f.live(f.dot(0, 0), way=-1), f.counter(0, 0, {0: 0, 10: -5}, after=" m", decimals=1), start=4)
+        svg = xml.parse(f.FOLDER / "living.svg").getroot()
+        parts = [e for e in svg if e.tag == "g"]
+        self.assertEqual("0,10", svg.get("data-live"))
+        self.assertEqual("translate(40 0)", parts[0].get("transform"))
+        self.assertEqual("rotate(81 5 5)", parts[1].get("transform"))
+        self.assertEqual(["visible", "hidden"], [p.get("visibility") for p in parts[2:]])
+        self.assertEqual("−2,0 m", "".join(svg.find("text").itertext()))
+
+    def test_a_curve_becomes_a_track(self):
+        self.assertEqual({0: 0, 1: 1, 2: 4}, f.sample(lambda v: v * v, 0, 2, 2))
+
     def test_a_name_is_drawn_once(self):
         f.card("twice", f.dot(1, 1))
         with self.assertRaises(ValueError):

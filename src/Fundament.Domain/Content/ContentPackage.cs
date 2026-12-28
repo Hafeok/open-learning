@@ -115,6 +115,7 @@ public sealed class ContentPackage
                 Mirror = graph.List(s, "cells").Count > 0 ? ReadMirror(graph, s) : null,
                 KaleidoscopeAngle = graph.Text(s, "degrees") is { } degrees ? Number(degrees) : null,
                 WordSheet = graph.Text(s, "word") is { } word ? new WordSheet(word, graph.Text(s, "sheet") == "clear") : null,
+                Then = graph.List(s, "then").Select(t => t.LocalName()!).ToList(),
             })
             .ToList(),
         graph.List(module, "tasks").Select(t => ReadTask(graph, t)).ToList())

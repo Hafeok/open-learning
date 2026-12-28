@@ -1,7 +1,19 @@
 @inject IFigures Figures
+@inject Gestures Gestures
 
 @* A drawing from the content. It is read when it is shown, because there are thousands of them. *@
-@if (markup is not null)
+@if (markup is not null && IsMoving)
+{
+    <div class="f-live" @key="markup" @ref="root">
+        @((MarkupString)markup)
+        <div class="f-live-bar">
+            <ActionButton Icon="play" Name="Sæt i gang" />
+            <ActionButton Icon="pause" Name="Stop" hidden />
+            <input type="range" aria-label="Flyt figuren" />
+        </div>
+    </div>
+}
+else if (markup is not null)
 {
     @((MarkupString)markup)
 }
@@ -14,11 +26,31 @@ else if (isMissing)
     private string? shown;
     private string? markup;
     private bool isMissing;
+    private string? alive;
+    private ElementReference root;
 
     [Parameter, EditorRequired] public string? Name { get; set; }
 
     /// <summary>What to show when the content has no such figure.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Whether the child can move it, when the drawing says how. In a card or before an answer it stands still.</summary>
+    [Parameter] public bool IsLive { get; set; }
+
+    private bool IsMoving => IsLive && markup?.Contains("data-live=", StringComparison.Ordinal) == true;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        string? moving = IsMoving ? markup : null;
+        if (moving != alive)
+        {
+            alive = moving;
+            if (moving is not null)
+            {
+                await Gestures.EnableLiveAsync(root);
+            }
+        }
+    }
 
     protected override async Task OnParametersSetAsync()
     {
