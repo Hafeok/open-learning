@@ -60,18 +60,25 @@ else if (HasProfile)
         ILookup<string, ModuleSummary> modules = State.Ready
             .Where(c => c.Subject == subject && (strand is null || c.Strand == strand))
             .OrderByDescending(c => State.Progress.Laid(c.Id) > 0)
+            .ThenBy(c => IsLanguage && c.Strand?.IsGround != true)
             .ThenBy(c => State.Graph.Depth(c.Id))
             .ThenBy(c => c.Id, StringComparer.Ordinal)
-            .ToLookup(c => ShelfOf(c.Id), c => State.SummaryFor(c.Id)!);
-        shelves = new[] { First, Afterwards, Done }
+            .ToLookup(c => ShelfOf(c), c => State.SummaryFor(c.Id)!);
+        string[] later = !IsLanguage ? [Afterwards] :
+            [.. State.Graph.Concepts.Where(c => c.Subject == subject).Select(c => c.Stage).OfType<Stage>().Distinct().OrderBy(s => s.Order).Select(s => s.Label), Afterwards];
+        shelves = ((string[])[First, .. later, Done])
             .Where(modules.Contains)
             .Select(t => (t, modules[t].ToList()))
             .ToList();
     }
 
-    // Nothing is locked: the second shelf only says that something else comes first.
-    private string ShelfOf(string concept) =>
-        State.Progress.State(concept).IsCarrying() ? Done
-        : State.CanBegin(concept) ? First
+    // A language is learnt in one line, from the alphabet to sentences. So its stages are shelves of their own.
+    private bool IsLanguage => subject?.Family?.Id == "family-sprog";
+
+    // Nothing is locked: the shelves in the middle only say that something else comes first.
+    private string ShelfOf(Concept concept) =>
+        State.Progress.State(concept.Id).IsCarrying() ? Done
+        : State.CanBegin(concept.Id) ? First
+        : IsLanguage && concept.Stage is not null ? concept.Stage.Label
         : Afterwards;
 }

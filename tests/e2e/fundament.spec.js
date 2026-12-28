@@ -1158,6 +1158,17 @@ test('what is ready comes first, and home is always one step away @touch', async
     }
 });
 
+test('a language stands in one line, stage by stage', async ({ page, context }) => {
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/') || f.path.startsWith('modules/ty-'));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'language', files } }));
+    await chooseProfile(page);
+
+    await page.evaluate(() => Blazor.navigateTo('fag/Tysk'));
+    const shelves = page.locator('.app-shelves h2');
+    await expect(shelves.nth(1)).toBeVisible();
+    await expect(shelves.filter({ hasText: 'Bagefter' })).toHaveCount(0);
+});
+
 test('puts a number on a line and tiles in order @touch', async ({ page, context }) => {
     const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('modules/line.ttl', line), hashed('figures/test.svg', figure));
     await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'line', files } }));

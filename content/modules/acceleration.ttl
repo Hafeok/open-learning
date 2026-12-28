@@ -2,45 +2,47 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: accelerationer, farter og afstande er regnet i et script. Faldet er regnet med 10 meter i sekundet for hvert sekund.
+# Elevator: gulvets skub er massen gange (tyngden plus accelerationen opad): 0, mindre end vægten, lig vægten, større. To stop: 12 delt med 2 er 6, og 12 delt med 6 er 2. 6 er 3 gange 2.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 
 f:modul-acceleration a f:Module ;
   f:teaches f:acceleration ;
   f:question "Hvorfor mærker du, at bilen starter, men ikke at den kører?"@da ;
   f:steps (
     [ f:figure "accel-car" ;
-      f:text "En bil kører {a:16 meter på et sekund}. Føreren giver gas, og 2 sekunder senere kører den {b:22}. Hvor hurtigt ændrede farten sig? Det tal hedder accelerationen. Så længe man kører lige frem, er det nok at se på farten."@da ]
-    [ f:figure "accel-unit" ;
+      f:text "{a:En bil} kører 16 meter på et sekund. Føreren giver gas, og 2 sekunder senere kører den {b:22}. Hvor hurtigt ændrede farten sig? Det tal hedder accelerationen. Så længe man kører lige frem, er det nok at se på farten."@da ]
+    [ f:figure "accel-unit" ; f:then ( f:acceleration-toget-starter ) ;
       f:text "Farten voksede med 6 på 2 sekunder. Del med 2. Så voksede den med 3 hvert sekund. {b:Accelerationen} er altså 3 meter i sekundet, for hvert sekund."@da ;
       f:sources (
         [ f:claim "Vokser farten fra 16 til 22 meter i sekundet på 2 sekunder, er accelerationen 3 meter i sekundet i anden."@da ; f:title "acceleration (Lex)" ; f:url <https://lex.dk/acceleration> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "accel-unit" ;
       f:text "Hvorfor er sekund med to gange? Den ene gang hører til farten: hvor mange meter på et sekund. Den anden gang hører til ændringen: hvor meget mere fart for hvert sekund. Det bliver skrevet m/s² og læst som meter pr. sekund i anden."@da ]
-    [ f:figure "accel-graph" ;
+    [ f:figure "accel-graph" ; f:then ( f:acceleration-foerste-stykke ) ;
       f:text "Tegn farten. Er accelerationen den samme hele tiden, bliver {a:grafen} en ret linje. Den begynder ved 6 og går {b:3 op for hvert sekund}. Så er farten 3 gange tiden plus 6. Det er a gange x plus b, og a er accelerationen."@da ]
-    [ f:figure "accel-not-speed" ;
+    [ f:figure "accel-not-speed" ; f:then ( f:acceleration-mindst-acceleration ) ;
       f:text "{a:En bil på motorvejen} kører hurtigt, men lige hurtigt hele tiden. Så accelerationen er 0. {b:En bil, der lige er startet}, er langsom endnu, men den accelererer. Farten er, hvor højt grafen ligger. Accelerationen er, hvor stejl den er."@da ]
-    [ f:figure "accel-brake" ;
+    [ f:figure "accel-brake" ; f:then ( f:acceleration-fart-op-eller-ned f:acceleration-sidste-stykke f:acceleration-tegn-farten ) ;
       f:text "At bremse er også acceleration. Farten går fra 20 til 0 på 5 sekunder. Den ændrer sig med minus 20. Minus 20 delt med 5 er minus 4. Når farten bliver mindre, er {b:accelerationen} negativ, hvis man kører fremad."@da ;
       f:sources (
         [ f:claim "Når farten aftager, er accelerationen negativ. Det bliver også kaldt deceleration."@da ; f:title "acceleration (Lex)" ; f:url <https://lex.dk/acceleration> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "accel-minus" ;
       f:text "Her begynder en bil at bakke. Dens hastighed er minus 2, minus 4, minus 6. {b:Accelerationen} er minus 2, men farten bliver større og større. Minus er en retning. Det er kun en bremse, når du kører den modsatte vej."@da ]
-    [ f:figure "accel-fall" ;
+    [ f:figure "accel-fall" ; f:then ( f:acceleration-fart-efter-fald ) ;
       f:text "Slip en tung kugle. Den falder hurtigere og hurtigere. Hvert sekund får den cirka {b:10 meter i sekundet} mere fart på. Det er lidt under, cirka 9,8, men 10 er nemmere i hovedet. Jorden trækker næsten lige hårdt hele vejen, så der kommer lige meget til."@da ;
       f:sources (
         [ f:claim "Tyngdeaccelerationen er cirka 9,8 meter i sekundet i anden. I Danmark er den 9,816, og ved ækvator er den 9,780."@da ; f:title "tyngdeacceleration (Lex)" ; f:url <https://lex.dk/tyngdeacceleration> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "accel-heavy" ;
       f:text "{a:En tung kugle} falder ikke hurtigere end {b:en let}, når luften ikke bremser. Er den dobbelt så tung, trækker Jorden dobbelt så meget i den. Men den er også dobbelt så svær at få i gang. Luften bremser også kuglen, men en let og bred fjer bremser den meget mere."@da ]
-    [ f:figure "accel-throw" ;
+    [ f:figure "accel-throw" ; f:then ( f:acceleration-bold-op ) ;
       f:text "Kast en bold lige op med 20 meter i sekundet. Opad er plus, og hvert sekund trækker tyngden 10 fra. Så {b:hastigheden} er 20, 10, 0, minus 10 og minus 20. Den kommer ned med samme fart, som du kastede den, når luften næsten ikke bremser."@da ]
-    [ f:figure "accel-throw-graph" ;
+    [ f:figure "accel-throw-graph" ; f:then ( f:acceleration-hoejest-oppe ) ;
       f:text "Er accelerationen 0, når bolden er højest oppe? {b:Hastigheden} er 0 lige dér. Men se på {a:grafen}: den er lige stejl hele vejen. Var accelerationen 0, ville bolden blive hængende. Tyngden holder ikke pause."@da ]
     [ f:figure "accel-distances" ;
       f:text "I det første sekund går farten fra 0 til 10. Den midterste fart er 5, så det er 5 meter. I det næste sekund går farten fra 10 til 20. Så er det 15 meter, og så 25."@da ]
-    [ f:figure "accel-odd" ;
+    [ f:figure "accel-odd" ; f:then ( f:acceleration-hvor-langt-faldt ) ;
       f:text "Del med 5, og du får 1, 3 og 5. Det er de ulige tal, og her kan du se hvorfor. Under fartgrafen er feltet den vej, du har fået. Hver lille trekant er 5 meter. Der kommer altid 2 flere i det næste sekund."@da ;
       f:sources (
         [ f:claim "Et legeme, der falder, kommer afstande i lige lange tidsrum, som følger de ulige tal 1, 3, 5, 7."@da ; f:title "Galileo's law of odd numbers (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Galileo's_law_of_odd_numbers> ; f:read "2026-12-25"^^xsd:date ]
@@ -52,7 +54,7 @@ f:modul-acceleration a f:Module ;
       ) ]
     [ f:figure "accel-odd" ;
       f:text "Læg trekanterne sammen: 1, 4, 9, 16. Det er tiden gange tiden. Gang med 5, så har du meterne. Begynder du fra stilstand, giver dobbelt så lang tid altså 4 gange så lang vej."@da ]
-    [ f:figure "accel-stop" ;
+    [ f:figure "accel-stop" ; f:then ( f:acceleration-tre-gange-farten f:acceleration-bremse-i-tide ) ;
       f:text "En tommelfingerregel siger, at en bil bremser på {a:25 meter} fra 50 kilometer i timen. Fra 100 er det {b:100 meter}. Med dobbelt så stor fart tager det dobbelt så lang tid. Imens kører den også dobbelt så hurtigt. Det er 2 gange 2."@da ;
       f:sources (
         [ f:claim "Som en vejledende regel er bremselængden cirka 25 meter ved 50 km/t og 100 meter ved 100 km/t."@da ; f:title "bremselængde (Lex)" ; f:url <https://lex.dk/bremsel%C3%A6ngde> ; f:read "2026-12-25"^^xsd:date ]
@@ -69,7 +71,7 @@ f:modul-acceleration a f:Module ;
       f:sources (
         [ f:claim "Astronauter føler sig vægtløse, fordi de og rumfartøjet falder frit sammen, ikke fordi tyngdekraften mangler."@da ; f:title "Weightlessness (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Weightlessness> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "accel-feel" ;
+    [ f:figure "accel-feel" ; f:then ( f:acceleration-elevator ) ;
       f:text "Prøv også omvendt. Står du på et gulv, er accelerationen 0. Alligevel mærker du din vægt, for gulvet skubber op på dig. Så det er altid skubbet, du mærker, og ikke accelerationen selv."@da ]
     [ f:figure "accel-compare" ;
       f:text "Hvor meget er meget? {a:En gepard} kan nå 97 kilometer i timen på under 3 sekunder. Det er 27 meter i sekundet, så accelerationen er mindst 9. En racerbil i Formel 1 når det samme på 1,8 sekunder, altså cirka 15. Når den bremser fra høj fart, er det cirka 50."@da ;
@@ -77,7 +79,7 @@ f:modul-acceleration a f:Module ;
         [ f:claim "En Formel 1-bil kan nå 97 km/t på 1,8 sekunder. Føreren mærker 5 til 6 g, når den bremser fra høj fart."@da ; f:title "Formula One car (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Formula_One_car> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Geparden er målt til 0 til 97 km/t på under 3 sekunder."@da ; f:title "Cheetah (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Cheetah> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "accel-landing" ;
+    [ f:figure "accel-landing" ; f:then ( f:acceleration-to-stop ) ;
       f:text "Hopper du ned, skal din fart blive til 0. {a:Hård jord} stopper dig på et øjeblik, og så er accelerationen stor. {b:En blød madras} giver efter, så det varer længere. Så er den mindre, og det gør ikke ondt. Bøjer du knæene, laver du din egen madras."@da ]
     [ f:figure "accel-jerk" ;
       f:text "Accelerationen kan også ændre sig. Det hedder et ryk. Begynder en elevator {a:brat}, mærker du et ryk i maven. Derfor starter den {b:blødt}. Man kan altså spørge om det samme igen og igen: hvor hurtigt ændrer det sig?"@da ;
@@ -95,16 +97,18 @@ f:modul-acceleration a f:Module ;
   f:tasks (
     f:acceleration-toget-starter
     f:acceleration-foerste-stykke
-    f:acceleration-sidste-stykke
+    f:acceleration-mindst-acceleration
     f:acceleration-fart-op-eller-ned
+    f:acceleration-sidste-stykke
     f:acceleration-tegn-farten
     f:acceleration-fart-efter-fald
-    f:acceleration-hvor-langt-faldt
     f:acceleration-bold-op
     f:acceleration-hoejest-oppe
-    f:acceleration-mindst-acceleration
+    f:acceleration-hvor-langt-faldt
     f:acceleration-tre-gange-farten
     f:acceleration-bremse-i-tide
+    f:acceleration-elevator
+    f:acceleration-to-stop
     f:acceleration-hvor-hoejt
   ) .
 
@@ -165,10 +169,10 @@ f:acceleration-bold-op a f:PointTask ; f:exercises f:acceleration ;
   f:because "Hastigheden er 20 efter 1 sekund og 0 efter 3. Så falder bolden, og efter 5 er den minus 20."@da .
 
 f:acceleration-hoejest-oppe a f:NumberTask ; f:exercises f:acceleration ;
-  f:prompt "En bold er kastet op. Opad er plus, og vi regner med 10 for tyngden. Lige nu er den højest oppe, og hastigheden er 0. Hvad er hastigheden 1 sekund senere?"@da ;
-  f:answer -10 ;
+  f:prompt "En bold er kastet op fra kanten af en høj klippe, så den kan falde forbi dig. Opad er plus, og vi regner med 10 for tyngden. Lige nu er den højest oppe, og hastigheden er 0. Hvad er hastigheden 3 sekunder senere?"@da ;
+  f:answer -30 ;
   f:hint "Holder tyngden op med at trække?"@da ;
-  f:because "Tyngden trækker hele tiden. Hastigheden går fra 0 til minus 10, for nu er bolden på vej ned."@da .
+  f:because "Tyngden trækker hele tiden. Efter 1 sekund er hastigheden minus 10, efter 2 er den minus 20, og efter 3 er den minus 30."@da .
 
 f:acceleration-mindst-acceleration a f:OrderTask ; f:exercises f:acceleration ;
   f:prompt "Læg den, der accelererer mindst, først."@da ;
@@ -200,3 +204,15 @@ f:kort-fartgraf-a a f:Card ; f:label "A"@da ; f:figure "accel-card-flat-high" ; 
 f:kort-fartgraf-e a f:Card ; f:label "E"@da ; f:figure "accel-card-flat-low" ; f:source <https://lex.dk/acceleration> .
 f:kort-fartgraf-c a f:Card ; f:label "C"@da ; f:figure "accel-card-down" ; f:source <https://lex.dk/acceleration> .
 f:kort-fartgraf-d a f:Card ; f:label "D"@da ; f:figure "accel-card-down-slow" ; f:source <https://lex.dk/acceleration> .
+
+f:acceleration-elevator a f:OrderTask ; f:exercises f:acceleration ;
+  f:prompt "Tænk dig, at du står i en elevator. Hvornår skubber gulvet mindst op på dig? Læg det først."@da ;
+  f:order ( "elevatoren falder frit"@da "elevatoren begynder at køre ned"@da "elevatoren kører jævnt"@da "elevatoren begynder at køre op"@da ) ;
+  f:hint "Hvornår skal tyngden vinde over gulvet? Og hvornår skal gulvet vinde?"@da ;
+  f:because "I frit fald skubber gulvet slet ikke. Begynder elevatoren at køre ned, skal du have fart nedad, så gulvet skubber lidt mindre, end Jorden trækker. Kører den jævnt, er de lige store. Begynder den at køre op, skal gulvet skubbe mest."@da .
+
+f:acceleration-to-stop a f:NumberTask ; f:exercises f:acceleration ;
+  f:prompt "To biler kører 12 meter i sekundet. Den ene bremser og holder stille efter 6 sekunder. Den anden kører ind i en bunke sne og holder stille efter 2 sekunder. Hvor mange gange så stor er accelerationen i sneen?"@da ;
+  f:answer 3 ;
+  f:hint "Farten ændrer sig lige meget for dem begge. Hvem har kortest tid til det?"@da ;
+  f:because "Tiden er 3 gange så kort, så farten ændrer sig 3 gange så hurtigt. Kører man ind i en mur, tager det endnu kortere tid, og så er accelerationen langt større."@da .

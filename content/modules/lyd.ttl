@@ -4,6 +4,8 @@
 # Kontrol af facit: hver sortering og hver rækkefølge følger af to ting. Der skal være noget, der ryster, og noget, der kan sende rystelsen videre.
 # Hvert kort er prøvet med de to spørgsmål. Rækkefølgerne er prøvet ved at bytte to brikker, der ligger ved siden af hinanden.
 # Kilden står ved det trin eller den opgave, den støtter. En kilde uden read er kun set i en søgning.
+# Lynet: 12 sekunder gange 340 meter er 4080 meter, altså cirka 4 kilometer.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 
 f:modul-lyd a f:Module ;
   f:teaches f:lyd ;
@@ -16,7 +18,7 @@ f:modul-lyd a f:Module ;
       ) ]
     [ f:figure "sound-lid" ;
       f:text "Tit er rystelsen så lille, at man ikke kan se den. Men man kan mærke den. Slå på {a:et grydelåg}, og rør let ved kanten med en finger. Det kilder."@da ]
-    [ f:figure "sound-throat" ;
+    [ f:figure "sound-throat" ; f:then ( f:lyd-hvad-ryster ) ;
       f:text "Læg en hånd på halsen, og sig mmm. Det ryster under fingrene. Inde i halsen sidder to folder, der hedder {b:stemmebånd}. Luften fra lungerne får dem til at svinge. Når du hvisker, svinger de ikke, og så kan du ikke mærke noget."@da ;
       f:sources (
         [ f:claim "Stemmelæberne, som også hedder stemmebånd, svinger, når luft bliver presset ud af lungerne. Ved hvisken bevæger de sig ikke."@da ; f:title "Stemmelæber i Lex" ; f:url <https://lex.dk/stemmelæber> ; f:read "2026-12-25"^^xsd:date ]
@@ -29,7 +31,7 @@ f:modul-lyd a f:Module ;
       ) ]
     [ f:figure "sound-bell-hand" ;
       f:text "Nu kan du svare på spørgsmålet. {a:Klokken} lyder, fordi metallet ryster. Din hånd er blød. Når den rører klokken, tager den bevægelsen og laver den til en lille smule varme. Når intet ryster, er der ingen lyd."@da ]
-    [ f:figure "sound-fade" ;
+    [ f:figure "sound-fade" ; f:then ( f:lyd-stop-klokken ) ;
       f:text "Hvad sker der, hvis du lader den være? Så bliver {a:rystelserne} mindre og mindre, til de er væk. Hver gang klokken skubber til luften, mister den lidt af sin bevægelse. Noget af den bliver også til varme inde i metallet."@da ;
       f:sources (
         [ f:claim "Når lyd bliver opslugt i et stof, bliver dens energi ofte til varme."@da ; f:title "Lydabsorption i Lex" ; f:url <https://lex.dk/lydabsorption> ; f:read "2026-12-25"^^xsd:date ]
@@ -41,12 +43,12 @@ f:modul-lyd a f:Module ;
       ) ]
     [ f:figure "sound-queue" ;
       f:text "Luften selv løber ikke med hele vejen. Tænk på en kø. Den bagerste skubber til den næste, som skubber til den næste. {b:Skubbet} når helt frem, men alle står, hvor de stod før. Sådan går lyden også."@da ]
-    [ f:figure "sound-thunder" ;
+    [ f:figure "sound-thunder" ; f:then ( f:lyd-lynet ) ;
       f:text "Det tager tid. I luft kommer lyden cirka 340 meter frem på et sekund. {a:Lyset} er næsten en million gange hurtigere. Derfor ser du lynet først og hører {b:tordenen} bagefter. Er der 3 sekunder imellem, er lynet cirka 1 kilometer væk."@da ;
       f:sources (
         [ f:claim "Lyd går cirka 340 meter i sekundet i luft og lys 300.000 kilometer. Torden bliver hørt cirka 3 sekunder senere for hver kilometer."@da ; f:title "Lyn i Lex" ; f:url <https://lex.dk/lyn> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "sound-ear" ;
+    [ f:figure "sound-ear" ; f:then ( f:lyd-fra-tromme-til-hjerne ) ;
       f:text "I øret rammer lydbølgen {a:trommehinden}. Den er tynd og begynder at ryste med. Tre små knogler sender rystelsen videre til {b:det indre øre}. Dér sidder celler med bittesmå hår, og de giver besked til hjernen. Først i hjernen bliver det til det, du kalder en lyd."@da ;
       f:sources (
         [ f:claim "Trommehinden opfanger svingninger, tre knogler fører dem videre, og hårceller i det indre øre laver dem til signaler til hjernen."@da ; f:title "Lyd i Lex" ; f:url <https://lex.dk/lyd> ; f:read "2026-12-25"^^xsd:date ]
@@ -59,13 +61,13 @@ f:modul-lyd a f:Module ;
         [ f:claim "Lyd går cirka 343 meter i sekundet i luft."@da ; f:title "Lyd i Lex" ; f:url <https://lex.dk/lyd> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Lyd går cirka 4000 meter i sekundet i egetræ."@da ; f:title "Lydens hastighed på dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Lydens_hastighed> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "sound-space" ;
+    [ f:figure "sound-space" ; f:then ( f:lyd-kan-lyd-komme-igennem f:lyd-film-i-rummet ) ;
       f:text "I rummet er der næsten ingen luft. Så er der ikke noget at skubbe til, og derfor er der helt stille. To astronauter udenfor kan ikke råbe til hinanden. De taler over radio. Radiobølger er i familie med lys og ikke med lyd, og ligesom lys kan de gå gennem tomt rum."@da ;
       f:sources (
         [ f:claim "Lyd kan ikke gå gennem et tomt rum, for der er ikke noget stof at svinge i."@da ; f:title "Lyd i Lex" ; f:url <https://lex.dk/lyd> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Radiobølger er en del af det elektromagnetiske spektrum ligesom lys."@da ; f:title "Radiobølger i Lex" ; f:url <https://lex.dk/radiobølger> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "sound-cups" ;
+    [ f:figure "sound-cups" ; f:then ( f:lyd-daasetelefon f:lyd-virker-den ) ;
       f:text "En dåsetelefon er to kopper med en snor imellem. Stemmen får {a:bunden} af den første kop til at ryste. {b:Snoren} trækker i den anden bund i samme takt. Snoren skal være stram. Er den slap, kan den ikke trække, og så når rystelsen ikke frem."@da ]
     [ f:figure "sound-rice" ;
       f:text "Vil du se lyd? Spænd plast hen over en skål, og læg riskorn på. Råb ned mod den, uden at puste. Kornene hopper. Stemmen ryster luften, luften ryster plasten, og plasten kaster med risene."@da ]
@@ -74,8 +76,8 @@ f:modul-lyd a f:Module ;
       f:sources (
         [ f:claim "En højttaler har en svingspole i et magnetfelt. Spolen er limet til en membran og bevæger sig frem og tilbage i takt med strømmen."@da ; f:title "Højttaler i Lex" ; f:url <https://lex.dk/højttaler> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "sound-wave-hand" ;
-      f:text "Hvorfor laver {a:en hånd}, der vinker, ikke en lyd? Den flytter jo også luft. Men den gør det for langsomt. Dine ører kan først høre noget, der svinger cirka 20 gange i sekundet. {b:En flues vinger} slår mange flere gange, og derfor summer den."@da ;
+    [ f:figure "sound-wave-hand" ; f:then ( f:lyd-hurtigt-nok ) ;
+      f:text "Hvorfor laver {a:en hånd}, der vinker, ikke en lyd? Den flytter jo også luft. Men den gør det for langsomt. Dine ører kan først høre noget, der svinger cirka 20 gange i sekundet. {b:En flues vinger} slår mange flere gange, og derfor summer den. Her er de vist meget langsommere."@da ;
       f:sources (
         [ f:claim "Lyd med færre end cirka 20 svingninger i sekundet kan mennesker som regel ikke høre."@da ; f:title "Infralyd i Lex" ; f:url <https://lex.dk/infralyd> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "En stueflue slår cirka 190 gange med vingerne i sekundet."@da ; f:title "Insect flight" ; f:url <https://en.wikipedia.org/wiki/Insect_flight> ; f:read "2026-12-25"^^xsd:date ]
@@ -85,14 +87,15 @@ f:modul-lyd a f:Module ;
   ) ;
   f:tasks (
     f:lyd-hvad-ryster
+    f:lyd-stop-klokken
+    f:lyd-lynet
     f:lyd-fra-tromme-til-hjerne
     f:lyd-kan-lyd-komme-igennem
-    f:lyd-stop-klokken
+    f:lyd-film-i-rummet
     f:lyd-daasetelefon
     f:lyd-virker-den
-    f:lyd-toget
-    f:lyd-film-i-rummet
     f:lyd-hurtigt-nok
+    f:lyd-toget
   ) .
 
 f:lyd-hvad-ryster a f:FillSentencesTask ; f:exercises f:lyd ;
@@ -103,8 +106,8 @@ f:lyd-hvad-ryster a f:FillSentencesTask ; f:exercises f:lyd ;
     [ f:text "Når en klokke ringer, ryster _ først."@da ; f:word "metallet" ; f:figure "instrument-bell" ]
   ) ;
   f:distractors ( "øret" "luften" ) ;
-  f:hint "Følg lyden baglæns, helt til det sted, hvor den begynder. Luften og øret kommer til sidst."@da ;
-  f:because "Luften og trommehinden i øret ryster også, men de gør det bagefter. De bliver skubbet."@da .
+  f:hint "Hvad blev knipset til eller slået på? Det ryster først."@da ;
+  f:because "Luften ryster også, men først bagefter. Den bliver skubbet. Hvordan lyden når dit øre, kommer lidt senere."@da .
 
 f:lyd-fra-tromme-til-hjerne a f:OrderTask ; f:exercises f:lyd ;
   f:prompt "Du slår på en tromme. Læg det, der sker, i rækkefølge."@da ;
@@ -213,3 +216,10 @@ f:kort-lyd-streng a f:Card ; f:label "streng"@da ; f:figure "sound-c-string" ; f
 f:kort-lyd-gynge a f:Card ; f:label "gynge"@da ; f:figure "sound-c-swing" ; f:source <https://lex.dk/infralyd> .
 f:kort-lyd-vinke a f:Card ; f:label "hånd der vinker"@da ; f:figure "sound-c-wave" ; f:source <https://lex.dk/infralyd> .
 f:kort-lyd-pendul a f:Card ; f:label "pendul i et ur"@da ; f:figure "sound-c-pendulum" ; f:source <https://lex.dk/pendul> .
+
+f:lyd-lynet a f:NumberTask ; f:exercises f:lyd ;
+  f:figure "sound-task-seconds" ;
+  f:prompt "Du ser et lyn og tæller sekunder, til det brager. Du når til 12. Hvor mange kilometer væk er lynet cirka?"@da ;
+  f:answer 4 ;
+  f:hint "Lyden er cirka 3 sekunder om hver kilometer. Del stykkerne op 3 ad gangen."@da ;
+  f:because "3, 6, 9, 12. Det er 4 kilometer. Bliver tallet mindre fra lyn til lyn, kommer uvejret nærmere."@da .
