@@ -14,7 +14,7 @@ public static class ButtonNames
         "Gå i gang", "Gå til forsiden", "Se hvordan", "Til opgaven", "Næste", "Tilbage", "Prøv selv", "Tal", "Figur",
         "Svar", "En anden opgave", "Næste opgave", "Prøv igen", "Se, hvad du har bygget", "En opgave til",
         "Færre spejlbilleder", "Flere spejlbilleder", "Se det ægte stykke", "Drej", "Stop", "Nyt glas", "Visk ud",
-        "Vend arket", "Papir", "Gennemsigtig plast", "Et vink", "Sæt i gang", "Hvor ved vi det fra?",
+        "Vend arket", "Papir", "Gennemsigtig plast", "Et vink", "Sæt i gang", "Hvor ved vi det fra?", "Vis alle",
     ];
 
     /// <summary>The animals a child can choose for their own door, by the name of the drawing.</summary>
@@ -32,11 +32,11 @@ public static class ButtonNames
 
     public static string BackTo(string concept) => $"Tilbage til {concept}";
 
-    /// <summary>Every name worth a recording: the fixed ones, the animals, and the ways between concepts with a module.</summary>
+    /// <summary>Every name worth a recording: the fixed ones, the animals, the concepts with a module, and the ways between them.</summary>
     public static IEnumerable<string> In(ContentPackage package) => Fixed
         .Concat(Animals.Values)
         .Concat(package.Modules
             .Select(m => package.Graph[m.ConceptId].Label)
-            .SelectMany(label => new[] { Onward(label), StepDown(label), BackTo(label) }))
+            .SelectMany(label => new[] { label, Onward(label), StepDown(label), BackTo(label) }))
         .Distinct();
 }

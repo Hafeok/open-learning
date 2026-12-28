@@ -92,6 +92,25 @@ public sealed class ConceptGraph
         .ThenByDescending(c => concepts[c].Combines.Count > 0);
 
     /// <summary>
+    /// The first few of some concepts as one line to walk: each can be begun once those before it are done. The order given decides
+    /// between those that can. When something outside the line has to come first for all of them, the order alone decides.
+    /// </summary>
+    /// <param name="isMissing">Whether the child could do the concept and has not yet. What has no module holds nobody back.</param>
+    public IReadOnlyList<string> InLine(IEnumerable<string> concepts, Func<string, bool> isMissing, int count)
+    {
+        List<string> left = [.. concepts];
+        List<string> line = [];
+        while (left.Count > 0 && line.Count < count)
+        {
+            string next = left.Find(c => Foundation(c).All(f => line.Contains(f) || !isMissing(f))) ?? left[0];
+            left.Remove(next);
+            line.Add(next);
+        }
+
+        return line;
+    }
+
+    /// <summary>
     /// The concepts for someone of this age. The others are gone, so nothing that reads the graph can show
     /// them. What stands on a concept with a limit has at least the same one, so the foundation of what is left
     /// is always whole. Without an age, every concept with a limit is left out.
