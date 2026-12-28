@@ -9,6 +9,7 @@
 # - En voksen på 70 kilogram giver 700 newton, og en lille bil på 1000 kilogram giver 10.000.
 # - 1 newton giver 1 kilogram en fart på 1 meter i sekundet på 1 sekund. Det er enhedens definition.
 #
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 
 f:modul-kraft-maaling a f:Module ;
   f:teaches f:kraft-maaling ;
@@ -18,31 +19,31 @@ f:modul-kraft-maaling a f:Module ;
       f:text "Tre personer skubber. Hvem skubber hårdest? Hårdt og hårdere er kun ord. Skal man sammenligne, må man have et tal. Så skal man kunne måle."@da ]
     [ f:figure "newton-apple" ;
       f:text "Kræfter måles i newton, og man skriver N. {b:1 newton} er cirka så hårdt, som Jorden trækker i {a:et lille æble}. Læg et æble i hånden. Det skubber til hånden med cirka 1 newton."@da ]
-    [ f:figure "newton-spring" ;
+    [ f:figure "newton-spring" ; f:then ( f:kraft-maaling-fjeder ) ;
       f:text "Hvordan måler man et træk? Med {a:en fjeder}. Hæng 1 æble i den, og den bliver lidt længere. Hæng 2 æbler i, og den bliver dobbelt så meget længere. Sådan bliver det ved, så længe man ikke trækker for hårdt."@da ;
       f:sources (
         [ f:claim "En fjeder bliver længere i takt med kraften, så længe man ikke trækker for hårdt."@da ; f:title "Hookes lov" ; f:url <https://lex.dk/Hookes_lov> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "newton-spring" ;
       f:text "Hvorfor bliver fjederen kun lidt længere? De små dele i metallet bliver trukket lidt fra hinanden, og så trækker de tilbage. Jo mere de er trukket fra hinanden, jo hårdere trækker de. Til sidst trækker {a:fjederen} lige så hårdt som æblet."@da ]
-    [ f:figure "newton-meter" ;
-      f:text "Sæt en skala ved siden af fjederen, og så har du en kraftmåler. {a:Viseren} sidder på fjederen og flytter sig med ned. Her står den på 4, så Jorden trækker i {b:posen} med 4 newton."@da ]
-    [ f:figure "newton-steps" ;
+    [ f:figure "newton-meter" ; f:then ( f:kraft-maaling-aflaes-7 ) ;
+      f:text "Sæt en skala ved siden af fjederen, og så har du en kraftmåler. {a:Viseren} sidder på fjederen og flytter sig med ned. Står den på 4, trækker Jorden i {b:posen} med 4 newton."@da ]
+    [ f:figure "newton-steps" ; f:then ( f:kraft-maaling-aflaes-14 f:kraft-maaling-hvor-paa-skalaen ) ;
       f:text "Se altid først, hvor meget der er mellem stregerne. {a:Viseren} står det samme sted på de to målere. På den ene er der 1 newton mellem stregerne, så den viser 3. På den anden er der 10, så den viser 30."@da ]
-    [ f:figure "newton-broken" ;
+    [ f:figure "newton-broken" ; f:then ( f:kraft-maaling-fjeder-graense ) ;
       f:text "Trækker man for hårdt, retter {a:fjederen} sig ikke ud igen. De små dele er skredet hen til nye pladser. Så viser måleren forkert bagefter. Derfor står der på en kraftmåler, hvor meget den kan klare."@da ]
-    [ f:figure "newton-arrows" ;
+    [ f:figure "newton-arrows" ; f:then ( f:kraft-maaling-pil-60 f:kraft-maaling-pile ) ;
       f:text "En kraft har både en størrelse og en retning. Derfor tegner man den som {a:en pil}. Pilen peger den vej, kraften virker. Længden viser, hvor stor den er. Her er et tern 10 newton, så de 3 tern er 30 newton."@da ]
-    [ f:figure "newton-scale-choice" ;
+    [ f:figure "newton-scale-choice" ; f:then ( f:kraft-maaling-tegn-pil ) ;
       f:text "Du bestemmer selv, hvor meget et tern er. {a:De to pile} viser det samme skub på 40 newton. Målet skal bare stå ved tegningen. Ellers ved ingen, hvad pilen betyder."@da ]
-    [ f:figure "newton-list" ;
+    [ f:figure "newton-list" ; f:then ( f:kraft-maaling-mindst-traek f:kraft-maaling-tre-kartoner ) ;
       f:text "Jorden trækker med cirka 10 newton i en liter mælk. I en voksen trækker den med cirka 700, og i en lille bil med cirka 10.000. Trækket i en ting kalder man også tingens tyngde."@da ]
-    [ f:figure "newton-friction" ;
+    [ f:figure "newton-friction" ; f:then ( f:kraft-maaling-gnidning ) ;
       f:text "Du kan også måle {b:gnidning}. Træk en bog hen over bordet med en kraftmåler. {a:Viseren} går først højt op og falder så lidt, når bogen slipper. Var dit træk større end gnidningen, ville bogen få mere og mere fart. Glider den jævnt, er de altså lige store, og du kan aflæse gnidningen."@da ]
-    [ f:figure "newton-two-meters" ;
+    [ f:figure "newton-two-meters" ; f:then ( f:kraft-maaling-en-maaler ) ;
       f:text "Sæt to kraftmålere sammen på et bord, og træk i hver sin ende. {a:Viserne} står ens. Et træk er nemlig altid mellem to ting. Den ene krog kan ikke trække, uden at den anden trækker igen. Trækker du i noget med 5 newton, trækker det i dig med 5 newton."@da ]
-    [ f:figure "newton-bath" ;
-      f:text "En badevægt er også en kraftmåler. Den mærker, hvor hårdt {a:du trykker}, fordi noget indeni giver sig ligesom {b:fjedre}. Den viser bare kilogram i stedet for newton. 1 kilogram er cirka det, en liter mælk vejer."@da ]
+    [ f:figure "newton-bath" ; f:then ( f:kraft-maaling-stolen ) ;
+      f:text "En badevægt er også en kraftmåler. Den mærker, hvor hårdt {a:du trykker}, fordi noget indeni giver sig ligesom {b:fjedre}. Tager du en tung taske i hånden, trykker du hårdere. Den viser bare kilogram i stedet for newton. 1 kilogram er cirka det, en liter mælk vejer."@da ]
     [ f:figure "newton-big" ;
       f:text "Kræfter kan være meget store. En saltvandskrokodille kan bide med over 16.000 newton. Den raket, der fløj mennesker til Månen, skubbede med omkring 33 millioner newton ved starten. Så hårdt trækker Jorden i 3300 små biler."@da ;
       f:sources (
@@ -56,20 +57,20 @@ f:modul-kraft-maaling a f:Module ;
       ) ]
   ) ;
   f:tasks (
+    f:kraft-maaling-fjeder
     f:kraft-maaling-aflaes-7
     f:kraft-maaling-aflaes-14
+    f:kraft-maaling-hvor-paa-skalaen
+    f:kraft-maaling-fjeder-graense
     f:kraft-maaling-pil-60
     f:kraft-maaling-pile
-    f:kraft-maaling-hvor-paa-skalaen
-    f:kraft-maaling-en-maaler
-    f:kraft-maaling-mindst-traek
-    f:kraft-maaling-fjeder
-    f:kraft-maaling-gnidning
-    f:kraft-maaling-skaev-start
-    f:kraft-maaling-tre-kartoner
-    f:kraft-maaling-stolen
     f:kraft-maaling-tegn-pil
-    f:kraft-maaling-fjeder-graense
+    f:kraft-maaling-mindst-traek
+    f:kraft-maaling-tre-kartoner
+    f:kraft-maaling-gnidning
+    f:kraft-maaling-en-maaler
+    f:kraft-maaling-stolen
+    f:kraft-maaling-skaev-start
   ) .
 
 f:kraft-maaling-aflaes-7 a f:NumberTask ; f:exercises f:kraft-maaling ;
@@ -117,9 +118,9 @@ f:kraft-maaling-en-maaler a f:NumberTask ; f:exercises f:kraft-maaling ;
 
 f:kraft-maaling-mindst-traek a f:OrderTask ; f:exercises f:kraft-maaling ;
   f:prompt "Hvad trækker Jorden mindst i? Læg det først."@da ;
-  f:order ( "et æble"@da "en liter mælk"@da "et menneske"@da "en bil"@da ) ;
+  f:order ( "et æble"@da "en cykel"@da "en voksen"@da "en elefant"@da ) ;
   f:hint "Hvad kan du holde med én finger?"@da ;
-  f:because "Cirka 1 newton i æblet, 10 i mælken, mange hundrede i et menneske og over 10.000 i bilen."@da .
+  f:because "Cirka 1 newton i æblet, 150 i cyklen, 700 i den voksne og mange tusind i elefanten."@da .
 
 f:kraft-maaling-fjeder a f:NumberTask ; f:exercises f:kraft-maaling ;
   f:figure "newton-task-springs" ;
