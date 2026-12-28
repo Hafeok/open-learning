@@ -81,3 +81,114 @@ export function enableDraw(root, listener) {
     root.addEventListener('pointerdown', e => { last = null; report(e); });
     root.addEventListener('pointermove', report);
 }
+
+const wheels = new WeakMap();
+
+/**
+ * Lets the child turn a wheel: by dragging it, by tapping a tooth or with the arrow keys. It always comes to rest at a tooth.
+ * Calls OnTurned(subject) when it rests, and on the way when the hand is slow enough to read what goes by.
+ */
+export function enableWheel(root, listener) {
+    const count = Number(root.dataset.count), slots = Number(root.dataset.slots), step = 360 / slots;
+    let turn = parseFloat(root.style.getPropertyValue('--turn')), told = Math.round(turn / step) % count;
+    let drag = null, run = 0, waiting = 0;
+
+    const tell = () => {
+        const subject = ((Math.round(turn / step) % count) + count) % count;
+        if (subject !== told && root.isConnected) {
+            told = subject;
+            listener.invokeMethodAsync('OnTurned', subject);
+        }
+    };
+    const show = to => {
+        turn = to;
+        root.style.setProperty('--turn', `${turn}deg`);
+        clearTimeout(waiting);
+        waiting = setTimeout(tell, 90);
+    };
+    const rest = () => {
+        clearTimeout(waiting);
+        tell();
+    };
+    const glide = to => {
+        const from = turn, id = ++run, begun = performance.now(), time = Math.min(1600, 250 + Math.abs(to - from) * 6);
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            show(to);
+            rest();
+            return;
+        }
+
+        const frame = now => {
+            if (run !== id || !root.isConnected) {
+                return;
+            }
+
+            const part = Math.min(1, Math.max(0, (now - begun) / time));
+            show(from + (to - from) * (1 - (1 - part) ** 3));
+            part < 1 ? requestAnimationFrame(frame) : rest();
+        };
+        requestAnimationFrame(frame);
+    };
+    const place = () => Math.round(turn / step);
+    const angle = e => {
+        const r = root.getBoundingClientRect();
+        return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI;
+    };
+
+    root.addEventListener('pointerdown', e => {
+        run++;
+        drag = { last: angle(e), moved: 0, slot: e.target.closest('[data-slot]')?.dataset.slot };
+        root.setPointerCapture(e.pointerId);
+    });
+    root.addEventListener('pointermove', e => {
+        if (!drag) {
+            return;
+        }
+
+        const now = angle(e), by = ((now - drag.last + 540) % 360) - 180;
+        drag.last = now;
+        drag.moved += Math.abs(by);
+        if (drag.moved > 2) {
+            show(turn + by);
+        }
+    });
+    const end = e => {
+        if (!drag) {
+            return;
+        }
+
+        const { moved, slot } = drag;
+        drag = null;
+        let to = place();
+        if (e.type === 'pointerup' && moved <= 2 && slot !== undefined) {
+            // The shorter way round.
+            const ahead = (((Number(slot) - to) % slots) + slots) % slots;
+            to += ahead > slots / 2 ? ahead - slots : ahead;
+        }
+
+        glide(to * step);
+    };
+    root.addEventListener('pointerup', end);
+    root.addEventListener('pointercancel', end);
+    root.addEventListener('keydown', e => {
+        const by = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key];
+        if (by) {
+            e.preventDefault();
+            glide((place() + by) * step);
+        }
+    });
+
+    wheels.set(root, subject => {
+        let to = place() + 4;
+        while (((to % count) + count) % count !== subject) {
+            to++;
+        }
+
+        glide(to * step);
+    });
+}
+
+/** Spins a wheel on to a subject. */
+export function spinWheel(root, subject) {
+    wheels.get(root)?.(subject);
+}

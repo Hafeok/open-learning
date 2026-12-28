@@ -4,7 +4,7 @@
   --ground: #efeaf4;
   --ink: #241a2e;
   --ink-soft: #5d5268;
-  --bedrock: #33263d;
+  --bedrock: #33205a;
   --on-bedrock: #ffffff;
   --language: #c2305c;
   --math: #1b4f9c;
@@ -19,7 +19,25 @@
   --correct: #1b6e4b;
   --correct-tint: #daf0e4;
   --spoken: #ffe27a;
+  --logo: #ff5d73;
+  --logo-back: #d93a58;
+  --logo-stripe: #ffd23f;
 }
+/* Buttons have a hard edge below, and a press pushes them down on it. The colours follow what the button lies on. */
+:root {
+  --button: #efeaf7;
+  --button-edge: #cfc3e3;
+  --go: #ff5470;
+  --go-edge: #b81f3f;
+  --on-go: #ffffff;
+  --stripe: #ffffff33;
+}
+/* On the full colour of a subject. */
+.f-on-colour, .app-in-subject>header, .app-in-subject>.f-near>header { --button: #ffffff; --button-edge: #241a2e59; --go: #33205a; --go-edge: #241a2e73; --stripe: #241a2e26; }
+/* On the light ground. */
+:is(.f-feedback, .f-parent, .f-here, .app-frame, .app-use, .app-elements>footer) { --button: #ffffff; }
+/* On the bedrock. */
+.f-on-bedrock { --button: #ffffff; --button-edge: #a895cf; --stripe: #ffffff1f; }
 /* The colours as themselves, for figures that teach colour. Everywhere else a colour means something. */
 :root {
   --hue-red: #d0342c;
@@ -40,6 +58,7 @@
   --space-5: 64px;
   --radius-block: 4px;
   --radius-soft: 20px;
+  --radius-big: 28px;
   --radius-round: 999px;
   --target: 76px;
   --target-touch: 104px;
@@ -70,6 +89,8 @@
 .theme-Haandvaerk { --c: #cdb97f; --e: #726027; --t: #f0e9d7; --on: var(--ink); }
 .theme-Mad { --c: #8f1d2c; --e: #8f1d2c; --t: #fee2e1; --on: var(--on-subject); }
 .theme-Idraet { --c: #8ceaef; --e: #056e73; --t: #d4f0f1; --on: var(--ink); }
+/* Behind dark text the stripes are lighter than the subject, and behind white text they are darker, so it can still be read. */
+:is(.theme-Engelsk,.theme-Fysik,.theme-Teknologi,.theme-Filosofi,.theme-Psykologi,.theme-Religion,.theme-Billedkunst,.theme-Haandvaerk,.theme-Idraet).f-striped { --stripe: #ffffff38; }
 @font-face { font-family: "Andika"; src: url("fonts/Andika-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Andika"; src: url("fonts/Andika-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 .title { font-family: var(--font-read); font-size: 44px; line-height: 54px; font-weight: 700; }

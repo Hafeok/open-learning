@@ -52,7 +52,7 @@
                 <SpeechButton Text="Tilbage" />
                 <SizeStepper Sizes="[10, 20, 100]" @bind-Size="size" />
             </div>
-            <Trail Subject="First.Subject" />
+            <div class="f-on-colour app-sample-ground"><Trail Subject="First.Subject" /></div>
         </section>
 
         <section>
@@ -119,6 +119,24 @@
         </section>
 
         <section>
+            <h2 class="question">Logo og Stripes</h2>
+            <div class="f-row f-striped f-on-bedrock app-sample-ground"><Stripes /><Logo /><Logo IsIcon /></div>
+        </section>
+
+        <section>
+            <h2 class="question">LessonTrack</h2>
+            <div class="f-row f-on-colour app-sample-ground theme-Fysik"><LessonTrack Stops="Stops" At="3" /></div>
+        </section>
+
+        <section>
+            <h2 class="question">SubjectWheel</h2>
+            <div class="f-striped f-on-colour app-sample-ground app-sample-wheel @SubjectTheme.Of(subjects[chosen])">
+                <Stripes />
+                <SubjectWheel Subjects="subjects" @bind-Chosen="chosen"><span class="title">@subjects[chosen].Label</span></SubjectWheel>
+            </div>
+        </section>
+
+        <section>
             <h2 class="question">Figure</h2>
             <div class="f-row app-samples">
                 <Figure Name="animal-cow" />
@@ -150,6 +168,7 @@
         ("ink", "tekst og streger"), ("ink-soft", "det, der er mindre vigtigt"), ("surface", "arbejdsfladen"), ("ground", "flade under"),
         ("bedrock", "fundamentet, altid nederst"), ("part-a", "den første del, tegning og tekst"), ("part-a-tint", "fyld i del a"),
         ("part-b", "den anden del, også understreget"), ("part-b-tint", "fyld i del b"), ("correct", "rigtigt"), ("spoken", "ordet, der læses op"),
+        ("go", "den ene knap, der fører videre"), ("button", "alle andre knapper"),
     ];
 
     // One of each form. A new form belongs here too: a test finds the ones that are missing.
@@ -179,6 +198,13 @@
 
     private readonly Dictionary<string, string?> answers = [];
     private int size = 20;
+    private int chosen;
+    private List<Subject> subjects = [];
+
+    // A step to read, then a task, three times.
+    private static readonly LessonStop[] Stops = [.. Enumerable.Range(0, 6).Select(i => new LessonStop(i / 2, i % 2 == 0 ? null : Tasks[0]))];
+
+    protected override void OnInitialized() => subjects = [.. State.Package.Graph.Subjects];
 
     private Concept First => State.Package.Graph.Concepts.First();
 }

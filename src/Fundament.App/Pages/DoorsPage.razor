@@ -1,11 +1,13 @@
 @page "/hjem"
 @inherits ProfilePage
 
-@* One thing to go on with, and few ways to find something else. The rest is on the page with all subjects. *@
+@* One question to go on with, a wheel to find another, and few ways to look for yourself. The rest is on the page with all subjects. *@
 @if (HasProfile)
 {
-    <div class="f-app">
+    <div class="f-app f-striped f-on-colour app-front @(Module is null ? "" : SubjectTheme.Of(Subject))">
+        <Stripes />
         <header class="f-top">
+            <Logo IsIcon />
             <h1 class="title">@State.NameOf(State.Profile!)</h1>
             <AnimalFigures />
             <a class="f-btn app-mine" href="mig" aria-label="Vælg dit dyr" title="Vælg dit dyr" data-say="Vælg dit dyr">
@@ -21,9 +23,26 @@
             <ActionButton Icon="person" Name="Skift" Href="" />
         </header>
         <main class="app-home">
-            @if (next is not null)
+            @if (Module is { } module)
             {
-                <ModuleCard @key="next.ConceptId" Module="next" IsMain Prefix="@(goal is null && dream is null ? null : "Næste sten på vejen: ")" />
+                <article class="app-question" aria-live="polite">
+                    <a href="@($"modul/{module.ConceptId}?begynd=true")">
+                        <span class="question @(module.Question.Length > 75 ? "is-long" : "")">@MarkedText.Plain(module.Question)</span>
+                        <span class="label"><Icon Name="@Subject.Id" />@(module.ConceptId == onward && isOnTheWay ? "Næste sten på vejen: " : "")@State.Graph[module.ConceptId].Label</span>
+                        @if (State.Progress.Laid(module.ConceptId) is > 0 and var laid)
+                        {
+                            <MasteryTrack Laid="laid" IsAttempts="State.Progress.IsCountedInAttempts(module.ConceptId)" />
+                        }
+                        <span class="f-btn f-btn--main app-go" aria-hidden="true"><Icon Name="play" /></span>
+                    </a>
+                    <SpeechButton @key="module.ConceptId" Text="@module.Question" Label="@($"Læs op: {MarkedText.Plain(module.Question)}")" />
+                    <ActionButton Icon="die" Name="Vis mig noget nyt" OnClick="SpinAsync" />
+                </article>
+                <div class="app-turn">
+                    <SubjectWheel @ref="wheel" Subjects="subjects" @bind-Chosen="chosen">
+                        <ModulePicture @key="module.ConceptId" Module="module" />
+                    </SubjectWheel>
+                </div>
             }
             <nav class="app-ways" aria-label="Find selv">
                 <a class="f-door" href="fag">
@@ -54,9 +73,20 @@
 }
 
 @code {
-    private ModuleSummary? next;
+    private List<Subject> subjects = [];
+
+    // The concept each subject asks about, in the same order. The die puts another in.
+    private string[] concepts = [];
+    private int chosen;
+    private SubjectWheel? wheel;
+    private string? onward;
     private string? goal;
     private Dream? dream;
+    private bool isOnTheWay;
+
+    private Subject Subject => subjects[chosen];
+
+    private ModuleSummary? Module => subjects.Count == 0 ? null : State.SummaryFor(concepts[chosen]);
 
     protected override void OnParametersSet()
     {
@@ -74,6 +104,21 @@
             goal = null;
         }
 
-        next = State.Onward() is { } onward ? State.SummaryFor(onward) : null;
+        isOnTheWay = goal is not null || dream is not null;
+        onward = State.Onward();
+        IReadOnlyList<(Subject Subject, string Concept)> questions = State.Questions();
+        subjects = [.. questions.Select(q => q.Subject)];
+        concepts = [.. questions.Select(q => q.Concept)];
+        chosen = Math.Max(0, Array.IndexOf(concepts, onward));
+    }
+
+    private async Task SpinAsync()
+    {
+        if (State.Surprise() is { } concept)
+        {
+            int subject = subjects.IndexOf(State.Graph[concept].Subject);
+            concepts[subject] = concept;
+            await wheel!.SpinAsync(subject);
+        }
     }
 }

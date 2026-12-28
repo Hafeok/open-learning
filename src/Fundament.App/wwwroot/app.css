@@ -73,15 +73,56 @@ a.f-door,a.f-goal{color:inherit}
 }
 
 /* Cards for what is ready */
-/* The home screen: one large thing to go on with, and a row of doors. It never scrolls on an iPad. */
-.app-home{flex:1;display:grid;grid-template-rows:minmax(230px,1fr) auto;gap:var(--space-2);padding:0 var(--space-3) var(--space-3)}
-.app-ways{display:grid;gap:var(--space-2);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
-.app-ways .f-door{align-content:center;justify-items:center;text-align:center;gap:var(--space-1);grid-template-rows:minmax(0,1fr) auto;padding:var(--space-2)}
-.app-ways .f-pic svg{height:clamp(48px,calc((var(--screen) - 460px)/4),110px)}
+/* The home screen: one question on the colour of its subject, and the wheel with all the others. It never scrolls on an iPad.
+   The wheel runs over the edge of the screen, and the text has what the wheel leaves. */
+.app-front{background:var(--c);color:var(--on);overflow:hidden;--wheel:calc(var(--screen)*1.05);--text:calc(100vw/var(--zoom) - var(--wheel)*.76);height:var(--screen)}
+.app-front>.f-top{--target:76px;width:var(--text);position:relative;z-index:1;flex-wrap:nowrap}
+.app-front>.f-top>.title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-home{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-2);padding:var(--space-2) var(--space-3) 0}
+.app-question{flex:1;min-height:0;width:calc(var(--text) - 2*var(--space-3));display:grid;grid-template:minmax(0,1fr) auto/auto auto auto 1fr;column-gap:var(--space-2);padding-bottom:var(--space-2)}
+.app-question>a{grid-area:1/1/3/-1;display:flex;flex-direction:column;align-items:start;gap:var(--space-1);color:inherit;text-decoration:none;border-radius:var(--radius-soft)}
+.app-question>a>.label{order:-1}
+.app-question .question{font-size:clamp(30px,calc(var(--text)*.078),46px);line-height:1.25}
+.app-question .question.is-long{font-size:clamp(25px,calc(var(--text)*.062),38px)}
+.app-question .label svg{width:30px;height:30px;margin-right:8px;vertical-align:-7px}
+.app-go{margin-top:auto;min-width:calc(var(--target)*2);min-height:calc(var(--target)*1.1)}
+.app-go svg{width:60px;height:60px}
+.app-question>.f-btn{grid-row:2;align-self:center;z-index:1}
+.app-question>.f-btn--speech{grid-column:2}
+.app-question>.f-btn--icon{grid-column:3;border-radius:var(--radius-round)}
+.app-question::before{content:"";grid-area:2/1;width:calc(var(--target)*2)}
+.app-question,.app-ways{position:relative;z-index:1}
+.app-turn{position:absolute;width:var(--wheel);right:calc(var(--wheel)*-.28);top:calc((var(--screen) - var(--wheel))/2)}
+.app-turn .f-pic{position:absolute;left:6%;top:16%;width:68%;height:68%}
+.app-turn .f-pic svg{width:100%;height:100%;max-width:none}
+.app-ways{width:calc(var(--text) - 2*var(--space-3));display:grid;gap:12px;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.app-ways .f-door{align-content:center;justify-items:center;text-align:center;gap:4px;padding:10px 6px;border-radius:var(--radius-big) var(--radius-big) 0 0;background:var(--bedrock);color:var(--on-bedrock);box-shadow:none}
+.app-ways .f-pic svg{height:52px}
+.app-ways .label{font-size:18px;line-height:22px;overflow-wrap:anywhere}
+/* Upright: the question above, and the wheel below it, over the edge to the right. */
+@media(max-aspect-ratio:1/1){
+  .app-front{--wheel:min(calc(var(--screen)*.68),calc(100vw/var(--zoom)*1.1));--text:calc(100vw/var(--zoom))}
+  .app-question{flex:none}
+  .app-question .question{font-size:clamp(28px,5.4vw,44px)}
+  .app-question .question.is-long{font-size:clamp(24px,4.4vw,38px)}
+  .app-go{margin-top:var(--space-1)}
+  .app-turn{right:calc(var(--wheel)*-.2);top:auto;bottom:calc(var(--wheel)*-.08)}
+}
+/* The front page, and the bar with the name of a screen that belongs to no subject */
+.app-who{background:var(--bedrock);color:var(--on-bedrock)}
+.app-who .f-base{background:none}
+.app-who>main{align-content:center;grid-template-columns:auto minmax(0,1fr);column-gap:var(--space-3);align-items:center}
+.app-who>main>:not(.f-logo,h1){grid-column:1/-1}
+.app-who .f-logo{width:clamp(120px,26vw,300px)}
+.app-who .f-whos{margin-top:var(--space-3)}
+.app-who .f-who{height:clamp(170px,calc(var(--screen) - 520px),300px);box-shadow:0 10px 0 #17102e}
+.app-who .f-who:active{transform:translateY(8px);box-shadow:none}
+.f-app:not(.app-front,.app-in-subject)>.f-top:not(.f-parent){background:var(--bedrock);color:var(--on-bedrock)}
+.f-app:not(.app-front,.app-in-subject)>.f-top:not(.f-parent) :focus-visible{outline-color:var(--on-bedrock)}
 .app-worlds{display:grid;gap:var(--space-2);padding:0 var(--space-3)}
 .app-worlds .f-door{grid-template-columns:auto minmax(0,1fr);align-items:center;align-content:center;padding:var(--space-1) var(--space-3)}
 .app-modules{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:var(--space-2)}
-.app-module{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--space-2);padding:var(--space-2);border:3px solid var(--e);border-radius:var(--radius-soft);background:var(--surface)}
+.app-module{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--space-2);padding:var(--space-2);border-radius:var(--radius-big);background:var(--surface);box-shadow:0 8px 0 var(--c)}
 .app-module>a{display:grid;gap:var(--space-1);color:var(--ink);text-decoration:none}
 .app-module>a::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .app-module>a:focus-visible{outline:none}
@@ -96,12 +137,6 @@ a.f-door,a.f-goal{color:inherit}
 .app-module>.f-btn{position:absolute;right:var(--space-1);bottom:var(--space-1);z-index:1}
 .app-module>.f-track{min-height:30px}
 .app-module .f-track li{width:26px;height:20px}
-.app-module.is-main{grid-template:"text picture" 1fr "track picture" auto/minmax(0,1.2fr) minmax(0,1fr);background:var(--t);padding:var(--space-3)}
-.app-module.is-main>a{grid-area:text;align-content:start;grid-template-rows:auto auto minmax(0,1fr)}
-.app-go{align-self:end;justify-self:start;margin-top:var(--space-2);min-width:calc(var(--target)*2)}
-.app-go svg{width:48px;height:48px}
-.app-module.is-main>.f-pic{grid-area:picture;height:auto;max-height:300px}
-.app-module.is-main>.f-track{grid-area:track}
 .app-goal{position:relative;display:grid}
 .app-goal>.f-goal{color:inherit;padding:var(--space-2)}
 .app-goal:has(>.f-btn) .f-pic{padding:0 72px}
@@ -113,18 +148,11 @@ a.f-door,a.f-goal{color:inherit}
 .app-legend svg{width:26px;height:26px}
 .app-tomap{margin-left:auto}
 .f-area .is-later{border-color:var(--e)}
-@media(max-width:900px){
-  .app-module.is-main{grid-template:"picture" minmax(120px,1fr) "text" auto "track" auto/minmax(0,1fr)}
-  .app-module.is-main:has(>.f-btn)>.f-pic{padding-right:0}
-}
 @media(max-width:600px){
   .f-top{--target:64px;gap:var(--space-1)}
   .f-top>.title{font-size:28px;line-height:36px}
-  .app-module.is-main{padding:var(--space-2)}
-  .app-module.is-main .question{font-size:28px;line-height:36px}
-  .app-ways .f-door{padding:var(--space-1)}
-  .app-ways .f-pic svg{height:48px}
-  .app-ways .label{font-size:17px;line-height:22px;overflow-wrap:anywhere}
+  .app-front .f-logo{width:52px;height:52px}
+  .app-question{--target:76px}
 }
 
 /* The parents' side */
@@ -142,11 +170,10 @@ a.f-door,a.f-goal{color:inherit}
 /* The ground lies under all the subjects on the world page */
 .app-ground{width:auto;margin:0 12px 12px;justify-content:center}
 
-/* Where the child is: a screen of a subject has its colours at the top, and its sign in full colour.
-   The working area stays white, because the colours in a figure mean something else. */
-.app-in-subject>header,.app-in-subject>.f-near>header{background:var(--t);box-shadow:inset 0 8px var(--c)}
-.app-in-subject>.f-near>header{padding-top:20px}
-@media(max-height:820px){.f-screen.app-in-subject>header,.app-elements.app-in-subject>header{box-shadow:inset 0 5px var(--c)}}
+/* Where the child is: a screen of a subject has its colours, and its sign. */
+.app-in-subject>header,.app-in-subject>.f-near>header{background:var(--c);color:var(--on)}
+.f-app:not(.app-front,.app-skills,.app-mirrors,.app-elements)>.f-top{margin-bottom:var(--space-2)}
+.f-screen.app-in-subject>header{background:none}
 .f-app.app-in-subject:has(.app-modules){background:var(--t)}
 .app-here{cursor:default}
 .app-here.f-node svg{width:40px;height:40px}
@@ -182,7 +209,7 @@ a.f-door,a.f-goal{color:inherit}
 }
 @media(max-width:600px){.app-worlds .app-parade>:nth-child(n+2){display:none}.app-worlds .label{font-size:16px;line-height:20px}}
 /* All subjects and all doors stand on a sideways iPad at once. */
-@media(max-height:800px){.app-worlds .f-pic.app-parade>:is(svg,.app-element),.app-worlds .app-kaleidoscope-door i{width:44px;height:44px;font-size:20px}.f-app .f-world{--target:62px;gap:8px;padding-block:8px}.f-app .f-world section{gap:8px}}
+@media(max-height:850px){.app-worlds .f-pic.app-parade>:is(svg,.app-element),.app-worlds .app-kaleidoscope-door i{width:44px;height:44px;font-size:20px}.f-app .f-world{--target:62px;gap:8px;padding-block:8px}.f-app .f-world section{gap:8px}}
 .app-kaleidoscope-door i{display:block;width:72px;height:72px;border-radius:50%;border:3px solid var(--ink);
   background:radial-gradient(circle,#fff 0 7%,#fff0 8%),repeating-conic-gradient(#ffffff59 0 15deg,#fff0 0 30deg),repeating-radial-gradient(circle,#ff7a1f 0 7px,#c2305c 0 13px,#7a2bd6 0 20px,#1b5fe0 0 27px,#0fb5a8 0 34px)}
 
@@ -214,7 +241,7 @@ a.f-door,a.f-goal{color:inherit}
 .app-elements>footer{position:sticky;bottom:0;z-index:2;display:grid;gap:var(--space-1);padding:var(--space-1) var(--space-3);background:var(--ground)}
 .app-heat{display:grid;grid-template-columns:128px var(--target) minmax(0,1fr) var(--target);gap:var(--space-2);align-items:center}
 .app-heat .number{font-size:40px;white-space:nowrap}
-.app-heat .f-btn:disabled{border-color:var(--ink-soft);color:var(--ink-soft);opacity:.45;cursor:default}
+.app-heat .f-btn:disabled{color:var(--ink-soft);opacity:.45;cursor:default}
 .app-heat input{appearance:none;width:100%;height:var(--target);margin:0;background:none;cursor:pointer;touch-action:none}
 .app-heat input::-webkit-slider-runnable-track{height:16px;border-radius:8px;background:linear-gradient(90deg,var(--math),var(--surface) 33%,var(--physics) 60%,var(--language))}
 .app-heat input::-moz-range-track{height:16px;border-radius:8px;background:linear-gradient(90deg,var(--math),var(--surface) 33%,var(--physics) 60%,var(--language))}
@@ -315,9 +342,6 @@ input,textarea{-webkit-user-select:text;user-select:text}
 @media(pointer:fine) and (min-width:2200px) and (min-height:1250px){:root{--zoom:1.6}}
 html{zoom:var(--zoom)}
 .f-stack>.f-row:has(>[data-aside]){justify-self:stretch;align-self:stretch}
-/* The large card on the home screen: the picture uses the room on a large screen, and a long question still leaves the foot of the page on a lying iPad. */
-@media(min-height:850px){.app-module.is-main>.f-pic{max-height:440px;align-self:center}}
-@media(max-height:760px){.app-module.is-main .question{font-size:30px;line-height:38px}.app-home{grid-template-rows:minmax(200px,1fr) auto}}
 /* Why the platform is there: one column of text, wide enough to read aloud from. */
 .app-why{display:grid;align-content:start;gap:var(--space-2);--measure:36em;padding:0 var(--space-3) var(--space-4)}
 .app-why h2{margin:var(--space-2) 0 0}
@@ -419,3 +443,8 @@ html{zoom:var(--zoom)}
 .app-swatch i{width:40px;height:40px;border:2px solid var(--ink);border-radius:var(--radius-block)}
 .app-sign svg{width:36px;height:36px}
 .app-samples>span{width:72px;height:72px}
+.app-sample-ground{--zoom:1;padding:var(--space-3);border-radius:var(--radius-big);background:var(--c);color:var(--on);overflow:hidden}
+.app-sample-ground.f-on-bedrock{background:var(--bedrock)}
+.app-sample-ground .f-logo:not(.is-icon){width:320px}
+.app-sample-ground .f-lesson{width:400px}
+.app-sample-wheel{width:min(640px,100%);padding-left:var(--space-4)}

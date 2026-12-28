@@ -1,0 +1,85 @@
+@using System.Globalization
+@implements IDisposable
+@inject Gestures Gestures
+
+@* A wheel with a tooth for each subject. The one at the pointer is chosen. The child drags it, taps a tooth or uses the arrow keys. *@
+<div class="f-wheel" @ref="root" role="slider" tabindex="0" aria-label="Hjulet med fagene" aria-valuemin="1" aria-valuemax="@Subjects.Count"
+     aria-valuenow="@(Chosen + 1)" aria-valuetext="@Subjects[Chosen].Label" data-slots="@slots" data-count="@Subjects.Count" style="@start">
+    <div class="f-wheel-plate">
+        <svg viewBox="-430 -430 860 860" aria-hidden="true">
+            <circle r="428" />
+            @for (int i = 0; i < slots; i++)
+            {
+                <path @key="i" class="@SubjectTheme.Of(At(i))" data-slot="@i" d="@tooth" transform="@Text($"rotate({-i * Step})")" />
+            }
+        </svg>
+        @for (int i = 0; i < slots; i++)
+        {
+            <span @key="i" class="@SubjectTheme.Of(At(i))" style="@Text($"--at:{-i * Step}deg")"><Icon Name="@At(i).Id" /></span>
+        }
+    </div>
+    <div class="f-wheel-centre">@ChildContent</div>
+    <svg class="f-wheel-pointer" viewBox="0 0 60 90" aria-hidden="true"><path d="M8 8L54 45L8 82Z" /></svg>
+</div>
+
+@code {
+    // With few subjects each has more than one tooth, so it still looks like a wheel.
+    private const int FewestTeeth = 12;
+    private const double Outer = 412;
+    private const double Inner = 292;
+
+    private ElementReference root;
+    private DotNetObjectReference<SubjectWheel>? self;
+    private int slots;
+    private string tooth = "";
+    private string start = "";
+
+    [Parameter, EditorRequired] public IReadOnlyList<Subject> Subjects { get; set; } = [];
+
+    /// <summary>The place in the list of the subject at the pointer. To change it from outside, use <see cref="SpinAsync"/>.</summary>
+    [Parameter] public int Chosen { get; set; }
+
+    [Parameter] public EventCallback<int> ChosenChanged { get; set; }
+
+    /// <summary>What the chosen subject has to show, in the middle of the wheel.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private double Step => 360.0 / slots;
+
+    protected override void OnInitialized()
+    {
+        slots = Subjects.Count * (int)Math.Ceiling((double)FewestTeeth / Subjects.Count);
+        start = Text($"--turn:{Chosen * Step}deg");
+        double half = Step / 2;
+        string[] corners = [Corner(Inner, -.93), Corner(Outer - 26, -.97), Corner(Outer, -.67), Corner(Outer, .67), Corner(Outer - 26, .97), Corner(Inner, .93)];
+        tooth = Text($"M{string.Join('L', corners)}A{Inner} {Inner} 0 0 0 {corners[0]}Z");
+
+        // The first tooth points left, where the pointer is.
+        string Corner(double radius, double side)
+        {
+            double angle = (180 + (side * half)) * Math.PI / 180;
+            return Text($"{radius * Math.Cos(angle):0.0} {radius * Math.Sin(angle):0.0}");
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            self = DotNetObjectReference.Create(this);
+            await Gestures.EnableWheelAsync(root, self);
+        }
+    }
+
+    /// <summary>Spins the wheel and lets it stop at a subject.</summary>
+    public ValueTask SpinAsync(int subject) => Gestures.SpinWheelAsync(root, subject);
+
+    [JSInvokable]
+    public Task OnTurned(int subject) => ChosenChanged.InvokeAsync(subject);
+
+    private Subject At(int slot) => Subjects[slot % Subjects.Count];
+
+    private static string Text(FormattableString text) => text.ToString(CultureInfo.InvariantCulture);
+
+    public void Dispose() => self?.Dispose();
+}
