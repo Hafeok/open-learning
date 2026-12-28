@@ -20,7 +20,7 @@ public class ProgressTests
         Assert.Equal(ConceptState.Open, progress.State("dele"));
         Assert.Equal(ConceptState.Later, progress.State("udveksling"));
         Assert.Equal(
-            ["lyd-og-bogstav", "lyde-i-ord", "laese-ord", "omdrejning", "sammensatte-ord", "dele", "maskinord", "forhold", "tandhjul", "udveksling"],
+            ["alfabet", "lyd-og-bogstav", "omdrejning", "lyde-i-ord", "dele", "laese-ord", "forhold", "sammensatte-ord", "maskinord", "tandhjul", "udveksling"],
             progress.PathTo("udveksling"));
     }
 

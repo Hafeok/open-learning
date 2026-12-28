@@ -17,7 +17,7 @@ public class MapTests
         MapLayout layout = new(Graph, slice);
 
         Assert.All(Graph.Foundation("udveksling").Append("udveksling"), c => Assert.Contains(c, slice));
-        Assert.Equal(6, layout.Rows);
+        Assert.Equal(8, layout.Rows);
         Assert.Contains(layout.Edges, e => e is { From.Concept.Id: "taelle", To.Concept.Id: "omdrejning" });
     }
 
