@@ -8,6 +8,8 @@
 # - Talopgaverne er regnet efter i et særskilt script.
 # - Den skrå snor: lampens pil er 90 lang. Hver skrå snor er 72, og den lodrette del af hver er 45. De lodrette snore er 45.
 #
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Hver snor trækker med det halve delt med cosinus til vinklen fra lodret. Det følger pilene i level-ropes.
 
 f:modul-kraefter-i-balance a f:Module ;
   f:teaches f:kraefter-i-balance ;
@@ -17,11 +19,11 @@ f:modul-kraefter-i-balance a f:Module ;
       f:text "En kop står på et bord. {a:Jorden trækker} ned med 3 newton. {b:Bordet skubber} op med 3 newton. Kræfterne er lige store og peger lige imod hinanden. Man siger, at de er i ligevægt."@da ]
     [ f:figure "level-bend" ;
       f:text "Hvordan ved bordet, hvor hårdt det skal skubbe? {b:Bordpladen} giver sig en lille smule, ligesom en fjeder. Jo tungere {a:tingen} er, jo mere giver pladen sig, og jo hårdere skubber den tilbage. Den stopper, når kræfterne er lige store. Du kan ikke se det, men det kan måles."@da ]
-    [ f:figure "level-add" ;
-      f:text "Peger to kræfter samme vej, lægger man dem sammen. 3 plus 2 er 5. Peger de hver sin vej, trækker man fra. {a:5} minus {b:2} er 3. Det, der er tilbage, hedder den samlede kraft."@da ]
-    [ f:figure "level-rule" ;
+    [ f:figure "level-add" ; f:then ( f:kraefter-i-balance-bog-og-kop f:kraefter-i-balance-reb f:kraefter-i-balance-loeft-kassen ) ;
+      f:text "Peger to kræfter samme vej, lægger man dem sammen. 5 plus 2 er 7. Peger de hver sin vej, trækker man fra. {a:5} minus {b:2} er 3. Det, der er tilbage, hedder den samlede kraft."@da ]
+    [ f:figure "level-rule" ; f:then ( f:kraefter-i-balance-staar-stille ) ;
       f:text "Nu kommer den vigtigste regel. Er den samlede kraft nul, bliver både farten og retningen ved med at være den samme. Er den ikke nul, ændrer mindst én af dem sig. Så kommer tingen i gang, kører hurtigere, bremser eller drejer."@da ]
-    [ f:figure "level-voyager" ;
+    [ f:figure "level-voyager" ; f:then ( f:kraefter-i-balance-kasser f:kraefter-i-balance-byg-ligevaegt ) ;
       f:text "Læg mærke til ordet samme. Kræfter i ligevægt betyder ikke, at tingen står stille. Er den i fart, fortsætter den lige ud med samme fart. {b:Rumsonden} Voyager 1 har fløjet i årtier uden motor, næsten uden træk fra Solen. Den sorte pil viser, hvor den er på vej hen, og er ikke et skub."@da ;
       f:sources (
         [ f:claim "Voyager 1 blev sendt op i 1977."@da ; f:title "Voyager" ; f:url <https://lex.dk/Voyager_-_rumsonde> ; f:read "2026-12-25"^^xsd:date ]
@@ -34,40 +36,40 @@ f:modul-kraefter-i-balance a f:Module ;
       ) ]
     [ f:figure "level-galilei" ;
       f:text "Hvad nu, hvis den anden rampe er {b:helt flad}? Så når kuglen aldrig op i højden, og uden gnidning triller den for evigt. En ting skal altså ikke bruge en kraft for at blive ved. Hvorfor verden er indrettet sådan, har ingen en dybere forklaring på, som alle er enige om."@da ]
-    [ f:figure "level-bike" ;
+    [ f:figure "level-bike" ; f:then ( f:kraefter-i-balance-cykler f:kraefter-i-balance-cykel-luft ) ;
       f:text "Du cykler jævnt på en lige vej. {a:Vejen skubber dig frem}, og {b:luft og gnidning skubber dig tilbage}. De to er lige store. De fleste tror, at kraften fremad må være størst. Men så ville du køre hurtigere og hurtigere."@da ]
-    [ f:figure "level-bike-start" ;
+    [ f:figure "level-bike-start" ; f:then ( f:kraefter-i-balance-saet-i-gang ) ;
       f:text "I starten er {a:kraften fremad} størst, så farten vokser. Kører du hurtigere, rammer du mere luft hvert sekund, og du rammer den hårdere. Derfor vokser {b:luftens skub}. Til sidst er de to lige store. Så vokser farten ikke mere, selv om du træder lige så hårdt."@da ]
-    [ f:figure "fall-diver" ;
+    [ f:figure "fall-diver" ; f:then ( f:kraefter-i-balance-faldskaerm ) ;
       f:text "En faldskærmsudspringer gør det samme på vej ned. {a:Jordens træk} er lige stort hele tiden. {b:Luftens skub} vokser med farten. Når de er i ligevægt, falder man stadig, men med jævn fart."@da ]
-    [ f:figure "level-draw" ;
+    [ f:figure "level-draw" ; f:then ( f:kraefter-i-balance-pucken ) ;
       f:text "Sådan tegner du kræfter. Tegn {a:tingen} for sig selv. Jorden trækker altid ned. Se så på alt, der rører tingen: her kun brættet. Det skubber {b:væk fra sig}, og det {b:gnider} imod."@da ]
     [ f:figure "level-two-things" ;
       f:text "Pas på en fælde. Skubber du til væggen, skubber den lige så hårdt igen. Går de to kræfter så lige op? Nej, for {a:den ene} virker på væggen, og {b:den anden} virker på dig. Kun kræfter på den samme ting kan være i ligevægt."@da ]
-    [ f:figure "level-lift" ;
-      f:text "I en elevator, der starter opad, {b:skubber gulvet} hårdere, end {a:Jorden trækker}. Derfor føler du dig tung. Når den kører jævnt, er kræfterne lige store igen, og alt føles normalt. Du kan ikke mærke farten, kun når den ændrer sig."@da ]
+    [ f:figure "level-lift" ; f:then ( f:kraefter-i-balance-elevator ) ;
+      f:text "I en elevator, der starter opad, {b:skubber gulvet} hårdere, end {a:Jorden trækker}. Derfor føler du dig tung. Når den kører jævnt, er kræfterne lige store igen, og alt føles normalt. Når den bremser på vej op, skubber gulvet mindre, og du føler dig let. Du kan ikke mærke farten, kun når den ændrer sig."@da ]
     [ f:figure "level-cross" ;
       f:text "Op og ned er ét regnskab, og frem og tilbage er et andet. {b:Vandet} holder båden oppe, og {a:Jorden} trækker den ned. Motorens skrue skubber vand bagud, og så skubber vandet båden {a:frem}. Vandet {b:bremser} den også. Båden sejler jævnt, når begge regnskaber giver nul."@da ]
-    [ f:figure "level-ropes" ;
+    [ f:figure "level-ropes" ; f:then ( f:kraefter-i-balance-to-snore ) ;
       f:text "To snore bærer {a:en lampe}. Hænger de lige ned, bærer {b:hver snor} det halve. Hænger de skråt, må hver snor trække mere end det halve. De trækker nemlig også imod hinanden. Hvor meget mere kan regnes ud, men det kræver viden om vinkler."@da ]
     [ f:figure "level-turn" ;
       f:text "En bil kører rundt i et sving, og speedometeret står helt stille. Er kræfterne så i ligevægt? Nej, for retningen ændrer sig. {b:Vejen skubber} {a:bilen} ind mod midten af svinget. Uden den kraft ville bilen køre lige ud."@da ]
   ) ;
   f:tasks (
     f:kraefter-i-balance-bog-og-kop
-    f:kraefter-i-balance-kasser
-    f:kraefter-i-balance-pucken
-    f:kraefter-i-balance-fire-pile
     f:kraefter-i-balance-reb
-    f:kraefter-i-balance-cykler
-    f:kraefter-i-balance-staar-stille
-    f:kraefter-i-balance-cykel-luft
     f:kraefter-i-balance-loeft-kassen
-    f:kraefter-i-balance-elevator
-    f:kraefter-i-balance-faldskaerm
-    f:kraefter-i-balance-saet-i-gang
-    f:kraefter-i-balance-to-snore
+    f:kraefter-i-balance-staar-stille
+    f:kraefter-i-balance-kasser
     f:kraefter-i-balance-byg-ligevaegt
+    f:kraefter-i-balance-cykler
+    f:kraefter-i-balance-cykel-luft
+    f:kraefter-i-balance-saet-i-gang
+    f:kraefter-i-balance-faldskaerm
+    f:kraefter-i-balance-pucken
+    f:kraefter-i-balance-elevator
+    f:kraefter-i-balance-to-snore
+    f:kraefter-i-balance-fire-pile
   ) .
 
 f:kraefter-i-balance-bog-og-kop a f:NumberTask ; f:exercises f:kraefter-i-balance ;

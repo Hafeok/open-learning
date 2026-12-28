@@ -6,27 +6,29 @@
 # Regnet: skubbene i speed-push er lige store skub i impuls: v/c = n/2 delt med kvadratroden af (1 + (n/2)^2).
 # Regnet: 150 vejrtrækninger på et minut er 25 på 10 sekunder i speed-cheetah-breath.
 # km/t er ikke en ren SI-enhed. m/s er. Begge er med, fordi skilte og speedometre bruger km/t.
+# Lyset er 499 sekunder om vejen fra Solen, altså godt 8 minutter. Det er halvdelen af de cirka 17.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 
 f:modul-fart a f:Module ;
   f:teaches f:fart ;
   f:question "Kunne en gepard følge med en bil i byen?"@da ;
   f:steps (
-    [ f:figure "speed-race" ;
+    [ f:figure "speed-race" ; f:then ( f:fart-langsomst-foerst ) ;
       f:text "To løbere har løbet i 1 sekund. Den ene er nået 3 meter, og den anden er nået 6 meter. Den, der når længst på samme tid, har størst fart."@da ]
-    [ f:figure "speed-per-second" ;
+    [ f:figure "speed-per-second" ; f:then ( f:fart-bold-3 ) ;
       f:text "{a:Bolden} kommer 4 meter længere for hvert sekund. Dens fart er 4 meter i sekundet."@da ]
-    [ f:figure "speed-sign" ;
+    [ f:figure "speed-sign" ; f:then ( f:fart-to-bolde f:fart-loeb-20 f:fart-hvem-vinder f:fart-cykel-8 ) ;
       f:text "Du finder farten ved at dele {a:vejen} med {b:tiden}. 20 meter på 5 sekunder er 4 meter for hvert sekund. Man skriver m/s. Stregen betyder: for hver."@da ]
-    [ f:figure "speed-kmh" ;
+    [ f:figure "speed-kmh" ; f:then ( f:fart-to-timer-tog f:fart-hvor-lang-tid f:fart-bil-3-timer ) ;
       f:text "Bilers fart måler man i kilometer i timen. Man skriver km/t. 1 kilometer er 1000 meter. Skiltet siger, at man højst må køre så hurtigt, at man når 50 kilometer på en time."@da ;
       f:sources (
         [ f:claim "I danske byer må man højst køre 50 kilometer i timen, hvis skiltene ikke siger andet."@da ; f:title "Færdselsloven" ; f:url <https://da.wikipedia.org/wiki/Færdselsloven> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "speed-if-kept" ;
+    [ f:figure "speed-if-kept" ; f:then ( f:fart-seks-minutter ) ;
       f:text "Skal man så køre en hel time? Nej. Farten siger, hvor langt du ville nå, hvis du blev ved. Du kan køre 50 kilometer i timen i bare {a:1 minut}. {b:Resten af vejen} tænker du dig til."@da ]
-    [ f:figure "speed-convert" ;
+    [ f:figure "speed-convert" ; f:then ( f:fart-omregne-20 f:fart-minut-til-sekund ) ;
       f:text "Hvordan passer meter i sekundet og kilometer i timen sammen? En time er 3600 sekunder. {a:10 meter i sekundet} bliver til 10 gange 3600, altså 36.000 meter på en time. Det er {b:36 kilometer i timen}."@da ]
-    [ f:figure "speed-average" ;
+    [ f:figure "speed-average" ; f:then ( f:fart-sprint f:fart-gennemsnit ) ;
       f:text "Næsten ingen kører lige hurtigt hele vejen. Deler du hele vejen med hele tiden, får du gennemsnitsfarten. Den tæller også {b:stoppet} ved trafiklyset med."@da ]
     [ f:figure "speed-now" ;
       f:text "Speedometeret viser farten lige nu. Men hvor lang tid er lige nu? Mål, hvor langt bilen når på {a:en time}, på et minut og på {b:et sekund}. Del hver gang vejen med tiden. Når tiden bliver meget kort, kommer du meget tæt på farten lige nu."@da ]
@@ -37,7 +39,7 @@ f:modul-fart a f:Module ;
       f:sources (
         [ f:claim "Et speedometer bliver drevet fra et hjul eller fra transmissionen."@da ; f:title "Speedometer" ; f:url <https://lex.dk/speedometer> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "speed-direction" ;
+    [ f:figure "speed-direction" ; f:then ( f:fart-moedes ) ;
       f:text "{a:Den ene bil} og {b:den anden bil} kører begge 50 kilometer i timen, men de kører hver sin vej. Når man også siger retningen, kalder man det hastighed. Mellem de to biler bliver der 100 kilometer mere for hver time."@da ;
       f:sources (
         [ f:claim "Hastighed er fart sammen med en retning."@da ; f:title "Hastighed" ; f:url <https://da.wikipedia.org/wiki/Hastighed> ; f:read "2026-12-25"^^xsd:date ]
@@ -53,7 +55,7 @@ f:modul-fart a f:Module ;
       f:sources (
         [ f:claim "Efter en jagt trækker geparden vejret op til 150 gange i minuttet, og der kan gå en halv time, før den kan spise. Den bliver hurtigt for varm."@da ; f:title "Gepard" ; f:url <https://lex.dk/gepard> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "speed-train" ;
+    [ f:figure "speed-train" ; f:then ( f:fart-i-toget ) ;
       f:text "Fart er altid i forhold til noget. {a:Barnet} går 5 kilometer i timen fremad i toget. {b:Toget} kører 100. For dem i toget går barnet stille og roligt. For dem på perronen suser det forbi med næsten præcis 105."@da ;
       f:sources (
         [ f:claim "Farter kan næsten lægges sammen, når de er små i forhold til lysets."@da ; f:title "Relativitetsteori" ; f:url <https://lex.dk/relativitetsteori> ; f:read "2026-12-25"^^xsd:date ]
@@ -74,7 +76,7 @@ f:modul-fart a f:Module ;
       f:sources (
         [ f:claim "En ting fortsætter ligeud med samme fart, når intet påvirker den."@da ; f:title "Inertiens lov" ; f:url <https://lex.dk/inertiens_lov> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "speed-light" ;
+    [ f:figure "speed-light" ; f:then ( f:fart-torden ) ;
       f:text "Er der en grænse? {b:Lyd} i luft når cirka 340 meter på et sekund. {a:Lys} når næsten 300.000 kilometer. Intet kan komme hurtigere frem end lys i tomt rum. Det er prøvet igen og igen, og det har passet hver gang."@da ;
       f:sources (
         [ f:claim "Lyd i luft når cirka 343 meter i sekundet ved 20 grader."@da ; f:title "Lyd" ; f:url <https://lex.dk/lyd> ; f:read "2026-12-25"^^xsd:date ]
@@ -98,14 +100,14 @@ f:modul-fart a f:Module ;
       f:sources (
         [ f:claim "Ole Rømer målte på en af Jupiters måner, når den kom ud af Jupiters skygge."@da ; f:title "Ole Rømer" ; f:url <https://lex.dk/Ole_Rømer> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "speed-romer" ;
+    [ f:figure "speed-romer" ; f:then ( f:fart-lys-fra-solen ) ;
       f:text "Månen var ikke langsom. {b:Lyset skulle rejse længere} for at nå hen til Rømer. I 1676 fortalte han derfor, at lys har en fart. Før troede mange, at det var fremme med det samme."@da ;
       f:sources (
         [ f:claim "Rømers opdagelse blev offentliggjort i 1676."@da ; f:title "Lysets hastighed" ; f:url <https://lex.dk/lysets_hastighed> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Før Rømer regnede man med, at lyset var fremme med det samme."@da ; f:title "Ole Rømer" ; f:url <https://da.wikipedia.org/wiki/Ole_Rømer> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "speed-romer" ;
-      f:text "Rømer regnede med, at lyset er 22 minutter om at krydse hele Jordens bane. Det rigtige er cirka 17. Derfor bliver farten for lav, når man bruger hans tal. Men tanken var rigtig."@da ;
+      f:text "De 22 minutter var for meget. Det rigtige er cirka 17, altså godt 8 to gange. Derfor bliver farten for lav, når man bruger Rømers tal. Men tanken var rigtig."@da ;
       f:sources (
         [ f:claim "Rømer fandt 22 minutter for hele banen. Det rigtige er 8 minutter og 20 sekunder for den halve."@da ; f:title "Ole Rømer" ; f:url <https://lex.dk/Ole_Rømer> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
@@ -120,20 +122,10 @@ f:modul-fart a f:Module ;
         [ f:claim "Lysets partikler har ingen masse."@da ; f:title "Foton" ; f:url <https://lex.dk/foton> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "En ting med masse kan aldrig nå lysets fart."@da ; f:title "Speciel relativitetsteori" ; f:url <https://da.wikipedia.org/wiki/Speciel_relativitetsteori> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "speed-lamp" ;
+    [ f:figure "speed-lamp" ; f:then ( f:fart-lygte-rumskib ) ;
       f:text "Hvad nu, hvis {a:barnet} tænder en lygte i toget? Får lyset så togets fart lagt til? Nej, her er lyset anderledes end alt andet. Det har samme fart for dem i toget og for dem på perronen."@da ;
       f:sources (
         [ f:claim "Lysets fart afhænger ikke af, hvor hurtigt lyskilden bevæger sig."@da ; f:title "Lysets hastighed" ; f:url <https://lex.dk/lysets_hastighed> ; f:read "2026-12-25"^^xsd:date ]
-      ) ]
-    [ f:figure "speed-earth" ;
-      f:text "Hvordan ved man det? {b:Jorden} farer gennem rummet som et tog. I 1887 målte to forskere lys, der løb på langs og på tværs af {a:Jordens vej}. De ventede at finde en forskel. Der var ingen."@da ;
-      f:sources (
-        [ f:claim "Albert Michelson og Edward Morley målte i 1887 lysets fart i flere retninger og fandt ingen forskel."@da ; f:title "Michelson-Morley-eksperimentet" ; f:url <https://lex.dk/Michelson-Morley-eksperimentet> ; f:read "2026-12-25"^^xsd:date ]
-      ) ]
-    [ f:figure "speed-push" ;
-      f:text "Men deres lygte fulgte jo med Jorden. Er det så bevis nok? Nej, ikke alene. Senere har man prøvet det hele efter med bittesmå partikler, der er næsten lige så hurtige som {b:lyset}. Det passer meget nøje."@da ;
-      f:sources (
-        [ f:claim "Teorien er bekræftet meget nøje i forsøg med bittesmå partikler."@da ; f:title "Relativitetsteori" ; f:url <https://lex.dk/relativitetsteori> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "speed-lamp" ;
       f:text "Så kan man ikke bare lægge farter sammen. Heller ikke 100 og 5. For et tog er fejlen så lille, at ingen kan mærke den. Men tæt på lysets fart er den stor."@da ;
@@ -146,10 +138,20 @@ f:modul-fart a f:Module ;
         [ f:claim "Et ur i fart går langsommere, målt af en, der ikke følger med."@da ; f:title "Tidsforlængelse" ; f:url <https://lex.dk/tidsforlængelse> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Folk i forskellig fart måler forskellig tid og forskellig vej."@da ; f:title "Relativitetsteori" ; f:url <https://lex.dk/relativitetsteori> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "speed-lamp" ;
+    [ f:figure "speed-lamp" ; f:then ( f:fart-to-ure ) ;
       f:text "Men set fra det andet ur er det jo dig, der farer forbi. Hvis ur går så langsomst? Den anden ser dit ur gå langsomt, og du ser den andens. Så længe I begge kører jævnt ligeud, har I begge ret."@da ;
       f:sources (
         [ f:claim "Alle, der bevæger sig jævnt ligeud, er ligeberettigede."@da ; f:title "Relativitetsteori" ; f:url <https://lex.dk/relativitetsteori> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "speed-earth" ;
+      f:text "Hvordan ved man, at lysets fart er ens for alle? {b:Jorden} farer gennem rummet som et tog. I 1887 målte to forskere lys, der løb på langs og på tværs af {a:Jordens vej}. De ventede at finde en forskel. Der var ingen."@da ;
+      f:sources (
+        [ f:claim "Albert Michelson og Edward Morley målte i 1887 lysets fart i flere retninger og fandt ingen forskel."@da ; f:title "Michelson-Morley-eksperimentet" ; f:url <https://lex.dk/Michelson-Morley-eksperimentet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "speed-push" ;
+      f:text "Men deres lygte fulgte jo med Jorden. Er det så bevis nok? Nej, ikke alene. Senere har man prøvet det hele efter med bittesmå partikler, der er næsten lige så hurtige som {b:lyset}. Det passer meget nøje."@da ;
+      f:sources (
+        [ f:claim "Teorien er bekræftet meget nøje i forsøg med bittesmå partikler."@da ; f:title "Relativitetsteori" ; f:url <https://lex.dk/relativitetsteori> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "speed-push" ;
       f:text "I 1905 viste Albert Einstein, at det hænger sammen. Når lyset har samme fart for alle, må der være en grænse, som intet, der vejer noget, kan nå. Beregningen kræver matematik, som kommer senere."@da ;
@@ -163,25 +165,27 @@ f:modul-fart a f:Module ;
       ) ]
   ) ;
   f:tasks (
-    f:fart-loeb-20
-    f:fart-bold-3
-    f:fart-sprint
-    f:fart-to-timer-tog
     f:fart-langsomst-foerst
+    f:fart-bold-3
     f:fart-to-bolde
+    f:fart-loeb-20
+    f:fart-hvem-vinder
     f:fart-cykel-8
+    f:fart-to-timer-tog
     f:fart-hvor-lang-tid
     f:fart-bil-3-timer
-    f:fart-minut-til-sekund
-    f:fart-hvem-vinder
+    f:fart-seks-minutter
     f:fart-omregne-20
+    f:fart-minut-til-sekund
+    f:fart-sprint
     f:fart-gennemsnit
-    f:fart-ud-og-hjem
+    f:fart-moedes
     f:fart-i-toget
     f:fart-torden
-    f:fart-moedes
-    f:fart-seks-minutter
+    f:fart-lys-fra-solen
     f:fart-lygte-rumskib
+    f:fart-to-ure
+    f:fart-ud-og-hjem
   ) .
 
 f:fart-loeb-20 a f:NumberTask ; f:exercises f:fart ;
@@ -213,7 +217,7 @@ f:fart-langsomst-foerst a f:OrderTask ; f:exercises f:fart ;
   f:prompt "Hvem er langsomst? Læg den langsomste først."@da ;
   f:order ( "en snegl" "et barn, der går" "en cykel" "en bil på motorvejen" "et passagerfly" ) ;
   f:hint "Hvem overhaler hvem?"@da ;
-  f:because "Hver af dem kan overhale den, der ligger lige før. Et passagerfly kan nå cirka 900 kilometer i timen."@da ;
+  f:because "Hver af dem kan overhale den, der ligger lige før. Et passagerfly kan nå cirka 250 meter på et sekund."@da ;
   f:sources (
     [ f:claim "Et passagerfly som Airbus A320 kan nå 903 kilometer i timen."@da ; f:title "Airbus A320" ; f:url <https://da.wikipedia.org/wiki/Airbus_A320> ; f:read "2026-12-25"^^xsd:date ]
   ) .
@@ -308,3 +312,25 @@ f:fart-lygte-rumskib a f:NumberTask ; f:exercises f:fart ;
   f:sources (
     [ f:claim "Lysets fart afhænger ikke af, hvor hurtigt lyskilden bevæger sig."@da ; f:title "Lysets hastighed" ; f:url <https://lex.dk/lysets_hastighed> ; f:read "2026-12-25"^^xsd:date ]
   ) .
+
+f:fart-lys-fra-solen a f:NumberTask ; f:exercises f:fart ;
+  f:prompt "Rømer regnede med, at lyset er 22 minutter om at komme tværs over Jordens bane. Solen er i midten af banen. Hvor mange minutter er lyset så om at nå fra Solen til Jorden?"@da ;
+  f:answer 11 ;
+  f:hint "Hvor stor en del af vejen gennem banen er der fra Solen til Jorden?"@da ;
+  f:because "Der er halvt så langt, og halvdelen af 22 er 11. Det var et godt første forsøg."@da ;
+  f:sources ( [ f:claim "Rømer fandt 22 minutter for hele banen."@da ; f:title "Ole Rømer" ; f:url <https://lex.dk/Ole_Rømer> ; f:read "2026-12-28"^^xsd:date ] ) .
+
+f:fart-to-ure a f:SortTask ; f:exercises f:fart ;
+  f:prompt "Du og en ven farer forbi hinanden i hvert sit rumskib. I kører begge jævnt ligeud og har hver et ur. Orange er dig og dit ur. Hvordan går urene for den, der måler, når I har regnet lysets rejsetid fra?"@da ;
+  f:groups (
+    [ f:label "Som det skal"@da ; f:cards ( f:fart-ur-dig-dit f:fart-ur-ven-sit ) ]
+    [ f:label "Langsommere"@da ; f:cards ( f:fart-ur-dig-vennens f:fart-ur-ven-dit ) ]
+  ) ;
+  f:hint "Hvilket ur følger med den, der ser på det? Hvilket ur farer forbi?"@da ;
+  f:because "Ens eget ur følger med og går, som det skal. Det ur, der farer forbi, går langsommere. Det gælder for jer begge, og I har begge ret."@da ;
+  f:sources ( [ f:claim "Alle, der bevæger sig jævnt ligeud, er ligeberettigede."@da ; f:title "Relativitetsteori" ; f:url <https://lex.dk/relativitetsteori> ; f:read "2026-12-25"^^xsd:date ] ) .
+
+f:fart-ur-dig-dit a f:Card ; f:label "du ser på dit ur"@da ; f:figure "speed-watch-you-own" ; f:source <https://lex.dk/tidsforlængelse> .
+f:fart-ur-ven-sit a f:Card ; f:label "vennen ser på sit ur"@da ; f:figure "speed-watch-friend-own" ; f:source <https://lex.dk/tidsforlængelse> .
+f:fart-ur-dig-vennens a f:Card ; f:label "du ser på vennens ur"@da ; f:figure "speed-watch-you-friend" ; f:source <https://lex.dk/tidsforlængelse> .
+f:fart-ur-ven-dit a f:Card ; f:label "vennen ser på dit ur"@da ; f:figure "speed-watch-friend-you" ; f:source <https://lex.dk/tidsforlængelse> .
