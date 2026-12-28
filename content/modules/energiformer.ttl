@@ -6,18 +6,21 @@
 # energiformer-fart-eller-vaegt er regnet med en halv gange masse gange fart i anden: cirka 3,5 (7 kg, 1 m/s), 73 (58 g, 50 m/s), 2.560 (80 kg, 8 m/s), 145.000 (1.500 kg, 50 km/t) og 978.000 joule (130 km/t).
 # Navnene er en aftale. Lyd og varme kan også kaldes bevægelse, og det siger teksten.
 # Kilderne til engelsk Wikipedia er læst i Wikimedias egen udgave af artiklerne fra 1. november 2023.
+# Fire gange: 4 gange så meget fart giver 4 gange 4, altså 16 gange så meget energi.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Bilerne i forms-stop-way bremser lige hårdt: vejen er farten gange farten.
 
 f:modul-energiformer a f:Module ;
   f:teaches f:energiformer ;
   f:question "Hvor bliver farten af, når du bremser på din cykel?"@da ;
   f:steps (
     [ f:figure "forms-moving" ;
-      f:text "Energi kan se ud på mange måder. Alt, der flytter sig, har {a:bevægelses-energi}. En tung ting har mere end en let med samme fart. Men farten tæller mest. Dobbelt så meget fart giver fire gange så meget energi."@da ;
+      f:text "Energi kan se ud på mange måder. Alt, der flytter sig, har {b:bevægelses-energi}. En tung ting har mere end en let med samme fart. Men farten tæller mest. Dobbelt så meget fart giver fire gange så meget energi."@da ;
       f:sources (
         [ f:claim "Bevægelses-energi er en halv gange massen gange farten i anden."@da ; f:title "Kinetisk energi, Lex" ; f:url <https://lex.dk/kinetisk_energi> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "forms-moving" ;
-      f:text "Hvorfor fire gange? Forestil dig, at du bremser fra dobbelt {a:fart}, lige så hårdt som før. Så tager det dobbelt så lang tid at stoppe. Og hele vejen ned i fart kører du dobbelt så hurtigt som ellers. Vejen bliver dobbelt så lang og så dobbelt igen. Det er fire gange så lang en vej."@da ]
-    [ f:figure "forms-moving" ;
+    [ f:figure "forms-stop-way" ;
+      f:text "Hvorfor fire gange? Her bremser to ens biler lige hårdt. Den ene har dobbelt {a:fart}. Så tager det dobbelt så lang tid at stoppe. Og hele vejen ned i fart kører den dobbelt så hurtigt som den anden. Vejen bliver dobbelt så lang og så dobbelt igen. Det er fire gange så lang en vej."@da ]
+    [ f:figure "forms-stop-way" ; f:then ( f:energiformer-fire-gange f:energiformer-fart-eller-vaegt ) ;
       f:text "Bremsen trykker lige hårdt hele vejen. Derfor tager den lige meget {b:energi} for hver meter. Er vejen fire gange så lang, tager den fire gange så meget. Så var der altså fire gange så meget energi i {a:farten}."@da ]
     [ f:figure "forms-heat" ;
       f:text "Varme er energi, der gemmer sig. Alt er bygget af bittesmå partikler, og de ryster hele tiden. I noget {a:varmt} ryster de meget. I noget {b:koldt} ryster de mindre. Tingen kan ligge helt stille imens."@da ;
@@ -29,13 +32,13 @@ f:modul-energiformer a f:Module ;
       f:text "{a:Lys} er også energi. Når det rammer din hud, bliver det til varme. Det er derfor, solen føles varm. Lys kan rejse gennem det tomme rum. Lyd skal have noget at ryste. Det skal lys ikke, og hvorfor kommer i emnet Usynligt lys."@da ;
       f:sources (
         [ f:claim "Lyd kan ikke rejse gennem tomt rum."@da ; f:title "Lyd, Lex" ; f:url <https://lex.dk/lyd> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "forms-electric" ;
+    [ f:figure "forms-electric" ; f:then ( f:energiformer-apparater ) ;
       f:text "Strøm i en ledning bærer elektrisk energi. {a:Den} kan komme fra en mølle langt væk til dit hus på et øjeblik. Derfor er el så praktisk."@da ]
     [ f:figure "forms-electric" ;
       f:text "Men strøm er svær at gemme. Strøm er {a:ladninger}, der løber. Stopper de, er der ingen strøm mere. Derfor laver man energien om. Et batteri gemmer den i sine stoffer, og bagefter laver det strøm igen."@da ;
       f:sources (
         [ f:claim "Strøm er ladninger, der flytter sig."@da ; f:title "Elektrisk strøm, Lex" ; f:url <https://lex.dk/elektrisk_str%C3%B8m> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "forms-chemical" ;
+    [ f:figure "forms-chemical" ; f:then ( f:energiformer-lys-bliver-til ) ;
       f:text "Mad, batterier, brænde og benzin har kemisk energi. Den ligger i måden, stoffet er sat sammen på. Bliver det til nye stoffer, der sidder tættere bundet, bliver der energi til overs. Den kommer ud som varme, lys eller strøm."@da ;
       f:sources (
         [ f:claim "Når stoffer laver sig om af sig selv, går de fra højere til lavere kemisk energi."@da ; f:title "Kemisk energi, Lex" ; f:url <https://lex.dk/kemisk_energi> ; f:read "2026-12-25"^^xsd:date ] ) ]
@@ -45,7 +48,7 @@ f:modul-energiformer a f:Module ;
       f:text "Hvorfor brænder {a:brændet} så ikke af sig selv? De små dele sidder allerede sammen og skal først rives løs. Det koster lidt energi, og den kan komme fra en tændstik. Bagefter holder ilden sig selv i gang."@da ;
       f:sources (
         [ f:claim "Ild skal have energi for at begynde. Bagefter laver den selv varme nok til at fortsætte."@da ; f:title "Combustion, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Combustion> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "forms-position" ;
+    [ f:figure "forms-position" ; f:then ( f:energiformer-gemt f:energiformer-rampe ) ;
       f:text "{b:Vand} højt oppe bag en mur har energi, fordi det kan falde. Det hedder beliggenheds-energi. {a:En fjeder}, der er trykket sammen, har også energi. Begge venter på at blive sluppet løs."@da ;
       f:sources (
         [ f:claim "Et vandhjul bruger den energi, vandet har, fordi det er højt oppe."@da ; f:title "Vandkraft, Lex" ; f:url <https://lex.dk/vandkraft> ; f:read "2026-12-25"^^xsd:date ] ) ]
@@ -55,7 +58,7 @@ f:modul-energiformer a f:Module ;
         [ f:claim "Kernernes energi er en af de vigtigste energiformer."@da ; f:title "Energi, Lex" ; f:url <https://lex.dk/energi> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "forms-names" ;
       f:text "Navnene er noget, mennesker har fundet på, så man kan holde styr på det. Kigger man helt tæt på, er det meste kun to ting. Noget {a:bevæger sig}, eller noget sidder på {b:en bestemt plads} og kan slippes løs. Lys er sit eget."@da ]
-    [ f:figure "forms-bulbs" ;
+    [ f:figure "forms-bulbs" ; f:then ( f:energiformer-ville-have f:energiformer-lommelygte ) ;
       f:text "Energi skifter form hele tiden. I en pære bliver el til {a:lys} og {b:varme}. I en gammel glødepære bliver under 5 ud af 100 dele til lys, man kan se. I en LED bliver meget mere til lys. Derfor bliver den meget mindre varm."@da ;
       f:sources (
         [ f:claim "I en glødepære bliver under 5 procent af energien til lys, man kan se."@da ; f:title "Incandescent light bulb, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Incandescent_light_bulb> ; f:read "2026-12-25"^^xsd:date ]
@@ -73,11 +76,11 @@ f:modul-energiformer a f:Module ;
       f:text "Findes der undtagelser? Ja, få. Nogle stoffer mister al modstand, når de er {b:meget kolde}. Så løber {a:strømmen} uden at lave varme. De hedder superledere."@da ;
       f:sources (
         [ f:claim "Under en bestemt, lav temperatur mister nogle stoffer al elektrisk modstand."@da ; f:title "Superledning, Lex" ; f:url <https://lex.dk/superledning> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "forms-brake" ;
+    [ f:figure "forms-brake" ; f:then ( f:energiformer-hvad-blev-til-varme f:energiformer-bremse ) ;
       f:text "Nu til cyklen. Bremsen gnider mod hjulet, og farten bliver til {a:varme}. Efter en lang bakke kan bremsen være så varm, at man brænder sig. Bagefter er varmen spredt i luften."@da ;
       f:sources (
         [ f:claim "En bremse, der gnider, laver mest bevægelse om til varme."@da ; f:title "Bremse (mekanik), Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Bremse_(mekanik)> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "forms-generator" ;
+    [ f:figure "forms-generator" ; f:then ( f:energiformer-vandkraft ) ;
       f:text "Hvordan bliver bevægelse til strøm? Drej en magnet tæt på en ledning. Så skubber magneten til de små ladninger, og {a:de} begynder at løbe. Sådan en maskine hedder en generator. Hvorfor magneten kan det, kommer i emnet Induktion."@da ;
       f:sources (
         [ f:claim "En ledning, der møder et skiftende magnetfelt, får en strøm."@da ; f:title "Elektrisk generator, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Elektrisk_generator> ; f:read "2026-12-25"^^xsd:date ] ) ]
@@ -89,16 +92,17 @@ f:modul-energiformer a f:Module ;
       f:text "Så farten forsvandt ikke, da du bremsede. Den skiftede form til {a:varme}. Når noget går i stå, så led efter energien. Har noget andet fået fart, eller er noget blevet løftet, spændt eller ladet op? Ellers er noget blevet varmere."@da ]
   ) ;
   f:tasks (
-    f:energiformer-gemt
-    f:energiformer-apparater
-    f:energiformer-vandkraft
-    f:energiformer-bremse
-    f:energiformer-lys-bliver-til
+    f:energiformer-fire-gange
     f:energiformer-fart-eller-vaegt
-    f:energiformer-ville-have
-    f:energiformer-hvad-blev-til-varme
+    f:energiformer-apparater
+    f:energiformer-lys-bliver-til
+    f:energiformer-gemt
     f:energiformer-rampe
+    f:energiformer-ville-have
     f:energiformer-lommelygte
+    f:energiformer-hvad-blev-til-varme
+    f:energiformer-bremse
+    f:energiformer-vandkraft
   ) .
 
 f:energiformer-gemt a f:SortTask ; f:exercises f:energiformer ;
@@ -212,3 +216,9 @@ f:energiformer-rampe-1 a f:Card ; f:label "1"@da ; f:figure "forms-c-ramp-1" ; f
 f:energiformer-rampe-3 a f:Card ; f:label "3"@da ; f:figure "forms-c-ramp-3" ; f:source <https://lex.dk/potentiel_energi> .
 f:energiformer-rampe-2 a f:Card ; f:label "2"@da ; f:figure "forms-c-ramp-2" ; f:source <https://lex.dk/potentiel_energi> .
 f:energiformer-rampe-4 a f:Card ; f:label "4"@da ; f:figure "forms-c-ramp-4" ; f:source <https://lex.dk/potentiel_energi> .
+
+f:energiformer-fire-gange a f:NumberTask ; f:exercises f:energiformer ;
+  f:prompt "En bold har 1 klods bevægelses-energi. Så får den dobbelt så meget fart, og bagefter dobbelt så meget igen. Hvor mange klodser har den nu?"@da ;
+  f:answer 16 ;
+  f:hint "Hvor mange klodser har den efter første gang? Hver af dem bliver til lige så mange igen."@da ;
+  f:because "Første gang bliver 1 klods til 4. Anden gang bliver hver af de 4 til 4 nye. Det er 16. Derfor er høj fart så farlig."@da .

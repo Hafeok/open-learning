@@ -6,6 +6,9 @@
 # - Isbjerget er lige bredt overalt, og 9 af 10 dele er under vandet, som i trinnet om isbjerget.
 # - Is på 80 gram skubber 80 gram vand væk og bliver til 80 gram vand. Derfor løber intet over.
 # - Et trin uden kilde siger noget, man selv kan se, prøve eller tænke sig til.
+# Hvor trykker: trykket vokser med dybden.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Vandets skub i float-ball-under følger den del af kuglen, der er under vandet. I float-salt er klodsens dybde 900 delt med vandets vægt.
 
 f:modul-flyde-synke a f:Module ;
   f:teaches f:flyde-synke ;
@@ -18,7 +21,7 @@ f:modul-flyde-synke a f:Module ;
       f:sources (
         [ f:claim "En ting i vand bliver skubbet op med en kraft, der kaldes opdrift."@da ; f:title "Opdrift, Lex" ; f:url <https://lex.dk/opdrift> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "float-pressure-sides" ;
+    [ f:figure "float-pressure-sides" ; f:then ( f:flyde-synke-hvor-trykker ) ;
       f:text "Hvorfor skubber vandet op og ikke ned? Vand trykker fra alle sider. Men det trykker hårdest dybt nede, for der er mere vand ovenover. Undersiden af kassen er dybest, så dér er {b:et stort skub}. Skubbene fra siderne går lige op."@da ;
       f:sources (
         [ f:claim "Trykket i en væske vokser med dybden, og derfor er skubbet på undersiden størst."@da ; f:title "Archimedes’ Principle, College Physics, OpenStax" ; f:url <https://openstax.org/books/college-physics/pages/11-7-archimedes-principle> ; f:read "2026-12-25"^^xsd:date ]
@@ -27,7 +30,7 @@ f:modul-flyde-synke a f:Module ;
       f:text "Hvor hårdt skubber vandet? Tænk på en klump af {b:vandet} selv. Den bliver liggende midt i det andet vand. Den falder ikke, selv om den vejer noget. Så må vandet omkring skubbe op med præcis lige så meget, som klumpen vejer."@da ]
     [ f:figure "float-water-lump" ;
       f:text "Læg nu en sten med samme form dér, hvor {b:vandklumpen} var. Vandet omkring kan ikke mærke forskel. Det skubber lige så hårdt op som før. Men stenen vejer mere end vandklumpen. Så vinder tyngden, og stenen synker."@da ]
-    [ f:figure "float-same-size" ;
+    [ f:figure "float-same-size" ; f:then ( f:flyde-synke-kasser ) ;
       f:text "Så reglen er: Sammenlign med lige så meget vand. En mælkekarton holder {b:1000 gram} vand. Lige så meget træ vejer måske 600 gram og flyder. Lige så meget sten vejer omkring 2700 gram og synker."@da ;
       f:sources (
         [ f:claim "En kubikmeter bøgetræ vejer cirka 660 kilo, og en kubikmeter ferskvand vejer cirka 1000 kilo."@da ; f:title "Træ, materiale, Lex" ; f:url <https://lex.dk/tr%C3%A6_-_materiale> ; f:read "2026-12-25"^^xsd:date ]
@@ -39,38 +42,38 @@ f:modul-flyde-synke a f:Module ;
       f:sources (
         [ f:claim "En flydende ting skubber lige så meget vand væk, målt i vægt, som den selv vejer."@da ; f:title "Archimedes' principle, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Archimedes'_principle> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "float-displace" ;
+    [ f:figure "float-displace" ; f:then ( f:flyde-synke-overloeb ) ;
       f:text "Det fandt Archimedes ud af for over 2200 år siden. Man fortæller, at han så vandet stige, da han satte sig i badekarret. Reglen kaldes Archimedes' lov. Vandet skubber op med lige så meget, som {a:det skubbede vand} vejer."@da ;
       f:sources (
         [ f:claim "Archimedes levede cirka 285 til 212 før vor tidsregning, og loven om opdrift er opkaldt efter ham."@da ; f:title "Arkimedisk, Lex" ; f:url <https://lex.dk/arkimedisk> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Vitruvius fortæller, at Archimedes så vandet stige, da han steg ned i et bad."@da ; f:title "Archimedes, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Archimedes> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "float-how-deep" ;
-      f:text "De tre klodser er lige store. Hver af dem fylder det samme som 1000 gram vand. Klodsen på 500 gram stikker halvt ned. Klodsen på 900 gram er næsten helt under. Hvad ville der ske med en på 1100 gram?"@da ]
-    [ f:figure "float-iceberg" ;
-      f:text "Klodsen på 1100 gram synker. Is flyder, men kun lige. Is på størrelse med en mælkekarton vejer cirka 900 gram. Så {b:9 af 10 dele} må være under vandet, og {a:1 del} stikker op. Derfor er isbjerge farlige for skibe."@da ;
+    [ f:figure "float-how-deep" ; f:then ( f:flyde-synke-hoejest-klods ) ;
+      f:text "Klodsen fylder det samme som 1000 gram vand. Vejer den 500 gram, stikker den halvt ned. Vejer den 900 gram, er den næsten helt under. Hvad tror du, der sker ved 1100 gram? Prøv."@da ]
+    [ f:figure "float-iceberg" ; f:then ( f:flyde-synke-isbjerget ) ;
+      f:text "Ved 1100 gram synker klodsen. Is flyder, men kun lige. Is på størrelse med en mælkekarton vejer cirka 900 gram. Så {b:9 af 10 dele} må være under vandet, og {a:1 del} stikker op. Derfor er isbjerge farlige for skibe."@da ;
       f:sources (
         [ f:claim "Cirka 90 procent af et isbjerg er under vandet."@da ; f:title "Isbjerg, Lex" ; f:url <https://lex.dk/isbjerg> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "float-iceberg" ;
+    [ f:figure "float-iceberg" ; f:then ( f:flyde-synke-isen ) ;
       f:text "Hvorfor vejer is mindre end lige så meget vand? Vandets mindste dele hænger løst sammen og ligger tæt. Når vandet fryser, sætter de sig i et fast mønster af sekskanter. Der er huller i mønsteret. Så fylder {b:isen} mere, men den vejer det samme."@da ;
       f:sources (
         [ f:claim "Is er normalt opbygget af sekskantede krystaller. Den vejer 920 kilo pr. kubikmeter, og derfor flyder den."@da ; f:title "Is, vand i fast form, Lex" ; f:url <https://lex.dk/is_-_vand_i_fast_form> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Vandets dele hænger sammen på en måde, der gør isen lettere end det flydende vand."@da ; f:title "Properties of water, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Properties_of_water> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "float-clay" ;
+    [ f:figure "float-clay" ; f:then ( f:flyde-synke-kuglen ) ;
       f:text "En klump ler synker. Form den til en skål, og så flyder den. Leret vejer det samme. Men skålen har skubbet meget mere vand væk, for luften indeni fylder også. Det er formen, der gør det."@da ]
     [ f:figure "float-ship-stone" ;
       f:text "Derfor kan skibe være af stål. Et skib er en kæmpe skål med {a:mest luft}. Sammenlign hele skibet med lige så meget vand, så er skibet lettest. Kommer der hul, løber vandet ind og tager luftens plads. Så synker det."@da ;
       f:sources (
         [ f:claim "Et skib af stål flyder, fordi dets form skubber meget vand væk."@da ; f:title "Archimedes’ Principle, College Physics, OpenStax" ; f:url <https://openstax.org/books/college-physics/pages/11-7-archimedes-principle> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "float-ship-loaded" ;
+    [ f:figure "float-ship-loaded" ; f:then ( f:flyde-synke-last ) ;
       f:text "Læg last i skibet, og det synker lidt dybere. For hvert ton last skal der skubbes ét ton vand mere væk. På siden af store skibe er der malet et mærke. Er det kommet under vand, er der for meget last om bord."@da ;
       f:sources (
         [ f:claim "Mærker på skibets side viser, hvor dybt det må ligge med last."@da ; f:title "Waterline, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Waterline> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "float-salt" ;
+    [ f:figure "float-salt" ; f:then ( f:flyde-synke-hoejere-dybere ) ;
       f:text "Salt gør vand tungere. Så skal der mindre af det til, før skubbet er stort nok. Derfor ligger du højere i havet end i en sø. Det Døde Hav er så salt, at alle flyder let i det. En liter af det vand vejer cirka 1240 gram."@da ;
       f:sources (
         [ f:claim "Havvand vejer cirka 1028 kilo pr. kubikmeter, og skibe bliver båret bedre af saltvand end af ferskvand."@da ; f:title "Salinitet, Lex" ; f:url <https://lex.dk/salinitet> ; f:read "2026-12-25"^^xsd:date ]
@@ -94,7 +97,7 @@ f:modul-flyde-synke a f:Module ;
         [ f:claim "Delene ved overfladen har ikke naboer på alle sider, så de bliver trukket indad."@da ; f:title "Surface tension, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Surface_tension> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Overfladespænding kommer af, at tiltrækningen mellem delene er skæv ved overfladen."@da ; f:title "Overfladespænding, Lex" ; f:url <https://lex.dk/overfladesp%C3%A6nding> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "float-same-size" ;
+    [ f:figure "float-same-size" ; f:then ( f:flyde-synke-synker-flyder ) ;
       f:text "Pokkenholt er træ, men det er så tungt, at det synker. Pimpsten er størknet skum fra en vulkan og fuld af luftbobler, så den flyder. Du skal hver gang sammenligne med {b:vand}, der fylder lige så meget."@da ;
       f:sources (
         [ f:claim "Pokkenholt vejer cirka 1250 kilo pr. kubikmeter."@da ; f:title "Træ, materiale, Lex" ; f:url <https://lex.dk/tr%C3%A6_-_materiale> ; f:read "2026-12-25"^^xsd:date ]
@@ -114,14 +117,15 @@ f:modul-flyde-synke a f:Module ;
       f:text "Så hvorfor flyder skibet, mens stenen synker? Skibet fylder meget og er {a:mest luft}. Det kan skubbe mere vand væk, end det vejer. Stenen fylder lidt. Den kan ikke skubbe nok vand væk, selv når den er helt nede."@da ]
   ) ;
   f:tasks (
+    f:flyde-synke-hvor-trykker
     f:flyde-synke-kasser
     f:flyde-synke-overloeb
-    f:flyde-synke-last
-    f:flyde-synke-isbjerget
-    f:flyde-synke-kuglen
-    f:flyde-synke-hoejere-dybere
-    f:flyde-synke-isen
     f:flyde-synke-hoejest-klods
+    f:flyde-synke-isbjerget
+    f:flyde-synke-isen
+    f:flyde-synke-kuglen
+    f:flyde-synke-last
+    f:flyde-synke-hoejere-dybere
     f:flyde-synke-synker-flyder
   ) .
 
@@ -203,3 +207,9 @@ f:flyde-synke-is a f:Card ; f:label "isklump"@da ; f:figure "float-item-ice" ; f
 f:flyde-synke-kugle-ler a f:Card ; f:label "kugle af ler"@da ; f:figure "float-item-ball" ; f:source <https://lex.dk/opdrift> .
 f:flyde-synke-pokkenholt a f:Card ; f:label "det tunge pokkenholt"@da ; f:figure "float-item-wood" ; f:source <https://lex.dk/opdrift> .
 f:flyde-synke-moent a f:Card ; f:label "mønt på højkant"@da ; f:figure "float-item-coin" ; f:source <https://lex.dk/opdrift> .
+
+f:flyde-synke-hvor-trykker a f:OrderTask ; f:exercises f:flyde-synke ;
+  f:prompt "En dykker lader sig synke ned gennem havet. Hvor trykker vandet mindst på dykkeren? Læg det sted først."@da ;
+  f:order ( "lige under overfladen"@da "3 meter nede"@da "10 meter nede"@da "helt nede på bunden"@da ) ;
+  f:hint "Hvor er der mindst vand ovenover?"@da ;
+  f:because "Jo dybere man er, jo mere vand ligger der ovenover. Derfor trykker vandet også hårdere på undersiden af en ting end på oversiden."@da .
