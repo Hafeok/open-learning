@@ -4,14 +4,16 @@
 # Kontrol af facit: et script regner hver opgave ud med forlængelse = lodder gange centimeter pr. lod, også baglæns, og læser tabellens tal fra figurens data.
 # Opgaverne regner med fjedre uden egen vægt, der ikke bliver trukket for langt.
 # Tallene for elastikken i tegningen viser kun formen. De er ikke målt.
+# Trukket for hårdt: 14 plus 3 gange 2 er 20. Stille til sidst: 10 plus 2 gange 3 er 16.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 
 f:modul-fjedre a f:Module ;
   f:teaches f:fjedre ;
   f:question "Hvordan ved en fjeder, hvor lang den skal være, når du slipper den?"@da ;
   f:steps (
-    [ f:figure "spring-press" ;
+    [ f:figure "spring-press" ; f:then ( f:fjedre-kommer-tilbage ) ;
       f:text "Tryk på en kuglepen med klik. Indeni bliver en lille fjeder {b:trykket} sammen. Slip, og den springer tilbage til sin egen form. En fjeder er en ting, der er lavet til at give sig og komme tilbage."@da ]
-    [ f:figure "spring-kinds" ;
+    [ f:figure "spring-kinds" ; f:then ( f:fjedre-tryk-traek-vrid ) ;
       f:text "Man kan bruge en fjeder på tre måder. Nogle bliver {b:trykket} sammen, som i en madras. Nogle bliver {b:trukket} ud. Og nogle bliver {b:vredet}, som i en tøjklemme."@da ;
       f:sources (
         [ f:claim "Fjedre kan være lavet til at blive trykket, trukket eller vredet."@da ; f:title "Spring (device)" ; f:url <https://en.wikipedia.org/wiki/Spring_(device)> ; f:read "2026-12-25"^^xsd:date ]
@@ -31,7 +33,7 @@ f:modul-fjedre a f:Module ;
       f:sources (
         [ f:claim "Når en spiralfjeder bliver trukket eller trykket, bliver tråden vredet."@da ; f:title "Coil spring" ; f:url <https://en.wikipedia.org/wiki/Coil_spring> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "spring-rule" ;
+    [ f:figure "spring-rule" ; f:then ( f:fjedre-fem-lodder ) ;
       f:text "Hæng ét lod i fjederen, og den bliver {b:2 cm} længere. Hæng ét til på, og den bliver 2 cm længere igen. Hvert lod giver lige meget. Er lodderne dobbelt så tunge i alt, bliver fjederen trukket dobbelt så langt ud."@da ;
       f:sources (
         [ f:claim "Forlængelsen af en fjeder vokser i takt med kraften, og det hedder Hookes lov."@da ; f:title "Hookes lov" ; f:url <https://lex.dk/Hookes_lov> ; f:read "2026-12-25"^^xsd:date ]
@@ -43,24 +45,24 @@ f:modul-fjedre a f:Module ;
       ) ]
     [ f:figure "spring-total" ;
       f:text "Hvornår holder fjederen op med at blive længere? Jo længere den bliver, jo hårdere trækker den op. Lodderne trækker lige hårdt ned hele tiden. Den stopper dér, hvor de to er lige stærke."@da ]
-    [ f:figure "spring-total" ;
+    [ f:figure "spring-total" ; f:then ( f:fjedre-hele-laengden f:fjedre-uden-lodder ) ;
       f:text "Pas på, for der er to længder. {a:Fjederens egen længde} er der altid, også uden lodder. {b:Det ekstra} kommer af lodderne. Kun det ekstra følger reglen. Hele længden er de to lagt sammen."@da ]
     [ f:figure "spring-hooke" ;
       f:text "Reglen hedder Hookes lov efter Robert Hooke. I 1676 skrev han den som en kode med 14 bogstaver. To år senere gav han svaret på latin: ut tensio, sic vis. Det betyder: som forlængelsen, sådan er kraften. Kan du finde alle kodens bogstaver i svaret?"@da ;
       f:sources (
         [ f:claim "Hooke skrev sin lov som et anagram i 1676 og gav løsningen i 1678."@da ; f:title "Hooke’s law" ; f:url <https://en.wikipedia.org/wiki/Hooke%27s_law> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "spring-scale" ;
+    [ f:figure "spring-scale" ; f:then ( f:fjedre-streger-paa-vaegten ) ;
       f:text "Når hver gang giver lige meget, kan en fjeder bruges til at veje med. Hæng posen i krogen, og se, hvor langt {b:pilen} går ned. Derfor er der lige langt mellem stregerne på en fjedervægt."@da ;
       f:sources (
         [ f:claim "En fjedervægt måler vægt med det, en fjeder bliver længere."@da ; f:title "Fjedervægt" ; f:url <https://lex.dk/fjederv%C3%A6gt> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "spring-stiff" ;
+    [ f:figure "spring-stiff" ; f:then ( f:fjedre-blodest-foerst ) ;
       f:text "Nogle fjedre er {a:stive}, og andre er {b:bløde}. Tyk tråd er svær at vride, så den giver en stiv fjeder. Mange vindinger, altså mange ture rundt, giver en blød fjeder. Der er mere tråd til at dele vriddet."@da ;
       f:sources (
         [ f:claim "Hvor stiv en fjeder er, afhænger af antallet af vindinger, trådens tykkelse, længden og materialet."@da ; f:title "Hookes lov" ; f:url <https://lex.dk/Hookes_lov> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "spring-two" ;
+    [ f:figure "spring-two" ; f:then ( f:fjedre-posen-i-to f:fjedre-fire-i-kaede ) ;
       f:text "Sæt to ens fjedre {a:side om side}. Så bærer de halvdelen hver, og de giver sig kun halvt så meget. Sæt dem i stedet {b:i forlængelse}. Nu bærer hver fjeder det hele. Begge giver sig, så det bliver dobbelt."@da ]
     [ f:figure "spring-store" ;
       f:text "En spændt fjeder gemmer dit arbejde. {a:Buen} bøjer, når du trækker i strengen. Slip, og den giver næsten det hele til pilen på et øjeblik. Et ur, du trækker op, gør det langsomt. Dér slipper fjederen kun lidt ad gangen."@da ;
@@ -74,9 +76,9 @@ f:modul-fjedre a f:Module ;
       ) ]
     [ f:figure "spring-bounce" ;
       f:text "Træk loddet lidt ned, og slip. Fjederen trækker det op mod midten. Dér har loddet fart på og ryger forbi. Så falder det igen, og det bliver ved."@da ]
-    [ f:figure "spring-bounce" ;
+    [ f:figure "spring-bounce-stops" ; f:then ( f:fjedre-stille-til-sidst ) ;
       f:text "Hvorfor hopper det så ikke for evigt? Loddet skubber til luften, og metallet i fjederen bliver en lille smule varmt. Det tager lidt af farten hver gang. Til sidst hænger loddet stille i midten."@da ]
-    [ f:figure "spring-limit" ;
+    [ f:figure "spring-limit" ; f:then ( f:fjedre-trukket-for-haardt ) ;
       f:text "Reglen gælder ikke for evigt. {b:Trækker du for hårdt}, hopper nogle af atomerne videre til nye pladser. De finder ikke tilbage. Så er fjederen for altid blevet længere, og den har fået en ny form."@da ;
       f:sources (
         [ f:claim "Hookes lov gælder kun op til en grænse."@da ; f:title "Hookes lov" ; f:url <https://lex.dk/Hookes_lov> ; f:read "2026-12-25"^^xsd:date ]
@@ -92,7 +94,7 @@ f:modul-fjedre a f:Module ;
       f:sources (
         [ f:claim "Gummi har lange trådagtige molekyler med bindinger imellem, og svovl bruges til at lave dem."@da ; f:title "Gummi" ; f:url <https://lex.dk/gummi> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "rubber-curve" ;
+    [ f:figure "rubber-curve" ; f:then ( f:fjedre-hvem-foelger-reglen ) ;
       f:text "Derfor følger en {b:elastik} ikke den pæne regel. Den kan blive over dobbelt så lang. Se på søjlerne: det andet lod giver mere end det første. Så giver hvert lod mindre og mindre. Når trådene er ved at være lige, er der ikke mere krølle at tage af."@da ;
       f:sources (
         [ f:claim "Et gummibånd er først en blød fjeder og efter en vis deformation en hård fjeder."@da ; f:title "Elasticitet" ; f:url <https://lex.dk/elasticitet> ; f:read "2026-12-25"^^xsd:date ]
@@ -112,15 +114,17 @@ f:modul-fjedre a f:Module ;
       f:text "Så er svaret: fjederen husker ikke noget. Hvert atom har en plads, hvor det bliver skubbet lige meget fra alle sider. Alle de små skub og træk fører tilbage til den plads. Når alle atomer er hjemme, har fjederen sin egen længde."@da ]
   ) ;
   f:tasks (
-    f:fjedre-fem-lodder
     f:fjedre-kommer-tilbage
-    f:fjedre-hele-laengden
     f:fjedre-tryk-traek-vrid
-    f:fjedre-posen-i-to
-    f:fjedre-blodest-foerst
+    f:fjedre-fem-lodder
+    f:fjedre-hele-laengden
     f:fjedre-uden-lodder
-    f:fjedre-fire-i-kaede
     f:fjedre-streger-paa-vaegten
+    f:fjedre-blodest-foerst
+    f:fjedre-posen-i-to
+    f:fjedre-fire-i-kaede
+    f:fjedre-stille-til-sidst
+    f:fjedre-trukket-for-haardt
     f:fjedre-hvem-foelger-reglen
     f:fjedre-stenens-vaegt
     f:fjedre-halv-fjeder
@@ -225,3 +229,15 @@ f:fj-trampolin a f:Card ; f:label "trampolin"@da ; f:figure "spring-c-trampoline
 f:fj-fjedervaegt a f:Card ; f:label "fjedervægt"@da ; f:figure "spring-c-scale" ; f:source <https://lex.dk/fjederv%C3%A6gt> .
 f:fj-musefaelde a f:Card ; f:label "musefælde"@da ; f:figure "spring-c-trap" ; f:source <https://en.wikipedia.org/wiki/Torsion_spring> .
 f:fj-toejklemme a f:Card ; f:label "tøjklemme"@da ; f:figure "spring-c-peg" ; f:source <https://en.wikipedia.org/wiki/Torsion_spring> .
+
+f:fjedre-stille-til-sidst a f:NumberTask ; f:exercises f:fjedre ;
+  f:prompt "En fjeder er 10 cm uden lodder. Hvert lod gør den 3 cm længere. Du hænger 2 lodder i, trækker dem ned, til fjederen er 20 cm, og slipper. Hvor mange centimeter er fjederen, når lodderne til sidst hænger stille?"@da ;
+  f:answer 16 ;
+  f:hint "Hvor er midten, som lodderne hopper omkring?"@da ;
+  f:because "Midten er dér, hvor lodderne bliver holdt oppe. 2 lodder giver 6 cm ekstra, og 10 plus 6 er 16. Hvor langt du trak dem ned, betyder ikke noget."@da .
+
+f:fjedre-trukket-for-haardt a f:NumberTask ; f:exercises f:fjedre ;
+  f:prompt "En fjeder var 10 cm lang uden lodder. Så blev den trukket for hårdt, og nu er den 14 cm uden lodder. Ét lod gør den stadig 2 cm længere. Hvor mange centimeter er den nu med 3 lodder?"@da ;
+  f:answer 20 ;
+  f:hint "Hvilken længde begynder den på nu?"@da ;
+  f:because "Fjederen har fået en ny egen længde på 14 cm. 3 lodder giver 6 cm ekstra, og 14 plus 6 er 20."@da .
