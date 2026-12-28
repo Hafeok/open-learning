@@ -20,6 +20,7 @@ const sizes = await readFile(new URL('./sizes.ttl', import.meta.url), 'utf8');
 const match = await readFile(new URL('./match.ttl', import.meta.url), 'utf8');
 const line = await readFile(new URL('./line.ttl', import.meta.url), 'utf8');
 const plane = await readFile(new URL('./plane.ttl', import.meta.url), 'utf8');
+const turns = await readFile(new URL('./turns.ttl', import.meta.url), 'utf8');
 const written = await readFile(new URL('./written.ttl', import.meta.url), 'utf8');
 const sentence = await readFile(new URL('./sentence.ttl', import.meta.url), 'utf8');
 const fill = await readFile(new URL('./fill.ttl', import.meta.url), 'utf8');
@@ -1437,4 +1438,71 @@ test('the design system shows every form of answer, and they can be used', async
         await order.locator('.f-tile').getByText(tile, { exact: true }).dragTo(order.locator('[data-slot]').nth(i));
     }
     await expect(order).toContainText('Svar: 1, 3, 8, 20');
+});
+
+test('explanation and tasks take turns, and a figure can be moved @touch', async ({ page, context }) => {
+    const living = '<svg viewBox="0 0 200 100" role="img" aria-label="En prik" data-live="0,100" data-start="20" data-time="0.3">'
+        + '<g id="dot" data-move="0:0,0 100:100,0" data-grip="50,50" transform="translate(20 0)"><circle cx="50" cy="50" r="10"/></g>'
+        + '<text x="10" y="90"><tspan id="count" data-count="0:0 100:10">2</tspan></text></svg>';
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('modules/turns.ttl', turns), hashed('figures/living.svg', living));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'turns', files } }));
+    await context.route('**/content/modules/turns.ttl', route => route.fulfill({ body: turns }));
+    await context.route('**/content/figures/living.svg', route => route.fulfill({ body: living }));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: turns')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page);
+    await page.getByRole('link', { name: /^Hvor mange\?/ }).click();
+
+    // The knob, the slider and the button all move the same number.
+    const press = name => page.getByRole('button', { name, exact: true }).click();
+    const count = page.locator('#count');
+    const slider = page.getByRole('slider', { name: 'Flyt figuren' });
+    await expect(count).toHaveText('2');
+    await expect(slider).toHaveValue('20');
+    const knob = await page.locator('.f-knob-face').boundingBox();
+    const figureBox = await page.locator('svg[data-live]').boundingBox();
+    const unit = Math.min(figureBox.width / 200, figureBox.height / 100);
+    await page.mouse.move(knob.x + knob.width / 2, knob.y + knob.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(knob.x + knob.width / 2 + 40 * unit, knob.y, { steps: 4 });
+    await page.mouse.up();
+    await expect(count).toHaveText('6');
+    await slider.fill('100');
+    await expect(page.locator('#dot')).toHaveAttribute('transform', 'translate(100 0)');
+    await press('Sæt i gang'); // From the end it begins again, and it stops by itself.
+    await expect(page.getByRole('button', { name: 'Stop', exact: true })).toBeHidden();
+    await expect(count).toHaveText('10');
+
+    // A task after the second step. The way back is to that step.
+    await press('Næste');
+    await press('Prøv selv');
+    await expect(page.getByText('Skriv 1.')).toBeVisible();
+    await press('Tilbage');
+    await expect(page.getByText('Trin to.')).toBeVisible();
+    await press('Prøv selv');
+    await press('1');
+    await press('Svar');
+    await expect(page.getByRole('status')).toContainText('Ja. Fordi n1.');
+    await press('Næste');
+    await expect(page.getByText('Trin tre.')).toBeVisible();
+
+    // The child who leaves comes back to the same place, and can go straight to the next task.
+    await page.getByRole('link', { name: 'Hjem' }).click();
+    await page.getByRole('link', { name: /^Hvor mange\?/ }).click();
+    await expect(page.getByText('Trin tre.')).toBeVisible();
+    await press('Til opgaven');
+    await expect(page.getByText('Skriv 2.')).toBeVisible();
+    await press('Se hvordan');
+    await expect(page.getByText('Trin tre.')).toBeVisible();
+    await press('Prøv selv');
+    await press('Næste'); // Past a task without an answer.
+    await expect(page.getByText('Trin fire.')).toBeVisible();
+
+    // The tasks that are left come last: first the one after what was solved, and n1 not again.
+    await press('Prøv selv');
+    await expect(page.getByText('Skriv 2.')).toBeVisible();
+    await press('En anden opgave');
+    await expect(page.getByText('Skriv 3.')).toBeVisible();
 });

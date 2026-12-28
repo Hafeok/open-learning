@@ -175,6 +175,72 @@ public class ContentTests
             figure => Assert.Matches("^<svg [^>]*aria-label=\"[^\"]+\"", ContentFiles.Read($"figures/{figure}.svg")));
     }
 
+    /// <summary>What a figure says about how it moves is read by live.js, which does not say so when it is wrong.</summary>
+    [Fact]
+    public void A_figure_that_moves_says_how() =>
+        Assert.All(
+            ContentFiles.Paths.Where(p => p.StartsWith("figures/", StringComparison.Ordinal))
+                .Select(p => (Path: p, Svg: ContentFiles.Read(p)))
+                .Where(f => Regex.IsMatch(f.Svg, @"\sdata-(live|move|turn|size|show|way|count|grip|around|phase)=")),
+            f => Assert.Empty(LiveFigure.Mistakes(f.Svg)));
+
+    [Theory]
+    [InlineData("<svg data-live=\"0,4\" data-start=\"1\"><g data-turn=\"0:0 4:90\" data-around=\"5,5\" data-grip=\"5,1\" transform=\"rotate(22 5 5)\"/></svg>", "")]
+    [InlineData("<svg><g data-move=\"0:0,0 4:9,0\" transform=\"\"/></svg>", "data-live")]
+    [InlineData("<svg data-live=\"4,0\"><g data-show=\"0,1\" visibility=\"hidden\"/></svg>", "data-live")]
+    [InlineData("<svg data-live=\"0,4\"></svg>", "nothing moves")]
+    [InlineData("<svg data-live=\"0,4\"><g data-move=\"4:0,0 0:9,0\" transform=\"\"/></svg>", "data-move")]
+    [InlineData("<svg data-live=\"0,4\"><g data-move=\"0:0 4:9\" transform=\"\"/></svg>", "data-move")]
+    [InlineData("<svg data-live=\"0,4\"><g data-turn=\"0:0 4:9\" transform=\"\"/></svg>", "data-around")]
+    [InlineData("<svg data-live=\"0,4\"><g data-show=\"0,1\" data-grip=\"1,1\" visibility=\"hidden\"/></svg>", "data-grip")]
+    [InlineData("<svg data-live=\"0,4\"><g data-move=\"0:0,0 4:9,0\"/></svg>", "at the start")]
+    public void A_mistake_in_a_figure_that_moves_is_found(string svg, string mistake)
+    {
+        if (mistake.Length == 0)
+        {
+            Assert.Empty(LiveFigure.Mistakes(svg));
+        }
+        else
+        {
+            Assert.Contains(LiveFigure.Mistakes(svg), m => m.Contains(mistake));
+        }
+    }
+
+    /// <summary>
+    /// Explanation and tasks take turns. The modules in the list are from before the rule. Give one its tasks along
+    /// the way, and delete its line in the same pull request.
+    /// </summary>
+    [Fact]
+    public void Explanation_and_tasks_take_turns()
+    {
+        string[] waiting = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "modules-without-turns.txt"));
+        Assert.Equal(
+            waiting.Order(StringComparer.Ordinal),
+            ContentFiles.Package.Modules.Where(m => LongestWait(m) is null).Select(m => m.ConceptId).Order(StringComparer.Ordinal));
+        Assert.All(ContentFiles.Package.Modules.Where(m => LongestWait(m) is not null), m =>
+        {
+            Assert.InRange(m.Steps.Index().First(s => s.Item.Then.Count > 0).Index, 0, 2);
+            Assert.InRange(LongestWait(m)!.Value, 1, 4);
+            string[] placed = [.. m.Steps.SelectMany(s => s.Then)];
+            Assert.Equal(placed.Distinct(), placed);
+            Assert.All(placed, id => Assert.NotNull(m.FindTask(id)));
+        });
+    }
+
+    /// <summary>The most steps in a row without a task, or null when all tasks come after the explanation.</summary>
+    private static int? LongestWait(Module module)
+    {
+        int waited = 0;
+        int longest = 0;
+        foreach (ExplanationStep step in module.Steps)
+        {
+            longest = Math.Max(longest, ++waited);
+            waited = step.Then.Count > 0 ? 0 : waited;
+        }
+
+        return module.Steps.Any(s => s.Then.Count > 0) ? longest : null;
+    }
+
     /// <summary>In most figures a colour means a part. Only a figure about colour itself, named so, may use the plain colours.</summary>
     [Fact]
     public void Only_figures_about_colour_use_the_plain_colours() =>

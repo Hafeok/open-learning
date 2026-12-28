@@ -1,0 +1,13 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Test data only: explanation and tasks that take turns, and a figure that can be moved.
+f:modul-taelle a f:Module ; f:teaches f:taelle ; f:question "Hvor mange?"@da ;
+  f:steps (
+    [ f:figure "living" ; f:text "Trin et."@da ]
+    [ f:text "Trin to."@da ; f:then ( f:n1 ) ]
+    [ f:text "Trin tre."@da ; f:then ( f:n2 ) ]
+    [ f:text "Trin fire."@da ] ) ;
+  f:tasks ( f:n1 f:n2 f:n3 ) .
+f:n1 a f:NumberTask ; f:exercises f:taelle ; f:prompt "Skriv 1."@da ; f:answer 1 ; f:hint "Vink n1."@da ; f:because "Fordi n1."@da .
+f:n2 a f:NumberTask ; f:exercises f:taelle ; f:prompt "Skriv 2."@da ; f:answer 2 ; f:hint "Vink n2."@da ; f:because "Fordi n2."@da .
+f:n3 a f:NumberTask ; f:exercises f:taelle ; f:prompt "Skriv 3."@da ; f:answer 3 ; f:hint "Vink n3."@da ; f:because "Fordi n3."@da .

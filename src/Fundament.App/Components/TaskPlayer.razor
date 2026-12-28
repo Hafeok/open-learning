@@ -33,11 +33,18 @@ else if (showMastery)
             <p class="read-large f-measure">Nu kan du bygge videre på <b>@State.Graph[ConceptId].Label</b>.</p>
             <DreamFrame Id="@ConceptId" />
             <div class="f-row label">
+                @if (Only is not null)
+                {
+                    <ActionButton Icon="next" Name="Næste" IsMain OnClick="Next" />
+                }
                 @if (onward is not null)
                 {
-                    <ActionButton Icon="up" Name="@ButtonNames.Onward(State.Graph[onward].Label)" IsMain Href="@(State.HasModule(onward) ? $"modul/{onward}" : $"koncept/{onward}")" />
+                    <ActionButton Icon="up" Name="@ButtonNames.Onward(State.Graph[onward].Label)" IsMain="Only is null" Href="@(State.HasModule(onward) ? $"modul/{onward}" : $"koncept/{onward}")" />
                 }
-                <ActionButton Icon="another" Name="En opgave til" OnClick="Next" />
+                @if (Only is null)
+                {
+                    <ActionButton Icon="another" Name="En opgave til" OnClick="Next" />
+                }
             </div>
         </div>
     </main>
@@ -48,7 +55,7 @@ else
     <main class="@(task is GridTask or MirrorTask or PointTask ? "is-grid" : task is EvidenceTask ? "is-passage" : figure is null ? "is-single" : "is-step")" @key="(task.Id, attempt)">
         @if (figure is not null)
         {
-            <div class="app-figure"><Figure Name="@figure" /></div>
+            <div class="app-figure"><Figure Name="@figure" IsLive="@(correct == true)" /></div>
         }
         @if (TaskAnswer.StandsAlone(task))
         {
@@ -87,7 +94,7 @@ else
                     {
                         <ActionButton Icon="hint" Name="Et vink" OnClick="() => showHint = true" />
                     }
-                    @if (lookingAt is not null)
+                    @if (Only is not null || lookingAt is not null)
                     {
                         <ActionButton Icon="next" Name="Næste" OnClick="GoForward" data-aside />
                     }
@@ -109,7 +116,7 @@ else
                         }
                         else
                         {
-                            <ActionButton Icon="next" Name="Næste opgave" IsMain OnClick="Next" />
+                            <ActionButton Icon="next" Name="@(Only is null ? "Næste opgave" : "Næste")" IsMain OnClick="Next" />
                         }
                     </div>
                 </div>
@@ -164,8 +171,22 @@ else
     [Parameter, EditorRequired] public IPractice Practice { get; set; } = null!;
     [Parameter] public EventCallback Answered { get; set; }
 
+    /// <summary>The one task between two steps of an explanation. The way back and onward is then the explanation's.</summary>
+    [Parameter] public LearningTask? Only { get; set; }
+    [Parameter] public EventCallback OnBack { get; set; }
+    [Parameter] public EventCallback OnForward { get; set; }
+
     protected override void OnInitialized()
     {
+        if (Only is not null)
+        {
+            State.RememberTask(ConceptId, Only.Id);
+            earlier = [.. State.Progress.LastAnswers(ConceptId).Where(a => a.Task == Only.Id && Only.CanShow(a.Answer))];
+            lookingAt = earlier.Count > 0 ? earlier.Count - 1 : null;
+            Show(current = Only, earlier.LastOrDefault()?.Answer);
+            return;
+        }
+
         current = State.CurrentTask(ConceptId) is { } id ? Practice.Find(id) : null;
         ShowCurrent(current is null || IsSolved(current) ? NextAfter(null) : current);
     }
@@ -193,7 +214,7 @@ else
     private LearningTask? NextAfter(LearningTask? after) => Practice.Next(after, IsSolved)
         ?? (State.Graph[ConceptId].IsCreation ? Practice.Next(after, _ => false) : null);
 
-    private bool CanGoBack => (lookingAt ?? earlier.Count) > 0;
+    private bool CanGoBack => Only is not null || (lookingAt ?? earlier.Count) > 0;
 
     private void ShowCurrent(LearningTask? next, string? kept = null)
     {
@@ -210,8 +231,14 @@ else
     // From the module and not the practice: the child can have chosen other numbers or another form since.
     private LearningTask? Find(TaskAnswered given) => State.ModuleFor(ConceptId)?.FindTask(given.Task);
 
-    private void GoBack()
+    private async Task GoBack()
     {
+        if (Only is not null)
+        {
+            await OnBack.InvokeAsync();
+            return;
+        }
+
         if (lookingAt is null)
         {
             currentAnswer = answer;
@@ -220,9 +247,13 @@ else
         LookAt((lookingAt ?? earlier.Count) - 1);
     }
 
-    private void GoForward()
+    private async Task GoForward()
     {
-        if (lookingAt + 1 < earlier.Count)
+        if (Only is not null)
+        {
+            await OnForward.InvokeAsync();
+        }
+        else if (lookingAt + 1 < earlier.Count)
         {
             LookAt(lookingAt!.Value + 1);
         }
@@ -254,15 +285,15 @@ else
     // The child's answer stays, so it can be put right.
     private void Retry() => Show(task, answer);
 
-    private void Next()
+    private async Task Next()
     {
-        if (lookingAt is null)
+        if (Only is null && lookingAt is null)
         {
             ShowCurrent(NextAfter(current));
         }
         else
         {
-            GoForward();
+            await GoForward();
         }
     }
 

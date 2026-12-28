@@ -14,6 +14,9 @@ public sealed record ExplanationStep(string? Figure, string Text)
 
     /// <summary>A word in front of a mirror to try out, in place of a figure.</summary>
     public WordSheet? WordSheet { get; init; }
+
+    /// <summary>The ids of the tasks the child meets right after this step, before the next one is explained.</summary>
+    public IReadOnlyList<string> Then { get; init; } = [];
 }
 
 /// <summary>What teaches a concept. Its tasks are either written one by one or made from templates.</summary>
