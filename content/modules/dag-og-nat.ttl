@@ -9,6 +9,7 @@
 #
 # Teksten siger over 17 og kun 7 timer. København har 17 timer 27 minutter og 6 timer 56 minutter.
 # Døgnet bliver cirka 1,8 millisekund længere på 100 år.
+# Pendul: 24 timer delt med 4 er 6. Skøjteløber: inertimomentet falder for hver stilling, så farten rundt vokser.
 # Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 
 f:modul-dag-og-nat a f:Module ;
@@ -72,7 +73,7 @@ f:modul-dag-og-nat a f:Module ;
       f:sources (
         [ f:claim "Jorden blev til af en sky af støv og gas."@da ; f:title "Jorden" ; f:url <https://lex.dk/Jorden> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "day-skater" ;
+    [ f:figure "day-skater" ; f:then ( f:dag-og-nat-skoejteloeber ) ;
       f:text "Hvorfor hurtigere, når den bliver mindre? Sæt dig på en stol, der kan dreje, med armene ud. Træk dem ind, mens du drejer. Hænderne har allerede fart, og nu er deres ring kortere. Så når de rundt på kortere tid, og du drejer med, ligesom en skøjteløber."@da ]
     [ f:figure "day-moon-brake" ;
       f:text "Siden er Jorden kun blevet bremset ganske lidt. {a:Månen} trækker i {b:havet}, så det får to buler. Jorden drejer hurtigere end bulerne og gnider mod vandet. Det bremser. Da de sidste store dinosaurer levede, var et døgn cirka en halv time kortere end nu."@da ;
@@ -80,7 +81,7 @@ f:modul-dag-og-nat a f:Module ;
         [ f:claim "Tidevandet bremser Jordens rotation."@da ; f:title "Månen" ; f:url <https://lex.dk/Månen> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "For 70 millioner år siden varede et døgn cirka 23 en halv time."@da ; f:title "Tidal acceleration" ; f:url <https://en.wikipedia.org/wiki/Tidal_acceleration> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "day-foucault" ;
+    [ f:figure "day-foucault" ; f:then ( f:dag-og-nat-pendul ) ;
       f:text "Hvordan ved vi, at det er Jorden, der drejer? I 1851 hængte Léon Foucault {a:en tung kugle} op i en meget lang wire i Paris. Intet skubbede den til siden, så den blev ved at svinge den samme vej. Alligevel flyttede svinget sig langsomt hen over {b:gulvet}. Det var gulvet, der drejede sammen med Jorden."@da ;
       f:sources (
         [ f:claim "Foucault viste i 1851 med et pendul, at Jorden drejer."@da ; f:title "Foucaults pendul" ; f:url <https://lex.dk/Foucaults_pendul> ; f:read "2026-12-25"^^xsd:date ]
@@ -99,6 +100,8 @@ f:modul-dag-og-nat a f:Module ;
     f:dag-og-nat-den-anden-vej
     f:dag-og-nat-laengste-dag
     f:dag-og-nat-vinter-hos-os
+    f:dag-og-nat-skoejteloeber
+    f:dag-og-nat-pendul
   ) .
 
 f:dag-og-nat-dag-eller-nat a f:SortTask ; f:exercises f:dag-og-nat ;
@@ -209,3 +212,15 @@ f:doegn-skyer a f:Card ; f:label "skyerne"@da ; f:figure "day-card-cloud" ; f:so
 f:doegn-havet a f:Card ; f:label "havet"@da ; f:figure "day-card-sea" ; f:source <https://lex.dk/d%C3%B8gn> .
 f:doegn-solen a f:Card ; f:label "Solen"@da ; f:figure "light-sun" ; f:source <https://lex.dk/d%C3%B8gn> .
 f:doegn-graensen a f:Card ; f:label "kanten mellem lys og mørk"@da ; f:figure "day-card-edge" ; f:source <https://lex.dk/d%C3%B8gn> .
+
+f:dag-og-nat-skoejteloeber a f:OrderTask ; f:exercises f:dag-og-nat ;
+  f:prompt "En skøjteløber drejer rundt på stedet og ændrer stilling undervejs. I hvilken stilling drejer skøjteløberen langsomst? Læg den først."@da ;
+  f:order ( "begge arme og det ene ben strakt langt ud"@da "begge arme strakt ud"@da "armene bøjet ind foran brystet"@da "armene over hovedet og benene helt samlet"@da ) ;
+  f:hint "Hvor er mest af kroppen langt væk fra midten?"@da ;
+  f:because "Jo længere ude arme og ben er, jo længere er deres vej rundt. Kommer de tættere på midten, bliver vejen kortere, og så drejer skøjteløberen hurtigere."@da .
+
+f:dag-og-nat-pendul a f:NumberTask ; f:exercises f:dag-og-nat ;
+  f:prompt "Du hænger et langt pendul op lige på Nordpolen og sætter det i gang. Dér drejer gulvet en hel omgang på et døgn. Efter cirka hvor mange timer er gulvet drejet en kvart omgang under pendulet?"@da ;
+  f:answer 6 ;
+  f:hint "Et døgn er 24 timer. Hvor mange kvarte omgange er der i en hel?"@da ;
+  f:because "En hel omgang er 4 kvarte, og 24 delt med 4 er 6. For dig ser det ud, som om svinget er drejet. Men det er gulvet og dig selv."@da .

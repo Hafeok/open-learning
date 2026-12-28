@@ -2,7 +2,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: accelerationer, farter og afstande er regnet i et script. Faldet er regnet med 10 meter i sekundet for hvert sekund.
-# Elevator: gulvets skub er massen gange (tyngden plus accelerationen opad): 0, mindre end vægten, lig vægten, større. To stop: 12 delt med 1 er 12, og 12 delt med 4 er 3.
+# Elevator: gulvets skub er massen gange (tyngden plus accelerationen opad): 0, mindre end vægten, lig vægten, større. To stop: 12 delt med 2 er 6, og 12 delt med 6 er 2. 6 er 3 gange 2.
 # Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 
 f:modul-acceleration a f:Module ;
@@ -169,10 +169,10 @@ f:acceleration-bold-op a f:PointTask ; f:exercises f:acceleration ;
   f:because "Hastigheden er 20 efter 1 sekund og 0 efter 3. Så falder bolden, og efter 5 er den minus 20."@da .
 
 f:acceleration-hoejest-oppe a f:NumberTask ; f:exercises f:acceleration ;
-  f:prompt "En bold er kastet op. Opad er plus, og vi regner med 10 for tyngden. Lige nu er den højest oppe, og hastigheden er 0. Hvad er hastigheden 1 sekund senere?"@da ;
-  f:answer -10 ;
+  f:prompt "En bold er kastet op fra kanten af en høj klippe, så den kan falde forbi dig. Opad er plus, og vi regner med 10 for tyngden. Lige nu er den højest oppe, og hastigheden er 0. Hvad er hastigheden 3 sekunder senere?"@da ;
+  f:answer -30 ;
   f:hint "Holder tyngden op med at trække?"@da ;
-  f:because "Tyngden trækker hele tiden. Hastigheden går fra 0 til minus 10, for nu er bolden på vej ned."@da .
+  f:because "Tyngden trækker hele tiden. Efter 1 sekund er hastigheden minus 10, efter 2 er den minus 20, og efter 3 er den minus 30."@da .
 
 f:acceleration-mindst-acceleration a f:OrderTask ; f:exercises f:acceleration ;
   f:prompt "Læg den, der accelererer mindst, først."@da ;
@@ -208,11 +208,11 @@ f:kort-fartgraf-d a f:Card ; f:label "D"@da ; f:figure "accel-card-down-slow" ; 
 f:acceleration-elevator a f:OrderTask ; f:exercises f:acceleration ;
   f:prompt "Tænk dig, at du står i en elevator. Hvornår skubber gulvet mindst op på dig? Læg det først."@da ;
   f:order ( "elevatoren falder frit"@da "elevatoren begynder at køre ned"@da "elevatoren kører jævnt"@da "elevatoren begynder at køre op"@da ) ;
-  f:hint "Hvornår skal gulvet gøre mere end bare at holde dig oppe?"@da ;
-  f:because "I frit fald skubber gulvet slet ikke. Når du skal have fart opad, skal gulvet både holde dig oppe og sætte dig i fart. Kører den jævnt, føles det som at stå stille."@da .
+  f:hint "Hvornår skal tyngden vinde over gulvet? Og hvornår skal gulvet vinde?"@da ;
+  f:because "I frit fald skubber gulvet slet ikke. Begynder elevatoren at køre ned, skal du have fart nedad, så gulvet skubber lidt mindre, end Jorden trækker. Kører den jævnt, er de lige store. Begynder den at køre op, skal gulvet skubbe mest."@da .
 
 f:acceleration-to-stop a f:NumberTask ; f:exercises f:acceleration ;
-  f:prompt "To biler kører 12 meter i sekundet. Den ene bremser og holder stille efter 4 sekunder. Den anden kører ind i en bunke sne og holder stille efter 1 sekund. Hvor mange gange så stor er accelerationen i sneen?"@da ;
-  f:answer 4 ;
+  f:prompt "To biler kører 12 meter i sekundet. Den ene bremser og holder stille efter 6 sekunder. Den anden kører ind i en bunke sne og holder stille efter 2 sekunder. Hvor mange gange så stor er accelerationen i sneen?"@da ;
+  f:answer 3 ;
   f:hint "Farten ændrer sig lige meget for dem begge. Hvem har kortest tid til det?"@da ;
-  f:because "Tiden er 4 gange så kort, så farten ændrer sig 4 gange så hurtigt. Kører man ind i en mur, tager det endnu kortere tid, og så er accelerationen langt større."@da .
+  f:because "Tiden er 3 gange så kort, så farten ændrer sig 3 gange så hurtigt. Kører man ind i en mur, tager det endnu kortere tid, og så er accelerationen langt større."@da .
