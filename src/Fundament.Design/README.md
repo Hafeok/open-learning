@@ -1,6 +1,6 @@
 # Designsystemet
 
-Fundament er roligt at se på og svært at blive færdig med. Skærmen viser én tanke ad gangen, og nederst ligger altid det, tanken står på.
+Fundament har fart på og viser én tanke ad gangen. Fagets farve fylder skærmen, det, man skal tænke over, ligger på et hvidt kort, og nederst ligger altid det, tanken står på.
 
 Alt, der bestemmer, hvordan Fundament ser ud, ligger her. App'en bruger det herfra, og figurerne tegnes med de samme farver. Byg ikke noget igen, der findes: se først på siden `/design`.
 
@@ -27,7 +27,7 @@ flowchart LR
 
 | Lag | Hvad det bestemmer | Eksempel |
 |---|---|---|
-| Fag | Farve og tegn | Kemi er lilla med en kolbe |
+| Fag | Farve på hele skærmen, og tegn | Kemi er lilla med en kolbe |
 | Fagfamilie | Form | Naturen har to runde hjørner |
 | Tilstand | Fyld og kant | Mestret er fuld farve med flueben |
 | Del | `part-a` og `part-b` | *24 tænder* har samme farve i figur og tekst |
@@ -37,7 +37,7 @@ Lagene blandes ikke. En fagfarve bruges aldrig inde i en figur, og en delfarve b
 
 ## Fem regler
 
-1. **Vis kun det, der forklarer.** Kan figuren undværes, uden at tanken bliver sværere, så fjern den. Ingen maskot, baggrundsbilleder eller mønstre.
+1. **Vis kun det, der forklarer.** Kan figuren undværes, uden at tanken bliver sværere, så fjern den. Det eneste pynt er fagets farve, de tre fartstriber og logoet, og de ligger altid uden for kortet.
 2. **Vis først tingen, så figuren, så tegnet.** Fold de første trin sammen, når barnet kan det.
 3. **Samme farve betyder samme del.** Højst to delfarver i en figur. `part-b` er også understreget, så farven aldrig står alene.
 4. **Barnet styrer tempoet.** Intet bevæger sig eller taler af sig selv. Ét tryk er ét skridt. Det, der kan bevæge sig, kan barnet selv trække i.
@@ -61,12 +61,18 @@ Hvert fag har sit eget tema, klassen `theme-<fagets id>`. Familien giver formen,
 | Mennesker | Rund foroven |
 | Hænder og krop | Rund forneden |
 
-- En skærm, der hører til et fag, har fagets lyse farve i toppen, en bjælke i fuld farve og fagets tegn.
-- Fagets side er lys i hele fladen. I modul og opgave er arbejdsfladen `surface`, fordi farver i en figur betyder noget andet.
+- En skærm, der hører til et fag, har fagets fulde farve i toppen og fagets tegn. I modul og opgave fylder farven hele skærmen. En skærm uden fag har `bedrock` i toppen.
+- Figurer, tekst og svar ligger på hvide kort (`surface`), aldrig direkte på fagets farve, fordi farver i en figur betyder noget andet.
+- Knapper skifter farve efter det, de ligger på: `.f-on-colour` på et fags farve og `.f-on-bedrock` på fundamentet. Brug `--button` og `--go`, aldrig en fast farve.
+- `.f-striped` og `<Stripes />` giver fartstriberne. De er lysere end faget bag mørk tekst og mørkere bag hvid, så teksten altid kan læses. Testen måler det.
 - Farven står aldrig alene. Tegnet er altid med.
 - Et nyt fag får en linje i `tokens.css`. `SubjectThemeTests` måler kontrast, afstand til de andre fag, rød-grøn farveblindhed og afstand til farver med betydning.
 - `correct` er den eneste farve for rigtigt. Der er ingen farve for forkert.
 - Der er kun ét tema, lyst.
+
+## Logo
+
+En hjerne med tre fartstriber. `<Logo />` er til en flade i `bedrock`, og `<Logo IsIcon />` har sin egen flade og færre streger, så den kan læses, når den er lille. App-ikonet i `src/Fundament.App/wwwroot` (`icon.svg`, `icon-180.png`, `icon-512.png`) er den samme tegning. Logoet er et mærke, ikke en figur, der taler til barnet.
 
 ## Skrift
 
@@ -88,6 +94,13 @@ Kortet har tre højder. Barnet starter tæt på og går selv udad. Hele grafen v
 
 - `ConceptMap` er vejen til ét mål. Den bruges, når barnet har valgt et.
 - Et koncept uden modul er *på tegnebrættet*. Det kan besøges, men ikke startes. Så er kortet stort fra første dag uden at love noget, der ikke virker.
+
+## Forsiden og vejen gennem et modul
+
+| Komponent | Viser |
+|---|---|
+| `SubjectWheel` | Et hjul med en tand til hvert fag. Faget ved pilen er valgt, giver skærmen farve og stiller et spørgsmål |
+| `LessonTrack` | Vejen gennem forklaringen: en cirkel er noget at se på, og en firkant er noget at prøve |
 
 ## Rumlig tænkning
 
@@ -115,7 +128,9 @@ Nogle tænker bedst i former. De får plads her, uden at de andre får det svær
 - Alt, der kan trykkes på, er mindst `target` stort, med `space-2` imellem. Målet er 2 cm på skærmen, så mål efter med lineal.
 - Alt, der kan trækkes, kan også løses med to tryk. Et træk rammer inden for `snap`.
 - Tastaturfokus er en ring på 4 px i `ink`, og i `on-bedrock` på mørk bund.
-- Animer kun `transform` og `opacity`. Brug hverken filtre, slør eller skygger, for det skal køre på en Raspberry Pi.
+- Animer kun `transform` og `opacity`. Brug hverken filtre, slør eller bløde skygger, for det skal køre på en Raspberry Pi.
+- En knap er en klods med en hård kant forneden (`box-shadow` uden slør). Et tryk skubber den ned.
+- Faghjulet drejer kun, når barnet trækker, trykker på en tand, bruger piletasterne eller slår med terningen. Det standser altid ved et fag. Er bevægelse slået fra på enheden, hopper det.
 
 ## Skærme
 

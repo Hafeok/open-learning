@@ -496,7 +496,7 @@ f:m1 a f:CalculationTemplate ; f:exercises f:minus ; f:calculation "{a} + {b}" ;
     const onward = page.getByRole('link', { name: 'Videre til Minus' });
     await expect(onward).toBeFocused();
     await page.getByRole('link', { name: 'Hjem', exact: true }).click();
-    await expect(page.locator('.app-home .app-module a')).toHaveAttribute('href', 'modul/minus?begynd=true');
+    await expect(page.locator('.app-question a')).toHaveAttribute('href', 'modul/minus?begynd=true');
 });
 
 test('the child chooses an animal and a shape for their own door @touch', async ({ page }) => {
@@ -1129,10 +1129,10 @@ test('what is ready comes first, and home is always one step away @touch', async
     await chooseProfile(page);
     const home = page.getByRole('link', { name: 'Hjem', exact: true });
 
-    // One thing to go on with and three doors, all on the screen at once.
+    // One question to go on with and three doors, all on the screen at once.
     const doors = page.getByRole('navigation', { name: 'Find selv' }).getByRole('link');
     await expect(doors).toHaveText(['Alle fag', 'Mit træ', 'Find et mål']);
-    for (const each of [page.locator('.app-module.is-main'), ...await doors.all()]) {
+    for (const each of [page.locator('.app-question'), ...await doors.all()]) {
         await expect(each).toBeInViewport({ ratio: 1 });
     }
 
@@ -1366,6 +1366,40 @@ test('a mouse drags the tree without choosing what it lets go over', async ({ pa
     await page.mouse.up();
     expect(await canvas.evaluate(c => c.scrollLeft)).toBe(before + 100);
     await expect(page.locator('#trae-taelle')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('the wheel turns to another subject, by tap, by hand, by key and by the die @touch', async ({ page }) => {
+    await chooseProfile(page);
+
+    const wheel = page.getByRole('slider', { name: 'Hjulet med fagene' });
+    const isAt = async subject => {
+        await expect(wheel).toHaveAttribute('aria-valuetext', subject === 'Sprog' ? 'Dansk' : 'Matematik');
+        await expect(page.locator('.app-front')).toHaveClass(new RegExp(`theme-${subject}`));
+        await expect(page.locator('.app-question a')).toHaveAttribute('href', subject === 'Sprog' ? /sammensatte/ : /taelle/);
+    };
+    const first = await wheel.getAttribute('aria-valuetext') === 'Dansk' ? 'Sprog' : 'Matematik';
+    const second = first === 'Sprog' ? 'Matematik' : 'Sprog';
+    await isAt(first);
+
+    // Two subjects have six teeth each. The next tooth is always the other one.
+    const box = await wheel.boundingBox();
+    const at = degrees => [box.x + box.width * (.5 - .4 * Math.cos(degrees * Math.PI / 180)), box.y + box.height * (.5 + .4 * Math.sin(degrees * Math.PI / 180))];
+    await page.mouse.click(...at(30));
+    await isAt(second);
+    await page.mouse.move(...at(0));
+    await page.mouse.down();
+    await page.mouse.move(...at(-14));
+    await page.mouse.move(...at(-28));
+    await page.mouse.up();
+    await isAt(first);
+    await wheel.press('ArrowDown');
+    await isAt(second);
+
+    // The die may stop at the same subject, and always at a question that can be opened.
+    await page.getByRole('button', { name: 'Vis mig noget nyt' }).click();
+    await page.waitForTimeout(2000);
+    await page.locator('.app-question a').click();
+    await expect(page.getByRole('button', { name: 'Tilbage' })).toBeVisible();
 });
 
 test('every screen of a subject has the colours of the subject', async ({ page }) => {
