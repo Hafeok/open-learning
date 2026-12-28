@@ -1,0 +1,247 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et script staver ordene med navnene fra engelsk Wikipedia om fransk retskrivning og sammenligner med prompten.
+# Det prøver også reglen for c på hvert ord og sorterer ordrækken uden mærker, som franske ordbøger gør.
+
+f:modul-fr-alfabet a f:Module ;
+  f:teaches f:fr-alfabet ;
+  f:question "Hvad laver den lille krog under c'et i garçon?"@da ;
+  f:steps (
+    [ f:figure "fr-abc-row" ;
+      f:text "Fransk har de samme 26 bogstaver som engelsk. {fr:A, B, C, D, E, F, G}. Men over og under nogle af dem sidder der {a:små mærker}: é, è, ê, ë og ç. De er ikke nye bogstaver. Tit siger de, hvordan bogstavet skal siges. Nogle gange fortæller de noget andet."@da ;
+      f:sources (
+        [ f:claim "Det franske alfabet har de 26 latinske bogstaver, fem slags mærker og to sammenskrevne tegn."@da ; f:title "French orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/French_orthography> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "fr-abc-names" ;
+      f:text "Navnene er tæt på de danske. {fr:B, C, D} siges bé, sé, dé. Men {fr:H} hedder asj, og dér er vi langt fra hinanden. Engelsk har lånt sine navne fra fransk, men engelsk flyttede sine lange vokaler bagefter. Derfor lyder en franskmand mere som dig, når han siger alfabetet."@da ;
+      f:sources (
+        [ f:claim "De engelske bogstavnavne kommer fra de franske, som har beholdt de gamle vokaler."@da ; f:title "Alphabet, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Alphabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:fr-alfabet-kat-staves ) ]
+    [ f:figure "fr-abc-e-u" ;
+      f:text "{fr:U} siges som vores y, {fr:Q} siges ky, og {fr:E} siges næsten som ø. Så når en franskmand siger y, skal du skrive U. Hvad gør de så med bogstavet Y? Det hedder {fr:i grec}, og det betyder græsk i. Romerne lånte det af grækerne og havde svært ved at høre forskel på det og et i."@da ;
+      f:sources (
+        [ f:claim "På fransk er navnet på u et y, og y hedder i grec."@da ; f:title "French orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/French_orthography> ; f:read "2026-12-28"^^xsd:date ]
+        [ f:claim "I grec betyder græsk i. Latintalende havde svært ved lyden og sagde den som i."@da ; f:title "Y, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Y> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:fr-alfabet-fire-navne ) ]
+    [ f:figure "fr-abc-g-j" ;
+      f:text "{fr:G} og {fr:J} begynder med den samme bløde lyd, som du kender fra midten af garage. {fr:G} ender på {a:é}, og {fr:J} ender på {b:i}. Pas på, hvis du kan det engelske alfabet. Dér er det {en:G}, der ender på i. De to sprog har næsten byttet navnene om."@da ;
+      f:sources (
+        [ f:claim "På fransk hedder g gé og j ji, begge med den bløde lyd først."@da ; f:title "French orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/French_orthography> ; f:read "2026-12-28"^^xsd:date ]
+        [ f:claim "På engelsk hedder g gee og j jay."@da ; f:title "English alphabet, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/English_alphabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:fr-alfabet-g-og-j ) ]
+    [ f:figure "fr-abc-k-w" ;
+      f:text "{fr:K} og {fr:W} er gæster, der næsten kun bruges i lånte ord. K-lyden skriver de med c eller qu. {fr:W} hedder {fr:double vé}, dobbelt-vé, ligesom hos os. Resten af navnene ligner vores: {fr:F, L, M, N, S}."@da ;
+      f:sources (
+        [ f:claim "K og w bruges kun i låneord og ord fra bestemte egne. W hedder double vé."@da ; f:title "French orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/French_orthography> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "fr-abc-c-rule" ;
+      f:text "Bogstavet C har to lyde på fransk. Foran {a:e, i og y} siges det som s: {fr:cinéma}. Foran {b:a, o og u} siges det som k: {fr:cacao}. Skub vokalen ind bag c'et, og se det skifte. Sådan er det også på dansk: cirkel og cykel, men computer og café."@da ;
+      f:sources (
+        [ f:claim "C siges som s foran e, i og y."@da ; f:title "French orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/French_orthography> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:fr-alfabet-s-eller-k ) ]
+    [ f:figure "fr-abc-ch" ;
+      f:text "Og når der ikke kommer en vokal? Foran en konsonant er c også et k: {fr:classe}, en skoleklasse. Kun {a:c og h} sammen er noget for sig. De to siges som én lyd, næsten som begyndelsen af sjov. Du kender den fra {fr:chat}."@da ;
+      f:sources (
+        [ f:claim "Ch siges som sch i chat, og c siges ellers som k."@da ; f:title "French orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/French_orthography> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "fr-abc-cedilla" ;
+      f:text "Men hvad nu, hvis man vil have s-lyden foran o? {fr:Garçon} betyder dreng, og uden krogen ville man sige garkon. {b:Krogen} siger: Her er jeg et s, lige meget hvad der kommer bagefter. Den står kun foran a, o og u. Foran e og i er der ikke brug for den."@da ;
+      f:sources (
+        [ f:claim "Krogen under c viser, at det siges som s og ikke k. Den bruges kun foran a, o og u."@da ; f:title "French orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/French_orthography> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:fr-alfabet-med-krog ) ]
+    [ f:figure "fr-abc-cedilla-z" ;
+      f:text "Hvor kommer krogen fra? Den var engang et helt {b:z}. I middelalderens Spanien skrev man et lille z sammen med c'et. Z'et blev mindre og mindre, til der kun var halen tilbage. Krogen hedder cedille. Det kommer af et spansk ord, der betyder lille z."@da ;
+      f:sources (
+        [ f:claim "Krogen er den nederste halvdel af et lille z og opstod i Spanien. Navnet betyder lille z."@da ; f:title "Cedilla, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Cedilla> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "fr-abc-acute-grave" ;
+      f:text "Se på stregen over e. {fr:É} peger {a:op mod højre} og siges som é i én: {fr:thé}, te. {fr:È} peger {b:den anden vej} og siges som æ: {fr:père}, far. Uden streg er e'et tit næsten ingenting. Vi bruger selv den første streg på dansk: én, idé og allé."@da ;
+      f:sources (
+        [ f:claim "É står for en lukket e-lyd, og è står for en åben e-lyd."@da ; f:title "French orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/French_orthography> ; f:read "2026-12-28"^^xsd:date ]
+        [ f:claim "Accent aigu er det eneste accenttegn i almindelige danske ord, fx én, gelé og idé."@da ; f:title "Det danske alfabet, Lex" ; f:url <https://lex.dk/det_danske_alfabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:fr-alfabet-e-med-streg ) ]
+    [ f:figure "fr-abc-ou" ;
+      f:text "Stregen kan også bare holde to ord fra hinanden. {fr:Ou} betyder eller, og {fr:où} betyder hvor. De lyder helt ens, og kun øjet kan se forskel. Vi gør noget lignende på dansk, når vi skriver én for at vise, at det ikke er en."@da ;
+      f:sources (
+        [ f:claim "Stregen over a og u bruges mest til at skille ord, der lyder ens, som ou og où."@da ; f:title "French orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/French_orthography> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "fr-abc-hat" ;
+      f:text "Taget, {fr:ê}, viser, hvor der engang lå et bogstav, og det var som regel et {b:s}. Man holdt op med at sige det, og så løftede man det ud af ordet. Læg s'et tilbage i {fr:forêt}, så står der forest. Det er det engelske ord for skov."@da ;
+      f:sources (
+        [ f:claim "Det franske tag viser som regel, at der har stået et s, som er forsvundet, fx i forêt og hôpital. Engelsk har tit beholdt det."@da ; f:title "Circumflex, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Circumflex> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:fr-alfabet-hvem-gemmer-et-s ) ]
+    [ f:figure "fr-abc-acute-s" ;
+      f:text "Også {fr:é} først i et ord gemmer tit på et s. {fr:Écouter} betyder at lytte, og det hed engang escouter. Man holdt op med at sige s'et, og stregen kom på e'et i stedet. {fr:École} hører til den samme slags. Sæt et s ind, og tag e'et væk, så ligner det skole."@da ;
+      f:sources (
+        [ f:claim "É står tit, hvor der før stod e og s, fx écouter, som før hed escouter."@da ; f:title "French orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/French_orthography> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "fr-abc-trema" ;
+      f:text "{fr:Noël} er jul, og de to prikker siger: {a:Hold os adskilt}. Man siger både o og e, og ikke én lyd for dem begge. Du kan se det bag på en bil, for {fr:Citroën} siges med o og e hver for sig."@da ;
+      f:sources (
+        [ f:claim "To prikker viser, at vokalen siges adskilt fra den foran, fx Noël og naïve."@da ; f:title "French orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/French_orthography> ; f:read "2026-12-28"^^xsd:date ]
+        [ f:claim "Tremaet findes i navne som Citroën."@da ; f:title "Det danske alfabet, Lex" ; f:url <https://lex.dk/det_danske_alfabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "fr-abc-oe" ;
+      f:text "Et sidste tegn er {fr:œ}, og det er {a:o} og {b:e}, der er skubbet helt sammen. {fr:Sœur} er søster, og {fr:œuf} er æg. Det siges næsten som ø. Og hvad er ø lavet af? O og e! To lande fik den samme idé, og resultatet kom til at se forskelligt ud."@da ;
+      f:sources (
+        [ f:claim "Œ er o og e skrevet sammen i ord som sœur og œuf."@da ; f:title "French orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/French_orthography> ; f:read "2026-12-28"^^xsd:date ]
+        [ f:claim "Ø er en sammenskrivning af o og e."@da ; f:title "Det danske alfabet, Lex" ; f:url <https://lex.dk/det_danske_alfabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "fr-abc-dictionary" ;
+      f:text "Hvor står é i en fransk ordbog? Samme sted som e, for mærkerne tæller ikke, når man leder efter et ord. Så {fr:été}, sommer, står midt mellem dem med e. Dansk gjorde det modsatte med æ, ø og å. De fik deres egne pladser og blev til rigtige bogstaver."@da ;
+      f:sources (
+        [ f:claim "Mærkerne har ingen betydning for den alfabetiske rækkefølge."@da ; f:title "French orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/French_orthography> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:fr-alfabet-ordbogen f:fr-alfabet-isterningen ) ]
+  ) ;
+  f:tasks (
+    f:fr-alfabet-kat-staves
+    f:fr-alfabet-fire-navne
+    f:fr-alfabet-g-og-j
+    f:fr-alfabet-s-eller-k
+    f:fr-alfabet-e-med-streg
+    f:fr-alfabet-hvem-gemmer-et-s
+    f:fr-alfabet-ordbogen
+    f:fr-alfabet-med-krog
+    f:fr-alfabet-isterningen
+    f:fr-alfabet-lyser-om-natten
+  ) .
+
+f:fr-alfabet-kat-staves a f:BuildWordTask ; f:exercises f:fr-alfabet ;
+  f:prompt "En franskmand staver et dyr: sé, asj, a, té. Det siger miav. Byg ordet."@da ;
+  f:word "CHAT"@da ;
+  f:parts ( "C"@da "H"@da "A"@da "T"@da ) ;
+  f:distractors ( "S"@da "K"@da "J"@da ) ;
+  f:hint "Ét af navnene lyder slet ikke som på dansk. Hvilket bogstav var det?"@da ;
+  f:because "{fr:C, H, A, T} staver {fr:chat}, en kat. Engelsk har {en:cat} og mangler kun h'et."@da .
+
+f:fr-alfabet-fire-navne a f:MatchWordsTask ; f:exercises f:fr-alfabet ;
+  f:prompt "Læg det franske navn ved bogstavet. Navnene er skrevet, som et dansk øre hører dem. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "y"@da ; f:figure "fr-abc-c-u" ]
+    [ f:word "ø"@da ; f:figure "fr-abc-c-e" ]
+    [ f:word "asj"@da ; f:figure "fr-abc-c-h" ]
+    [ f:word "i græk"@da ; f:figure "fr-abc-c-y" ]
+  ) ;
+  f:distractors ( "u"@da ) ;
+  f:hint "Et af bogstaverne kommer fra Grækenland og er opkaldt efter det. Et andet siges helt oppe foran med runde læber."@da ;
+  f:because "{fr:U} hedder y, {fr:E} hedder næsten ø, {fr:H} hedder asj, og {fr:Y} hedder {fr:i grec}."@da ;
+  f:sources (
+    [ f:claim "U siges som y, h hedder ache, og y hedder i grec."@da ; f:title "French orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/French_orthography> ; f:read "2026-12-28"^^xsd:date ]
+  ) .
+
+f:fr-alfabet-g-og-j a f:SortTask ; f:exercises f:fr-alfabet ;
+  f:prompt "Hvad ender bogstavets navn på?"@da ;
+  f:groups (
+    [ f:label "Navnet ender på é"@da ; f:cards ( f:letter-fr-g f:letter-fr-b f:letter-fr-t ) ]
+    [ f:label "Navnet ender på i"@da ; f:cards ( f:letter-fr-j f:letter-fr-i f:letter-en-g2 ) ]
+  ) ;
+  f:hint "Et af kortene er engelsk. Tænk på bi-lyden i {en:bee}."@da ;
+  f:because "Fransk {fr:G} ender på é, og fransk {fr:J} ender på i. Engelsk {en:G} ender på i som {en:bee}."@da .
+
+f:fr-alfabet-s-eller-k a f:SortTask ; f:exercises f:fr-alfabet ;
+  f:prompt "Se på bogstavet efter c. Hvordan siges c i det franske ord?"@da ;
+  f:groups (
+    [ f:label "Som s"@da ; f:cards ( f:fransk-cerise f:fransk-cinq f:fransk-cygne ) ]
+    [ f:label "Som k"@da ; f:cards ( f:fransk-cafe f:fransk-corde f:fransk-cube ) ]
+  ) ;
+  f:hint "Kommer der e, i eller y lige efter c'et? Eller kommer der a, o eller u?"@da ;
+  f:because "Foran e, i og y er c et s. Foran a, o og u er det et k."@da ;
+  f:sources (
+    [ f:claim "C siges som s foran e, i og y og ellers som k."@da ; f:title "French orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/French_orthography> ; f:read "2026-12-28"^^xsd:date ]
+  ) .
+
+f:fr-alfabet-e-med-streg a f:SortTask ; f:exercises f:fr-alfabet ;
+  f:prompt "Hvordan siges det e, der har en streg?"@da ;
+  f:groups (
+    [ f:label "Som é"@da ; f:cards ( f:fransk-cafe f:fransk-ete f:fransk-ecole ) ]
+    [ f:label "Som æ"@da ; f:cards ( f:fransk-mere f:fransk-chevre f:fransk-fleche ) ]
+  ) ;
+  f:hint "Hvilken vej peger stregen?"@da ;
+  f:because "{fr:Café, été, école} har stregen op mod højre. {fr:Mère, chèvre, flèche} har den den anden vej. Sommer, skole, mor, ged og pil."@da ;
+  f:sources (
+    [ f:claim "É står for en lukket e-lyd, og è står for en åben e-lyd."@da ; f:title "French orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/French_orthography> ; f:read "2026-12-28"^^xsd:date ]
+  ) .
+
+f:fr-alfabet-hvem-gemmer-et-s a f:MatchWordsTask ; f:exercises f:fr-alfabet ;
+  f:prompt "Taget viser, hvor der er forsvundet et s. Læg det franske ord ved sin tegning. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "hôpital"@da ; f:figure "fr-abc-c-hospital" ]
+    [ f:word "forêt"@da ; f:figure "fr-abc-c-forest" ]
+    [ f:word "fête"@da ; f:figure "fr-abc-c-party" ]
+    [ f:word "côte"@da ; f:figure "fr-abc-c-coast" ]
+  ) ;
+  f:distractors ( "tête"@da ) ;
+  f:hint "Sæt et s ind lige efter vokalen med tag. Ligner det så et dansk eller et engelsk ord? {en:Coast} er engelsk og betyder kyst."@da ;
+  f:because "Hospital, {en:forest}, fest og kyst. S'et er væk på fransk, men de andre sprog har det endnu."@da ;
+  f:sources (
+    [ f:claim "Hôpital er hospital, forêt er skov, og côte er kyst."@da ; f:title "Circumflex, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Circumflex> ; f:read "2026-12-28"^^xsd:date ]
+    [ f:claim "Fête kommer af feste."@da ; f:title "French orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/French_orthography> ; f:read "2026-12-28"^^xsd:date ]
+  ) .
+
+f:fr-alfabet-ordbogen a f:OrderTask ; f:exercises f:fr-alfabet ;
+  f:prompt "Læg ordene, som de står i en fransk ordbog."@da ;
+  f:order (
+    "arbre"@da
+    "balle"@da
+    "école"@da
+    "forêt"@da
+    "île"@da
+    "lune"@da
+  ) ;
+  f:hint "Mærkerne tæller ikke. Hvor ville école stå, hvis der ikke var nogen streg?"@da ;
+  f:because "É står som e, og î står som i. Altså a, b, e, f, i, l."@da ;
+  f:sources (
+    [ f:claim "Mærkerne har ingen betydning for den alfabetiske rækkefølge."@da ; f:title "French orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/French_orthography> ; f:read "2026-12-28"^^xsd:date ]
+  ) .
+
+f:fr-alfabet-med-krog a f:BuildWordTask ; f:exercises f:fr-alfabet ;
+  f:prompt "På dansk skriver vi facade. Franskmændene siger også s i midten, men de viser det. Byg det franske ord."@da ;
+  f:word "façade"@da ;
+  f:parts ( "fa"@da "ç"@da "ade"@da ) ;
+  f:distractors ( "c"@da "s"@da "k"@da ) ;
+  f:hint "Hvilken lyd ville et almindeligt c have foran a? Hvad skal der til, for at det bliver et s?"@da ;
+  f:because "Foran a siges c som k. Krogen gør det til s. På dansk har vi ingen krog i ordet og må bare vide det."@da .
+
+f:fr-alfabet-isterningen a f:MarkWordsTask ; f:exercises f:fr-alfabet ;
+  f:prompt "Mærk de tre ord, hvor c siges som s."@da ;
+  f:text "{fr:La [princesse] a [cent] canards et un [glaçon].}"@da ;
+  f:hint "Se på bogstavet lige efter c. Ét af ordene har fået hjælp af en krog."@da ;
+  f:because "Prinsessen har hundrede ænder og en isterning. {fr:Canards} har a efter c, så dér er det et k."@da ;
+  f:sources (
+    [ f:claim "C siges som s foran e, i og y og med krog."@da ; f:title "French orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/French_orthography> ; f:read "2026-12-28"^^xsd:date ]
+  ) .
+
+f:fr-alfabet-lyser-om-natten a f:BuildWordTask ; f:exercises f:fr-alfabet ;
+  f:prompt "En franskmand staver et ord. Du hører æl, y, æn, ø. Det lyser om natten. Byg ordet."@da ;
+  f:word "LUNE"@da ;
+  f:parts ( "L"@da "U"@da "N"@da "E"@da ) ;
+  f:distractors ( "Y"@da "Ø"@da "A"@da ) ;
+  f:hint "To af navnene lyder som danske bogstaver, men de hører til nogle andre."@da ;
+  f:because "{fr:L, U, N, E} staver {fr:lune}, månen. Y er navnet på U, og ø er navnet på E."@da .
+
+f:letter-fr-g a f:Card ; f:label "G på fransk"@da ; f:figure "fr-abc-c-g" ; f:source <https://en.wikipedia.org/wiki/French_orthography> .
+f:letter-fr-b a f:Card ; f:label "B på fransk"@da ; f:figure "fr-abc-c-b" ; f:source <https://en.wikipedia.org/wiki/French_orthography> .
+f:letter-fr-t a f:Card ; f:label "T på fransk"@da ; f:figure "fr-abc-c-t" ; f:source <https://en.wikipedia.org/wiki/French_orthography> .
+f:letter-fr-j a f:Card ; f:label "J på fransk"@da ; f:figure "fr-abc-c-j" ; f:source <https://en.wikipedia.org/wiki/French_orthography> .
+f:letter-fr-i a f:Card ; f:label "I på fransk"@da ; f:figure "fr-abc-c-i" ; f:source <https://en.wikipedia.org/wiki/French_orthography> .
+f:letter-en-g2 a f:Card ; f:label "G på engelsk"@da ; f:figure "en-abc-c-g" ; f:source <https://en.wikipedia.org/wiki/English_alphabet> .
+f:fransk-cerise a f:Card ; f:label "cerise"@da ; f:figure "fr-abc-c-cherry" ; f:source <https://en.wikipedia.org/wiki/French_orthography> .
+f:fransk-cinq a f:Card ; f:label "cinq"@da ; f:figure "fr-abc-c-five" ; f:source <https://en.wikipedia.org/wiki/French_orthography> .
+f:fransk-cygne a f:Card ; f:label "cygne"@da ; f:figure "fr-abc-c-swan" ; f:source <https://en.wikipedia.org/wiki/French_orthography> .
+f:fransk-cafe a f:Card ; f:label "café"@da ; f:figure "fr-abc-c-cafe" ; f:source <https://en.wikipedia.org/wiki/French_orthography> .
+f:fransk-corde a f:Card ; f:label "corde"@da ; f:figure "fr-abc-c-rope" ; f:source <https://en.wikipedia.org/wiki/French_orthography> .
+f:fransk-cube a f:Card ; f:label "cube"@da ; f:figure "fr-abc-c-cube" ; f:source <https://en.wikipedia.org/wiki/French_orthography> .
+f:fransk-ete a f:Card ; f:label "été"@da ; f:figure "fr-abc-c-summer" ; f:source <https://en.wikipedia.org/wiki/French_orthography> .
+f:fransk-ecole a f:Card ; f:label "école"@da ; f:figure "fr-abc-c-school" ; f:source <https://en.wikipedia.org/wiki/French_orthography> .
+f:fransk-mere a f:Card ; f:label "mère"@da ; f:figure "fr-abc-c-mother" ; f:source <https://en.wikipedia.org/wiki/French_orthography> .
+f:fransk-chevre a f:Card ; f:label "chèvre"@da ; f:figure "en-sound-c-goat" ; f:source <https://en.wikipedia.org/wiki/French_orthography> .
+f:fransk-fleche a f:Card ; f:label "flèche"@da ; f:figure "fr-abc-c-arrow" ; f:source <https://en.wikipedia.org/wiki/French_orthography> .

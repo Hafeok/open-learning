@@ -8,10 +8,10 @@
 
 | Familie | Fag | Koncepter | Uden for skolens mål | Låner mest fra |
 |---|---|---|---|---|
-| Sprog | Dansk | 120 | 0 | – |
-| Sprog | Engelsk | 47 | 2 | Dansk, Matematik, Geografi |
-| Sprog | Tysk | 33 | 3 | Dansk, Matematik, Geografi |
-| Sprog | Fransk | 30 | 2 | Dansk, Matematik, Geografi |
+| Sprog | Dansk | 121 | 0 | – |
+| Sprog | Engelsk | 48 | 2 | Dansk, Matematik, Geografi |
+| Sprog | Tysk | 34 | 3 | Dansk, Matematik, Geografi |
+| Sprog | Fransk | 31 | 2 | Dansk, Matematik, Geografi |
 | Matematik | Matematik | 185 | 63 | Fysik |
 | Naturen | Fysik | 130 | 22 | Matematik, Kemi, Dansk |
 | Naturen | Kemi | 58 | 8 | Fysik, Matematik, Biologi |
@@ -57,7 +57,7 @@ flowchart BT
   Matematik -->|14| Geografi
   Sprog -->|12| Tysk
   Matematik -->|10| Kemi
-  Sprog -->|10| Fransk
+  Sprog -->|11| Fransk
   Matematik -->|9| Biologi
   Fysik -->|8| Biologi
   Fysik -->|8| Teknologi
@@ -123,9 +123,9 @@ Et koncept kræver aldrig noget fra et højere trin i samme fag.
 
 | Fag | Trin, nedefra | Spor |
 |---|---|---|
-| Engelsk | Lytte og lege → Faste sætninger → Bygge sætninger → Fortælle → Nuancer → Sprog i brug | Ord og lyde, Sådan er sproget bygget, Tale og lytte, Læse og skrive, Engelsk i verden |
-| Tysk | Lytte og lege → Faste sætninger → Bygge sætninger → Fortælle → Nuancer → Sprog i brug | Ord og lyde, Sådan er sproget bygget, Tale og lytte, Læse og skrive, Lande, der taler tysk |
-| Fransk | Lytte og lege → Faste sætninger → Bygge sætninger → Fortælle → Nuancer → Sprog i brug | Ord og lyde, Sådan er sproget bygget, Tale og lytte, Læse og skrive, Lande, der taler fransk |
+| Engelsk | Alfabet → Lyde → Ord → Faste sætninger → Bygge sætninger → Fortælle → Nuancer → Sprog i brug | Ord og lyde, Sådan er sproget bygget, Tale og lytte, Læse og skrive, Engelsk i verden |
+| Tysk | Alfabet → Lyde → Ord → Faste sætninger → Bygge sætninger → Fortælle → Nuancer → Sprog i brug | Ord og lyde, Sådan er sproget bygget, Tale og lytte, Læse og skrive, Lande, der taler tysk |
+| Fransk | Alfabet → Lyde → Ord → Faste sætninger → Bygge sætninger → Fortælle → Nuancer → Sprog i brug | Ord og lyde, Sådan er sproget bygget, Tale og lytte, Læse og skrive, Lande, der taler fransk |
 | Fysik | Opdage → Måle og forudsige → Sammenhænge → Love → Det usynlige → Store systemer | Kræfter og maskiner, Stof og varme, Energi og elektricitet, Lyd, lys og stråling, Rummet, Undersøge |
 | Kemi | Materialer → Blande og skille → Partikler → Atomer og grundstoffer → Reaktioner → Kemi i verden | Stoffer og materialer, Atomer og bindinger, Reaktioner, Kemi i verden |
 | Biologi | Se og sortere → Organismer → Samspil → Celler og stofskifte → Arv og udvikling → Liv i forandring | Natur og økosystemer, Kroppen, Celler og små organismer, Arv og evolution, Sundhed |

@@ -112,10 +112,10 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 |---|---|---|---|---|
 | Billedkunst | 32 | 6 | 0 | 26 |
 | Biologi | 92 | 34 | 0 | 58 |
-| Dansk | 120 | 56 | 0 | 64 |
-| Engelsk | 47 | 11 | 0 | 36 |
+| Dansk | 121 | 57 | 0 | 64 |
+| Engelsk | 48 | 13 | 0 | 35 |
 | Filosofi | 36 | 5 | 0 | 31 |
-| Fransk | 30 | 3 | 0 | 27 |
+| Fransk | 31 | 4 | 0 | 27 |
 | Fysik | 130 | 49 | 0 | 81 |
 | Geografi | 74 | 12 | 0 | 62 |
 | Historie | 74 | 4 | 0 | 70 |
@@ -129,7 +129,7 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 | Religion | 33 | 5 | 0 | 28 |
 | Samfund | 52 | 6 | 0 | 46 |
 | Teknologi | 61 | 13 | 0 | 48 |
-| Tysk | 33 | 3 | 0 | 30 |
+| Tysk | 34 | 4 | 0 | 30 |
 
 ### Billedkunst
 
@@ -156,7 +156,8 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Engelsk
 
-- *Faste sætninger:* Ord, der ligner, Simon says, Lyde, vi ikke har, Læse engelske ord
+- *Ord:* Ord, der ligner, Læse engelske ord
+- *Faste sætninger:* Simon says
 - *Bygge sætninger:* Hvorfor staves det sådan?, Læse en lille bog, One cat, two cats, Big, bigger, biggest, I, you, he, she, She is running, Slå op og gætte
 - *Fortælle:* Fange det vigtigste, Film uden danske tekster, Hvor taler man engelsk?, Yesterday I went, Børn i andre lande, Læse om det, jeg elsker, Skrive en historie, Will og going to
 - *Nuancer:* Can, must, should, Have you ever?, Mange slags engelsk, Because, although, if, I disagree, It was made, Læse en hel roman, Præsentere på engelsk, Raining cats and dogs, USA og Storbritannien
@@ -171,7 +172,9 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Fransk
 
-- *Faste sætninger:* Je m'appelle, Un, deux, trois, Bogstaver, man ikke siger, Fransk melodi, Qui, où, quand
+- *Lyde:* Bogstaver, man ikke siger, Fransk melodi
+- *Ord:* Un, deux, trois
+- *Faste sætninger:* Je m'appelle, Qui, où, quand
 - *Bygge sætninger:* Je parle, tu parles, Le og la, Fange det vigtigste, Ne og pas, Tu og vous, Un chat noir, Être og avoir, Fransk på fem kontinenter
 - *Fortælle:* Læse en kort tekst, Aller, faire, vouloir, Hos bageren, J'ai mangé, Je vais, Skrive en besked, Ung i Frankrig og Senegal
 - *Nuancer:* Den lille prins, Digt og sang, Je le vois, Je pense que
@@ -277,7 +280,8 @@ Pakker i samme bølge kan bygges samtidig. Emnerne i en pakke står i den række
 
 ### Tysk
 
-- *Faste sætninger:* Eins, zwei, drei, Ich heiße, Verdens længste ord, Fra lyd til skrift, Wer, wie, was
+- *Ord:* Fra lyd til skrift, Eins, zwei, drei, Verdens længste ord
+- *Faste sætninger:* Ich heiße, Wer, wie, was
 - *Bygge sætninger:* Der, die, das, Ich spiele, du spielst, Alle navneord er store, Du og Sie, Fange det vigtigste, Sein og haben, Udsagnsordet på plads to, Tyskland, Østrig og Schweiz
 - *Fortælle:* Den og ham, Können og müssen, Købe ind og spise ude, Læse en kort tekst, Ich habe gespielt, Ung i Tyskland, Skrive en besked
 - *Nuancer:* Dativ, Weil og dass, Es war einmal, Ich finde, dass, Ind i eller inde i?, Brødrene Grimm

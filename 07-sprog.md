@@ -1,6 +1,6 @@
 # Dansk: hvad det består af, og hvordan det hænger sammen
 
-120 koncepter og 190 afhængigheder i dansk. Faget hedder *Dansk* på kortet og ligger i familien *Sprog*. Dets id er stadig `f:Sprog`. Kilden er `curriculum/sprog.ttl`. Denne fil forklarer den. Engelsk, tysk og fransk har egne filer.
+121 koncepter og 190 afhængigheder i dansk. Faget hedder *Dansk* på kortet og ligger i familien *Sprog*. Dets id er stadig `f:Sprog`. Kilden er `curriculum/sprog.ttl`. Denne fil forklarer den. Engelsk, tysk og fransk har egne filer.
 
 **Kort svar:** Sprog er ikke ét ubestemt fag. Omkring halvdelen har et facit ligesom matematik, og en regel giver det meste af det. Resten har ikke ét facit, men heller ikke frit slag: et svar skal kunne vises i teksten eller virke på en læser.
 
@@ -11,7 +11,9 @@ Matematik er tæt på ét tårn med *Tælle* i bunden. Sprog har to. Det ene han
 ```mermaid
 flowchart BT
   subgraph Tegn["Tårn 1: tegn, mest regler"]
-    A[Lyd og bogstav] --> B[Læse ord]
+    AL[Alfabetet] --> A[Lyd og bogstav]
+    A --> L[Lydene i et ord]
+    L --> B[Læse ord]
     B --> C[Ordets og sætningens dele]
   end
   subgraph Mening["Tårn 2: mening, mest belæg"]
@@ -27,18 +29,18 @@ flowchart BT
   H --> I[Tolkning med belæg]
 ```
 
-**Hvad det betyder for børnene:** Man kan gå højt op i tårn 2 uden at kunne læse, hvis teksten bliver læst højt. 28 af de 120 koncepter kræver ikke bogstaver, heriblandt *Argumentets dele* og *Modargument*. Et barn på 6 år kan altså tænke svære tanker om en historie, mens det lærer at læse.
+**Hvad det betyder for børnene:** Man kan gå højt op i tårn 2 uden at kunne læse, hvis teksten bliver læst højt. 28 af de 121 koncepter kræver ikke bogstaver, heriblandt *Argumentets dele* og *Modargument*. Et barn på 6 år kan altså tænke svære tanker om en historie, mens det lærer at læse.
 
 ## Vejen til at læse og skrive
 
-Sporet *Læse og skrive* går fra den enkelte lyd til en tekst, man læser selv, og en sætning, man skriver selv.
+Sporet *Læse og skrive* er én lige vej: **alfabet → lyde → ord → sætninger**. Engelsk, tysk og fransk følger den samme vej, og de fire skridt er de første trin i hvert fag. I dansk gælder den kun dette spor. Historier, rim og samtale kan man begynde på uden bogstaver.
 
 ```mermaid
 flowchart BT
-  LI[Lydene i et ord] --> LO[Læse ord]
-  LB[Lyd og bogstav] --> LO
+  AL[Alfabetet] --> LB[Lyd og bogstav]
+  LB --> LI[Lydene i et ord]
+  LI --> LO[Læse ord]
   LI --> SL[Stave efter lyden]
-  LB --> SL
   LO --> SO[Små ord, du møder hele tiden]
   SO --> LS[Læse en sætning]
   LS --> LF((Læse med forståelse))
@@ -54,6 +56,8 @@ flowchart BT
 
 | Ændring i grafen | Hvorfor |
 |---|---|
+| Nyt: *Alfabetet*, og *Lyd og bogstav* bygger på det | Bogstavernes navne og rækkefølge kommer først, så resten har noget at stå på. Se beslutning 84 |
+| *Lydene i et ord* bygger på *Lyd og bogstav* | Lydøvelser virker bedst sammen med bogstaver. Så er vejen også én linje og ikke to |
 | *Lydene i et ord* er et krav for *Læse ord* | Man kan ikke trække lydene sammen til et ord uden at vide, at ordet består af lyde. Danske børn, der øvede det før skolen, læste og stavede bedre til og med 2. klasse |
 | *Rim* er ikke længere et krav for *Lydene i et ord* | De hænger sammen, men man kan høre lydene uden at kunne rime. Det er min faglige vurdering |
 | Nyt: *Små ord, du møder hele tiden* | *Jeg*, *det* og *er* står næsten overalt og lyder ikke, som de skrives |
@@ -207,8 +211,9 @@ Tallet er antal koncepter. Trin er rygraden, spor er emnet.
 ```mermaid
 flowchart BT
   subgraph s0["0 · Lyd, ord og fortælling"]
-    n_lyde_i_ord["Lydene i et ord"]:::rule
+    n_alfabet["Alfabetet"]:::convention
     n_lyd_og_bogstav["Lyd og bogstav"]:::convention
+    n_lyde_i_ord["Lydene i et ord"]:::rule
   end
   subgraph s1["1 · Læse og stave"]
     n_laese_ord["Læse ord"]:::rule
@@ -222,10 +227,10 @@ flowchart BT
   n_ordbetydning["Hvad ord betyder"]:::ext
   n_punktum["Punktum og stort bogstav"]:::ext
   n_saetning["Hvad er en sætning?"]:::ext
+  n_alfabet --> n_lyd_og_bogstav
+  n_lyd_og_bogstav --> n_lyde_i_ord
   n_lyde_i_ord --> n_laese_ord
-  n_lyd_og_bogstav --> n_laese_ord
   n_lyde_i_ord --> n_stave_lydret
-  n_lyd_og_bogstav --> n_stave_lydret
   n_laese_ord --> n_smaa_ord
   n_smaa_ord --> n_laese_en_saetning
   n_laese_en_saetning --> n_laese_med_forstaaelse
@@ -711,7 +716,7 @@ flowchart BT
 |---|---|---|
 | 235 danske børn legede med sprogets lyde i 8 måneder før skolen. Det hjalp deres læsning og stavning til og med 2. klasse. Mest flyttede det at kunne dele ord i lyde, og kun lidt at kunne rime | [Lundberg m.fl. 1988, resumé](https://www.readingrockets.org/resources/resource-library/effects-extensive-program-stimulating-phonological-awareness-preschool) | *Lydene i et ord* er et krav for *Læse ord*, og *Rim* er det ikke |
 | Lydøvelser virker bedst sammen med bogstaver og med få slags øvelser ad gangen | [Reading Rockets om National Reading Panel](https://www.readingrockets.org/topics/phonological-and-phonemic-awareness/articles/phonemic-awareness-instruction) | Modulerne viser bogstaver fra starten |
-| Bogstavkendskab og bevidsthed om lyde betyder mest sammen. Bogstaver øvet alene hjælper ikke meget | [Elbro i Lex](https://lex.dk/l%C3%A6seudvikling) | *Læse ord* er første modul, ikke alfabetet |
+| Bogstavkendskab og bevidsthed om lyde betyder mest sammen. Bogstaver øvet alene hjælper ikke meget | [Elbro i Lex](https://lex.dk/l%C3%A6seudvikling) | *Alfabetet* er kun det første skridt og ét modul. *Lyd og bogstav* og *Lydene i et ord* kommer lige efter, så bogstaverne ikke øves alene |
 | Undervisning i stavning løfter også læsning (0,44). 53 studier i alt | [Graham og Santangelo 2014](https://acuresearchbank.acu.edu.au/item/8v7y9/does-spelling-instruction-make-students-better-spellers-readers-and-writers-a-meta-analytic-review) | Læse og skrive er ét spor |
 | Danske børn læste ca. 75 % af kendte ord rigtigt i slutningen af 1. klasse. De fleste andre sprog lå over 95 %, engelsk på 34 % | [Seymour m.fl. 2003](https://sites.pitt.edu/~perfetti/PDF/Seymour.pdf) | Dansk skrift er svær at udlede af lyden. Derfor er der egne koncepter om bogstaver, der skifter lyd |
 | Dansk stavning følger fire principper: lyd, slægtskab, tradition og oprindelse. Ingen af dem gælder altid | [Lex, retskrivning](https://lex.dk/retskrivning) | *Stave efter lyden*, *Ordfamilier*, *Stumme bogstaver*, *Låneord* |
