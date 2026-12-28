@@ -6,7 +6,7 @@
 # Emnet står ikke på regning. Derfor er der ingen regnestykker. Tallene i trinnet om joule bliver kun fortalt.
 # Regnet: 0,1 kg gange 9,82 gange 1 meter er 0,98 joule. En banan på cirka 100 gram har cirka 370 kilojoule, altså cirka 400.000 joule.
 # Kilderne til engelsk Wikipedia er læst i Wikimedias egen udgave af artiklerne fra 1. november 2023.
-# Æbler: 3 æbler gange 2 meter gange 1 joule er 6.
+# Løft: energien er tyngden gange højden. Begge dele vokser eller er ens for hvert løft.
 # Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 
 f:modul-energi a f:Module ;
@@ -18,8 +18,8 @@ f:modul-energi a f:Module ;
     [ f:figure "energy-band" ;
       f:text "Træk {b:en elastik} ud. Nu gemmer den energi. Slip den, og {a:energien} kommer ud som fart. Du puttede den selv ind, da du trak."@da ]
     [ f:figure "energy-raised" ; f:then ( f:energi-hoejde f:energi-hvor-langt-ned f:energi-tungest ) ;
-      f:text "En sten oppe på en hylde har også energi. Nogen har løftet den derop. Falder den, trækker Jorden i den hele vejen, så {a:den} kan slå et søm i. Jo længere den kan falde, jo mere kan den. Selv en sten på gulvet har energi, hvis der er et hul ved siden af."@da ]
-    [ f:figure "energy-sun-food" ; f:then ( f:energi-fra-solen ) ;
+      f:text "En sten oppe på en hylde har også energi. Nogen har løftet den derop. Falder den, trækker Jorden i den hele vejen, så {a:den} kan slå et søm i. Jo længere den kan falde, og jo tungere den er, jo mere kan den. Selv en sten på gulvet har energi, hvis der er et hul ved siden af."@da ]
+    [ f:figure "energy-sun-food" ;
       f:text "Hvor fik du energien fra til at løfte stenen? Fra mad. {b:Bananplanten} gemte noget af {a:Solens} energi i bananen. Du spiste den, og dine muskler brugte den. Hvordan planten gør, kommer i emnet Fotosyntese."@da ;
       f:sources (
         [ f:claim "Planter fanger energien i lys og gemmer den."@da ; f:title "Fotosyntese, Lex" ; f:url <https://lex.dk/fotosyntese> ; f:read "2026-12-25"^^xsd:date ] ) ]
@@ -72,7 +72,7 @@ f:modul-energi a f:Module ;
       f:text "Energi er ikke det samme som et skub. {b:En stol} skubber op på katten hele dagen, men den bliver aldrig tom. Den flytter ingenting. Din arm bliver træt af at holde en taske, fordi musklerne strammer og slipper hele tiden."@da ;
       f:sources (
         [ f:claim "Når en muskel trækker sig sammen, bruger den energi hele tiden, og en stor del bliver til varme."@da ; f:title "Muskel, Lex" ; f:url <https://lex.dk/muskel> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "energy-joule" ; f:then ( f:energi-aebler ) ;
+    [ f:figure "energy-joule" ; f:then ( f:energi-loeft ) ;
       f:text "Man måler energi i joule. At løfte {a:et lille æble} 1 meter koster cirka 1 joule. En banan giver cirka 400.000. Kroppen bruger det meste på at holde dig varm og i gang."@da ;
       f:sources (
         [ f:claim "1 joule er 1 newton gange 1 meter."@da ; f:title "Joule, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Joule> ; f:read "2026-12-25"^^xsd:date ]
@@ -94,7 +94,6 @@ f:modul-energi a f:Module ;
     f:energi-hoejde
     f:energi-hvor-langt-ned
     f:energi-tungest
-    f:energi-fra-solen
     f:energi-klar
     f:energi-baglaens
     f:energi-giver-eller-faar
@@ -103,7 +102,8 @@ f:modul-energi a f:Module ;
     f:energi-hop
     f:energi-evighed
     f:energi-giver-eller-holder
-    f:energi-aebler
+    f:energi-loeft
+    f:energi-fra-solen
   ) .
 
 f:energi-klar a f:SortTask ; f:exercises f:energi ;
@@ -221,8 +221,8 @@ f:energi-evighed-sol a f:Card ; f:label "solcelle i solen"@da ; f:figure "energy
 f:energi-evighed-blaeser a f:Card ; f:label "blæser og egen mølle"@da ; f:figure "energy-c-self-fan" ; f:source <https://da.wikipedia.org/wiki/Perpetuum_mobile> .
 f:energi-evighed-lampe a f:Card ; f:label "lampe og egen solcelle"@da ; f:figure "energy-c-self-lamp" ; f:source <https://da.wikipedia.org/wiki/Perpetuum_mobile> .
 
-f:energi-aebler a f:NumberTask ; f:exercises f:energi ;
-  f:prompt "At løfte et lille æble 1 meter koster cirka 1 joule. Du løfter 3 af de æbler op på en hylde, der er 2 meter oppe. Hvor mange joule koster det i alt?"@da ;
-  f:answer 6 ;
-  f:hint "Hvad koster det ene æble hele vejen op? Tæl så alle tre."@da ;
-  f:because "Hvert æble skal 2 meter op, så det koster 2 joule. Tre æbler er 2, 4, 6. Hylden gemmer dem nu, til æblerne falder."@da .
+f:energi-loeft a f:OrderTask ; f:exercises f:energi ;
+  f:prompt "Du løfter æbler op fra gulvet. Hvilket løft koster mindst energi? Læg det først."@da ;
+  f:order ( "ét æble op på en skammel"@da "ét æble op på et skab"@da "en hel pose æbler op på skabet"@da "en kasse med hundrede æbler op på skabet"@da ) ;
+  f:hint "Hvor langt skal det op, og hvor tungt er det?"@da ;
+  f:because "At løfte ét æble 1 meter koster cirka 1 joule. Længere op koster mere, og flere æbler koster mere. Det hele kan komme ud igen, når æblerne falder."@da .

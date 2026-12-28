@@ -6,7 +6,7 @@
 # - Isbjerget er lige bredt overalt, og 9 af 10 dele er under vandet, som i trinnet om isbjerget.
 # - Is på 80 gram skubber 80 gram vand væk og bliver til 80 gram vand. Derfor løber intet over.
 # - Et trin uden kilde siger noget, man selv kan se, prøve eller tænke sig til.
-# Hvor trykker: trykket vokser med dybden.
+# Hvor trykker: trykket følger dybden. Havvand er kun cirka 3 procent tungere end ferskvand, så rækkefølgen er den samme.
 # Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 # Vandets skub i float-ball-under følger den del af kuglen, der er under vandet. I float-salt er klodsens dybde 900 delt med vandets vægt.
 
@@ -22,7 +22,7 @@ f:modul-flyde-synke a f:Module ;
         [ f:claim "En ting i vand bliver skubbet op med en kraft, der kaldes opdrift."@da ; f:title "Opdrift, Lex" ; f:url <https://lex.dk/opdrift> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "float-pressure-sides" ; f:then ( f:flyde-synke-hvor-trykker ) ;
-      f:text "Hvorfor skubber vandet op og ikke ned? Vand trykker fra alle sider. Men det trykker hårdest dybt nede, for der er mere vand ovenover. Undersiden af kassen er dybest, så dér er {b:et stort skub}. Skubbene fra siderne går lige op."@da ;
+      f:text "Hvorfor skubber vandet op og ikke ned? Vand trykker fra alle sider. Men det trykker hårdest dybt nede, for der er mere vand ovenover. Undersiden af kassen er dybest, så dér er {b:et stort skub}. Skubbene fra siderne går lige op. Kommer kassen dybere, vokser skubbet ovenfra lige så meget som skubbet nedefra, så forskellen er den samme."@da ;
       f:sources (
         [ f:claim "Trykket i en væske vokser med dybden, og derfor er skubbet på undersiden størst."@da ; f:title "Archimedes’ Principle, College Physics, OpenStax" ; f:url <https://openstax.org/books/college-physics/pages/11-7-archimedes-principle> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
@@ -48,7 +48,7 @@ f:modul-flyde-synke a f:Module ;
         [ f:claim "Archimedes levede cirka 285 til 212 før vor tidsregning, og loven om opdrift er opkaldt efter ham."@da ; f:title "Arkimedisk, Lex" ; f:url <https://lex.dk/arkimedisk> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Vitruvius fortæller, at Archimedes så vandet stige, da han steg ned i et bad."@da ; f:title "Archimedes, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Archimedes> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "float-how-deep" ; f:then ( f:flyde-synke-hoejest-klods ) ;
+    [ f:figure "float-how-deep" ;
       f:text "Klodsen fylder det samme som 1000 gram vand. Vejer den 500 gram, stikker den halvt ned. Vejer den 900 gram, er den næsten helt under. Hvad tror du, der sker ved 1100 gram? Prøv."@da ]
     [ f:figure "float-iceberg" ; f:then ( f:flyde-synke-isbjerget ) ;
       f:text "Ved 1100 gram synker klodsen. Is flyder, men kun lige. Is på størrelse med en mælkekarton vejer cirka 900 gram. Så {b:9 af 10 dele} må være under vandet, og {a:1 del} stikker op. Derfor er isbjerge farlige for skibe."@da ;
@@ -120,13 +120,13 @@ f:modul-flyde-synke a f:Module ;
     f:flyde-synke-hvor-trykker
     f:flyde-synke-kasser
     f:flyde-synke-overloeb
-    f:flyde-synke-hoejest-klods
     f:flyde-synke-isbjerget
     f:flyde-synke-isen
     f:flyde-synke-kuglen
     f:flyde-synke-last
     f:flyde-synke-hoejere-dybere
     f:flyde-synke-synker-flyder
+    f:flyde-synke-hoejest-klods
   ) .
 
 f:flyde-synke-kasser a f:NumberTask ; f:exercises f:flyde-synke ;
@@ -209,7 +209,8 @@ f:flyde-synke-pokkenholt a f:Card ; f:label "det tunge pokkenholt"@da ; f:figure
 f:flyde-synke-moent a f:Card ; f:label "mønt på højkant"@da ; f:figure "float-item-coin" ; f:source <https://lex.dk/opdrift> .
 
 f:flyde-synke-hvor-trykker a f:OrderTask ; f:exercises f:flyde-synke ;
-  f:prompt "En dykker lader sig synke ned gennem havet. Hvor trykker vandet mindst på dykkeren? Læg det sted først."@da ;
-  f:order ( "lige under overfladen"@da "3 meter nede"@da "10 meter nede"@da "helt nede på bunden"@da ) ;
-  f:hint "Hvor er der mindst vand ovenover?"@da ;
-  f:because "Jo dybere man er, jo mere vand ligger der ovenover. Derfor trykker vandet også hårdere på undersiden af en ting end på oversiden."@da .
+  f:prompt "Du dykker fire steder. Hvor trykker vandet mindst på dig? Læg det sted først."@da ;
+  f:order ( "1 meter nede i havet"@da "2 meter nede i en svømmehal"@da "3 meter nede i en smal brønd"@da "4 meter nede i en sø"@da ) ;
+  f:hint "Tænk kun på det vand, der ligger lige over dig."@da ;
+  f:because "Det er dybden, der tæller. Om vandet er bredt eller smalt, er lige meget."@da ;
+  f:sources ( [ f:claim "Trykket i en væske afhænger af dybden og ikke af beholderens form."@da ; f:title "Vertical pressure variation, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Vertical_pressure_variation> ; f:read "2026-12-25"^^xsd:date ] ) .

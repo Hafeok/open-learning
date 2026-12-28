@@ -2,7 +2,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # Kontrol af facit: hver opgave er løst efter trinnene, og hvert kort er prøvet i de andre grupper.
-# Emnet står ikke på regning. Tallene bliver kun fortalt.
+# Emnet står kun på plus. De fleste tal bliver kun fortalt.
 # energiformer-fart-eller-vaegt er regnet med en halv gange masse gange fart i anden: cirka 3,5 (7 kg, 1 m/s), 73 (58 g, 50 m/s), 2.560 (80 kg, 8 m/s), 145.000 (1.500 kg, 50 km/t) og 978.000 joule (130 km/t).
 # Navnene er en aftale. Lyd og varme kan også kaldes bevægelse, og det siger teksten.
 # Kilderne til engelsk Wikipedia er læst i Wikimedias egen udgave af artiklerne fra 1. november 2023.
@@ -21,7 +21,7 @@ f:modul-energiformer a f:Module ;
     [ f:figure "forms-stop-way" ;
       f:text "Hvorfor fire gange? Her bremser to ens biler lige hårdt. Den ene har dobbelt {a:fart}. Så tager det dobbelt så lang tid at stoppe. Og hele vejen ned i fart kører den dobbelt så hurtigt som den anden. Vejen bliver dobbelt så lang og så dobbelt igen. Det er fire gange så lang en vej."@da ]
     [ f:figure "forms-stop-way" ; f:then ( f:energiformer-fire-gange f:energiformer-fart-eller-vaegt ) ;
-      f:text "Bremsen trykker lige hårdt hele vejen. Derfor tager den lige meget {b:energi} for hver meter. Er vejen fire gange så lang, tager den fire gange så meget. Så var der altså fire gange så meget energi i {a:farten}."@da ]
+      f:text "Bremsen trykker lige hårdt hele vejen. Derfor tager den lige meget {b:energi} for hver meter, altså for hvert grønt stykke. Er vejen fire gange så lang, tager den fire gange så meget. Så var der altså fire gange så meget energi i {a:farten}."@da ]
     [ f:figure "forms-heat" ;
       f:text "Varme er energi, der gemmer sig. Alt er bygget af bittesmå partikler, og de ryster hele tiden. I noget {a:varmt} ryster de meget. I noget {b:koldt} ryster de mindre. Tingen kan ligge helt stille imens."@da ;
       f:sources (
@@ -76,7 +76,7 @@ f:modul-energiformer a f:Module ;
       f:text "Findes der undtagelser? Ja, få. Nogle stoffer mister al modstand, når de er {b:meget kolde}. Så løber {a:strømmen} uden at lave varme. De hedder superledere."@da ;
       f:sources (
         [ f:claim "Under en bestemt, lav temperatur mister nogle stoffer al elektrisk modstand."@da ; f:title "Superledning, Lex" ; f:url <https://lex.dk/superledning> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "forms-brake" ; f:then ( f:energiformer-hvad-blev-til-varme f:energiformer-bremse ) ;
+    [ f:figure "forms-brake" ; f:then ( f:energiformer-hvad-blev-til-varme ) ;
       f:text "Nu til cyklen. Bremsen gnider mod hjulet, og farten bliver til {a:varme}. Efter en lang bakke kan bremsen være så varm, at man brænder sig. Bagefter er varmen spredt i luften."@da ;
       f:sources (
         [ f:claim "En bremse, der gnider, laver mest bevægelse om til varme."@da ; f:title "Bremse (mekanik), Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Bremse_(mekanik)> ; f:read "2026-12-25"^^xsd:date ] ) ]
@@ -101,8 +101,8 @@ f:modul-energiformer a f:Module ;
     f:energiformer-ville-have
     f:energiformer-lommelygte
     f:energiformer-hvad-blev-til-varme
-    f:energiformer-bremse
     f:energiformer-vandkraft
+    f:energiformer-bremse
   ) .
 
 f:energiformer-gemt a f:SortTask ; f:exercises f:energiformer ;
@@ -218,7 +218,7 @@ f:energiformer-rampe-2 a f:Card ; f:label "2"@da ; f:figure "forms-c-ramp-2" ; f
 f:energiformer-rampe-4 a f:Card ; f:label "4"@da ; f:figure "forms-c-ramp-4" ; f:source <https://lex.dk/potentiel_energi> .
 
 f:energiformer-fire-gange a f:NumberTask ; f:exercises f:energiformer ;
-  f:prompt "En bold har 1 klods bevægelses-energi. Så får den dobbelt så meget fart, og bagefter dobbelt så meget igen. Hvor mange klodser har den nu?"@da ;
+  f:prompt "En bold har 1 klods bevægelses-energi. Så bliver farten dobbelt så stor. Bagefter bliver farten dobbelt så stor en gang til. Hvor mange klodser har den nu?"@da ;
   f:answer 16 ;
-  f:hint "Hvor mange klodser har den efter første gang? Hver af dem bliver til lige så mange igen."@da ;
+  f:hint "Hvor mange klodser har den efter første gang? Næste gang sker det samme med hver eneste af dem."@da ;
   f:because "Første gang bliver 1 klods til 4. Anden gang bliver hver af de 4 til 4 nye. Det er 16. Derfor er høj fart så farlig."@da .
