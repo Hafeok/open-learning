@@ -103,6 +103,9 @@ else if (HasProfile)
 
     [Parameter] public string Id { get; set; } = "";
 
+    /// <summary>The child has just read the question on the home screen.</summary>
+    [SupplyParameterFromQuery(Name = "begynd")] public bool HasReadQuestion { get; set; }
+
     protected override void OnParametersSet()
     {
         if (!HasProfile)
@@ -115,7 +118,9 @@ else if (HasProfile)
 
         // The explanation is for what is new. The child can always open it again.
         showTasks = State.Progress.Laid(Id) > 0 || State.CurrentTask(Id) is not null;
-        step = -1;
+
+        // The screen with the question is passed over, unless it also tells what the concept is for in the child's dream.
+        step = HasReadQuestion && module?.Steps.Count > 0 && State.Dream?.UseOf(Id, State.Graph) is null ? 0 : -1;
         size = State.SizeFor(Id);
         SetPractice();
         if (module is not null)

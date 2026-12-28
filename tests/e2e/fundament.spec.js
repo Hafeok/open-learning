@@ -50,11 +50,18 @@ test.beforeEach(async ({ page, context }) => {
 });
 
 const chooseProfile = async (page, name = 'Profil 1') => {
-    await page.getByRole('button', { name }).click();
+    // A child who is alone on the device and has begun is not asked.
+    const door = page.getByRole('button', { name });
+    await expect(door.or(page.locator('.app-home'))).toBeVisible();
+    if (await door.isVisible()) {
+        await door.click();
+    }
+
     await expect(page.getByRole('heading', { level: 1 })).not.toHaveText('Hvem er du?');
 };
 
 const openConcept = async (page, subject, concept) => {
+    await page.getByRole('link', { name: 'Alle fag' }).click();
     await page.locator(`a[href="fag/${subject}"]`).click(); // By id: a label can change, an id never does.
     await page.getByRole('link', { name: 'Hele kortet' }).click();
     await page.getByRole('link', { name: concept }).click();
@@ -319,8 +326,7 @@ test('a mirror follows what the child does, and the child makes the image alone 
     const figureCell = (row, column) => page.getByRole('button', { name: `Figur: række ${row}, felt ${column}` });
     const imageCell = (row, column) => page.getByRole('button', { name: `Spejlbillede: række ${row}, felt ${column}` });
 
-    // In the explanation both sides follow each other.
-    await page.getByRole('button', { name: 'Se hvordan' }).click();
+    // In the explanation both sides follow each other. The home screen leads straight into it.
     await expect(imageCell(1, 3)).toHaveAttribute('aria-pressed', 'true');
     await figureCell(1, 2).click();
     await expect(imageCell(1, 2)).toHaveAttribute('aria-pressed', 'true');
@@ -377,10 +383,11 @@ test('a mirror follows what the child does, and the child makes the image alone 
     await expect(page.getByRole('img', { name: '2 af 5 rigtige' })).toBeVisible();
 });
 
-test('the kaleidoscope opens from the front page and stops when the child leaves it @touch', async ({ page }) => {
+test('the kaleidoscope opens from the page with all subjects and stops when the child leaves it @touch', async ({ page }) => {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await chooseProfile(page);
+    await page.getByRole('link', { name: 'Alle fag' }).click();
     await page.getByRole('link', { name: 'Kalejdoskop' }).click();
     await expect(page.getByRole('heading', { name: 'Kalejdoskop' })).toBeVisible();
     await page.getByRole('button', { name: 'Stop' }).click();
@@ -389,7 +396,7 @@ test('the kaleidoscope opens from the front page and stops when the child leaves
     await hidden.click();
     await expect(hidden).toHaveAttribute('aria-pressed', 'true');
     await page.getByRole('link', { name: 'Hjem' }).click();
-    await expect(page.getByRole('link', { name: 'Kalejdoskop' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Alle fag' })).toBeVisible();
     expect(errors).toEqual([]);
 });
 
@@ -447,6 +454,7 @@ test('the child turns up the size of the numbers, and it is remembered @touch', 
     await expect(page.getByLabel('Dit svar')).toBeVisible();
     await page.goto('/');
     await chooseProfile(page);
+    await page.getByRole('link', { name: 'Alle fag' }).click();
     await page.getByRole('link', { name: 'Matematik', exact: true }).click();
     await page.getByRole('link', { name: 'Hvor mange i alt? Plus' }).click();
     await expect(size).toContainText('Tal op til 2000');
@@ -487,7 +495,7 @@ f:m1 a f:CalculationTemplate ; f:exercises f:minus ; f:calculation "{a} + {b}" ;
     const onward = page.getByRole('link', { name: 'Videre til Minus' });
     await expect(onward).toBeFocused();
     await page.getByRole('link', { name: 'Hjem', exact: true }).click();
-    await expect(page.locator('.app-onward .app-module a')).toHaveAttribute('href', 'modul/minus');
+    await expect(page.locator('.app-home .app-module a')).toHaveAttribute('href', 'modul/minus?begynd=true');
 });
 
 test('the child chooses an animal and a shape for their own door @touch', async ({ page }) => {
@@ -796,6 +804,25 @@ test('answers survive a reload, export and import', async ({ page, browser }) =>
     await expect(other.getByRole('img', { name: '1 af 5 rigtige' })).toBeVisible();
 });
 
+test('a child alone on the device is on the home screen at once, and one tap from the explanation @touch', async ({ page }) => {
+    await page.goto('/foraeldre/startniveau');
+    const rung = page.getByRole('region', { name: 'Matematik' }).getByRole('button', { name: /^Regnearter/ });
+    await rung.click();
+    await expect(rung).toHaveAttribute('aria-pressed', 'true'); // Only then is it in the log, and the page can be left.
+
+    await page.goto('/');
+    await page.getByRole('link', { name: /Næste sten|Et spørgsmål/ }).click();
+    await expect(page.getByRole('button', { name: 'Næste' }).or(page.getByRole('button', { name: 'Prøv selv' }))).toBeVisible();
+    await page.getByRole('button', { name: 'Tilbage' }).click();
+    await expect(page.getByRole('button', { name: 'Se hvordan' })).toBeVisible(); // The question is still there.
+
+    // The front page is not skipped for the one who asks for it.
+    await page.getByRole('link', { name: 'Hjem' }).click();
+    await page.getByRole('link', { name: 'Skift' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hvem er du?');
+    await expect(page.getByRole('link', { name: 'Forældre' })).toBeVisible();
+});
+
 test('someone new learns why, and begins at their own level without parents @touch', async ({ page }) => {
     await page.getByRole('link', { name: 'Ny her? Begynd det rigtige sted' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Hvorfor Fundament?');
@@ -1033,6 +1060,7 @@ test('a heavy concept is gone until the parents set an age', async ({ page }) =>
 test('the animals: from a picture, down to the branch, and out to a species @touch', async ({ page }) => {
     const here = page.getByRole('region', { name: 'Her er du' });
     await chooseProfile(page);
+    await page.getByRole('link', { name: 'Alle fag' }).click();
     await page.getByRole('link', { name: 'Dyrenes stamtræ' }).click();
     await page.getByRole('link', { name: 'Løve' }).click();
     await expect(here).toContainText('Panthera leo');
@@ -1063,6 +1091,7 @@ test('the periodic table: turn up the heat and see what melts and boils @touch',
     await expect(page.getByText('Indhold: elements')).toBeVisible();
     await page.getByRole('link', { name: 'Luk' }).click();
     await chooseProfile(page);
+    await page.getByRole('link', { name: 'Alle fag' }).click();
     await page.getByRole('link', { name: 'Det periodiske system' }).click();
     const chosen = page.getByRole('region', { name: 'Det valgte stof' });
     await expect(chosen).toContainText('Vand');
@@ -1098,11 +1127,16 @@ test('a concept about animals leads into the tree', async ({ page }) => {
 test('what is ready comes first, and home is always one step away @touch', async ({ page }) => {
     await chooseProfile(page);
     const home = page.getByRole('link', { name: 'Hjem', exact: true });
-    const subjects = page.getByRole('navigation', { name: 'Fag' });
 
-    // Only subjects with something to do are on the home screen. The others are on the page with all of them.
-    await expect(subjects.getByRole('link').locator('span')).toHaveText(['Dansk', 'Matematik', 'Alle fag']);
-    await subjects.getByRole('link', { name: 'Dansk' }).click();
+    // One thing to go on with and three doors, all on the screen at once.
+    const doors = page.getByRole('navigation', { name: 'Find selv' }).getByRole('link');
+    await expect(doors).toHaveText(['Alle fag', 'Mit træ', 'Find et mål']);
+    for (const each of [page.locator('.app-module.is-main'), ...await doors.all()]) {
+        await expect(each).toBeInViewport({ ratio: 1 });
+    }
+
+    await doors.getByText('Alle fag').click();
+    await page.getByRole('link', { name: 'Dansk' }).click();
     await expect(page.getByRole('heading', { name: 'Begynd her' })).toBeVisible();
     await page.getByRole('link', { name: 'Et spørgsmål? Sammensatte ord' }).click();
     await expect(page.getByRole('button', { name: 'Se hvordan' })).toBeVisible();
@@ -1335,6 +1369,7 @@ test('a mouse drags the tree without choosing what it lets go over', async ({ pa
 
 test('every screen of a subject has the colours of the subject', async ({ page }) => {
     await chooseProfile(page);
+    await page.getByRole('link', { name: 'Alle fag' }).click();
     const expectColours = screen => expect(page.locator(`${screen}.app-in-subject`)).toHaveClass(/\btheme-Sprog\b/);
     await page.locator('a[href="fag/Sprog"]').click();
     await expectColours('.f-app');

@@ -84,7 +84,7 @@ Kortet har tre højder. Barnet starter tæt på og går selv udad. Hele grafen v
 |---|---|---|
 | Koncept | `ConceptPage` | Ét koncept, det, det står på, og det, der bygger videre |
 | Fag | `SubjectMapPage` | Trin som lag, spor som kolonner, ét koncept pr. sten |
-| Verden | `WorldPage` | Alle fag i fem familier |
+| Verden | `WorldPage` | Alle fag i fem familier, og dyrene, grundstofferne og kalejdoskopet |
 
 - `ConceptMap` er vejen til ét mål. Den bruges, når barnet har valgt et.
 - Et koncept uden modul er *på tegnebrættet*. Det kan besøges, men ikke startes. Så er kortet stort fra første dag uden at love noget, der ikke virker.

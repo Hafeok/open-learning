@@ -1,6 +1,7 @@
 @page "/hjem"
 @inherits ProfilePage
 
+@* One thing to go on with, and few ways to find something else. The rest is on the page with all subjects. *@
 @if (HasProfile)
 {
     <div class="f-app">
@@ -20,77 +21,42 @@
             <ActionButton Icon="person" Name="Skift" Href="" />
         </header>
         <main class="app-home">
-            <div class="app-onward">
-                @if (next is not null)
-                {
-                    <ModuleCard @key="next.ConceptId" Module="next" IsMain Prefix="@(goal is null && dream is null ? null : "Næste sten på vejen: ")" />
-                }
-                <div class="app-ways">
-                    <a class="f-door" href="mit-trae">
-                        <span class="f-pic"><Icon Name="tree" /></span>
-                        <span class="label">Mit træ</span>
-                    </a>
-                    @if (dream is not null)
-                    {
-                        <a class="f-door" href="@($"maal/{dream.Id}")">
-                            <DreamPicture Dream="dream" />
-                            <span class="label">Vejen til @dream.Label</span>
-                        </a>
-                    }
-                    @if (goal is not null || dream is null)
-                    {
-                        <a class="f-door" href="@(goal is null ? "maal" : "kort")">
-                            <span class="f-pic"><Icon Name="goal" /></span>
-                            <span class="label">@(goal is null ? "Find et mål" : $"Vejen til {State.Graph[goal].Label}")</span>
-                        </a>
-                    }
-                </div>
-            </div>
-            <nav class="app-subjects label" aria-label="Fag">
-                @foreach (Subject subject in subjects)
-                {
-                    <a class="f-node @SubjectTheme.Of(subject) is-place" href="@($"fag/{subject.Id}")"><Icon Name="@subject.Id" /><span>@subject.Label</span></a>
-                }
-                <a class="f-node" href="fag"><Icon Name="whole" /><span>Alle fag</span></a>
-            </nav>
-            <div class="app-worlds">
-                @if (State.Tree is not null)
-                {
-                    <a class="f-door" href="dyr">
-                        <span class="f-pic app-parade"><AnimalFigure Name="lion" /><AnimalFigure Name="owl" /><AnimalFigure Name="octopus" /></span>
-                        <span class="label">Dyrenes stamtræ</span>
-                    </a>
-                }
-                @if (State.Elements is not null)
-                {
-                    <a class="f-door" href="grundstoffer">
-                        <span class="f-pic app-parade" aria-hidden="true">
-                            <ElementCell Phase="Phase.Solid">Fe</ElementCell><ElementCell Phase="Phase.Liquid">Hg</ElementCell><ElementCell Phase="Phase.Gas">He</ElementCell>
-                        </span>
-                        <span class="label">Det periodiske system</span>
-                    </a>
-                }
-                <a class="f-door app-kaleidoscope-door" href="kalejdoskop">
-                    <span class="f-pic" aria-hidden="true"><i></i></span>
-                    <span class="label">Kalejdoskop</span>
+            @if (next is not null)
+            {
+                <ModuleCard @key="next.ConceptId" Module="next" IsMain Prefix="@(goal is null && dream is null ? null : "Næste sten på vejen: ")" />
+            }
+            <nav class="app-ways" aria-label="Find selv">
+                <a class="f-door" href="fag">
+                    <span class="f-pic"><Icon Name="whole" /></span>
+                    <span class="label">Alle fag</span>
                 </a>
-            </div>
+                <a class="f-door" href="mit-trae">
+                    <span class="f-pic"><Icon Name="tree" /></span>
+                    <span class="label">Mit træ</span>
+                </a>
+                @if (dream is not null)
+                {
+                    <a class="f-door" href="@($"maal/{dream.Id}")">
+                        <DreamPicture Dream="dream" />
+                        <span class="label">Vejen til @dream.Label</span>
+                    </a>
+                }
+                @if (goal is not null || dream is null)
+                {
+                    <a class="f-door" href="@(goal is null ? "maal" : "kort")">
+                        <span class="f-pic"><Icon Name="goal" /></span>
+                        <span class="label">@(goal is null ? "Find et mål" : $"Vejen til {State.Graph[goal].Label}")</span>
+                    </a>
+                }
+            </nav>
         </main>
-        @if (carrying.Count > 0)
-        {
-            <StandingOn Concepts="carrying" />
-        }
     </div>
 }
 
 @code {
-    private const int MaxCarrying = 3;
-
     private ModuleSummary? next;
     private string? goal;
     private Dream? dream;
-    private IReadOnlyList<Subject> subjects = [];
-    private IReadOnlyList<string> carrying = [];
 
     protected override void OnParametersSet()
     {
@@ -108,15 +74,6 @@
             goal = null;
         }
 
-        subjects = State.Ready.Select(c => c.Subject).Distinct().OrderBy(s => s.Order).ToList();
-
         next = State.Onward() is { } onward ? State.SummaryFor(onward) : null;
-        carrying = State.Graph.Concepts.Select(c => c.Id)
-            .Where(c => State.Progress.State(c).IsCarrying())
-            .OrderByDescending(State.Progress.State)
-            .ThenByDescending(State.Graph.Depth)
-            .ThenBy(c => c, StringComparer.Ordinal)
-            .Take(MaxCarrying)
-            .ToList();
     }
 }

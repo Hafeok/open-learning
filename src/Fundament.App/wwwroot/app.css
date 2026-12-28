@@ -73,18 +73,13 @@ a.f-door,a.f-goal{color:inherit}
 }
 
 /* Cards for what is ready */
-.app-home{display:grid;grid-template-rows:minmax(230px,1fr) auto auto;gap:var(--space-2);padding:0 var(--space-3) var(--space-3)}
-.app-onward{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:var(--space-2)}
-.app-onward>.app-ways:only-child{grid-column:1/-1}
-.app-ways{display:grid;gap:var(--space-2);grid-auto-rows:minmax(0,1fr)}
-.app-ways .f-door{align-content:center;grid-template-rows:minmax(0,auto) auto;padding:var(--space-1) var(--space-2)}
-.app-ways .f-pic svg{height:clamp(44px,calc((var(--screen) - 520px)/3),110px)}
-.app-subjects,.app-worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-2)}
-.app-subjects .f-node{min-height:104px;padding:var(--space-1);flex-direction:column;justify-content:center;text-align:center;gap:4px}
-.app-subjects .f-node:not(.is-place){border-color:var(--ink)}
-.app-subjects .f-node:not(.is-place) svg{color:var(--ink)}
-.app-subjects .f-node svg{width:36px;height:36px}
-.app-worlds .f-door{grid-template-columns:auto minmax(0,1fr);align-items:center;padding:var(--space-1) var(--space-3)}
+/* The home screen: one large thing to go on with, and a row of doors. It never scrolls on an iPad. */
+.app-home{flex:1;display:grid;grid-template-rows:minmax(230px,1fr) auto;gap:var(--space-2);padding:0 var(--space-3) var(--space-3)}
+.app-ways{display:grid;gap:var(--space-2);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.app-ways .f-door{align-content:center;justify-items:center;text-align:center;gap:var(--space-1);grid-template-rows:minmax(0,1fr) auto;padding:var(--space-2)}
+.app-ways .f-pic svg{height:clamp(48px,calc((var(--screen) - 460px)/4),110px)}
+.app-worlds{display:grid;gap:var(--space-2);padding:0 var(--space-3)}
+.app-worlds .f-door{grid-template-columns:auto minmax(0,1fr);align-items:center;align-content:center;padding:var(--space-1) var(--space-3)}
 .app-modules{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:var(--space-2)}
 .app-module{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--space-2);padding:var(--space-2);border:3px solid var(--e);border-radius:var(--radius-soft);background:var(--surface)}
 .app-module>a{display:grid;gap:var(--space-1);color:var(--ink);text-decoration:none}
@@ -102,7 +97,9 @@ a.f-door,a.f-goal{color:inherit}
 .app-module>.f-track{min-height:30px}
 .app-module .f-track li{width:26px;height:20px}
 .app-module.is-main{grid-template:"text picture" 1fr "track picture" auto/minmax(0,1.2fr) minmax(0,1fr);background:var(--t);padding:var(--space-3)}
-.app-module.is-main>a{grid-area:text;align-content:start}
+.app-module.is-main>a{grid-area:text;align-content:start;grid-template-rows:auto auto minmax(0,1fr)}
+.app-go{align-self:end;justify-self:start;margin-top:var(--space-2);min-width:calc(var(--target)*2)}
+.app-go svg{width:48px;height:48px}
 .app-module.is-main>.f-pic{grid-area:picture;height:auto;max-height:300px}
 .app-module.is-main>.f-track{grid-area:track}
 .app-goal{position:relative;display:grid}
@@ -116,7 +113,19 @@ a.f-door,a.f-goal{color:inherit}
 .app-legend svg{width:26px;height:26px}
 .app-tomap{margin-left:auto}
 .f-area .is-later{border-color:var(--e)}
-@media(max-width:900px){.app-onward,.app-worlds{grid-template-columns:minmax(0,1fr)}.app-subjects{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+  .app-module.is-main{grid-template:"picture" minmax(120px,1fr) "text" auto "track" auto/minmax(0,1fr)}
+  .app-module.is-main:has(>.f-btn)>.f-pic{padding-right:0}
+}
+@media(max-width:600px){
+  .f-top{--target:64px;gap:var(--space-1)}
+  .f-top>.title{font-size:28px;line-height:36px}
+  .app-module.is-main{padding:var(--space-2)}
+  .app-module.is-main .question{font-size:28px;line-height:36px}
+  .app-ways .f-door{padding:var(--space-1)}
+  .app-ways .f-pic svg{height:48px}
+  .app-ways .label{font-size:17px;line-height:22px;overflow-wrap:anywhere}
+}
 
 /* The parents' side */
 .f-parentmain{width:100%;flex:1}
@@ -163,12 +172,21 @@ a.f-door,a.f-goal{color:inherit}
 @media(max-height:820px){.app-mirrors .app-kaleidoscope{--target:60px}.app-mirrors>.f-top{padding-block:var(--space-1)}}
 @media(min-width:901px){.app-worlds{grid-template-columns:auto auto auto}}
 @media(min-width:901px) and (max-width:1340px){.app-worlds .f-pic.app-parade>*{width:54px;height:54px;font-size:24px}.app-worlds .f-door{padding-inline:var(--space-2)}}
+.app-worlds .f-pic.app-parade .app-element{width:72px;height:72px;font-size:30px}
 .app-worlds .f-pic{align-items:center;align-content:center}
+.app-worlds .f-pic svg{flex:none}
+@media(max-width:900px){
+  .app-worlds{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .app-worlds .f-door{grid-template-columns:none;justify-items:center;text-align:center;padding:var(--space-1);gap:var(--space-1);overflow-wrap:anywhere;hyphens:auto}
+  .app-worlds .f-pic.app-parade>:is(svg,.app-element),.app-worlds .app-kaleidoscope-door i{width:44px;height:44px;font-size:20px}
+}
+@media(max-width:600px){.app-worlds .app-parade>:nth-child(n+2){display:none}.app-worlds .label{font-size:16px;line-height:20px}}
+/* All subjects and all doors stand on a sideways iPad at once. */
+@media(max-height:800px){.app-worlds .f-pic.app-parade>:is(svg,.app-element),.app-worlds .app-kaleidoscope-door i{width:44px;height:44px;font-size:20px}.f-app .f-world{--target:62px;gap:8px;padding-block:8px}.f-app .f-world section{gap:8px}}
 .app-kaleidoscope-door i{display:block;width:72px;height:72px;border-radius:50%;border:3px solid var(--ink);
   background:radial-gradient(circle,#fff 0 7%,#fff0 8%),repeating-conic-gradient(#ffffff59 0 15deg,#fff0 0 30deg),repeating-radial-gradient(circle,#ff7a1f 0 7px,#c2305c 0 13px,#7a2bd6 0 20px,#1b5fe0 0 27px,#0fb5a8 0 34px)}
 
 /* The elements */
-.f-pic.app-parade .app-element{width:72px;height:72px;font-size:30px}
 .app-elements{--target:64px;--cell:clamp(44px,calc((var(--screen) - 330px)/10),76px)}
 .app-elements p{margin:0}
 .app-elements>.f-top{padding-block:var(--space-1);justify-content:start}
@@ -299,7 +317,7 @@ html{zoom:var(--zoom)}
 .f-stack>.f-row:has(>[data-aside]){justify-self:stretch;align-self:stretch}
 /* The large card on the home screen: the picture uses the room on a large screen, and a long question still leaves the foot of the page on a lying iPad. */
 @media(min-height:850px){.app-module.is-main>.f-pic{max-height:440px;align-self:center}}
-@media(max-height:760px){.app-module.is-main .question{font-size:30px;line-height:38px}.app-home{grid-template-rows:minmax(200px,1fr) auto auto}.app-subjects .f-node{min-height:88px}}
+@media(max-height:760px){.app-module.is-main .question{font-size:30px;line-height:38px}.app-home{grid-template-rows:minmax(200px,1fr) auto}}
 /* Why the platform is there: one column of text, wide enough to read aloud from. */
 .app-why{display:grid;align-content:start;gap:var(--space-2);--measure:36em;padding:0 var(--space-3) var(--space-4)}
 .app-why h2{margin:var(--space-2) 0 0}

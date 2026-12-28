@@ -47,6 +47,16 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
 
     public string? Profile { get; set; }
 
+    private bool isOpening = true;
+
+    /// <summary>Whether the front page is shown for the first time since the app was opened. True only once.</summary>
+    public bool TakeOpening()
+    {
+        bool was = isOpening;
+        isOpening = false;
+        return was;
+    }
+
     /// <summary>How the check for new content went.</summary>
     public ContentCheck ContentCheck { get; private set; }
 
