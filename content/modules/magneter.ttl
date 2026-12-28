@@ -7,6 +7,8 @@
 # Forenklet: også andre stoffer bliver påvirket af magneter, men så svagt, at det skal måles. Det siger teksten.
 # Områderne i jern hedder domæner. Teksten kalder hvert område en lille magnet.
 # Kilderne til engelsk Wikipedia er læst i Wikimedias egen udgave af artiklerne fra 1. november 2023.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Den lille magnet i magnet-field er regnet ud med to poler. I magnet-make bliver enden, hvor strøget slutter, det modsatte af den pol, man stryger med.
 
 f:modul-magneter a f:Module ;
   f:teaches f:magneter ;
@@ -16,7 +18,7 @@ f:modul-magneter a f:Module ;
       f:text "En magnet kan trække i et søm uden at røre det. Den kan også trække gennem papir, træ, glas og din hånd. Men en tyk plade af jern skærmer, for jernet tager selv imod trækket."@da ;
       f:sources (
         [ f:claim "En skærm af jern stopper ikke feltet. Den trækker det ind i sig og leder det udenom."@da ; f:title "Electromagnetic shielding, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Electromagnetic_shielding> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "magnet-which" ;
+    [ f:figure "magnet-which" ; f:then ( f:magneter-haenger-fast ) ;
       f:text "Den trækker kraftigt i {a:jern}, nikkel og kobolt. Stål er mest jern, så det meste stål hænger fast. {b:Kobber, guld og aluminium} er også metaller, men de bliver påvirket så svagt, at det skal måles."@da ;
       f:sources (
         [ f:claim "Jern, kobolt og nikkel er stærkt magnetiske."@da ; f:title "Ferromagnetisme, Lex" ; f:url <https://lex.dk/ferromagnetisme> ; f:read "2026-12-25"^^xsd:date ]
@@ -26,17 +28,17 @@ f:modul-magneter a f:Module ;
       f:sources (
         [ f:claim "En magnet er stærkest ved polerne."@da ; f:title "Magnet, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Magnet> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "En magnet, der hænger frit, peger mod nord med sin nordpol."@da ; f:title "Kompas, Lex" ; f:url <https://lex.dk/kompas> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "magnet-pairs" ;
+    [ f:figure "magnet-pairs" ; f:then ( f:magneter-par ) ;
       f:text "Sæt to magneter ud for hinanden. Nord og syd {a:trækker} i hinanden. Nord og nord {b:skubber}, og det gør syd og syd også. Prøv at presse to ens ender sammen. Det føles som en usynlig pude."@da ]
     [ f:figure "magnet-field" ;
-      f:text "Hvordan kan en magnet trække uden at røre? Rundt om den er der noget usynligt, der hedder et felt. Feltet kan skubbe og trække i andre magneter. På tegningen er feltet vist med streger. I virkeligheden er der ingen streger."@da ]
+      f:text "Hvordan kan en magnet trække uden at røre? Rundt om den er der noget usynligt, der hedder et felt. Feltet kan skubbe og trække i andre magneter. På tegningen er feltet vist med streger. I virkeligheden er der ingen streger. Træk i skyderen, så den lille magnet går rundt, og se, hvordan feltet drejer den."@da ]
     [ f:figure "magnet-field-pairs" ;
       f:text "Møder {a:nord} en {b:syd}, går feltet lige over fra den ene til den anden. Så trækker det. Møder to ens ender hinanden, må feltet bøje væk, og så skubber det. Du kan tegne feltet i emnet Magnetfelter. Hvorfor der overhovedet findes felter, ved ingen."@da ]
     [ f:figure "magnet-broken" ;
       f:text "Knæk nu en magnet midt over. Får du {a:en nordpol} i den ene hånd og {b:en sydpol} i den anden? Nej. Du får to hele magneter. Begge har nord i den ene ende og syd i den anden."@da ;
       f:sources (
         [ f:claim "Bliver en stangmagnet brækket over, er begge stykker hele magneter med to poler."@da ; f:title "Magnet, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Magnet> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "magnet-tiny" ;
+    [ f:figure "magnet-tiny" ; f:then ( f:magneter-knaekket ) ;
       f:text "Hvorfor? Alt er bygget af atomer. De er så små, at du ikke kan se dem. I jern er hvert atom en lille magnet. I en stor magnet peger de fleste samme vej."@da ]
     [ f:figure "magnet-broken" ;
       f:text "Inde i magneten ligger {a:nord} op ad {b:syd}, så de ophæver hinanden. Kun i enderne mangler der en nabo. Derfor er magneten stærkest dér. Knækker du den, får bruddet to nye ender uden nabo: en {a:nord} og en {b:syd}."@da ]
@@ -44,29 +46,29 @@ f:modul-magneter a f:Module ;
       f:text "Hvorfor er alt jern så ikke magneter? I almindeligt jern er der mange små områder. I hvert område peger atomerne samme vej. Men områderne peger hver sin vej, så de ophæver hinanden. Kald hvert område en lille magnet."@da ;
       f:sources (
         [ f:claim "I jern er der små områder, domæner. I almindeligt jern ophæver de hinanden."@da ; f:title "Ferromagnetisme, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Ferromagnetisme> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "magnet-nail-turns" ;
+    [ f:figure "magnet-nail-turns" ; f:then ( f:magneter-soem-kaede ) ;
       f:text "Kommer en magnet tæt på, vokser de områder, der peger dens vej. Andre drejer sig. Så er sømmet selv en magnet, så længe den er der. Derfor kan det løfte et søm mere."@da ;
       f:sources (
         [ f:claim "Når en magnet kommer tæt på, drejer nogle områder sig, og de områder, der allerede vender rigtigt, vokser."@da ; f:title "Ferromagnetisme, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Ferromagnetisme> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "magnet-nail-turns" ;
+    [ f:figure "magnet-nail-turns" ; f:then ( f:magneter-gennem ) ;
       f:text "Hvorfor skærmer en tyk jernplade så for en magnet? Den bliver også selv en magnet. Men pladen er bred, så feltet drejer af inde i jernet og løber ud til siderne. Kun lidt når igennem. Et søm er smalt, så dér kommer feltet ud i den anden ende."@da ;
       f:sources (
         [ f:claim "En jernplade trækker feltet ind i sig og leder det udenom."@da ; f:title "Electromagnetic shielding, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Electromagnetic_shielding> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "magnet-which" ;
+    [ f:figure "magnet-which" ; f:then ( f:magneter-skrot ) ;
       f:text "Skeer og gafler er drilske. Nogle slags rustfrit stål hænger ikke fast, selv om det er mest {a:jern}. Dér sidder atomerne i et andet mønster, og så vender de små magneter ikke ens."@da ;
       f:sources (
         [ f:claim "Rustfrit stål med atomerne i et bestemt mønster, austenit, er ikke magnetisk."@da ; f:title "Rustfrit stål, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Rustfrit_st%C3%A5l> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "magnet-always-pull" ;
+    [ f:figure "magnet-always-pull" ; f:then ( f:magneter-find-magneten ) ;
       f:text "De små magneter vender altid sådan, at nord møder syd. Derfor bliver jern trukket af begge ender og aldrig skubbet væk. Prøver du en ting med en magnet, er det kun et skub, der beviser, at tingen også er en magnet. Et træk kan bare være jern."@da ]
     [ f:figure "magnet-make" ;
       f:text "Du kan lave en magnet. Stryg {a:den samme ende} af en magnet hen ad et søm, samme vej mange gange. Løft magneten på vejen tilbage. Mange af de små magneter bliver stående. Slår du hårdt på sømmet, kommer de i uorden igen."@da ;
       f:sources (
         [ f:claim "Man kan lave en magnet ved at stryge samme vej flere gange. Hårde slag gør den svagere."@da ; f:title "Magnet, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Magnet> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "magnet-tiny" ;
+    [ f:figure "magnet-tiny" ; f:then ( f:magneter-lav-en-magnet ) ;
       f:text "Hvorfor mister sømmet kraften, når en rigtig magnet bliver ved? I blødt jern vender de små magneter sig let. Så kommer de også let i uorden igen. I hårdt stål og i færdige magneter sidder de næsten fast."@da ;
       f:sources (
         [ f:claim "Bløde magnetiske stoffer skifter let retning. Hårde stoffer som stål holder på den."@da ; f:title "Magnetisme, Lex" ; f:url <https://lex.dk/magnetisme> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "magnet-hot" ;
+    [ f:figure "magnet-hot" ; f:then ( f:magneter-mister-kraften ) ;
       f:text "Varme gør det samme. Når jern bliver over cirka {a:770 grader}, ryster atomerne så meget, at de små magneter ikke kan holde retningen. Så hænger jernet slet ikke fast. Når det køler af, kan det igen. Men var det en magnet, er kraften væk, for nu peger de hver sin vej."@da ;
       f:sources (
         [ f:claim "Jern er ikke magnetisk over 770 grader."@da ; f:title "Ferromagnetisme, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Ferromagnetisme> ; f:read "2026-12-25"^^xsd:date ] ) ]
@@ -77,7 +79,7 @@ f:modul-magneter a f:Module ;
         [ f:claim "Sidder alle elektroner i par, ophæver de hinanden."@da ; f:title "Curie temperature, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Curie_temperature> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "magnet-near-far" ;
       f:text "Trækket bliver hurtigt svagt, når afstanden vokser. Lige ved magneten er det stort. Lidt væk er det næsten ingenting. Derfor kan et tykt stykke papir være nok til, at en seddel falder ned fra køleskabet."@da ]
-    [ f:figure "magnet-near-far" ;
+    [ f:figure "magnet-near-far" ; f:then ( f:magneter-afstand ) ;
       f:text "Hvorfor så hurtigt? Magneten har to ender, og de virker hver sin vej. Tæt på er den ene ende meget nærmere end den anden, så den vinder. Langt væk er de næsten lige langt fra dig. Så ophæver de næsten hinanden."@da ]
     [ f:figure "magnet-alone" ;
       f:text "Kan man slet ikke få {a:en nordpol} alene? Ingen har nogensinde fundet en. Men der er intet, vi kender, der forbyder den. Forskere leder stadig i store forsøg. Finder de én, bliver det en verdensnyhed."@da ;
@@ -91,13 +93,13 @@ f:modul-magneter a f:Module ;
     f:magneter-haenger-fast
     f:magneter-par
     f:magneter-knaekket
-    f:magneter-find-magneten
     f:magneter-soem-kaede
-    f:magneter-afstand
-    f:magneter-mister-kraften
     f:magneter-gennem
     f:magneter-skrot
+    f:magneter-find-magneten
     f:magneter-lav-en-magnet
+    f:magneter-mister-kraften
+    f:magneter-afstand
     f:magneter-to-vogne
   ) .
 
@@ -108,7 +110,7 @@ f:magneter-haenger-fast a f:SortTask ; f:exercises f:magneter ;
     [ f:label "Hænger ikke fast"@da ; f:cards ( f:magneter-haenger-fast-guld f:magneter-haenger-fast-kobber f:magneter-haenger-fast-folie f:magneter-haenger-fast-trae ) ]
   ) ;
   f:hint "Er det nok, at noget er metal?"@da ;
-  f:because "Jern trækkes kraftigt, og stål er mest jern. Guld, kobber og aluminium er også metaller, men dér ophæver de små magneter næsten hinanden."@da .
+  f:because "Jern trækkes kraftigt, og stål er mest jern. Guld, kobber og aluminium er også metaller, men magneten trækker næsten ikke i dem."@da .
 
 f:magneter-par a f:SortTask ; f:exercises f:magneter ;
   f:prompt "To magneter ligger ud for hinanden. Se på de to ender i midten. Trækker de, eller skubber de?"@da ;
