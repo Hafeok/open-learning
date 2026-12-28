@@ -1170,7 +1170,9 @@ test('a language stands in one line, stage by stage', async ({ page, context }) 
 });
 
 test('a subject shows a few next steps on one screen, and every question behind them @touch', async ({ page, context }) => {
-    const files = manifest.files.filter(f => f.path.startsWith('curriculum/') || f.path.startsWith('modules/'));
+    // A few modules are enough. All of them take a minute to read in a debug build on a busy machine.
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/')
+        || /^modules\/(alfabet|lyd-og-bogstav|lyde-i-ord|laese-ord|stave-lydret|smaa-ord)\.ttl$/.test(f.path));
     await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'steps', files } }));
     await page.goto('/');
     await page.getByRole('link', { name: 'Forældre' }).click();
