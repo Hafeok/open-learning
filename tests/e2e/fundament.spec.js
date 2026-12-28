@@ -806,7 +806,9 @@ test('answers survive a reload, export and import', async ({ page, browser }) =>
 
 test('a child alone on the device is on the home screen at once, and one tap from the explanation @touch', async ({ page }) => {
     await page.goto('/foraeldre/startniveau');
-    await page.getByRole('region', { name: 'Matematik' }).getByRole('button', { name: /^Regnearter/ }).click();
+    const rung = page.getByRole('region', { name: 'Matematik' }).getByRole('button', { name: /^Regnearter/ });
+    await rung.click();
+    await expect(rung).toHaveAttribute('aria-pressed', 'true'); // Only then is it in the log, and the page can be left.
 
     await page.goto('/');
     await page.getByRole('link', { name: /Næste sten|Et spørgsmål/ }).click();
