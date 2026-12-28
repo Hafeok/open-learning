@@ -143,7 +143,8 @@ Børnenes knapper er ikoner uden tekst. Samme handling har samme ikon overalt, o
 | `next`, `back` | Næste, Tilbage |
 | `check`, `not-yet` | Svar og rigtigt, Ikke endnu |
 | `retry` | Prøv igen |
-| `die` | En anden opgave, En opgave til, Vis andre, Vis mig noget nyt, Nyt glas |
+| `another` | En anden opgave, En opgave til |
+| `die` | Vis andre, Vis mig noget nyt, Nyt glas |
 | `down` | Gå et skridt ned (med konceptets navn) |
 | `up` | Videre til det næste koncept |
 | `built` | Se, hvad du har bygget |
@@ -168,7 +169,9 @@ Børnenes knapper er ikoner uden tekst. Samme handling har samme ikon overalt, o
 
 - Et fag har sit tegn under sit id, fx `Kemi`.
 - `down` og `up` følger fundamentet: ned til det, der bærer, og op til det næste.
-- `die` er altid *en anden*. `next` er altid videre i rækkefølgen.
+- En puslebrik er altid en opgave: `try` er vejen til opgaverne, og `another` er en anden opgave.
+- Oplæsning er altid en gul, rund knap (`SpeechButton`). Den har samme farve som ordet, der bliver læst op.
+- `die` er altid *noget andet*, men aldrig en opgave. `next` er altid videre i rækkefølgen.
 - Ikoner er runde streger på 2,6 i et felt på 24. Ingen emoji. Et nyt tegnes i `Icon.razor` og skrives i tabellen. Knappens navn skal stå i `ButtonNames.cs`, så det får en lydfil.
 
 ## Figurer
