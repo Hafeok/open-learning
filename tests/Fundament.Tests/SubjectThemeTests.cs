@@ -42,6 +42,19 @@ public sealed partial class SubjectThemeTests
             Assert.True(Contrast(t.Edge, under) >= 4.5, $"{theme.Key}: the edge colour as text"));
     });
 
+    /// <summary>A stripe can lie behind text. It is lighter than the subject behind dark text, and else darker.</summary>
+    [Fact]
+    public void TextCanBeReadOnAStripe() => Assert.All(Themes, theme =>
+    {
+        bool isLight = LightStripes().Match(Tokens).Groups["ids"].Value.Split(',').Contains($".theme-{theme.Key}");
+        Match stripe = isLight ? LightStripes().Match(Tokens) : DarkStripe().Match(Tokens);
+        string hex = stripe.Groups["stripe"].Value;
+        double share = int.Parse(hex.AsSpan(7, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture) / 255.0;
+
+        double[] mixed = [.. theme.Value.Full.Zip(Rgb(hex), (under, over) => Coded(under, over, share))];
+        Assert.True(Contrast(mixed, theme.Value.On) >= 4.5, $"{theme.Key}: text on a stripe");
+    });
+
     [Fact]
     public void SubjectsCanBeToldApart()
     {
@@ -75,6 +88,14 @@ public sealed partial class SubjectThemeTests
         return value <= 0.04045 ? value / 12.92 : Math.Pow((value + 0.055) / 1.055, 2.4);
     })];
 
+    // The browser mixes the coded values and not the light.
+    private static double Coded(double under, double over, double share)
+    {
+        double Code(double light) => light <= 0.0031308 ? light * 12.92 : (1.055 * Math.Pow(light, 1 / 2.4)) - 0.055;
+        double mixed = (Code(under) * (1 - share)) + (Code(over) * share);
+        return mixed <= 0.04045 ? mixed / 12.92 : Math.Pow((mixed + 0.055) / 1.055, 2.4);
+    }
+
     private static double Contrast(double[] a, double[] b)
     {
         double[] light = [.. new[] { a, b }.Select(c => (0.2126 * c[0]) + (0.7152 * c[1]) + (0.0722 * c[2]) + 0.05).Order()];
@@ -95,6 +116,12 @@ public sealed partial class SubjectThemeTests
 
     [GeneratedRegex(@"\.theme-(?<id>\w+) \{ --c: (?<c>#\w{6}); --e: (?<e>#\w{6}); --t: (?<t>#\w{6}); --on: var\(--(?<on>[\w-]+)\); \}")]
     private static partial Regex ThemeLine();
+
+    [GeneratedRegex(@":is\((?<ids>[^)]+)\)\.f-striped \{ --stripe: (?<stripe>#\w{8}); \}")]
+    private static partial Regex LightStripes();
+
+    [GeneratedRegex(@"\.f-on-colour[^{]*\{[^}]*--stripe: (?<stripe>#\w{8}); \}")]
+    private static partial Regex DarkStripe();
 
     private sealed record Theme(double[] Full, double[] Edge, double[] Light, double[] On);
 }

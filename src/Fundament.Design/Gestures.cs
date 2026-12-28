@@ -24,6 +24,13 @@ public sealed class Gestures(IJSRuntime js)
     public ValueTask EnableDrawAsync<T>(ElementReference root, DotNetObjectReference<T> listener) where T : class =>
         Module.InvokeVoidAsync("enableDraw", root, listener);
 
+    /// <summary>The wheel in the element can be turned. Calls OnTurned(subject).</summary>
+    public ValueTask EnableWheelAsync<T>(ElementReference root, DotNetObjectReference<T> listener) where T : class =>
+        Module.InvokeVoidAsync("enableWheel", root, listener);
+
+    /// <summary>Spins the wheel in the element, and lets it stop at a subject.</summary>
+    public ValueTask SpinWheelAsync(ElementReference root, int subject) => Module.InvokeVoidAsync("spinWheel", root, subject);
+
     /// <summary>The figure in the element follows its slider, its button and the finger.</summary>
     public ValueTask EnableLiveAsync(ElementReference root) =>
         (live ?? throw new InvalidOperationException("The gestures are not started")).InvokeVoidAsync("enableLive", root);

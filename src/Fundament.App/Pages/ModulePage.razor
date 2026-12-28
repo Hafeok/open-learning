@@ -3,8 +3,9 @@
 
 @if (HasProfile && module is not null)
 {
-    <div class="f-screen @SubjectTheme.Screen(State.Graph[Id].Subject)">
-        <header>
+    <div class="f-screen f-striped @SubjectTheme.Screen(State.Graph[Id].Subject)">
+        <Stripes />
+        <header class="f-on-colour">
             <div class="f-row label">
                 <Trail Subject="State.Graph[Id].Subject" />
                 @if (showTasks || Current?.Task is not null)
@@ -20,6 +21,10 @@
                     <ActionButton Icon="source" Name="Hvor ved vi det fra?" Href="@($"modul/{Id}/kilder")" />
                 }
             </div>
+            @if (!showTasks && stop >= 0)
+            {
+                <LessonTrack Stops="lesson.Stops" At="stop" />
+            }
             <div class="f-row">
                 @if (showTasks && hasBothForms)
                 {

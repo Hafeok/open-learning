@@ -17,10 +17,10 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 
 /* Button */
-.f-btn{min-height:var(--target);min-width:var(--target);padding:0 var(--space-3);display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);border:3px solid var(--ink);border-radius:var(--radius-soft);background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.f-btn{--press:calc(var(--target)*.08);min-height:var(--target);min-width:var(--target);padding:0 var(--space-3);display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);border:0;border-radius:var(--radius-big);background:var(--button);box-shadow:0 var(--press) 0 var(--button-edge);color:var(--bedrock);cursor:pointer;touch-action:manipulation}
 .f-btn svg{width:32px;height:32px;flex:none}
-.f-btn:active{transform:translateY(3px)}
-.f-btn--main{background:var(--bedrock);border-color:var(--bedrock);color:var(--on-bedrock)}
+.f-btn:active{transform:translateY(var(--press));box-shadow:none}
+.f-btn--main{background:var(--go);box-shadow:0 var(--press) 0 var(--go-edge);color:var(--on-go)}
 .f-btn--round{border-radius:var(--radius-round);padding:0}
 /* Reading aloud has the colour of the word being said, so the two are seen as one. */
 .f-btn--speech{background:var(--spoken)}
@@ -29,6 +29,41 @@ button{font:inherit;color:inherit}
 .f-btn--icon{padding:0}
 .f-btn--icon svg{width:44px;height:44px}
 .f-btn--icon.f-btn--main{min-width:calc(var(--target)*1.6)}
+
+/* A screen in full colour. The stripes lie behind everything on it. */
+.f-striped{position:relative;isolation:isolate}
+.f-stripes{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.f-stripes i{position:absolute;height:30px;border-radius:var(--radius-round);background:var(--stripe)}
+.f-stripes i:nth-child(1){left:-60px;top:14%;width:54%}
+.f-stripes i:nth-child(2){left:-60px;top:58%;width:46%}
+.f-stripes i:nth-child(3){left:26%;top:80%;width:38%}
+
+/* Logo */
+.f-logo{display:block;width:min(320px,60%);height:auto}
+.f-logo.is-icon{flex:none;width:72px;height:72px;border-radius:22%;background:var(--bedrock)}
+
+/* SubjectWheel. The plate turns as one layer, and each sign turns the other way, so it stands upright. */
+.f-wheel{position:relative;aspect-ratio:1;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:50%}
+.f-wheel:active{cursor:grabbing}
+.f-wheel-plate,.f-wheel-plate>*{position:absolute;inset:0;width:100%;height:100%}
+.f-wheel-plate{transform:rotate(var(--turn));will-change:transform}
+.f-wheel-plate circle{fill:var(--bedrock)}
+.f-wheel-plate path[data-slot]{fill:var(--c)}
+.f-wheel-plate>span{pointer-events:none;color:var(--on);transform:rotate(var(--at))}
+.f-wheel-plate>span svg{position:absolute;left:6.2%;top:46.7%;width:6.6%;height:6.6%;transform:rotate(calc(-1*(var(--at) + var(--turn))))}
+.f-wheel-centre{position:absolute;inset:17.4%;border-radius:50%;background:var(--surface);color:var(--ink);display:grid;place-items:center;pointer-events:none}
+.f-wheel-pointer{position:absolute;left:-3.6%;top:44.8%;width:7%;height:10.4%;pointer-events:none}
+.f-wheel-pointer path{fill:var(--bedrock);stroke:var(--surface);stroke-width:7;stroke-linejoin:round}
+
+/* LessonTrack. On the colour of a subject it is drawn in the colour of the text. */
+.f-lesson{list-style:none;margin:0;padding:0;display:flex;align-items:center;justify-content:center;gap:6px;flex:1 1 0;min-width:0;max-width:620px}
+.f-lesson li{flex:0 1 20px;min-width:0;height:20px;border-radius:var(--radius-round);background:currentColor;opacity:.3}
+.f-lesson li.is-task{border-radius:6px}
+.f-lesson li.is-passed{opacity:1}
+.f-lesson li.is-here{flex:none;width:34px;height:34px;border:5px solid currentColor;background:var(--logo);opacity:1}
+.f-lesson li.is-here.is-task{border-radius:10px}
+.f-lesson.is-long{gap:3px}
+@container(max-width:900px){.f-lesson.is-long{gap:2px}.f-lesson~.f-row:has(>.f-track:only-child){display:none}}
 
 /* ConceptNode */
 .f-node{--r:var(--radius-block);
@@ -144,7 +179,7 @@ button{font:inherit;color:inherit}
 .f-cell.is-on i{width:26px;height:26px;border-radius:50%;background:var(--part-b)}
 .f-switch{display:inline-flex}
 .f-switch .f-btn{min-width:var(--target);border-radius:var(--radius-soft) 0 0 var(--radius-soft)}
-.f-switch .f-btn+.f-btn{border-radius:0 var(--radius-soft) var(--radius-soft) 0;border-left:0}
+.f-switch .f-btn+.f-btn{border-radius:0 var(--radius-soft) var(--radius-soft) 0}
 .f-switch [aria-pressed=true]{background:var(--ink);color:var(--surface)}
 
 /* Feedback */
@@ -158,8 +193,10 @@ button{font:inherit;color:inherit}
 /* MasteryTrack */
 .f-track{display:inline-flex;align-items:center;gap:var(--space-2)}
 .f-track ol{list-style:none;margin:0;padding:0;display:flex;gap:6px}
-.f-track li{width:44px;height:30px;border:3px solid var(--ink-soft);border-radius:var(--radius-block)}
-.f-track li.is-laid{background:var(--bedrock);border-color:var(--bedrock)}
+.f-track li{width:44px;height:24px;border:3px solid var(--ink-soft);border-radius:var(--radius-round)}
+.f-on-colour .f-track li{border-color:currentColor}
+.f-track li.is-laid,.f-on-colour .f-track li.is-laid{background:var(--bedrock);border-color:var(--bedrock)}
+.f-on-colour .f-track li.is-laid{background:currentColor;border-color:currentColor}
 .f-track.is-complete ol{gap:0}
 .f-track.is-complete li{border-radius:0}
 
@@ -182,10 +219,15 @@ button{font:inherit;color:inherit}
 /* TaskScreen: figure beside the answer on a wide screen, above it on an upright iPad */
 /* Safari 17 and older holds a grid row of minmax(0,1fr) inside min-height to the window. What did not fit then lay under the
    header and the footer. In a column with margins around main, main keeps its own height and the page grows. */
-.f-screen{container-type:inline-size;min-height:var(--screen);display:flex;flex-direction:column;background:var(--surface)}
-.f-screen header{display:flex;justify-content:space-between;align-items:center;padding:var(--space-2) var(--space-3)}
+/* The ground has the colour of the subject. What is read and answered lies on white cards, because the colours in a figure mean something else. */
+.f-screen{--pad:var(--space-3);--pad-y:var(--space-3);container-type:inline-size;min-height:var(--screen);display:flex;flex-direction:column;background:var(--c)}
+.f-screen main>:is(.f-stack,.app-figure,.f-grid,.app-plane,.app-passage){padding:var(--pad-y) var(--pad);border-radius:var(--radius-big);background:var(--surface)}
+.f-screen header{color:var(--on)}
+@media(pointer:coarse){.f-screen{--pad-y:12px}}
+@media(max-height:800px){.f-screen{--pad-y:8px}}
+.f-screen header{display:flex;gap:var(--space-2);justify-content:space-between;align-items:center;padding:var(--space-2) var(--space-3)}
 .f-screen main{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:var(--space-4);flex:none;align-items:center;justify-content:center;width:100%;max-width:1440px;margin:auto;padding:0 var(--space-4) var(--space-2)}
-.f-screen main>.f-stack{max-width:calc(5*var(--target) + 4*var(--space-2))}
+.f-screen main>.f-stack{max-width:calc(5*var(--target) + 4*var(--space-2) + 2*var(--pad))}
 .f-screen svg.fig{display:block;width:100%;max-height:640px}
 .f-screen h1{margin:0}
 @container(max-width:900px){.f-screen main{grid-template-columns:minmax(0,1fr);justify-items:center;gap:var(--space-3)}.f-screen svg.fig{height:clamp(180px,var(--screen) - 830px,360px);width:auto;max-width:100%}}
@@ -210,7 +252,7 @@ button{font:inherit;color:inherit}
 .f-who--language{background:var(--language);border-radius:150px 150px var(--radius-soft) var(--radius-soft)}
 .f-who--physics{background:var(--physics);color:var(--ink);border-radius:120px var(--radius-block) 120px var(--radius-block);padding-left:60px;padding-bottom:40px}
 .f-home{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr;gap:var(--space-2);padding:0 var(--space-3) var(--space-3)}
-.f-door{display:grid;align-content:space-between;gap:var(--space-2);padding:var(--space-3);border:3px solid var(--ink);border-radius:var(--radius-soft);background:var(--surface);text-align:left;cursor:pointer}
+.f-door{display:grid;align-content:space-between;gap:var(--space-2);padding:var(--space-3);border:0;border-radius:var(--radius-big);background:var(--button);box-shadow:0 8px 0 var(--button-edge);text-align:left;cursor:pointer}
 .f-door--main{grid-row:span 2;background:var(--physics);border-color:var(--physics)}
 .f-door--main .f-pic svg{height:250px}
 .f-parentmain .f-node.is-goal{margin:8px}
@@ -220,7 +262,7 @@ button{font:inherit;color:inherit}
 .f-word{padding:16px 20px;border:4px solid currentColor;border-radius:var(--radius-block);text-decoration:none}
 .f-goals{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr;gap:var(--space-3);padding:0 var(--space-3) var(--space-3)}
 .f-goals h1{grid-column:1/-1;margin:0}
-.f-goal{display:grid;grid-template-rows:1fr 190px;gap:var(--space-2);padding:var(--space-3);border:3px solid var(--ink);border-radius:var(--radius-soft);background:var(--surface);text-align:left;cursor:pointer}
+.f-goal{display:grid;grid-template-rows:1fr 190px;gap:var(--space-2);padding:var(--space-3);border:0;border-radius:var(--radius-big);background:var(--button);box-shadow:0 8px 0 var(--button-edge);text-align:left;cursor:pointer}
 .f-goal .f-pic svg{height:auto;width:100%;max-height:220px}
 .f-app .f-map{border-radius:0;flex:1}
 .f-app .f-near{display:flex;flex-direction:column;height:100%}
@@ -270,10 +312,10 @@ button{font:inherit;color:inherit}
 .f-knob path{fill:none;stroke:var(--surface);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .f-screen main.is-step{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
 /* The pad keeps its width, so all ten keys stay on the screen. The figure takes what is left. */
-.f-screen main.is-step:has(.f-pad){grid-template-columns:minmax(0,1fr) calc(5*var(--target) + 4*var(--space-2))}
+.f-screen main.is-step:has(.f-pad){grid-template-columns:minmax(0,1fr) calc(5*var(--target) + 4*var(--space-2) + 2*var(--pad))}
 @container(max-width:900px){.f-screen main.is-step,.f-screen main.is-step:has(.f-pad){grid-template-columns:minmax(0,1fr)}}
 .f-read:not(:has(.f-btn)){grid-template-columns:minmax(0,1fr)}
-.f-btn[aria-disabled=true]{border-color:var(--ink-soft);background:var(--surface);color:var(--ink-soft);cursor:default}
+.f-btn[aria-disabled=true]{background:var(--ground);box-shadow:none;color:var(--ink-soft);cursor:default}
 a.f-btn,a.f-node{text-decoration:none}
 .f-feedback{width:100%}
 .f-tile{touch-action:none}
@@ -404,7 +446,7 @@ input.f-answer{width:320px;text-align:center;color:var(--ink)}
 .app-size{flex-wrap:nowrap;gap:var(--space-1)}
 .app-size span{min-width:5.2em;text-align:center}
 .app-size b{display:block;font-size:28px;line-height:32px}
-.app-size .f-btn:disabled{border-color:var(--ink-soft);color:var(--ink-soft);opacity:.45;cursor:default}
+.app-size .f-btn:disabled{color:var(--ink-soft);opacity:.45;cursor:default}
 .f-screen header:has(.app-size){flex-wrap:wrap;gap:var(--space-1) var(--space-2)}
 .f-screen header:has(.app-size)>.f-row{flex:none}
 
@@ -447,11 +489,11 @@ button.app-pixel:not(:disabled):hover{background:#ffffff26}
 @container(max-width:900px){.app-kaleidoscope{height:clamp(420px,calc(var(--screen) - 640px),760px)}}
 .app-kaleidoscope>canvas{flex:1;min-height:0;width:100%;display:block;cursor:crosshair;touch-action:none}
 .app-kaleidoscope>p{margin:auto;padding:var(--space-3)}
-.app-kaleidoscope-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-1) var(--space-3);padding:12px;background:#1a1029}
+.app-kaleidoscope-bar{--button-edge:#0d0716;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-1) var(--space-3);padding:12px;background:#1a1029}
 .app-kaleidoscope-bar .f-row{flex-wrap:nowrap;gap:var(--space-1)}
-.app-kaleidoscope-bar .f-btn{border-color:#a99bc0;background:#2c1d42;color:#fff}
+.app-kaleidoscope-bar .f-btn{background:#3d2b5c;color:#fff}
 .app-kaleidoscope-bar .f-btn svg{width:36px;height:36px}
-.app-kaleidoscope-bar .f-btn[aria-pressed=true]{border-color:var(--spoken);background:var(--spoken);color:var(--ink)}
+.app-kaleidoscope-bar .f-btn[aria-pressed=true]{background:var(--spoken);color:var(--ink)}
 .app-kaleidoscope-bar .f-btn:disabled{opacity:.4;cursor:default}
 .app-angle{display:flex;align-items:center;gap:var(--space-1);min-width:190px}
 .app-angle svg{width:80px;height:44px;flex:none}
@@ -505,11 +547,11 @@ button.app-pixel:not(:disabled):hover{background:#ffffff26}
 .app-flag:not(:empty){top:6px;padding:0 10px;border:3px solid var(--part-a);border-radius:var(--radius-block);background:var(--part-a-tint);color:var(--part-a);font-size:30px;line-height:44px;z-index:1}
 .app-flag:not(:empty)::after{content:"";position:absolute;left:calc(50% - 2.5px);top:100%;width:5px;height:50px;background:var(--part-a)}
 .app-ahead svg{transform:scaleX(-1)}
-.app-line .f-btn:disabled{border-color:var(--ink-soft);color:var(--ink-soft);opacity:.45;cursor:default}
+.app-line .f-btn:disabled{color:var(--ink-soft);opacity:.45;cursor:default}
 
 /* The coordinate system. One unit is the way from one line to the next, and there is one unit more for the numbers. */
-.app-plane{display:grid;grid-template-columns:max-content;gap:var(--space-1);justify-items:center;justify-self:center;--rest:350px;--unit:min(64px,(100cqw - 40px)/(var(--cols) + 1),(100dvh - var(--rest))/(var(--rows) + 1))}
-@container(max-width:900px){.app-plane{--rest:calc(590px + 46px*var(--ask))}.f-screen main:has(.app-plane) :is(.f-stack,.f-read,.read-large){max-width:640px}}
+.app-plane{display:grid;grid-template-columns:max-content;gap:var(--space-1);justify-items:center;justify-self:center;--rest:calc(350px + 2*var(--pad-y));--unit:min(64px,(100cqw - 40px)/(var(--cols) + 1),(100dvh - var(--rest))/(var(--rows) + 1))}
+@container(max-width:900px){.app-plane{--rest:calc(590px + 2*var(--pad-y) + 46px*var(--ask))}.f-screen main:has(.app-plane) :is(.f-stack,.f-read,.read-large){max-width:640px}}
 .app-board{position:relative;display:grid;grid-template:repeat(calc(var(--rows) + 1),var(--unit))/repeat(calc(var(--cols) + 1),var(--unit));grid-row:2}
 .app-board svg{position:absolute;pointer-events:none;inset:0;width:100%;height:100%}
 .app-board path{stroke:var(--ink-soft);stroke-width:.025;opacity:.55}
@@ -528,7 +570,7 @@ button.app-pixel:not(:disabled):hover{background:#ffffff26}
 .app-plane>.f-row{grid-row:4;flex-wrap:nowrap}
 .app-plane .is-up svg{transform:rotate(90deg)}
 .app-plane .is-down svg{transform:rotate(-90deg)}
-.app-plane .f-btn:disabled{border-color:var(--ink-soft);color:var(--ink-soft);opacity:.45;cursor:default}
+.app-plane .f-btn:disabled{color:var(--ink-soft);opacity:.45;cursor:default}
 
 /* Order: the slots stand on one line, like the numbers do */
 .f-screen main:has(.app-order){grid-template-columns:minmax(0,1000px)}
@@ -568,3 +610,15 @@ button.app-pixel:not(:disabled):hover{background:#ffffff26}
 .app-sources-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
 .app-sources a{color:inherit;display:inline-flex;align-items:center;min-height:var(--target)}
 .app-source-read{color:var(--ink-soft)}
+
+/* A telephone: narrow cards, and all the keys on the screen */
+@media(max-width:600px){
+  .f-screen{--pad:12px}
+  .f-lesson{display:none}
+  .f-screen main{padding-inline:12px;gap:var(--space-2)}
+  .f-screen .f-pad{--target:calc((100vw - 80px)/5);gap:8px}
+  .f-screen .f-read{--target:56px;gap:12px}
+  .f-screen>header{--target:52px;padding-inline:12px}
+  .f-screen>header>.f-row{gap:var(--space-1)}
+  .f-row>input.f-answer:has(~.f-btn){flex:0 1 200px;min-width:0;padding-inline:var(--space-1)}
+}

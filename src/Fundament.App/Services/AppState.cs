@@ -532,6 +532,21 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
             ?? toDo.OrderByDescending(c => Progress.Laid(c) > 0).FirstOrDefault();
     }
 
+    /// <summary>
+    /// One concept to ask about in each subject with modules: the one to go on with, then what leads to a goal, then what the
+    /// child has begun, then the easiest the child does not have. In a subject the child has mastered, it is the last of them.
+    /// </summary>
+    public IReadOnlyList<(Subject Subject, string Concept)> Questions()
+    {
+        IEnumerable<string> first = Onward() is { } onward ? [onward] : [];
+        ILookup<Subject, string> toDo = first
+            .Concat(ToDo())
+            .Concat(CanGoOnWith(Graph.Concepts.Select(c => c.Id)).OrderByDescending(c => Progress.Laid(c) > 0))
+            .ToLookup(c => Graph[c].Subject);
+        ILookup<Subject, string> ready = Ready.ToLookup(c => c.Subject, c => c.Id);
+        return [.. Graph.Subjects.Where(ready.Contains).Select(s => (s, toDo[s].FirstOrDefault() ?? ready[s].MaxBy(Graph.Depth)!))];
+    }
+
     /// <summary>The concepts with a module. The others are only on the map so far.</summary>
     public IEnumerable<Concept> Ready => Graph.Concepts.Where(c => HasModule(c.Id));
 
