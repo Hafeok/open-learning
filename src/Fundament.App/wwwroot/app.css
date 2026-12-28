@@ -174,7 +174,7 @@ a.f-door,a.f-goal{color:inherit}
 .app-in-subject>header,.app-in-subject>.f-near>header{background:var(--c);color:var(--on)}
 .f-app:not(.app-front,.app-skills,.app-mirrors,.app-elements)>.f-top{margin-bottom:var(--space-2)}
 .f-screen.app-in-subject>header{background:none}
-.f-app.app-in-subject:has(.app-modules){background:var(--t)}
+.f-app.app-in-subject:has(.app-modules,.app-next){background:var(--t)}
 .app-here{cursor:default}
 .app-here.f-node svg{width:40px;height:40px}
 .app-chosen{border-top:8px solid var(--c)}
@@ -448,3 +448,32 @@ html{zoom:var(--zoom)}
 .app-sample-ground .f-logo:not(.is-icon){width:320px}
 .app-sample-ground .f-lesson{width:400px}
 .app-sample-wheel{width:min(640px,100%);padding-left:var(--space-4)}
+
+/* The next steps in a subject: a line to walk, with the first one largest. On a tablet it fits the screen, so nothing is hidden below. */
+.app-next{--button:var(--surface);flex:1;display:flex;flex-direction:column;align-items:center;gap:var(--space-2);padding:0 var(--space-3) var(--space-3)}
+.app-next>h2{align-self:start;margin:0}
+.app-steps{--first:270px;--tile:160px;--gap:var(--space-3);isolation:isolate;flex:1;align-content:center;width:100%;max-width:1280px;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:var(--first);grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:var(--gap)}
+.app-steps>li{position:relative}
+.app-steps>li+li::before{content:"";position:absolute;z-index:-1;left:calc(-50% - var(--gap));right:50%;top:calc(var(--first)/2 - 6px);height:12px;background:var(--c)}
+.app-steps>li:nth-child(2)::before{left:calc(-1*var(--gap))}
+.app-step{display:grid;gap:var(--space-2);justify-items:center;align-content:start;padding-top:calc((var(--first) - var(--tile))/2);text-align:center;color:var(--ink);text-decoration:none;hyphens:auto;overflow-wrap:anywhere}
+.app-step-tile{position:relative;box-sizing:border-box;width:min(100%,var(--tile));height:var(--tile);display:grid;padding:6px;border:6px solid var(--c);border-radius:var(--radius-big);background:var(--surface)}
+.app-step-tile .f-pic svg{width:100%;height:100%}
+.app-steps>li:first-child{--tile:var(--first)}
+.app-steps>li:first-child .app-step-tile{padding:var(--space-2);box-shadow:0 8px 0 var(--c)}
+.app-step>.title{font-size:36px;line-height:44px}
+.app-step-tile>.f-btn{position:absolute;right:-18px;bottom:-18px;--target:84px}
+.app-step:focus-visible{outline:none}
+.app-step:focus-visible .app-step-tile{outline:4px solid var(--ink);outline-offset:3px}
+@media (max-width:900px){
+  .app-steps{--first:240px;--tile:130px;--gap:var(--space-2);grid-template-columns:minmax(0,1fr);grid-auto-flow:row;max-width:640px}
+  .app-step{grid-template-columns:var(--first) minmax(0,1fr);align-items:center;gap:0 var(--space-3);padding:0;text-align:left}
+  .app-step>b{justify-self:start}
+  .app-step>.f-track{grid-column:2;justify-self:start}
+  .app-steps>li+li::before,.app-steps>li:nth-child(2)::before{left:calc(var(--first)/2 - 6px);right:auto;width:12px;height:auto;top:calc(-1*var(--gap));bottom:50%}
+}
+@media (max-width:600px){
+  .app-steps{--first:150px;--tile:100px}
+  .app-step>.title{font-size:28px;line-height:36px}
+  .app-step-tile>.f-btn{--target:60px;right:-10px;bottom:-10px}
+}
