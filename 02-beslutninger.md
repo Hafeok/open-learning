@@ -83,6 +83,7 @@
 | 77 | Engelsk, tysk og fransk har hver sin stemme: Emma, Thorsten og Siwis. Nic læser alt det danske. Ordene mærkes `{en:…}`, `{de:…}` og `{fr:…}`, og uden lydfil læses teksten ikke op | Barnet lærer den udtale, det hører. En stemme, der er lavet til sproget, siger også enkelte ord rigtigt |
 | 78 | En enhed henter lyd til alle fag, til en voksen slår et fag fra på forældresiden. På en side, der er åben for alle, vælger en voksen i stedet lyden til. Hentningen følger aldrig, hvad barnet åbner | Al lyden bliver flere hundrede MB. Blev den hentet, når et modul åbnes, kunne værten se, hvad barnet arbejder med, og det bryder ramme 1 |
 | 79 | Platformen hedder *Fundament* (lukker spørgsmål F) | Navnet siger, hvad grafen viser: hvilket fundament hvert koncept står på. Adressen (35) og app'en bruger det allerede |
+| 80 | Startskærmen har én ting at gå videre med og tre døre: *Alle fag*, *Mit træ* og målet (fire, hvis barnet har valgt både et mål og et enkelt emne). Fagene og de tre opslag ligger under *Alle fag*. Det store kort fører direkte ind i forklaringen, medmindre skærmen med spørgsmålet også fortæller, hvad emnet bruges til i målet. Er der kun ét barn på enheden, og er det begyndt, springes *Hvem er du?* over | Der var op til 27 ting at trykke på, og det nederste lå under kanten på en iPad. Barnet læste også det samme spørgsmål på to skærme i træk. Jo kortere der er fra appen åbnes til tanken, jo lettere er det selv at komme i gang |
 
 ### Kontrol af opgaver
 

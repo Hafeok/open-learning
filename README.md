@@ -9,7 +9,7 @@ Fundament er en læringsplatform, der kører i browseren på din egen enhed. Hel
 
 *Fundament is a free learning platform in Danish for curious children and teenagers. It runs entirely on your own device: no tracking, no accounts, no ads, no cloud.*
 
-![Forsiden med et spørgsmål, fagene, dyrenes stamtræ og det periodiske system](docs/billeder/forside.png)
+![Forsiden med ét spørgsmål at gå i gang med og vejen til alle fag, træet og målet](docs/billeder/forside.png)
 
 ## Helheden
 

@@ -2,9 +2,13 @@
 
 @* The whole card is the link. The speaker lies above it, so a question can be heard before it is opened. *@
 <article class="app-module @SubjectTheme.Of(concept.Subject) @(IsMain ? "is-main" : "")">
-    <a href="@($"modul/{Module.ConceptId}")">
+    <a href="@($"modul/{Module.ConceptId}{(IsMain ? "?begynd=true" : "")}")">
         <span class="@(IsMain ? "question" : "read-medium")">@MarkedText.Plain(Module.Question)</span>
         <span class="label"><Icon Name="@concept.Subject.Id" />@Prefix@concept.Label</span>
+        @if (IsMain)
+        {
+            <span class="f-btn f-btn--main app-go" aria-hidden="true"><Icon Name="play" /></span>
+        }
     </a>
     <ModulePicture Module="Module" />
     <SpeechButton Text="@Module.Question" Label="@($"Læs op: {MarkedText.Plain(Module.Question)}")" />
@@ -20,7 +24,7 @@
 
     [Parameter, EditorRequired] public ModuleSummary Module { get; set; } = null!;
 
-    /// <summary>The one large card on the home screen.</summary>
+    /// <summary>The one large card on the home screen. It has shown the question, so it leads straight into the explanation.</summary>
     [Parameter] public bool IsMain { get; set; }
 
     [Parameter] public string? Prefix { get; set; }

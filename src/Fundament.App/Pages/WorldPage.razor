@@ -4,12 +4,35 @@
 @if (HasProfile)
 {
     <div class="f-app">
+        <AnimalFigures />
         <header class="f-top">
             <Trail />
             <h1 class="title">Alle fag</h1>
             <SurpriseButton />
         </header>
         <main class="f-fill">
+            <div class="app-worlds">
+                @if (State.Tree is not null)
+                {
+                    <a class="f-door" href="dyr">
+                        <span class="f-pic app-parade"><AnimalFigure Name="lion" /><AnimalFigure Name="owl" /><AnimalFigure Name="octopus" /></span>
+                        <span class="label">Dyrenes stamtræ</span>
+                    </a>
+                }
+                @if (State.Elements is not null)
+                {
+                    <a class="f-door" href="grundstoffer">
+                        <span class="f-pic app-parade" aria-hidden="true">
+                            <ElementCell Phase="Phase.Solid">Fe</ElementCell><ElementCell Phase="Phase.Liquid">Hg</ElementCell><ElementCell Phase="Phase.Gas">He</ElementCell>
+                        </span>
+                        <span class="label">Det periodiske system</span>
+                    </a>
+                }
+                <a class="f-door app-kaleidoscope-door" href="kalejdoskop">
+                    <span class="f-pic" aria-hidden="true"><i></i></span>
+                    <span class="label">Kalejdoskop</span>
+                </a>
+            </div>
             <div class="f-world">
                 @foreach (var family in State.Graph.Subjects.GroupBy(s => s.Family).OrderBy(g => g.Key?.Order ?? int.MaxValue))
                 {
@@ -41,7 +64,10 @@
                 </a>
             }
         </main>
-        <footer class="f-base label"><span class="app-legend"><Icon Name="pencil" />er på tegnebrættet. Du kan kigge, men ikke øve endnu.</span></footer>
+        @if (State.Graph.Subjects.Any(s => !ready.Contains(s)))
+        {
+            <footer class="f-base label"><span class="app-legend"><Icon Name="pencil" />er på tegnebrættet. Du kan kigge, men ikke øve endnu.</span></footer>
+        }
     </div>
 }
 

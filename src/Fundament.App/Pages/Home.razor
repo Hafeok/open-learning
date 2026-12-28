@@ -29,6 +29,16 @@
 </div>
 
 @code {
+    // With one child on the device there is nothing to ask. The page is still there for the one who comes back to it.
+    protected override void OnInitialized()
+    {
+        if (State.TakeOpening() && State.ProfilesHere is [var only] && !State.ProgressOf(only).IsUntouched && !State.SpeechWaitsForChoice)
+        {
+            State.Profile = only;
+            Navigation.NavigateTo("hjem", replace: true);
+        }
+    }
+
     private void Choose(string profile)
     {
         State.Profile = profile;
