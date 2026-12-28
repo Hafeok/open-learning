@@ -5,6 +5,9 @@
 # Hjemvejen i kompas-hjem er regnet baglæns: 5 nord, 2 øst, 3 syd, 4 øst bliver til 4 vest, 3 nord, 2 vest, 5 syd, og summen er nul.
 # kompas-ned er regnet med Jorden som en stangmagnet: cirka 0, 61, 71 og 90 grader nedad.
 # Kilderne til engelsk Wikipedia er læst i Wikimedias egen udgave af artiklerne fra 1. november 2023.
+# I gang: rækkefølgen er den, trinnene 7 til 10 forklarer. Grader: tre kvarte omgange er 270 grader.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Nålen om Jorden og hældningen følger et magnetfelt med to poler: tangens til hældningen er 2 gange tangens til bredden. I Danmark giver det cirka 70 grader.
 
 f:modul-kompas a f:Module ;
   f:teaches f:kompas ;
@@ -14,7 +17,7 @@ f:modul-kompas a f:Module ;
       f:text "I et kompas sidder {a:en nål}, der er en lille magnet. Den hviler på en spids, så den kan dreje næsten frit. Så skal der kun et ganske lille træk til at dreje den."@da ;
       f:sources (
         [ f:claim "Et kompas er en magnet, der kan dreje frit rundt."@da ; f:title "Kompas, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Kompas> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "compass-rose" ;
+    [ f:figure "compass-rose" ; f:then ( f:kompas-med-uret f:kompas-drej ) ;
       f:text "Der er fire hovedretninger. Står du med næsen mod nord, har du øst til højre, syd i ryggen og vest til venstre. Drejer du til højre hele vejen rundt, kommer de sådan: nord, øst, syd, vest."@da ]
     [ f:figure "compass-earth" ;
       f:text "Hvad er det, der trækker i nålen? Det er {b:Jorden}. Hele Jorden er en stor, svag magnet. {a:Nålen} drejer sig, til dens ene ende peger mod nord og den anden mod syd."@da ]
@@ -22,9 +25,9 @@ f:modul-kompas a f:Module ;
       f:text "Her er en gåde. Nålens {a:nordende} bliver trukket mod nord. Men det er forskellige poler, der trækker. Så den pol, Jorden har oppe mod nord, må være {b:en sydpol}! Nålens ende fik bare navnet først, fordi den peger mod nord."@da ;
       f:sources (
         [ f:claim "Jorden har en magnetisk sydpol tæt på den geografiske nordpol."@da ; f:title "Kompas, Lex" ; f:url <https://lex.dk/kompas> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "compass-earth" ;
+    [ f:figure "compass-earth" ; f:then ( f:kompas-skjult-ende ) ;
       f:text "Hvorfor sejler {a:nålen} ikke hen til nord? Den ene ende bliver trukket mod nord. Den anden bliver trukket lige så hårdt mod syd. De to træk kan dreje nålen, men de kan ikke flytte den. En magnet tæt på kan godt, for den er nærmest den ene ende."@da ]
-    [ f:figure "compass-use" ;
+    [ f:figure "compass-use" ; f:then ( f:kompas-hvilken-vej f:kompas-hjem ) ;
       f:text "Sådan gør du. Hold kompasset fladt, og vent, til {a:nålen} står stille. Drej så huset. Det er den runde æske med bogstaverne. Stop, når N står ved nålens nordende. Nu kan du læse alle retninger."@da ]
     [ f:figure "compass-core" ;
       f:text "Hvorfor er Jorden en magnet? Den er ikke en stang af magnetisk jern, for dybt nede er det alt for varmt. Men 2900 kilometer nede begynder et lag af {a:flydende jern}. Varmen vil ud, så varmt jern stiger op, og koldere jern synker. Samtidig drejer Jorden og vrider strømmene."@da ;
@@ -38,7 +41,7 @@ f:modul-kompas a f:Module ;
         [ f:claim "Den inderste kerne er fast, fordi trykket er så højt."@da ; f:title "Jordens kerne, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Jordens_kerne> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "compass-core" ;
       f:text "I jern er der elektroner, der kan flytte sig. Når de løber samme vej, hedder det elektrisk strøm. Strøm laver magnetisme, og det kan du prøve i emnet Elektromagnet."@da ]
-    [ f:figure "compass-core" ;
+    [ f:figure "compass-core" ; f:then ( f:kompas-i-gang ) ;
       f:text "Når {a:jernet} strømmer gennem Jordens magnetisme, kommer der ny strøm. Hvorfor kommer i emnet Induktion. Den nye strøm laver ny magnetisme. Sådan holder Jordens magnet sig selv i gang."@da ;
       f:sources (
         [ f:claim "Jern, der bevæger sig i et magnetfelt, laver strøm, og strømmen laver nyt magnetfelt."@da ; f:title "Dynamo theory, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Dynamo_theory> ; f:read "2026-12-25"^^xsd:date ] ) ]
@@ -51,7 +54,7 @@ f:modul-kompas a f:Module ;
       f:sources (
         [ f:claim "I 2005 lå polen ved 83 grader nord og 118 grader vest. I 2017 lå den ved 86 en halv grader nord og 173 grader vest."@da ; f:title "Jordens magnetpoler, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Jordens_magnetpoler> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Polerne flytter sig, fordi den ydre del af Jordens kerne ændrer sig."@da ; f:title "Jordens magnetpoler, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Jordens_magnetpoler> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "compass-off" ;
+    [ f:figure "compass-degrees" ; f:then ( f:kompas-grader ) ;
       f:text "Man måler fejlen i grader. Her er det ikke varme, men små dele af en omgang. Der går 360 grader på en hel omgang. I Danmark er fejlen lille nu. I år 1800 pegede nålen 18 grader forkert. Derfor bliver kort rettet."@da ;
       f:sources (
         [ f:claim "Kompasset viste 18 grader forkert i Danmark i år 1800."@da ; f:title "Magnetisk misvisning, Lex" ; f:url <https://lex.dk/magnetisk_misvisning> ; f:read "2026-12-25"^^xsd:date ] ) ]
@@ -63,7 +66,7 @@ f:modul-kompas a f:Module ;
       f:text "Hvor ved man det fra? Fra gammel lava. Når den er blevet til sten og køler videre ned, bliver små korn i den til magneter. De peger, som Jorden trækker, og så låser de sig fast. Derfor kan stenen vise, hvor nord var dengang."@da ;
       f:sources (
         [ f:claim "Lava bliver magnetisk, når den køler af, og beholder retningen."@da ; f:title "Palæomagnetisme, Lex" ; f:url <https://lex.dk/pal%C3%A6omagnetisme> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "compass-flip" ;
+    [ f:figure "compass-flip" ; f:then ( f:kompas-lava ) ;
       f:text "Hvordan ved man, hvor gammel stenen er? Nogle af atomerne i den går langsomt i stykker, og man ved, hvor hurtigt det går. Så måler man, hvor mange der er gået i stykker, og regner alderen ud. Mere kommer i emnet Halveringstid."@da ;
       f:sources (
         [ f:claim "Man finder en stens alder ved at måle radioaktive atomer og det, de er blevet til."@da ; f:title "Radiometrisk datering, Lex" ; f:url <https://lex.dk/radiometrisk_datering> ; f:read "2026-12-25"^^xsd:date ] ) ]
@@ -75,7 +78,7 @@ f:modul-kompas a f:Module ;
       f:text "Langt mod syd på Jorden er det omvendt. Dér vil {b:sydenden} ned. Helt oppe ved den magnetiske pol vil nålen stå lodret, og dér kan kompasset ikke vise vej."@da ;
       f:sources (
         [ f:claim "Hældningen er 0 grader ved ækvator og 90 grader ved polerne."@da ; f:title "Fugletræk, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Fugletr%C3%A6k> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "compass-dip" ;
+    [ f:figure "compass-dip" ; f:then ( f:kompas-ned f:kompas-hvor-virker-det ) ;
       f:text "Hvorfor går trækket skråt? Jordens magnet er inde i Jorden og ikke oppe på den. Ved ækvator er du lige langt fra begge poler, så nålen ligger vandret. Rejser du mod nord, kommer du nærmere den ene. Den er nede under dig, så {a:nordenden} peger mere og mere ned."@da ;
       f:sources (
         [ f:claim "Den lige vej til den magnetiske pol går ned under horisonten."@da ; f:title "Kompas, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Kompas> ; f:read "2026-12-25"^^xsd:date ] ) ]
@@ -83,9 +86,9 @@ f:modul-kompas a f:Module ;
       f:text "Du kan bygge et kompas. Stryg en synål med den samme ende af en magnet, samme vej mange gange. Læg nålen på en skive kork, og lad den flyde i en skål vand. Læg magneten langt væk."@da ;
       f:sources (
         [ f:claim "En nål, der er gnedet med en magnet og flyder på et blad, drejer sig mod nord."@da ; f:title "Kompas, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Kompas> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "compass-build" ;
+    [ f:figure "compass-build" ; f:then ( f:kompas-byg ) ;
       f:text "Nu drejer nålen langsomt og peger nord og syd. Hvilken ende er nord? I Danmark står Solen mod syd, når den er højest. Så peger din skygge mod nord. Den ende af nålen, der peger samme vej som skyggen, er nord."@da ]
-    [ f:figure "compass-fooled" ;
+    [ f:figure "compass-fooled" ; f:then ( f:kompas-forstyrrer f:kompas-brug ) ;
       f:text "Kompasset kan blive snydt. {a:Nålen} mærker alle træk på én gang. En magnet, en højttaler eller et stort stykke jern tæt på kan trække den skæv. Hold derfor afstand til biler, hegn og telefoner."@da ;
       f:sources (
         [ f:claim "Jern tæt på et kompas får det til at vise forkert."@da ; f:title "Kompas, Lex" ; f:url <https://lex.dk/kompas> ; f:read "2026-12-25"^^xsd:date ] ) ]
@@ -103,23 +106,25 @@ f:modul-kompas a f:Module ;
   ) ;
   f:tasks (
     f:kompas-med-uret
-    f:kompas-hvilken-vej
     f:kompas-drej
-    f:kompas-hjem
-    f:kompas-forstyrrer
     f:kompas-skjult-ende
-    f:kompas-byg
-    f:kompas-brug
+    f:kompas-hvilken-vej
+    f:kompas-hjem
+    f:kompas-i-gang
+    f:kompas-grader
     f:kompas-lava
-    f:kompas-hvor-virker-det
     f:kompas-ned
+    f:kompas-hvor-virker-det
+    f:kompas-byg
+    f:kompas-forstyrrer
+    f:kompas-brug
   ) .
 
 f:kompas-med-uret a f:OrderTask ; f:exercises f:kompas ;
-  f:prompt "Du står med næsen mod nord. Du drejer til højre, en kvart omgang ad gangen. Læg retningerne i rækkefølge. Begynd med den, du ser mod nu."@da ;
-  f:order ( "nord"@da "øst"@da "syd"@da "vest"@da ) ;
-  f:hint "Hvad har du ved højre hånd, når du ser mod nord?"@da ;
-  f:because "Til højre for nord ligger øst. Så kommer syd og til sidst vest. En gang til, og du ser mod nord igen."@da .
+  f:prompt "Du står med næsen mod nord. Du drejer til venstre, en kvart omgang ad gangen. Læg retningerne i rækkefølge. Begynd med den, du ser mod nu."@da ;
+  f:order ( "nord"@da "vest"@da "syd"@da "øst"@da ) ;
+  f:hint "Hvad har du ved venstre hånd, når du ser mod nord?"@da ;
+  f:because "Til venstre for nord ligger vest. Så kommer syd og til sidst øst. En gang til, og du ser mod nord igen."@da .
 
 f:kompas-hvilken-vej a f:SortTask ; f:exercises f:kompas ;
   f:prompt "Den orange ende af nålen peger mod nord. Den sorte pil viser, hvor du går. Går du mod øst, syd eller vest?"@da ;
@@ -227,3 +232,15 @@ f:kompas-hvor-virker-det-taage a f:Card ; f:label "tåge på havet"@da ; f:figur
 f:kompas-hvor-virker-det-mars a f:Card ; f:label "på Mars"@da ; f:figure "compass-c-mars" ; f:source <https://en.wikipedia.org/wiki/Magnetic_field_of_Mars> .
 f:kompas-hvor-virker-det-pol a f:Card ; f:label "ved den magnetiske pol"@da ; f:figure "compass-c-pole" ; f:source <https://en.wikipedia.org/wiki/Magnetic_dip> .
 f:kompas-hvor-virker-det-magnet a f:Card ; f:label "ved en stærk magnet"@da ; f:figure "magnet-c-pair-0" ; f:source <https://lex.dk/kompas> .
+
+f:kompas-i-gang a f:OrderTask ; f:exercises f:kompas ;
+  f:prompt "Hvordan holder Jordens magnet sig selv i gang? Læg det i rækkefølge. Begynd med varmen."@da ;
+  f:order ( "varmen dybt nede vil ud"@da "det flydende jern strømmer"@da "jernet går gennem Jordens magnetisme"@da "der kommer ny elektrisk strøm"@da "strømmen laver ny magnetisme"@da ) ;
+  f:hint "Hvad får jernet til at bevæge sig? Og hvad laver magnetisme?"@da ;
+  f:because "Varmen flytter jernet, og jernet laver strøm, når det går gennem magnetismen. Strømmen laver mere magnetisme, og så kan det blive ved, så længe der er varme nok."@da .
+
+f:kompas-grader a f:NumberTask ; f:exercises f:kompas ;
+  f:prompt "Du ser mod nord. Så drejer du til højre, til du ser mod vest. Hvor mange grader har du drejet?"@da ;
+  f:answer 270 ;
+  f:hint "En hel omgang er 360 grader, og en kvart omgang er 90. Hvor mange kvarte omgange er der til vest?"@da ;
+  f:because "Først øst, så syd, så vest. Det er 90 og 90 og 90, og det er 270 i alt. Til venstre var det kun 90."@da .
