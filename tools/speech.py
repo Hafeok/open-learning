@@ -46,7 +46,9 @@ SHORT = {"m/s": "meter i sekundet", "km/t": "kilometer i timen", "=": "er lig me
          "cm³": "kubikcentimeter", "dm³": "kubikdecimeter", "m³": "kubikmeter",
          "mm": "millimeter", "cm": "centimeter", "dm": "decimeter", "km": "kilometer", "kg": "kilo", "hPa": "hektopascal",
          "f.eks.": "for eksempel", "bl.a.": "blandt andet", "osv.": "og så videre", "dvs.": "det vil sige",
-         "ca.": "cirka", "kl.": "klokken", "pr.": "per", "nr.": "nummer", "+": "plus"}
+         "ca.": "cirka", "kl.": "klokken", "pr.": "per", "nr.": "nummer", "+": "plus",
+         # The German letters by themselves. The Danish voice does not know them.
+         "Ä": "æ", "ä": "æ", "Ö": "ø", "ö": "ø", "Ü": "y", "ü": "y", "ß": "es sæt", "ẞ": "es sæt"}
 LETTERS = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ",
                    "a be ce de e æf ge hå i jåd kå æl æm æn o pe ku ær æs te u ve dobbeltve eks y sæt æ ø å".split()))
 SPELT = r"\b(?:[ACGTU]{3}|AB|AC|AA|BC|CO|OH|HO|FN|VM|EM|UV|GPS|HB|HCl|KBr|NaCl|KCl)\b"  # the genetic code, and abbreviations
