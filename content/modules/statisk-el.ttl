@@ -6,78 +6,83 @@
 # - Ens ladninger skubber, og forskellige trækker. Rækkerne af bolde følger af det.
 # - Når en ballon gnides mod hår, går elektroner fra håret til ballonen.
 # Minus hedder elektroner i Atomer. Her hedder det kun minus.
+# Afstand: det omvendte af halv afstand. Coulombs lov giver en fjerdedel.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# I figurerne er antallet af ladninger valgt. Der er de samme før og efter.
 
 f:modul-statisk-el a f:Module ;
   f:teaches f:statisk-el ;
   f:question "Hvorfor stritter håret, når du tager huen af?"@da ;
   f:steps (
-    [ f:figure "static-balloon-hair" ;
+    [ f:figure "static-rub-and-stick" ;
       f:text "Prøv selv. Gnid en ballon mod dit hår, og hold den op til en væg. Den bliver hængende, helt uden lim."@da ]
-    [ f:figure "static-two-kinds" ;
+    [ f:figure "static-lens" ;
       f:text "Det skyldes noget, der hedder elektrisk ladning. Der findes to slags. De hedder {a:plus} og {b:minus}."@da ]
-    [ f:figure "static-neutral" ;
+    [ f:figure "static-partners" ; f:then ( f:statisk-el-for-meget ) ;
       f:text "Der er ladning i alle ting. For det meste er der lige meget {a:plus} og {b:minus}. Så mærker du ingenting. Det hedder neutral."@da ]
-    [ f:figure "static-neutral" ;
+    [ f:figure "static-same-sum" ; f:then ( f:statisk-el-mangler ) ;
       f:text "Ladning kan ikke laves, og den kan ikke forsvinde. Den kan kun flytte sig. Tæller du al {a:plus} og {b:minus} med før og efter, er der altid lige meget. Det har passet i alle forsøg, man har lavet."@da ;
       f:sources (
         [ f:claim "Elektrisk ladning er bevaret. Den bliver ikke til og forsvinder ikke."@da ; f:title "Elektrisk ladning" ; f:url <https://lex.dk/elektrisk_ladning> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "static-rub" ;
+    [ f:figure "static-rubbing" ; f:then ( f:statisk-el-bevaret f:statisk-el-gnide ) ;
       f:text "Når du gnider, flytter noget {b:minus} fra håret over på ballonen. Nu har ballonen for meget {b:minus}, og håret har for meget {a:plus}."@da ;
       f:sources (
         [ f:claim "Når man gnider to ting mod hinanden, flytter der elektroner fra den ene til den anden."@da ; f:title "Gnidningselektricitet" ; f:url <https://lex.dk/gnidningselektricitet> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "static-attract" ;
+    [ f:figure "static-let-go" ; f:then ( f:statisk-el-par f:statisk-el-raekke ) ;
       f:text "{a:Plus} og {b:minus} trækker i hinanden. To {a:plus} skubber til hinanden. Det gør to {b:minus} også."@da ]
-    [ f:figure "static-close" ;
+    [ f:figure "static-closer" ; f:then ( f:statisk-el-afstand ) ;
       f:text "Afstanden betyder meget. Kommer {a:plus} og {b:minus} dobbelt så tæt på hinanden, trækker de 4 gange så hårdt. Derfor skal ballonen helt hen til væggen, før det virker."@da ;
       f:sources (
         [ f:claim "Kraften bliver 4 gange så stor, når afstanden er den halve."@da ; f:title "Coulombs lov" ; f:url <https://lex.dk/Coulombs_lov> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "static-hair" ;
+    [ f:figure "static-hair-rises" ; f:then ( f:statisk-el-ti-bolde ) ;
       f:text "En hue kan gøre det samme som ballonen. Bagefter har alle hårene for meget {a:plus}. De skubber til hinanden, og derfor stritter de."@da ]
-    [ f:figure "static-wall" ;
+    [ f:figure "static-wall-moves" ; f:then ( f:statisk-el-ting ) ;
       f:text "Væggen er neutral. Ballonens {b:minus} skubber væggens {b:minus} lidt væk. Så er væggens {a:plus} tættest på, og det trækker i ballonen."@da ]
-    [ f:figure "static-conduct" ;
+    [ f:figure "static-metal-runs" ;
       f:text "Hvorfor kan man ikke gnide en ske af metal? I metal kan {b:minus} løbe frit, og det løber ud gennem din hånd. I plast og gummi bliver det siddende. Derfor falder ballonen først ned efter lang tid."@da ]
-    [ f:figure "static-balloon-hair" ;
+    [ f:figure "static-damp" ; f:then ( f:statisk-el-fugt ) ;
       f:text "Ballonen falder hurtigst ned på en fugtig dag. Der er mere vand i luften, og det hjælper ladningen med at slippe væk. Derfor får du flest stød om vinteren, når luften indenfor er tør."@da ]
-    [ f:figure "static-spark" ;
+    [ f:figure "static-gap" ;
       f:text "Er der meget for meget {b:minus} et sted, kan det springe gennem luften. Så ser du en gnist. Et lyn er en kæmpestor gnist."@da ]
-    [ f:figure "static-cloud" ;
+    [ f:figure "static-cloud-sorts" ;
       f:text "Et lyn begynder inde i en tordensky. Små stykker is og hagl støder sammen, ligesom ballonen mod håret. {a:Plus} samler sig øverst og {b:minus} nederst. Forskerne ved endnu ikke helt præcist, hvordan lynet starter."@da ;
       f:sources (
         [ f:claim "I en tordensky bliver plus ført op mod toppen."@da ; f:title "Lyn" ; f:url <https://lex.dk/lyn> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "static-thunder" ;
+    [ f:figure "static-count-seconds" ; f:then ( f:statisk-el-lynet f:statisk-el-lyn-afstand ) ;
       f:text "Lynet gør luften op mod 30.000 grader varm. Den udvider sig så hurtigt, at det siger brag. Lyset ser du med det samme, men {b:lyden} skal bruge cirka 3 sekunder på hver kilometer. Så du kan tælle dig til, hvor langt væk det er."@da ;
       f:sources (
         [ f:claim "Lyden er cirka 3 sekunder forsinket for hver kilometer."@da ; f:title "Lyn" ; f:url <https://lex.dk/lyn> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Et lyn gør luften cirka 30.000 grader varm."@da ; f:title "Lyn" ; f:url <https://lex.dk/lyn> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "static-rod" ;
+    [ f:figure "static-rod-saves" ;
       f:text "{b:En lynafleder} er en metalstang med en ledning ned i jorden. Rammer {a:lynet}, løber ladningen udenom huset. Er du ude i tordenvejr, så gå ind i et hus eller en bil. Stå aldrig under et træ."@da ;
       f:sources (
         [ f:claim "I tordenvejr skal man søge indendørs eller ind i en bil og holde sig fra høje træer."@da ; f:title "Fup og fakta om lyn, Bolius" ; f:url <https://www.bolius.dk/fup-og-fakta-om-lyn-16530> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "I tordenvejr er man sikrest i et hus eller en bil og aldrig under et træ."@da ; f:title "Lightning safety" ; f:url <https://en.wikipedia.org/wiki/Lightning_safety> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "En lynafleder fanger lynet og leder det ned i jorden uden om huset."@da ; f:title "Lynafleder" ; f:url <https://lex.dk/lynafleder> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "static-two-kinds" ;
+    [ f:figure "static-names" ; f:then ( f:statisk-el-kaede ) ;
       f:text "Hvad er ladning så helt inderst inde? Det kan ingen sige endnu. Man ved præcis, hvad den gør, og at der er to slags. Navnene {a:plus} og {b:minus} er bare noget, man har aftalt."@da ]
   ) ;
   f:tasks (
-    f:statisk-el-par
     f:statisk-el-for-meget
-    f:statisk-el-hvad-er-hvad
     f:statisk-el-mangler
-    f:statisk-el-ting
-    f:statisk-el-raekke
-    f:statisk-el-kaede
-    f:statisk-el-gnide
-    f:statisk-el-ti-bolde
-    f:statisk-el-lyn-afstand
     f:statisk-el-bevaret
+    f:statisk-el-gnide
+    f:statisk-el-par
+    f:statisk-el-raekke
+    f:statisk-el-afstand
+    f:statisk-el-ti-bolde
+    f:statisk-el-ting
+    f:statisk-el-fugt
     f:statisk-el-lynet
+    f:statisk-el-lyn-afstand
+    f:statisk-el-kaede
+    f:statisk-el-hvad-er-hvad
     f:statisk-el-vogne
   ) .
 
@@ -190,3 +195,15 @@ f:statisk-el-vogne a f:OrderTask ; f:exercises f:statisk-el ;
   f:order ( "vognen på 1 kilo"@da "vognen på 2 kilo"@da "vognen på 5 kilo"@da "vognen på 10 kilo"@da ) ;
   f:hint "Skubbet er lige stort. Hvem er lettest at få i gang?"@da ;
   f:because "Minus skubber til minus, og et skub er et skub. Det samme skub giver den letteste vogn mest fart."@da .
+
+f:statisk-el-afstand a f:NumberTask ; f:exercises f:statisk-el ;
+  f:prompt "Plus og minus trækker i hinanden. Nu flytter du dem, så de er dobbelt så langt fra hinanden. Hvor mange gange svagere bliver trækket?"@da ;
+  f:answer 4 ;
+  f:hint "Hvad sker der med trækket, når de kommer dobbelt så tæt på? Gå den anden vej."@da ;
+  f:because "Dobbelt så tæt på giver 4 gange så hårdt et træk. Så giver dobbelt så langt væk et træk, der er 4 gange svagere."@da .
+
+f:statisk-el-fugt a f:OrderTask ; f:exercises f:statisk-el ;
+  f:prompt "Du gnider fire ens balloner lige meget og sætter dem på fire vægge. Læg den først, der falder ned først."@da ;
+  f:order ( "ude på en mur, som regnen rammer"@da "i badeværelset lige efter et varmt bad"@da "i stuen på en lun dag med regn"@da "i stuen på en tør dag med hård frost"@da ) ;
+  f:hint "Hvad hjælper ladningen med at slippe væk?"@da ;
+  f:because "Jo mere vand der er i luften, jo hurtigere slipper ballonens minus væk. Regnen gør både ballon og mur våde. Badeværelset er fuldt af damp. Om vinteren er luften indenfor meget tør."@da .

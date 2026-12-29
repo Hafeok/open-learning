@@ -3,44 +3,46 @@
 
 # Kobling: formler og negative tal sammen med temperatur, dele, gange og talfølger.
 # Kontrol af facit: hver temperatur er regnet om begge veje i et særskilt script. Går opgaven baglæns, er alle hele tal fra minus 1000 til 1000 prøvet, og præcis ét passer.
+# Halvere: 64, 32, 16, 8, 4, 2, 1 er 6 halveringer.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 
 f:modul-to-termometre a f:Module ;
   f:teaches f:to-termometre ;
   f:question "Er der en temperatur, hvor de to slags termometre viser det samme tal?"@da ;
   f:steps (
-    [ f:figure "thermo-pair" ;
+    [ f:figure "twin-same-water" ;
       f:text "Det samme vand, to termometre. Is smelter ved {a:0 celsius} og {b:32 fahrenheit}. Vand koger ved {a:100 celsius} og {b:212 fahrenheit}. De måler det samme, men med hver sine tal. Mødes tallene nogensinde?"@da ;
       f:sources (
         [ f:claim "Vand fryser ved 32 og koger ved 212 grader fahrenheit."@da ;
           f:title "fahrenheit (Lex)" ; f:url <https://lex.dk/fahrenheit> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "thermo-pair-steps" ;
+    [ f:figure "twin-five-nine" ; f:then ( f:to-termometre-kun-stigning ) ;
       f:text "Fra is til kogende vand er der 100 trin i celsius og 180 i fahrenheit. Del begge med 20. Så går {a:5 trin} op mod {b:9 trin}. Alle trin er lige store på hver skala, så det passer hele vejen, også under is."@da ]
-    [ f:figure "thermo-pair-steps" ;
+    [ f:figure "twin-jumps" ; f:then ( f:to-termometre-tredive ) ;
       f:text "Nu kan du finde 20 grader uden en formel. Begynd ved {b:32}, og læg 9 til fire gange: 41, 50, 59, {b:68}. Det virker, men det er langsomt. Hvor mange gange skulle du lægge til for at nå 200 celsius?"@da ]
-    [ f:figure "thermo-pair-formula" ;
+    [ f:figure "twin-formula" ;
       f:text "En formel gør det med det samme. {a:c} er grader i celsius, og {b:f} er grader i fahrenheit. Del c med 5, så ved du, hvor mange spring der er. Gang med 9. Læg de 32 til, som fahrenheit begynder med."@da ;
       f:sources (
         [ f:claim "Fahrenheit er celsius gange 9 delt med 5 plus 32."@da ;
           f:title "fahrenheit (Lex)" ; f:url <https://lex.dk/fahrenheit> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "thermo-pair-formula" ;
+    [ f:figure "twin-machine" ; f:then ( f:to-termometre-femogtyve ) ;
       f:text "Prøv med {a:20}. 20 delt med 5 er 4. 4 gange 9 er 36, og 36 plus 32 er {b:68}. Det er det samme, som du fandt med springene."@da ]
-    [ f:figure "thermo-pair-formula" ;
+    [ f:figure "twin-between" ; f:then ( f:to-termometre-hele-tal ) ;
       f:text "Hvad så med 37 celsius? 5 går ikke op i 37, så svaret er ikke et helt tal. 35 celsius er 95 fahrenheit. 1 celsius mere er lidt under 2 fahrenheit mere, så 2 mere er lidt under 4. Derfor er 37 celsius lidt under 99."@da ]
-    [ f:figure "thermo-pair-negative" ;
+    [ f:figure "twin-below" ; f:then ( f:to-termometre-minus-femten ) ;
       f:text "Under nul virker den også. {a:Minus 10} delt med 5 er minus 2. Minus 2 gange 9 er minus 18. Minus 18 plus 32 er {b:14}. Så det kan være frost i celsius og stadig over nul i fahrenheit."@da ]
-    [ f:figure "thermo-pair-back" ;
+    [ f:figure "twin-back" ; f:then ( f:to-termometre-fra-frost f:to-termometre-ovnen ) ;
       f:text "Baglæns gør du det modsatte i omvendt rækkefølge. Fra {b:50 fahrenheit} trækker du 32 fra. De kom på til sidst, så de skal af først. Del de 18 med 9, og gang med 5. Det er {a:10 celsius}."@da ]
-    [ f:figure "thermo-pair-table" ;
+    [ f:figure "twin-lead" ; f:then ( f:to-termometre-forspring ) ;
       f:text "Nu til spørgsmålet. Ved {a:0} er fahrenheit 32 foran. Ved {a:minus 10} er det 24 foran, og så 16 og 8. Forspringet bliver 8 mindre for hver 10 grader ned. Kan du se, hvor det ender?"@da ]
-    [ f:figure "thermo-pair-meet" ;
+    [ f:figure "twin-meet" ; f:then ( f:to-termometre-meget-koldt ) ;
       f:text "Ved minus 40 er forspringet væk. {a:Minus 40 celsius} er {b:minus 40 fahrenheit}. Går du længere ned, er fahrenheit bagud. Derfor er der kun ét sted, hvor de mødes."@da ]
-    [ f:figure "thermo-pair-meet" ;
+    [ f:figure "twin-proof" ;
       f:text "Prøv efter med formlen. Minus 40 delt med 5 er minus 8. Minus 8 gange 9 er minus 72. Minus 72 plus 32 er {b:minus 40}. Tabellen viste vejen, og formlen beviste det."@da ]
-    [ f:figure "thermo-pair-thumb" ;
+    [ f:figure "twin-thumb" ; f:then ( f:to-termometre-tommelfinger ) ;
       f:text "I hovedet kan du snyde lidt: gang med 2, og læg 30 til. Fra 20 får du 70, og det {b:rigtige} er 68. Ved {a:10} passer det præcist. Jo længere du er fra 10, jo mere tager du fejl."@da ]
-    [ f:figure "thermo-pair-fixed" ;
+    [ f:figure "twin-halves" ;
       f:text "Hvorfor netop 32? Fahrenheit byggede på en skala fra danskeren Ole Rømer. Han gangede tallene med 4, så de blev nemmere at regne med. Til is og vand valgte han 32. En af grundene er, at det kan halveres fem gange uden brøker: 16, 8, 4, 2, 1."@da ;
       f:sources (
         [ f:claim "Fahrenheit gangede tallene på Rømers skala med 4 og valgte blandt andet 32, fordi det kan halveres fem gange uden brøker."@da ;
@@ -48,9 +50,9 @@ f:modul-to-termometre a f:Module ;
         [ f:claim "Ole Rømers arbejde med termometre inspirerede Fahrenheit."@da ;
           f:title "Ole Rømer (Lex)" ; f:url <https://lex.dk/Ole_R%C3%B8mer> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "thermo-pair-fixed" ;
+    [ f:figure "twin-marks" ; f:then ( f:to-termometre-halvere ) ;
       f:text "Hvorfor er det smart at kunne halvere? Man kan dele stykket fra 0 til 32 på midten igen og igen. Efter fem gange er der en streg for hver grad. Så behøver man kun at kunne finde midten."@da ]
-    [ f:figure "thermo-pair-fixed" ;
+    [ f:figure "twin-fixed" ; f:then ( f:to-termometre-ny-skala ) ;
       f:text "Hans nul var is, vand og et salt, der hedder ammoniumklorid. Kroppens varme satte han til {b:96}, og det er 3 gange 32. Men kroppens varme svinger. Derfor brugte man senere kogende vand i stedet, og skalaen blev strakt lidt. Nu er kroppen mellem 98 og 99."@da ;
       f:sources (
         [ f:claim "Nulpunktet var en blanding af is, vand og ammoniumklorid, og kroppens temperatur blev sat til 96, tre gange 32."@da ;
@@ -58,7 +60,7 @@ f:modul-to-termometre a f:Module ;
         [ f:claim "Kroppens temperatur svingede for meget, så senere brugte man vandets kogepunkt, og kroppen blev til 98,6."@da ;
           f:title "fahrenheit (Lex)" ; f:url <https://lex.dk/fahrenheit> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "thermometer-coldest" ;
+    [ f:figure "twin-floor" ; f:then ( f:to-termometre-koldest-foerst ) ;
       f:text "Sæt minus 300 celsius ind i formlen. Den svarer minus 508 fahrenheit. Men så koldt kan intet blive. Bunden er cirka minus 273 celsius. Formlen regner rigtigt, men den ved ikke, hvad der findes."@da ;
       f:sources (
         [ f:claim "Den lavest mulige temperatur er minus 273,15 grader celsius."@da ;
@@ -66,21 +68,22 @@ f:modul-to-termometre a f:Module ;
       ) ]
   ) ;
   f:tasks (
+    f:to-termometre-kun-stigning
     f:to-termometre-tredive
     f:to-termometre-femogtyve
-    f:to-termometre-minus-tyve
-    f:to-termometre-minus-femten
-    f:to-termometre-fra-fahrenheit
-    f:to-termometre-fra-frost
-    f:to-termometre-meget-koldt
-    f:to-termometre-ovnen
-    f:to-termometre-kun-stigning
-    f:to-termometre-forspring
-    f:to-termometre-tommelfinger
-    f:to-termometre-koldest-foerst
-    f:to-termometre-dobbelt
     f:to-termometre-hele-tal
+    f:to-termometre-minus-femten
+    f:to-termometre-fra-frost
+    f:to-termometre-ovnen
+    f:to-termometre-forspring
+    f:to-termometre-meget-koldt
+    f:to-termometre-tommelfinger
+    f:to-termometre-halvere
     f:to-termometre-ny-skala
+    f:to-termometre-koldest-foerst
+    f:to-termometre-minus-tyve
+    f:to-termometre-fra-fahrenheit
+    f:to-termometre-dobbelt
   ) .
 
 f:to-termometre-tredive a f:NumberTask ; f:exercises f:to-termometre ;
@@ -173,3 +176,9 @@ f:to-termometre-ny-skala a f:NumberTask ; f:exercises f:to-termometre ;
   f:answer 30 ;
   f:hint "Hvor mange af dine trin er der fra is til kogende vand? Hvor mange er der for hver celsius?"@da ;
   f:because "Der er 200 trin, altså 2 for hver celsius. 2 gange 20 er 40, og minus 10 plus 40 er 30."@da .
+
+f:to-termometre-halvere a f:NumberTask ; f:exercises f:to-termometre ;
+  f:prompt "Et termometer har kun to streger: 0 og 64. Du finder midten og sætter en ny streg. Så finder du midten af alle stykkerne igen. Hvor mange gange skal du gøre det, før der er en streg for hver grad?"@da ;
+  f:answer 6 ;
+  f:hint "Hvor lange er stykkerne efter den første gang? Bliv ved, til de er 1 lange."@da ;
+  f:because "Stykkerne er 64 lange og bliver 32, 16, 8, 4, 2 og 1. Det er 6 gange."@da .

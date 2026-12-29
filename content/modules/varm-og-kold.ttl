@@ -13,66 +13,72 @@
 #   temperatur som vandet. Tun og sværdfisk er undtagelser og er ikke med.
 #
 # Chili og mynte virker på de samme følere som varme og kulde.
+# Isterningerne: metal leder varme bedst, så træ, og uld med luft i dårligst. Isen, pladen og brættet er lige store.
+# Efter badet: fordampning tager varme, og blæst gør den hurtigere.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Koppens kurve er en almindelig afkøling uden tal. Prikkerne er varme og ikke rigtige ting.
 
 f:modul-varm-og-kold a f:Module ;
   f:teaches f:varm-og-kold ;
   f:question "Kan din hånd tage fejl af, hvad der er koldest?"@da ;
   f:steps (
-    [ f:figure "cold-to-hot" ;
+    [ f:figure "feel-row" ; f:then ( f:varm-og-kold-vand ) ;
       f:text "Is er {b:koldt}. Vand fra hanen er varmere end is. Din krop er varmere end vandet, og te kan være endnu {a:varmere}. Man kan stille ting på række fra koldest til varmest."@da ]
-    [ f:figure "heat-flows" ;
+    [ f:figure "feel-ice" ; f:then ( f:varm-og-kold-hvilken-vej ) ;
       f:text "Varme flytter sig altid fra det varme til det kolde. Læg {b:is} i saft. Isen sender ikke kulde ud. Det er {a:saftens varme}, der løber ind i isen. Kulde er bare, at der er mindre varme."@da ]
-    [ f:figure "heat-even" ;
+    [ f:figure "feel-cup" ; f:then ( f:varm-og-kold-tre-glas-orden ) ;
       f:text "En varm kop bliver kold helt af sig selv, for {a:varmen} løber ud i stuen. Når koppen og stuen er lige varme, stopper det. Koppen bliver aldrig koldere end stuen af at stå der."@da ]
-    [ f:figure "hand-feels" ;
+    [ f:figure "feel-hand" ; f:then ( f:varm-og-kold-haanden ) ;
       f:text "Din hånd mærker forskellen. Er noget {b:koldere} end hånden, føles det koldt. Er det {a:varmere} end hånden, føles det varmt."@da ]
-    [ f:figure "three-bowls" ;
+    [ f:figure "feel-bowls-before" ;
       f:text "Prøv det her. Hold den ene hånd i {b:koldt vand} og den anden i {a:varmt vand}, mens en voksen langsomt tæller til tres. Vandet må ikke brænde. Put så begge hænder i det lunkne vand."@da ]
-    [ f:figure "three-bowls" ;
+    [ f:figure "feel-bowls-after" ; f:then ( f:varm-og-kold-lunkent-vand ) ;
       f:text "Det lunkne vand føles varmt for den hånd, der var kold, og koldt for den hånd, der var varm. Det er det samme vand! Så ja, din hånd kan tage fejl."@da ;
       f:sources (
         [ f:claim "Lunkent vand føles både varmt og koldt, når hænderne kommer fra koldt og varmt vand."@da ; f:title "Contrast effect" ; f:url <https://en.wikipedia.org/wiki/Contrast_effect> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "spoon-and-wood" ;
+    [ f:figure "feel-metal" ; f:then ( f:varm-og-kold-samme-stue ) ;
       f:text "En ske af {b:metal} og en klods af {a:træ} har ligget i den samme stue. De er lige varme. Men metal tager hurtigt varmen fra din hånd, så metallet føles koldest."@da ;
       f:sources (
         [ f:claim "Træ føles varmere end metal, selv om de har stået i samme rum."@da ; f:title "Varme" ; f:url <https://lex.dk/varme> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "warm-inside" ;
+    [ f:figure "feel-inside" ; f:then ( f:varm-og-kold-dyr-i-koldt-vand ) ;
       f:text "Nogle dyr {a:laver selv varme}. En hval er varm indeni, også i iskoldt vand. En torsk er næsten lige så kold som {b:vandet}."@da ;
       f:sources (
         [ f:claim "Pattedyr og fugle holder selv varmen, og fisk gør som regel ikke."@da ; f:title "Homotermi" ; f:url <https://lex.dk/homotermi> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "hand-feels" ;
+    [ f:figure "feel-bath" ;
       f:text "Hvordan mærker huden det? Der sidder bittesmå følere i den. Nogle melder {a:varmere}, og andre melder {b:koldere}. De melder mest, når noget ændrer sig. Derfor føles badevandet kun rigtig varmt i begyndelsen."@da ]
-    [ f:figure "heat-chili" ;
+    [ f:figure "feel-chili" ;
       f:text "Din tunge kan også blive snydt. {a:Chili} føles brændende, og {b:mynte} føles kold. Men de er lige så varme som stuen. De har stoffer i sig, der tænder de samme følere, som varme og kulde gør."@da ;
       f:sources (
         [ f:claim "Mentol fra mynte virker på de følere i huden, der mærker kulde."@da ; f:title "Mentol" ; f:url <https://lex.dk/mentol> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Chili tænder den føler, der mærker varme."@da ; f:title "David Julius" ; f:url <https://lex.dk/David_Julius> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "hat-keeps-warm" ;
+    [ f:figure "feel-hat" ; f:then ( f:varm-og-kold-laver-selv-varme f:varm-og-kold-isterninger ) ;
       f:text "Din krop laver også selv varme. En hue laver ingen varme. Den holder på {a:varmen fra kroppen}, så den ikke slipper væk."@da ]
-    [ f:figure "heat-rub" ;
+    [ f:figure "feel-rub" ;
       f:text "Man kan også lave varme med bevægelse. {a:Gnid hænderne} hårdt mod hinanden, og tæl til tyve. De bliver varme. En hammer bliver også varm, når man slår mange gange."@da ]
-    [ f:figure "heat-sweat" ;
+    [ f:figure "feel-sweat" ; f:then ( f:varm-og-kold-efter-badet ) ;
       f:text "Bliver kroppen for varm, sveder du. Når {b:sveden} tørrer, tager den {a:varme} med sig væk fra huden. Slik på håndryggen, og pust. Kan du mærke det?"@da ;
       f:sources (
         [ f:claim "Når sved fordamper, fjerner den varme fra kroppen."@da ; f:title "Sved" ; f:url <https://lex.dk/sved> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
   ) ;
   f:tasks (
-    f:varm-og-kold-haanden
     f:varm-og-kold-vand
-    f:varm-og-kold-steder
-    f:varm-og-kold-sol-og-skygge
-    f:varm-og-kold-samme-stue
+    f:varm-og-kold-hvilken-vej
+    f:varm-og-kold-tre-glas-orden
+    f:varm-og-kold-haanden
     f:varm-og-kold-lunkent-vand
+    f:varm-og-kold-samme-stue
     f:varm-og-kold-dyr-i-koldt-vand
     f:varm-og-kold-laver-selv-varme
-    f:varm-og-kold-hvilken-vej
+    f:varm-og-kold-isterninger
+    f:varm-og-kold-efter-badet
+    f:varm-og-kold-steder
+    f:varm-og-kold-sol-og-skygge
     f:varm-og-kold-kop-koeler-orden
-    f:varm-og-kold-tre-glas-orden
   ) .
 
 f:varm-og-kold-haanden a f:SortTask ; f:exercises f:varm-og-kold ;
@@ -209,3 +215,15 @@ f:varme-is a f:Card ; f:label "is"@da ; f:figure "thing-ice" ; f:source <https:/
 f:varme-sne a f:Card ; f:label "sne"@da ; f:figure "thing-snow" ; f:source <https://lex.dk/varme> .
 f:varme-te a f:Card ; f:label "varm te"@da ; f:figure "hot-tea" ; f:source <https://lex.dk/varme> .
 f:varme-bad a f:Card ; f:label "varmt bad"@da ; f:figure "hot-bath" ; f:source <https://lex.dk/varme> .
+
+f:varm-og-kold-isterninger a f:OrderTask ; f:exercises f:varm-og-kold ;
+  f:prompt "Du har fire ens isterninger. I stuen ligger den ene i en tyk uldhue, den anden på et bræt af træ og den tredje på en stor, tyk plade af metal. Den fjerde ligger også i en tyk uldhue, men i køleskabet. Læg den først, der smelter først."@da ;
+  f:order ( "på pladen af metal"@da "på brættet af træ"@da "i huen i stuen"@da "i huen i køleskabet"@da ) ;
+  f:hint "Isen smelter, når varme løber ind i den. Hvor går det hurtigt, og hvor går det langsomt?"@da ;
+  f:because "Metallet giver hurtigt varme til isen. Træ gør det langsomt. Huen laver ingen varme, den bremser bare varmen. Den holder stuens varme ude, ligesom den ellers holder din varme inde. I køleskabet er der næsten ingen varme at holde ude."@da .
+
+f:varm-og-kold-efter-badet a f:OrderTask ; f:exercises f:varm-og-kold ;
+  f:prompt "Du kommer op af badet. Stuen er lige varm hele tiden. Læg det først, hvor din hud mister varme hurtigst."@da ;
+  f:order ( "våd, og nogen blæser på dig"@da "våd, og luften står stille"@da "tør, men uden tøj på"@da "tør, og pakket ind i en tyk dyne"@da ) ;
+  f:hint "Hvad tager vandet med sig, når det tørrer? Og hvornår tørrer det hurtigst?"@da ;
+  f:because "Vand, der tørrer, tager varme med sig væk fra huden. Når nogen blæser, tørrer det hurtigere. Er du tør og pakket ind, slipper der kun lidt varme væk."@da .
