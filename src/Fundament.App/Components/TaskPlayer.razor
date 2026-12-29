@@ -4,22 +4,38 @@
 
 @if (task is null)
 {
+    string? onward = State.OnwardAfter(ConceptId);
     <main class="is-single">
-        <div class="f-stack">
-            <h1 class="title">Du har løst alle opgaverne her.</h1>
+        <div class="f-stack f-done">
+            <div class="f-raise">
+                @if (onward is not null)
+                {
+                    <ConceptNode Id="@onward" />
+                }
+                <ConceptNode Id="@ConceptId" />
+            </div>
+            <ReadAloud Text="@ButtonNames.AllSolved" />
             <div class="f-row label">
                 @if (CanGoBack)
                 {
                     <ActionButton Icon="back" Name="Tilbage" OnClick="GoBack" />
                 }
-                <ActionButton Icon="home" Name="Hjem" IsMain Href="hjem" />
+                @if (onward is not null)
+                {
+                    <ActionButton Icon="up" Name="@ButtonNames.Onward(State.Graph[onward].Label)" IsMain Href="@($"modul/{onward}")" />
+                }
+                else
+                {
+                    <ActionButton Icon="home" Name="Hjem" IsMain Href="hjem" />
+                }
             </div>
         </div>
     </main>
 }
 else if (showMastery)
 {
-    string? onward = State.Graph.Onward(opened, State.HasModule).FirstOrDefault();
+    // The one who came down for help goes back to that task. Others go on with what this one opened.
+    string? onward = State.CameFrom(ConceptId) ?? State.Graph.Onward(opened, State.HasModule).FirstOrDefault();
     <main class="is-single">
         <div class="f-stack f-done" role="status" @ref="done">
             <div class="f-raise">
@@ -89,14 +105,14 @@ else
                     {
                         <ActionButton Icon="back" Name="Tilbage" OnClick="GoBack" />
                     }
-                    <ActionButton Icon="check" Name="@(task is TryTask ? "Færdig" : "Svar")" IsMain aria-disabled="@(answer is null ? "true" : "false")" OnClick="AnswerAsync" />
+                    <ActionButton Icon="check" Name="@(task is TryTask ? "Færdig" : "Svar")" IsMain data-once="after" aria-disabled="@(answer is null ? "true" : "false")" OnClick="AnswerAsync" />
                     @if (task is TryTask && !showHint)
                     {
                         <ActionButton Icon="hint" Name="Et vink" OnClick="() => showHint = true" />
                     }
                     @if (Only is not null || lookingAt is not null)
                     {
-                        <ActionButton Icon="next" Name="Næste" OnClick="GoForward" data-aside />
+                        <ActionButton Icon="next" Name="Næste" OnClick="GoForward" data-aside data-once />
                     }
                     else if (Practice.HasOthers)
                     {
@@ -112,11 +128,11 @@ else
                     <div class="f-row label">
                         @if (justDone)
                         {
-                            <ActionButton Icon="built" Name="Se, hvad du har bygget" IsMain OnClick="ShowMastery" />
+                            <ActionButton Icon="built" Name="Se, hvad du har bygget" IsMain OnClick="ShowMastery" data-once />
                         }
                         else
                         {
-                            <ActionButton Icon="next" Name="@(Only is null ? "Næste opgave" : "Næste")" IsMain OnClick="Next" />
+                            <ActionButton Icon="next" Name="@(Only is null ? "Næste opgave" : "Næste")" IsMain OnClick="Next" data-once />
                         }
                     </div>
                 </div>
@@ -143,7 +159,7 @@ else
 @code {
     private RenderFragment Answer =>
         @<TaskAnswer Task="task!" Module="@State.ModuleFor(ConceptId)" Initial="@previous" Correct="@correct"
-                     AnswerChanged="a => answer = a" Submitted="AnswerAsync" />;
+                     AnswerChanged="Change" Submitted="AnswerAsync" />;
 
     private LearningTask? task;
     private string? answer;
@@ -180,15 +196,33 @@ else
     {
         if (Only is not null)
         {
-            State.RememberTask(ConceptId, Only.Id);
+            _ = State.RememberTaskAsync(ConceptId, Only.Id);
             earlier = [.. State.Progress.LastAnswers(ConceptId).Where(a => a.Task == Only.Id && Only.CanShow(a.Answer))];
             lookingAt = earlier.Count > 0 ? earlier.Count - 1 : null;
-            Show(current = Only, earlier.LastOrDefault()?.Answer);
+            Show(current = Only, State.DraftOf(Only) ?? earlier.LastOrDefault()?.Answer);
             return;
         }
 
-        current = State.CurrentTask(ConceptId) is { } id ? Practice.Find(id) : null;
-        ShowCurrent(current is null || IsSolved(current) ? NextAfter(null) : current);
+        current = State.PlaceIn(ConceptId).Task is { } id ? Practice.Find(id) : null;
+        if (current is null || IsSolved(current))
+        {
+            ShowCurrent(NextAfter(null));
+        }
+        else
+        {
+            // The child has been away, at the explanation or a step down. What it had put in is still there, so it can be put right.
+            string? last = State.Progress.LastAnswers(ConceptId).LastOrDefault(a => a.Task == current.Id && current.CanShow(a.Answer))?.Answer;
+            ShowCurrent(current, State.DraftOf(current) ?? last);
+        }
+    }
+
+    private void Change(string? given)
+    {
+        answer = given;
+        if (lookingAt is null || Only is not null)
+        {
+            _ = State.RememberDraftAsync(task!, given);
+        }
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -224,7 +258,7 @@ else
         Show(next, kept);
         if (next is not null)
         {
-            State.RememberTask(ConceptId, next.Id);
+            _ = State.RememberTaskAsync(ConceptId, next.Id);
         }
     }
 
@@ -301,8 +335,14 @@ else
 
     private async Task AnswerAsync()
     {
-        if (answer is null || saving)
+        if (saving)
         {
+            return;
+        }
+
+        if (answer is null)
+        {
+            await Device.PointAtMissingAsync();
             return;
         }
 

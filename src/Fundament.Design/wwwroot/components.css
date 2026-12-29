@@ -15,6 +15,11 @@ body{margin:0;background:var(--surface);color:var(--ink);font-family:var(--font-
 .b{color:var(--part-b);font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 button{font:inherit;color:inherit}
 :focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+/* What an answer still needs, shown when the child presses the grey button. */
+.is-missing{outline:6px solid var(--go);outline-offset:4px}
+/* A part of a drawing can have its neighbours on top of an outline, so there its own lines change. */
+svg .is-missing{outline:none}
+svg .is-missing :is(path,rect,circle,ellipse,polygon){stroke:var(--go) !important;stroke-width:6}
 
 /* Button */
 .f-btn{--press:calc(var(--target)*.08);min-height:var(--target);min-width:var(--target);padding:0 var(--space-3);display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);border:0;border-radius:var(--radius-big);background:var(--button);box-shadow:0 var(--press) 0 var(--button-edge);color:var(--bedrock);cursor:pointer;touch-action:manipulation}
@@ -192,6 +197,7 @@ button{font:inherit;color:inherit}
 
 /* MasteryTrack */
 .f-track{display:inline-flex;align-items:center;gap:var(--space-2)}
+.f-track .label{white-space:nowrap}
 .f-track ol{list-style:none;margin:0;padding:0;display:flex;gap:6px}
 .f-track li{width:44px;height:24px;border:3px solid var(--ink-soft);border-radius:var(--radius-round)}
 .f-on-colour .f-track li{border-color:currentColor}
@@ -311,6 +317,13 @@ button{font:inherit;color:inherit}
 .f-knob-face{fill:var(--ink);stroke:var(--surface);stroke-width:3}
 .f-knob path{fill:none;stroke:var(--surface);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .f-screen main.is-step{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+/* A long text gets the most room, and a little less size on a low screen, so its button is not below the edge. */
+@container(min-width:901px){
+  .f-screen main.is-step.is-wordy{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
+  .f-screen main.is-wordy>.f-stack{max-width:none}
+  .f-screen main.is-wordy .f-read p{max-width:none}
+}
+@media(max-height:820px){.f-screen main.is-wordy .f-read p{font-size:26px;line-height:36px}}
 /* The pad keeps its width, so all ten keys stay on the screen. The figure takes what is left. */
 .f-screen main.is-step:has(.f-pad){grid-template-columns:minmax(0,1fr) calc(5*var(--target) + 4*var(--space-2) + 2*var(--pad))}
 @container(max-width:900px){.f-screen main.is-step,.f-screen main.is-step:has(.f-pad){grid-template-columns:minmax(0,1fr)}}
@@ -380,6 +393,11 @@ input.f-answer{width:320px;text-align:center;color:var(--ink)}
 .app-trail{display:flex;gap:var(--space-2);align-items:center}
 .app-trail .f-btn--main svg{width:40px;height:40px}
 .app-trail .f-node{text-decoration:none}
+/* With a way back to a task, a narrow screen needs the room for its name. The drawing still tells which subject it is. */
+@media(max-width:800px){
+  .f-screen header .app-trail:has(>.f-btn.label) .f-node{width:var(--target);justify-content:center;padding:0}
+  .f-screen header .app-trail:has(>.f-btn.label) .f-node span{display:none}
+}
 /* With the size of the numbers in the header too, icons are enough. One row leaves room for the pad below. */
 @container(max-width:1200px){.f-screen header:has(.app-size) :is(.app-trail .f-node span,.f-track .label){display:none}.f-screen header:has(.app-size) .f-track li{width:36px}.f-screen header:has(.app-size) .app-trail .f-node{width:var(--target);justify-content:center;padding:0}}
 
@@ -618,6 +636,9 @@ button.app-pixel:not(:disabled):hover{background:#ffffff26}
   .f-screen main{padding-inline:12px;gap:var(--space-2)}
   .f-screen .f-pad{--target:calc((100vw - 80px)/5);gap:8px}
   .f-screen .f-read{--target:56px;gap:12px}
+  .f-screen main.is-wordy .f-read{align-items:start}
+  /* A step can be longer than the screen. The way onward stays at the lower edge, and the text goes up behind it. */
+  .f-screen main>.f-stack>.f-read+.f-row:last-child{position:sticky;align-self:stretch;justify-self:stretch;bottom:0;z-index:1;margin:0 calc(-1*var(--pad)) calc(-1*var(--pad-y));padding:var(--space-1) var(--pad) var(--space-2);border-radius:0 0 var(--radius-big) var(--radius-big);background:var(--surface)}
   .f-screen>header{--target:52px;padding-inline:12px}
   .f-screen>header>.f-row{gap:var(--space-1)}
   .f-row>input.f-answer:has(~.f-btn){flex:0 1 200px;min-width:0;padding-inline:var(--space-1)}

@@ -26,6 +26,9 @@ public static class ButtonNames
         ["giraffe"] = "Giraf", ["sea-turtle"] = "Havskildpadde", ["bee"] = "Bi", ["polar-bear"] = "Isbjørn",
     };
 
+    /// <summary>Said when a module has no task left. Not a button, but a text of the app itself, so it needs a recording as well.</summary>
+    public const string AllSolved = "Du har løst alle opgaverne her.";
+
     public static string Onward(string concept) => $"Videre til {concept}";
 
     public static string StepDown(string concept) => $"Gå et skridt ned: {concept}";
@@ -34,6 +37,7 @@ public static class ButtonNames
 
     /// <summary>Every name worth a recording: the fixed ones, the animals, the concepts with a module, and the ways between them.</summary>
     public static IEnumerable<string> In(ContentPackage package) => Fixed
+        .Append(AllSolved)
         .Concat(Animals.Values)
         .Concat(package.Modules
             .Select(m => package.Graph[m.ConceptId].Label)

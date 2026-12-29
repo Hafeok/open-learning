@@ -112,6 +112,11 @@ public sealed class Device(IJSRuntime js)
 
     public Task WriteAgeAsync(string profile, int? age) => WriteAsync($"fundament.age.{profile}", $"{age}");
 
+    /// <summary>Where the child is in the explanations. It stays on this device, also when a backup is made.</summary>
+    public async Task<Places> ReadPlacesAsync(string profile) => Places.Parse(await ReadAsync($"fundament.places.{profile}"));
+
+    public Task WritePlacesAsync(string profile, Places places) => WriteAsync($"fundament.places.{profile}", places.ToString());
+
     public Task<string?> ReadLastExportAsync() => ReadAsync(LastExportKey);
 
     public async Task ExportAsync(string fileName, string text, string date)
@@ -132,6 +137,12 @@ public sealed class Device(IJSRuntime js)
     /// <summary>Scrolls no further than it takes to show all of the element.</summary>
     public ValueTask RevealAsync(ElementReference element) =>
         Module.InvokeVoidAsync("reveal", element);
+
+    /// <summary>Begins at the top of a new step, with the way onward ready for Enter.</summary>
+    public ValueTask BeginStepAsync() => Module.InvokeVoidAsync("beginStep");
+
+    /// <summary>Shows what an answer still needs: the first empty place, or else the first thing to press.</summary>
+    public ValueTask PointAtMissingAsync() => Module.InvokeVoidAsync("pointAtMissing");
 
     public ValueTask CelebrateAsync() => Module.InvokeVoidAsync("celebrate");
 

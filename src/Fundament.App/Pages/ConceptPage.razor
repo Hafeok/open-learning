@@ -33,7 +33,7 @@
                 <h1 class="title">@State.Graph[Id].Label</h1>
                 @if (hasModule)
                 {
-                    <ActionButton Icon="play" Name="Gå i gang" IsMain="cameFrom is null" Href="@($"modul/{Id}")" />
+                    <ActionButton Icon="play" Name="Gå i gang" IsMain="cameFrom is null" Href="@($"modul/{Id}{(cameFrom is null ? "" : $"?fra={cameFrom.Id}")}")" />
                 }
                 else
                 {

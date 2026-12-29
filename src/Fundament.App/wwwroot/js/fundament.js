@@ -71,6 +71,49 @@ export function reveal(element) {
     element.querySelector('.f-btn--main')?.focus({ preventScroll: true });
 }
 
+export function beginStep() {
+    scrollTo(0, 0);
+    document.querySelector('main .f-btn--main')?.focus({ preventScroll: true });
+}
+
+// The answer button is grey until there is an answer. A press on it points at what is missing, without a word.
+export function pointAtMissing() {
+    const main = document.querySelector('main');
+    const missing = main?.querySelector('[aria-label$=": tomt"], .f-answer')
+        ?? [...main?.querySelectorAll('button:not(:disabled), input:not(:disabled), [tabindex="0"]') ?? []]
+            .find(e => !e.matches('.f-btn--speech, [aria-disabled=true]') && !e.closest('.f-row.label'));
+    if (missing) {
+        missing.scrollIntoView({ block: 'nearest' });
+        missing.classList.remove('is-missing');
+        void missing.offsetWidth; // Lets the same place be pointed at once more.
+        missing.classList.add('is-missing');
+        setTimeout(() => missing.classList.remove('is-missing'), 1500);
+    }
+}
+
+// Quick presses on the way onward are one press: the next would pass a step the child has not seen. An answer always counts, and
+// it starts the clock, so the reply is not passed either. A key that is held down is one press too.
+export function enableOneStep() {
+    let last = -Infinity;
+    document.addEventListener('click', e => {
+        const button = e.target.closest?.('[data-once]');
+        if (!button) {
+            return;
+        }
+
+        if (button.dataset.once !== 'after' && e.timeStamp - last < 300) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        last = e.timeStamp;
+    }, true);
+    document.addEventListener('keydown', e => {
+        if (e.repeat && e.target.closest?.('[data-once]')) {
+            e.preventDefault();
+        }
+    }, true);
+}
+
 // Three rising notes when a concept is mastered. Made here, so there is no file to fetch.
 export function celebrate() {
     try {
@@ -111,6 +154,7 @@ export function download(name, text) {
 
 // A press that rests on a button with a name says the name and does not press the button.
 export function enableNames(listener) {
+    enableOneStep();
     const rest = 600;
     let timer = 0;
     let start = null;

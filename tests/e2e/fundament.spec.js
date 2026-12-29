@@ -105,8 +105,14 @@ const expectAllOnScreen = async page => {
     expect(content.y + content.height).toBeLessThanOrEqual(footer.y);
 };
 
+// Two presses on the way onward faster than this are one, for the second would pass a step the child has not seen.
+const onward = async (page, name) => {
+    await page.waitForTimeout(300);
+    await page.getByRole('button', { name, exact: true }).click();
+};
+
 const answer = page => page.getByRole('button', { name: 'Svar' }).click();
-const next = page => page.getByRole('button', { name: 'Næste opgave' }).click();
+const next = page => onward(page, 'Næste opgave');
 
 test('explanation, wrong answer, foundation and back, mastery @touch', async ({ page }) => {
     await openTasks(page);
@@ -116,8 +122,8 @@ test('explanation, wrong answer, foundation and back, mastery @touch', async ({ 
     await expect(page.locator('main .f-btn--icon')).toHaveText(['', '']);
     await page.getByRole('button', { name: 'Se hvordan' }).click();
     await expect(page.getByRole('img', { name: 'Testfigur' })).toBeVisible();
-    await page.getByRole('button', { name: 'Næste', exact: true }).click();
-    await page.getByRole('button', { name: 'Prøv selv' }).click();
+    await onward(page, 'Næste');
+    await onward(page, 'Prøv selv');
 
     // Wrong order: a hint, no answer given away, and a step down that leads back to the same task.
     await place(page, 'båd', 1);
@@ -128,6 +134,8 @@ test('explanation, wrong answer, foundation and back, mastery @touch', async ({ 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Læse ord');
     await page.getByRole('link', { name: 'Tilbage til Sammensatte ord' }).click();
 
+    // What the child had answered is still there, so it can be put right.
+    await empty(page, 2);
     await place(page, 'hus', 1);
     await place(page, 'båd', 2);
     await answer(page);
@@ -141,7 +149,7 @@ test('explanation, wrong answer, foundation and back, mastery @touch', async ({ 
     }
 
     await cut(page, 'sne');
-    await page.getByRole('button', { name: 'Se, hvad du har bygget' }).click();
+    await onward(page, 'Se, hvad du har bygget');
     await expect(page.getByRole('status')).toContainText('Nu kan du bygge videre på Sammensatte ord.');
     await expect(page.getByRole('link', { name: 'Videre til Maskinord' })).toBeVisible();
 
@@ -335,7 +343,7 @@ test('a mirror follows what the child does, and the child makes the image alone 
     await expect(figureCell(1, 1)).toHaveAttribute('aria-pressed', 'false');
 
     // Two mirrors: a smaller angle gives more pictures. What the child draws can be wiped out again.
-    await page.getByRole('button', { name: 'Næste' }).click();
+    await onward(page, 'Næste');
     await expect(page.getByText('6 billeder', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Flere spejlbilleder' }).click();
     await expect(page.getByText('8 billeder', { exact: true })).toBeVisible();
@@ -346,7 +354,7 @@ test('a mirror follows what the child does, and the child makes the image alone 
     await expect(page.getByRole('button', { name: 'Visk ud' })).toBeDisabled();
 
     // Paper hides its word from the mirror until the child turns it. Clear plastic shows it on both sides.
-    await page.getByRole('button', { name: 'Næste' }).click();
+    await onward(page, 'Næste');
     await expect(page.getByRole('img', { name: 'I spejlet ses arkets tomme bagside' })).toBeVisible();
     await page.getByRole('button', { name: 'Vend arket' }).click();
     await expect(page.getByRole('img', { name: 'Ordet bil vender ind mod spejlet' })).toBeVisible();
@@ -355,7 +363,7 @@ test('a mirror follows what the child does, and the child makes the image alone 
     await expect(page.getByRole('img', { name: 'Ordet TUT står spejlvendt både på plasten og i spejlet' })).toBeVisible();
 
     // In a task the figure stays as it is. A copy is wrong, and it stays, so it can be put right.
-    await page.getByRole('button', { name: 'Prøv selv' }).click();
+    await onward(page, 'Prøv selv');
     await expect(figureCell(1, 1)).toHaveCount(0);
     for (const [row, column] of [[1, 1], [2, 1], [2, 2]]) {
         await imageCell(row, column).click();
@@ -450,7 +458,7 @@ test('the child turns up the size of the numbers, and it is remembered @touch', 
     }
 
     // It never runs out, and the size is there the next time.
-    await page.getByRole('button', { name: 'Se, hvad du har bygget' }).click();
+    await onward(page, 'Se, hvad du har bygget');
     await page.getByRole('button', { name: 'En opgave til' }).click();
     await expect(page.getByLabel('Dit svar')).toBeVisible();
     await page.goto('/');
@@ -490,6 +498,7 @@ f:m1 a f:CalculationTemplate ; f:exercises f:minus ; f:calculation "{a} + {b}" ;
         await page.keyboard.press('Enter');
         await expect(page.getByRole('img', { name: `${right} af 5 rigtige` })).toBeVisible();
         await expect(page.getByRole('button', { name: right < 5 ? 'Næste opgave' : 'Se, hvad du har bygget' })).toBeFocused();
+        await page.waitForTimeout(300); // Faster than this, the reply would be gone before it was seen.
         await page.keyboard.press('Enter');
     }
 
@@ -718,7 +727,7 @@ test('words are marked and full stops are put in a text by tapping @touch', asyn
     await word('kat,').click();
     await answer(page);
     await expect(page.getByRole('status')).toContainText('Ja. Fordi w1.');
-    await page.getByRole('button', { name: 'Næste opgave' }).click();
+    await next(page);
 
     await expect(word('Punktum efter bilen')).toHaveText('bilen');
     await word('Punktum efter regner').click();
@@ -1374,7 +1383,7 @@ ${ids.map(task => `${task} a f:NumberTask ; f:exercises f:${id} ; f:prompt "Skri
     for (let right = 1; right <= 5; right++) {
         await page.getByLabel('Dit svar').pressSequentially('3');
         await answer(page);
-        await page.getByRole('button', { name: right < 5 ? 'Næste opgave' : 'Se, hvad du har bygget' }).click();
+        await onward(page, right < 5 ? 'Næste opgave' : 'Se, hvad du har bygget');
     }
     await page.getByRole('link', { name: 'Hjem', exact: true }).click();
     await page.getByRole('link', { name: 'Mit træ' }).click();
@@ -1489,7 +1498,7 @@ test('five finished attempts at something without a right answer open the way @t
             await next(page);
         }
     }
-    await page.getByRole('button', { name: 'Se, hvad du har bygget' }).click();
+    await onward(page, 'Se, hvad du har bygget');
     await expect(page.getByRole('link', { name: 'Testudstilling, på tegnebrættet' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Testtegning, prøvet' })).toBeVisible();
     await page.getByRole('button', { name: 'En opgave til' }).click();
@@ -1527,7 +1536,7 @@ test('explanation and tasks take turns, and a figure can be moved @touch', async
     await page.getByRole('link', { name: /^Hvor mange\?/ }).click();
 
     // The knob, the slider and the button all move the same number.
-    const press = name => page.getByRole('button', { name, exact: true }).click();
+    const press = name => onward(page, name);
     const count = page.locator('#count');
     const slider = page.getByRole('slider', { name: 'Flyt figuren' });
     await expect(count).toHaveText('2');
@@ -1576,4 +1585,95 @@ test('explanation and tasks take turns, and a figure can be moved @touch', async
     await expect(page.getByText('Skriv 2.')).toBeVisible();
     await press('En anden opgave');
     await expect(page.getByText('Skriv 3.')).toBeVisible();
+
+    // Grey, the button says what is missing. A number that is begun waits while the child looks at the explanation.
+    const answer = page.getByLabel('Dit svar');
+    await page.getByRole('button', { name: 'Svar', exact: true }).click({ force: true });
+    await expect(page.locator('.is-missing')).toBeVisible();
+    await press('3');
+    await press('Se hvordan');
+    await expect(answer).toBeHidden();
+    await press('Til opgaven');
+    await expect(answer).toHaveValue('3');
+    await press('Svar');
+    for (const next of ['4', '5', '2']) {
+        await press('Næste opgave');
+        await expect(page.getByText(`Skriv ${next}.`)).toBeVisible();
+        await press(next);
+        await press('Svar');
+    }
+
+    // When everything is solved, the way leads on for the one who opens it again.
+    await page.getByRole('link', { name: 'Hjem' }).click();
+    await expect(page.locator('.app-home')).toBeVisible();
+    await page.goBack();
+    await press('Til opgaven');
+    await expect(page.getByText('Du har løst alle opgaverne her.')).toBeVisible();
+    await page.getByRole('link', { name: 'Videre til Plus' }).click();
+    await expect(page.getByText('Hvor mange i alt?')).toBeVisible();
+
+    // As long as the longest text there is, and the way onward is still on the screen.
+    await onward(page, 'Se hvordan');
+    await expect(page.locator('main .f-btn--main')).toBeInViewport({ ratio: 1 });
+});
+
+const openTurns = async (page, context) => {
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/')).concat(hashed('modules/turns.ttl', turns));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'turns', files } }));
+    await context.route('**/content/modules/turns.ttl', route => route.fulfill({ body: turns }));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: turns')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page);
+};
+
+test('the place in an explanation is remembered, and two quick presses are one', async ({ page, context }) => {
+    await openTurns(page, context);
+    await page.getByRole('link', { name: /^Hvor mange\?/ }).click();
+    await expect(page.getByText('Trin et.')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Næste', exact: true })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByText('Trin to.')).toBeVisible();
+
+    // No task is answered yet, and still the home screen and the step remember, also after a reload.
+    await page.reload();
+    await chooseProfile(page);
+    await page.getByRole('link', { name: /^Hvor mange\?/ }).click();
+    await expect(page.getByText('Trin to.')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Tilbage', exact: true }).click();
+    await expect(page.getByText('Trin et.')).toBeVisible();
+    await page.waitForTimeout(300);
+    await page.getByRole('button', { name: 'Næste', exact: true }).click({ clickCount: 3 });
+    await expect(page.getByText('Trin to.')).toBeVisible();
+    await expect(page.getByText('Skriv 1.')).toBeHidden();
+});
+
+test('the way back to a task holds two steps down, over home and a reload @touch', async ({ page, context }) => {
+    await openTurns(page, context);
+    const press = name => onward(page, name);
+    const down = async (from, to) => {
+        await press('Svar');
+        await page.getByRole('link', { name: `Gå et skridt ned: ${to}` }).click();
+        await page.getByRole('link', { name: 'Gå i gang' }).click();
+        await expect(page.getByRole('link', { name: `Tilbage til ${from}` })).toBeInViewport({ ratio: 1 });
+        await press('Til opgaven');
+    };
+    await page.evaluate(() => Blazor.navigateTo('/modul/gange'));
+    await press('Til opgaven'); // Straight from the question, without a look at the explanation.
+    await press('9');
+    await down('Gange', 'Plus');
+    await press('8');
+    await down('Plus', 'Tælle');
+    await page.getByRole('link', { name: 'Tilbage til Plus' }).click();
+    await expect(page.getByLabel('Dit svar')).toHaveValue('8');
+    await expect(page.getByRole('link', { name: 'Tilbage til Gange' })).toBeVisible();
+
+    // The home screen shows the task and not the help, and what was begun is still there.
+    await page.getByRole('link', { name: 'Hjem' }).click();
+    await page.reload();
+    await chooseProfile(page);
+    await page.getByRole('link', { name: /^Hvor mange gange\?/ }).click();
+    await expect(page.getByLabel('Dit svar')).toHaveValue('9');
 });

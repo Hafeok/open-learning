@@ -17,6 +17,14 @@
             }
         </header>
         <main class="app-dream">
+            @* The one who has chosen comes to go on, so the way comes before the reading. *@
+            @if (steps.Count > 0)
+            {
+                <section class="app-dream-next">
+                    <h2 class="label">Næste skridt</h2>
+                    <NextSteps Steps="steps" />
+                </section>
+            }
             <section class="app-dream-top">
                 <DreamPicture Dream="dream" />
                 <div class="f-stack">
@@ -57,6 +65,7 @@ else if (HasProfile)
 @code {
     private Dream? dream;
     private bool isChosen;
+    private IReadOnlyList<string> steps = [];
 
     [Parameter] public string Id { get; set; } = "";
 
@@ -66,6 +75,8 @@ else if (HasProfile)
         {
             dream = State.Dreams.FirstOrDefault(d => d.Id == Id);
             isChosen = State.Progress.Dream == Id;
+            steps = dream is null || !isChosen ? []
+                : State.NextSteps(State.Progress.PathTo(dream.Uses.Select(u => u.ConceptId)).Select(c => State.Graph[c]), 5);
         }
     }
 
