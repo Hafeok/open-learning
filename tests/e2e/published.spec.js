@@ -202,7 +202,6 @@ test('a subject without sound is not fetched, and its sound can be chosen again'
         await page.goto(host.url);
         await page.getByRole('button', { name: 'Profil 1' }).click();
         await page.evaluate(() => Blazor.navigateTo('modul/sammensatte-ord'));
-        await page.getByRole('button', { name: 'Se hvordan' }).click();
     };
 
     await page.goto(`${host.url}foraeldre/lyd`);
@@ -215,6 +214,7 @@ test('a subject without sound is not fetched, and its sound can be chosen again'
     // Neither the next visit nor opening the module tells the host anything.
     host.requests = [];
     await open();
+    await page.getByRole('button', { name: 'Se hvordan' }).click();
     await expect(page.getByRole('button', { name: 'Tilbage' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Læs op' })).toHaveCount(0);
     await page.waitForTimeout(1000);
@@ -225,7 +225,8 @@ test('a subject without sound is not fetched, and its sound can be chosen again'
     await expect.poll(sounds).toBe(speech.length);
     expect(fetched().sort()).toEqual(inside.sort());
     host.requests = [];
-    await open();
+    await open(); // The child is still at the step it left.
+    await expect(page.getByRole('button', { name: 'Tilbage' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Læs op' }).first()).toBeVisible();
     expect(fetched()).toEqual([]);
 });

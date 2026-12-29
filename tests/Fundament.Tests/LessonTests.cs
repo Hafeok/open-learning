@@ -38,13 +38,22 @@ public sealed class LessonTests
     [Fact]
     public void A_child_who_comes_back_goes_on_where_it_was()
     {
-        Assert.Equal(0, Mixed.Resume(null, false, Solved()));
-        Assert.Equal(2, Mixed.Resume("a", true, Solved()));
-        Assert.Equal(3, Mixed.Resume("a", true, Solved("a")));
-        Assert.Equal(3, Mixed.Resume(null, true, Solved("a")));
-        Assert.Equal(5, Mixed.Resume(null, true, Solved("a", "b")));
-        Assert.Null(Mixed.Resume("c", true, Solved()));
-        Assert.Null(Mixed.Resume(null, true, Solved("c")));
+        Assert.Equal(0, Mixed.Resume(null, null, false, Solved()));
+        Assert.Equal(2, Mixed.Resume("a", null, true, Solved()));
+        Assert.Equal(3, Mixed.Resume("a", null, true, Solved("a")));
+        Assert.Equal(3, Mixed.Resume(null, null, true, Solved("a")));
+        Assert.Equal(5, Mixed.Resume(null, null, true, Solved("a", "b")));
+        Assert.Null(Mixed.Resume("c", null, true, Solved()));
+        Assert.Null(Mixed.Resume(null, null, true, Solved("c")));
+    }
+
+    [Fact]
+    public void A_child_who_was_reading_comes_back_to_the_step()
+    {
+        Assert.Equal(5, Mixed.Resume(null, 3, true, Solved()));
+        Assert.Equal(1, Mixed.Resume(null, 1, true, Solved("a")));
+        Assert.Equal(2, Mixed.Resume("a", 1, true, Solved()));
+        Assert.Null(Mixed.Resume(null, 4, true, Solved()));
     }
 
     [Fact]
@@ -54,7 +63,7 @@ public sealed class LessonTests
         Assert.Equal(2, plain.Stops.Count);
         Assert.Null(plain.TaskAfter(-1, Solved()));
         Assert.Null(plain.After(1, Solved()));
-        Assert.Null(plain.Resume(null, true, Solved("a")));
+        Assert.Null(plain.Resume(null, null, true, Solved("a")));
     }
 
     private static Func<LearningTask, bool> Solved(params string[] ids) => t => ids.Contains(t.Id);

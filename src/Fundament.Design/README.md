@@ -103,6 +103,10 @@ Kortet har tre højder. Barnet starter tæt på og går selv udad. Hele grafen v
 | `SubjectWheel` | Et hjul med en tand til hvert fag. Faget ved pilen er valgt, giver skærmen farve og stiller et spørgsmål |
 | `LessonTrack` | Vejen gennem forklaringen: en cirkel er noget at se på, og en firkant er noget at prøve |
 
+- Hvert trin har én rød knap, og den fører frem. Den har fokus, når et nyt trin begynder, så Enter er nok.
+- Teksten i et trin må aldrig skubbe knappen ud af skærmen. Er den lang, får `main` klassen `is-wordy`, og kortet bliver bredere. På en telefon bliver rækken med knapper stående ved den nederste kant.
+- Den, der er kommet ned for at få hjælp, har en knap med navnet på det, barnet kom fra. En pil alene er altid ét trin tilbage.
+
 ## Rumlig tænkning
 
 Nogle tænker bedst i former. De får plads her, uden at de andre får det sværere: konceptet er det samme, kun måden at svare på er en anden.
@@ -131,6 +135,8 @@ Nogle tænker bedst i former. De får plads her, uden at de andre får det svær
 - Tastaturfokus er en ring på 4 px i `ink`, og i `on-bedrock` på mørk bund.
 - Animer kun `transform` og `opacity`. Brug hverken filtre, slør eller bløde skygger, for det skal køre på en Raspberry Pi.
 - En knap er en klods med en hård kant forneden (`box-shadow` uden slør). Et tryk skubber den ned.
+- Et tryk på en grå *Svar* viser, hvad der mangler: det første tomme sted får en rød kant (`is-missing`) i halvandet sekund.
+- To tryk på vejen frem inden for 0,3 sekund er ét tryk (`data-once`), så ingen springer et trin over.
 - Faghjulet drejer kun, når barnet trækker, trykker på en tand, bruger piletasterne eller slår med terningen. Det standser altid ved et fag. Er bevægelse slået fra på enheden, hopper det.
 
 ## Skærme

@@ -104,6 +104,7 @@ Dem her er sket før, eller de er almindelige. Gå listen igennem række for ræ
 | F4 | Forsiden husker ikke, hvad man lavede | Svar på en opgave, gå hjem, og se, hvad der står øverst |
 | F5 | Tilbage i browseren mister noget eller springer | `page.goBack()` fra en opgave |
 | F6 | Hjælpen fører væk | Svar forkert, gå et skridt ned, og begynd dér. Kan man komme tilbage uden browserens knap? |
+| F7 | Vejen tilbage efter hjælp mister et led | Gå to skridt ned, åbn kilderne, gå Hjem, og genindlæs. Er der hele tiden en vej til den første opgave? |
 | **S** | **Se det hele** | |
 | S1 | Noget vigtigt ligger under kanten | `Main below` og `Screens long`, især på liggende iPad, hvor Safari tager plads. Også efter et svar, når teksten er lang |
 | S2 | Indhold ligger under toppen eller bunden | `Covered`. Prøv det længste spørgsmål i appen, ikke kun et kort |

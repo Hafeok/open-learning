@@ -116,6 +116,6 @@ else if (HasProfile)
     private string AreaLabel(Stage? stage, Strand? strand, List<Concept> area)
     {
         string name = string.Join(", ", new[] { stage?.Label, strands.Count > 1 ? strand?.Label : null }.OfType<string>());
-        return $"{(name.Length == 0 ? "Andet" : name)}: {area.Count} koncepter";
+        return $"{(name.Length == 0 ? "Andet" : name)}: {area.Count} {(area.Count == 1 ? "emne" : "emner")}";
     }
 }

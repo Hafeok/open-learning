@@ -47,16 +47,21 @@ public sealed class Lesson
     }
 
     /// <summary>
-    /// Where a child who comes back goes on: at the task it was at, or else right after the last one it solved.
-    /// Null when that is past the end, or when the child has only solved tasks from after the explanation.
+    /// Where a child who comes back goes on: at the task it was at, or else at the step it was reading, or else right after
+    /// the last task it solved. Null when that is past the end, or when the child has only solved tasks from after the explanation.
     /// </summary>
-    public int? Resume(string? currentTask, bool hasBegun, Func<LearningTask, bool> isSolved)
+    public int? Resume(string? currentTask, int? step, bool hasBegun, Func<LearningTask, bool> isSolved)
     {
         if (currentTask is not null)
         {
             return First(0, s => s.Task?.Id == currentTask) is { } at
                 ? isSolved(Stops[at].Task!) ? After(at, isSolved) : at
                 : null;
+        }
+
+        if (step is not null)
+        {
+            return First(0, s => s.Step == step); // The step itself comes before its tasks.
         }
 
         int last = Stops.Index().LastOrDefault(s => s.Item.Task is { } task && isSolved(task), (-1, null!)).Index;
