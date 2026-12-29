@@ -12,6 +12,9 @@
 #
 # Halvkuglerne fra Magdeburg blev vist i 1654 og med heste i 1657. 1 bar svarer til cirka 1 kilo på hver kvadratcentimeter.
 # En fodbold er pumpet cirka 0,6 til 1,1 bar op over luften udenfor, altså cirka 2 bar i alt.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Trykket i højden falder til det halve for cirka hver 5,5 kilometer.
+# Under stemplet er tryk gange plads altid det samme.
 
 f:modul-luft-under-tryk a f:Module ;
   f:teaches f:luft-under-tryk ;
@@ -21,7 +24,7 @@ f:modul-luft-under-tryk a f:Module ;
       f:text "Inde i et dæk farer {a:luftens partikler} rundt og rammer gummiet. Hvert stød er et lille bitte skub. Alle skubbene tilsammen kalder vi tryk."@da ]
     [ f:figure "tyre-pumped" ;
       f:text "Når du pumper, kommer der {a:flere partikler} ind på samme plads. Så er der flere stød. Trykket stiger, og dækket bliver hårdt nok til at bære en bil."@da ]
-    [ f:figure "air-around-us" ;
+    [ f:figure "air-around-us" ; f:then ( f:luft-under-tryk-susende ) ;
       f:text "Luften omkring os trykker også. Det tryk er cirka 1 bar. Du mærker det ikke, for det trykker lige meget fra alle sider, og din krop trykker igen."@da ]
     [ f:figure "press-column" ;
       f:text "Hvor kommer den ene bar fra? Fra {a:luften over dig}. Den når mange kilometer op, og den vejer noget. Over en firkant så stor som en fingernegl står der cirka 1 kilo luft."@da ;
@@ -31,32 +34,32 @@ f:modul-luft-under-tryk a f:Module ;
     [ f:figure "press-straw" ;
       f:text "Når du drikker med sugerør, suger du faktisk ikke saften op. Du tager luften ud af røret. Så trykker {a:luften udenfor} på saften i glasset, og {b:saften} bliver skubbet op til dig."@da ]
     [ f:figure "press-magdeburg" ;
-      f:text "Omkring 1657 satte Otto von Guericke to halvkugler sammen og pumpede luften ud. {b:16 heste} kunne ikke trække dem fra hinanden. Der var ingen lim. Det var kun {a:luften udenfor}, der trykkede dem sammen."@da ;
+      f:text "Omkring 1657 satte Otto von Guericke to halvkugler sammen og pumpede luften ud. {b:16 heste} kunne ikke trække dem fra hinanden. Der var ingen lim. Det var kun {a:luften udenfor}, der trykkede dem sammen. Lukkede man luft ind igen, var de lette at skille ad."@da ;
       f:sources (
         [ f:claim "Otto von Guericke lod to hold på 8 heste trække i halvkuglerne i Magdeburg i 1656. Lex skriver 1657."@da ; f:title "Magdeburg hemispheres" ; f:url <https://en.wikipedia.org/wiki/Magdeburg_hemispheres> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "gauges" ;
+    [ f:figure "gauges" ; f:then ( f:luft-under-tryk-punkteret f:luft-under-tryk-i-alt f:luft-under-tryk-pumpe ) ;
       f:text "En måler på et dæk viser, hvor meget højere trykket er inde i dækket end udenfor. Et bildæk har lidt over 2 bar. En racercykel har cirka 7. Dens dæk er smalt, så der er kun lidt gummi til at bære."@da ]
-    [ f:figure "half-space" ;
+    [ f:figure "half-space" ; f:then ( f:luft-under-tryk-tre-bar ) ;
       f:text "Pres luften sammen, så den kun har den {a:halve plads}. Så rammer partiklerne siderne dobbelt så tit, og trykket bliver dobbelt så stort."@da ]
-    [ f:figure "press-curve" ;
+    [ f:figure "half-space" ; f:then ( f:luft-under-tryk-kvart-plads f:luft-under-tryk-en-ottendedel ) ;
       f:text "Det bliver ved. Halv plads giver 2 bar, og en fjerdedel giver 4. Reglen hedder Boyles lov. Den er næsten helt præcis i en cykelpumpe. Ved meget store tryk passer den dårligere, for så fylder partiklerne selv noget."@da ;
       f:sources (
         [ f:claim "Tryk gange rumfang er det samme før og efter, når temperaturen er den samme."@da ; f:title "Boyle-Mariottes lov" ; f:url <https://lex.dk/Boyle-Mariottes_lov> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "press-column" ;
+    [ f:figure "press-column" ; f:then ( f:luft-under-tryk-slippe-ud ) ;
       f:text "Kør op ad et bjerg, eller flyv, og mærk dine ører. Der er mindre luft over dig, så trykket udenfor falder. Luften inde bag trommehinden trykker så udad. Når du synker eller gaber, slipper den ud, og det siger klik."@da ;
       f:sources (
         [ f:claim "Når trykket udenfor falder, er trykket i mellemøret højere end udenfor."@da ; f:title "Barotraume" ; f:url <https://lex.dk/barotraume> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "dive-tank" ;
+    [ f:figure "dive-tank" ; f:then ( f:luft-under-tryk-tank f:luft-under-tryk-dykker-tid f:luft-under-tryk-orden ) ;
       f:text "I en dykkers tank er der 200 bar. Tanken er ikke større end en rygsæk, men luften i den ville fylde cirka {a:12 badekar}, hvis den slap ud."@da ;
       f:sources (
         [ f:claim "En dykkerflaske har et tryk på 200 bar."@da ; f:title "Dykning" ; f:url <https://lex.dk/dykning> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "round-tank" ;
       f:text "Tanke er runde. Luften trykker lige hårdt til alle sider. En flad side ville bule ud, og et hjørne kunne revne. En rund væg holder lige godt imod overalt."@da ]
-    [ f:figure "warm-tyre" ;
+    [ f:figure "warm-tyre" ; f:then ( f:luft-under-tryk-op-eller-ned ) ;
       f:text "Når luften bliver {a:varm}, støder partiklerne hårdere og oftere. Så stiger trykket. Derfor må man aldrig varme en spraydåse op. Den kan eksplodere."@da ;
       f:sources (
         [ f:claim "Spraydåser risikerer at eksplodere ved høj varme."@da ; f:title "Disse ting bør du ikke opbevare på loftet, Bolius" ; f:url <https://www.bolius.dk/disse-ting-boer-du-ikke-opbevare-paa-loftet-629> ; f:read "2026-12-25"^^xsd:date ]
@@ -68,20 +71,20 @@ f:modul-luft-under-tryk a f:Module ;
       ) ]
   ) ;
   f:tasks (
-    f:luft-under-tryk-op-eller-ned
-    f:luft-under-tryk-halv-plads
-    f:luft-under-tryk-pumpe
-    f:luft-under-tryk-punkteret
-    f:luft-under-tryk-tank
     f:luft-under-tryk-susende
-    f:luft-under-tryk-kvart-plads
+    f:luft-under-tryk-punkteret
     f:luft-under-tryk-i-alt
-    f:luft-under-tryk-dykker-tid
-    f:luft-under-tryk-dybde
-    f:luft-under-tryk-ballon
+    f:luft-under-tryk-pumpe
+    f:luft-under-tryk-tre-bar
+    f:luft-under-tryk-kvart-plads
     f:luft-under-tryk-en-ottendedel
     f:luft-under-tryk-slippe-ud
+    f:luft-under-tryk-tank
+    f:luft-under-tryk-dykker-tid
     f:luft-under-tryk-orden
+    f:luft-under-tryk-op-eller-ned
+    f:luft-under-tryk-dybde
+    f:luft-under-tryk-ballon
   ) .
 
 f:luft-under-tryk-op-eller-ned a f:SortTask ; f:exercises f:luft-under-tryk ;
@@ -93,12 +96,11 @@ f:luft-under-tryk-op-eller-ned a f:SortTask ; f:exercises f:luft-under-tryk ;
   f:hint "Kommer der flere eller færre stød? Bliver stødene hårdere eller blødere?"@da ;
   f:because "Mere luft giver flere stød, og varme giver hårdere stød. Kulde og mindre luft gør det modsatte."@da .
 
-f:luft-under-tryk-halv-plads a f:NumberTask ; f:exercises f:luft-under-tryk ;
-  f:figure "syringe-40-20" ;
-  f:prompt "Der er 40 milliliter luft i en lukket sprøjte. Trykket er 1 bar i alt. Du presser luften sammen til 20 milliliter. Hvor mange bar er trykket nu i alt?"@da ;
-  f:answer 2 ;
-  f:hint "Luften har fået den halve plads. Hvor meget oftere rammer partiklerne siderne?"@da ;
-  f:because "Halvt så meget plads giver dobbelt så højt tryk. 2 gange 1 bar er 2 bar."@da .
+f:luft-under-tryk-tre-bar a f:NumberTask ; f:exercises f:luft-under-tryk ;
+  f:prompt "Luften i en lukket pumpe trykker med 3 bar i alt. Du presser den sammen, så den kun har den halve plads. Hvor mange bar er trykket nu i alt?"@da ;
+  f:answer 6 ;
+  f:hint "Hvor meget oftere rammer partiklerne siderne nu?"@da ;
+  f:because "Halvt så meget plads giver dobbelt så højt tryk. 2 gange 3 bar er 6 bar."@da .
 
 f:luft-under-tryk-pumpe a f:NumberTask ; f:exercises f:luft-under-tryk ;
   f:prompt "Måleren på et cykeldæk viser 1 bar. Det skal op på 4 bar. Trykket stiger 1 bar for hver 10 gange, du pumper. Hvor mange gange skal du pumpe?"@da ;

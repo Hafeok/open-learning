@@ -9,31 +9,33 @@
 # Det absolutte nulpunkt er minus 273,15 grader. Vands frysepunkt og kogepunkt gælder ved almindeligt lufttryk.
 #
 # Rekorder: Vostok minus 89,2 og Death Valley 56,7, som nogle forskere tvivler på. Danmark minus 31,2 i Hørsted 8. januar 1982 og 37,0 den 27. juni 2026.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Fahrenheit er 32 plus celsius gange 9 delt med 5. Delene i den varme kasse bevæger sig 3 gange så hurtigt som i den kolde. Det er kun et billede og ikke et tal.
 
 f:modul-temperatur a f:Module ;
   f:teaches f:temperatur ;
   f:question "Kan noget være koldere end nul?"@da ;
   f:steps (
-    [ f:figure "thermometer-20" ;
-      f:text "Et termometer er en tallinje, der står op. {a:Søjlen} viser, hvor varmt det er. Her er det 20 grader."@da ]
+    [ f:figure "thermometer-20" ; f:then ( f:temperatur-aflaes-14 ) ;
+      f:text "Et termometer er en tallinje, der står op. {a:Søjlen} viser, hvor varmt det er. Her er det 20 grader. Flyt pilen, og se søjlen følge med."@da ]
     [ f:figure "thermo-how" ;
-      f:text "Hvordan ved termometeret det? Der er væske i røret. {a:Varm væske} fylder lidt mere end {b:kold}. Røret er meget tyndt, så selv lidt mere væske stiger højt op."@da ]
-    [ f:figure "thermometer-water" ;
+      f:text "Hvordan ved termometeret det? Der er væske i røret. {a:Væsken} fylder lidt mere, når den er varm, end når den er kold. Røret er meget tyndt, så selv lidt mere væske stiger højt op."@da ]
+    [ f:figure "thermometer-water" ; f:then ( f:temperatur-aflaes-26 ) ;
       f:text "Skalaen hedder celsius efter svenskeren Anders Celsius. Den er lavet efter vand. Ved {b:0 grader} fryser vand, og ved {a:100 grader} koger det."@da ;
       f:sources (
         [ f:claim "Celsius har navn efter svenskeren Anders Celsius."@da ; f:title "Celsius" ; f:url <https://lex.dk/celsius> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "thermometer-below-zero" ;
+    [ f:figure "thermometer-below-zero" ; f:then ( f:temperatur-under-nul f:temperatur-koldest ) ;
       f:text "Det kan sagtens være koldere end nul. Så tæller man videre nedad. {b:Minus 5} er 5 grader under nul. Minus 10 er endnu koldere."@da ]
-    [ f:figure "thermometer-across-zero" ;
+    [ f:figure "thermometer-across-zero" ; f:then ( f:temperatur-op-over-nul f:temperatur-ned-under-nul ) ;
       f:text "Hvor langt er der fra minus 4 til 6? Gå først de {b:4 op til nul}. Gå så de {a:6 videre}. Det er 10 grader i alt."@da ]
-    [ f:figure "thermometer-things" ;
+    [ f:figure "thermometer-things" ; f:then ( f:temperatur-hvor-varmt ) ;
       f:text "En fryser er cirka minus 18 grader. Et køleskab er cirka 5 grader. Din krop er cirka 37."@da ;
       f:sources (
         [ f:claim "En fryser holder minus 18 grader."@da ; f:title "Fahrenheit" ; f:url <https://lex.dk/fahrenheit> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Kroppen er mellem 36,5 og 37,5 grader varm."@da ; f:title "Kropstemperatur" ; f:url <https://lex.dk/kropstemperatur> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "thermo-records" ;
+    [ f:figure "thermo-records" ; f:then ( f:temperatur-danske-rekorder ) ;
       f:text "I Antarktis har man målt {b:minus 89 grader}. I en ørken i Amerika har man målt {a:57}. Danmark har haft {b:minus 31} i Thy i 1982 og {a:37} i 2026. Den slags rekorder kan blive slået."@da ;
       f:sources (
         [ f:claim "De koldeste og varmeste målinger på Jorden er minus 89,2 grader i Antarktis og 56,7 i Death Valley."@da ; f:title "List of weather records" ; f:url <https://en.wikipedia.org/wiki/List_of_weather_records> ; f:read "2026-12-25"^^xsd:date ]
@@ -52,12 +54,12 @@ f:modul-temperatur a f:Module ;
       f:sources (
         [ f:claim "Man kan ikke nå helt ned til det absolutte nulpunkt."@da ; f:title "Termodynamik" ; f:url <https://lex.dk/termodynamik> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "thermo-hot" ;
+    [ f:figure "thermo-hot" ; f:then ( f:temperatur-koldest-foerst ) ;
       f:text "Opad kender ingen en grænse. {a:Solens} overflade er cirka 5500 grader. Inde i midten er der cirka 15 millioner grader."@da ;
       f:sources (
         [ f:claim "Solens overflade er 5778 kelvin, og i midten er der 15,7 millioner kelvin."@da ; f:title "Solen" ; f:url <https://lex.dk/Solen> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "thermo-fahrenheit" ;
+    [ f:figure "thermo-fahrenheit" ; f:then ( f:temperatur-to-skalaer ) ;
       f:text "I USA bruger de en anden skala. Den hedder fahrenheit. Vand fryser ved 32 og koger ved 212. Det er de samme temperaturer. De har bare fået andre tal. Så 90 grader i New York er en varm sommerdag."@da ;
       f:sources (
         [ f:claim "I fahrenheit fryser vand ved 32 grader og koger ved 212."@da ; f:title "Fahrenheit" ; f:url <https://lex.dk/fahrenheit> ; f:read "2026-12-25"^^xsd:date ]
@@ -65,19 +67,19 @@ f:modul-temperatur a f:Module ;
   ) ;
   f:tasks (
     f:temperatur-aflaes-14
-    f:temperatur-under-nul
     f:temperatur-aflaes-26
+    f:temperatur-under-nul
     f:temperatur-koldest
     f:temperatur-op-over-nul
     f:temperatur-ned-under-nul
     f:temperatur-hvor-varmt
+    f:temperatur-danske-rekorder
+    f:temperatur-koldest-foerst
+    f:temperatur-to-skalaer
     f:temperatur-aflaes-35
     f:temperatur-timer
     f:temperatur-fryser-og-stue
     f:temperatur-krop-og-kogende
-    f:temperatur-danske-rekorder
-    f:temperatur-koldest-foerst
-    f:temperatur-to-skalaer
   ) .
 
 f:temperatur-aflaes-14 a f:NumberTask ; f:exercises f:temperatur ;

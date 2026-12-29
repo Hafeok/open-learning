@@ -11,6 +11,11 @@
 # - Omløbstider: Merkur 88 døgn, Mars 687 døgn, Jupiter 12 år, Saturn 29 år, Neptun 165 år.
 #
 # Ikke slået op: hvorfor en komets hale peger væk fra Solen, og hvordan de andre måner blev til.
+# Koldest først: Merkurs nat er langt under nul, sommerdagen er 20 til 30 grader, vandet 100 og Venus cirka 460.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Afstandene i modellen er gennemsnit: Merkur 6 meter, Venus 11, Jorden 15, Mars 23, Jupiter 78, Saturn 140, Uranus 290 og Neptun 450.
+# Jordens døgn: vejen om Solen er tegnet 26 grader lang og ikke 1, så man kan se, hvorfor der mangler lidt.
+# Kometens fart er regnet ud, så den er størst tæt på Solen.
 
 f:modul-solsystem a f:Module ;
   f:teaches f:solsystem ;
@@ -20,19 +25,19 @@ f:modul-solsystem a f:Module ;
   ) ;
   f:steps (
     [ f:figure "planets-row" ;
-      f:text "Solsystemet er Solen og alt det, der kører rundt om den. Der er otte planeter. Tættest på Solen er {a:Merkur, Venus, Jorden og Mars}. Længere ude er {b:Jupiter, Saturn, Uranus og Neptun}."@da ]
-    [ f:figure "planets-letters" ;
+      f:text "Solsystemet er Solen og alt det, der kører rundt om den. Der er otte planeter. Tættest på Solen er {a:Merkur, Venus, Jorden og Mars}. Længere ude er {b:Jupiter, Saturn, Uranus og Neptun}. Gå fra den ene til den næste."@da ]
+    [ f:figure "planets-letters" ; f:then ( f:solsystem-inderst f:solsystem-yderst ) ;
       f:text "Er rækkefølgen svær at huske? Prøv med en sætning, hvor hvert ord begynder ligesom en planet. Mange Vilde Jordbær Modner Jo Sent Under Nattehimlen. Find gerne på din egen."@da ]
     [ f:figure "planets-kinds" ;
       f:text "De fire inderste er små og bygget af {a:sten} med metal i midten. De fire yderste er kæmper. Jupiter og Saturn er mest {b:gas}, og Uranus og Neptun har også meget vand og is. Man kan ikke stå på en kæmpe, for der er ingen jord at stå på."@da ]
-    [ f:figure "planets-frost" ;
+    [ f:figure "planets-frost" ; f:then ( f:solsystem-sten-eller-kaempe ) ;
       f:text "Hvorfor er de så forskellige? Tæt på den helt nye Sol var der {a:varmt}. Dér kunne kun sten og metal blive til faste klumper. Længere ude var der {b:koldt}, og dér var der også is at bygge af. De klumper blev så tunge, at de kunne trække gas til sig."@da ]
     [ f:figure "planets-round" ;
       f:text "Hvorfor er planeter runde? Alt i {b:en stor klode} bliver trukket ind mod midten. Stikker noget for langt ud, falder det ned. Så ender kloden som en kugle. {a:En lille asteroide} trækker for svagt, så den kan ligne en kartoffel."@da ;
       f:sources (
         [ f:claim "Store kloder er runde, fordi tyngdekraft og tryk holder hinanden i balance."@da ; f:title "Hydrostatic equilibrium" ; f:url <https://en.wikipedia.org/wiki/Hydrostatic_equilibrium> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "planets-lit" ;
+    [ f:figure "planets-lit" ; f:then ( f:solsystem-lysets-vej ) ;
       f:text "Solen er en stjerne, og den laver sit eget lys. Planeterne lyser ikke selv. Vi ser dem, fordi {a:Solens lys} rammer dem og fortsætter til os. Stjernerne på himlen er andre sole, bare meget længere væk."@da ]
     [ f:figure "planets-sun-core" ;
       f:text "Hvorfor lyser {a:Solen}? Den er så tung, at den presser sig selv sammen. {b:Inderst inde} er der 15 millioner grader. Dér bliver stoffet brint presset sammen til stoffet helium. Det giver lys og varme."@da ;
@@ -49,13 +54,13 @@ f:modul-solsystem a f:Module ;
       f:sources (
         [ f:claim "Solens radius er 695.510 kilometer."@da ; f:title "Solen" ; f:url <https://lex.dk/Solen> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "planets-model" ;
+    [ f:figure "planets-model" ; f:then ( f:solsystem-stoerst ) ;
       f:text "Lad os bygge en model. Vælg en bold på 14 centimeter til {a:Solen}. Så er {b:Jorden} et knappenålshoved på godt 1 millimeter. {b:Jupiter} er en glaskugle på godt 1 centimeter. Mars er halvt så bred som Jorden, og Månen er endnu mindre."@da ]
-    [ f:figure "planets-distance" ;
-      f:text "Hvor skal nålen med {a:Jorden} ligge? 15 meter væk! I virkeligheden er der 150 millioner kilometer til Solen. 1 meter i modellen er altså 10 millioner kilometer. {b:Jupiter} skal ligge 78 meter væk og Neptun 450."@da ]
-    [ f:figure "planets-cheat" ;
+    [ f:figure "planets-distance" ; f:then ( f:solsystem-merkur-model f:solsystem-venus-model f:solsystem-saturn-tilbage ) ;
+      f:text "Hvor skal nålen med {b:Jorden} ligge? 15 meter væk! I virkeligheden er der 150 millioner kilometer til Solen. 1 meter i modellen er altså 10 millioner kilometer. {b:Jupiter} skal ligge 78 meter væk og Neptun 450."@da ]
+    [ f:figure "planets-cheat" ; f:then ( f:solsystem-lille-model ) ;
       f:text "Derfor snyder næsten alle tegninger af Solsystemet, også dem her. Skal både størrelser og afstande passe, bliver planeterne for små til at se på papiret. Solsystemet er mest tomt."@da ]
-    [ f:figure "planets-year" ;
+    [ f:figure "planets-year" ; f:then ( f:solsystem-mars-ture f:solsystem-korteste-aar ) ;
       f:text "En tur rundt om Solen er et år på planeten. {b:Jorden} er 365 døgn om det. Merkur er kun 88 døgn, {a:Mars} næsten 2 af vores år og Neptun 165. Hvorfor så stor forskel? De yderste har længere vej og kører langsommere, for Solen trækker svagere derude."@da ;
       f:sources (
         [ f:claim "Neptun er cirka 165 år om en tur rundt om Solen."@da ; f:title "Neptun (planet)" ; f:url <https://lex.dk/Neptun_-_planet> ; f:read "2026-12-25"^^xsd:date ]
@@ -65,14 +70,14 @@ f:modul-solsystem a f:Module ;
       f:sources (
         [ f:claim "År 2100 bliver ikke et skudår."@da ; f:title "Skuddag" ; f:url <https://lex.dk/skuddag> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "planets-sidereal" ;
+    [ f:figure "planets-sidereal" ; f:then ( f:solsystem-dreje-eller-koere ) ;
       f:text "{b:Jorden} er faktisk kun 23 timer og 56 minutter om at dreje én omgang. Men imens er den kørt et stykke rundt om {a:Solen}. Så må den dreje 4 minutter mere, før Solen står samme sted på himlen. Det giver 24 timer. På et år drejer Jorden derfor cirka 366 omgange og ikke 365."@da ;
       f:sources (
         [ f:claim "Jorden drejer én omgang på 23 timer, 56 minutter og 4 sekunder."@da ; f:title "Siderisk omløbstid" ; f:url <https://lex.dk/siderisk_omløbstid> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "planets-pull" ;
       f:text "Hvorfor falder planeterne ikke ind i Solen? {a:Solen trækker} i dem hele tiden. Men de har {b:fart til siden}, så de falder forbi den igen og igen. Det kan du bygge videre på i emnet Hvorfor planeter bliver i deres bane."@da ]
-    [ f:figure "planets-moons" ;
+    [ f:figure "planets-moons" ; f:then ( f:solsystem-hvad-er-det ) ;
       f:text "{a:En måne} kører rundt om {b:en planet}, mens planeten kører rundt om Solen. Jorden har én, og Jupiter har over hundrede. Saturns måne Titan er større end planeten Merkur. Man finder stadig nye små måner."@da ;
       f:sources (
         [ f:claim "Jupiter har 115 kendte måner i december 2026."@da ; f:title "Moons of Jupiter" ; f:url <https://en.wikipedia.org/wiki/Moons_of_Jupiter> ; f:read "2026-12-25"^^xsd:date ]
@@ -83,9 +88,9 @@ f:modul-solsystem a f:Module ;
       f:sources (
         [ f:claim "En teori siger, at Månen blev til, da en planet på størrelse med Mars ramte Jorden."@da ; f:title "Månen" ; f:url <https://lex.dk/Månen> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "planets-belt" ;
+    [ f:figure "planets-belt" ; f:then ( f:solsystem-inde-fra-solen ) ;
       f:text "Der er mere end planeter. Mellem {a:Mars} og {b:Jupiter} kører over en million store sten, som hedder asteroider. Hvorfor blev de ikke til en planet? Den store Jupiter trak i dem, så de ikke kunne samle sig."@da ]
-    [ f:figure "planets-belt" ;
+    [ f:figure "planets-comet" ;
       f:text "En komet er en klump af is og støv. Når den kommer tæt på Solen, bliver isen til gas, og så får den en hale. Solen skubber til halen med sit lys og med små dele, den sender ud. Derfor peger halen væk fra Solen."@da ;
       f:sources (
         [ f:claim "En komets hale bliver blæst væk fra kometen af solvinden."@da ; f:title "Komet" ; f:url <https://lex.dk/komet> ; f:read "2026-12-25"^^xsd:date ]
@@ -100,7 +105,7 @@ f:modul-solsystem a f:Module ;
       f:sources (
         [ f:claim "En planet skal have ryddet omegnen af sin bane."@da ; f:title "Planet" ; f:url <https://lex.dk/planet> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "planets-venus" ;
+    [ f:figure "planets-venus" ; f:then ( f:solsystem-koldest-foerst ) ;
       f:text "Er den inderste planet så den varmeste? Nej, det er Venus med cirka 460 grader. Den har et tykt lag luft, som holder på {a:varmen}. Merkur har næsten ingen luft. Dér er det brændende varmt om dagen og iskoldt om natten."@da ;
       f:sources (
         [ f:claim "Venus er i gennemsnit 457 grader varm."@da ; f:title "Venus (planet)" ; f:url <https://lex.dk/Venus_-_planet> ; f:read "2026-12-25"^^xsd:date ]
@@ -118,7 +123,7 @@ f:modul-solsystem a f:Module ;
         [ f:claim "Ordet planet betyder omvandrende."@da ; f:title "Planet" ; f:url <https://lex.dk/planet> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Galilei opdagede Jupiters fire store måner i 1610."@da ; f:title "Jupiter (planet)" ; f:url <https://lex.dk/Jupiter_-_planet> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "planets-next-star" ;
+    [ f:figure "planets-next-star" ; f:then ( f:solsystem-taettest-paa-os ) ;
       f:text "Hvor er {a:den næste stjerne} i modellen? Neptun ligger 450 meter fra bolden. Den næste bold ligger 4000 kilometer væk. Det er længere end fra Danmark til Egypten."@da ;
       f:sources (
         [ f:claim "Proxima Centauri er Solens nærmeste nabostjerne og 4,22 lysår væk."@da ; f:title "Proxima Centauri" ; f:url <https://lex.dk/Proxima_Centauri> ; f:read "2026-12-25"^^xsd:date ]
@@ -128,16 +133,19 @@ f:modul-solsystem a f:Module ;
     f:solsystem-inderst
     f:solsystem-yderst
     f:solsystem-sten-eller-kaempe
-    f:solsystem-hvad-er-det
+    f:solsystem-lysets-vej
     f:solsystem-stoerst
     f:solsystem-merkur-model
     f:solsystem-venus-model
     f:solsystem-saturn-tilbage
+    f:solsystem-lille-model
     f:solsystem-mars-ture
     f:solsystem-korteste-aar
     f:solsystem-dreje-eller-koere
+    f:solsystem-hvad-er-det
+    f:solsystem-inde-fra-solen
+    f:solsystem-koldest-foerst
     f:solsystem-taettest-paa-os
-    f:solsystem-lille-model
   ) .
 
 f:solsystem-inderst a f:OrderTask ; f:exercises f:solsystem ;
@@ -244,3 +252,22 @@ f:sol-solopgang a f:Card ; f:label "solopgang"@da ; f:figure "planet-card-sunris
 f:sol-nat a f:Card ; f:label "nat"@da ; f:figure "planet-card-night" ; f:source <https://lex.dk/Solsystemet> .
 f:sol-nytaar a f:Card ; f:label "nytår"@da ; f:figure "planet-card-newyear" ; f:source <https://lex.dk/Solsystemet> .
 f:sol-foedselsdag a f:Card ; f:label "fødselsdag"@da ; f:figure "planet-card-cake" ; f:source <https://lex.dk/Solsystemet> .
+
+f:solsystem-lysets-vej a f:OrderTask ; f:exercises f:solsystem ;
+  f:prompt "Du ser Mars på himlen om aftenen. Læg det, der sker med lyset, i rækkefølge."@da ;
+  f:order ( "Solen laver lyset"@da "lyset når hen til Mars"@da "Mars kaster noget af lyset tilbage"@da "lyset når ind i dit øje"@da ) ;
+  f:hint "Laver Mars selv lys?"@da ;
+  f:because "Mars lyser ikke selv. Det lys, du ser, kommer fra Solen og er kastet tilbage fra Mars."@da .
+
+f:solsystem-inde-fra-solen a f:OrderTask ; f:exercises f:solsystem ;
+  f:prompt "En rumsonde flyver fra Solen og udad. Hvad kommer den forbi først? Læg det i rækkefølge."@da ;
+  f:order ( "Merkurs bane"@da "Jordens bane"@da "Mars' bane"@da "bæltet med asteroider"@da "Jupiters bane"@da "Saturns bane"@da ) ;
+  f:hint "Mellem hvilke to planeter ligger asteroiderne?"@da ;
+  f:because "Asteroiderne ligger mellem Mars og Jupiter. Indenfor er de små planeter af sten, og udenfor er kæmperne."@da .
+
+f:solsystem-koldest-foerst a f:OrderTask ; f:exercises f:solsystem ;
+  f:prompt "Læg det koldeste først."@da ;
+  f:order ( "Merkur om natten"@da "en sommerdag på Jorden"@da "kogende vand"@da "Venus om natten"@da ) ;
+  f:hint "Hvem har et tykt lag luft, der holder på varmen, også når det er mørkt?"@da ;
+  f:because "Merkur har næsten ingen luft, så varmen slipper væk om natten. Venus har så tykt et lag luft, at der er cirka 460 grader både dag og nat."@da ;
+  f:sources ( [ f:claim "På Venus er der næsten lige varmt på dagsiden og natsiden."@da ; f:title "Venus, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Venus> ; f:read "2026-12-28"^^xsd:date ] ) .

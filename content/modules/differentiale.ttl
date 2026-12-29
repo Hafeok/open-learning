@@ -5,6 +5,9 @@
 # Regnet: en lille bil med 1,3 meter mellem hjulene, der vender helt om. Inderst 8 meter, yderst 8 plus pi gange 1,3, altså 12,1 meter.
 # Regnet: forskellen på en hel omgang er 2 gange pi gange hjulafstanden, altså 6,28 gange, uanset hvor stor cirklen er.
 # Reglen om middeltallet kaldes midt imellem, for gennemsnit er et senere emne.
+# Holdt fast: midten er halvdelen af summen, så 0 plus 16 delt med 2 er 8.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Tænderne inde i kassen drejer med det, der er forskellen mellem kassen og hver side. De tre hjul nedenunder drejer, som man ser dem fra vejen.
 
 f:modul-differentiale a f:Module ;
   f:teaches f:differentiale ;
@@ -15,7 +18,7 @@ f:modul-differentiale a f:Module ;
       f:sources (
         [ f:claim "I et sving kører det yderste hjul længere end det inderste og drejer hurtigere."@da ; f:title "Differentiale, Lex" ; f:url <https://lex.dk/differentiale> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "diff-rounds" ;
+    [ f:figure "diff-rounds" ; f:then ( f:differentiale-omgange ) ;
       f:text "Sig, at hjulene kommer 2 meter frem på én omgang. Så skal {a:det inderste} dreje 4 omgange, og {b:det yderste} skal dreje 6. Men der er kun én motor. Hvordan kan den give 4 til den ene og 6 til den anden?"@da ]
     [ f:figure "diff-solid" ;
       f:text "Sad de to hjul fast på samme stang, måtte de dreje lige meget. Begge ville dreje 5 omgange. {a:Det inderste} drejer så for meget og skubber fremad. {b:Det yderste} drejer for lidt og holder igen. Begge glider og slider på dækkene, og tilsammen prøver de at rette bilen ud."@da ]
@@ -23,16 +26,16 @@ f:modul-differentiale a f:Module ;
       f:text "I en bil, hvor motoren driver baghjulene, har {a:forhjulene} ikke det problem. De sidder hver for sig, og vejen drejer dem rundt. Det er kun {b:de hjul, motoren skubber til}, der er svære. De skal have hvert sit skub, og de skal have lov at være uens."@da ]
     [ f:figure "diff-racks-even" ;
       f:text "Løsningen er nemmest at se, når den er rettet ud. Læg et tandhjul mellem {a:en tandstang} og {b:en til}. Skub tandhjulets midte 5 frem. Er stængerne lige tunge at flytte, følger begge med 5. Tandhjulet drejer slet ikke om sig selv."@da ]
-    [ f:figure "diff-racks-hold" ;
+    [ f:figure "diff-racks-hold" ; f:then ( f:differentiale-holdt-fast ) ;
       f:text "Hold nu {a:den øverste} fast, og skub tandhjulet 5 frem igen. Det ruller hen ad den stang, der står stille. Midten går 5 frem, og samtidig drejer hjulet, så tænderne skubber {b:den nederste} 5 ekstra. 5 plus 5 er 10. Det er dobbelt så langt, som du selv skubbede!"@da ]
-    [ f:figure "diff-racks-uneven" ;
+    [ f:figure "diff-racks-uneven" ; f:then ( f:differentiale-midten ) ;
       f:text "Lad {a:den øverste} flytte sig 4. Så flytter {b:den nederste} sig 6, når du skubber midten 5. Midten er altid lige midt imellem de to. Hvad den ene mister, får den anden. Prøv selv med en rund blyant mellem to linealer. Hold den ene stille, og skub den anden."@da ;
       f:sources (
         [ f:claim "I et differentiale er den ene aksels fart altid midt imellem de to andres."@da ; f:title "Differential (mechanical device), Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Differential_(mechanical_device)> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "diff-round" ;
       f:text "En tandstang har en ende, men hjul skal dreje i timevis. Så bøj {a:hver stang} rundt til en ring, så tænderne stadig peger mod den anden. Gør tænderne lidt skrå, og du har to kegletandhjul. Det lille hjul sidder stadig imellem og rører dem begge."@da ]
-    [ f:figure "diff-parts" ;
+    [ f:figure "diff-parts" ; f:then ( f:differentiale-vejen ) ;
       f:text "Her er det hele. Motoren drejer det lille spidshjul. Det driver det store kronhjul, som sidder fast på en kasse. Kassen bærer de små planethjul rundt. De skubber til {a:venstre sidehjul} og {b:højre sidehjul}. Fra dem går der en aksel ud til hvert bilhjul."@da ;
       f:sources (
         [ f:claim "Spidshjulet driver kronhjulet, som gennem planethjulene driver tandhjulene på de to drivaksler."@da ; f:title "Differentiale, Lex" ; f:url <https://lex.dk/differentiale> ; f:read "2026-12-25"^^xsd:date ]
@@ -44,28 +47,28 @@ f:modul-differentiale a f:Module ;
         [ f:claim "På engelsk hedder sidehjulene solhjul."@da ; f:title "Differential (mechanical device), Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Differential_(mechanical_device)> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "diff-straight" ;
-      f:text "Ligeud er de to hjul lige tunge at dreje. Så holder planethjulene bare fast i begge sider og følger med rundt. Kassen drejer 5, {a:venstre} drejer 5, og {b:højre} drejer 5. Det er, som om det hele var én fast klump."@da ]
-    [ f:figure "diff-turning" ;
-      f:text "I svinget ruller planethjulene lidt, mens de bliver båret rundt. Kassen drejer 5. {a:Venstre} får 4, og {b:højre} får 6. Motoren mærker ingen forskel."@da ]
+      f:text "Ligeud er de to hjul lige tunge at dreje. Så holder planethjulene bare fast i begge sider og følger med rundt. Kassen drejer 5, {a:venstre} drejer 5, og {b:højre} drejer 5. Tandhjulene i kassen er tegnet, som du ville se dem, hvis du kørte med rundt. Set derfra står de stille, som én fast klump."@da ]
+    [ f:figure "diff-turning" ; f:then ( f:differentiale-det-hoejre ) ;
+      f:text "I svinget ruller planethjulene lidt, mens de bliver båret rundt. Når kassen har drejet 5, har {a:venstre} fået 4 og {b:højre} 6. Motoren mærker ingen forskel."@da ]
     [ f:figure "diff-turning" ;
       f:text "Hvordan ved differentialet, at der er et sving? Det ved det ikke. Det er vejen, der bestemmer. Dækkene holder fast i vejen, så {a:det inderste} bliver bremset, og {b:det yderste} bliver trukket med. Differentialet giver bare efter."@da ]
-    [ f:figure "diff-lifted" ;
+    [ f:figure "diff-lifted" ; f:then ( f:differentiale-loeftet ) ;
       f:text "Så her er reglen: Læg de to sider sammen, og du får altid 2 gange kassen. Løft nu bilen, og lad kassen stå stille. Drej {b:det ene hjul} 3 omgange frem. Så går {a:det andet} 3 baglæns, for summen skal være 0. Planethjulet er nu bare et hjul imellem dem."@da ]
     [ f:figure "diff-beam" ;
-      f:text "Farten kan være uens, men hvad med skubbet? Planethjulet er som en vippe, der bliver skubbet i midten. Skubbede {a:den ene side} mindre igen end {b:den anden}, ville vippen dreje, til det passede. Derfor får begge hjul næsten lige store skub. Kun næsten, for tandhjulene gnider lidt."@da ;
+      f:text "Farten kan være uens, men hvad med skubbet? Planethjulet er som en vippe, der bliver skubbet i midten. Skubbede {a:den ene side} mindre igen end {b:den anden}, ville vippen dreje, til det passede. Prøv. Derfor får begge hjul næsten lige store skub. Kun næsten, for tandhjulene gnider lidt."@da ;
       f:sources (
         [ f:claim "Begge hjul trækker med samme kraft, selv om de drejer med hver sin fart."@da ; f:title "Differensial, Store norske leksikon" ; f:url <https://snl.no/differensial> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "diff-ice-car" ;
+    [ f:figure "diff-ice-car" ; f:then ( f:differentiale-skub ) ;
       f:text "Det giver et problem. Det ene hjul står på {b:is} og kan kun skubbe ganske lidt, før det glider. Og fordi skubbene skal være ens, får hjulet på den tørre vej også kun {a:ganske lidt}. Bilen bliver stående, selv om det ene hjul står godt fast."@da ;
       f:sources (
         [ f:claim "Det ene hjul kan spinne på is eller i løst sand, mens det andet står stille."@da ; f:title "Differentiale, Lex" ; f:url <https://lex.dk/differentiale> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "diff-ice" ;
+    [ f:figure "diff-ice" ; f:then ( f:differentiale-sidder-fast ) ;
       f:text "Se på tallene. {a:Det ene hjul} står stille med 0. Kassen drejer stadig 5. Så må {b:det andet} dreje 10, for summen skal være 2 gange 5. Det spinner altså dobbelt så hurtigt og hjælper ingen."@da ]
-    [ f:figure "diff-ice-car" ;
+    [ f:figure "diff-ice-car" ; f:then ( f:differentiale-planethjul ) ;
       f:text "Hjælper det at give mere gas? Nej. Hjulet på {b:is} har næsten intet at skubbe imod, så det drejer bare hurtigere. Prøv at skubbe hårdt til en dør, der allerede svinger. Du kan ikke, for den giver efter. Og det andet hjul får aldrig mere end det, der glider."@da ]
-    [ f:figure "diff-lock" ;
+    [ f:figure "diff-lock" ; f:then ( f:differentiale-laasen ) ;
       f:text "En løsning er en lås. Den hedder en differentialespærre og binder den ene side fast til kassen. Drejer kassen 5, drejer den side også 5. De to skal give 10 tilsammen, så den anden må også dreje 5. Mange traktorer og terrænbiler har den."@da ;
       f:sources (
         [ f:claim "Et låst differentiale tvinger begge hjul til at dreje lige hurtigt."@da ; f:title "Locking differential, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Locking_differential> ; f:read "2026-12-25"^^xsd:date ]
@@ -77,7 +80,7 @@ f:modul-differentiale a f:Module ;
       f:sources (
         [ f:claim "Antispin kan bremse det hjul, der spinner."@da ; f:title "Traction control system, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Traction_control_system> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "diff-racing" ;
+    [ f:figure "diff-racing" ; f:then ( f:differentiale-fart ) ;
       f:text "En racerkører kender problemet fra svingene. Bilen presser mod ydersiden, så {a:det inderste hjul} bliver let og spinner, når man giver gas. Racerbiler har derfor et differentiale, der holder igen, når forskellen bliver for stor. Hvor meget det holder igen, kan man stille på."@da ;
       f:sources (
         [ f:claim "Racerbiler bruger differentialer, der begrænser forskellen mellem hjulene."@da ; f:title "Limited-slip differential, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Limited-slip_differential> ; f:read "2026-12-25"^^xsd:date ]
@@ -97,21 +100,21 @@ f:modul-differentiale a f:Module ;
       f:sources (
         [ f:claim "Toghjul er kegleformede, og derfor styrer hjulparret sig selv i kurver."@da ; f:title "Train wheel, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Train_wheel> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "diff-electric" ;
+    [ f:figure "diff-electric" ; f:then ( f:differentiale-hvem ) ;
       f:text "Med to motorer behøver man slet ikke et differentiale. Nogle elbiler har {a:en motor} til {b:hvert hjul}. En computer bestemmer, hvor hårdt hver motor skubber. Vejen bestemmer stadig, hvor hurtigt hjulene drejer. Det skub, tandhjulene delte af sig selv, skal computeren nu regne ud hele tiden."@da ;
       f:sources (
         [ f:claim "Med en motor til hvert hjul behøver bilen ikke et mekanisk differentiale."@da ; f:title "Individual-wheel drive, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Individual-wheel_drive> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "diff-circle" ;
       f:text "Her er noget mærkeligt. Kør en hel cirkel. Hvor meget længere kører {b:det yderste hjul} end {a:det inderste}? Det er det samme, om rundkørslen er lille eller kæmpestor! Kun afstanden mellem hjulene betyder noget."@da ]
-    [ f:figure "diff-strip" ;
+    [ f:figure "diff-circle" ; f:then ( f:differentiale-to-cirkler ) ;
       f:text "Hvorfor? En cirkel er lidt mere end 3 gange så lang rundt, som den er bred. Det tal hedder pi. Bredden er 2 gange vejen ind til midten. Så vejen rundt er lidt mere end 6 gange den. {b:Det yderste hjul} er altid én hjulafstand længere ude. Så forskellen er altid lidt mere end 6 hjulafstande."@da ]
-    [ f:figure "diff-gearing" ;
+    [ f:figure "diff-gearing" ; f:then ( f:differentiale-hele-kaeden ) ;
       f:text "Differentialet gør også motoren langsommere. {a:Spidshjulet} har få tænder, og {b:kronhjulet} har mange. Her er det 10 og 40. Motorens aksel drejer altså 4 gange, når kassen drejer 1. Så bliver skubbet større."@da ;
       f:sources (
         [ f:claim "Spidshjulet har færre tænder end kronhjulet, så hjulene drejer langsommere end motorens aksel."@da ; f:title "Differentiale, Lex" ; f:url <https://lex.dk/differentiale> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "diff-add" ;
+    [ f:figure "diff-add" ; f:then ( f:differentiale-maskinens-tal ) ;
       f:text "Et differentiale kan regne! Drej {a:den ene side} 6 og {b:den anden} 8. Så drejer kassen 7, halvdelen af summen. Før computeren var der regnemaskiner, der lagde tal sammen med den slags hjul."@da ;
       f:sources (
         [ f:claim "Differentialer blev brugt i mekaniske regnemaskiner."@da ; f:title "Differential (mechanical device), Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Differential_(mechanical_device)> ; f:read "2026-12-25"^^xsd:date ]
@@ -123,26 +126,27 @@ f:modul-differentiale a f:Module ;
         [ f:claim "Pecqueur, en fransk urmager, opfandt det i 1827, og det blev først brugt i dampdrevne køretøjer."@da ; f:title "Differentiale, Lex" ; f:url <https://lex.dk/differentiale> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "diff-rover" ;
-      f:text "Robotterne Spirit og Opportunity fik et med til Mars. Dér holdt det kroppen {a:midt imellem} de to sider, når der var sten under hjulene. Nyere robotter har en stang, der gør det samme. Så idéen er ikke tandhjul. Idéen er at finde midten."@da ;
+      f:text "Robotterne Spirit og Opportunity fik et med til Mars. Dér holdt det kroppen midt imellem {a:den ene side} og {b:den anden}, når der var sten under hjulene. Nyere robotter har en stang, der gør det samme. Så idéen er ikke tandhjul. Idéen er at finde midten."@da ;
       f:sources (
         [ f:claim "Spirit og Opportunity brugte tandhjul i et differentiale til at holde kroppen i balance."@da ; f:title "Differential (mechanical device), Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Differential_(mechanical_device)> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
   ) ;
   f:tasks (
     f:differentiale-omgange
+    f:differentiale-holdt-fast
     f:differentiale-midten
-    f:differentiale-det-hoejre
-    f:differentiale-sidder-fast
-    f:differentiale-laasen
-    f:differentiale-loeftet
     f:differentiale-vejen
-    f:differentiale-planethjul
-    f:differentiale-hvem
-    f:differentiale-fart
+    f:differentiale-det-hoejre
+    f:differentiale-loeftet
     f:differentiale-skub
-    f:differentiale-maskinens-tal
+    f:differentiale-sidder-fast
+    f:differentiale-planethjul
+    f:differentiale-laasen
+    f:differentiale-fart
+    f:differentiale-hvem
     f:differentiale-to-cirkler
     f:differentiale-hele-kaeden
+    f:differentiale-maskinens-tal
     f:differentiale-sne
   ) .
 
@@ -156,9 +160,9 @@ f:differentiale-omgange a f:NumberTask ; f:exercises f:differentiale ;
 f:differentiale-midten a f:NumberTask ; f:exercises f:differentiale ;
   f:figure "diff-racks-task" ;
   f:prompt "Hvor langt flytter tandhjulets midte sig?"@da ;
-  f:answer 5 ;
+  f:answer 7 ;
   f:hint "Midten er altid lige midt imellem de to stænger."@da ;
-  f:because "Fra 3 til 5 er der 2, og fra 5 til 7 er der også 2. Så 5 er lige i midten."@da .
+  f:because "Fra 4 til 7 er der 3, og fra 7 til 10 er der også 3. Så 7 er lige i midten."@da .
 
 f:differentiale-det-hoejre a f:NumberTask ; f:exercises f:differentiale ;
   f:figure "diff-box-task" ;
@@ -273,3 +277,9 @@ f:tekst-differentiale-sne a f:Passage ; f:lines (
     "Det højre drivhjul stod på groft grus."@da
     "Bilen var sølvgrå."@da
   ) .
+
+f:differentiale-holdt-fast a f:NumberTask ; f:exercises f:differentiale ;
+  f:prompt "Den øverste tandstang bliver holdt fast. Du skubber tandhjulets midte 8 frem. Hvor langt går den nederste stang?"@da ;
+  f:answer 16 ;
+  f:hint "Hjulet bliver flyttet, og samtidig ruller det. Hvor meget giver hver af de to?"@da ;
+  f:because "Midten går 8 frem, og hjulet ruller 8 ekstra ud til den nederste stang. 8 plus 8 er 16. Midten er stadig midt imellem 0 og 16."@da .

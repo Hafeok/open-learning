@@ -9,6 +9,9 @@
 # - Talopgaverne er regnet efter i et særskilt script.
 #
 # Helikopteren Ingenuity: over 2400 omdrejninger i minuttet, 72 ture, luft på 1 procent.
+# Hver vinge: 2 gange 4000 er 8000, og skub og modskub er lige store.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Opdriften vokser med farten gange farten. Vinklen, hvor vingen staller, er cirka 17 grader på figuren. Den er ikke ens for alle vinger.
 
 f:modul-flyvning a f:Module ;
   f:teaches f:flyvning ;
@@ -17,23 +20,23 @@ f:modul-flyvning a f:Module ;
     [ f:figure "flight-board" ;
       f:text "Hold et stift stykke pap skråt i blæsevejr. {b:Luften} rammer det, og {a:pappet bliver skubbet} opad og bagud. Drej det lidt, og skubbet ændrer sig. Du har lige holdt en vinge."@da ]
     [ f:figure "flight-down" ;
-      f:text "En vinge sender {b:luften} nedad. Alt, der bliver skubbet, skubber tilbage. Så når vingen skubber luften ned, {a:skubber luften vingen op}. Det skub hedder opdrift."@da ]
-    [ f:figure "flight-over" ;
+      f:text "En vinge sender {b:luften} nedad. Alt, der bliver skubbet, skubber lige så hårdt tilbage. Så når vingen skubber luften ned, {a:skubber luften vingen op}. Det skub hedder opdrift."@da ]
+    [ f:figure "flight-over" ; f:then ( f:flyvning-hver-vinge ) ;
       f:text "Hvorfor går luften over vingen også nedad? Den bliver jo ikke skubbet af vingen. Men fløj {b:luften} lige ud, ville der blive næsten tomt bag {a:vingens høje kant}. Luften ovenover trykker altid, og den trykker luften ned på plads. Så følger den vingen skråt nedad."@da ]
     [ f:figure "flight-air-weight" ;
       f:text "Kan luft virkelig holde et fly? Ja, for {b:luft} vejer noget. En kasse luft, der er 1 meter på hver led, vejer godt {a:1 kilo}. En stor vinge i høj fart når forbi rigtig mange af dem hvert sekund. Og den skubber dem alle nedad."@da ]
-    [ f:figure "flight-four" ;
+    [ f:figure "flight-four" ; f:then ( f:flyvning-opdrift-jaevn f:flyvning-motor-minus-luft ) ;
       f:text "Fire kræfter virker på et fly. {a:Opdriften} løfter, og {b:Jorden} trækker ned. {a:Motoren} skubber luft bagud, og så skubber luften flyet frem. Den samme luft {b:bremser} også. Flyver det lige ud med jævn fart, er de i ligevægt, to og to."@da ;
       f:sources (
         [ f:claim "Fire kræfter virker på et fly: opdrift, tyngdekraft, luftmodstand og trækkraft."@da ; f:title "Flyvemaskine" ; f:url <https://lex.dk/flyvemaskine> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "flight-speed" ;
+    [ f:figure "flight-speed" ; f:then ( f:flyvning-fem-gange-fart f:flyvning-start ) ;
       f:text "Farten er det vigtigste. Flyver man dobbelt så hurtigt, når vingen forbi dobbelt så meget luft. Den skubber også luften dobbelt så hårdt. Tilsammen giver det 4 gange så meget {a:opdrift}. Derfor skal et fly køre så hurtigt, før det kan lette."@da ]
-    [ f:figure "flight-angle" ;
-      f:text "Vingen står lidt på skrå mod luften. Står den lidt mere skråt, sender den mere luft nedad. Så vokser {a:opdriften}, men luften bremser også mere. Der er en grænse, og den kommer på næste billede."@da ]
-    [ f:figure "flight-stall" ;
+    [ f:figure "flight-angle" ; f:then ( f:flyvning-mere-opdrift ) ;
+      f:text "Vingen står lidt på skrå mod luften. Står den lidt mere skråt, sender den mere luft nedad. Så vokser {a:opdriften}, men luften bremser også mere. Der er en grænse, og den kommer om lidt."@da ]
+    [ f:figure "flight-stall" ; f:then ( f:flyvning-stall ) ;
       f:text "Står {a:vingen} for skråt, kan {b:luften} ikke følge med rundt om oversiden. Den slipper og snurrer i hvirvler. Så forsvinder en stor del af opdriften, og flyet synker. Det hedder et stall. Piloten sænker næsen, så luften får fat igen."@da ]
-    [ f:figure "flight-press" ;
+    [ f:figure "flight-press" ; f:then ( f:flyvning-braendstof ) ;
       f:text "Man kan fortælle det samme med tryk. På oversiden skråner vingen væk fra luften, så dér trykker luften {b:mindre}. På undersiden er vingen i vejen, så dér trykker den {a:mere}. Forskellen er opdriften. Begge historier er rigtige, og de giver det samme tal."@da ]
     [ f:figure "flight-top" ;
       f:text "I mange bøger står der, at {b:luften} over vingen skal nå frem samtidig med luften under. Derfor skulle den skynde sig. Det er forkert. Ingen har bedt de to om at mødes. Målinger viser, at luften over vingen når frem først."@da ;
@@ -47,17 +50,17 @@ f:modul-flyvning a f:Module ;
       ) ]
     [ f:figure "flight-upside" ;
       f:text "Kan et fly flyve på hovedet? Ja, et kunstfly kan. Det løfter bare næsen, så vingen stadig sender {b:luft nedad}. Så er der stadig {a:opdrift}. En rund overside gør vingen bedre, men det er ikke den, der er hemmeligheden."@da ]
-    [ f:figure "flight-glide" ;
+    [ f:figure "flight-glide" ; f:then ( f:flyvning-langsomst ) ;
       f:text "En papirflyver har ingen motor. Hvad får den så frem? {a:Jorden trækker} den ned, og vingerne gør faldet til en lang tur fremad. Luften bremser hele vejen, og det betaler den for med højde. Når højden er brugt, er turen slut."@da ]
-    [ f:figure "flight-tail-up" ;
+    [ f:figure "flight-tail" ;
       f:text "Bøj {a:bagkanten} opad på begge vinger. Så rammer luften den bøjede kant og {b:skubber bagenden ned}, og næsen går op. Nu står vingerne mere skråt, så opdriften vokser. Bøjer du for meget, staller den: Den stiger, går i stå og falder."@da ]
-    [ f:figure "flight-tail-down" ;
+    [ f:figure "flight-tail" ;
       f:text "Bøj {a:bagkanten} nedad på begge vinger. Så {b:skubber luften bagenden op}, og næsen går ned. Rigtige fly gør det samme med små klapper bag på halen."@da ]
-    [ f:figure "flight-roll" ;
-      f:text "Bøj {a:den venstre kant} op og {a:den højre} ned. {b:Luften} trykker den venstre vinge ned og den højre op. Flyveren vipper mod venstre. Nu peger opdriften lidt til venstre, og derfor drejer flyveren den vej."@da ]
+    [ f:figure "flight-roll" ; f:then ( f:flyvning-boej-bagkanten f:flyvning-hvilken-side ) ;
+      f:text "Her ser du flyveren bagfra. Bøj {a:den venstre kant} op og {a:den højre} ned. {b:Luften} trykker den venstre vinge ned og den højre op. Flyveren vipper mod venstre. Nu peger opdriften lidt til venstre, og derfor drejer flyveren den vej."@da ]
     [ f:figure "flight-clip" ;
       f:text "Sæt {a:en papirclips} på næsen. En papirflyver skal være tungest foran. Svinger bagenden ud, skubber luften den på plads igen, ligesom fjerene på en pil. Er den tung bagi, vender den sig og tumler."@da ]
-    [ f:figure "flight-moon" ;
+    [ f:figure "flight-moon" ; f:then ( f:flyvning-paa-maanen ) ;
       f:text "På Månen er der ingen luft, så dér kan intet fly lette. En raket kan. Den skubber {a:sin egen gas} bagud, og gassen skubber raketten fremad."@da ;
       f:sources (
         [ f:claim "Månen er for lille til at holde på en atmosfære."@da ; f:title "Månen" ; f:url <https://lex.dk/Månen> ; f:read "2026-12-25"^^xsd:date ]
@@ -79,17 +82,18 @@ f:modul-flyvning a f:Module ;
       ) ]
   ) ;
   f:tasks (
-    f:flyvning-boej-bagkanten
-    f:flyvning-hvilken-side
-    f:flyvning-mere-opdrift
+    f:flyvning-hver-vinge
     f:flyvning-opdrift-jaevn
     f:flyvning-motor-minus-luft
+    f:flyvning-fem-gange-fart
     f:flyvning-start
+    f:flyvning-mere-opdrift
     f:flyvning-stall
-    f:flyvning-paa-maanen
-    f:flyvning-dobbelt-fart
     f:flyvning-braendstof
     f:flyvning-langsomst
+    f:flyvning-boej-bagkanten
+    f:flyvning-hvilken-side
+    f:flyvning-paa-maanen
   ) .
 
 f:flyvning-boej-bagkanten a f:SortTask ; f:exercises f:flyvning ;
@@ -154,11 +158,11 @@ f:flyvning-paa-maanen a f:SortTask ; f:exercises f:flyvning ;
   f:hint "Hvad skubber tingen til for at komme op?"@da ;
   f:because "Der er ingen luft på Månen. Raketten skubber sin egen gas, og bolden får et skub af din hånd. De andre har brug for luft."@da .
 
-f:flyvning-dobbelt-fart a f:NumberTask ; f:exercises f:flyvning ;
-  f:prompt "En vinge har en opdrift på 100 newton. Farten bliver dobbelt så stor, og vingen står ens. Hvor mange newton er opdriften så på?"@da ;
-  f:answer 400 ;
-  f:hint "Der er to ting, der bliver dobbelt så store: hvor meget luft, og hvor hårdt den bliver skubbet."@da ;
-  f:because "Dobbelt så meget luft giver 200, og dobbelt så hårdt et skub giver 400."@da .
+f:flyvning-fem-gange-fart a f:NumberTask ; f:exercises f:flyvning ;
+  f:prompt "En vinge har en opdrift på 100 newton. Farten bliver 5 gange så stor, og vingen står ens. Hvor mange newton er opdriften så på?"@da ;
+  f:answer 2500 ;
+  f:hint "Der er to ting, der bliver 5 gange så store: hvor meget luft, og hvor hårdt den bliver skubbet."@da ;
+  f:because "5 gange så meget luft giver 500, og 5 gange så hårdt et skub giver 2500."@da .
 
 f:flyvning-braendstof a f:NumberTask ; f:exercises f:flyvning ;
   f:prompt "Da et fly startede, trak Jorden i det med 9000 newton. Undervejs har det brugt brændstof, som Jorden trak i med 2000. Flyet flyver stadig lige ud med jævn fart. Hvor mange newton er opdriften på nu?"@da ;
@@ -188,3 +192,9 @@ f:fly-bold a f:Card ; f:label "kastet bold"@da ; f:figure "flight-card-ball" ; f
 f:fly-helikopter a f:Card ; f:label "helikopter"@da ; f:figure "flight-card-heli" ; f:source <https://lex.dk/helikopter> .
 f:fly-fugl a f:Card ; f:label "fugl"@da ; f:figure "flight-card-bird" ; f:source <https://lex.dk/fugle> .
 f:fly-ballon a f:Card ; f:label "luftballon"@da ; f:figure "flight-card-balloon" ; f:source <https://lex.dk/luftballon> .
+
+f:flyvning-hver-vinge a f:NumberTask ; f:exercises f:flyvning ;
+  f:prompt "Et fly har to ens vinger. Luften skubber hver vinge op med 4000 newton. Hvor mange newton skubber de to vinger tilsammen luften ned med?"@da ;
+  f:answer 8000 ;
+  f:hint "Hvor hårdt skubber én vinge til luften?"@da ;
+  f:because "De to skub er altid lige store. Når luften skubber en vinge op med 4000 newton, skubber vingen luften ned med 4000. To vinger giver 8000."@da .
