@@ -16,7 +16,7 @@ f:modul-balancere a f:Module ;
   f:steps (
     [ f:figure "standing-one-foot" ; f:then ( f:balancere-linealen ) ;
       f:text "Stil dig på ét ben. {a:Dit tyngdepunkt} skal være over det, du står på. Med to ben er der {b:god plads}, for alt mellem fødderne tæller med. Med ét ben er der kun den ene fod."@da ]
-    [ f:figure "standing-sway" ; f:then ( f:balancere-to-foedder ) ;
+    [ f:figure "standing-sway" ; f:then ( f:balancere-to-foedder f:balancere-tunge-ting ) ;
       f:text "Prøv at stå helt stille. Det kan ingen. Hjertet slår, brystet løfter sig, og {a:kroppen svajer} lidt om anklen. At holde balancen er altså ikke at stå stille. Det er at rette små fejl, før de bliver store."@da ;
       f:sources (
         [ f:claim "Kroppen svajer lidt om anklen, også når man står roligt."@da ; f:title "Standing, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Standing> ; f:read "2026-12-25"^^xsd:date ]
@@ -26,7 +26,7 @@ f:modul-balancere a f:Module ;
       f:text "Hvordan retter en fod en hel krop op? Er du ved at vippe mod venstre, trykker du hårdt med venstre kant af foden. {b:Gulvet skubber} igen lige dér. Så vipper du tilbage."@da ]
     [ f:figure "standing-foot-press" ; f:then ( f:balancere-hvilken-kant ) ;
       f:text "Derfor vrikker foden hele tiden, når du står på ét ben. Det virker kun, så længe {a:tyngdepunktet} er over foden. Er det kommet udenfor, er der ikke mere kant at trykke med. Så skal der noget andet til."@da ]
-    [ f:figure "standing-arms-swing" ; f:then ( f:balancere-tunge-ting ) ;
+    [ f:figure "standing-arms-swing" ;
       f:text "Så kommer armene. Er du ved at vælte mod højre, svinger du {a:armene} rundt samme vej. Højre arm går ned, og venstre arm går op. Når du skubber armene den ene vej rundt, skubber de {b:kroppen} den anden vej. Det sker, før du når at tænke over det."@da ]
     [ f:figure "standing-three-senses" ;
       f:text "Men hvordan opdager {a:hjernen}, at du er ved at vippe? Den spørger tre steder. Øjnene ser det. Øret mærker det. Fødder, led og muskler føler det."@da ;
@@ -111,8 +111,8 @@ f:modul-balancere a f:Module ;
   f:tasks (
     f:balancere-linealen
     f:balancere-to-foedder
-    f:balancere-hvilken-kant
     f:balancere-tunge-ting
+    f:balancere-hvilken-kant
     f:balancere-besked
     f:balancere-snurre
     f:balancere-svaerhed
@@ -204,7 +204,8 @@ f:balancere-kasse a f:Card ; f:label "tung kasse i favnen"@da ; f:figure "standi
 f:balancere-mave a f:Card ; f:label "stor gravid mave"@da ; f:figure "standing-card-belly" ; f:source <https://en.wikipedia.org/wiki/Balance_(ability)> .
 
 f:balancere-besked a f:OrderTask ; f:exercises f:balancere ;
-  f:prompt "Det er helt mørkt, og nogen drejer din stol. Hvordan opdager du det? Læg det i rækkefølge."@da ;
-  f:order ( "hovedet drejer"@da "væsken bliver lidt bagefter"@da "hårene bøjer"@da "hårene sender besked"@da "hjernen ved, at du drejer"@da ) ;
-  f:hint "Hvad kan bøje et hår inde i øret?"@da ;
-  f:because "Væsken er tung og kommer ikke i gang lige så hurtigt som røret. Derfor bliver den bagefter og bøjer hårene. Øjnene er slet ikke nødvendige."@da .
+  f:prompt "Det er helt mørkt. Din stol drejer rundt med den samme fart længe, og til sidst kan du ikke mærke det. Hvorfor? Læg det i rækkefølge."@da ;
+  f:order ( "stolen begynder at dreje"@da "væsken er bagefter, og hårene bøjer"@da "væsken får samme fart som stolen"@da "hårene står lige igen"@da "øret siger, at du sidder stille"@da ) ;
+  f:hint "Hvad kan bøje et hår inde i øret? Hvornår holder det op?"@da ;
+  f:because "Hårene bøjer kun, når væsken og røret ikke følges ad. Øret mærker altså, at farten ændrer sig, og ikke at du drejer. Med lys på ville øjnene afsløre det."@da ;
+  f:sources ( [ f:claim "Når man har drejet længe, har væsken indhentet røret, og følehårene står lige igen."@da ; f:title "Sense of balance, Wikipedia på engelsk"@da ; f:url <https://en.wikipedia.org/wiki/Sense_of_balance> ; f:read "2026-12-29"^^xsd:date ] ) .
