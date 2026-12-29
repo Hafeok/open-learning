@@ -25,6 +25,26 @@ Lad laerer finde de tre moduler, vi bør lave næste gang
 
 Den står i [.claude/agents/laerer.md](../.claude/agents/laerer.md). Kontrollér dens fund, før du retter efter dem, især dem, der er mærket *skøn* eller *mangler kilde*.
 
+### Få appen prøvet for brugervenlighed
+
+`brugervenlighed` er en agent til Claude Code. Den åbner appen på iPad, telefon og skærm, går vejene igennem med tryk, som et barn, der ikke læser endnu, og går en liste med kendte fejl igennem. Den køres, når en skærm eller en vej gennem appen er ny eller ændret. Den foreslår kun.
+
+```text
+Lad brugervenlighed gennemgå ændringen
+Lad brugervenlighed gå hele appen igennem
+```
+
+Den står i [.claude/agents/brugervenlighed.md](../.claude/agents/brugervenlighed.md). Snubler nogen over noget, den ikke fandt, så får dens liste en ny række, eller testene får en ny prøve.
+
+Den måler med et script, som også kan bruges alene, mens app'en kører. Det giver billeder og en tabel over det, øjet springer over: knapper under kanten, for små trykflader, tekst, der er brudt, og knapper, der ikke kan sige deres navn:
+
+```bash
+node tools/usability/look.mjs /tmp/look                            # alle skærme på fire enheder
+node tools/usability/look.mjs /tmp/look --device=ipad fag/Matematik # én skærm på én enhed
+```
+
+Det er Chromium, så Safari på iPad skal stadig prøves i hånden.
+
 ### Ny opgaveform
 
 En ny form er en ny record i `LearningTask.cs`, en gren i `ContentPackage`, en shape med formens regler og en med dens felter, en svarkomponent i `Fundament.Design` med en gren i `TaskAnswer` og et eksempel på siden `/design` og en linje i specifikationen. En test fejler, hvis specifikationen mangler et felt. Barnet kan gå tilbage til et svar, så en form skal kunne læse sit eget svar fra loggen igen (`CanShow`).
