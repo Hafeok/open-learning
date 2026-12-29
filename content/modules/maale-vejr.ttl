@@ -4,26 +4,30 @@
 # Kontrol af facit: summer, forskelle og aflæsninger er regnet efter i et script, og figurerne er tegnet af de samme tal.
 # Regnet: 1 millimeter vand på 1 meter gange 1 meter er 100 gange 100 gange 0,1 kubikcentimeter, altså 1000, og det er 1 liter.
 # Tallene for ugerne er opdigtede. Gennemsnit er ikke med, for det er et senere emne. Trinnet om summen siger kun, at grader ikke kan lægges sammen.
+# Sne: 6 plus 5.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Det skrå glas er regnet som en flad figur, der er 200 bred foroven og 60 forneden.
+# Temperaturerne lige over jorden er et eksempel.
 
 f:modul-maale-vejr a f:Module ;
   f:teaches f:maale-vejr ;
   f:question "Hvorfor måler man regn med en lineal?"@da ;
   f:steps (
-    [ f:figure "gauge-ruler" ;
+    [ f:figure "gauge-ruler" ; f:then ( f:maale-vejr-aflaes ) ;
       f:text "Hvor meget regnede det? Stil et glas med lige sider ud, og mål bagefter, hvor højt {b:vandet} står. Her er det 5 millimeter. Man måler regn i længde og ikke i, hvor mange glas der er fyldt."@da ;
       f:sources (
         [ f:claim "Nedbør måles i millimeter."@da ; f:title "Regnmåler, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Regnm%C3%A5ler> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "gauge-two-glasses" ;
       f:text "Hvorfor ikke bare måle, hvor meget vand der er i glasset? Fordi en bred balje fanger mere end et smalt glas. Men se på højden. Den er den samme i begge. Derfor kan alle måle regn på samme måde, også med forskellige glas."@da ]
-    [ f:figure "gauge-side-by-side" ;
+    [ f:figure "gauge-side-by-side" ; f:then ( f:maale-vejr-spand ) ;
       f:text "Hvorfor bliver højden ens? Tænk på den brede balje som mange smalle glas ved siden af hinanden. Hvert af dem fanger sin egen regn og bliver lige fuldt. Tager du væggene væk, står {b:vandet} stadig lige højt."@da ]
     [ f:figure "gauge-one-litre" ;
       f:text "En millimeter lyder af ingenting. Tænk på en firkant, der er 1 meter på hver led. {b:1 millimeter} regn på den er 1 liter vand. På en fodboldbane bliver det til flere tusinde liter."@da ;
       f:sources (
         [ f:claim "1 millimeter nedbør svarer til 1 liter på en kvadratmeter."@da ; f:title "Regnmåler, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Regnm%C3%A5ler> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "gauge-litre-cut" ;
+    [ f:figure "gauge-litre-cut" ; f:then ( f:maale-vejr-liter ) ;
       f:text "Hvorfor netop 1 liter? 1 liter vand kan fylde en terning, der er 10 centimeter på hver led. Skær den i {b:100 tynde skiver} på 1 millimeter. Læg skiverne ud med 10 i hver række. Så dækker de hele firkanten på 1 meter."@da ]
     [ f:figure "gauge-slanted" ;
       f:text "Glasset skal have lige sider. Er det bredt foroven og smalt forneden, fanger den brede åbning meget regn. Men {b:vandet} samler sig i den smalle bund og står for højt. Så passer linealen ikke."@da ]
@@ -32,7 +36,7 @@ f:modul-maale-vejr a f:Module ;
       f:sources (
         [ f:claim "En regnmåler har en tragt med en kendt åbning, som leder regnen ned i en beholder med mærker."@da ; f:title "Regnmåler, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Regnm%C3%A5ler> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "gauge-funnel" ;
+    [ f:figure "gauge-funnel" ; f:then ( f:maale-vejr-tragt ) ;
       f:text "Var bredt foroven og smalt forneden ikke forkert? Jo, med en almindelig lineal. Men røret har lige sider, så {b:vandet} stiger lige meget for hver millimeter regn. Derfor kan man lave en skala, der passer. Er åbningen så stor som 10 rør, står vandet 10 gange så højt."@da ]
     [ f:figure "gauge-place" ;
       f:text "Regnmåleren skal stå frit. Et træ tager noget af regnen. Tæt ved jorden sprøjter vandet op i glasset. Og er der meget blæst, flyver dråberne hen over det. Derfor sidder den på en pæl et åbent sted. Buske må gerne tage vinden, bare de står så langt væk, at de ikke tager regnen."@da ;
@@ -40,7 +44,7 @@ f:modul-maale-vejr a f:Module ;
         [ f:claim "En regnmåler skal stå frit, så højt, at vandet ikke plasker op fra jorden."@da ; f:title "Regnmåler, Lex" ; f:url <https://lex.dk/regnm%C3%A5ler> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Den skal stå åbent og være skærmet mod vinden."@da ; f:title "Regnmåler, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Regnm%C3%A5ler> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "gauge-snow" ;
+    [ f:figure "gauge-snow" ; f:then ( f:maale-vejr-sne ) ;
       f:text "Hvad med sne? Den fylder meget, fordi der er luft mellem fnuggene. Derfor smelter man den først og måler så vandet. Så kan du sammenligne en snedag med en regndag."@da ;
       f:sources (
         [ f:claim "Sne og hagl bliver smeltet, før det bliver målt."@da ; f:title "Regnmåler, Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Regnm%C3%A5ler> ; f:read "2026-12-25"^^xsd:date ]
@@ -56,7 +60,7 @@ f:modul-maale-vejr a f:Module ;
         [ f:claim "Kassen er hvid, har sprækker og blev lavet af Thomas Stevenson, far til Robert Louis Stevenson."@da ; f:title "Stevenson screen, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Stevenson_screen> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Robert Louis Stevenson skrev Skatteøen."@da ; f:title "Robert Louis Stevenson, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Robert_Louis_Stevenson> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "gauge-ground-heat" ;
+    [ f:figure "gauge-ground-heat" ; f:then ( f:maale-vejr-termometer ) ;
       f:text "Højden betyder også noget. Solen varmer jorden, og {a:jorden} varmer luften lige over sig. På en varm dag kan det være mange grader varmere ved tæerne end ved brystet. Derfor har hele verden aftalt at måle omtrent lige højt oppe, mellem 1,25 og 2 meter."@da ;
       f:sources (
         [ f:claim "På en varm dag kan der være 16 graders forskel fra lige over jorden til brysthøjde."@da ; f:title "Diurnal temperature variation, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Diurnal_temperature_variation> ; f:read "2026-12-25"^^xsd:date ]
@@ -67,12 +71,12 @@ f:modul-maale-vejr a f:Module ;
       f:sources (
         [ f:claim "Det er koldest ved daggry og varmest efter middag."@da ; f:title "Diurnal temperature variation, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Diurnal_temperature_variation> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "gauge-day-curve" ;
+    [ f:figure "gauge-day-curve" ; f:then ( f:maale-vejr-doegn ) ;
       f:text "Hvorfor er det ikke varmest, når {a:solen} står højest? Jorden får stadig mere varme, end den mister. Tænk på en gryde. Den bliver varmere endnu, selv om du skruer lidt ned. Først når den mister mere, end den får, bliver det køligere."@da ;
       f:sources (
         [ f:claim "Der kommer mere varme ind, end der går ud, i flere timer efter middag."@da ; f:title "Diurnal temperature variation, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Diurnal_temperature_variation> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "gauge-min-max" ;
+    [ f:figure "gauge-min-max" ; f:then ( f:maale-vejr-frost ) ;
       f:text "Derfor skal du måle på samme tid hver dag. Måler du morgen den ene dag og eftermiddag den næste, ser det ud, som om vejret blev varmere. Eller skriv to tal ned: {b:det laveste} og {a:det højeste} den dag. Du behøver ikke være vågen, for nogle termometre har små mærker, der bliver liggende."@da ;
       f:sources (
         [ f:claim "Et minimum-maksimum-termometer husker den laveste og den højeste temperatur."@da ; f:title "Six's thermometer, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Six's_thermometer> ; f:read "2026-12-25"^^xsd:date ]
@@ -81,11 +85,11 @@ f:modul-maale-vejr a f:Module ;
       f:text "Nu har du målt i en uge. Skriv det i en tabel. En dag uden regn får et 0. Glemte du at måle, skal feltet være tomt. 0 betyder nemlig, at du så efter, og at glasset var tørt."@da ]
     [ f:figure "gauge-bars" ;
       f:text "Regn passer til søjler. {b:Søjlen} viser, hvor meget der kom, ligesom vandet i glasset. Den skal begynde ved 0, for ellers ser forskellen for stor ud. Er en søjle dobbelt så høj, er der kommet dobbelt så meget regn."@da ]
-    [ f:figure "gauge-dots" ;
+    [ f:figure "gauge-dots" ; f:then ( f:maale-vejr-diagram ) ;
       f:text "Temperatur passer bedst til {a:prikker}. 0 grader betyder ikke, at der ingen varme er. Det er bare dér, vand fryser. Så en søjle fra 0 ville ikke vise, hvor meget der er af noget. Aksen må gerne begynde ved 10."@da ]
     [ f:figure "gauge-both" ;
       f:text "Tegn de to oven i hinanden, og kig efter et mønster. I denne uge var det {a:koldest}, den dag det {b:regnede} mest. Er det altid sådan? Det kan én uge ikke vise. Dertil skal du måle meget længere."@da ]
-    [ f:figure "gauge-total" ;
+    [ f:figure "gauge-total" ; f:then ( f:maale-vejr-uge ) ;
       f:text "Regnen fra syv dage kan lægges sammen, for alt {b:vandet} kan hældes i ét glas. Men lægger du syv temperaturer sammen, får du ikke noget, der findes. Syv lunkne dage bliver ikke til én dag, der koger."@da ]
     [ f:figure "gauge-vane" ;
       f:text "Vinden måler man på to måder: hvor den kommer fra, og hvor stærk den er. En vindfløj viser det første. Den peger mod {b:vinden}. Hvorfor? {a:Halen} er bredere end spidsen, så vinden skubber mest til den. Så drejer halen om bagved."@da ;
@@ -97,16 +101,16 @@ f:modul-maale-vejr a f:Module ;
       f:sources (
         [ f:claim "Beauforts skala er fra 1805 og går fra 0 til 12."@da ; f:title "Beauforts vindskala, Lex" ; f:url <https://lex.dk/Beauforts_vindskala> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "gauge-eye" ;
+    [ f:figure "gauge-eye" ; f:then ( f:maale-vejr-ikke-toemt f:maale-vejr-fremgang ) ;
       f:text "Alle målinger har små fejl. Hold {a:øjet} i samme højde som vandet, ellers læser du forkert. Tøm glasset hver dag, ellers tæller du den samme regn med to gange."@da ]
-    [ f:figure "gauge-funnel" ;
+    [ f:figure "gauge-dry" ; f:then ( f:maale-vejr-fejl ) ;
       f:text "I solskin forsvinder noget af vandet, før du når at måle. En tragt med et lille hul hjælper. {b:Vandet} nede i røret får kun lidt frisk luft, så det tørrer langsomt. Så kan du stadig måle på samme tid hver dag."@da ;
       f:sources (
         [ f:claim "Regnmåleren skal beskyttes mod, at vandet fordamper."@da ; f:title "Regnmåler, Lex" ; f:url <https://lex.dk/regnm%C3%A5ler> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "gauge-many" ;
       f:text "Hvor meget regnede det så i Danmark? Ét glas viser kun ét sted. En byge kan give 19 millimeter i den ene by og ingenting i den næste. Derfor står der regnmålere mange steder. Man kan lave alle tallene om til ét, der hedder et gennemsnit. Det har sit eget emne."@da ]
-    [ f:figure "gauge-cloudburst" ;
+    [ f:figure "gauge-cloudburst" ; f:then ( f:maale-vejr-skybrud ) ;
       f:text "Hvor meget er meget? Falder der mere end 15 millimeter på en halv time, hedder det et skybrud. I Danmark falder der på et helt år mellem 500 og lidt over 900 millimeter. Løb intet væk, ville du nogle steder stå i vand til knæene og andre steder til hoften."@da ;
       f:sources (
         [ f:claim "Et skybrud er mere end 15 millimeter på en halv time."@da ; f:title "Byge, Lex" ; f:url <https://lex.dk/byge> ; f:read "2026-12-25"^^xsd:date ]
@@ -129,16 +133,17 @@ f:modul-maale-vejr a f:Module ;
   f:tasks (
     f:maale-vejr-aflaes
     f:maale-vejr-spand
+    f:maale-vejr-liter
     f:maale-vejr-tragt
-    f:maale-vejr-uge
-    f:maale-vejr-ikke-toemt
-    f:maale-vejr-fejl
+    f:maale-vejr-sne
     f:maale-vejr-termometer
-    f:maale-vejr-diagram
-    f:maale-vejr-fremgang
     f:maale-vejr-doegn
     f:maale-vejr-frost
-    f:maale-vejr-liter
+    f:maale-vejr-diagram
+    f:maale-vejr-uge
+    f:maale-vejr-ikke-toemt
+    f:maale-vejr-fremgang
+    f:maale-vejr-fejl
     f:maale-vejr-skybrud
     f:maale-vejr-dagbog
   ) .
@@ -273,3 +278,9 @@ f:tekst-maale-vejr-dagbog a f:Passage ; f:lines (
     "Torsdag: 2 millimeter, læst klokken 8."@da
     "Hele ugen skinnede solen om eftermiddagen."@da
   ) .
+
+f:maale-vejr-sne a f:NumberTask ; f:exercises f:maale-vejr ;
+  f:prompt "Mandag falder der 6 millimeter regn. Tirsdag falder der sne. Sneen står 50 millimeter højt i glasset. Da den er smeltet, står vandet ved 5 millimeter. Hvor mange millimeter vand faldt der på de to dage?"@da ;
+  f:answer 11 ;
+  f:hint "Hvilket af de to tal for sneen kan sammenlignes med regn?"@da ;
+  f:because "Kun det smeltede vand tæller. 6 plus 5 er 11. Resten af de 50 millimeter var luft mellem fnuggene."@da .
