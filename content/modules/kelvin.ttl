@@ -16,6 +16,7 @@ f:modul-kelvin a f:Module ;
     [ f:figure "kelvin-down" ;
       f:text "I {b:celsius} er nul der, hvor vand fryser. Men det kan blive meget koldere. Den koldeste temperatur, der findes, er cirka minus 273 grader."@da ;
       f:sources (
+        [ f:claim "Kvælstof koger ved minus 196 grader og ilt ved minus 183."@da ; f:title "Flytende luft" ; f:url <https://snl.no/flytende_luft> ; f:read "2026-12-29"^^xsd:date ]
         [ f:claim "Temperaturen kan ikke blive lavere end cirka minus 273,15 grader."@da ; f:title "Kelvin" ; f:url <https://lex.dk/kelvin> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "kelvin-move-zero" ; f:then ( f:kelvin-koldest ) ;
@@ -28,7 +29,7 @@ f:modul-kelvin a f:Module ;
       ) ]
     [ f:figure "kelvin-same-steps" ; f:then ( f:kelvin-forskel ) ;
       f:text "Trinnene er lige store. Bliver det 10 grader varmere i {b:celsius}, bliver det også 10 varmere i {a:kelvin}. Kun begyndelsen er flyttet."@da ]
-    [ f:figure "kelvin-add" ; f:then ( f:kelvin-is f:kelvin-fryser ) ;
+    [ f:figure "kelvin-add" ; f:then ( f:kelvin-sommerdag f:kelvin-fryser ) ;
       f:text "Fra {b:celsius} til {a:kelvin} lægger du 273 til. 20 grader celsius er 293 kelvin. Vil du den anden vej, trækker du 273 fra."@da ]
     [ f:figure "kelvin-places" ; f:then ( f:kelvin-kvaelstof ) ;
       f:text "Man siger ikke grader om kelvin. Man siger bare 293 kelvin og skriver K. Langt ude i rummet er der cirka 3 kelvin."@da ;
@@ -38,29 +39,30 @@ f:modul-kelvin a f:Module ;
     [ f:figure "kelvin-double-bar" ; f:then ( f:kelvin-dobbelt-saa-varmt ) ;
       f:text "Hvorfor gider forskere bruge kelvin? Fordi nul er nul. {a:586 kelvin} er virkelig dobbelt så varmt som {a:293}."@da ]
     [ f:figure "kelvin-not-double" ;
-      f:text "Sådan kan man ikke sige med celsius. 20 grader er ikke dobbelt så varmt som 10."@da ]
+      f:text "Sådan kan man ikke sige med celsius, for celsius begynder ikke ved det koldeste. 10 grader er {a:283 kelvin}, og 20 grader er {a:293}. Det er kun lidt varmere, ikke dobbelt så varmt."@da ]
     [ f:figure "kelvin-never-zero" ; f:then ( f:kelvin-halvere ) ;
       f:text "Kan man nå helt ned til nul? Nej. Hver gang man kommer {b:tættere på}, bliver det næste skridt sværere. Forskere har været mindre end en milliardtedel af en kelvin fra nul, men aldrig dér."@da ;
       f:sources (
         [ f:claim "Man kan ikke nå helt ned til det absolutte nulpunkt."@da ; f:title "Termodynamik" ; f:url <https://lex.dk/termodynamik> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "kelvin-nebula" ; f:then ( f:kelvin-boomerang ) ;
-      f:text "Det koldeste sted, man kender i naturen, er Boomerangtågen. Det er gas fra en døende stjerne, og den er cirka 1 kelvin. Det er koldere end det tomme rum omkring den. Helt præcist er nulpunktet minus 273,15 grader celsius."@da ;
+      f:text "Det koldeste sted, man kender i naturen, er Boomerangtågen. Det er gas fra en døende stjerne, og den er cirka 1 kelvin. Det er koldere end det tomme rum omkring den. Gassen breder sig meget hurtigt ud, og så bliver den koldere. Helt præcist er nulpunktet minus 273,15 grader celsius."@da ;
       f:sources (
+        [ f:claim "Tågen er så kold, fordi gassen breder sig meget hurtigt ud."@da ; f:title "Boomerang Nebula" ; f:url <https://en.wikipedia.org/wiki/Boomerang_Nebula> ; f:read "2026-12-29"^^xsd:date ]
         [ f:claim "Boomerangtågen er cirka 1 kelvin og det koldeste sted, man kender i naturen."@da ; f:title "Coldest place in the Milky Way" ; f:url <https://www.guinnessworldrecords.com/world-records/coldest-place-in-the-milky-way> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
   ) ;
   f:tasks (
     f:kelvin-koldest
     f:kelvin-forskel
-    f:kelvin-is
+    f:kelvin-sommerdag
     f:kelvin-fryser
     f:kelvin-kvaelstof
     f:kelvin-dobbelt-saa-varmt
     f:kelvin-halvere
     f:kelvin-boomerang
+    f:kelvin-is
     f:kelvin-kogende
-    f:kelvin-sommerdag
     f:kelvin-tilbage
     f:kelvin-under-nul
     f:kelvin-koldest-foerst
@@ -144,5 +146,5 @@ f:kelvin-boomerang a f:NumberTask ; f:exercises f:kelvin ;
 f:kelvin-halvere a f:NumberTask ; f:exercises f:kelvin ;
   f:prompt "Noget er 32 kelvin. Du køler det ned, til det kun er halvt så varmt i kelvin. Det gør du igen og igen. Hvor mange gange skal du gøre det, før det er 1 kelvin?"@da ;
   f:answer 5 ;
-  f:hint "Skriv tallene ned: 32, 16 og videre."@da ;
-  f:because "16, 8, 4, 2, 1. Det er 5 gange. Bliver du ved, kommer du ned på en halv kelvin og så en kvart. Du når aldrig nul."@da .
+  f:hint "Halvt så varmt betyder, at du deler tallet i to lige store dele. 32 er 16 og 16. Tæl, hvor mange gange du deler, og ikke hvor mange tal du skriver."@da ;
+  f:because "16, 8, 4, 2, 1. Det er 5 gange. Bliver du ved, bliver det mindre og mindre, men det bliver aldrig nul."@da .
