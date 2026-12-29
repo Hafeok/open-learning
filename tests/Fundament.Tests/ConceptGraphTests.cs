@@ -65,4 +65,18 @@ public class ConceptGraphTests
         Assert.Equal(visible, string.Join(' ', seen.Concepts.Select(c => c.Id).Order(StringComparer.Ordinal)));
         Assert.Equal(age is 13 ? ["heavy"] : [], seen.Carries("easy"));
     }
+
+    [Fact]
+    public void A_line_never_takes_a_step_before_what_it_needs()
+    {
+        Subject math = new("Matematik", "Matematik", 1);
+        ConceptGraph graph = new([Of("a"), Of("b", "a"), Of("c", "b"), Of("d"), Of("e", "f"), Of("f")]);
+
+        // The order wanted decides between those that can be begun. f lies outside the line, so e waits, but is not lost.
+        Assert.Equal(["d", "a", "b", "c", "e"], graph.InLine(["e", "c", "d", "b", "a"], _ => true, 5));
+        Assert.Equal(["d", "a"], graph.InLine(["e", "c", "d", "b", "a"], _ => true, 2));
+        Assert.Equal(["e", "c"], graph.InLine(["e", "c", "d"], c => c is "c" or "d" or "e", 2));
+
+        Concept Of(string id, params string[] requires) => new(id, id, math, requires);
+    }
 }

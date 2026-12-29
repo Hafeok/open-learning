@@ -92,6 +92,7 @@ Kortet har tre højder. Barnet starter tæt på og går selv udad. Hele grafen v
 | Fag | `SubjectMapPage` | Trin som lag, spor som kolonner, ét koncept pr. sten |
 | Verden | `WorldPage` | Alle fag i fem familier, og dyrene, grundstofferne og kalejdoskopet |
 
+- En fagside begynder med *Næste skridt*: højst fem billeder på en linje, det første størst. Hvert modul åbner med sit spørgsmål, så her står kun navnet. *Vis alle* fører til alle kort med spørgsmål.
 - `ConceptMap` er vejen til ét mål. Den bruges, når barnet har valgt et.
 - Et koncept uden modul er *på tegnebrættet*. Det kan besøges, men ikke startes. Så er kortet stort fra første dag uden at love noget, der ikke virker.
 
@@ -173,7 +174,7 @@ Børnenes knapper er ikoner uden tekst. Samme handling har samme ikon overalt, o
 | `person` | Skift |
 | `number`, `figure` | Svar med tal, Svar med figur |
 | `smaller`, `larger` | Mindre tal, Større tal |
-| `more`, `less` | Vis flere (med antal), Flere spejlbilleder, Færre spejlbilleder |
+| `more`, `less` | Vis alle og Vis flere (med antal), Flere spejlbilleder, Færre spejlbilleder |
 | `pencil` | På tegnebrættet |
 | `speaker` | Læs op |
 | `delete` | Slet |

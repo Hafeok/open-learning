@@ -533,19 +533,45 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
     }
 
     /// <summary>
-    /// One concept to ask about in each subject with modules: the one to go on with, then what leads to a goal, then what the
-    /// child has begun, then the easiest the child does not have. In a subject the child has mastered, it is the last of them.
+    /// One concept to ask about in each subject with modules: the first of its next steps. In a subject the child has mastered, it is
+    /// the last of them.
     /// </summary>
     public IReadOnlyList<(Subject Subject, string Concept)> Questions()
     {
-        IEnumerable<string> first = Onward() is { } onward ? [onward] : [];
-        ILookup<Subject, string> toDo = first
-            .Concat(ToDo())
-            .Concat(CanGoOnWith(Graph.Concepts.Select(c => c.Id)).OrderByDescending(c => Progress.Laid(c) > 0))
-            .ToLookup(c => Graph[c].Subject);
-        ILookup<Subject, string> ready = Ready.ToLookup(c => c.Subject, c => c.Id);
-        return [.. Graph.Subjects.Where(ready.Contains).Select(s => (s, toDo[s].FirstOrDefault() ?? ready[s].MaxBy(Graph.Depth)!))];
+        ILookup<Subject, Concept> ready = Ready.ToLookup(c => c.Subject);
+        List<string> first = First();
+        return [.. Graph.Subjects.Where(ready.Contains).Select(s =>
+            (s, NextSteps(ready[s], 1, first).FirstOrDefault() ?? ready[s].MaxBy(c => Graph.Depth(c.Id))!.Id))];
     }
+
+    /// <summary>
+    /// The next few of some concepts with a module, in the order to take them. The one to go on with comes first, then what leads to a
+    /// goal, then what the child has begun, and then the lowest stage. Each can be begun once those before it are done.
+    /// </summary>
+    public IReadOnlyList<string> NextSteps(IEnumerable<Concept> among, int count) => NextSteps(among, count, First());
+
+    private IReadOnlyList<string> NextSteps(IEnumerable<Concept> among, int count, List<string> first)
+    {
+        List<string> wanted = [.. among
+            .Where(c => IsMissing(c.Id))
+            .OrderBy(c => first.IndexOf(c.Id) is >= 0 and var place ? place : int.MaxValue)
+            .ThenByDescending(c => Progress.Laid(c.Id) > 0)
+            .ThenBy(c => c.Strand?.IsGround != true)
+            .ThenBy(c => c.Stage?.Order ?? int.MaxValue)
+            .ThenBy(c => Graph.Depth(c.Id))
+            .ThenBy(c => c.Id, StringComparer.Ordinal)
+            .Select(c => c.Id)];
+
+        // Where the child left off stays first, also when it stands on something the child passed over.
+        string[] begun = wanted.Count > 0 && wanted[0] == Progress.Latest ? [wanted[0]] : [];
+        return [.. begun, .. Graph.InLine(wanted.Except(begun), c => IsMissing(c) && !begun.Contains(c), count - begun.Length)];
+    }
+
+    // Without a goal, only the one thing to go on with is ahead of the order in the subject itself.
+    private List<string> First() =>
+        [.. new[] { Onward() }.OfType<string>().Concat(Progress.Goal is null && Dream is null ? [] : ToDo()).Distinct()];
+
+    private bool IsMissing(string concept) => HasModule(concept) && !Progress.State(concept).IsCarrying();
 
     /// <summary>The concepts with a module. The others are only on the map so far.</summary>
     public IEnumerable<Concept> Ready => Graph.Concepts.Where(c => HasModule(c.Id));
@@ -555,7 +581,7 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
     /// have to wait for that.
     /// </summary>
     public bool CanBegin(string concept) => Graph.Foundation(concept)
-        .All(c => !HasModule(c) || Progress.State(c).IsCarrying());
+        .All(c => !IsMissing(c));
 
     /// <summary>A random concept the child can go on with, for the one who wants to explore.</summary>
     public string? Surprise()

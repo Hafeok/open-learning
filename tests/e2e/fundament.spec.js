@@ -1138,8 +1138,8 @@ test('what is ready comes first, and home is always one step away @touch', async
 
     await doors.getByText('Alle fag').click();
     await page.getByRole('link', { name: 'Dansk' }).click();
-    await expect(page.getByRole('heading', { name: 'Begynd her' })).toBeVisible();
-    await page.getByRole('link', { name: 'Et spørgsmål? Sammensatte ord' }).click();
+    await expect(page.getByRole('heading', { name: 'Næste skridt' })).toBeVisible();
+    await page.getByRole('link', { name: 'Sammensatte ord' }).click();
     await expect(page.getByRole('button', { name: 'Se hvordan' })).toBeVisible();
     await page.getByRole('link', { name: 'Se på kortet' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sammensatte ord');
@@ -1163,10 +1163,36 @@ test('a language stands in one line, stage by stage', async ({ page, context }) 
     await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'language', files } }));
     await chooseProfile(page);
 
-    await page.evaluate(() => Blazor.navigateTo('fag/Tysk'));
+    await page.evaluate(() => Blazor.navigateTo('fag/Tysk?alle=true'));
     const shelves = page.locator('.app-shelves h2');
     await expect(shelves.nth(1)).toBeVisible();
     await expect(shelves.filter({ hasText: 'Bagefter' })).toHaveCount(0);
+});
+
+test('a subject shows a few next steps on one screen, and every question behind them @touch', async ({ page, context }) => {
+    // A few modules are enough. All of them take a minute to read in a debug build on a busy machine.
+    const files = manifest.files.filter(f => f.path.startsWith('curriculum/')
+        || /^modules\/(alfabet|lyd-og-bogstav|lyde-i-ord|laese-ord|stave-lydret|smaa-ord)\.ttl$/.test(f.path));
+    await context.route('**/content/manifest.json', route => route.fulfill({ json: { ...manifest, version: 'steps', files } }));
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Forældre' }).click();
+    await expect(page.getByText('Indhold: steps')).toBeVisible();
+    await page.getByRole('link', { name: 'Luk' }).click();
+    await chooseProfile(page);
+
+    await page.evaluate(() => Blazor.navigateTo('fag/Sprog'));
+    const steps = page.locator('.app-step');
+    await expect(steps.locator('b')).toHaveText(['Alfabetet', 'Lyd og bogstav', 'Lydene i et ord', 'Læse ord', 'Stave efter lyden']);
+    const all = page.getByRole('link', { name: 'Vis alle' });
+    for (const each of [...await steps.all(), all]) {
+        await expect(each).toBeInViewport({ ratio: 1 });
+    }
+
+    await all.click();
+    await expect(page.locator('.app-module').first()).toBeVisible();
+    await page.getByRole('link', { name: 'Tilbage' }).click();
+    await steps.nth(1).click();
+    await expect(page).toHaveURL(/\/modul\/lyd-og-bogstav$/);
 });
 
 test('puts a number on a line and tiles in order @touch', async ({ page, context }) => {
