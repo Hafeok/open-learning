@@ -23,27 +23,7 @@
         {
             <main class="app-next">
                 <h2 class="label">Næste skridt</h2>
-                <ol class="app-steps">
-                    @foreach (string step in steps)
-                    {
-                        <li @key="step">
-                            <a class="app-step" href="@($"modul/{step}")" data-say="@State.Graph[step].Label">
-                                <span class="app-step-tile">
-                                    <ModulePicture Module="State.SummaryFor(step)!" />
-                                    @if (step == steps[0])
-                                    {
-                                        <i class="f-btn f-btn--main" aria-hidden="true"><Icon Name="play" /></i>
-                                    }
-                                </span>
-                                <b class="@(step == steps[0] ? "title" : "read-medium")">@State.Graph[step].Label</b>
-                                @if (State.Progress.Laid(step) is > 0 and var laid)
-                                {
-                                    <MasteryTrack Laid="laid" IsAttempts="State.Progress.IsCountedInAttempts(step)" />
-                                }
-                            </a>
-                        </li>
-                    }
-                </ol>
+                <NextSteps Steps="steps" />
                 @if (count > steps.Count)
                 {
                     <ActionButton Icon="more" Name="Vis alle" Href="@Here(isAll: true)">Vis alle @count</ActionButton>

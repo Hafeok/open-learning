@@ -1,0 +1,29 @@
+@inject AppState State
+
+@* A few pictures in a line, the first one largest, so the one who does not read can see what comes next. *@
+<ol class="app-steps">
+    @foreach (string step in Steps)
+    {
+        <li @key="step" class="theme-@State.Graph[step].Subject.Id">
+            <a class="app-step" href="@($"modul/{step}")" data-say="@State.Graph[step].Label">
+                <span class="app-step-tile">
+                    <ModulePicture Module="State.SummaryFor(step)!" />
+                    @if (step == Steps[0])
+                    {
+                        <i class="f-btn f-btn--main" aria-hidden="true"><Icon Name="play" /></i>
+                    }
+                </span>
+                <b class="@(step == Steps[0] ? "title" : "read-medium")">@State.Graph[step].Label</b>
+                @if (State.Progress.Laid(step) is > 0 and var laid)
+                {
+                    <MasteryTrack Laid="laid" IsAttempts="State.Progress.IsCountedInAttempts(step)" />
+                }
+            </a>
+        </li>
+    }
+</ol>
+
+@code {
+    /// <summary>Concepts with a module, in the order to take them.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<string> Steps { get; set; } = [];
+}

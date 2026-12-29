@@ -34,7 +34,7 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
     private readonly Dictionary<string, Choices> choices = [];
     private readonly Dictionary<string, int?> ages = [];
     private readonly Dictionary<string, ConceptGraph> graphs = [];
-    private readonly Dictionary<(string Profile, string Concept), string> currentTasks = [];
+    private readonly Dictionary<string, Places> places = [];
     private readonly Dictionary<string, string> figures = [];
     private readonly TaskCompletionSource hasReadSilent = new();
     private HashSet<string>? silent; // Null until an adult has chosen.
@@ -181,6 +181,7 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
         {
             names[profile] = await device.ReadNameAsync(profile) ?? "";
             ages[profile] = await device.ReadAgeAsync(profile);
+            places[profile] = await device.ReadPlacesAsync(profile);
         }
 
         await device.WriteProfilesAsync(kept);
@@ -464,10 +465,13 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
         ? Task.CompletedTask
         : AppendAsync(new MarkChosen(Guid.NewGuid(), Profile!, clock.GetUtcNow(), device.Id, mark.ToString()));
 
-    public Task AnswerAsync(LearningTask task, string answer) => AppendAsync(task is TryTask
-        ? new AttemptCompleted(Guid.NewGuid(), Profile!, clock.GetUtcNow(), device.Id, task.Id, task.ConceptId)
-        : new TaskAnswered(
-            Guid.NewGuid(), Profile!, clock.GetUtcNow(), device.Id, task.Id, task.ConceptId, answer, task.IsCorrect(answer)));
+    public async Task AnswerAsync(LearningTask task, string answer)
+    {
+        await AppendAsync(task is TryTask
+            ? new AttemptCompleted(Guid.NewGuid(), Profile!, clock.GetUtcNow(), device.Id, task.Id, task.ConceptId)
+            : new TaskAnswered(
+                Guid.NewGuid(), Profile!, clock.GetUtcNow(), device.Id, task.Id, task.ConceptId, answer, task.IsCorrect(answer)));
+    }
 
     public Task ChooseGoalAsync(string concept) => AppendAsync(new GoalChosen(
         Guid.NewGuid(), Profile!, clock.GetUtcNow(), device.Id, concept));
@@ -487,10 +491,47 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
     public Task SetLevelAsync(string profile, string subject, string stage) => AppendAsync(new SubjectLevelSet(
         Guid.NewGuid(), profile, clock.GetUtcNow(), device.Id, subject, stage));
 
-    // Where the child was, so the way back from a foundation leads to the same task. Not worth an event.
-    public string? CurrentTask(string concept) => currentTasks.GetValueOrDefault((Profile!, concept));
+    /// <summary>Where the child was in a module, so the way back from a foundation leads to the same task. Not worth an event.</summary>
+    public Places.Place PlaceIn(string concept) => places[Profile!].Of(concept);
 
-    public void RememberTask(string concept, string task) => currentTasks[(Profile!, concept)] = task;
+    /// <summary>The concept with the task the child came down from for help, or null.</summary>
+    public string? CameFrom(string concept) => PlaceIn(concept).From is { } from && HasModule(from) ? from : null;
+
+    /// <summary>The child opens a module. True when it is to get help for a task in another one.</summary>
+    public bool OpenModule(string concept, string? from)
+    {
+        bool isForHelp = places[Profile!].Open(concept, from is not null && HasModule(from) ? from : null);
+        _ = KeepPlacesAsync();
+        return isForHelp;
+    }
+
+    public Task RememberTaskAsync(string concept, string task)
+    {
+        places[Profile!].Try(concept, task);
+        return KeepPlacesAsync();
+    }
+
+    /// <summary>The child is at a step of the explanation, or past the last one.</summary>
+    public Task RememberStepAsync(string concept, int step)
+    {
+        places[Profile!].Read(concept, step);
+        return KeepPlacesAsync();
+    }
+
+    /// <summary>What the child has put in and not yet answered with. It is there again after a look at the explanation or a step down.</summary>
+    public string? DraftOf(LearningTask task) =>
+        PlaceIn(task.ConceptId) is { Draft: { } draft } place && place.Task == task.Id && task.CanShow(draft) ? draft : null;
+
+    public Task RememberDraftAsync(LearningTask task, string? answer)
+    {
+        places[Profile!].Write(task.ConceptId, answer);
+        return KeepPlacesAsync();
+    }
+
+    private Task KeepPlacesAsync() => device.WritePlacesAsync(Profile!, places[Profile!]);
+
+    // Reading counts as well as answering. A backup brings no places along, so there the last answer tells.
+    private string? Latest => places[Profile!].Latest is { } read && Graph.Contains(read) ? read : Progress.Latest;
 
     /// <summary>
     /// What the child can go on with: concepts with a module that the child does not have yet. Towards the goal if there
@@ -517,16 +558,18 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
     /// The one thing to go on with: where the child left off, and once that is mastered or tried, what it carries. The one who comes
     /// back should not have to look for the child's place.
     /// </summary>
-    public string? Onward()
-    {
-        string? latest = Progress.Latest;
-        if (latest is not null && HasModule(latest) && Progress.State(latest) is ConceptState.Open or ConceptState.Later)
-        {
-            return latest;
-        }
+    public string? Onward() => OnwardFrom(Latest);
 
+    /// <summary>What to go on with for the child who has no task left in a concept.</summary>
+    public string? OnwardAfter(string concept) => CameFrom(concept) ?? NextFrom(concept);
+
+    private string? OnwardFrom(string? latest) =>
+        latest is not null && HasModule(latest) && Progress.State(latest) is ConceptState.Open or ConceptState.Later ? latest : NextFrom(latest);
+
+    private string? NextFrom(string? latest)
+    {
         // In the order the screen for a mastered concept shows them, so the two point the same way.
-        List<string> toDo = [.. ToDo()];
+        List<string> toDo = [.. ToDo().Where(c => c != latest)];
         return (latest is null ? [] : Graph.Carries(latest))
             .FirstOrDefault(c => toDo.Contains(c) && Progress.State(c) == ConceptState.Open)
             ?? toDo.OrderByDescending(c => Progress.Laid(c) > 0).FirstOrDefault();
@@ -563,7 +606,7 @@ public sealed class AppState(ContentLibrary library, Device device, TimeProvider
             .Select(c => c.Id)];
 
         // Where the child left off stays first, also when it stands on something the child passed over.
-        string[] begun = wanted.Count > 0 && wanted[0] == Progress.Latest ? [wanted[0]] : [];
+        string[] begun = wanted.Count > 0 && wanted[0] == Latest ? [wanted[0]] : [];
         return [.. begun, .. Graph.InLine(wanted.Except(begun), c => IsMissing(c) && !begun.Contains(c), count - begun.Length)];
     }
 

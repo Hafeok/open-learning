@@ -1,5 +1,6 @@
 @page "/modul/{Id}"
 @inherits ProfilePage
+@inject Device Device
 
 @if (HasProfile && module is not null)
 {
@@ -7,7 +8,12 @@
         <Stripes />
         <header class="f-on-colour">
             <div class="f-row label">
-                <Trail Subject="State.Graph[Id].Subject" />
+                <Trail Subject="State.Graph[Id].Subject">
+                    @if (cameFrom is not null)
+                    {
+                        <ActionButton Icon="back" Name="@ButtonNames.BackTo(cameFrom.Label)" Href="@($"modul/{cameFrom.Id}")">@cameFrom.Label</ActionButton>
+                    }
+                </Trail>
                 @if (showTasks || Current?.Task is not null)
                 {
                     <ActionButton Icon="look" Name="Se hvordan" OnClick="Explain" />
@@ -51,7 +57,7 @@
                     <ReadAloud Text="@module.Question" Style="title" />
                     <DreamFrame Id="@Id" />
                     <div class="f-row label">
-                        <ActionButton Icon="look" Name="Se hvordan" IsMain OnClick="() => stop = 0" />
+                        <ActionButton Icon="look" Name="Se hvordan" IsMain OnClick="() => MoveAsync(0)" />
                         <ActionButton Icon="try" Name="Til opgaven" OnClick="ToTask" />
                     </div>
                 </div>
@@ -59,7 +65,7 @@
         }
         else if (here.Task is { } task)
         {
-            <TaskPlayer @key="task.Id" ConceptId="@Id" Practice="practice" Only="task" OnBack="() => stop--" OnForward="Forward" Answered="StateHasChanged" />
+            <TaskPlayer @key="task.Id" ConceptId="@Id" Practice="practice" Only="task" OnBack="() => MoveAsync(stop - 1)" OnForward="Forward" Answered="StateHasChanged" />
         }
         else
         {
@@ -69,7 +75,7 @@
             int? angle = step.KaleidoscopeAngle;
             WordSheet? sheet = step.WordSheet;
             bool isBeforeTask = lesson.After(stop, IsSolved) is not { } next || lesson.Stops[next].Task is not null;
-            <main class="@(mirror is not null ? "is-grid" : figure is null && angle is null && sheet is null ? "is-single" : "is-step")">
+            <main class="@(mirror is not null ? "is-grid" : figure is null && angle is null && sheet is null ? "is-single" : "is-step") @(step.Text.Length > LongText ? "is-wordy" : null)">
                 @if (mirror is not null)
                 {
                     <MirrorAnswer @key="here.Step" Board="mirror" IsLive />
@@ -89,8 +95,8 @@
                 <div class="f-stack">
                     <ReadAloud @key="here.Step" Text="@step.Text" />
                     <div class="f-row label">
-                        <ActionButton Icon="back" Name="Tilbage" OnClick="() => stop--" />
-                        <ActionButton Icon="@(isBeforeTask ? "try" : "next")" Name="@(isBeforeTask ? "Prøv selv" : "Næste")" IsMain OnClick="Forward" />
+                        <ActionButton Icon="back" Name="Tilbage" OnClick="() => MoveAsync(stop - 1)" />
+                        <ActionButton Icon="@(isBeforeTask ? "try" : "next")" Name="@(isBeforeTask ? "Prøv selv" : "Næste")" IsMain OnClick="Forward" data-once />
                     </div>
                 </div>
             </main>
@@ -104,6 +110,9 @@ else if (HasProfile)
 }
 
 @code {
+    // From this many characters, a step takes a wider card, so that the way onward stays on the screen.
+    private const int LongText = 250;
+
     private Module? module;
     private IPractice practice = null!;
     private int size;
@@ -113,11 +122,21 @@ else if (HasProfile)
     // The way through the explanation, and the place on it. Before the first place is the question.
     private Lesson lesson = null!;
     private int stop = -1;
+    private bool isNewStep;
+
+    // The one who asked how, at a task, goes back to that task and not to the next one. No place means the tasks at the end.
+    private bool hasAsked;
+    private int? askedAt;
+
+    // The one who came down here for help with another task. The way back to it stays open.
+    private Concept? cameFrom;
 
     [Parameter] public string Id { get; set; } = "";
 
     /// <summary>The child has just read the question on the home screen.</summary>
     [SupplyParameterFromQuery(Name = "begynd")] public bool HasReadQuestion { get; set; }
+
+    [SupplyParameterFromQuery(Name = "fra")] public string? From { get; set; }
 
     protected override void OnParametersSet()
     {
@@ -136,12 +155,24 @@ else if (HasProfile)
 
         // The explanation is for what is new. A child who has begun goes on from there, and can always open it again.
         lesson = new Lesson(module);
-        bool hasBegun = State.Progress.Laid(Id) > 0 || State.CurrentTask(Id) is not null;
-        int? resume = lesson.Resume(State.CurrentTask(Id), hasBegun, IsSolved);
+        bool isForHelp = State.OpenModule(Id, From);
+        cameFrom = State.CameFrom(Id) is { } from ? State.Graph[from] : null;
+        Places.Place place = State.PlaceIn(Id);
+        bool hasBegun = State.Progress.Laid(Id) > 0 || place.Task is not null || place.Step is not null;
+        int? resume = lesson.Resume(place.IsReading ? null : place.Task, place.Step, hasBegun, IsSolved);
+
+        // The one who came down here needs the explanation once more, and not more tasks.
+        if (isForHelp && lesson.Stops.Count > 0)
+        {
+            resume ??= 0;
+        }
+
         showTasks = resume is null;
 
         // The screen with the question is passed over, unless it also tells what the concept is for in the child's dream.
         stop = hasBegun ? resume ?? 0 : HasReadQuestion && State.Dream?.UseOf(Id, State.Graph) is null ? 0 : -1;
+        hasAsked = false;
+        isNewStep = !showTasks && Current is { Task: null };
         size = State.SizeFor(Id);
         SetPractice();
         _ = State.PrepareFiguresAsync(module); // Not awaited: the page shows without them.
@@ -175,20 +206,33 @@ else if (HasProfile)
 
     private bool IsSolved(LearningTask task) => State.Progress.HasSolved(Id, task.Id);
 
-    private void Explain()
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        stop = showTasks ? 0 : lesson.ExplanationOf(stop);
-        showTasks = false;
+        if (isNewStep)
+        {
+            isNewStep = false;
+            await Device.BeginStepAsync();
+        }
     }
 
-    private void Forward() => GoTo(lesson.After(stop, IsSolved));
+    private Task Explain()
+    {
+        hasAsked = true;
+        askedAt = showTasks ? null : stop;
+        return MoveAsync(showTasks ? 0 : lesson.ExplanationOf(stop));
+    }
 
-    private void ToTask() => GoTo(lesson.TaskAfter(stop, IsSolved));
+    private Task Forward() => MoveAsync(lesson.After(stop, IsSolved));
 
-    // After the way through the explanation come the tasks that are left.
-    private void GoTo(int? next)
+    private Task ToTask() => MoveAsync(hasAsked ? askedAt : lesson.TaskAfter(stop, IsSolved));
+
+    // After the way through the explanation come the tasks that are left. Every move is kept, so the child can leave at any time.
+    private Task MoveAsync(int? next)
     {
         showTasks = next is null;
         stop = next ?? stop;
+        isNewStep = !showTasks && Current is { Task: null };
+        hasAsked &= isNewStep;
+        return State.RememberStepAsync(Id, showTasks ? module!.Steps.Count : stop < 0 ? 0 : lesson.Stops[stop].Step);
     }
 }

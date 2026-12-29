@@ -7,7 +7,21 @@ f:modul-taelle a f:Module ; f:teaches f:taelle ; f:question "Hvor mange?"@da ;
     [ f:text "Trin to."@da ; f:then ( f:n1 ) ]
     [ f:text "Trin tre."@da ; f:then ( f:n2 ) ]
     [ f:text "Trin fire."@da ] ) ;
-  f:tasks ( f:n1 f:n2 f:n3 ) .
+  f:tasks ( f:n1 f:n2 f:n3 f:n4 f:n5 ) .
 f:n1 a f:NumberTask ; f:exercises f:taelle ; f:prompt "Skriv 1."@da ; f:answer 1 ; f:hint "Vink n1."@da ; f:because "Fordi n1."@da .
 f:n2 a f:NumberTask ; f:exercises f:taelle ; f:prompt "Skriv 2."@da ; f:answer 2 ; f:hint "Vink n2."@da ; f:because "Fordi n2."@da .
 f:n3 a f:NumberTask ; f:exercises f:taelle ; f:prompt "Skriv 3."@da ; f:answer 3 ; f:hint "Vink n3."@da ; f:because "Fordi n3."@da .
+f:n4 a f:NumberTask ; f:exercises f:taelle ; f:prompt "Skriv 4."@da ; f:answer 4 ; f:hint "Vink n4."@da ; f:because "Fordi n4."@da .
+f:n5 a f:NumberTask ; f:exercises f:taelle ; f:prompt "Skriv 5."@da ; f:answer 5 ; f:hint "Vink n5."@da ; f:because "Fordi n5."@da .
+
+# What comes after counting, so there is a way onward when every task above is solved.
+f:modul-plus a f:Module ; f:teaches f:plus ; f:question "Hvor mange i alt?"@da ;
+  f:steps ( [ f:figure "living" ; f:text "Plus er at samle. Plus er at samle. Plus er at samle. Plus er at samle. Plus er at samle. Plus er at samle. Plus er at samle. Plus er at samle. Plus er at samle. Plus er at samle. Plus er at samle. Plus er at samle. Plus er at samle. Plus er at samle. Plus er at samle. Plus er at samle. Plus er at samle. Plus er at samle. Plus er at samle. Plus er at samle. Plus er at samle. Plus er at samle."@da ] ) ;
+  f:tasks ( f:p1 ) .
+f:p1 a f:NumberTask ; f:exercises f:plus ; f:prompt "Skriv 4."@da ; f:answer 4 ; f:hint "Vink p1."@da ; f:because "Fordi p1."@da .
+
+# On top of adding, so a child can go down for help twice.
+f:modul-gange a f:Module ; f:teaches f:gange ; f:question "Hvor mange gange?"@da ;
+  f:steps ( [ f:text "Gange er plus mange gange."@da ] ) ;
+  f:tasks ( f:g1 ) .
+f:g1 a f:NumberTask ; f:exercises f:gange ; f:prompt "Skriv 6."@da ; f:answer 6 ; f:hint "Vink g1."@da ; f:because "Fordi g1."@da .
