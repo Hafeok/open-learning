@@ -4,6 +4,8 @@
 # Kontrol af facit: et særskilt script regner elektroner, brintmolekyler og spændinger. Spændingen er tallet for det metal, der holder fast, minus tallet for det, der slipper let.
 # Tallene er fra spændingsrækken på lex.dk, rundet til hele 10 millivolt: Mg -2370, Zn -760, Fe -450, Cu 340, Ag 800.
 # Kilderne er åbnet og læst på siderne selv den 25. december 2026.
+# Gennem pæren: 20 minus 6 er 14.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 
 f:modul-batteri a f:Module ;
   f:teaches f:batteri ;
@@ -15,21 +17,21 @@ f:modul-batteri a f:Module ;
         [ f:claim "En citron med zink og kobber giver typisk 0,9 volt."@da ; f:title "Lemon battery, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Lemon_battery> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "battery-mixed" ;
       f:text "Du ved, at zink slipper let, og at kobber holder fast. Står zink i vand med kobberioner, hopper {b:elektronerne} lige over. Der bliver lidt varme, og så er det slut. Elektronerne lavede ikke noget nyttigt på vejen. Kan man tvinge dem til at gå en omvej?"@da ]
-    [ f:figure "battery-apart" ;
+    [ f:figure "battery-apart" ; f:then ( f:batteri-gennem-paeren ) ;
       f:text "Det er hele tricket i et batteri! Man skiller dem, der giver, fra dem, der tager. Den eneste vej for {b:elektronerne} er gennem en ledning. Så må de gå der. Sætter du en pære på vejen, lyser den. Et batteri er en redoxreaktion, der er skåret midt over."@da ;
       f:sources (
         [ f:claim "Citronbatteriet viser den redoxreaktion, der sker i batterier."@da ; f:title "Lemon battery, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Lemon_battery> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "battery-zinc" ;
+    [ f:figure "battery-zinc" ; f:then ( f:batteri-zink-elektroner ) ;
       f:text "Kig på {a:zinken}. Et atom slipper 2 elektroner og går ud i saften som en ion. Elektronerne bliver tilbage i metallet. Dér bliver der trængsel, og de skubber til hinanden. Derfor er zink minuspolen. Elektronerne vil væk, og ledningen er vejen ud."@da ]
-    [ f:figure "battery-copper" ;
+    [ f:figure "battery-copper" ; f:then ( f:batteri-brint ) ;
       f:text "Ved kobberet kommer elektronerne ud. Citronsaft er sur, og det betyder, at den er fuld af {a:brintioner}. 2 af dem tager 2 elektroner og bliver til 1 brintmolekyle. Det er de små {b:bobler} på kobberet. Kobberet selv bliver ikke brugt. Det er bare et mødested."@da ;
       f:sources (
         [ f:claim "Brintioner bliver til brint ved kobberet, og brinten bobler af."@da ; f:title "Lemon battery, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Lemon_battery> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "battery-zinc-bubbles" ;
       f:text "Kig godt efter, så ser du også bobler på zinken. Her tager brintionerne elektronerne direkte og springer ledningen over. Derfor bliver zinken langsomt spist, også når ingen ledning er sat på. Den del af energien får du aldrig ud. Et godt batteri skal undgå netop det."@da ]
-    [ f:figure "battery-ring" ;
+    [ f:figure "battery-ring" ; f:then ( f:batteri-hvem-gaar-hvor ) ;
       f:text "Hvorfor skal der saft til? Zinken sender hele tiden {a:plus-ioner} ud. Blev de liggende, ville de holde på elektronerne, og alt gik i stå. Men i saften kan ioner vandre. Plus-ioner går over mod kobberet, og minus-ioner går over mod zinken. Elektroner i ledningen og ioner i saften er én lukket ring."@da ]
-    [ f:figure "battery-eaten" ;
+    [ f:figure "battery-eaten" ; f:then ( f:batteri-turen ) ;
       f:text "Så kommer strømmen fra citronen? Nej! {a:Zinken} bliver spist, og det er den, der betaler. Den går i stykker, atom for atom. Citronen er kun vejen for ionerne og stedet, hvor brinten kommer fra. En kartoffel, en syltet agurk eller eddike i et glas kan gøre det samme."@da ;
       f:sources (
         [ f:claim "Energien kommer fra zinken, når den opløses, og ikke fra citronen."@da ; f:title "Lemon battery, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Lemon_battery> ; f:read "2026-12-25"^^xsd:date ] ) ]
@@ -39,7 +41,7 @@ f:modul-batteri a f:Module ;
       f:text "Hvor mange volt kan man få? Hvert metal har et tal, der fortæller, hvor let det slipper. Her er de i millivolt, og 1000 millivolt er 1 volt. Batteriets spænding er {a:afstanden} mellem de to tal. Fra zink til nul er 760, og fra nul til kobber er 340. Tilsammen 1100 millivolt."@da ;
       f:sources (
         [ f:claim "Zink har minus 0,7618 volt, og kobber har 0,3419 volt i spændingsrækken."@da ; f:title "Spændingsrækken, Lex" ; f:url <https://lex.dk/sp%C3%A6ndingsr%C3%A6kken> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "battery-scale" ;
+    [ f:figure "battery-scale" ; f:then ( f:batteri-soelv-zink f:batteri-magnesium-jern ) ;
       f:text "Hvad er nul for noget? Det er {b:brint}. Man kan nemlig kun måle en forskel, aldrig ét stof alene. Så man blev enige om at kalde brint nul. Det er ligesom højder på et kort, der er målt fra havet. Tallene gælder, når hvert metal står i vand med sine egne ioner."@da ;
       f:sources (
         [ f:claim "Nulpunktet i spændingsrækken er brint."@da ; f:title "Spændingsrækken, Lex" ; f:url <https://lex.dk/sp%C3%A6ndingsr%C3%A6kken> ; f:read "2026-12-25"^^xsd:date ] ) ]
@@ -47,9 +49,9 @@ f:modul-batteri a f:Module ;
       f:text "Citronen gav kun 900 og ikke 1100. Der er nemlig ingen kobberioner i en citron, så det er {b:brint}, der tager imod. Fra zink til brint er der kun 760. Men saften har næsten ingen zinkioner. Så slipper zinken lettere, og det er en del af grunden til, at måleren viser mere. At regne det præcist ud kræver svær matematik."@da ;
       f:sources (
         [ f:claim "En citron giver typisk 0,9 volt."@da ; f:title "Lemon battery, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Lemon_battery> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "battery-same" ;
+    [ f:figure "battery-same" ; f:then ( f:batteri-virker f:batteri-par ) ;
       f:text "Hvad med to stykker {a:kobber}? Så er der ingen forskel, og måleren viser 0. De trækker lige hårdt, ligesom to lige stærke i tovtrækning. Der skal altid være en forskel mellem de to sider. Den letteste måde er to forskellige metaller."@da ]
-    [ f:figure "battery-series" ;
+    [ f:figure "battery-series" ; f:then ( f:batteri-citroner f:batteri-vendt-citron ) ;
       f:text "Kan citronen få en pære til at lyse? En lille lampe af den slags, der hedder LED, skal have 2 til 3 volt. Så sæt flere citroner på {a:række}, og læg volt sammen. Men der kommer kun lidt strøm, cirka 1 milliampere. Zinken er lille, og brintionerne er langsomme. En almindelig pære lyser slet ikke."@da ;
       f:sources (
         [ f:claim "Strømmen er op til cirka 1 milliampere, og citroner på række kan få en LED til at lyse."@da ; f:title "Lemon battery, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Lemon_battery> ; f:read "2026-12-25"^^xsd:date ] ) ]
@@ -67,7 +69,7 @@ f:modul-batteri a f:Module ;
       f:sources (
         [ f:claim "En kulstang i midten leder strømmen til brunstenen."@da ; f:title "Zinc–carbon battery, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Zinc%E2%80%93carbon_battery> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Brunsten og zink giver strømmen, og spændingen er cirka 1,5 volt."@da ; f:title "Batteri, Lex" ; f:url <https://lex.dk/batteri> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "battery-sizes" ;
+    [ f:figure "battery-sizes" ; f:then ( f:batteri-ni-volt ) ;
       f:text "Hvorfor har et tyndt og et tykt batteri begge 1,5 volt? Fordi {a:spændingen} kommer fra, hvilke stoffer der er i, og ikke hvor meget der er. Det store har mere zink og brunsten. Så det holder længere og kan give mere strøm på én gang. Volt er stoffets sag, og størrelsen er tidens."@da ]
     [ f:figure "battery-recharge" ;
       f:text "Kan man fylde et batteri igen? I nogle kan man. En oplader skubber {b:elektronerne} baglæns, og så går reaktionen den anden vej. Det kræver, at stofferne lægger sig pænt på plads igen. I en citron er brinten fløjet væk som bobler. Så er der ikke noget at gå tilbage til."@da ]
@@ -82,7 +84,7 @@ f:modul-batteri a f:Module ;
       f:sources (
         [ f:claim "Franklin brugte ordet i 1749 om sammenkoblede glas og lånte det fra kanoner."@da ; f:title "Electric battery, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Electric_battery> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Hver celle i et blybatteri giver cirka 2 volt, og et bilbatteri har 12 volt."@da ; f:title "Lead–acid battery, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "battery-fuelcell" ;
+    [ f:figure "battery-fuelcell" ; f:then ( f:batteri-braendselscelle ) ;
       f:text "Hvad nu, hvis man hældte nyt i hele tiden? Det findes og hedder en brændselscelle. {a:Brint} giver elektroner på den ene side, og {b:ilt} tager dem på den anden. Ud kommer strøm og rent vand. Apollo-skibene til Månen fik strøm sådan."@da ;
       f:sources (
         [ f:claim "En brændselscelle laver brint og ilt om til elektricitet, varme og vand."@da ; f:title "Brændselscelle, Lex" ; f:url <https://lex.dk/br%C3%A6ndselscelle> ; f:read "2026-12-25"^^xsd:date ]
@@ -91,19 +93,20 @@ f:modul-batteri a f:Module ;
       f:text "Så kan man få strøm ud af en citron? Man kan få strøm ud af {a:zink}, når der står en citron i vejen. To metaller, der ikke trækker lige hårdt, en ledning til elektronerne og en saft til ionerne. Det er alt, hvad et batteri er."@da ]
   ) ;
   f:tasks (
+    f:batteri-gennem-paeren
     f:batteri-zink-elektroner
     f:batteri-brint
+    f:batteri-hvem-gaar-hvor
+    f:batteri-turen
     f:batteri-soelv-zink
     f:batteri-magnesium-jern
+    f:batteri-virker
     f:batteri-par
     f:batteri-citroner
-    f:batteri-ni-volt
-    f:batteri-virker
-    f:batteri-hvem-gaar-hvor
     f:batteri-vendt-citron
-    f:batteri-ukendt-metal
-    f:batteri-turen
+    f:batteri-ni-volt
     f:batteri-braendselscelle
+    f:batteri-ukendt-metal
   ) .
 
 f:batteri-zink-elektroner a f:NumberTask ; f:exercises f:batteri ;
@@ -204,3 +207,9 @@ f:batteri-hvem-gaar-hvor-e2 a f:Card ; f:label "elektron på vej til kobber"@da 
 f:batteri-hvem-gaar-hvor-zn a f:Card ; f:label "zinkion"@da ; f:figure "battery-who-zn" ; f:source <https://en.wikipedia.org/wiki/Lemon_battery> .
 f:batteri-hvem-gaar-hvor-h a f:Card ; f:label "brintion"@da ; f:figure "battery-who-h" ; f:source <https://en.wikipedia.org/wiki/Lemon_battery> .
 f:batteri-hvem-gaar-hvor-minus a f:Card ; f:label "minus-ion fra saften"@da ; f:figure "battery-who-minus" ; f:source <https://lex.dk/ion> .
+
+f:batteri-gennem-paeren a f:NumberTask ; f:exercises f:batteri ;
+  f:prompt "Et batteri er skilt i to. Zinken slipper 20 elektroner. Men nogle kobberioner er sivet over til zinken, og de tager 6 af elektronerne dér. Hvor mange elektroner går gennem pæren?"@da ;
+  f:answer 14 ;
+  f:hint "Hvilke elektroner tager vejen gennem ledningen?"@da ;
+  f:because "20 minus 6 er 14. De 6, der hopper lige over, får ikke pæren til at lyse. Derfor skal de to sider holdes godt adskilt."@da .
