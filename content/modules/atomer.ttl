@@ -11,6 +11,9 @@
 # - Helium af 10 protoner, 12 neutroner og 9 elektroner: der er til 5, 6 og 4 atomer, så svaret er 4.
 # Hele atomet er med fra første figur. Kugler bruges kun, når der skal tælles mange atomer.
 # "En partikel af vand" får navnet molekyle i Molekyler. Farverne: brint er orange, ilt blågrøn, kulstof sort.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Prikkerne i skyen er trukket tilfældigt efter elektronens sky i et brintatom.
+# Fodboldbanen: 100 meter delt med 27.000 til 60.000 er 1,7 til 3,7 millimeter. Kernen er tegnet cirka 2 millimeter.
 
 f:modul-atomer a f:Module ;
   f:teaches f:atomer ;
@@ -19,34 +22,34 @@ f:modul-atomer a f:Module ;
     [ f:claim "Vand er lavet af to brintatomer og ét iltatom."@da ; f:title "Vand" ; f:url <https://lex.dk/vand> ; f:read "2026-12-25"^^xsd:date ]
   ) ;
   f:steps (
-    [ f:figure "atom-water-inside" ;
+    [ f:figure "atom-together" ; f:then ( f:atomer-fem-vand ) ;
       f:text "Vand består af små partikler. Kunne du se helt tæt på én af dem, ville du se tre atomer, der sidder sammen. Der er to små {a:brintatomer} og ét større {b:iltatom}."@da ]
-    [ f:figure "inside-atom" ;
+    [ f:figure "atom-into" ;
       f:text "Her er ét atom. I midten sidder kernen. Rundt om den er der {b:elektroner}. Alle atomer er bygget sådan."@da ]
-    [ f:figure "inside-nucleus" ;
+    [ f:figure "atom-sorted" ;
       f:text "Kernen er bygget af to slags dele. {a:Protoner} er plus. Neutroner er neutrale."@da ;
       f:sources (
         [ f:claim "En proton har positiv ladning."@da ; f:title "Proton" ; f:url <https://lex.dk/proton> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "En neutron er elektrisk neutral."@da ; f:title "Neutron" ; f:url <https://lex.dk/neutron> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "inside-pull" ;
+    [ f:figure "atom-tug" ; f:then ( f:atomer-traek-skub ) ;
       f:text "{b:Elektroner} er minus. Plus og minus trækker i hinanden. Derfor holder kernen fast på sine elektroner."@da ]
-    [ f:figure "inside-neutral" ;
+    [ f:figure "atom-charge" ; f:then ( f:atomer-dele f:atomer-elektroner f:atomer-natrium f:atomer-neutrale ) ;
       f:text "Et atom har normalt lige mange {a:protoner} og {b:elektroner}. Så er det neutralt. Mister det en elektron, bliver det plus. Får det en ekstra, bliver det minus."@da ]
-    [ f:figure "inside-number" ;
+    [ f:figure "atom-number" ; f:then ( f:atomer-nummer f:atomer-vand-elektroner f:atomer-byg-helium ) ;
       f:text "Antallet af {a:protoner} bestemmer, hvilken slags atom det er. Med 6 er det kulstof, og med 8 er det ilt. Det tal er atomets nummer. Vi kender 118 slags, og cirka 90 af dem findes i naturen."@da ;
       f:sources (
         [ f:claim "Det tungeste grundstof, man kender, har nummer 118."@da ; f:title "Transuraner" ; f:url <https://lex.dk/transuraner> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Vi kender 118 grundstoffer. De første 94 findes i naturen, og nogle af dem er meget sjældne."@da ; f:title "Chemical element" ; f:url <https://en.wikipedia.org/wiki/Chemical_element> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "atom-letters" ;
+    [ f:figure "atom-tiles" ; f:then ( f:atomer-ikke-atomer f:atomer-guld ) ;
       f:text "Hvordan kan så få slags blive til så meget? Det er ligesom med bogstaver. L, A og T kan blive til både tal og alt. Atomer kan også sættes sammen på mange måder. Sten, luft, dyr og du selv er bygget af dem."@da ]
-    [ f:figure "inside-stadium" ;
+    [ f:figure "atom-zoom" ; f:then ( f:atomer-stoerrelse ) ;
       f:text "På tværs af et hår er der plads til flere hundrede tusinde atomer. Kernen er endnu mindre. Var et atom så stort som en fodboldbane, ville kernen være mindre end {a:en ært}. Næsten hele atomet er tomt."@da ;
       f:sources (
         [ f:claim "Et atom er cirka 27.000 til 60.000 gange så bredt som sin kerne."@da ; f:title "Atomic nucleus" ; f:url <https://en.wikipedia.org/wiki/Atomic_nucleus> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "atom-foil" ;
+    [ f:figure "atom-foil" ; f:then ( f:atomer-guldfolie ) ;
       f:text "Hvordan ved vi det? For over 100 år siden skød forskere meget små partikler mod tyndt guld. Næsten alle fløj lige igennem. Men nogle få slog tilbage. De havde ramt {a:en kerne}, og den er lille og tung."@da ;
       f:sources (
         [ f:claim "Små partikler blev bøjet af, da de fløj gennem tynd metalfolie. Derfor mente Rutherford i 1911, at atomet har en kerne."@da ; f:title "Ernest Rutherford" ; f:url <https://lex.dk/Ernest_Rutherford> ; f:read "2026-12-25"^^xsd:date ]
@@ -57,28 +60,28 @@ f:modul-atomer a f:Module ;
         [ f:claim "Et scanning-tunnelmikroskop kan vise de enkelte atomer med spidsen af en metaltråd."@da ; f:title "Scanning-tunnelmikroskop" ; f:url <https://lex.dk/scanning-tunnelmikroskop> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Mikroskopet, der kan vise atomer, blev lavet i 1981."@da ; f:title "Scanning tunneling microscope" ; f:url <https://en.wikipedia.org/wiki/Scanning_tunneling_microscope> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "inside-cloud" ;
+    [ f:figure "atom-cloud" ;
       f:text "Vi tegner tit {b:elektroner} på en ring. Men de kører ikke rundt som planeter. De er mere som en sky. Man kan kun sige, hvor de oftest er. Farverne på tegningen har vi også selv valgt."@da ;
       f:sources (
         [ f:claim "Elektronerne er i en sky rundt om kernen."@da ; f:title "Elektron" ; f:url <https://lex.dk/elektron> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "atom-no-fall" ;
+    [ f:figure "atom-squeeze" ;
       f:text "Plus og minus trækker i hinanden. Hvorfor falder elektronen så ikke ind i kernen? Jo mindre plads en {b:elektron} får, jo vildere bevæger den sig. Derfor kan skyen ikke blive mindre. Regnestykket bag er meget svært, og det kommer først senere."@da ]
   ) ;
   f:tasks (
+    f:atomer-fem-vand
+    f:atomer-traek-skub
     f:atomer-dele
     f:atomer-elektroner
-    f:atomer-nummer
-    f:atomer-traek-skub
     f:atomer-natrium
     f:atomer-neutrale
-    f:atomer-fem-vand
-    f:atomer-ikke-atomer
+    f:atomer-nummer
     f:atomer-vand-elektroner
     f:atomer-byg-helium
-    f:atomer-guldfolie
+    f:atomer-ikke-atomer
     f:atomer-guld
     f:atomer-stoerrelse
+    f:atomer-guldfolie
   ) .
 
 f:atomer-dele a f:SortTask ; f:exercises f:atomer ;
