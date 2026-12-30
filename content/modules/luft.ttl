@@ -8,57 +8,62 @@
 #   En stue på 50 kubikmeter har derfor cirka 60 kilo luft. Bolden bliver tungere, fordi der bliver presset mere luft
 #   ind på næsten samme plads. En blød ballon ville ikke vise det, for den bliver også båret af luften omkring den.
 #
+# Minen: luftens tryk vokser nedad også under jorden, når der er åbent op til luften.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Stuen: 60 kasser med 1000 liter luft vejer cirka 72 kilo, for 1 liter luft vejer cirka 1,2 gram.
+# Prikkerne i boblen følger, hvor tæt luften er: 40 ved havet, 16 på det højeste bjerg og 12, hvor store fly flyver.
 
 f:modul-luft-er-noget a f:Module ;
   f:teaches f:luft-er-noget ;
   f:question "Er et tomt glas helt tomt?"@da ;
   f:steps (
-    [ f:figure "air-in-glass" ;
+    [ f:figure "airy-lens" ; f:then ( f:luft-er-noget-fyldt ) ;
       f:text "Et tomt glas er ikke tomt. Det er fyldt med {a:luft}. Luften er der, selv om du ikke kan se den."@da ]
-    [ f:figure "air-hundred" ;
+    [ f:figure "airy-sorted" ; f:then ( f:luft-er-noget-tomme-ting ) ;
       f:text "Hvad er luft så? Det er en blanding af gasser. Af 100 dele luft er {b:78 kvælstof} og {a:21 ilt}. Den sidste er flere slags gas. Det er ilten, din krop skal bruge, når du trækker vejret."@da ;
       f:sources (
         [ f:claim "Luft er cirka 78 procent kvælstof og 21 procent ilt."@da ; f:title "Luftforurening" ; f:url <https://lex.dk/luftforurening_-_enheder_for_koncentration> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "air-under-water" ;
+    [ f:figure "airy-down" ; f:then ( f:luft-er-noget-taelle-glas ) ;
       f:text "Vend glasset på hovedet, og tryk det lige ned i {b:vand}. Vandet kan næsten ikke komme ind, for {a:luften} er der allerede."@da ]
-    [ f:figure "air-bubbles" ;
+    [ f:figure "airy-tip" ; f:then ( f:luft-er-noget-bobler f:luft-er-noget-bytte-plads ) ;
       f:text "Vip glasset lidt. Nu slipper {a:luften} ud som bobler, og {b:vandet} kommer ind. De bytter plads."@da ]
-    [ f:figure "air-paper-dry" ;
+    [ f:figure "airy-paper" ; f:then ( f:luft-er-noget-toert-papir ) ;
       f:text "Prøv det selv. Klem et stykke papir fast i bunden af glasset, og tryk glasset lige ned i vand. Er papiret tørt bagefter?"@da ]
-    [ f:figure "air-wind" ;
+    [ f:figure "airy-wind" ;
       f:text "Du kan mærke luften, når {a:den flytter sig}. Så hedder det vind. Vind kan bøje et træ og trække en møllevinge rundt. Vift med hånden, så laver du selv vind."@da ]
-    [ f:figure "air-parachute" ;
+    [ f:figure "airy-fall" ; f:then ( f:luft-er-noget-falde ) ;
       f:text "Når noget falder, skal det skubbe {a:luften} væk. En stor, let ting skal skubbe meget luft væk, så den daler langsomt. En sten er lille og tung, så luften bremser den kun lidt."@da ]
-    [ f:figure "air-parachute" ;
-      f:text "Hvad nu, hvis der ingen luft var? På Månen er der ingen. I 1971 slap en astronaut en hammer og en fjer på samme tid deroppe. De ramte jorden samtidig. Det er kun luften, der får fjer til at dale."@da ;
+    [ f:figure "airy-moon" ;
+      f:text "Hvad nu, hvis der ingen luft var? På Månen er der ingen. I 1971 slap en astronaut en hammer og en fjer på samme tid deroppe. De ramte Månens overflade samtidig. Det er kun luften, der får fjer til at dale."@da ;
       f:sources (
         [ f:claim "Månen er for lille til at holde på en atmosfære."@da ; f:title "Månen" ; f:url <https://lex.dk/Månen> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "I 1971 slap en astronaut fra Apollo 15 en hammer og en fjer på Månen."@da ; f:title "Apollo 15" ; f:url <https://en.wikipedia.org/wiki/Apollo_15> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "air-ball-heavier" ;
+    [ f:figure "airy-pump" ; f:then ( f:luft-er-noget-veje-bolden ) ;
       f:text "Luft vejer også noget. Her er to ens bolde. Den ene er pumpet {a:hård}. Den har mere luft i sig, og derfor er den en lille smule tungere."@da ]
-    [ f:figure "air-room" ;
+    [ f:figure "airy-room" ;
       f:text "En liter luft vejer kun lidt over 1 gram. Men der er meget luft i en stue. Tilsammen vejer den omtrent lige så meget som en voksen."@da ;
       f:sources (
         [ f:claim "Tør luft vejer 1,29 gram pr. liter ved 0 grader."@da ; f:title "luft" ; f:url <https://snl.no/luft> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "air-thinner" ;
-      f:text "Luften ligger tættest nede ved jorden, for {a:luften ovenover} trykker på den. Jo højere du kommer op, jo tyndere er den. På de højeste bjerge har mange ilt med på ryggen. Længere oppe er der næsten ingenting. Så er man i rummet."@da ]
+    [ f:figure "airy-high" ; f:then ( f:luft-er-noget-minen ) ;
+      f:text "Jo længere nede du er, jo tættere ligger luften, for {a:luften ovenover} trykker på den. Jo højere du kommer op, jo tyndere er den. På de højeste bjerge har mange ilt med på ryggen. Længere oppe er der næsten ingenting. Så er man i rummet."@da ]
   ) ;
   f:tasks (
     f:luft-er-noget-fyldt
-    f:luft-er-noget-taelle-glas
     f:luft-er-noget-tomme-ting
-    f:luft-er-noget-flasken
+    f:luft-er-noget-taelle-glas
     f:luft-er-noget-bobler
-    f:luft-er-noget-toert-papir
     f:luft-er-noget-bytte-plads
+    f:luft-er-noget-toert-papir
     f:luft-er-noget-falde
     f:luft-er-noget-veje-bolden
-    f:luft-er-noget-hoejde
+    f:luft-er-noget-minen
+    f:luft-er-noget-flasken
     f:luft-er-noget-papir
     f:luft-er-noget-maanen
+    f:luft-er-noget-hoejde
   ) .
 
 f:luft-er-noget-fyldt a f:SortTask ; f:exercises f:luft-er-noget ;
@@ -158,7 +163,13 @@ f:luft-er-noget-papir a f:OrderTask ; f:exercises f:luft-er-noget ;
   f:because "Papiret vejer det samme hver gang. Det er kun mængden af luft, det skal skubbe væk, der er ny."@da .
 
 f:luft-er-noget-maanen a f:NumberTask ; f:exercises f:luft-er-noget ;
-  f:prompt "På Månen slipper en astronaut en hammer, en fjer og et blad på samme tid fra samme højde. Hvor mange af dem rammer jorden samtidig?"@da ;
+  f:prompt "På Månen slipper en astronaut en hammer, en fjer og et blad på samme tid fra samme højde. Hvor mange af dem lander samtidig?"@da ;
   f:answer 3 ;
   f:hint "Hvad er det, der plejer at bremse fjeren?"@da ;
   f:because "Der er ingen luft til at bremse nogen af dem. Alle 3 lander samtidig."@da .
+
+f:luft-er-noget-minen a f:OrderTask ; f:exercises f:luft-er-noget ;
+  f:prompt "Fire ens spande står fire steder. Læg den først, der har mest luft i sig."@da ;
+  f:order ( "i en mine dybt under stranden"@da "på stranden"@da "dér, hvor store fly flyver"@da "på Månen"@da ) ;
+  f:hint "Hvor er der mest luft ovenover, der trykker?"@da ;
+  f:because "Nede i minen er der endnu mere luft ovenover, der trykker. Opad bliver luften tyndere og tyndere, og på Månen er der ingen."@da .
