@@ -10,56 +10,58 @@
 # - Brint og ilt bliver til vand: 2 H2 + O2 -> 2 H2O.
 # - "Arm" er et billede. Der findes molekyler, hvor reglen ikke passer, fx kulilte. Derfor står der "næsten altid".
 # Armene er de tomme pladser fra Elektronskaller. Selve elektronparrene hører til i Atomer, der deler elektroner.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Metan i rum: de 4 brintatomer står i hjørnerne af et tetraeder, og hver plads er regnet ud ved drejning om en lodret akse.
 
 f:modul-molekyler a f:Module ;
   f:teaches f:molekyler ;
   f:question "Hvordan kan to gasser blive til vand?"@da ;
   f:steps (
-    [ f:figure "mol-water" ;
+    [ f:figure "mole-water" ;
       f:text "Atomer kan holde fast i hinanden. En lille gruppe atomer, der holder sammen, hedder et molekyle. Et vandmolekyle er ét {b:iltatom} og to {a:brintatomer}. Her er atomerne tegnet som kugler. Kerner og elektroner er stadig inde i dem."@da ]
-    [ f:figure "mol-water-same" ;
+    [ f:figure "mole-turn" ; f:then ( f:molekyler-find-vand f:molekyler-hvad-er-vand ) ;
       f:text "Alle vandmolekyler er bygget ens. Det gælder i havet, i en sky og i dig. De kan bare vende hver sin vej."@da ]
-    [ f:figure "mol-places" ;
+    [ f:figure "mole-share" ;
       f:text "Hvorfor holder de fast? Se på den yderste skal. Brint mangler 1 elektron, ilt mangler 2, kvælstof mangler 3, og kulstof mangler 4. Når to atomer deler elektroner, kan de fylde hinandens tomme pladser."@da ]
-    [ f:figure "mol-arms" ;
+    [ f:figure "mole-arms" ; f:then ( f:molekyler-kulstof-mangler f:molekyler-kvaelstof-brint ) ;
       f:text "Hver tom plads tegner vi som en arm. {a:Brint} har 1 arm, {b:ilt} har 2, kvælstof har 3, og kulstof har 4. I et molekyle er næsten altid alle arme i brug."@da ]
-    [ f:figure "mol-methane" ;
+    [ f:figure "mole-methane" ; f:then ( f:molekyler-to-kulstof ) ;
       f:text "Kulstof har 4 arme. Her holder det i 4 {a:brintatomer}. Molekylet hedder metan, og det er en gas, man kan lave mad over."@da ]
-    [ f:figure "mol-tetra" ;
+    [ f:figure "mole-space" ; f:then ( f:molekyler-pyramide ) ;
       f:text "Tegningen er flad, men metan er det ikke. De 4 {a:brintatomer} sidder så langt fra hinanden som muligt. Så bliver de til spidserne i en pyramide, hvor alle sider er trekanter."@da ]
-    [ f:figure "mol-double" ;
+    [ f:figure "mole-double" ; f:then ( f:molekyler-arme-passer f:molekyler-luftens-kvaelstof ) ;
       f:text "To atomer kan også holde i hinanden med to arme hver. Det gør de to {b:iltatomer} i den ilt, du trækker vejret med. Det sker også i kuldioxid, som du puster ud."@da ]
-    [ f:figure "mol-burn" ;
+    [ f:figure "mole-burn" ; f:then ( f:molekyler-braende ) ;
       f:text "Brint er en gas, der kan brænde. Så slipper atomerne hinanden og tager fat på en ny måde. {a:Brint} og {b:ilt} bliver til vand. Atomerne er de samme, men molekylerne er nye."@da ;
       f:sources (
         [ f:claim "To brintmolekyler og ét iltmolekyle bliver til to vandmolekyler."@da ; f:title "Kemisk reaktion" ; f:url <https://lex.dk/kemisk_reaktion> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "mol-iron" ;
+    [ f:figure "mole-iron" ;
       f:text "Ikke alle atomer sidder i små molekyler. I et søm af jern sidder jernatomerne på rækker, lag på lag, gennem hele sømmet."@da ]
-    [ f:figure "mol-diamond" ;
+    [ f:figure "mole-carbon" ;
       f:text "Det betyder meget, hvordan atomerne sidder. En diamant og stregen fra en blyant er begge kun kulstof. I diamanten holder alle fast i alle retninger. I blyanten ligger de i løse lag, der glider af på papiret."@da ;
       f:sources (
         [ f:claim "Diamant og grafit er begge rent kulstof."@da ; f:title "Carbon" ; f:url <https://lex.dk/carbon> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "mol-dna" ;
+    [ f:figure "mole-dna" ;
       f:text "Nogle molekyler er meget store. I dine celler er der et langt molekyle, der hedder DNA. Det er opskriften på dig. Det længste har flere milliarder atomer."@da ;
       f:sources (
         [ f:claim "De 23 kromosomer har tilsammen cirka 3 milliarder par i en ægcelle eller sædcelle."@da ; f:title "DNA" ; f:url <https://lex.dk/DNA> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "mol-clay" ;
+    [ f:figure "mole-clay" ; f:then ( f:molekyler-tre-kulstof ) ;
       f:text "Byg selv. Rul én stor og to små kugler af modellervoks, og sæt dem sammen med tandstikkere. Så har du et vandmolekyle. Hvad kan du bygge med en kugle, der har 4 arme?"@da ]
   ) ;
   f:tasks (
     f:molekyler-find-vand
+    f:molekyler-hvad-er-vand
     f:molekyler-kulstof-mangler
-    f:molekyler-arme-passer
+    f:molekyler-kvaelstof-brint
     f:molekyler-to-kulstof
     f:molekyler-pyramide
-    f:molekyler-kvaelstof-brint
+    f:molekyler-arme-passer
+    f:molekyler-luftens-kvaelstof
     f:molekyler-braende
     f:molekyler-tre-kulstof
-    f:molekyler-hvad-er-vand
-    f:molekyler-luftens-kvaelstof
   ) .
 
 f:molekyler-find-vand a f:SortTask ; f:exercises f:molekyler ;

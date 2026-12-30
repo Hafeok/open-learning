@@ -7,40 +7,42 @@
 # Afstandsreglen gælder for en lille lampe uden spejl eller linse. Læselampe og fyrtårn er skøn. Billygter er mellem 18.000 og 75.000 candela. Der er mindst ti gange imellem lyskilderne.
 #
 # Direkte sol er 32.000 til 100.000 lux, og en stue er cirka 50 til nogle hundrede.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# De 36 prikker lys bliver delt mellem 1, 4 og 9 felter: 36, 9 og 4 i hvert.
 
 f:modul-lysstyrke a f:Module ;
   f:teaches f:lysstyrke ;
   f:question "Hvorfor bliver der mørkere, når du går væk fra lampen?"@da ;
   f:steps (
-    [ f:figure "candela-one" ;
+    [ f:figure "beam-candles" ; f:then ( f:lysstyrke-syv-lys f:lysstyrke-som-stearinlys ) ;
       f:text "{a:Et stearinlys} lyser med cirka 1 candela. Candela er latin og betyder netop stearinlys. Man skriver cd."@da ;
       f:sources (
         [ f:claim "Candela er latin og betyder lys af voks."@da ; f:title "Candela" ; f:url <https://lex.dk/candela> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Et stearinlys har en lysstyrke på cirka 1 candela."@da ; f:title "Lysstyrke" ; f:url <https://lex.dk/lysstyrke_-_fx_fra_en_lampe> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "candela-focus" ;
+    [ f:figure "beam-mirror" ;
       f:text "Candela måler, hvor stærkt lyset er i én retning. {a:En pære} lyser til alle sider. Sætter man et spejl bagved, samles lyset, og der bliver mange flere candela fremad."@da ]
-    [ f:figure "candela-lumen" ;
+    [ f:figure "beam-lumen" ; f:then ( f:lysstyrke-svagest-foerst ) ;
       f:text "På pakken med en pære står der ofte lumen. Det er alt {a:lyset} til alle sider lagt sammen. Candela er kun lyset i én retning. En lygte kan have få lumen og alligevel mange candela, fordi lyset er samlet."@da ;
       f:sources (
         [ f:claim "Lumen måler lysstrømmen, altså lyset lagt sammen."@da ; f:title "Lumen" ; f:url <https://lex.dk/lumen> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "candela-side" ;
+    [ f:figure "beam-wide" ;
       f:text "Lyset breder sig, når det kommer længere væk. {b:Pladen} 2 meter væk skal være dobbelt så høj og dobbelt så bred for at fange det samme lys."@da ]
-    [ f:figure "candela-spread" ;
+    [ f:figure "beam-squares" ; f:then ( f:lysstyrke-fire-meter f:lysstyrke-fem-meter ) ;
       f:text "1 meter væk rammer lyset 1 felt. 2 meter væk er det samme lys delt mellem {a:2 gange 2 felter}. 3 meter væk er det delt mellem 3 gange 3."@da ]
-    [ f:figure "candela-spread" ;
+    [ f:figure "beam-book" ; f:then ( f:lysstyrke-lige-saa-lyst f:lysstyrke-to-til-seks ) ;
       f:text "Så er der en regel. Dobbelt så langt væk giver et lys, der er {a:4 gange} så svagt. 3 gange så langt væk giver 9 gange så svagt. Gang afstanden med sig selv. Det samme gælder lyd og varme fra et bål, når de kan brede sig frit."@da ]
-    [ f:figure "candela-same-lamp" ;
+    [ f:figure "beam-same" ; f:then ( f:lysstyrke-gaar-vaek ) ;
       f:text "{a:Lampen} bliver ikke svagere. Den lyser med 20 candela, uanset hvor du står. Men jo længere væk du er, jo mindre af lyset rammer dig."@da ]
-    [ f:figure "candela-laser" ;
+    [ f:figure "beam-laser" ;
       f:text "{a:En laser} snyder. Dens lys breder sig næsten ikke ud. Derfor er pletten næsten lige så stærk langt væk. Reglen med 4 og 9 gælder kun for lys, der breder sig. Lys aldrig nogen i øjnene med en laser."@da ;
       f:sources (
         [ f:claim "Selv svagt laserlys kan give varige skader på øjnene."@da ; f:title "Laser safety" ; f:url <https://en.wikipedia.org/wiki/Laser_safety> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "candela-stars" ;
+    [ f:figure "beam-sun" ; f:then ( f:lysstyrke-hvor-langt ) ;
       f:text "Solen er en stjerne. De andre stjerner ser svage ud, fordi de er ufatteligt langt væk. Mange af dem lyser stærkere end {a:Solen}. Man kan bruge reglen baglæns og regne ud, hvor langt væk en stjerne er."@da ]
-    [ f:figure "candela-eye" ;
+    [ f:figure "beam-eye" ; f:then ( f:lysstyrke-ti-meter ) ;
       f:text "Dit øje er drilsk at måle med. I mørke bliver hullet i øjet stort, og i lys bliver det lille. Derfor tror du, at stuen næsten er lige så lys som haven. I virkeligheden kan haven i direkte sol være flere hundrede gange så lys."@da ;
       f:sources (
         [ f:claim "I direkte sollys er der 32.000 til 100.000 lux, og i en stue er der cirka 50."@da ; f:title "Lux" ; f:url <https://en.wikipedia.org/wiki/Lux> ; f:read "2026-12-25"^^xsd:date ]
@@ -49,15 +51,15 @@ f:modul-lysstyrke a f:Module ;
   f:tasks (
     f:lysstyrke-syv-lys
     f:lysstyrke-som-stearinlys
-    f:lysstyrke-fire-meter
     f:lysstyrke-svagest-foerst
-    f:lysstyrke-gaar-vaek
+    f:lysstyrke-fire-meter
     f:lysstyrke-fem-meter
     f:lysstyrke-lige-saa-lyst
-    f:lysstyrke-ti-meter
-    f:lysstyrke-hvor-langt
-    f:lysstyrke-gange-svagere
     f:lysstyrke-to-til-seks
+    f:lysstyrke-gaar-vaek
+    f:lysstyrke-hvor-langt
+    f:lysstyrke-ti-meter
+    f:lysstyrke-gange-svagere
   ) .
 
 f:lysstyrke-syv-lys a f:NumberTask ; f:exercises f:lysstyrke ;
@@ -87,10 +89,10 @@ f:lysstyrke-svagest-foerst a f:OrderTask ; f:exercises f:lysstyrke ;
   f:because "Et stearinlys er 1 candela, en læselampe cirka hundrede, en billygte mange tusinde og et stort fyrtårn kan nå over en million. Solen er langt stærkere end dem alle."@da .
 
 f:lysstyrke-gaar-vaek a f:NumberTask ; f:exercises f:lysstyrke ;
-  f:prompt "En lampe lyser med 20 candela. Du går dobbelt så langt væk. Hvor mange candela lyser lampen med nu?"@da ;
-  f:answer 20 ;
+  f:prompt "En lampe lyser med 35 candela. Du går dobbelt så langt væk. Hvor mange candela lyser lampen med nu?"@da ;
+  f:answer 35 ;
   f:hint "Er det lampen eller afstanden, der har ændret sig?"@da ;
-  f:because "Lampen er den samme, så den lyser stadig med 20 candela. Det er kun lyset, der rammer dig, der er blevet mindre."@da .
+  f:because "Lampen er den samme, så den lyser stadig med 35 candela. Det er kun lyset, der rammer dig, der er blevet mindre."@da .
 
 f:lysstyrke-fem-meter a f:NumberTask ; f:exercises f:lysstyrke ;
   f:prompt "Hvor mange felter bliver lyset delt imellem 5 meter væk, når det rammer 1 felt 1 meter væk?"@da ;
@@ -117,10 +119,10 @@ f:lysstyrke-hvor-langt a f:NumberTask ; f:exercises f:lysstyrke ;
   f:because "6 gange 6 er 36, så det er 6 meter væk."@da .
 
 f:lysstyrke-gange-svagere a f:NumberTask ; f:exercises f:lysstyrke ;
-  f:prompt "Du sidder 1 meter fra en lampe. Så flytter du dig til 3 meter. Hvor mange gange svagere er lyset på din bog?"@da ;
-  f:answer 9 ;
+  f:prompt "Du sidder 1 meter fra en lampe. Så flytter du dig til 8 meter. Hvor mange gange svagere er lyset på din bog?"@da ;
+  f:answer 64 ;
   f:hint "Hvor mange felter bliver lyset delt imellem?"@da ;
-  f:because "3 gange 3 er 9. Lyset er 9 gange så svagt."@da .
+  f:because "8 gange 8 er 64. Lyset er 64 gange så svagt."@da .
 
 f:lysstyrke-to-til-seks a f:NumberTask ; f:exercises f:lysstyrke ;
   f:prompt "Du sidder 2 meter fra en lampe. Så flytter du dig til 6 meter. Hvor mange gange svagere bliver lyset?"@da ;
