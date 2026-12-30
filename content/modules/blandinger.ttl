@@ -6,7 +6,7 @@
 # Kontrol af facit: sorteringerne er fakta med kilde på kortet. Skålene i figuren er talt i svg-filen. Tal er regnet efter af et særskilt script.
 # Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 # Skefuldene på figuren med salt er tegnet for at vise, at det bliver mættet. De er ikke målt.
-# Stængerne af kobber, tin og bronze viser kun, hvem der giver sig mest. Bøjningen er ikke målt.
+# Stængerne af kobber, tin og bronze viser kun, hvem der bliver ved med at være skæv. Bøjningen er ikke målt.
 
 f:modul-blandinger a f:Module ;
   f:teaches f:blandinger ;
@@ -56,14 +56,14 @@ f:modul-blandinger a f:Module ;
       f:sources (
         [ f:claim "Opløst salt og sukker er meget mindre end kornene i et kolloid, og et kolloid spreder lyset."@da ; f:title "Kolloid" ; f:url <https://lex.dk/kolloid> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "blend-size" ;
+    [ f:figure "blend-size" ; f:then ( f:blandinger-stoerrelse ) ;
       f:text "Så det kommer an på, hvor store delene er. Er de bittesmå, er det en opløsning. Den er klar og bliver ved med at være blandet. Er de større, bliver det uklart. Er de store som sandkorn, falder de til bunds."@da ]
-    [ f:figure "blend-kicked" ; f:then ( f:blandinger-kan-man-se-igennem ) ;
+    [ f:figure "blend-kicked" ;
       f:text "Hvorfor falder bittesmå dele ikke til bunds? Vandets egne dele støder til dem hele tiden, fra alle sider. Noget lille bliver sparket rundt og når aldrig ned. Et sandkorn er så tungt, at det ikke mærker det."@da ;
       f:sources (
         [ f:claim "Små korn i vand bliver hele tiden skubbet af vandets egne dele."@da ; f:title "Brownske bevægelser" ; f:url <https://lex.dk/brownske_bev%C3%A6gelser> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "blend-oil" ; f:then ( f:blandinger-i-morgen ) ;
+    [ f:figure "blend-oil" ; f:then ( f:blandinger-i-morgen f:blandinger-kan-man-se-igennem ) ;
       f:text "{a:Olie} og {b:vand} vil ikke blandes. En liter olie vejer mindre end en liter vand, så olien lægger sig øverst. Ryster du, får du små dråber. Men dråberne finder sammen igen, og så er der to lag."@da ]
     [ f:figure "blend-ends" ;
       f:text "Æggeblomme kan holde dem blandet. I den er der et stof med to ender. Den ene ende holder fast i {a:olien} og den anden i {b:vandet}."@da ;
@@ -75,7 +75,7 @@ f:modul-blandinger a f:Module ;
       f:sources (
         [ f:claim "Stoffet lægger sig som en hinde om hver dråbe, så dråberne ikke løber sammen."@da ; f:title "Emulsion" ; f:url <https://lex.dk/emulsion> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "blend-cream" ; f:then ( f:blandinger-stoerrelse ) ;
+    [ f:figure "blend-cream" ;
       f:text "Hvorfor lægger mælkens {a:fedt} sig så ikke øverst? Det gør det i mælk lige fra koen, og det lag hedder fløde. Men på mejeriet bliver det meste mælk presset gennem en meget smal sprække. Så bliver kuglerne så små, at de næsten ikke stiger. Økologisk mælk bliver som regel ikke presset."@da ;
       f:sources (
         [ f:claim "Mælkens fedt er lettere end resten og samler sig øverst som fløde."@da ; f:title "Fløde" ; f:url <https://lex.dk/fl%C3%B8de> ; f:read "2026-12-25"^^xsd:date ]
@@ -93,7 +93,7 @@ f:modul-blandinger a f:Module ;
         [ f:claim "Almindeligt tin er ret blødt."@da ; f:title "Tin" ; f:url <https://lex.dk/tin_-_grundstof> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "En legering er en blanding af metaller eller af et metal og andre stoffer."@da ; f:title "Legering" ; f:url <https://lex.dk/legering> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "blend-slide" ; f:then ( f:blandinger-ligner-et-stof ) ;
+    [ f:figure "blend-slide" ;
       f:text "Hvorfor er bronze hårdere? Når {a:kobber} bliver bøjet, glider lagene i det hen over hinanden. {b:Tinnets} dele er større. De stikker op som sten på en vej, og lagene sidder fast. I rent tin er alle dele lige store, så dér glider lagene også let."@da ;
       f:sources (
         [ f:claim "En legering er som regel hårdere end det rene metal."@da ; f:title "Legering" ; f:url <https://lex.dk/legering> ; f:read "2026-12-25"^^xsd:date ]
@@ -105,7 +105,7 @@ f:modul-blandinger a f:Module ;
         [ f:claim "Skorpen i en kedel kommer fra stoffer, der var opløst i vandet. Mest er det kalk og magnesium."@da ; f:title "Kedelsten" ; f:url <https://lex.dk/kedelsten> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "blend-gas" ;
-      f:text "Varmt vand kan opløse mere sukker. Hvorfor kommer kalken så ud, når vandet bliver varmt? En gas i vandet hjælper med at holde kalken opløst. Varmen driver gassen ud. Så bliver {a:kalken} fast og sætter sig i kedlen."@da ;
+      f:text "Varmt vand kan opløse mere sukker. Hvorfor kommer kalken så ud, når vandet bliver varmt? En gas i vandet hjælper med at holde kalken opløst. Varmen driver gassen ud. Så bliver noget af {a:kalken} fast og sætter sig i kedlen."@da ;
       f:sources (
         [ f:claim "Noget af kalken bliver fast, når vandet koger."@da ; f:title "Hårdhed" ; f:url <https://lex.dk/h%C3%A5rdhed_-_vand> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Kalk er opløst i vand med kuldioxid. Når gassen slipper ud, bliver kalken fast."@da ; f:title "Kildekalk" ; f:url <https://lex.dk/kildekalk> ; f:read "2026-12-25"^^xsd:date ]
@@ -117,9 +117,9 @@ f:modul-blandinger a f:Module ;
     f:blandinger-fire-skaale
     f:blandinger-is-i-vand
     f:blandinger-hvad-er-blandet
-    f:blandinger-kan-man-se-igennem
-    f:blandinger-i-morgen
     f:blandinger-stoerrelse
+    f:blandinger-i-morgen
+    f:blandinger-kan-man-se-igennem
     f:blandinger-tin-i-bronze
     f:blandinger-ligner-et-stof
   ) .

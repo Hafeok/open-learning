@@ -19,7 +19,7 @@ f:modul-rent-stof a f:Module ;
         [ f:claim "Kildevand har opløst stof fra klipper, blandt andet kalk."@da ; f:title "Kildevand" ; f:url <https://da.wikipedia.org/wiki/Kildevand> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Næsten alt vand i naturen indeholder opløste stoffer."@da ; f:title "Vand" ; f:url <https://lex.dk/vand> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "clean-one-kind" ; f:then ( f:rent-stof-hvor-mange-slags f:rent-stof-fjern-de-fremmede ) ;
+    [ f:figure "clean-one-kind" ; f:then ( f:rent-stof-hvor-mange-slags ) ;
       f:text "Et {b:rent stof} har kun én slags partikler. I rent vand er hver eneste partikel vand. I en blanding er der mindst to slags."@da ;
       f:sources (
         [ f:claim "Et rent stof består kun af ét stof."@da ; f:title "Rent stof" ; f:url <https://lex.dk/rent_stof> ; f:read "2026-12-25"^^xsd:date ]
@@ -30,7 +30,7 @@ f:modul-rent-stof a f:Module ;
       f:text "Er isvand en blanding? Du kan se to ting. Men {b:is} og {b:vand} er de samme partikler. De sidder bare fast ét sted og glider rundt et andet. Så is i rent vand er ét rent stof i to former."@da ]
     [ f:figure "clean-built" ;
       f:text "En partikel kan selv være bygget af mindre dele. {b:Vandets partikel} har tre. De hedder atomer, og dem kan du læse om i Atomer. Er vand så en blanding? Nej."@da ]
-    [ f:figure "clean-recipe" ; f:then ( f:rent-stof-hvilke-er-rene ) ;
+    [ f:figure "clean-recipe" ; f:then ( f:rent-stof-hvilke-er-rene f:rent-stof-fjern-de-fremmede ) ;
       f:text "Alle partiklerne er bygget ens, og delene sidder fast på hinanden. I en blanding kan du ændre, hvor meget der er af hvert. Det kan du ikke her."@da ]
     [ f:figure "clean-heat" ;
       f:text "Du kan ikke se partiklerne. Så hvordan ved man, om noget er rent? Smelt det, og hold øje med temperaturen."@da ]
@@ -63,7 +63,7 @@ f:modul-rent-stof a f:Module ;
     [ f:figure "clean-how-much" ;
       f:text "Derfor siger man, hvor rent noget er. Guld måler man i karat."@da ]
     [ f:figure "clean-karat" ; f:then ( f:rent-stof-karat ) ;
-      f:text "24 karat er rent guld. I 18 karat er {a:18 dele} ud af 24 guld, når man vejer det. Resten er andre metaller. Tallet 24 er en gammel aftale."@da ;
+      f:text "24 karat er rent guld. I 14 karat er {a:14 dele} ud af 24 guld, når man vejer det. Resten er andre metaller. Tallet 24 er en gammel aftale."@da ;
       f:sources (
         [ f:claim "Rent guld er 24 karat, og 18 karat er 18 dele guld ud af 24."@da ; f:title "Karat" ; f:url <https://lex.dk/karat> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
@@ -83,7 +83,7 @@ f:modul-rent-stof a f:Module ;
       f:sources (
         [ f:claim "Ganske få fremmede atomer kan ændre meget på, hvor godt silicium leder strøm."@da ; f:title "Halvledere" ; f:url <https://lex.dk/halvledere> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "clean-healthy" ; f:then ( f:rent-stof-i-virkeligheden ) ;
+    [ f:figure "clean-healthy" ;
       f:text "Rent er ikke det samme som sundt. En {b:ren gift} er også et rent stof. Og en blanding er ikke beskidt. Luften, du ånder, er en blanding, og det er {a:saft} også."@da ]
     [ f:figure "clean-taste" ;
       f:text "Helt rent vand smager næsten af ingenting. Det, du kan smage i vand, er det opløste."@da ;
@@ -98,9 +98,9 @@ f:modul-rent-stof a f:Module ;
   ) ;
   f:tasks (
     f:rent-stof-hvor-mange-slags
-    f:rent-stof-fjern-de-fremmede
     f:rent-stof-is-vand-damp
     f:rent-stof-hvilke-er-rene
+    f:rent-stof-fjern-de-fremmede
     f:rent-stof-hvordan-smelter-det
     f:rent-stof-hvornaar-fryser-det
     f:rent-stof-destilleret
@@ -166,7 +166,7 @@ f:rent-stof-hvordan-smelter-det a f:SortTask ; f:exercises f:rent-stof ;
   f:because "Is er kun vand, og rent tin er kun tin. Smør og chokolade har mange slags fedt, der smelter hver for sig."@da .
 
 f:rent-stof-renest a f:OrderTask ; f:exercises f:rent-stof ;
-  f:prompt "Fem stykker metal har fremmede partikler i sig. Læg det reneste først."@da ;
+  f:prompt "Fem stykker af et stof har fremmede partikler i sig. Læg det reneste først."@da ;
   f:order ( "1 fremmed ud af 1 milliard"@da "1 fremmed ud af 1 million"@da "1 fremmed ud af 1000"@da "1 fremmed ud af 100"@da "1 fremmed ud af 10"@da ) ;
   f:hint "Hvor skal du lede længst for at finde en fremmed?"@da ;
   f:because "Jo flere rigtige der er for hver fremmed, jo renere er det. 1 ud af 1 milliard er det, man bruger til chips."@da .
