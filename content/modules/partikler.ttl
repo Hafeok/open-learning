@@ -10,56 +10,60 @@
 #
 # Et vandmolekyle er knap 0,3 nanometer bredt, så der er 3 til 4 millioner på 1 millimeter.
 # Luftens molekyler bevæger sig med cirka 500 meter i sekundet ved stuetemperatur.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Delt 70 gange: en dråbe på 4 millimeter har cirka 1,1 gange 10 i 21. partikler, og 2 i 70. er 1,2 gange 10 i 21.
+# Bredden bliver halvt så stor for hver 3 delinger. Et hår er cirka 0,07 millimeter (18 delinger), en bakterie cirka 0,001 millimeter (36 delinger).
+# Alle tæller: 8 milliarder mennesker, 1 i sekundet i 80 år er 2 gange 10 i 19., altså cirka 2 procent af dråben.
 
 f:modul-partikelmodel a f:Module ;
   f:teaches f:partikelmodel ;
   f:question "Hvorfor kan man presse luft sammen, men ikke vand?"@da ;
   f:steps (
-    [ f:figure "drop-halved" ;
+    [ f:figure "particles-halving" ; f:then ( f:partikelmodel-dele-draaben ) ;
       f:text "Del en dråbe vand i to. Del den igen, og bliv ved. Til sidst har du en del, der er så lille, at den ikke kan deles mere og stadig være vand. Den kalder vi en partikel."@da ]
-    [ f:figure "drop-many" ;
+    [ f:figure "particles-count" ;
       f:text "Partikler er meget små. I én dråbe er der flere, end alle mennesker på Jorden kunne tælle på et helt liv."@da ]
-    [ f:figure "particles-row" ;
+    [ f:figure "particles-millimetre" ;
       f:text "Hvor små? Læg {a:vandpartikler} på række, til de når 1 millimeter. Så skal du bruge cirka 3 millioner. Tegningen kan kun vise 23."@da ]
-    [ f:figure "particles-solid" ;
+    [ f:figure "particles-shake" ;
       f:text "I noget {a:fast} sidder partiklerne tæt, hver på sin plads. De står ikke stille. De ryster hele tiden lidt."@da ]
-    [ f:figure "particles-liquid" ;
+    [ f:figure "particles-glide" ; f:then ( f:partikelmodel-smelte ) ;
       f:text "I noget {a:flydende} er de stadig tæt på hinanden, men de kan glide rundt mellem hinanden. Derfor kan vand løbe."@da ]
-    [ f:figure "particles-gas" ;
+    [ f:figure "particles-fly" ; f:then ( f:partikelmodel-bokse f:partikelmodel-to-rum ) ;
       f:text "I en {a:gas} er der langt mellem dem. De farer af sted og støder ind i hinanden. Mellem partiklerne er der slet ingenting."@da ]
-    [ f:figure "particles-attract" ;
+    [ f:figure "particles-break-free" ;
       f:text "Hvorfor bliver partiklerne i vand sammen? Fordi de {b:trækker i hinanden}, når de er tæt på. Bevæger de sig langsomt, vinder trækket. Bevæger de sig hurtigt nok, river de sig løs."@da ]
-    [ f:figure "particles-cold-hot" ;
+    [ f:figure "particles-slow-quick" ; f:then ( f:partikelmodel-fart f:partikelmodel-hurtigst ) ;
       f:text "Når noget bliver {a:varmere}, bevæger partiklerne sig hurtigere. Når det bliver {b:koldere}, bevæger de sig langsommere."@da ]
-    [ f:figure "particles-fast" ;
+    [ f:figure "particles-long-way" ; f:then ( f:partikelmodel-parfume f:partikelmodel-farve ) ;
       f:text "I luften omkring dig farer partiklerne af sted med cirka 500 meter i sekundet. Men {a:en partikel} støder ind i en ny hele tiden. Derfor kommer den kun langsomt frem. Du kan lugte maden, men først lidt efter."@da ;
       f:sources (
         [ f:claim "Luftens molekyler bevæger sig med cirka 500 meter i sekundet."@da ; f:title "Root-mean-square speed" ; f:url <https://en.wikipedia.org/wiki/Root-mean-square_speed> ]
       ) ]
-    [ f:figure "syringe-air-water" ;
+    [ f:figure "particles-squeeze" ; f:then ( f:partikelmodel-presse f:partikelmodel-stempel ) ;
       f:text "Tag en sprøjte uden nål. Hold en finger for hullet, og tryk. {a:Luften} kan presses sammen, for der er plads mellem partiklerne. {b:Vandet} giver næsten ikke efter."@da ]
-    [ f:figure "particles-brown" ;
-      f:text "Hvordan ved man det, når ingen kan se dem? I 1827 så Robert Brown {b:små korn} i vand gennem et mikroskop. De hoppede rundt af sig selv. I 1905 viste Albert Einstein hvorfor: {a:usynlige partikler} skubber til dem hele tiden."@da ;
+    [ f:figure "particles-push-grain" ; f:then ( f:partikelmodel-korn ) ;
+      f:text "Hvordan ved man det, når ingen kan se dem? I 1827 så Robert Brown {b:små korn} i vand gennem et mikroskop. De hoppede rundt af sig selv. I 1905 viste Albert Einstein hvorfor: {a:usynlige partikler} skubber til dem hele tiden. Der kommer aldrig præcis lige mange fra hver side, og derfor hopper kornet."@da ;
       f:sources (
         [ f:claim "Robert Brown så i 1827 små korn bevæge sig af sig selv i et mikroskop."@da ; f:title "Brownske bevægelser" ; f:url <https://lex.dk/brownske_bevægelser> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Einstein viste i 1905, at kornenes bevægelse passer med temperaturen."@da ; f:title "Brownske bevægelser" ; f:url <https://lex.dk/brownske_bevægelser> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "model-and-real" ;
-      f:text "Rigtige partikler er ikke farvede kugler. Tegningen er en model. Den viser afstand og bevægelse rigtigt, men ikke, hvordan partikler ser ud."@da ]
+    [ f:figure "particles-models" ;
+      f:text "Rigtige partikler er ikke farvede kugler. Tegningen er en model. Den viser, hvem der er tæt på hinanden, og hvordan de bevæger sig. Den viser ikke, hvordan de ser ud, og størrelserne passer ikke altid."@da ]
   ) ;
   f:tasks (
-    f:partikelmodel-bokse
+    f:partikelmodel-dele-draaben
     f:partikelmodel-smelte
+    f:partikelmodel-bokse
+    f:partikelmodel-to-rum
+    f:partikelmodel-fart
+    f:partikelmodel-hurtigst
+    f:partikelmodel-parfume
+    f:partikelmodel-farve
     f:partikelmodel-presse
     f:partikelmodel-stempel
-    f:partikelmodel-hurtigst
-    f:partikelmodel-sukker
-    f:partikelmodel-farve
-    f:partikelmodel-to-rum
-    f:partikelmodel-dele-draaben
-    f:partikelmodel-parfume
-    f:partikelmodel-fart
     f:partikelmodel-korn
+    f:partikelmodel-sukker
   ) .
 
 f:partikelmodel-bokse a f:SortTask ; f:exercises f:partikelmodel ;
