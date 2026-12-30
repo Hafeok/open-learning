@@ -11,7 +11,7 @@
 # Numre og danske navne er de samme som i content/elements/elements.table.
 # Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 # Fra argon til jern: 18, 19, 20 har 0, 1 og 2 i den fjerde skal, og så bliver den tredje fyldt videre. Krom har 13 og 1.
-# Stregerne i Solens lys står ved de rigtige bølgelængder: brint 656, 486, 434 og 410 nanometer, natrium 589, helium 668, 588, 502 og 447.
+# Stregerne i Solens lys står ved de rigtige bølgelængder: brint 656, 486, 434 og 410 nanometer, natrium 589,0 og 589,6 og helium 587,5. Heliums streg er forstørret sammen med natriums.
 
 f:modul-elektronskaller a f:Module ;
   f:teaches f:elektronskaller ;
@@ -26,25 +26,25 @@ f:modul-elektronskaller a f:Module ;
     [ f:figure "shell-meet" ;
       f:text "Når to atomer mødes, er det de yderste skaller, der mødes. Derfor er de yderste elektroner de vigtigste."@da ]
     [ f:figure "shell-noble" ;
-      f:text "Helium, neon og argon har helt fulde skaller. De sidder næsten aldrig sammen med andre atomer. I en ballon flyver heliumatomerne rundt hver for sig."@da ;
+      f:text "Helium, neon og argon har fyldt op: 2, så 8 og så 8. De sidder næsten aldrig sammen med andre atomer. I en ballon flyver heliumatomerne rundt hver for sig."@da ;
       f:sources (
         [ f:claim "Ædelgasserne har en fuld yderste skal og reagerer kun meget trægt med andre stoffer."@da ; f:title "Ædelgasser" ; f:url <https://lex.dk/ædelgasser> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "shell-empty" ; f:then ( f:elektronskaller-klor f:elektronskaller-mangler ) ;
+    [ f:figure "shell-empty" ; f:then ( f:elektronskaller-klor ) ;
       f:text "De fleste andre atomer har tomme pladser yderst. Brint mangler 1, ilt mangler 2, og kulstof mangler 4. Det får stor betydning, når atomer skal sidde sammen."@da ]
-    [ f:figure "shell-one" ; f:then ( f:elektronskaller-ligner ) ;
+    [ f:figure "shell-one" ;
       f:text "Lithium, natrium og kalium har alle 1 elektron yderst. Derfor ligner de hinanden. De er bløde metaller, og alle tre syder, når de rammer vand."@da ;
       f:sources (
         [ f:claim "Lithium, natrium og kalium hører til de grundstoffer, der har én elektron i den yderste skal."@da ; f:title "Alkalimetaller" ; f:url <https://lex.dk/alkalimetaller> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "shell-third" ; f:then ( f:elektronskaller-kobber ) ;
-      f:text "Reglen med 2, 8 og 8 passer på de første 20 slags atomer. Derefter kommer der flere i den tredje skal. Den kan rumme 18, og den fjerde kan rumme 32. Jern har 2, 8, 14 og 2."@da ;
+      f:text "Reglen med 2, 8 og 8 passer på de første 20 slags atomer. Derefter kommer der flere i den tredje skal. Den kan rumme 18, og den fjerde kan rumme 32. Jern har 2, 8, 14 og 2. Argon har kun 8 i sin tredje, men den næste elektron begynder på en ny skal, så argon virker fuld."@da ;
       f:sources (
         [ f:claim "Skallerne kan rumme 2, 8, 18 og 32 elektroner."@da ; f:title "Electron shell" ; f:url <https://en.wikipedia.org/wiki/Electron_shell> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "shell-dots" ; f:then ( f:elektronskaller-femte ) ;
       f:text "Hvorfor lige 2, 8, 18 og 32? Læg prikker i to ens kvadrater, som på tegningen. Hver gang bliver siden 1 prik længere. Mønsteret passer altid. Hvorfor det er sådan, kræver svær matematik om bølger, og det kommer senere."@da ]
-    [ f:figure "shell-glow" ; f:then ( f:elektronskaller-neonlys ) ;
+    [ f:figure "shell-glow" ;
       f:text "Varme eller strøm kan løfte en {b:elektron} længere ud. Når den falder ind igen, sender atomet lys. Hver slags atom har sine egne farver. Neon lyser rødt, og natrium lyser gult."@da ;
       f:sources (
         [ f:claim "Neon lyser rødt."@da ; f:title "Neon" ; f:url <https://lex.dk/neon> ; f:read "2026-12-25"^^xsd:date ]
@@ -54,6 +54,7 @@ f:modul-elektronskaller a f:Module ;
       f:text "Farverne er atomernes fingeraftryk. Deler man lyset fra Solen op, kan man se, hvilke atomer der er i den. Sådan ved vi, hvad stjerner er lavet af. Helium blev set i Solens lys, før nogen fandt det på Jorden."@da ;
       f:sources (
         [ f:claim "I 1895 blev helium fundet på Jorden."@da ; f:title "Helium" ; f:url <https://lex.dk/helium> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Den nye linje var lys og blev set ved Solens kant under en solformørkelse. Først troede man, at den kom fra natrium."@da ; f:title "Helium, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Helium> ; f:read "2026-12-30"^^xsd:date ]
         [ f:claim "I 1868 blev en ny gul linje set i Solens lys. Den kom fra helium."@da ; f:title "Helium" ; f:url <https://lex.dk/helium> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
   ) ;
@@ -62,10 +63,10 @@ f:modul-elektronskaller a f:Module ;
     f:elektronskaller-hvilket-nummer
     f:elektronskaller-baglaens
     f:elektronskaller-klor
-    f:elektronskaller-mangler
-    f:elektronskaller-ligner
     f:elektronskaller-kobber
     f:elektronskaller-femte
+    f:elektronskaller-mangler
+    f:elektronskaller-ligner
     f:elektronskaller-neonlys
     f:elektronskaller-fuld
     f:elektronskaller-calcium

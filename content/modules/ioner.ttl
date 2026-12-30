@@ -5,10 +5,11 @@
 # Numrene er fra content/elements/elements.table: ilt 8, fluor 9, natrium 11, magnesium 12, aluminium 13, svovl 16, klor 17, kalium 19, calcium 20, jern 26.
 # Energien for natriums første og anden elektron er 5,14 og 47,29 elektronvolt i PyPI-pakken mendeleev. Det er cirka 9 gange så meget.
 # Kilderne er åbnet og læst på siderne selv den 25. december 2026.
+# 18 elektroner og ladningen minus 2: 18 minus 2 er 16, og nummer 16 er svovl.
 # Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 # Prisen for en elektron følger 496 og 4562 kilojoule for natrium og 590, 1145 og 4912 for calcium.
-# Regnskabet følger 496 for natriums elektron, 349 igen fra klor og 787, når ionerne samler sig til salt.
-# Størrelserne følger 186 og 102 picometer for natrium og 99 og 181 for klor.
+# Regnskabet følger 496 for natriums elektron, 348 igen fra klor og 769, når ionerne samler sig til salt.
+# Størrelserne følger 186 og 102 picometer for natrium og 99 og 181 for klor. Det er tre slags mål, så figuren viser retningen og cirka hvor meget.
 
 f:modul-ioner a f:Module ;
   f:teaches f:ioner ;
@@ -27,7 +28,7 @@ f:modul-ioner a f:Module ;
       f:text "Et atom kan også få en {b:elektron} for meget. Klor har 17 protoner. Får det 1 ekstra elektron, har det 18. Så er der mest minus. Ladningen er protoner minus elektroner: 17 minus 18 er minus 1."@da ]
     [ f:figure "ion-sign" ;
       f:text "Man skriver ladningen oppe i hjørnet. Na er det korte navn for natrium. Med et lille {a:plus} er det en natriumion. Magnesium mister 2 elektroner, så dér står der 2 plus. Klor med et lille {b:minus} har fået 1 for meget. Et ettal skriver man ikke."@da ]
-    [ f:figure "ion-debt" ; f:then ( f:ioner-baglaens ) ;
+    [ f:figure "ion-debt" ; f:then ( f:ioner-baglaens-svovl ) ;
       f:text "Det lyder omvendt: man mister noget og bliver plus! Det er, fordi elektroner er minus. Mister du noget minus, er der mere plus tilbage. Det er ligesom med gæld. Slipper du af med en gæld på 1 krone, står du bedre end før."@da ]
     [ f:figure "ion-cost-sodium" ;
       f:text "Hvorfor mister natrium kun 1 og ikke 2? Den yderste sidder langt ude, og de andre elektroner skubber til den. Den er let at tage. Men så er skallen væk, og den næste sidder tættere på kernen. Den koster 9 gange så meget energi. Derfor stopper det ved 1."@da ;
@@ -42,11 +43,13 @@ f:modul-ioner a f:Module ;
       f:text "Hvorfor tager klor en ekstra? Der er en tom plads i den yderste skal, og 17 protoner trækker hårdt i den. En {b:elektron}, der falder på plads dér, giver energi fra sig. Den næste ville skulle bo helt ude på en ny skal. Dér er der næsten intet, der trækker. Så klor stopper også ved 1."@da ;
       f:sources (
         [ f:claim "Af alle atomer giver klor mest energi fra sig, når det får en ekstra elektron."@da ; f:title "Elektronaffinitet, Lex" ; f:url <https://lex.dk/elektronaffinitet> ; f:read "2026-12-25"^^xsd:date ] ) ]
-    [ f:figure "ion-seat" ;
+    [ f:figure "ion-keep" ;
       f:text "Man siger tit, at atomer gerne vil have en fuld skal. Men et atom vil ingenting. Det er bare en huskeregel. Er skallen fuld, er den næste elektron meget dyr at tage. Og en ekstra får ingen god plads. Derfor stopper det dér."@da ]
     [ f:figure "ion-bill" ;
       f:text "Giver natrium så sin elektron væk helt gratis? Nej! Det koster mere at tage den, end klor giver igen. Resten bliver betalt, når plus og minus falder ind mod hinanden. De trækker hårdt og giver meget {b:energi}. Derfor bliver der mest ioner, når der er nogen at være sammen med."@da ;
       f:sources (
+        [ f:claim "Klor giver 348 kilojoule pr. mol, når det får en elektron."@da ; f:title "Chemistry 2e, 6.5 Periodic Variations in Element Properties, OpenStax" ; f:url <https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties> ; f:read "2026-12-30"^^xsd:date ]
+        [ f:claim "Det koster 769 kilojoule at skille et mol salt i ioner. Lige så meget kommer der, når de samler sig."@da ; f:title "Chemistry 2e, 7.5 Strengths of Ionic and Covalent Bonds, OpenStax" ; f:url <https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds> ; f:read "2026-12-30"^^xsd:date ]
         [ f:claim "Kloratomet giver energi fra sig, når det optager en elektron, men mindre, end det koster at tage natriums."@da ; f:title "Elektronaffinitet, Lex" ; f:url <https://lex.dk/elektronaffinitet> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "At fjerne en elektron kræver energi."@da ; f:title "Ioniseringsenergi, Lex" ; f:url <https://lex.dk/ioniseringsenergi> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "ion-second" ;
@@ -60,6 +63,8 @@ f:modul-ioner a f:Module ;
     [ f:figure "ion-bigger" ; f:then ( f:ioner-samme-elektroner f:ioner-mindst ) ;
       f:text "Ioner har en anden størrelse end atomer. {a:Natrium} mister hele sin yderste skal, så ionen er meget mindre. {b:Klor} får en elektron mere, og elektronerne skubber til hinanden. Så breder de sig, og ionen er større."@da ;
       f:sources (
+        [ f:claim "Et natriumatom har en radius på 186 picometer."@da ; f:title "Sodium, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Sodium> ; f:read "2026-12-30"^^xsd:date ]
+        [ f:claim "Et kloratom har en radius på 99 picometer."@da ; f:title "Chemistry 2e, 6.5 Periodic Variations in Element Properties, OpenStax" ; f:url <https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties> ; f:read "2026-12-30"^^xsd:date ]
         [ f:claim "En ion bliver mindre, når den mister en elektron, og større, når den får en."@da ; f:title "Ionic radius, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Ionic_radius> ; f:read "2026-12-25"^^xsd:date ] ) ]
     [ f:figure "ion-quiet" ;
       f:text "Nu kan du løse gåden med bananen. Metallet kalium har en løs {b:elektron}, og vand tager den. Så kommer der brint ud af vandet, og varmen sætter ild til brinten. Det er dén flamme, du ser. I bananen er elektronen givet væk for længe siden. Dér er kalium en rolig ion, som ikke har mere at give."@da ;
@@ -106,7 +111,7 @@ f:modul-ioner a f:Module ;
     f:ioner-kalium
     f:ioner-magnesium
     f:ioner-ilt
-    f:ioner-baglaens
+    f:ioner-baglaens-svovl
     f:ioner-ladning
     f:ioner-giver-eller-tager
     f:ioner-samme-elektroner
@@ -114,6 +119,7 @@ f:modul-ioner a f:Module ;
     f:ioner-nerve
     f:ioner-jern
     f:ioner-sum
+    f:ioner-baglaens
   ) .
 
 f:ioner-kalium a f:NumberTask ; f:exercises f:ioner ;
@@ -210,3 +216,9 @@ f:ioner-samme-elektroner-ne a f:Card ; f:label "neon neutral"@da ; f:figure "ion
 f:ioner-samme-elektroner-cl a f:Card ; f:label "klor minus 1"@da ; f:figure "ion-card-cl" ; f:source <https://lex.dk/klor> .
 f:ioner-samme-elektroner-k a f:Card ; f:label "kalium plus 1"@da ; f:figure "ion-card-k" ; f:source <https://lex.dk/kalium> .
 f:ioner-samme-elektroner-ar a f:Card ; f:label "argon neutral"@da ; f:figure "ion-card-ar" ; f:source <https://lex.dk/argon> .
+
+f:ioner-baglaens-svovl a f:NumberTask ; f:exercises f:ioner ;
+  f:prompt "En ion har ladningen minus 2 og 18 elektroner. Hvor mange protoner har den?"@da ;
+  f:answer 16 ;
+  f:hint "Der er 2 mere minus, end der er plus."@da ;
+  f:because "18 er 2 for meget, så der er 16 protoner. Det er svovl. Kernen fortæller, hvem det er, også når det er en ion."@da .
