@@ -42,7 +42,7 @@ f:modul-faseovergange a f:Module ;
         [ f:claim "I en trykkoger når vandet cirka 120 grader."@da ; f:title "Kød (fødevare)" ; f:url <https://lex.dk/kød_-_fødevare> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "På toppen af Mount Everest koger vand ved cirka 70 grader."@da ; f:title "Boiling point" ; f:url <https://en.wikipedia.org/wiki/Boiling_point> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "phase-curve" ; f:then ( f:faseovergange-kurve f:faseovergange-isvand f:faseovergange-bliver-ved-med-at-koge ) ;
+    [ f:figure "phase-curve" ; f:then ( f:faseovergange-kurve f:faseovergange-isvand ) ;
       f:text "Mens isen smelter, bliver den ved 0 grader. Mens vandet koger, bliver det ved 100. Al varmen bliver brugt til at {a:løsne partiklerne}, og derfor stiger temperaturen ikke."@da ]
     [ f:figure "phase-energy" ;
       f:text "Det koster meget varme at rive partiklerne løs. At få kogende vand til at dampe helt væk koster over 5 gange så meget som at varme det fra 0 til 100 grader. Derfor kan en gryde koge længe, før den er tom."@da ;
@@ -77,12 +77,19 @@ f:modul-faseovergange a f:Module ;
         [ f:claim "Is er lettere end vand, og derfor flyder den."@da ; f:title "Is" ; f:url <https://lex.dk/is_-_vand_i_fast_form> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "phase-hexagons" ;
-      f:text "Hvorfor fylder is mere? Når vand fryser, sætter {a:partiklerne} sig i sekskanter med huller i midten. I vandet ligger de tættere. Derfor er is let nok til at flyde, og derfor har snefnug seks arme."@da ]
+      f:text "Hvorfor fylder is mere? Når vand fryser, sætter {a:partiklerne} sig i sekskanter med huller i midten. I vandet ligger de tættere. Derfor er is let nok til at flyde, og derfor har snefnug seks arme. På de første tegninger var isen tegnet enklere."@da ;
+      f:sources (
+        [ f:claim "Snefnug har tit seks arme, fordi iskrystaller er bygget af sekskanter."@da ; f:title "Snowflake" ; f:url <https://en.wikipedia.org/wiki/Snowflake> ; f:read "2026-12-30"^^xsd:date ]
+      ) ]
     [ f:figure "phase-salt" ;
-      f:text "{a:Salt} gør det sværere for vandet at fryse. Saltets dele er i vejen, når vandets partikler vil sætte sig på plads. Så smelter isen på vejen, også når det er lidt under nul. Bliver det for koldt, virker det ikke mere."@da ]
+      f:text "{a:Salt} gør det sværere for vandet at fryse. Saltets dele er i vejen, når vandets partikler vil sætte sig på plads. Så smelter isen på vejen, også når det er lidt under nul. Bliver det for koldt, virker det ikke mere."@da ;
+      f:sources (
+        [ f:claim "Almindeligt salt kan få vand til at fryse helt nede ved cirka minus 21 grader. Er vejen koldere, virker det ikke."@da ; f:title "Freezing-point depression" ; f:url <https://en.wikipedia.org/wiki/Freezing-point_depression> ; f:read "2026-12-30"^^xsd:date ]
+      ) ]
     [ f:figure "phase-butter" ; f:then ( f:faseovergange-over-kogepunkt ) ;
       f:text "Et rent stof har ét bestemt smeltepunkt. Smør og chokolade er blandinger af mange stoffer, der smelter ved hver sin temperatur. Derfor bliver smør {a:blødt lidt efter lidt} og ikke på én gang."@da ;
       f:sources (
+        [ f:claim "Smør bliver blødt ved cirka 15 grader og flydende ved 32 til 35 grader."@da ; f:title "Butter" ; f:url <https://en.wikipedia.org/wiki/Butter> ; f:read "2026-12-30"^^xsd:date ]
         [ f:claim "Et rent stof med krystaller smelter ved én bestemt temperatur, smeltepunktet."@da ; f:title "Smeltning" ; f:url <https://lex.dk/smeltning> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
   ) ;
@@ -91,13 +98,13 @@ f:modul-faseovergange a f:Module ;
     f:faseovergange-steder
     f:faseovergange-kurve
     f:faseovergange-isvand
-    f:faseovergange-bliver-ved-med-at-koge
     f:faseovergange-kviksoelv
     f:faseovergange-jernet
     f:faseovergange-stue
     f:faseovergange-kvaelstof
     f:faseovergange-is-i-spand
     f:faseovergange-over-kogepunkt
+    f:faseovergange-bliver-ved-med-at-koge
     f:faseovergange-frost
     f:faseovergange-varm-ovn
     f:faseovergange-meget-koldt
@@ -224,10 +231,10 @@ f:faseovergange-over-kogepunkt a f:NumberTask ; f:exercises f:faseovergange ;
   f:prompt "Sprit koger ved 78 grader, og vand koger ved 100. Du varmer en blanding op til 85 grader. Hvor mange af de to stoffer er nået over deres eget kogepunkt?"@da ;
   f:answer 1 ;
   f:hint "Sæt 78, 85 og 100 på en tallinje."@da ;
-  f:because "85 er over 78, men under 100. Kun spritten er nået over sit kogepunkt. Sådan kan man skille de to ad."@da .
+  f:because "85 er over 78, men under 100. Kun spritten er nået over sit kogepunkt. Derfor bliver der mest sprit i dampen, og sådan kan man næsten skille de to ad."@da .
 
 f:faseovergange-raekkefoelge a f:OrderTask ; f:exercises f:faseovergange ;
-  f:prompt "Et stykke meget koldt is bliver varmet op i en gryde. Hvad sker der først med partiklerne? Læg det i rækkefølge."@da ;
+  f:prompt "Et stykke meget koldt is bliver varmet op i en gryde. Hvad sker der med partiklerne? Læg det første først."@da ;
   f:order ( "de ryster på deres pladser"@da "de slipper deres pladser"@da "de glider mellem hinanden, hurtigere og hurtigere"@da "de river sig løs inde i vandet og bliver til bobler"@da ) ;
   f:hint "Først er det is, så vand, og til sidst koger det."@da ;
   f:because "Isen bliver varmere, så smelter den ved 0 grader. Vandet bliver varmere, og ved 100 grader koger det."@da .

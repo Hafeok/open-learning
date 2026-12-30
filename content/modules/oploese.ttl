@@ -7,7 +7,7 @@
 # - Kilden til sukker siger 201,9 gram ved 20 grader og 476 ved 100. Teksten siger cirka 200 og cirka 480.
 # - Saltopgaven med 50 gram gælder ved 20 grader. Det står i teksten.
 # Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
-# Søjlerne for sukker følger 200, 238, 287, 362 og 480 gram ved 20, 40, 60, 80 og 100 grader.
+# Søjlerne for sukker følger 200, 236, 289, 365 og 480 gram ved 20, 40, 60, 80 og 100 grader.
 
 f:modul-oploese a f:Module ;
   f:teaches f:oploese ;
@@ -27,7 +27,7 @@ f:modul-oploese a f:Module ;
     [ f:figure "solve-level" ;
       f:text "Vejer det mere med sukker i? Ja, præcis så meget, som sukkeret vejer. Fylder det også mere? Ja, men mindre, end du skulle tro."@da ]
     [ f:figure "solve-air" ;
-      f:text "I en bunke korn er der {a:luft} imellem. I vandet er luften væk. Derfor stiger vandet kun cirka halvt så meget, som bunken fyldte."@da ;
+      f:text "I en bunke {a:korn} er der luft imellem. I vandet er luften væk. Derfor stiger vandet kun cirka halvt så meget, som bunken fyldte."@da ;
       f:sources (
         [ f:claim "Sukker og vand fylder mindre, når de er rørt sammen, end de gør hver for sig."@da ; f:title "Volume of sugar in water, Ask the Van, University of Illinois" ; f:url <https://van.physics.illinois.edu/ask/listing/43344> ]
       ) ]
@@ -97,12 +97,12 @@ f:modul-oploese a f:Module ;
         [ f:claim "Der er ilt opløst i vand."@da ; f:title "Ilt" ; f:url <https://lex.dk/ilt> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Større dyr, der lever i vand, får ilt gennem gæller."@da ; f:title "Respiration" ; f:url <https://lex.dk/respiration> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "solve-gas" ; f:then ( f:oploese-sodavand ) ;
+    [ f:figure "solve-gas" ;
       f:text "Varmt vand kan opløse mere sukker. Med gas er det omvendt: koldt vand kan holde på mest. Gassens dele er lige ved at flyve, og varme hjælper dem ud. Derfor bobler en varm sodavand mest over."@da ;
       f:sources (
         [ f:claim "Koldt vand kan holde på mere ilt end varmt vand."@da ; f:title "Ilt" ; f:url <https://lex.dk/ilt> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "solve-soda" ;
+    [ f:figure "solve-soda" ; f:then ( f:oploese-sodavand ) ;
       f:text "Hvorfor bobler den først, når du åbner den? På fabrikken bliver gas presset ned i sodavanden. Låget holder på trykket. Når du åbner, slipper trykket. Så kan vandet ikke holde på al gassen, og den bobler ud."@da ;
       f:sources (
         [ f:claim "Hvor meget gas der kan være opløst i en væske, afhænger af trykket."@da ; f:title "Opløselighed" ; f:url <https://lex.dk/opl%C3%B8selighed> ; f:read "2026-12-25"^^xsd:date ]
@@ -199,7 +199,7 @@ f:oploese-kandis a f:NumberTask ; f:exercises f:oploese ;
 f:oploese-halvdelen a f:NumberTask ; f:exercises f:oploese ;
   f:prompt "I en kande er der vand med 8 gram salt, rørt helt ud. Du hælder halvdelen over i et glas. Hvor mange gram salt er der i glasset?"@da ;
   f:answer 4 ;
-  f:hint "Saltet er spredt lige meget ud i hele kanden."@da ;
+  f:hint "Saltet er spredt lige meget ud i hele kanden. Hvilket tal lagt sammen med sig selv giver 8?"@da ;
   f:because "Saltet er overalt i vandet. Når halvdelen af vandet flytter med, flytter halvdelen af saltet med. Det er 4 gram."@da .
 
 f:oploese-saltets-vej a f:OrderTask ; f:exercises f:oploese ;
