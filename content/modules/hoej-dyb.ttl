@@ -5,33 +5,37 @@
 # Reglen er den samme hele vejen: kortere, strammere og lettere svinger hurtigere, og hurtigere er højere.
 # Appen har ingen lydprøver. Derfor prøver opgaverne, om man kan forudsige tonen, og ikke om man kan høre den.
 # Kilden står ved det trin eller den opgave, den støtter. En kilde uden read er kun set i en søgning.
+# Længst: tallene er valgt mellem 5,5 millimeter (1 år) og 25 millimeter (mand).
+# Halv fart: 10 delt i to er 5.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Antallet af svingninger i figurerne er valgt, så man kan nå at se dem.
 
 f:modul-hoej-dyb a f:Module ;
   f:teaches f:hoej-dyb ;
   f:question "Hvorfor piver en mus, når en bjørn brummer?"@da ;
   f:steps (
-    [ f:figure "pitch-mouse-bear" ;
+    [ f:figure "pitch-calls" ; f:then ( f:hoej-dyb-hoej-eller-kraftig ) ;
       f:text "Musen piver, og det er en høj lyd. Bjørnen brummer, og det er en dyb lyd. Tit siger man, at en lyd er høj, og mener, at den er kraftig. Her betyder høj noget andet: lys som et piv. Man kan pive meget svagt og brumme meget kraftigt."@da ]
-    [ f:figure "pitch-fast-slow" ;
+    [ f:figure "pitch-count" ;
       f:text "Lyd er noget, der svinger. {a:Svinger det hurtigt}, hører du en høj tone. {b:Svinger det langsomt}, hører du en dyb tone. Det er hele forskellen. Hvor mange gange noget svinger på et sekund, hedder frekvensen."@da ;
       f:sources (
         [ f:claim "Tonehøjden er tonens frekvens. Høje toner har høj frekvens, dybe toner har lav."@da ; f:title "Tonehøjde i Lex" ; f:url <https://lex.dk/tonehøjde> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "pitch-ruler" ;
+    [ f:figure "pitch-ruler" ; f:then ( f:hoej-dyb-kortere-lineal ) ;
       f:text "Prøv med en lineal på en bordkant. Lad {a:et kort stykke} stikke ud, og knips. Tonen er høj. Lad {b:et langt stykke} stikke ud. Nu går det så langsomt, at du næsten kan se det, og tonen er dyb."@da ]
-    [ f:figure "pitch-why-long" ;
+    [ f:figure "pitch-push" ;
       f:text "Hvorfor svinger {b:det lange stykke} langsommere? Der er mere lineal, der skal flyttes, så det er tungere at få i gang. Det bøjer også lettere, så det bliver ikke trukket så hårdt tilbage. {a:Det korte} er let og stift. Det springer tilbage med det samme."@da ]
-    [ f:figure "pitch-folds" ;
+    [ f:figure "pitch-folds" ; f:then ( f:hoej-dyb-hvem-siger-hoejt ) ;
       f:text "Nu kan du svare på spørgsmålet. Musen er lille, så den har små {a:stemmebånd}. De er korte og lette og svinger hurtigt. Bjørnen har store {b:stemmebånd}, og de svinger langsomt. Derfor har små dyr tit høje stemmer og store dyr dybe."@da ]
-    [ f:figure "pitch-string" ;
+    [ f:figure "pitch-three-ways" ;
       f:text "En streng kan få en højere tone på tre måder. Man kan gøre den kortere. Man kan stramme den. Eller man kan tage en, der er tyndere. På en guitar bruger man alle tre."@da ]
-    [ f:figure "pitch-tight" ;
+    [ f:figure "pitch-tight" ; f:then ( f:hoej-dyb-guitaren ) ;
       f:text "Hvorfor gør det tonen højere at stramme? {a:En stram streng} bliver trukket hårdt tilbage, når den er skubbet ud. Så når den frem og tilbage på kortere tid. {b:En løs streng} har ikke travlt."@da ]
-    [ f:figure "pitch-pipes" ;
+    [ f:figure "pitch-flute" ; f:then ( f:hoej-dyb-fem-roer f:hoej-dyb-goer-tonen ) ;
       f:text "I en fløjte er det {b:luften}, der svinger. En kort søjle luft giver en høj tone, og en lang giver en dyb. Når du åbner et hul, slipper luften ud dér. Så er søjlen kortere, og tonen bliver højere. Du har gjort fløjten kort uden at save i den."@da ]
-    [ f:figure "pitch-water" ;
+    [ f:figure "pitch-bottle" ; f:then ( f:hoej-dyb-fem-flasker ) ;
       f:text "Hæld vand i en flaske, og pust hen over den. Luften i halsen hopper op og ned på luften nedenunder, som på en fjeder. Mere vand giver mindre luft, og en kort fjeder er stivere. Så svinger det hurtigere, og tonen bliver højere."@da ]
-    [ f:figure "pitch-water" ;
+    [ f:figure "pitch-glass" ; f:then ( f:hoej-dyb-fem-glas f:hoej-dyb-mere-vand ) ;
       f:text "Slå så på et glas med en ske. Nu giver mere vand en dybere tone! For nu er det glasset, der svinger, og vandet gør det tungere at flytte. En lille smule vand i bunden betyder næsten ingenting, for glasset svinger mest oppe ved kanten."@da ;
       f:sources (
         [ f:claim "Et glasspil er glas, der er stemt med forskellig vandstand."@da ; f:title "Glasspil i Lex" ; f:url <https://lex.dk/glasspil> ; f:read "2026-12-25"^^xsd:date ]
@@ -46,7 +50,7 @@ f:modul-hoej-dyb a f:Module ;
       f:sources (
         [ f:claim "Stemmelæberne er cirka 5,5 millimeter hos et barn på 1 år, cirka 15 hos kvinder og op til 25 hos mænd."@da ; f:title "Stemmelæber i Lex" ; f:url <https://lex.dk/stemmelæber> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "pitch-grow" ;
+    [ f:figure "pitch-boy" ; f:then ( f:hoej-dyb-laengst ) ;
       f:text "Hvorfor bliver mange drenges stemmer dybe? I puberteten bliver et barns krop til en voksen krop. Hos drenge laver kroppen meget mere af et stof, der hedder testosteron. Det får stemmebåndene til at blive længere og tykkere. Nogle gange knækker stemmen undervejs."@da ;
       f:sources (
         [ f:claim "I puberteten bliver stemmelæberne hos en dreng længere og tykkere, og stemmen bliver dybere."@da ; f:title "Stemmelæber i Lex" ; f:url <https://lex.dk/stemmelæber> ; f:read "2026-12-25"^^xsd:date ]
@@ -63,28 +67,30 @@ f:modul-hoej-dyb a f:Module ;
         [ f:claim "Mennesker hører lyd mellem cirka 20 og 20.000 svingninger i sekundet."@da ; f:title "Lyd i Lex" ; f:url <https://lex.dk/lyd> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Flagermus bruger ultralyd, når de jager om natten, og hunde kan høre ultralyd fra en hundefløjte."@da ; f:title "Ultralyd i Lex" ; f:url <https://lex.dk/ultralyd> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "pitch-limits" ;
+    [ f:figure "pitch-age" ;
       f:text "Når man bliver ældre, forsvinder de højeste toner først. Inde i øret tager nogle celler sig af de høje toner og andre af de dybe. De celler, der tager de højeste, bliver tit slidt først. Derfor kan et barn høre pip, som en voksen ikke kan."@da ;
       f:sources (
         [ f:claim "Når hørelsen bliver dårligere med alderen, er tabet størst ved de høje toner."@da ; f:title "Presbycusis" ; f:url <https://en.wikipedia.org/wiki/Presbycusis> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "I det indre øre er nogle sanseceller mest følsomme for dybe toner og andre for høje."@da ; f:title "Hørelse i Lex" ; f:url <https://lex.dk/hørelse> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "pitch-melody" ;
+    [ f:figure "pitch-melody" ; f:then ( f:hoej-dyb-melodien-slutter ) ;
       f:text "Når tonerne går op og ned efter hinanden, bliver det til en melodi. Syng begyndelsen af Mester Jakob. Den går et skridt op, et skridt op og hjem igen. Begynder du højere oppe, er det stadig Mester Jakob. Det er skridtene, der gør den til den sang."@da ]
-    [ f:figure "pitch-slow" ;
+    [ f:figure "pitch-record" ; f:then ( f:hoej-dyb-halv-fart ) ;
       f:text "Hvad sker der, hvis man afspiller en gammel plade for langsomt? Så kommer {b:svingningerne} også langsommere, og stemmen bliver dyb. Spiller man den for hurtigt, taler alle som små mus. En computer kan regne sig frem til at ændre farten uden at ændre tonen."@da ]
   ) ;
   f:tasks (
-    f:hoej-dyb-hvem-siger-hoejt
+    f:hoej-dyb-hoej-eller-kraftig
     f:hoej-dyb-kortere-lineal
+    f:hoej-dyb-hvem-siger-hoejt
+    f:hoej-dyb-guitaren
     f:hoej-dyb-fem-roer
+    f:hoej-dyb-goer-tonen
     f:hoej-dyb-fem-flasker
     f:hoej-dyb-fem-glas
-    f:hoej-dyb-goer-tonen
     f:hoej-dyb-mere-vand
+    f:hoej-dyb-laengst
     f:hoej-dyb-melodien-slutter
-    f:hoej-dyb-hoej-eller-kraftig
-    f:hoej-dyb-guitaren
+    f:hoej-dyb-halv-fart
   ) .
 
 f:hoej-dyb-hvem-siger-hoejt a f:SortTask ; f:exercises f:hoej-dyb ;
@@ -208,3 +214,14 @@ f:tekst-guitaren a f:Passage ; f:lines (
     "Hun spillede hele aftenen."@da
   ) .
 
+f:hoej-dyb-laengst a f:OrderTask ; f:exercises f:hoej-dyb ;
+  f:prompt "Fire mennesker taler helt afslappet. Hvilke stemmebånd giver den dybeste stemme? Læg den dybeste først."@da ;
+  f:order ( "stemmebånd på 24 millimeter"@da "stemmebånd på 16 millimeter"@da "stemmebånd på 11 millimeter"@da "stemmebånd på 6 millimeter"@da ) ;
+  f:hint "Svinger lange stemmebånd hurtigt eller langsomt?"@da ;
+  f:because "De længste stemmebånd er også de tykkeste. De svinger langsomst, og så er stemmen dybest."@da .
+
+f:hoej-dyb-halv-fart a f:NumberTask ; f:exercises f:hoej-dyb ;
+  f:prompt "En meget dyb lyd på en plade svinger 10 gange på ét sekund. Du afspiller pladen med halv fart. Hvor mange gange svinger lyden nu på ét sekund?"@da ;
+  f:answer 5 ;
+  f:hint "Alt på pladen tager dobbelt så lang tid. Hvor mange svingninger når der at komme på ét sekund?"@da ;
+  f:because "Med halv fart kommer der halvt så mange svingninger i sekundet. Det halve af 10 er 5. Det er så dybt, at mennesker ikke kan høre det."@da .

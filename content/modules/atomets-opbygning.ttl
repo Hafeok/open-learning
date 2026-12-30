@@ -11,80 +11,88 @@
 # - To protoner alene (helium-2) og tre (lithium-3) holder ikke. Helium-4 og lithium-7 er stabile.
 # - Bly er det tungeste stabile grundstof. Vismut er næsten stabilt.
 # - Radium-226 sender en heliumkerne ud og bliver til radon, 88 til 86.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Urankernen er uran-238: 92 protoner og 146 neutroner. Uden 2 og 2 er den thorium-234 med nummer 90.
+# De 64 radiumkerner går i stykker i tilfældig rækkefølge, og antallet passer præcis for hver 1600 år.
+# Op har ladningen to tredjedele, og ned har minus en tredjedel. Hvert lille plus er en tredjedel.
 
 f:modul-atomets-opbygning a f:Module ;
   f:teaches f:atomets-opbygning ;
   f:question "Hvorfor flyver atomkernen ikke fra hinanden?"@da ;
   f:steps (
-    [ f:figure "core-weight" ;
+    [ f:figure "core-scales" ;
       f:text "Næsten al vægten i et atom sidder i kernen. Protoner og neutroner vejer næsten lige meget. Der skal cirka 1800 {b:elektroner} til at veje det samme som én {a:proton}."@da ;
       f:sources (
         [ f:claim "En elektron vejer cirka 1836 gange mindre end en proton."@da ; f:title "Elektron" ; f:url <https://lex.dk/elektron> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "core-mass-number" ;
-      f:text "Tæller du protoner og neutroner sammen, får du massetallet. De tre kerner her er alle kulstof, for de har 6 {a:protoner}. Men de har 6, 7 og 8 neutroner. Derfor er massetallene 12, 13 og 14."@da ]
-    [ f:figure "core-push" ;
+    [ f:figure "core-count" ; f:then ( f:atomets-opbygning-kulstof f:atomets-opbygning-massetal ) ;
+      f:text "Tæller du protoner og neutroner sammen, får du massetallet. Kernen her er kulstof, for den har 6 {a:protoner}. Den kan have 6, 7 eller 8 neutroner. Så er massetallet 12, 13 eller 14."@da ]
+    [ f:figure "core-press" ;
       f:text "Der er noget mærkeligt ved kernen. {a:Protonerne} er alle plus, så de skubber til hinanden. Hvorfor bliver de så siddende?"@da ]
-    [ f:figure "inside-glue" ;
-      f:text "En anden kraft holder dem sammen. Den hedder den stærke kraft. Den trækker i både {a:protoner} og neutroner, men ikke i elektroner. Den er meget stærkere end skubbet. Men den virker kun helt tæt på."@da ;
+    [ f:figure "core-strong" ; f:then ( f:atomets-opbygning-staerk-kraft ) ;
+      f:text "En anden kraft holder dem sammen. Den hedder {b:den stærke kraft}. Den trækker i både {a:protoner} og neutroner, men ikke i elektroner. Den er meget stærkere end skubbet. Men den virker kun helt tæt på."@da ;
       f:sources (
         [ f:claim "Den stærke kraft virker kun over korte afstande, og dér er den stærkere end protonernes skub."@da ; f:title "Kernekræfter" ; f:url <https://lex.dk/kernekræfter> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "core-neutrons" ;
+    [ f:figure "core-glue-needed" ; f:then ( f:atomets-opbygning-naboer f:atomets-opbygning-holder ) ;
       f:text "Neutroner trækker med den stærke kraft, og de skubber ikke. Derfor er de kernens lim. To {a:protoner} kan ikke holde sammen alene. Med to neutroner bliver de til en heliumkerne."@da ]
-    [ f:figure "core-big" ;
+    [ f:figure "core-reach" ; f:then ( f:atomets-opbygning-skub f:atomets-opbygning-vejer ) ;
       f:text "I en stor kerne skubber hver {a:proton} til alle de andre. Den stærke kraft når kun naboerne. Derfor skal der mere lim til. Bly har 82 protoner og tit 126 neutroner."@da ]
-    [ f:figure "core-decay" ;
-      f:text "Kerner, der er tungere end bly, holder ikke for evigt. Før eller siden sender de noget ud. Det kan være 2 protoner og 2 neutroner. Så har atomet fået et nyt nummer og er en ny slags. Sådan et atom hedder radioaktivt."@da ;
+    [ f:figure "core-sends" ; f:then ( f:atomets-opbygning-radium f:atomets-opbygning-guld ) ;
+      f:text "Kerner, der er tungere end bly, holder ikke for evigt. Atomer med sådan en kerne hedder radioaktive. Før eller siden sender kernen noget ud, for eksempel 2 protoner og 2 neutroner. Så har atomet fået et nyt nummer og er en ny slags. Uran bliver på den måde til thorium."@da ;
       f:sources (
+        [ f:claim "Uran-238 sender 2 protoner og 2 neutroner ud og bliver til thorium-234."@da ; f:title "Uranium-238" ; f:url <https://en.wikipedia.org/wiki/Uranium-238> ; f:read "2026-12-29"^^xsd:date ]
         [ f:claim "Bly er det tungeste grundstof med kerner, der holder for evigt."@da ; f:title "Stable nuclide" ; f:url <https://en.wikipedia.org/wiki/Stable_nuclide> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "core-half" ;
+    [ f:figure "core-halving" ; f:then ( f:atomets-opbygning-halvdelen ) ;
       f:text "Ingen i verden kan sige, hvornår én bestemt kerne går i stykker. Men er der mange, kan man sige, hvornår cirka halvdelen er væk. For radium tager det 1600 år. Efter 1600 år mere er halvdelen af resten væk."@da ;
       f:sources (
         [ f:claim "Chancen for, at en kerne går i stykker, er den samme, uanset hvor gammel den er."@da ; f:title "Halveringstid (radioaktive stoffer)" ; f:url <https://lex.dk/halveringstid_-_radioaktive_stoffer> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Halvdelen af radiumkernerne er væk efter cirka 1600 år."@da ; f:title "Radium" ; f:url <https://lex.dk/radium> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "core-sun" ;
+    [ f:figure "core-fuse" ;
       f:text "Kerner kan også smelte sammen. I Solen bliver 4 brintkerner til 1 heliumkerne. Undervejs bliver to af {a:protonerne} til neutroner. Det giver Solens lys og varme."@da ;
       f:sources (
         [ f:claim "I Solen bliver fire brintkerner til én heliumkerne."@da ; f:title "Grundstofdannelse" ; f:url <https://lex.dk/grundstofdannelse> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "core-stardust" ;
+    [ f:figure "core-dust" ; f:then ( f:atomets-opbygning-stjerne ) ;
       f:text "Næsten al brint er fra universets begyndelse. Kulstof og ilt er lavet inde i stjerner. Da stjernerne døde, fløj atomerne ud i rummet. De blev til Jorden, og nogle af dem er nu dig. Næsten alle dine atomer er ældre end Jorden."@da ;
       f:sources (
         [ f:claim "Kulstof dannes i stjerner, når tre heliumkerner smelter sammen, og de fleste grundstoffer på Jorden er lavet i tidligere stjerner."@da ; f:title "Grundstofdannelse" ; f:url <https://lex.dk/grundstofdannelse> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "core-quarks" ;
+    [ f:figure "core-smaller" ; f:then ( f:atomets-opbygning-kvarker ) ;
       f:text "Er der noget endnu mindre? Ja. En {a:proton} er bygget af 3 dele, der hedder kvarker. Det er en neutron også. Ingen har fundet mindre dele i en {b:elektron}."@da ;
       f:sources (
         [ f:claim "Protoner og neutroner består af kvarker."@da ; f:title "Den stærke kernekraft" ; f:url <https://lex.dk/den_stærke_kernekraft> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "core-up-down" ;
-      f:text "Der er to slags kvarker i kernen. De hedder op og ned. En op er lidt plus, og en ned er lidt minus. En proton har to op og én ned, så plus vinder. En neutron har én op og to ned, og så går det lige op."@da ;
+    [ f:figure "core-thirds" ; f:then ( f:atomets-opbygning-op-kvarker ) ;
+      f:text "Der er to slags kvarker i kernen: op og ned. Op har to små plus, og ned har ét lille minus. Tre små plus er lige så meget som ét helt. En proton har to op og én ned, så der er tre små plus tilbage. En neutron har én op og to ned, og så går det lige op."@da ;
       f:sources (
         [ f:claim "En proton har to op-kvarker og én ned-kvark."@da ; f:title "Kvark" ; f:url <https://lex.dk/kvark_-_elementarpartikel> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "En neutron har to ned-kvarker og én op-kvark."@da ; f:title "Neutron" ; f:url <https://lex.dk/neutron> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Kvarken op har ladningen plus to tredjedele, og ned har minus en tredjedel."@da ; f:title "Kvark" ; f:url <https://lex.dk/kvark_-_elementarpartikel> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "core-quarks" ;
-      f:text "Man kan ikke hive en kvark ud alene. Prøver man, bliver der lavet nye kvarker i stedet. Er kvarker selv bygget af noget? Det ved ingen endnu."@da ]
+    [ f:figure "core-pull-quark" ;
+      f:text "Man kan ikke hive en kvark ud alene. Når du trækker, bruger du energi. Til sidst er der energi nok til at lave to nye, og så er ingen af dem alene. Er kvarker selv bygget af noget? Det ved ingen endnu."@da ;
+      f:sources (
+        [ f:claim "Trækker man to kvarker fra hinanden, bliver energien til et nyt par af kvarker, så en kvark aldrig er alene."@da ; f:title "Strong interaction" ; f:url <https://en.wikipedia.org/wiki/Strong_interaction> ; f:read "2026-12-29"^^xsd:date ]
+      ) ]
   ) ;
   f:tasks (
     f:atomets-opbygning-kulstof
     f:atomets-opbygning-massetal
-    f:atomets-opbygning-vejer
-    f:atomets-opbygning-skjulte
     f:atomets-opbygning-staerk-kraft
     f:atomets-opbygning-naboer
-    f:atomets-opbygning-skub
     f:atomets-opbygning-holder
-    f:atomets-opbygning-kvarker
-    f:atomets-opbygning-op-kvarker
-    f:atomets-opbygning-guld
+    f:atomets-opbygning-skub
+    f:atomets-opbygning-vejer
     f:atomets-opbygning-radium
+    f:atomets-opbygning-guld
     f:atomets-opbygning-halvdelen
     f:atomets-opbygning-stjerne
+    f:atomets-opbygning-kvarker
+    f:atomets-opbygning-op-kvarker
+    f:atomets-opbygning-skjulte
   ) .
 
 f:atomets-opbygning-kulstof a f:SortTask ; f:exercises f:atomets-opbygning ;

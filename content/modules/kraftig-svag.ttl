@@ -5,30 +5,35 @@
 # Tallene for decibel er fra tabellen i Lex. Hvert kort er prøvet med ét spørgsmål: kommer der mere eller mindre bevægelse frem til øret?
 # Appen har ingen lydprøver. Derfor prøver opgaverne, om man kan forudsige styrken.
 # Kilden står ved det trin eller den opgave, den støtter. En kilde uden read er kun set i en søgning.
+# To maskiner: 3 gange 10 decibel er 3 fordoblinger, altså 8.
+# Skrue ned: 97, 94, 91 er 2 fordoblinger af tiden, altså 4.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Koret: n ens sangere lyder cirka n i 0,3. potens gange så kraftigt, så 10 lyder dobbelt så kraftigt som 1.
+# Boblen har 28 prikker hele tiden.
 
 f:modul-kraftig-svag a f:Module ;
   f:teaches f:kraftig-svag ;
   f:question "Hvorfor lyder din stemme kraftigere i et badeværelse?"@da ;
   f:steps (
-    [ f:figure "loud-swing" ;
+    [ f:figure "loud-swing" ; f:then ( f:kraftig-svag-stoerre-udsving ) ;
       f:text "Knips let til en lineal, og lyden er {b:svag}. Knips hårdt, og den svinger længere ud, så lyden er {a:kraftig}. Hvor langt den svinger ud, hedder udsvinget. Tonen er den samme, for den svinger lige så mange gange i sekundet. Den skal længere, men den bliver også trukket hårdere tilbage."@da ]
     [ f:figure "loud-push" ;
       f:text "Et {a:stort udsving} skubber hårdere til luften. Så bliver trommehinden også skubbet hårdere. Et {b:lille udsving} giver kun et lille skub. Kraftig lyd er altså kraftige skub."@da ]
-    [ f:figure "loud-spread" ;
+    [ f:figure "loud-spread" ; f:then ( f:kraftig-svag-fem-boern ) ;
       f:text "Hvorfor bliver lyden svagere, når du går væk? {a:Lyden} breder sig ud til alle sider som en boble, der vokser. Det er den samme bevægelse, men den skal dække mere og mere. Så får hvert sted kun en lille del."@da ]
     [ f:figure "loud-bathroom" ;
       f:text "Nu kan du svare på spørgsmålet. I et badeværelse er væggene tunge og stive. {b:Lyden} kan næsten ikke få dem til at svinge, så det meste bliver kastet tilbage. Dit øre får lyden fra munden og kort efter den samme lyd fra alle væggene. Det bliver lagt oven i hinanden."@da ;
       f:sources (
         [ f:claim "I et rum med hårde vægge bliver lyd kastet tilbage fra mange retninger."@da ; f:title "Lyd i Lex" ; f:url <https://lex.dk/lyd> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "loud-soft" ;
+    [ f:figure "loud-soft" ; f:then ( f:kraftig-svag-hvor-runger-det ) ;
       f:text "I en stue er der gardiner, tæpper og en sofa. Dér kryber {b:lyden} ind mellem {a:trådene}. Luften gnider mod dem, og bevægelsen bliver til en lille smule varme. Den lyd kommer ikke tilbage. Derfor lyder et tomt rum anderledes end et rum med møbler."@da ;
       f:sources (
         [ f:claim "Porøse stoffer som tekstiler opsluger lyd, og energien bliver ofte til varme."@da ; f:title "Lydabsorption i Lex" ; f:url <https://lex.dk/lydabsorption> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
     [ f:figure "loud-funnel" ;
       f:text "Man kan også styre lyden. Hold hænderne som en tragt foran munden, og råb. Nu breder {b:lyden} sig ikke til alle sider. Mere af den går den ene vej, så den når længere. Holder du hånden bag øret, samler du lyd på samme måde."@da ]
-    [ f:figure "loud-box" ;
+    [ f:figure "loud-box" ; f:then ( f:kraftig-svag-mere-eller-mindre ) ;
       f:text "{a:En streng} er så tynd, at den skærer gennem luften uden at skubbe ret meget til den. Sæt den på en kasse. Nu svinger kassens tynde træ med og skubber til meget mere luft. Derfor har en guitar en krop. Til gengæld dør tonen hurtigere ud, for kassen bruger af strengens bevægelse."@da ;
       f:sources (
         [ f:claim "En resonanskasse svinger med og gør lyden fra strengen kraftigere."@da ; f:title "Resonans i Lex" ; f:url <https://lex.dk/resonans> ; f:read "2026-12-25"^^xsd:date ]
@@ -40,24 +45,24 @@ f:modul-kraftig-svag a f:Module ;
         [ f:claim "Dobbelt så meget lydenergi er 3 decibel mere."@da ; f:title "Decibel i Lex" ; f:url <https://lex.dk/decibel> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Hvor meget kraftigere en lyd bliver oplevet, afhænger af forholdet mellem ændringen og den lydstyrke, der var før."@da ; f:title "Lyd i Lex" ; f:url <https://lex.dk/lyd> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "loud-decibel" ;
+    [ f:figure "loud-decibel" ; f:then ( f:kraftig-svag-to-maskiner ) ;
       f:text "Lydstyrke bliver målt i decibel. En almindelig samtale er cirka 60 og en rockkoncert cirka 110. For hver 10, tallet vokser, lyder det cirka dobbelt så kraftigt. Så 80 lyder cirka fire gange så kraftigt som 60. Ved cirka 140 gør det ondt."@da ;
       f:sources (
         [ f:claim "En almindelig samtale er 60 decibel, en rockkoncert 110, og smertegrænsen er 140."@da ; f:title "Decibel i Lex" ; f:url <https://lex.dk/decibel> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "En ændring på cirka 10 decibel bliver oplevet som dobbelt så kraftig."@da ; f:title "Decibel på dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Decibel> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "loud-haircells" ;
+    [ f:figure "loud-hair" ;
       f:text "Kan lyd ødelægge noget? Inde i øret sidder celler med {a:bittesmå hår}, der svinger med. Er skubbene for hårde for længe, bliver cellerne ødelagt. Hos mennesker vokser de ikke ud igen. Fugle kan lave nye, og forskere prøver at finde ud af, hvorfor vi ikke kan."@da ;
       f:sources (
         [ f:claim "Høretab i det indre øre er som regel varigt, fordi hårcellerne er skadet."@da ; f:title "Hørenedsættelse i Lex" ; f:url <https://lex.dk/hørenedsættelse> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Fugle kan danne nye hårceller. I menneskets øre er skaden varig."@da ; f:title "Hair cell" ; f:url <https://en.wikipedia.org/wiki/Hair_cell> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "loud-haircells" ;
+    [ f:figure "loud-snap" ;
       f:text "Er lyden kraftig nok, kan ét smæld være nok. Så bevæger det indre øre sig så voldsomt, at hårene bliver revet i stykker med det samme. Over 110 decibel kan det ske på meget kort tid. Er lyden svagere, skal der lang tid til."@da ;
       f:sources (
         [ f:claim "Et enkelt smæld kan rive hårene på sansecellerne i det indre øre i stykker. Over 110 decibel kan høreskader opstå på ganske kort tid."@da ; f:title "Støj, arbejdsmiljø i Lex" ; f:url <https://lex.dk/støj_-_arbejdsmiljø> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "loud-time" ;
+    [ f:figure "loud-time" ; f:then ( f:kraftig-svag-skrue-ned f:kraftig-svag-oeret-faar-ro ) ;
       f:text "Det er styrke og tid tilsammen. Ved {b:85} decibel kan ørerne klare cirka 8 timer om dagen. Hver gang der kommer 3 decibel til, er det den halve tid. Ved {b:94} er det 1 time og ved {a:100} et kvarter. Derfor hjælper det at skrue bare lidt ned."@da ;
       f:sources (
         [ f:claim "Over 85 decibel i mere end otte timer om dagen skader hørelsen, siger WHO."@da ; f:title "Høreværn i Lex" ; f:url <https://lex.dk/høreværn> ; f:read "2026-12-25"^^xsd:date ]
@@ -79,18 +84,20 @@ f:modul-kraftig-svag a f:Module ;
         [ f:claim "Udbruddet fra Krakatau i 1883 blev hørt på Rodrigues, 4776 kilometer væk, og lød som kanoner."@da ; f:title "Krakatau på dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Krakatau> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Udbruddet kunne høres i Alice Springs, mere end 3600 kilometer væk."@da ; f:title "Krakatau i Lex" ; f:url <https://lex.dk/Krakatau> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "loud-mask" ;
+    [ f:figure "loud-mask" ; f:then ( f:kraftig-svag-natten ) ;
       f:text "En svag lyd kan også blive væk uden at blive svagere. {b:En hvisken} er let at høre i et stille rum. Står du ved en motorvej, er den der stadig, men {a:larmen} dækker den. Derfor taler man kraftigere, når der er støj, uden at tænke over det."@da ]
   ) ;
   f:tasks (
-    f:kraftig-svag-mere-eller-mindre
-    f:kraftig-svag-fem-boern
     f:kraftig-svag-stoerre-udsving
+    f:kraftig-svag-fem-boern
     f:kraftig-svag-hvor-runger-det
-    f:kraftig-svag-svagest-foerst
+    f:kraftig-svag-mere-eller-mindre
+    f:kraftig-svag-to-maskiner
+    f:kraftig-svag-skrue-ned
     f:kraftig-svag-oeret-faar-ro
-    f:kraftig-svag-noder
     f:kraftig-svag-natten
+    f:kraftig-svag-noder
+    f:kraftig-svag-svagest-foerst
     f:kraftig-svag-klokke-i-krukke
   ) .
 
@@ -203,3 +210,14 @@ f:tekst-koeleskabet a f:Passage ; f:lines (
     "Køleskabet brummede lige så meget som før."@da
   ) .
 
+f:kraftig-svag-to-maskiner a f:NumberTask ; f:exercises f:kraftig-svag ;
+  f:prompt "En maskine larmer 70 decibel, og en anden larmer 100. Cirka hvor mange gange så kraftigt lyder den anden?"@da ;
+  f:answer 8 ;
+  f:hint "Gå 10 decibel op ad gangen, fra 70 til 100. Hver gang lyder det dobbelt så kraftigt."@da ;
+  f:because "80 lyder 2 gange så kraftigt som 70, 90 lyder 4 gange, og 100 lyder 8 gange så kraftigt."@da .
+
+f:kraftig-svag-skrue-ned a f:NumberTask ; f:exercises f:kraftig-svag ;
+  f:prompt "Musikken er 97 decibel. Du skruer ned til 91. Hvor mange gange så lang tid kan ørerne klare den nu?"@da ;
+  f:answer 4 ;
+  f:hint "Gå 3 decibel ned ad gangen. Hver gang kan ørerne klare det dobbelt så længe."@da ;
+  f:because "Ved 94 er det 2 gange så lang tid som ved 97, og ved 91 er det 4 gange så lang tid."@da .
