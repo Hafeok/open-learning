@@ -7,6 +7,8 @@
 # - Prikkerne på figurerne er tegnet af et script og talt efter i svg-filerne.
 # - Vand er knækket, 104,5 grader, fordi de frie par skubber.
 # Kun den yderste skal er tegnet. Farven på en prik viser, hvilket atom elektronen kom fra.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Vinklen i vandmolekylet er tegnet som 104,5 grader.
 
 f:modul-elektronparbinding a f:Module ;
   f:teaches f:elektronparbinding ;
@@ -15,36 +17,36 @@ f:modul-elektronparbinding a f:Module ;
     [ f:claim "De fleste atomer binder sig, så de har otte elektroner i den yderste skal."@da ; f:title "Oktetreglen" ; f:url <https://lex.dk/oktetreglen> ; f:read "2026-12-25"^^xsd:date ]
   ) ;
   f:steps (
-    [ f:figure "share-hydrogen-alone" ;
+    [ f:figure "pair-alone" ;
       f:text "Et brintatom har én {a:elektron}. I skallen er der plads til 2, så der er en tom plads."@da ]
-    [ f:figure "share-hydrogen" ;
+    [ f:figure "pair-two" ; f:then ( f:elektronparbinding-deler ) ;
       f:text "To brintatomer kan dele deres {a:elektroner}. Så tæller begge elektroner med hos begge atomer, og begge skaller er fulde."@da ]
-    [ f:figure "share-glue" ;
+    [ f:figure "pair-pull" ;
       f:text "Hvorfor holder det? {a:Kernerne} er plus, og de to {b:elektroner} imellem dem er minus. Begge kerner trækker i det samme par. Det holder dem sammen."@da ;
       f:sources (
         [ f:claim "I en elektronparbinding deler to atomer et par elektroner."@da ; f:title "Kemisk binding" ; f:url <https://lex.dk/kemisk_binding> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "share-line" ;
+    [ f:figure "pair-line" ;
       f:text "To elektroner, som to atomer deler, hedder et elektronpar. Det er det, en streg mellem to atomer betyder."@da ]
-    [ f:figure "share-water" ;
+    [ f:figure "pair-water" ; f:then ( f:elektronparbinding-metan f:elektronparbinding-svovl ) ;
       f:text "{b:Ilt} har 6 elektroner yderst og mangler 2. Derfor deler det et par med hvert af to {a:brintatomer}. Nu er der 8 rundt om ilten."@da ]
-    [ f:figure "share-missing" ;
+    [ f:figure "pair-arms" ;
       f:text "Kan du huske armene? Antallet af arme er antallet af elektroner, der mangler. Brint mangler 1, ilt mangler 2, og kulstof mangler 4."@da ]
-    [ f:figure "share-oxygen" ;
+    [ f:figure "pair-double" ; f:then ( f:elektronparbinding-kvaelstof f:elektronparbinding-et-eller-to ) ;
       f:text "To iltatomer mangler 2 hver. De deler to par, og derfor er der to streger mellem dem."@da ]
-    [ f:figure "share-bent" ;
+    [ f:figure "pair-bent" ;
       f:text "Ilten i vand har også to par for sig selv. Alle fire par er minus, så de skubber til hinanden. De to egne par fylder mest. Derfor er vandmolekylet knækket og ikke en lige linje."@da ]
-    [ f:figure "share-uneven" ;
+    [ f:figure "pair-skew" ;
       f:text "De deler ikke altid lige. {b:Ilt} trækker hårdere i elektronerne end {a:brint}. Derfor er vandmolekylet lidt minus ved ilten og lidt plus ved brinten."@da ;
       f:sources (
         [ f:claim "I et vandmolekyle er der lidt minus ved ilten og lidt plus ved de to brintatomer."@da ; f:title "Vand" ; f:url <https://lex.dk/vand> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "share-drop" ;
+    [ f:figure "pair-drop" ; f:then ( f:elektronparbinding-vandpar ) ;
       f:text "Så trækker vandmolekyler i hinanden. {a:Brinten} i det ene vender mod {b:ilten} i det næste. Det er derfor, vand samler sig i dråber. Uden det ville vand være en gas i din stue."@da ;
       f:sources (
         [ f:claim "Hydrogenbindinger mellem vandmolekyler gør, at vand koger ved en meget højere temperatur end ventet."@da ; f:title "Hydrogenbinding" ; f:url <https://lex.dk/hydrogenbinding> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "share-other-ways" ;
+    [ f:figure "pair-ways" ; f:then ( f:elektronparbinding-kuldioxid ) ;
       f:text "Der er også andre måder at sidde sammen på. I salt er {a:en elektron} hoppet helt over til naboen. Så er den ene plus og den anden minus, og de trækker i hinanden. I metal er mange elektroner fælles for alle atomerne."@da ;
       f:sources (
         [ f:claim "I et metal kan en del af elektronerne bevæge sig frit."@da ; f:title "Metal" ; f:url <https://lex.dk/metal> ; f:read "2026-12-25"^^xsd:date ]
@@ -52,16 +54,16 @@ f:modul-elektronparbinding a f:Module ;
       ) ]
   ) ;
   f:tasks (
+    f:elektronparbinding-deler
     f:elektronparbinding-metan
     f:elektronparbinding-svovl
-    f:elektronparbinding-deler
     f:elektronparbinding-kvaelstof
     f:elektronparbinding-et-eller-to
+    f:elektronparbinding-vandpar
+    f:elektronparbinding-kuldioxid
     f:elektronparbinding-vand
     f:elektronparbinding-silicium
     f:elektronparbinding-fluor
-    f:elektronparbinding-kuldioxid
-    f:elektronparbinding-vandpar
   ) .
 
 f:elektronparbinding-metan a f:NumberTask ; f:exercises f:elektronparbinding ;
