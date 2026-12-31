@@ -8,50 +8,56 @@
 #
 # Laget af terninger er regnet efter: 6,02 gange 10 i 23. kubikcentimeter på Jordens 510 millioner kvadratkilometer giver 1,2 kilometer.
 # Avogadros konstant blev fastlagt præcist i 2019. Jern: 55,8 gram pr. mol, her rundet af til 56.
+# 1 gram: 1 mol brint, 1/12 mol kulstof, 1/16 mol ilt og 1/56 mol jern.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+# Sukkerlaget: 6,02 gange 10 i treogtyvende kubikcentimeter delt med Jordens overflade på 510 millioner kvadratkilometer er cirka 1180 meter.
 
 f:modul-mol a f:Module ;
   f:teaches f:mol ;
   f:question "Hvordan tæller man noget, der er så småt, at man ikke kan se det?"@da ;
   f:steps (
-    [ f:figure "mol-dozen" ;
+    [ f:figure "dozen-count" ; f:then ( f:mol-dusin ) ;
       f:text "12 af noget kalder man et dusin. Det er lige meget, om det er æg eller søm. Et dusin er bare et antal."@da ]
-    [ f:figure "mol-number" ;
-      f:text "Atomer er så små, at man skal bruge et meget større antal. Det hedder et mol. Det er tallet {a:602} med 21 nuller bagefter."@da ;
+    [ f:figure "dozen-zeros" ; f:then ( f:mol-cifre ) ;
+      f:text "Atomer er så små, at man skal bruge et meget større antal. Det hedder et mol. Det er cirka tallet {a:602} med 21 nuller bagefter."@da ;
       f:sources (
         [ f:claim "Et mol er 6,02214076 gange 10 i treogtyvende. Det er 602 med 21 nuller, når man runder af."@da ; f:title "Avogadros konstant" ; f:url <https://lex.dk/Avogadros_konstant> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "mol-earth" ;
+    [ f:figure "dozen-earth" ;
       f:text "Så stort er det. Tag 1 mol {a:sukkerterninger} på 1 centimeter. Læg dem ud over hele {b:Jorden}, også havene. Så bliver laget over 1 kilometer højt. Men 1 mol atomer kan ligge i din hånd."@da ]
-    [ f:figure "mol-weigh" ;
+    [ f:figure "dozen-bag" ; f:then ( f:mol-soem ) ;
       f:text "Ingen kan tælle så langt. Man vejer i stedet. Vejer 1 søm 5 gram, og vejer {a:hele posen} 500 gram, så er der 100 søm."@da ]
-    [ f:figure "mol-carbon" ;
+    [ f:figure "dozen-heaps" ; f:then ( f:mol-tre-mol-kulstof ) ;
       f:text "Sådan gør man også med atomer. 1 mol {a:brint} vejer cirka 1 gram, 1 mol kulstof 12 gram og 1 mol {b:ilt} 16 gram. Antallet er det samme, men atomerne er ikke lige tunge."@da ]
-    [ f:figure "mol-why-12" ;
-      f:text "Hvorfor passer tallene så pænt? Et kulstofatom har 12 tunge dele i midten, og et brintatom har kun 1. Så vejer kulstof 12 gange så meget. Man valgte tallet for et mol sådan, at 1 mol kulstof vejer 12 gram."@da ;
+    [ f:figure "dozen-twelve" ; f:then ( f:mol-hvor-mange-mol f:mol-brint-i-vand f:mol-vand ) ;
+      f:text "Hvorfor passer tallene så pænt? Et kulstofatom har 12 dele i midten, der er næsten lige tunge, og et brintatom har kun 1. Elektronerne vejer næsten ingenting. Så vejer kulstof cirka 12 gange så meget. Man valgte tallet for et mol sådan, at 1 mol kulstof vejer 12 gram."@da ;
       f:sources (
+        [ f:claim "En elektron vejer cirka 1836 gange mindre end en proton."@da ; f:title "Elektron, Lex" ; f:url <https://lex.dk/elektron> ; f:read "2026-12-31"^^xsd:date ]
         [ f:claim "Et mol blev valgt, så 12 gram kulstof-12 er 1 mol."@da ; f:title "Mol (enhed for stofmængde)" ; f:url <https://lex.dk/mol_-_enhed_for_stofmængde> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "mol-glass" ;
-      f:text "{b:En lille mundfuld vand} vejer 18 gram. Det er 1 mol vandpartikler. Så mange er der i én mundfuld."@da ]
-    [ f:figure "mol-number" ;
-      f:text "Tallet hedder også Avogadros tal efter italieneren Amedeo Avogadro. Han kendte det ikke selv. Det blev først målt længe efter hans død. Siden 2019 er tallet bestemt helt præcist, så det aldrig ændrer sig."@da ;
+    [ f:figure "dozen-gulp" ; f:then ( f:mol-glas-vand f:mol-kuldioxid f:mol-lige-mange ) ;
+      f:text "{b:En lille mundfuld vand} vejer 18 gram. Det er 1 mol vandpartikler. I den er der 2 mol brint og 1 mol ilt, altså 2 gram og 16 gram."@da ]
+    [ f:figure "dozen-years" ; f:then ( f:mol-flest-i-et-gram f:mol-jern f:mol-samme-antal-vand ) ;
+      f:text "Tallet hedder også Avogadros tal efter italieneren Amedeo Avogadro. I 1811 foreslog han, at to lige store flasker gas har lige mange partikler, når varmen og trykket er ens. Men tallet kendte han ikke. Først 9 år efter hans død regnede nogen ud, cirka hvor stort det er. Siden 2019 er det bestemt helt præcist: 602.214.076 med 15 nuller bagefter."@da ;
       f:sources (
         [ f:claim "Tallet blev først bestemt i 1865."@da ; f:title "Avogadros konstant" ; f:url <https://lex.dk/Avogadros_konstant> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Avogadro antog i 1811, at der er lige mange partikler i samme rumfang af alle gasser."@da ; f:title "Amedeo Avogadro, Lex" ; f:url <https://lex.dk/Amedeo_Avogadro> ; f:read "2026-12-31"^^xsd:date ]
         [ f:claim "Amedeo Avogadro døde i 1856."@da ; f:title "Amedeo Avogadro" ; f:url <https://lex.dk/Amedeo_Avogadro> ; f:read "2026-12-25"^^xsd:date ]
-        [ f:claim "Siden 2019 er tallet i et mol bestemt helt præcist."@da ; f:title "SI base unit: mole" ; f:url <https://www.bipm.org/en/si-base-units/mole> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Siden 2019 er tallet i et mol bestemt helt præcist."@da ; f:title "Avogadros konstant, Lex" ; f:url <https://lex.dk/Avogadros_konstant> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
   ) ;
   f:tasks (
     f:mol-dusin
-    f:mol-soem
     f:mol-cifre
+    f:mol-soem
     f:mol-tre-mol-kulstof
-    f:mol-vand
-    f:mol-lige-mange
     f:mol-hvor-mange-mol
-    f:mol-kuldioxid
     f:mol-brint-i-vand
+    f:mol-vand
     f:mol-glas-vand
+    f:mol-kuldioxid
+    f:mol-lige-mange
+    f:mol-flest-i-et-gram
     f:mol-jern
     f:mol-samme-antal-vand
   ) .
@@ -71,7 +77,7 @@ f:mol-soem a f:NumberTask ; f:exercises f:mol ;
 
 f:mol-cifre a f:NumberTask ; f:exercises f:mol ;
   f:figure "mol-task-zeros" ;
-  f:prompt "1 mol skrives som 602 med 21 nuller bagefter. Hvor mange cifre har tallet?"@da ;
+  f:prompt "Rundet af skrives 1 mol som 602 med 21 nuller bagefter. Hvor mange cifre har tallet?"@da ;
   f:answer 24 ;
   f:hint "Et ciffer er et tegn fra 0 til 9. Husk de tre første."@da ;
   f:because "3 cifre og 21 nuller er 24 cifre."@da .
@@ -127,7 +133,13 @@ f:mol-jern a f:NumberTask ; f:exercises f:mol ;
   f:because "56 delt med 28 er 2 søm. Så ligger der 602 med 21 nuller jernatomer i din hånd."@da .
 
 f:mol-samme-antal-vand a f:NumberTask ; f:exercises f:mol ;
-  f:prompt "Du har 36 gram vand og 24 gram kulstof. 1 mol vand vejer 18 gram, og 1 mol kulstof vejer 12 gram. Hvor mange mol er der i alt?"@da ;
+  f:prompt "Du har 36 gram vand og 24 gram kulstof. 1 mol vand vejer 18 gram, og 1 mol kulstof vejer 12 gram. Hvor mange mol vandpartikler og kulstofatomer er der tilsammen?"@da ;
   f:answer 4 ;
   f:hint "Regn hver for sig først."@da ;
   f:because "36 delt med 18 er 2 mol, og 24 delt med 12 er 2 mol. Det er 4 mol i alt."@da .
+
+f:mol-flest-i-et-gram a f:OrderTask ; f:exercises f:mol ;
+  f:prompt "Du har 1 gram af hvert stof. 1 mol ilt vejer 16 gram, 1 mol brint 1 gram, 1 mol jern 56 gram og 1 mol kulstof 12 gram. Hvor er der flest atomer? Læg det først."@da ;
+  f:order ( "1 gram brint"@da "1 gram kulstof"@da "1 gram ilt"@da "1 gram jern"@da ) ;
+  f:hint "Hvis hvert atom er tungt, hvor mange skal der så til for at få 1 gram?"@da ;
+  f:because "Jo lettere atomet er, jo flere skal der til. 1 gram brint er 1 mol, men 1 gram jern er kun en lille del af et mol."@da .
