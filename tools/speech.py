@@ -50,7 +50,9 @@ SHORT = {"m/s": "meter i sekundet", "km/t": "kilometer i timen", "=": "er lig me
          # The German letters by themselves. The Danish voice does not know them.
          "Ä": "æ", "ä": "æ", "Ö": "ø", "ö": "ø", "Ü": "y", "ü": "y", "ß": "es sæt", "ẞ": "es sæt",
          # Read as it is written, a lone é is heard as i.
-         "É": "e", "é": "e"}
+         "É": "e", "é": "e",
+         # Iron and "dissolved in water" in a formula are spelt, not read as words.
+         "Fe": "æf e", "aq": "a ku", "Aq": "A ku", "J": "jåd"}
 LETTERS = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ",
                    "a be ce de e æf ge hå i jåd kå æl æm æn o pe ku ær æs te u ve dobbeltve eks y sæt æ ø å".split()))
 SPELT = r"\b(?:[ACGTU]{3}|AB|AC|AA|BC|CO|OH|HO|FN|VM|EM|UV|GPS|HB|HCl|KBr|NaCl|KCl)\b"  # the genetic code, and abbreviations
@@ -77,6 +79,7 @@ def spoken(text: str) -> str:
     for name, said in NAMES.items():
         text = re.sub(rf"\b{name}\b", said, text)
     text = text.replace("’", "'").replace("…", ",").replace("−", "minus ")
+    text = re.sub(r"\(\s*(s|l|g|aq)\s*\)", r" \1", text)  # the state of a substance, as in Fe(s)
     # CO₂ is "ce o to", and so is CO2. PAX6 is a word with a number.
     text = re.sub(r"\b(?:\(?[A-Z][a-z]?\)?[₀-₉]*)*[₀-₉](?:[A-Z][a-z]?[₀-₉]*)*|\bCO2\b", lambda m: spelt(m[0]), text)
     text = re.sub(SPELT, lambda m: spelt(m[0]), text)
