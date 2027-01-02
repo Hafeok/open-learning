@@ -7,109 +7,123 @@
 #
 # Kilderne står ved det trin eller den opgave, de er belæg for. Uden f:read er siden ikke åbnet.
 # Kilden på et kort viser, hvad dyret eller planten er.
+# Hvem undgår lugten: de fire hold er fra forsøget i trin 9 til 11.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 
 f:modul-livscyklus a f:Module ;
   f:teaches f:livscyklus ;
   f:question "Ved en sommerfugl, at den engang var en larve?"@da ;
   f:steps (
-    [ f:figure "cycle-ring" ;
-      f:text "Hvert dyr har en begyndelse. Det vokser, får måske unger, og en dag dør det. Men ungerne begynder {a:en ny ring}. Så ét dyr slutter, og arten fortsætter."@da ]
-    [ f:figure "cycle-butterfly" ;
+    [ f:figure "stage-ring" ;
+      f:text "Hvert dyr har en begyndelse. Det vokser, får måske unger, og en dag dør det. Men ungerne begynder {b:forfra}. Så ét dyr slutter, og arten fortsætter."@da ]
+    [ f:figure "stage-butterfly" ; f:then ( f:livscyklus-fra-puppe-til-puppe ) ;
       f:text "En sommerfugl har fire dele i sit liv: æg, larve, puppe og sommerfugl. Sommerfuglen lægger nye æg, og så er man rundt. Skiftet fra larve til sommerfugl hedder forvandling."@da ;
       f:sources (
         [ f:claim "En sommerfugl er først æg, så larve, så puppe og så voksen."@da ; f:title "Insekter, Lex" ; f:url <https://lex.dk/insekter> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "cycle-jobs" ;
+    [ f:figure "stage-jobs" ;
       f:text "Hvorfor har den to kroppe? De har hver sit arbejde. Larven er lavet til at æde og vokse. Sommerfuglen er lavet til at flyve, finde en mage og lægge æg. De spiser heller ikke det samme, så de tager ikke maden fra hinanden."@da ]
-    [ f:figure "cycle-butterfly" ;
+    [ f:figure "stage-nettle" ; f:then ( f:livscyklus-sommerfuglen ) ;
       f:text "Hvorfor lægger nældens takvinge sine æg på en brændenælde? Larverne æder næsten kun nælder. De kan ikke gå langt, så æggene skal ligge på maden."@da ;
       f:sources (
         [ f:claim "Nældens takvinge lægger sine æg på nælder."@da ; f:title "Nældens takvinge, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/N%C3%A6ldens_takvinge> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "cycle-skin" ;
+    [ f:figure "stage-skin" ; f:then ( f:livscyklus-larvens-hud ) ;
       f:text "En larve bliver mange gange tungere, end da den kom ud af ægget. Dens skelet sidder udenpå. På kroppen er det blødt og kan give sig lidt. På hovedet er det hårdt og kan ikke vokse. Så larven må ud af det gamle og lave et nyt, flere gange."@da ;
       f:sources (
         [ f:claim "Insekter vokser ved at skifte hud."@da ; f:title "Insekter, Lex" ; f:url <https://lex.dk/insekter> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "cycle-skin" ;
+    [ f:figure "stage-signal" ;
       f:text "Hvordan ved larven, hvornår den skal være puppe? Den har et stof i blodet, der siger: bliv ved med at være larve. Når den er tung nok, forsvinder stoffet. Ved næste hudskifte bliver den en puppe. Hvordan den mærker sin egen vægt, er ikke helt opklaret."@da ;
       f:sources (
         [ f:claim "Et stof i blodet, juvenilhormon, holder larven som larve."@da ; f:title "Forvandling, Lex" ; f:url <https://lex.dk/forvandling> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "cycle-pupa" ;
+    [ f:figure "stage-pupa" ;
       f:text "Hvad sker der i puppen? En stor del af larvens krop bliver opløst. {a:Små klynger af celler} har ligget klar i larven. Nu bruger de det opløste som mad og bliver til vinger, øjne og lange ben."@da ;
       f:sources (
         [ f:claim "I puppen bliver larvens celler til mad for små klynger af celler, der bygger den voksne."@da ; f:title "Forvandling, Lex" ; f:url <https://lex.dk/forvandling> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "cycle-pupa" ;
+    [ f:figure "stage-nerves" ; f:then ( f:livscyklus-byg-en-ring ) ;
       f:text "Men ikke alt bliver opløst. Dele af {b:nerverne} bliver bygget om i stedet. Derfor er det et ægte spørgsmål, om noget af det, larven har lært, kan komme med over."@da ;
       f:sources (
         [ f:claim "Noget af larvens nerver kan komme med over i den voksne."@da ; f:title "Retention of Memory through Metamorphosis: Can a Moth Remember What It Learned As a Caterpillar?, PLoS ONE" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC2248710> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "cycle-smell" ;
-      f:text "Forskere prøvede det med larver af en natsværmer. De fik et lille {a:stød}, hver gang der var {b:en bestemt lugt}. Som voksne holdt de fleste sig væk fra lugten. Det virkede kun, hvis larven var næsten færdig, da den lærte det."@da ;
+    [ f:figure "stage-smell" ;
+      f:text "Forskere prøvede det med larver af en natsværmer. Den er også en sommerfugl. De fik et lille {a:stød}, hver gang der var {b:en bestemt lugt}. Som voksne holdt de fleste sig væk fra lugten. Det virkede kun, hvis larven var næsten færdig, da den lærte det."@da ;
       f:sources (
         [ f:claim "77 procent af 27 voksne møl undgik en lugt, de havde fået stød af som larver."@da ; f:title "Retention of Memory through Metamorphosis: Can a Moth Remember What It Learned As a Caterpillar?, PLoS ONE" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC2248710> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "cycle-smell" ;
-      f:text "Hvorfor huskede kun de ældste larver lugten? Den del af hjernen, der gemmer det, bliver først bygget færdig sent i larvens liv. Forskerne tror, at det er grunden."@da ;
+    [ f:figure "stage-age" ;
+      f:text "De unge larver lærte også lugten, og de huskede den som larver. Hvorfor glemte de den så i puppen? Forskerne tror, at de gemte den i en del af hjernen, der bliver bygget om. De ældste larver har også {b:en ny del}, som følger med over. Det passer med forsøget, men det er ikke bevist."@da ;
       f:sources (
-        [ f:claim "Forskerne tror, det er, fordi en del af hjernen først bliver dannet sent hos larven."@da ; f:title "Retention of Memory through Metamorphosis: Can a Moth Remember What It Learned As a Caterpillar?, PLoS ONE" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC2248710> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "De unge larver huskede lugten som larver, men ikke som voksne. Forskerne foreslår, at den del af hjernen, der følger med over, først bliver dannet sent hos larven."@da ; f:title "Retention of Memory through Metamorphosis: Can a Moth Remember What It Learned As a Caterpillar?, PLoS ONE" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC2248710> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "cycle-smell" ;
+    [ f:figure "stage-question" ; f:then ( f:livscyklus-hvem-undgaar-lugten ) ;
       f:text "Så noget af hukommelsen kan følge med. Men ved sommerfuglen, at den var en larve? Det er noget andet at vide end at huske en lugt. Ingen har fundet en måde at spørge den på. Det ved vi altså ikke."@da ]
-    [ f:figure "cycle-hopper" ;
+    [ f:figure "stage-hopper" ; f:then ( f:livscyklus-uden-vinger ) ;
       f:text "Ikke alle insekter har en puppe. En ung græshoppe ligner en voksen uden vinger. Den skifter hud flere gange, og vingerne bliver lidt større hver gang. Efter det sidste hudskifte kan den flyve."@da ;
       f:sources (
         [ f:claim "Nogle insekter, som græshopper, har ingen puppe."@da ; f:title "Insekter, Lex" ; f:url <https://lex.dk/insekter> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "cycle-frog" ;
+    [ f:figure "stage-frog" ;
       f:text "Frøen forvandler sig også. I april lægger den æg i vandet. Haletudsen har hale og ånder med gæller som en fisk. Først får den bagben og så forben. Omkring Sankt Hans har den lunger og går på land."@da ;
       f:sources (
         [ f:claim "Frøer yngler i april."@da ; f:title "Springpadder, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Springpadder> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Haletudsen får først bagben og så forben. Det tager et par måneder."@da ; f:title "Haletudse, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Haletudse> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "cycle-tail" ;
-      f:text "Falder halen af? Nej. Cellerne i halen bliver opløst, og kroppen bruger stofferne igen. Mens det sker, spiser den lille frø næsten ikke, for munden bliver også bygget om. {a:Halen} er dens madpakke."@da ;
+    [ f:figure "stage-tail" ; f:then ( f:livscyklus-froeen f:livscyklus-haletudsens-dagbog ) ;
+      f:text "Falder halen af? Nej. Cellerne i halen bliver opløst, og kroppen bruger stofferne igen. Mens det sker, spiser den lille frø ikke, for munden bliver også bygget om. {a:Halen} er dens madpakke."@da ;
       f:sources (
         [ f:claim "Haletudsens hale svinder ind, og munden og tarmen bliver bygget om."@da ; f:title "Springpadder, Lex" ; f:url <https://lex.dk/springpadder> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "cycle-eggs" ;
+    [ f:figure "stage-eggs" ; f:then ( f:livscyklus-skal-eller-vaadt ) ;
       f:text "Hvorfor skal frøen tilbage til vandet? Dens {b:æg} er bløde og tørrer ud. Et fugleæg har en skal, der holder på vandet, men lader luft komme ind. Derfor kan fugle og krybdyr lægge æg midt på land."@da ;
       f:sources (
+        [ f:claim "Krybdyrenes æg har en skal som læder eller kalk."@da ; f:title "Krybdyr, Lex" ; f:url <https://lex.dk/krybdyr> ; f:read "2027-01-02"^^xsd:date ]
         [ f:claim "Fugles æg har en skal af kalk."@da ; f:title "Fugle, Lex" ; f:url <https://lex.dk/fugle> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "cycle-direct" ;
-      f:text "En hvalp er født som en lille hund. Den skal vokse, men den skal ikke bygges om. Sådan er det også med dig. Du ændrer dig dog mere, end man tror. Et barn har fx flere knogler end en voksen, for nogle af dem vokser sammen."@da ]
-    [ f:figure "cycle-spans" ;
+    [ f:figure "stage-shell" ;
+      f:text "Hvordan kan skallen lukke luft ind og holde på vandet? Den er fuld af bittesmå huller, cirka 7500 i et hønseæg. Luften går ind gennem dem. Lidt vand slipper også ud, men så langsomt, at ungen når at blive færdig."@da ;
+      f:sources (
+        [ f:claim "Et hønseæg har cirka 7500 små huller, så ungen kan ånde."@da ; f:title "Bird egg, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Bird_egg> ; f:read "2027-01-02"^^xsd:date ]
+        [ f:claim "Skallen styrer, hvor meget luft og vand der går igennem, og hindrer ægget i at tørre ud."@da ; f:title "Eggshell, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Eggshell> ; f:read "2027-01-02"^^xsd:date ] ) ]
+    [ f:figure "stage-bones" ; f:then ( f:livscyklus-ligner-ungerne f:livscyklus-hvor-begynder-de ) ;
+      f:text "En hvalp er født som en lille hund. Den skal vokse, men den skal ikke bygges om. Sådan er det også med dig. Du ændrer dig dog mere, end man tror. Et barn har fx flere knogler end en voksen, for nogle af dem vokser sammen."@da ;
+      f:sources (
+        [ f:claim "Korsbenet nederst i ryggen består af fem til seks hvirvler, der er vokset sammen."@da ; f:title "Korsben, Lex" ; f:url <https://lex.dk/korsben> ; f:read "2027-01-02"^^xsd:date ]
+        [ f:claim "En nyfødt har cirka 270 knogler og en voksen cirka 206, fordi nogle vokser sammen."@da ; f:title "Human skeleton, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Human_skeleton> ; f:read "2027-01-02"^^xsd:date ] ) ]
+    [ f:figure "stage-spans" ;
       f:text "Ringen kan være kort eller lang. En døgnflue lever cirka et år i vandet, men kun få timer eller dage med vinger. En grønlandshaj kan blive mindst 272 år. Den er omkring 150, før den kan få unger."@da ;
       f:sources (
         [ f:claim "Døgnfluen lever cirka et år i vandet og kun kort tid som voksen."@da ; f:title "Døgnfluer, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/D%C3%B8gnflue> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Husmus kan leve to til tre år, når de er beskyttet. I naturen lever de fleste under et år."@da ; f:title "House mouse, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/House_mouse> ; f:read "2027-01-02"^^xsd:date ]
         [ f:claim "En grønlandshaj kan blive mindst 272 år og får først unger, når den er cirka 150."@da ; f:title "Grønlandshaj, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Gr%C3%B8nlandshaj> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "cycle-spans" ;
+    [ f:figure "stage-pace" ; f:then ( f:livscyklus-tid-til-unger ) ;
       f:text "Hvorfor bliver dyr gamle og dør? Kroppen reparerer sig selv, men ikke perfekt. Dyr, der tit bliver spist, som mus, skynder sig at få unger. Dyr med få fjender kan tage den med ro. Hele svaret har forskerne ikke endnu."@da ]
-    [ f:figure "cycle-axolotl" ;
+    [ f:figure "stage-axolotl" ;
       f:text "Nogle springer et trin over. Axolotlen er en salamander, der bliver boende i vandet. Den beholder sine {a:gæller} og får unger, selv om den stadig ligner en larve. Så forvandlingen er ikke en regel, alle følger."@da ;
       f:sources (
         [ f:claim "Axolotlen beholder gællerne hele livet og får unger uden at forvandle sig."@da ; f:title "Axolotl, Lex" ; f:url <https://lex.dk/axolotl> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "cycle-ring" ;
+    [ f:figure "stage-seed" ;
       f:text "Har planter også en ring? Ja: frø, lille plante, stor plante og nye frø. Den får du i emnet Hvordan nyt liv opstår."@da ]
-    [ f:figure "cycle-hen-egg" ;
+    [ f:figure "stage-egg-first" ; f:then ( f:livscyklus-hoenen-og-aegget ) ;
       f:text "Hvad kom først, hønen eller ægget? I en ring er der ingen begyndelse. Men æg er meget ældre end høns. Fisk og dinosaurer lagde æg længe før den første høne. Så ægget kom først, men det var ikke lagt af en høne."@da ]
   ) ;
   f:tasks (
-    f:livscyklus-sommerfuglen
-    f:livscyklus-froeen
-    f:livscyklus-ligner-ungerne
     f:livscyklus-fra-puppe-til-puppe
-    f:livscyklus-hvor-begynder-de
-    f:livscyklus-haletudsens-dagbog
-    f:livscyklus-tid-til-unger
+    f:livscyklus-sommerfuglen
     f:livscyklus-larvens-hud
     f:livscyklus-byg-en-ring
+    f:livscyklus-hvem-undgaar-lugten
     f:livscyklus-uden-vinger
+    f:livscyklus-froeen
+    f:livscyklus-haletudsens-dagbog
+    f:livscyklus-skal-eller-vaadt
+    f:livscyklus-ligner-ungerne
+    f:livscyklus-hvor-begynder-de
+    f:livscyklus-tid-til-unger
     f:livscyklus-hoenen-og-aegget
   ) .
 
@@ -228,3 +242,32 @@ f:liv-som-torsk a f:Card ; f:label "torsk"@da ; f:figure "animal-cod" ; f:source
 f:liv-som-slange a f:Card ; f:label "snog"@da ; f:figure "animal-snake" ; f:source <https://lex.dk/snoge> .
 f:liv-som-hval a f:Card ; f:label "hval"@da ; f:figure "animal-whale" ; f:source <https://lex.dk/hvaler> .
 f:liv-som-flagermus a f:Card ; f:label "flagermus"@da ; f:figure "animal-bat" ; f:source <https://lex.dk/flagermus> .
+
+f:livscyklus-hvem-undgaar-lugten a f:SortTask ; f:exercises f:livscyklus ;
+  f:prompt "Fire hold larver blev trænet på hver sin måde. Som voksne fik de valget mellem lugten og ren luft. Hvem undgik lugten, og hvem var ligeglade?"@da ;
+  f:groups (
+    [ f:label "De fleste undgik lugten"@da ; f:cards ( f:livscyklus-l-gammel ) ]
+    [ f:label "Lugten var dem ligegyldig"@da ; f:cards ( f:livscyklus-l-ung f:livscyklus-l-lugt f:livscyklus-l-stoed ) ]
+  ) ;
+  f:hint "Hvem har mærket lugten og stødet på samme tid? Og hvis minde kunne klare turen gennem puppen?"@da ;
+  f:because "Kun lugt giver ingen grund til at være bange for den. Kun stød har intet med lugten at gøre. De unge larver lærte det, men glemte det i puppen. Forskerne tog de andre hold med for at være sikre på, hvad der gjorde forskellen."@da ;
+  f:sources ( [ f:claim "Som voksne undgik kun de møl lugten, der havde fået lugt og stød sammen som næsten færdige larver. Kun lugt, kun stød og træning som unge larver virkede ikke."@da ; f:title "Retention of Memory through Metamorphosis, PLoS ONE" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC2248710> ; f:read "2027-01-02"^^xsd:date ] ) .
+
+f:livscyklus-skal-eller-vaadt a f:SortTask ; f:exercises f:livscyklus ;
+  f:prompt "Her er en and, en frø, en havskildpadde, en krokodille og en torsk. Hvis æg har en skal, og hvis æg har ingen?"@da ;
+  f:groups (
+    [ f:label "Har en skal"@da ; f:cards ( f:liv-som-and f:livscyklus-k-skildpadde f:livscyklus-k-krokodille ) ]
+    [ f:label "Ingen skal"@da ; f:cards ( f:liv-som-froe f:liv-som-torsk ) ]
+  ) ;
+  f:hint "Hvem er fugl eller krybdyr? Og hvem lægger sine æg, hvor det er vådt?"@da ;
+  f:because "Krokodillen og havskildpadden er meget i vandet, men de er krybdyr. De går op på land for at lægge æg, og æggene har en skal. Frøens æg er bløde og skal ligge vådt. Torskens æg flyder frit i havet."@da ;
+  f:sources ( [ f:claim "Padder må tilbage til vand eller fugtige steder med deres æg. Krybdyrene fik et æg med en skal som læder eller kalk."@da ; f:title "Krybdyr, Lex" ; f:url <https://lex.dk/krybdyr> ; f:read "2027-01-02"^^xsd:date ]
+    [ f:claim "Alle skildpadder lægger æg på land."@da ; f:title "Skildpadder, Lex" ; f:url <https://lex.dk/skildpadder> ; f:read "2027-01-02"^^xsd:date ]
+    [ f:claim "Torskens æg flyder frit i vandet."@da ; f:title "Atlantic cod, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Atlantic_cod> ; f:read "2027-01-02"^^xsd:date ] ) .
+
+f:livscyklus-l-gammel a f:Card ; f:label "næsten færdig larve: lugt og stød"@da ; f:figure "stage-c-both-old" ; f:source <https://pmc.ncbi.nlm.nih.gov/articles/PMC2248710> .
+f:livscyklus-l-ung a f:Card ; f:label "ung larve: lugt og stød"@da ; f:figure "stage-c-both-young" ; f:source <https://pmc.ncbi.nlm.nih.gov/articles/PMC2248710> .
+f:livscyklus-l-lugt a f:Card ; f:label "næsten færdig larve: kun lugt"@da ; f:figure "stage-c-smell" ; f:source <https://pmc.ncbi.nlm.nih.gov/articles/PMC2248710> .
+f:livscyklus-l-stoed a f:Card ; f:label "næsten færdig larve: kun stød"@da ; f:figure "stage-c-shock" ; f:source <https://pmc.ncbi.nlm.nih.gov/articles/PMC2248710> .
+f:livscyklus-k-krokodille a f:Card ; f:label "krokodille"@da ; f:figure "animal-crocodile" ; f:source <https://lex.dk/krokodiller> .
+f:livscyklus-k-skildpadde a f:Card ; f:label "havskildpadde"@da ; f:figure "animal-sea-turtle" ; f:source <https://lex.dk/skildpadder> .

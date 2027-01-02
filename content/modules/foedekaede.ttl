@@ -11,83 +11,97 @@
 #
 # Kilderne står ved det trin eller den opgave, de er belæg for. Uden f:read er siden ikke åbnet.
 # Kilden på et kort viser, hvad dyret eller planten er.
+# På tallerkenen: kæderne i trin 8 og 21. Antal dyr: 0, 1, 2, 3 og 4.
+# Det lukkede glas: hver af de seks linjer er prøvet som svar. Kun lyset kommer udefra hele tiden.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 
 f:modul-foedekaede a f:Module ;
   f:teaches f:foedekaede ;
   f:question "Hvorfor har ræven brug for græs, når den ikke spiser græs?"@da ;
   f:steps (
-    [ f:figure "chain-three" ;
+    [ f:figure "eaten-chain" ;
       f:text "Musen spiser græsset, og ræven spiser musen. Sådan en række hedder en fødekæde. {a:Pilen} betyder »bliver spist af«. Den peger den vej, maden går."@da ]
-    [ f:figure "chain-broken" ;
-      f:text "Hvad sker der, hvis græsset forsvinder? Først sulter musene. Når der ingen mus er, sulter ræven også. Derfor har ræven brug for græs, selv om den ikke rører det."@da ]
-    [ f:figure "chain-energy" ;
+    [ f:figure "eaten-broken" ; f:then ( f:foedekaede-myggene-vaek ) ;
+      f:text "Hvad sker der, hvis græsset forsvinder? Først sulter musene. Når der ingen mus er, sulter ræven også. I den her kæde har ræven kun mus. Derfor har den brug for græs, selv om den ikke rører det."@da ]
+    [ f:figure "eaten-energy" ;
       f:text "Hvad er det, der går videre i kæden? Det er energi. Energi er det, der skal til for at vokse, bevæge sig og holde varmen. Du får den fra mad. Musen har fået sin energi fra græsset, og ræven får den fra musen."@da ]
-    [ f:figure "chain-energy" ;
+    [ f:figure "eaten-sun" ;
       f:text "Hvor kommer den fra til at begynde med? Fra {a:Solen}. Græsset fanger lyset og laver sin egen mad af vand og luft, og det kan intet dyr. Planter hedder producenter, fordi de laver mad. Dyr hedder forbrugere, fordi de skal spise nogen."@da ]
-    [ f:figure "chain-energy" ;
+    [ f:figure "eaten-green" ; f:then ( f:foedekaede-hvem-laver-mad f:foedekaede-hvor-begynder-det ) ;
       f:text "Hvorfor kan du ikke blive mæt af Solen? Du har ikke klorofyl, det grønne stof, der fanger lyset. Og var du grøn, ville det slet ikke række. Et træ står stille og har tusindvis af blade. Du bevæger dig og har kun lidt hud."@da ;
       f:sources (
         [ f:claim "Med klorofyl fanger planter energien i lyset."@da ; f:title "Klorofyl, Lex" ; f:url <https://lex.dk/klorofyl> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "chain-teeth" ;
+    [ f:figure "eaten-teeth" ;
       f:text "Et dyr, der kun spiser planter, er en planteæder. Et rovdyr spiser andre dyr. Man kan se det på tænderne: {a:flade tænder} maler græs, og {b:spidse tænder} holder fast og klipper. Dyr, der spiser både planter og dyr, hedder altædere. Det er du bygget til, og ræven er det også."@da ]
-    [ f:figure "chain-teeth" ;
+    [ f:figure "eaten-cow" ; f:then ( f:foedekaede-plante-eller-rov ) ;
       f:text "Hvorfor kan du ikke leve af græs? Græs er bygget af lange kæder, som din mave ikke kan klippe over. Det kan koens heller ikke selv. Men i dens mave bor der milliarder af bakterier, og de kan. Koen lever af det, de laver."@da ;
       f:sources (
         [ f:claim "I koens formaver bliver græsset gæret, så koen kan bruge det."@da ; f:title "Kvæg, Lex" ; f:url <https://lex.dk/kv%C3%A6g> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "chain-sea" ;
+    [ f:figure "eaten-sea" ; f:then ( f:foedekaede-paa-marken ) ;
       f:text "Kæden i havet begynder også med lys. Producenterne er alger. De fleste er så små, at du ikke kan se dem. Små krebsdyr, der hedder vandlopper, spiser dem. Så kommer silden, torsken og sælen."@da ;
       f:sources (
         [ f:claim "De små vandlopper lever mest af alger, og sild æder vandlopper."@da ; f:title "Vandlopper, Lex" ; f:url <https://lex.dk/vandlopper> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Bittesmå alger er de vigtigste producenter på Jorden."@da ; f:title "Alger, Lex" ; f:url <https://lex.dk/alger> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Silden æder bittesmå dyr, der svæver i vandet."@da ; f:title "Sild, Lex" ; f:url <https://lex.dk/sild> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "chain-pyramid" ;
+    [ f:figure "eaten-tenth" ;
       f:text "Hvorfor er der så få store rovdyr? Et dyr bruger det meste af sin mad på at leve og bevæge sig. Noget kommer ud igen som lort. Pattedyr og fugle bruger også meget på at holde varmen. Kun cirka en tiendedel bliver til krop."@da ;
       f:sources (
         [ f:claim "Cirka en tiendedel af energien går videre til næste led, men det svinger fra 1 til 30 procent."@da ; f:title "Fødenet, Lex" ; f:url <https://lex.dk/f%C3%B8denet> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "chain-pyramid" ;
+    [ f:figure "eaten-pyramid" ; f:then ( f:foedekaede-i-havet ) ;
       f:text "Så 1000 kilo {b:alger} kan blive til 100 kilo {a:vandlopper}, 10 kilo sild og 1 kilo torsk. Tallene er runde. I virkeligheden er det nogle gange mere og nogle gange mindre."@da ]
-    [ f:figure "chain-pyramid" ;
-      f:text "Derfor stopper kæden også. Et led er én plads i kæden, og de fleste kæder har højst fem. Til sidst er der så lidt energi tilbage, at et dyr mere ikke kunne finde nok."@da ;
+    [ f:figure "eaten-links" ; f:then ( f:foedekaede-mest-foerst ) ;
+      f:text "Derfor stopper kæden også. Et led er én plads i kæden, og de fleste kæder har højst fem. Til sidst er der så lidt energi tilbage, at et dyr mere ikke kunne finde nok. Et dyr, der kun levede af ræve, skulle have en kæmpestor mark for sig selv."@da ;
       f:sources (
         [ f:claim "En kæde kan ikke blive meget lang, fordi der er mindre energi i hvert led."@da ; f:title "Fødenet, Lex" ; f:url <https://lex.dk/f%C3%B8denet> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "De fleste kæder har højst fem led."@da ; f:title "Energy Flow and the 10 Percent Rule, National Geographic" ; f:url <https://education.nationalgeographic.org/resource/energy-flow-and-10-percent-rule/> ]
       ) ]
-    [ f:figure "chain-whale" ;
+    [ f:figure "eaten-whale" ; f:then ( f:foedekaede-taettest-paa-solen ) ;
       f:text "Blåhvalen er det største dyr i verden, og den spiser krill, der er cirka 6 centimeter lange. Hvorfor ikke noget større? Kæden er kort. Der er kun ét led mellem hvalen og algerne. Så går der mindre energi tabt end i en lang kæde."@da ;
       f:sources (
         [ f:claim "Blåhvalen er det største dyr, der har levet, og den lever af krill."@da ; f:title "Blåhval, Lex" ; f:url <https://lex.dk/bl%C3%A5hval> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Krill er cirka 6 centimeter og æder alger."@da ; f:title "Antarktisk krill, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Antarktisk_krill> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "chain-otter" ;
+    [ f:figure "eaten-otter" ; f:then ( f:foedekaede-uden-rovdyr ) ;
       f:text "Kæden virker også den anden vej. Havodderen spiser søpindsvin. Da mennesker jagede odderne, blev der utroligt mange søpindsvin. De åd næsten al {b:tangen}. Da odderne kom igen, kom tangen også igen."@da ;
       f:sources (
         [ f:claim "Havodderen blev jaget, og uden den græsser søpindsvin tangskoven væk."@da ; f:title "Havodder, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Havodder> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "chain-three" ;
+    [ f:figure "eaten-swing" ; f:then ( f:foedekaede-agerhoens ) ;
       f:text "Hvorfor æder ræven ikke alle musene? Når der er få mus, er de svære at finde. Så får rævene færre unger, eller de æder noget andet. Imens bliver der flere mus igen. Men på en lille ø kan rovdyr godt æde de sidste."@da ]
-    [ f:figure "chain-decay" ;
-      f:text "Hvad sker der med det, ingen spiser? Svampe, orme og bakterier lever af det døde. Når de er færdige, er der {b:salte} tilbage i jorden. Det er ikke bordsalt, men små stoffer, planterne skal bruge for at vokse. Stofferne går altså i ring."@da ]
-    [ f:figure "chain-decay" ;
+    [ f:figure "eaten-lemming" ;
+      f:text "I virkeligheden er kurverne ikke så pæne. Lemminger er små gnavere. Cirka hvert tredje eller fjerde år bliver der utroligt mange af dem, og så bliver der få igen. Er det, fordi rovdyrene æder dem, eller fordi maden slipper op? Det er forskerne ikke enige om."@da ;
+      f:sources (
+        [ f:claim "Lemmingernes antal svinger med tre til fire års mellemrum, og årsagerne er meget omdiskuteret."@da ; f:title "Lemminger, Lex" ; f:url <https://lex.dk/lemminger> ; f:read "2027-01-02"^^xsd:date ] ) ]
+    [ f:figure "eaten-ring" ;
+      f:text "Hvad sker der med det, ingen spiser? Svampe, orme og bakterier lever af det døde. Når de er færdige, er der {a:salte} tilbage i jorden. Det er ikke bordsalt, men små stoffer, planterne skal bruge for at vokse. Stofferne går altså i ring."@da ;
+      f:sources (
+        [ f:claim "Døde planter og dyr bliver nedbrudt af smådyr, svampe og bakterier."@da ; f:title "Nedbrydning, Lex" ; f:url <https://lex.dk/nedbrydning> ; f:read "2027-01-02"^^xsd:date ]
+        [ f:claim "Når døde blade bliver nedbrudt, kommer de stoffer fri, der var bygget ind i dem."@da ; f:title "Mineralisering, Lex" ; f:url <https://lex.dk/mineralisering_-_%C3%B8kologisk_begreb> ; f:read "2027-01-02"^^xsd:date ] ) ]
+    [ f:figure "eaten-heat" ; f:then ( f:foedekaede-lukket-glas ) ;
       f:text "Energien går ikke i ring. Den bliver til varme, som spreder sig i luften og til sidst ud i rummet. En plante kan ikke samle varmen og bygge med den. Den skal have lys. Derfor skal der hele tiden komme nyt."@da ]
-    [ f:figure "chain-vent" ;
+    [ f:figure "eaten-vent" ;
       f:text "Begynder alle kæder med Solen? Nej. I 1977 fandt forskere en mængde dyr 2500 meter nede, hvor der er helt mørkt. I det varme vand er der svovlbrinte, som lugter af rådne æg og er giftigt for os. Bakterier lever af det, og de er producenterne dér."@da ;
       f:sources (
         [ f:claim "Ved varme kilder på havets bund er bakterier det første led."@da ; f:title "Hydrotermisk væld, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Hydrotermisk_v%C3%A6ld> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Nogle bakterier får energi af svovlbrinte og ikke af lys."@da ; f:title "Kemosyntese, Lex" ; f:url <https://lex.dk/kemosyntese> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "I 1977 blev de første varme kilder med dyr fundet på cirka 2500 meters dybde."@da ; f:title "Hydrothermal Vent Creatures, Smithsonian Ocean" ; f:url <https://ocean.si.edu/ocean-life/invertebrates/hydrothermal-vent-creatures> ]
       ) ]
-    [ f:figure "chain-pellet" ;
+    [ f:figure "eaten-worm" ;
+      f:text "De hvide rør dernede er orme. De kan blive op til en meter lange, men de har ingen mund og ingen tarm. Hvordan lever de så? {b:Bakterier} bor inde i dem og laver {a:maden}. Det er næsten som med koen, bare uden at spise."@da ;
+      f:sources (
+        [ f:claim "Vældorme mangler mund og tarm og er fulde af bakterier, som de lever sammen med. De kan blive op til en meter lange."@da ; f:title "Hydrotermiske væld, Lex" ; f:url <https://lex.dk/hydrotermiske_v%C3%A6ld> ; f:read "2027-01-02"^^xsd:date ] ) ]
+    [ f:figure "eaten-pellet" ; f:then ( f:foedekaede-uglens-middag ) ;
       f:text "Hvordan ved man, hvem der spiser hvem? Uglen sluger musen hel og gylper pels og knogler op igen. Man kan pille klumpen fra hinanden og tælle. Man kan også se på spor, på lort og på dyr, der bliver filmet om natten."@da ;
       f:sources (
         [ f:claim "Uglens gylp er rester af føden, som knogler, der ikke bliver fordøjet."@da ; f:title "Gylp, Lex" ; f:url <https://lex.dk/gylp_-_opkast> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "chain-you" ;
+    [ f:figure "eaten-you" ; f:then ( f:foedekaede-paa-tallerkenen ) ;
       f:text "Du er også med. Spiser du brød, er du nummer to i kæden. Spiser du oksekød, er du nummer tre. Så skal der meget mere korn eller græs til den samme mængde mad. Koen har brugt det meste selv."@da ]
-    [ f:figure "chain-sea" ;
+    [ f:figure "eaten-web" ; f:then ( f:foedekaede-led-til-solen ) ;
       f:text "I virkeligheden er det ikke én lige kæde. En torsk spiser også krabber, og sæler spiser mange slags fisk. Alle kæderne tilsammen ligner et net. Kæden er én tråd, man har trukket ud for at kunne se den."@da ;
       f:sources (
         [ f:claim "Torsken æder både fisk og krebsdyr."@da ; f:title "Torsk, Lex" ; f:url <https://lex.dk/torsk> ; f:read "2026-12-25"^^xsd:date ]
@@ -95,17 +109,20 @@ f:modul-foedekaede a f:Module ;
       ) ]
   ) ;
   f:tasks (
+    f:foedekaede-myggene-vaek
     f:foedekaede-hvem-laver-mad
+    f:foedekaede-hvor-begynder-det
     f:foedekaede-plante-eller-rov
     f:foedekaede-paa-marken
     f:foedekaede-i-havet
-    f:foedekaede-uglens-middag
-    f:foedekaede-uden-rovdyr
     f:foedekaede-mest-foerst
-    f:foedekaede-hvor-begynder-det
-    f:foedekaede-agerhoens
-    f:foedekaede-led-til-solen
     f:foedekaede-taettest-paa-solen
+    f:foedekaede-uden-rovdyr
+    f:foedekaede-agerhoens
+    f:foedekaede-lukket-glas
+    f:foedekaede-uglens-middag
+    f:foedekaede-paa-tallerkenen
+    f:foedekaede-led-til-solen
   ) .
 
 f:foedekaede-hvem-laver-mad a f:SortTask ; f:exercises f:foedekaede ;
@@ -222,3 +239,33 @@ f:foede-krill a f:Card ; f:label "krill"@da ; f:figure "animal-krill" ; f:source
 f:foede-elefant a f:Card ; f:label "elefant"@da ; f:figure "animal-elephant" ; f:source <https://lex.dk/elefanter> .
 f:foede-edderkop a f:Card ; f:label "edderkop"@da ; f:figure "animal-spider" ; f:source <https://lex.dk/edderkopper> .
 f:foede-saelen a f:Card ; f:label "sæl"@da ; f:figure "animal-seal" ; f:source <https://lex.dk/s%C3%A6ler> .
+
+f:foedekaede-myggene-vaek a f:OrderTask ; f:exercises f:foedekaede ;
+  f:prompt "I en sø lever små fisk af myggenes larver, og hejren lever af de små fisk. Et forår lægger ingen myg æg i søen. Hvad sker der så? Læg det i rækkefølge."@da ;
+  f:order ( "der er ingen larver i søen"@da "de små fisk sulter"@da "der bliver få små fisk"@da "hejren finder næsten ingen mad"@da "hejren flyver et andet sted hen"@da ) ;
+  f:hint "Hejren rører aldrig en myg. Hvem står imellem dem?"@da ;
+  f:because "Hejren har brug for myg, selv om den ikke spiser dem. Når det første led i en kæde mangler, mærker de andre det et ad gangen."@da .
+
+f:foedekaede-lukket-glas a f:EvidenceTask ; f:exercises f:foedekaede ;
+  f:prompt "Ingen har åbnet glasset i et år, og planten lever stadig. Hvad skal hele tiden komme nyt udefra? Peg på den linje, der viser det."@da ;
+  f:passage f:tekst-foedekaede-glas ;
+  f:evidence ( "Hver dag skinner Solen ind gennem glasset."@da ) ;
+  f:hint "Hvad kan bruges om og om igen derinde? Hvad kan ikke samles op igen?"@da ;
+  f:because "Saltene går i ring inde i glasset. Energien ender som varme, og den slipper ud gennem glasset. Derfor skal der hele tiden komme nyt lys."@da ;
+  f:sources ( [ f:claim "En plante i en lukket flaske skal efter sigende have levet siden 1972 uden at blive vandet."@da ; f:title "Bottle garden, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Bottle_garden> ; f:read "2027-01-02"^^xsd:date ] ) .
+
+f:tekst-foedekaede-glas a f:Passage ; f:lines (
+    "Låget på glasset er skruet fast."@da
+    "På bunden ligger der fugtig jord."@da
+    "En lille plante gror i jorden."@da
+    "Hver dag skinner Solen ind gennem glasset."@da
+    "Visne blade falder ned på jorden."@da
+    "Svampe og bakterier lever af de visne blade."@da
+  ) .
+
+f:foedekaede-paa-tallerkenen a f:OrderTask ; f:exercises f:foedekaede ;
+  f:prompt "Energien i din mad begynder hos planter eller alger. Hvor mange dyr har den været igennem, før du spiser den? Brug kæderne fra før. Læg den mad med færrest dyr først."@da ;
+  f:order ( "brød"@da "oksekød"@da "sild"@da "torsk"@da "sæl"@da ) ;
+  f:hint "Et dyr, du spiser, tæller også med. Gå baglæns, til du når en plante eller en alge."@da ;
+  f:because "Brød er korn, så der er ingen dyr. Koen åd græs: ét dyr. Silden åd vandlopper: to. Torsken åd sild: tre. Sælen åd torsk: fire. I Grønland spiser man sæl."@da ;
+  f:sources ( [ f:claim "I Grønland er sælkød en yndet spise."@da ; f:title "Sæljagt, Lex" ; f:url <https://lex.dk/s%C3%A6ljagt> ; f:read "2027-01-02"^^xsd:date ] ) .
