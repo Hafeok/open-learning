@@ -10,104 +10,113 @@
 #
 # Kilderne står ved det trin eller den opgave, de er belæg for. Uden f:read er siden ikke åbnet.
 # Kilden på et kort viser, hvad dyret eller planten er.
+# Havis eller ørken: hvert kort er sagt om isbjørnen i trin 3 og 4 eller om kamelen i trin 5 til 7.
+# Nå eller leve: pindsvin og kaniner trives dér i dag, efter at mennesker tog dem med. De tre andre mangler vand, træer eller et sted til æg.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 
 f:modul-levesteder a f:Module ;
   f:teaches f:levesteder ;
   f:question "Hvorfor bor isbjørnen ikke i ørkenen?"@da ;
   f:steps (
-    [ f:figure "habitat-swap" ;
+    [ f:figure "home-swap" ;
       f:text "En isbjørn bor på havisen mod nord. En kamel bor i ørkenen. Byt dem om, og begge får det svært. Hvorfor passer de hvert sit sted?"@da ]
-    [ f:figure "habitat-needs" ;
+    [ f:figure "home-needs" ;
       f:text "Et dyr har brug for {a:mad, vand og luft}. Det skal også have den rette varme, et sikkert sted og plads til unger. Det sted, hvor {b:dyret} finder det hele, hedder et levested."@da ]
-    [ f:figure "habitat-seal-hole" ;
-      f:text "Isbjørnens mad er mest {a:sæler}. En sæl skal op at ånde, og så venter bjørnen ved hullet. På åbent vand svømmer sælen fra den. Uden is er det altså svært at få mad."@da ;
+    [ f:figure "home-hole" ; f:then ( f:levesteder-hvor-er-maden ) ;
+      f:text "Isbjørnens mad er mest sæler. En sæl skal op at ånde, og så venter bjørnen ved hullet. På åbent vand svømmer sælen fra den. Uden is er det altså svært at få mad."@da ;
       f:sources (
         [ f:claim "Isbjørnen jager sæler på havisen, blandt andet ved deres åndehuller."@da ; f:title "Isbjørn, Lex" ; f:url <https://lex.dk/isbj%C3%B8rn> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "habitat-swap" ;
+    [ f:figure "home-fat" ; f:then ( f:levesteder-isen-smelter ) ;
       f:text "Isbjørnen har tyk pels og et tykt lag fedt. Det holder på varmen fra kroppen. I ørkenen ville varmen ikke kunne slippe ud. Der er heller ingen sæler. Derfor bor isbjørnen ikke i ørkenen."@da ;
       f:sources (
         [ f:claim "Isbjørnen har et tykt lag spæk og en tæt pels, der holder den varm."@da ; f:title "Isbjørn, Lex" ; f:url <https://lex.dk/isbj%C3%B8rn> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "habitat-hump" ;
+    [ f:figure "home-hump" ;
       f:text "Kamelen kan klare sig, hvor der er langt mellem maden. I puklen er der {a:fedt}, ikke vand. Fedtet er en madpakke. Når kamelen har brugt af det, bliver puklen slap."@da ;
       f:sources (
         [ f:claim "Kamelens pukkel er fedt og bliver slap, når fedtet er brugt."@da ; f:title "Kameler, Lex" ; f:url <https://lex.dk/kameler> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "habitat-hump" ;
+    [ f:figure "home-coat" ;
       f:text "Hvorfor kan kamelen så ikke bo på havisen? Den æder planter, og på isen vokser der ingen. Hvorfor sidder fedtet i en pukkel? Lå det rundt om hele kroppen, ville det holde på varmen som hos isbjørnen."@da ]
-    [ f:figure "habitat-hump" ;
+    [ f:figure "home-drink" ; f:then ( f:levesteder-havis-eller-oerken ) ;
       f:text "Hvor har kamelen sit vand? Den får det meste fra planterne og sparer på det. Dens krop kan blive over 40 grader varm, før den sveder. Finder den vand, kan den drikke meget. En kamel har drukket 135 liter på 13 minutter."@da ;
       f:sources (
         [ f:claim "Kamelen får vand fra planter og sveder først, når kroppen er over 40 grader. En kamel har drukket 135 liter på 13 minutter."@da ; f:title "Kameler, Lex" ; f:url <https://lex.dk/kameler> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "habitat-stone" ;
+    [ f:figure "home-stone" ; f:then ( f:levesteder-otte-steder ) ;
       f:text "Et levested kan være lille. En bænkebider bor under en sten. Den ånder med bagbenene, og de skal være {b:fugtige}. I tør luft og sol tørrer den ud og dør."@da ;
       f:sources (
         [ f:claim "Bænkebideren er et krebsdyr, der ånder med bagbenene og let tørrer ud."@da ; f:title "Bænkebidere, Lex" ; f:url <https://lex.dk/b%C3%A6nkebidere> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "habitat-gills" ;
+    [ f:figure "home-gills" ;
       f:text "Hvad er {a:gæller}? Det er tynde, røde blade på siden af en fisk. {b:Vandet} løber hen over dem, og gællerne tager ilt ud af det. Ilt er den del af luften, vi ånder for at få."@da ;
       f:sources (
         [ f:claim "Med gæller tager et dyr ilt fra vandet."@da ; f:title "Gæller, Lex" ; f:url <https://lex.dk/g%C3%A6ller> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "habitat-gills" ;
-      f:text "Hvorfor kan du så ikke ånde under vand? Der er meget mindre ilt i vand end i luft. Dine lunger kan ikke hente nok ud af det. En fisk har det omvendt. På land klistrer dens gæller sammen, og så får den ingen luft."@da ;
+    [ f:figure "home-oxygen" ;
+      f:text "Hvorfor kan du så ikke ånde under vand? Der er meget mindre ilt i vand end i luft. Dine lunger kan ikke hente nok ud af det. En fisk har det omvendt. På land klistrer dens gæller sammen, og så får den for lidt ilt."@da ;
       f:sources (
+        [ f:claim "I en liter luft er der 210 kubikcentimeter ilt, og i en liter ferskvand er der cirka 8."@da ; f:title "Fish gill, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Fish_gill> ; f:read "2027-01-02"^^xsd:date ]
         [ f:claim "Der er meget lidt ilt i vand, og den bevæger sig 10.000 gange langsommere dér end i luft."@da ; f:title "Ilt, Lex" ; f:url <https://lex.dk/ilt> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "habitat-whale" ;
+    [ f:figure "home-dive" ; f:then ( f:levesteder-hvem-skal-op ) ;
       f:text "En hval ligner en fisk, men den har lunger ligesom dig. Den ånder ind ved {b:overfladen} og holder vejret, når den dykker. Sælen gør det samme."@da ;
       f:sources (
+        [ f:claim "Når en hval dykker, ligger meget af ilten i organerne og ikke i lungerne."@da ; f:title "Hvaler, Lex" ; f:url <https://lex.dk/hvaler> ; f:read "2027-01-02"^^xsd:date ]
         [ f:claim "Hvaler er pattedyr og ånder med lunger."@da ; f:title "Hvaler, Lex" ; f:url <https://lex.dk/hvaler> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "habitat-oak" ;
+    [ f:figure "home-floors" ; f:then ( f:levesteder-traeets-etager ) ;
       f:text "Ét træ kan være mange levesteder. Egernet bor i kronen, og uglen bor i et hul i stammen. Mariehønen finder mad på bladene. Regnormen bor i jorden ved rødderne. De bor sammen, men de bruger ikke det samme."@da ;
       f:sources (
         [ f:claim "Egern bygger rede i træer."@da ; f:title "Egerngruppen, Lex" ; f:url <https://lex.dk/egerngruppen> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Nogle ugler yngler i huller i træer."@da ; f:title "Ugler, Lex" ; f:url <https://lex.dk/ugler> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "habitat-beaver" ;
+    [ f:figure "home-dam" ; f:then ( f:levesteder-daemning-med-hul ) ;
       f:text "Nogle dyr bygger deres levested om. Bæveren laver en dæmning af grene, så {b:vandet} stiger. Så er {a:døren} til dens bo under vand hele året. En ulv kan ikke finde ind, men det kan en bæver."@da ;
       f:sources (
         [ f:claim "Bæverens dæmning holder indgangen til boet under vand."@da ; f:title "Bæver, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/B%C3%A6ver> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "habitat-frog-two" ;
+    [ f:figure "home-frog" ; f:then ( f:levesteder-to-steder ) ;
       f:text "Nogle dyr har brug for to steder. Frøen lægger sine æg i {b:vand}, for de har ingen skal og tørrer ud på land. Den voksne frø jager på land. Mangler ét af stederne, er der snart ingen frøer."@da ;
       f:sources (
         [ f:claim "Padders æg tørrer ud, hvis de ikke ligger i vand eller et fugtigt sted."@da ; f:title "Padder, Lex" ; f:url <https://lex.dk/padder> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Danske frøer lægger deres æg i vand, og haletudserne lever dér."@da ; f:title "Springpadder, Lex" ; f:url <https://lex.dk/springpadder> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "habitat-crowded" ;
+    [ f:figure "home-share" ;
       f:text "Hvorfor bor alle dyr ikke bare det bedste sted? Fordi der så bliver mange om maden. På klippen er der lidt at spise. Men den, der kan klare sig dér, har det næsten for sig selv."@da ]
-    [ f:figure "habitat-tower" ;
+    [ f:figure "home-cliff" ;
       f:text "Et levested behøver ikke at være natur. Byens duer kommer fra klippeduer, som bygger rede på klipper. For en due ligner et højt hus en klippe. Dyret ser ikke efter et navn, men efter det, det har brug for."@da ;
       f:sources (
+        [ f:claim "Byens duer stammer fra tamduer og bruger bygninger i stedet for klipper."@da ; f:title "Feral pigeon, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Feral_pigeon> ; f:read "2027-01-02"^^xsd:date ]
         [ f:claim "Byens duer stammer fra klippeduen, som yngler på klipper."@da ; f:title "Klippedue, Lex" ; f:url <https://lex.dk/klippedue> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "habitat-poles" ;
-      f:text "Ved Sydpolen er der også is og sæler. Hvorfor er der ingen isbjørne? De blev til mod nord, og de er aldrig kommet derned. Der er alt for langt at svømme. Et sted skal altså både passe og kunne nås."@da ;
+    [ f:figure "home-poles" ; f:then ( f:levesteder-naa-eller-leve ) ;
+      f:text "Ved Sydpolen er der også is og sæler. Hvorfor er der ingen isbjørne? De blev til mod nord. Derned er der alt for langt at svømme, og undervejs er der varmt og ingen is at jage fra. Et sted skal altså både passe og kunne nås."@da ;
       f:sources (
         [ f:claim "Isbjørnen lever i Arktis og nedstammer fra brunbjørnen."@da ; f:title "Isbjørn, Lex" ; f:url <https://lex.dk/isbj%C3%B8rn> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Isbjørne er aldrig kommet til Sydpolen, fordi der er for langt."@da ; f:title "Why are there no polar bears in Antarctica?, Infobae" ; f:url <https://www.infobae.com/en/2022/04/02/why-are-there-no-polar-bears-in-antarctica/> ]
       ) ]
-    [ f:figure "habitat-choice" ;
+    [ f:figure "home-choice" ; f:then ( f:levesteder-bakken ) ;
       f:text "Hvordan ved man, hvad et dyr har brug for? Giv det et valg. Læg {b:vådt papir} i den ene ende af en bakke og tørt i den anden. Sæt ti bænkebidere i midten, og tæl dem efter en time. Sæt dem så tilbage, hvor du fandt dem."@da ]
-    [ f:figure "habitat-drained" ;
+    [ f:figure "home-dry" ; f:then ( f:levesteder-vandhullet f:levesteder-opdigtet-dyr ) ;
       f:text "Hvad sker der, når stedet forsvinder? Dyret kan flytte, hvis der er et andet sted, det kan nå. Ellers dør det. Derfor hjælper det tit et dyr mere at passe på stedet end at passe på dyret."@da ]
   ) ;
   f:tasks (
     f:levesteder-hvor-er-maden
-    f:levesteder-hvem-skal-op
+    f:levesteder-isen-smelter
+    f:levesteder-havis-eller-oerken
     f:levesteder-otte-steder
+    f:levesteder-hvem-skal-op
+    f:levesteder-traeets-etager
+    f:levesteder-daemning-med-hul
     f:levesteder-to-steder
+    f:levesteder-naa-eller-leve
+    f:levesteder-bakken
     f:levesteder-vandhullet
+    f:levesteder-opdigtet-dyr
     f:levesteder-uglens-sted
     f:levesteder-baeveren
-    f:levesteder-bakken
-    f:levesteder-traeets-etager
-    f:levesteder-isen-smelter
-    f:levesteder-opdigtet-dyr
   ) .
 
 f:levesteder-hvor-er-maden a f:SortTask ; f:exercises f:levesteder ;
@@ -236,3 +245,41 @@ f:sted-hval a f:Card ; f:label "hval"@da ; f:figure "animal-whale" ; f:source <h
 f:sted-torsk a f:Card ; f:label "torsk"@da ; f:figure "animal-cod" ; f:source <https://lex.dk/torsk> .
 f:sted-froe a f:Card ; f:label "frø"@da ; f:figure "animal-frog" ; f:source <https://lex.dk/butsnudet_fr%C3%B8> .
 f:sted-skildpadde a f:Card ; f:label "havskildpadde"@da ; f:figure "animal-sea-turtle" ; f:source <https://lex.dk/havskildpadder> .
+
+f:levesteder-havis-eller-oerken a f:SortTask ; f:exercises f:levesteder ;
+  f:prompt "Her er fem ting om to dyrs kroppe og mad. Hvad hjælper på havisen, og hvad hjælper i den varme ørken?"@da ;
+  f:groups (
+    [ f:label "Havisen"@da ; f:cards ( f:levesteder-k-rundt f:levesteder-k-saeler ) ]
+    [ f:label "Den varme ørken"@da ; f:cards ( f:levesteder-k-samlet f:levesteder-k-drikke f:levesteder-k-sved ) ]
+  ) ;
+  f:hint "Hvor skal kroppen holde på varmen, og hvor skal den af med den og spare på vandet?"@da ;
+  f:because "På havisen holder fedt hele vejen rundt på varmen, og der er sæler. I ørkenen skal varmen kunne slippe ud, så fedtet er samlet ét sted. Der er også langt mellem vandet, så dyret drikker meget ad gangen og sveder sent."@da .
+
+f:levesteder-naa-eller-leve a f:SortTask ; f:exercises f:levesteder ;
+  f:prompt "Før mennesker kom med skibe, boede ingen af disse dyr på de her steder. Hvem kunne sagtens leve dér, men kunne bare ikke nå derhen?"@da ;
+  f:groups (
+    [ f:label "Kunne bare ikke nå derhen"@da ; f:cards ( f:levesteder-n-pindsvin f:levesteder-n-kanin ) ]
+    [ f:label "Kunne ikke leve dér"@da ; f:cards ( f:levesteder-n-torsk f:levesteder-n-egern f:levesteder-n-froe ) ]
+  ) ;
+  f:hint "Tænk dig, at du satte dyret på stedet. Ville det kunne ånde, finde mad og få unger?"@da ;
+  f:because "Mennesker sejlede pindsvin til New Zealand og kaniner til Australien, og nu er der mange af dem. De manglede kun vejen dertil. Torsken kan ikke ånde på en mark, egernet finder ingen træer på isen, og frøens æg tørrer ud uden vand."@da ;
+  f:sources (
+    [ f:claim "Mennesker tog pindsvin med på skibe til New Zealand, og nu lever de i det meste af landet."@da ; f:title "European hedgehog, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/European_hedgehog> ; f:read "2027-01-02"^^xsd:date ]
+    [ f:claim "Kaniner kom til Australien med mennesker i 1700-tallet og blev senere meget udbredte."@da ; f:title "Rabbits in Australia, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Rabbits_in_Australia> ; f:read "2027-01-02"^^xsd:date ] ) .
+
+f:levesteder-daemning-med-hul a f:OrderTask ; f:exercises f:levesteder ;
+  f:prompt "Bæverens dæmning får et hul. Hvad følger af hvad? Læg det første først."@da ;
+  f:order ( "vandet løber ud gennem hullet"@da "vandet ved boet falder"@da "døren kommer fri af vandet"@da "en ulv kan gå ind ad døren"@da ) ;
+  f:hint "Hvad er det, der holder døren gemt?"@da ;
+  f:because "Vandet gemmer døren, og dæmningen holder på vandet. Derfor må bæveren lappe hullet."@da .
+
+f:levesteder-k-rundt a f:Card ; f:label "fedt rundt om hele kroppen"@da ; f:figure "home-c-ring" ; f:source <https://lex.dk/isbj%C3%B8rn> .
+f:levesteder-k-saeler a f:Card ; f:label "æder mest sæler"@da ; f:figure "animal-seal" ; f:source <https://lex.dk/isbj%C3%B8rn> .
+f:levesteder-k-samlet a f:Card ; f:label "fedtet er samlet ét sted"@da ; f:figure "home-c-hump" ; f:source <https://lex.dk/kameler> .
+f:levesteder-k-drikke a f:Card ; f:label "drikker meget på én gang"@da ; f:figure "home-c-pail" ; f:source <https://lex.dk/kameler> .
+f:levesteder-k-sved a f:Card ; f:label "sveder først ved over 40 grader"@da ; f:figure "home-c-hot" ; f:source <https://lex.dk/kameler> .
+f:levesteder-n-pindsvin a f:Card ; f:label "pindsvin i New Zealand"@da ; f:figure "animal-hedgehog" ; f:source <https://en.wikipedia.org/wiki/European_hedgehog> .
+f:levesteder-n-kanin a f:Card ; f:label "kanin i Australien"@da ; f:figure "nose-card-rabbit" ; f:source <https://en.wikipedia.org/wiki/Rabbits_in_Australia> .
+f:levesteder-n-torsk a f:Card ; f:label "torsk på en mark"@da ; f:figure "animal-cod" ; f:source <https://lex.dk/torsk> .
+f:levesteder-n-egern a f:Card ; f:label "egern på havisen"@da ; f:figure "animal-squirrel" ; f:source <https://lex.dk/egerngruppen> .
+f:levesteder-n-froe a f:Card ; f:label "frø i en ørken uden vand"@da ; f:figure "animal-frog" ; f:source <https://lex.dk/padder> .

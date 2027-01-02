@@ -11,6 +11,9 @@
 # Krybdyr er her den klassiske gruppe uden fugle, selv om fugle er i nær familie med krokodiller.
 #
 # Antal arter: insekter knap 1 million beskrevne, pattedyr over 6.700, fugle cirka 10.000.
+# Dna-opgaven: bogstaverne er fundet på. Et script har talt ens pladser: 5, 7, 3 og 6 for dyr 1 til 4.
+# Familie med anden: krokodille før firben følger kilden. Derefter følger rækkefølgen stamtræet i trinnet om familie.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
 
 f:modul-dyregrupper a f:Module ;
   f:teaches f:dyregrupper ;
@@ -20,77 +23,89 @@ f:modul-dyregrupper a f:Module ;
     [ f:claim "Insekter, edderkopper og krebsdyr er leddyr."@da ; f:title "Leddyr" ; f:url <https://lex.dk/leddyr> ; f:read "2026-12-25"^^xsd:date ]
   ) ;
   f:steps (
-    [ f:figure "whale-and-cod" ;
+    [ f:figure "clan-two" ; f:then ( f:dyregrupper-vand-eller-land ) ;
       f:text "Her er en {a:hval} og en {b:torsk}. De bor begge to i havet. Men biologer lægger dem i hver sin gruppe."@da ]
-    [ f:figure "whale-calf" ;
-      f:text "En hval har ingen gæller. Den skal op og trække vejret. Dens unge drikker mælk. Dyr, der drikker mælk som små, hedder pattedyr."@da ]
-    [ f:figure "kin-whale-legs" ;
-      f:text "Hvordan endte et pattedyr i havet? Hvalens forfædre gik på fire ben på land. Det er cirka 50 millioner år siden, og de så ikke helt ud som på tegningen. Lidt efter lidt blev forbenene til luffer. Inde i en hval sidder der stadig små rester af hofterne."@da ;
+    [ f:figure "clan-air" ;
+      f:text "En hval har ingen gæller. Den skal op og trække vejret. Dens unge drikker mælk. Dyr, der drikker mælk som små, hedder pattedyr. Delfinen er en lille hval."@da ]
+    [ f:figure "clan-legs" ;
+      f:text "Hvordan endte et pattedyr i havet? Hvalens forfædre gik på fire ben på land for cirka 50 millioner år siden. Tegningen er meget forenklet. Lidt efter lidt blev forbenene til luffer. Inde i en hval sidder der stadig små rester af hofterne."@da ;
       f:sources (
         [ f:claim "De første hvaler havde både forben og bagben og levede for cirka 50 millioner år siden."@da ; f:title "Hvalernes evolution" ; f:url <https://lex.dk/hvalernes_evolution> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "En hval har stadig to små knogler, der er rester af hofteben."@da ; f:title "Hvaler" ; f:url <https://lex.dk/hvaler> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "bony-and-cartilage" ;
+    [ f:figure "clan-bone" ; f:then ( f:dyregrupper-samme-dyr-igen f:dyregrupper-i-havet ) ;
       f:text "Fisk ånder med gæller. Torskens skelet er af ben. Den er en {a:benfisk}. Hajens skelet er af brusk, ligesom det bøjelige i dit øre. Den er en {b:bruskfisk}."@da ]
-    [ f:figure "feathers" ;
+    [ f:figure "clan-feathers" ; f:then ( f:dyregrupper-pattedyr-eller-fugl f:dyregrupper-naebdyret ) ;
       f:text "Fugle har fjer. Det har strudsen og pingvinen også, selv om de ikke kan flyve."@da ]
-    [ f:figure "kin-bird-dino" ;
+    [ f:figure "clan-dino" ;
       f:text "Fugle har en overraskende familie. De er dinosaurer. En gruppe små dinosaurer med fjer overlevede, da de andre uddøde. Krokodillen er nærmere i familie med anden end med firbenet."@da ;
       f:sources (
         [ f:claim "Fuglene stammer fra en gruppe små rovdinosaurer og er de eneste dinosaurer, der lever i dag."@da ; f:title "Dinosaurer" ; f:url <https://lex.dk/dinosaurer> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Krokodillernes nærmeste nulevende slægtninge er fuglene."@da ; f:title "Krokodiller" ; f:url <https://lex.dk/krokodiller> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "reptile-and-amphibian" ;
-      f:text "Et firben er et {a:krybdyr}. Krybdyr har skæl eller plader på huden. En salamander er en {b:padde}. Padder har våd hud."@da ]
-    [ f:figure "backbone" ;
+    [ f:figure "clan-skin" ; f:then ( f:dyregrupper-krybdyr-eller-padde f:dyregrupper-fire-ben f:dyregrupper-svoemmer ) ;
+      f:text "Et firben er et {a:krybdyr}. Krybdyr har skæl eller plader på huden. En salamander er en {b:padde}. Padder har våd hud, for de ånder også gennem den. I solen mister de vand, men krybdyrets skæl holder på vandet."@da ;
+      f:sources (
+        [ f:claim "Padder ånder også gennem huden, og slim holder den fugtig."@da ; f:title "Padder, Lex" ; f:url <https://lex.dk/padder> ; f:read "2027-01-02"^^xsd:date ]
+        [ f:claim "Padder mister vand gennem huden på land. Krybdyr gør ikke, for de har skæl eller plader."@da ; f:title "Krybdyr, Lex" ; f:url <https://lex.dk/krybdyr> ; f:read "2027-01-02"^^xsd:date ] ) ]
+    [ f:figure "clan-backbone" ;
       f:text "Alle de dyr, du har set nu, har en {a:rygrad} inde i kroppen. Den er bygget af små stykker, der hedder hvirvler. Derfor hedder dyrene hvirveldyr."@da ]
-    [ f:figure "outer-skeleton" ;
+    [ f:figure "clan-outside" ;
       f:text "En myre har ingen rygrad. Dens skelet sidder uden på kroppen, og dens ben er delt i led. Den er et leddyr."@da ]
-    [ f:figure "legs" ;
+    [ f:figure "clan-count-legs" ; f:then ( f:dyregrupper-ben-i-alt f:dyregrupper-hvirveldyr-eller-leddyr ) ;
       f:text "Der er flere slags leddyr. {a:Insekter}, som myren, har seks ben. {b:Spindlere}, som edderkoppen, har otte. Krabben er et krebsdyr. Den har ti med klosaksene."@da ]
-    [ f:figure "kin-molluscs" ;
+    [ f:figure "clan-claws" ; f:then ( f:dyregrupper-insekt-eller-spindler ) ;
+      f:text "Hvorfor tæller krabbens klosakse med som ben, når skorpionens ikke gør? Krabbens {a:forreste ben} bærer klosaksene. Skorpionens klosakse sidder på et par andre lemmer, foran de otte ben. Derfor er skorpionen en spindler ligesom edderkoppen."@da ;
+      f:sources (
+        [ f:claim "Hos krabber bærer det forreste par ben klosaksene, og de øvrige fire par er til at gå på."@da ; f:title "Krabber, Lex" ; f:url <https://lex.dk/krabber> ; f:read "2027-01-02"^^xsd:date ]
+        [ f:claim "Skorpionens klosakse er omdannede pedipalper på forkroppen."@da ; f:title "Skorpioner, Lex" ; f:url <https://lex.dk/skorpioner> ; f:read "2027-01-02"^^xsd:date ] ) ]
+    [ f:figure "clan-soft" ; f:then ( f:dyregrupper-rygrad-eller-ej f:dyregrupper-leddyr-eller-ej ) ;
       f:text "Dyr uden rygrad er mange ting. Snegle, muslinger og blæksprutter er bløddyr. Regnorme er ledorme. Søstjerner er pighuder. Alle dyr uden rygrad kaldes tilsammen hvirvelløse dyr."@da ;
       f:sources (
         [ f:claim "Snegle, muslinger og blæksprutter er bløddyr."@da ; f:title "Bløddyr" ; f:url <https://lex.dk/bløddyr> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Søstjerner er pighuder."@da ; f:title "Pighuder" ; f:url <https://lex.dk/pighuder> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "kin-count" ;
+    [ f:figure "clan-many" ;
       f:text "Hvem er der flest slags af? Man har fundet cirka {a:1 million} slags insekter. Der er kun godt 6.700 slags pattedyr. Næsten alle dyr er små, og mange har ingen set endnu."@da ;
       f:sources (
         [ f:claim "Der er over 6.700 nulevende arter af pattedyr."@da ; f:title "Pattedyr" ; f:url <https://lex.dk/pattedyr> ; f:read "2026-12-25"^^xsd:date ]
         [ f:claim "Der er beskrevet knap 1 million arter af insekter."@da ; f:title "Insekter" ; f:url <https://lex.dk/insekter> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "kin-tree" ;
-      f:text "Hvorfor passer dyr overhovedet i grupper? Fordi de er i familie. {b:Hunden og hvalen} har en forfader sammen. Går du længere tilbage, er firbenet med, så torsken og til sidst myren. Alt levende er i familie."@da ]
-    [ f:figure "kin-tree" ;
+    [ f:figure "clan-family" ; f:then ( f:dyregrupper-familie-med-anden ) ;
+      f:text "Hvorfor passer dyr overhovedet i grupper? Fordi de er i familie. {a:Hunden og hvalen} har en forfader sammen. Går du længere tilbage, er firbenet med, så torsken og til sidst myren. Alt levende er i familie."@da ]
+    [ f:figure "clan-dna" ; f:then ( f:dyregrupper-hvem-ligner-mest ) ;
       f:text "Hvordan ved man det? Man ser på knogler, på fossiler og på dna. Dna er opskriften inde i cellerne. Jo mere to dyrs opskrifter ligner hinanden, jo nærmere i familie er de. Sådan fandt man hvalens nærmeste familie på land: flodhesten."@da ;
       f:sources (
         [ f:claim "Undersøgelser af dna tyder på, at hvalernes nærmeste nulevende slægtninge er flodhestene."@da ; f:title "Hvalernes evolution" ; f:url <https://lex.dk/hvalernes_evolution> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
-    [ f:figure "reptile-and-amphibian" ;
+    [ f:figure "clan-move" ; f:then ( f:dyregrupper-kan-flyve ) ;
       f:text "Grupperne kan ændre sig, når man ved mere. Engang talte man hvaler med blandt fiskene. Og {a:krybdyr} er en lidt skæv gruppe. Skal den have hele familien med, hører fuglene også til. Det skriver mange biologer nu."@da ;
       f:sources (
+        [ f:claim "I 1500-tallet regnede mange naturforskere hvaler for fisk."@da ; f:title "Cetology, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Cetology> ; f:read "2027-01-02"^^xsd:date ]
         [ f:claim "Biologerne regner ikke krybdyrene for en naturlig gruppe."@da ; f:title "Krybdyr" ; f:url <https://lex.dk/krybdyr> ; f:read "2026-12-25"^^xsd:date ]
       ) ]
   ) ;
   f:tasks (
-    f:dyregrupper-pattedyr-eller-fugl
-    f:dyregrupper-i-havet
-    f:dyregrupper-kan-flyve
-    f:dyregrupper-krybdyr-eller-padde
-    f:dyregrupper-insekt-eller-spindler
-    f:dyregrupper-hvirveldyr-eller-leddyr
     f:dyregrupper-vand-eller-land
     f:dyregrupper-samme-dyr-igen
+    f:dyregrupper-i-havet
+    f:dyregrupper-pattedyr-eller-fugl
     f:dyregrupper-naebdyret
-    f:dyregrupper-leddyr
+    f:dyregrupper-krybdyr-eller-padde
     f:dyregrupper-fire-ben
     f:dyregrupper-svoemmer
-    f:dyregrupper-leddyr-eller-ej
-    f:dyregrupper-fugl-eller-ej
-    f:dyregrupper-familie-med-hunden
-    f:dyregrupper-uden-rygrad
     f:dyregrupper-ben-i-alt
+    f:dyregrupper-hvirveldyr-eller-leddyr
+    f:dyregrupper-insekt-eller-spindler
+    f:dyregrupper-rygrad-eller-ej
+    f:dyregrupper-leddyr-eller-ej
+    f:dyregrupper-familie-med-anden
+    f:dyregrupper-hvem-ligner-mest
+    f:dyregrupper-kan-flyve
+    f:dyregrupper-fugl-eller-ej
+    f:dyregrupper-leddyr
+    f:dyregrupper-uden-rygrad
+    f:dyregrupper-familie-med-hunden
   ) .
 
 f:dyregrupper-pattedyr-eller-fugl a f:SortTask ; f:exercises f:dyregrupper ;
@@ -269,3 +284,23 @@ f:dyregrupper-ben-i-alt a f:NumberTask ; f:exercises f:dyregrupper ;
   f:answer 34 ;
   f:hint "Hvor mange ben har en edderkop, og hvor mange har en myre? Tæl dem på en tegning."@da ;
   f:because "2 edderkopper har 16 ben, og 3 myrer har 18. Sneglen har ingen. Tæl videre fra 16, så er det 34."@da .
+
+f:dyregrupper-familie-med-anden a f:OrderTask ; f:exercises f:dyregrupper ;
+  f:prompt "Hvem er nærmest i familie med anden? Læg den nærmeste først."@da ;
+  f:order ( "struds"@da "krokodille"@da "firben"@da "hund"@da "torsk"@da "myre"@da ) ;
+  f:hint "Hvem er også en fugl? Hvem er fuglenes nærmeste familie, når man ser bort fra fugle? Og hvem har slet ingen rygrad?"@da ;
+  f:because "Strudsen er også en fugl. Krokodillen er nærmere i familie med fuglene, end firbenet er. Hunden er et pattedyr, og den gren delte sig fra endnu tidligere. Torsken har også en rygrad, men den er endnu længere væk, og myren er længst væk."@da ;
+  f:sources ( [ f:claim "Krokodillernes nærmeste nulevende slægtninge er fuglene."@da ; f:title "Krokodiller, Lex" ; f:url <https://lex.dk/krokodiller> ; f:read "2027-01-02"^^xsd:date ] ) .
+
+f:dyregrupper-rygrad-eller-ej a f:NumberTask ; f:exercises f:dyregrupper ;
+  f:prompt "Her er otte dyr: krabbe, haj, regnorm, frø, edderkop, slange, sommerfugl og mariehøne. Hvor mange af dem har ingen rygrad?"@da ;
+  f:answer 5 ;
+  f:hint "Hvem er leddyr? Og hvem af resten er blød hele vejen igennem?"@da ;
+  f:because "Krabben, edderkoppen, sommerfuglen og mariehønen er leddyr, og regnormen er en ledorm. Hajen, frøen og slangen er hvirveldyr. Hajens rygrad er bare af brusk."@da .
+
+f:dyregrupper-hvem-ligner-mest a f:OrderTask ; f:exercises f:dyregrupper ;
+  f:figure "clan-task" ;
+  f:prompt "Forskere finder et nyt dyr og sammenligner et lille stykke af dets dna med fire andre dyr. Bogstaverne er fundet på. Hvem er nærmest i familie med det nye dyr? Læg den nærmeste først."@da ;
+  f:order ( "dyr 2"@da "dyr 4"@da "dyr 1"@da "dyr 3"@da ) ;
+  f:hint "Gå fra venstre mod højre, og tæl, hvor mange bogstaver der er de samme på den samme plads."@da ;
+  f:because "Dyr 2 har 7 bogstaver ens med det nye dyr, dyr 4 har 6, dyr 1 har 5, og dyr 3 har 3. Rigtige forskere sammenligner mange flere bogstaver, for i et kort stykke kan nogle være ens ved et tilfælde."@da .
