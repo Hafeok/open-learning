@@ -1,0 +1,320 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Emnet kræver Naturlig udvælgelse, Mutationer og Krydsningsskemaer.
+#
+# Kontrol af facit:
+# - facit.py tæller udgaverne på figurerne og regner alle svar efter, også rækken en halv, en tredjedel, en fjerdedel.
+# - 1,1 ganget med sig selv 10 gange er 2,59 og 100 gange 13.781. Det gælder, så længe udgaven er sjælden.
+# - Linjerne på pool-drift er tilfældige forløb fra et script: 20 og 2000 udgaver i 40 generationer.
+# - 1 ud af 100 skjulte udgaver giver 1 syg og 198 bærere blandt 10.000. Figuren viser et udsnit.
+# - Belæg: hver linje i teksterne er prøvet som svar.
+#
+# Kilderne står ved det trin eller den opgave, de er belæg for.
+
+f:modul-gener-og-evolution a f:Module ;
+  f:teaches f:gener-og-evolution ;
+  f:question "En birkemåler har den samme farve hele livet. Hvad er det så, der ændrer sig, når arten gør?"@da ;
+  f:steps (
+    [ f:figure "pool-same" ;
+      f:text "I Manchester blev flokken af birkemålere mørk. Men ingen måler skiftede farve. Hver af dem havde de samme gener, fra den var et æg, til den døde. Alligevel blev noget anderledes. Hvad?"@da ]
+    [ f:figure "pool-count" ;
+      f:text "Prøv at tælle noget andet end dyr. Hver måler har to udgaver af farvens gen. Her er 10 målere, altså 20 udgaver. {a:Den mørke udgave} vinder over {b:den lyse}. Hvor mange mørke udgaver kan du finde?"@da ]
+    [ f:figure "pool-box" ;
+      f:text "{a:6 af de 20} er mørke. Det er 3 tiendedele. Det tal hedder udgavens hyppighed. Alle udgaverne tilsammen hedder flokkens genpulje. Forestil dig, at de ligger i én stor kasse."@da ;
+      f:sources (
+        [ f:claim "Hyppigheden er den andel, en udgave udgør, og genpuljen er alle udgaverne i en bestand."@da ; f:title "Hardy-Weinberg-loven, Lex" ; f:url <https://lex.dk/Hardy-Weinberg-loven> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-change" ;
+      f:text "Nu kan vi sige, hvad evolution er. Det er, når hyppighederne i genpuljen ændrer sig fra den ene generation til den næste. Det er altså ikke dyret, der udvikler sig. Det er kassen."@da ;
+      f:sources (
+        [ f:claim "Evolution bliver ofte beskrevet som ændringer i genhyppigheder."@da ; f:title "Evolution, Lex" ; f:url <https://lex.dk/evolution> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-grid" ;
+      f:text "Vil {a:den mørke} så ikke brede sig af sig selv, når den vinder over den lyse? Det troede nogle for over 100 år siden. Prøv det med et skema for hele flokken. Her er én ud af fire udgaver mørk. Vi lader, som om alle mødes tilfældigt."@da ;
+      f:sources (
+        [ f:claim "Den tanke, at en dominant udgave af sig selv bliver hyppigere, var det, Hardys artikel afviste."@da ; f:title "Hardy–Weinberg principle, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Hardy%E2%80%93Weinberg_principle> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-grid" ;
+      f:text "7 af de 16 unger bliver mørke. Men tæl udgaverne. Ét felt har to mørke, og seks felter har én. Det er 8 ud af 32, altså igen {a:én ud af fire}. Ingenting er ændret!"@da ]
+    [ f:figure "pool-same-share" ;
+      f:text "At være dominant er ikke en fordel. Det betyder kun, at udgaven viser sig, også når der kun er én. Kortene bliver blandet og delt ud igen, men der er lige mange af hver. Det kaldes Hardy-Weinberg-loven."@da ;
+      f:sources (
+        [ f:claim "Hyppighederne er konstante, når der ikke er udvælgelse, tilfælde, mutation eller vandring."@da ; f:title "Hardy-Weinberg-loven, Lex" ; f:url <https://lex.dk/Hardy-Weinberg-loven> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-same-share" ;
+      f:text "Reginald Punnett, ham med skemaet, spillede cricket med matematikeren Godfrey Hardy. Hardy løste gåden i 1908. Lægen Wilhelm Weinberg fandt det samme i Tyskland. De kendte ikke hinandens arbejde."@da ;
+      f:sources (
+        [ f:claim "Punnett spillede cricket med Hardy, der fandt princippet uafhængigt af Weinberg."@da ; f:title "Reginald Punnett, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Reginald_Punnett> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Hardy og Weinberg fandt det hver for sig i 1908."@da ; f:title "Hardy–Weinberg principle, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Hardy%E2%80%93Weinberg_principle> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-eyes" ;
+      f:text "Loven kan også bruges baglæns. I Danmark har 64 ud af 100 blå øjne. Regn, som om der kun er ét gen, og blå er skjult. Så skal {b:8 ud af 10} udgaver være blå, for 8 gange 8 er 64. I virkeligheden er flere gener med."@da ;
+      f:sources (
+        [ f:claim "64 procent har blå øjne, og med loven bliver 80 procent af udgaverne blå."@da ; f:title "Hardy-Weinberg-loven, Lex" ; f:url <https://lex.dk/Hardy-Weinberg-loven> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-four" ;
+      f:text "Hvad er loven så god for, når alt står stille i den? Den fortæller, hvad der skal til, før noget sker. Der er fire ting, der kan rykke ved kassen: udvælgelse, tilfælde, vandring og fejl i opskriften. Nu tager vi dem én ad gangen."@da ;
+      f:sources (
+        [ f:claim "De fire er selektion, genetisk drift, migration og mutation."@da ; f:title "Hardy-Weinberg-loven, Lex" ; f:url <https://lex.dk/Hardy-Weinberg-loven> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-birds" ;
+      f:text "Først udvælgelse. Her er 16 målere, og 4 af de 32 udgaver er {a:mørke}. Det er en ottendedel. Så kommer fuglene og tager 6 af de lyse."@da ]
+    [ f:figure "pool-birds-after" ;
+      f:text "Nu er der 10 målere og 20 udgaver. {a:4 af dem} er mørke, altså en femtedel. Hyppigheden er vokset fra en ottendedel, og der er ikke kommet en eneste ny mørk. Fuglene ser kun farver. Alligevel er det gener, de sorterer."@da ]
+    [ f:figure "pool-interest" ;
+      f:text "Hvor stor skal fordelen være? Tænk på {a:en sjælden udgave}, der giver en tiendedel flere unger. Efter 10 generationer er der 2,6 gange så mange. Efter 100 generationer er der over 13.000 gange så mange. Til sidst går det langsomt, for så er der næsten ingen uden den at vinde over."@da ]
+    [ f:figure "pool-hide" ;
+      f:text "Kan udvælgelsen så også fjerne alt det dårlige? Tænk på en udgave, der kun gør syg, når man har to. Er 1 ud af 100 udgaver sådan, bliver kun 1 ud af 10.000 syge. Men {b:198 af dem} har én og mærker ingenting. Dem kan udvælgelsen ikke se."@da ]
+    [ f:figure "pool-two-left" ;
+      f:text "Lad os regne på det. Halvdelen af udgaverne er {b:dårlige}. Hver fjerde unge får to og dør. Tilbage er tre lige store dele: én uden og to med en skjult. Af deres 6 udgaver er 2 dårlige, altså en tredjedel."@da ]
+    [ f:figure "pool-row" ;
+      f:text "Nu er 1 ud af 3 udgaver {b:dårlig}. Tegn 3 gange 3 felter. Ét felt dør, og 8 er tilbage. 4 af dem har én dårlig. Det er 4 ud af 16 udgaver, altså en fjerdedel."@da ]
+    [ f:figure "pool-row" ;
+      f:text "Bliv ved, og der kommer et mønster: en halv, en tredjedel, en fjerdedel, en femtedel. Skridtene bliver mindre, for to dårlige mødes sjældnere, når der er få. Fra 1 ud af 100 til 1 ud af 200 tager det 100 generationer. Imens kommer der nye fejl."@da ;
+      f:sources (
+        [ f:claim "Sjældne arvelige sygdomme bliver ved at findes, fordi nye mutationer opvejer dem, der bliver fjernet."@da ; f:title "Populationsgenetik, Lex" ; f:url <https://lex.dk/populationsgenetik> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-balance" ;
+      f:text "Du kender seglcellerne. To {b:segl-udgaver} gør syg, og uden nogen er man svag over for malaria. {a:Én af hver} klarer sig bedst. Men to af dem kan godt få børn med to eller ingen. Så begge udgaver bliver i kassen."@da ;
+      f:sources (
+        [ f:claim "Den, der har én af hver, klarer malaria bedst, og derfor bliver begge udgaver i bestanden."@da ; f:title "Populationsgenetik, Lex" ; f:url <https://lex.dk/populationsgenetik> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-balance" ;
+      f:text "Flytter folk til et sted uden malaria, er der ingen fordel mere. Så falder hyppigheden lidt for hver generation. Udgaven selv er den samme. Det er stedet, der bestemmer, om den er god."@da ;
+      f:sources (
+        [ f:claim "Uden malaria falder hyppigheden af segl-udgaven for hver generation."@da ; f:title "Populationsgenetik, Lex" ; f:url <https://lex.dk/populationsgenetik> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-bag" ;
+      f:text "Den næste er tilfælde. Læg 2 {a:røde} og 2 {b:blå} brikker i en pose, og hav nogle flere liggende. Træk én uden at kigge, skriv farven op, og læg den tilbage. Gør det 4 gange. Læg de 4 farver i posen som næste generation, og begynd forfra."@da ;
+      f:sources (
+        [ f:claim "Tilfældige træk fra en krukke med to farver er den almindelige måde at vise genetisk drift på."@da ; f:title "Genetic drift, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Genetic_drift> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-bag" ;
+      f:text "Efter nogle runder er alle brikker den samme farve. Den anden kommer kun igen udefra eller ved en ny fejl. Ingen af farverne var bedre. Det hedder genetisk drift. Udgaver kan altså vinde på rent held."@da ;
+      f:sources (
+        [ f:claim "Genetisk drift er tilfældige ændringer i genpuljen, og i små bestande mistes udgaver hurtigt."@da ; f:title "Genetisk drift, Lex" ; f:url <https://lex.dk/genetisk_drift> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-drift" ;
+      f:text "Hver linje er en flok, som computeren har trukket lod for. I de små flokke ender mange linjer helt oppe eller helt nede. I den store flok sker der næsten ingenting. Held jævner sig ud, når der er mange. Du kender det fra mønter."@da ]
+    [ f:figure "pool-island" ;
+      f:text "I 1775 ramte en storm øen Pingelap i Stillehavet. Kun omkring 20 overlevede. Én af dem bar en {b:skjult udgave}, der gør helt farveblind. I dag er mellem 1 ud af 20 og 1 ud af 10 på øen farveblinde. I USA er det 1 ud af 33.000."@da ;
+      f:sources (
+        [ f:claim "Omkring 20 overlevede stormen i 1775, én var bærer, og næsten 10 procent er i dag helt farveblinde."@da ; f:title "Pingelap, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Pingelap> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Andre tal siger cirka 5 procent."@da ; f:title "Achromatopsia, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Achromatopsia> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-island" ;
+      f:text "Var udgaven god for noget? Nej, den, der bar den, overlevede bare. Før var udgaven sjælden, og nu var den 1 ud af 40. Når en flok bliver meget lille og så vokser igen, hedder det en flaskehals."@da ;
+      f:sources (
+        [ f:claim "En flaskehals er, når en bestand bliver meget lille og mister variation."@da ; f:title "Population bottleneck, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Population_bottleneck> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-island" ;
+      f:text "Men hvordan blev 1 ud af 40 til så mange? Flokken var stadig lille, så held kunne flytte udgaven endnu mere. Og på en lille ø bliver alle snart i familie med hinanden. Så mødes to {b:skjulte udgaver} oftere."@da ;
+      f:sources (
+        [ f:claim "Få overlevende, indavl og hurtig vækst gjorde udgaven almindelig på øen."@da ; f:title "Pingelap, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Pingelap> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-seals" ;
+      f:text "I 1800-tallet blev den nordlige søelefant jagtet, til der måske kun var 20 til 40 tilbage. Nu er der over 200.000. Men de er næsten ens, for alle udgaver kommer fra de få. Kommer der en ny sygdom, er der ikke mange forskelle at vælge imellem."@da ;
+      f:sources (
+        [ f:claim "Bestanden faldt til måske 20-40 dyr og er nu over 200.000, men med meget lille variation."@da ; f:title "Northern elephant seal, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Northern_elephant_seal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-panther" ;
+      f:text "Den tredje er vandring. Pumaerne i Florida var så få, at de parrede sig med deres familie. Så mødes to skjulte fejl oftere, også selv om hyppigheden er den samme. Hver femte puma havde hul i hjertet."@da ;
+      f:sources (
+        [ f:claim "21 procent af de undersøgte pumaer havde et hul i hjertets væg."@da ; f:title "De Novo Assembly and Annotation from Parental and F1 Puma Genomes of the Florida Panther, G3 2019" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC6829145> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-panther" ;
+      f:text "I 1995 satte man {b:8 hunner fra Texas} ud. De bar andre udgaver med. I 2018 var de under 30 voksne blevet til mellem 120 og 230 dyr."@da ;
+      f:sources (
+        [ f:claim "I 1995 blev otte hunner fra Texas flyttet til Florida for at vende indavlen, og det lykkedes."@da ; f:title "Genetic rescue of Florida panthers reduced homozygosity but did not swamp ancestral genotypes, PNAS 2025" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC12337334> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Flokken voksede fra under 30 voksne til 120-230 dyr i 2018."@da ; f:title "De Novo Assembly and Annotation from Parental and F1 Puma Genomes of the Florida Panther, G3 2019" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC6829145> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-tibet" ;
+      f:text "Vandring kan hente en udgave langt væk fra. Mange i Tibet har {a:en udgave}, der hjælper kroppen, hvor luften er tynd. Den ligner den, man har fundet hos denisovaerne. Det var et andet slags menneske, som ikke findes mere. De to folk må have fået børn sammen."@da ;
+      f:sources (
+        [ f:claim "Tibetanernes udgave af genet EPAS1 kommer fra denisovaer eller deres slægtninge."@da ; f:title "Altitude adaptation in Tibetans caused by introgression of Denisovan-like DNA, Nature 2014" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC4134395> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-stickleback" ;
+      f:text "Den fjerde er fejl i opskriften. Kun de laver noget helt nyt. Men tit ligger noget gammelt klar. Hundestejler i havet har {a:plader} på siden, som beskytter dem. Nogle få bærer én udgave, der giver færre plader."@da ;
+      f:sources (
+        [ f:claim "Nogle vilde havfisk bærer én udgave med få plader."@da ; f:title "Genetics of sticklebacks’ lateral plates, Ecology and Evolution 2016" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC4829042> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-stickleback" ;
+      f:text "Kommer fiskene op i en sø, bliver udgaven med færre plader hurtigt almindelig. Det er sket i sø efter sø. Hvorfor det er bedre dér, ved forskerne ikke helt. Men naturen skal ikke opfinde udgaven hver gang. Jo flere forskelle der ligger i kassen, jo hurtigere kan en flok følge med."@da ;
+      f:sources (
+        [ f:claim "Fisk med få plader er kommet i sø efter sø, tit hurtigt, fordi udgaven lå klar i havet."@da ; f:title "Genetics of sticklebacks’ lateral plates, Ecology and Evolution 2016" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC4829042> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-cave" ;
+      f:text "Hvorfor har nogle fisk i mørke grotter ingen øjne? Det er ikke, fordi de brugte dem for lidt. En fejl i øjets gener gør bare ingen skade i mørke. Så den bliver ikke sorteret fra, og den kan blive almindelig ved held."@da ]
+    [ f:figure "pool-cave" ;
+      f:text "Og øjne koster. Hos en lille fisk i hvile går 15 ud af 100 dele af energien til synet. I grotten er der kun lidt mad. Så en fisk, der sparer den energi, kan klare sig bedre. Her trækker held og udvælgelse samme vej."@da ;
+      f:sources (
+        [ f:claim "Synet koster 15 procent af energien i hvile hos en fisk på 1 gram."@da ; f:title "The energetic cost of vision and the evolution of eyeless Mexican cavefish, Science Advances 2015" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC4643782> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-neutral" ;
+      f:text "Hvad betyder mest, udvælgelse eller held? I 1968 sagde Motoo Kimura, at de fleste ændringer i dna hverken er gode eller dårlige. De bliver almindelige ved et tilfælde. Forskere er stadig uenige om, hvor stor en del det gælder. Men næb og vinger bliver ikke til ved held."@da ;
+      f:sources (
+        [ f:claim "Kimura foreslog i 1968, at det meste af variationen i dna skyldes drift af neutrale udgaver."@da ; f:title "Neutral theory of molecular evolution, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Neutral_theory_of_molecular_evolution> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-kin" ;
+      f:text "Hvorfor dør en bi for sin bikube? Arbejderbien får normalt ikke selv unger. Det gør dronningen, dens mor. Så biens udgaver kan kun komme videre gennem familien. En udgave, der får den til at hjælpe, kan altså brede sig."@da ;
+      f:sources (
+        [ f:claim "Hos honningbier overlader arbejderne det til deres mor at få unger."@da ; f:title "Kin selection, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Kin_selection> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-kin" ;
+      f:text "Hos mennesker kan man regne på det. Tænk på de udgaver, du fik fra dine forældre. En søskende har fået cirka halvdelen af de samme. To søskende har altså tilsammen cirka lige så mange, som du selv har. Bier er lidt mere i familie, for deres far har kun én udgave af hvert gen."@da ;
+      f:sources (
+        [ f:claim "En egenskab kan sprede sig, når den redder slægtninge, der bærer de samme anlæg, fx to søskende eller otte fætre og kusiner."@da ; f:title "Kinselektion, Lex" ; f:url <https://lex.dk/kinselektion> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-flasks" ;
+      f:text "Kan man se det ske? I 1988 satte Richard Lenski den samme bakterie i 12 kolber. De har nået over 80.000 generationer. Efter cirka 31.500 skete der noget i {a:én af kolberne}. Dens bakterier kunne spise et stof, de andre ikke kan bruge."@da ;
+      f:sources (
+        [ f:claim "Forsøget begyndte i 1988 med 12 ens bestande og passerede 80.000 generationer i 2024."@da ; f:title "E. coli long-term evolution experiment, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/E._coli_long-term_evolution_experiment> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Én bestand kunne efter 31.500 generationer bruge citrat."@da ; f:title "Historical contingency and the evolution of a key innovation in Escherichia coli, PNAS 2008" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC2430337> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-freezer" ;
+      f:text "Nogle af bakterierne bliver frosset ned hver 500. generation. De kan tøs op og lever videre. Så kan man lade {b:de gamle} kæmpe mod {a:de nye}. Det er, som om et fossil kunne vågne og løbe om kap med sine oldebørn."@da ;
+      f:sources (
+        [ f:claim "Prøver fryses for hver 500 generationer og kan bringes til live igen."@da ; f:title "Historical contingency and the evolution of a key innovation in Escherichia coli, PNAS 2008" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC2430337> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-freezer" ;
+      f:text "Hvorfor skete det kun i én kolbe? Forskerne tøede {b:gamle bakterier} op og lod dem prøve igen. De tidligste lærte det aldrig. Nogle af {a:de senere} gjorde. Der skulle altså ske en anden fejl først, før den nye kunne virke."@da ;
+      f:sources (
+        [ f:claim "Evnen kom kun igen fra senere prøver, så en tidligere mutation havde banet vejen."@da ; f:title "Historical contingency and the evolution of a key innovation in Escherichia coli, PNAS 2008" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC2430337> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "pool-no-top" ;
+      f:text "Bliver livet så bedre og bedre? Nej. En udgave bliver hyppig, fordi den blev givet videre dér, hvor den var. Der er ingen plan og ingen øverste plads. En bakterie i dag har lige så lang en historie bag sig som du."@da ]
+    [ f:figure "pool-hand" ;
+      f:text "Det, der ændrer sig, er altså genpuljen. Du er en lille håndfuld, som er trukket op af den, to af næsten hvert gen. Kroppen holder ét liv. Men nogle af udgaverne er mange tusind år gamle. De bliver delt ud igen og igen, og det er deres hyppighed, der ændrer sig."@da ]
+  ) ;
+  f:tasks (
+    f:gener-og-evolution-taelle-udgaver
+    f:gener-og-evolution-halvtreds-generationer
+    f:gener-og-evolution-hvad-er-evolution
+    f:gener-og-evolution-fuglene-tager-tolv
+    f:gener-og-evolution-baglaens-fra-hvid
+    f:gener-og-evolution-skjulte-baerere
+    f:gener-og-evolution-hvornaar-en-tiendedel
+    f:gener-og-evolution-hvad-rykkede
+    f:gener-og-evolution-fra-fejl-til-oe
+    f:gener-og-evolution-nye-i-soeen
+    f:gener-og-evolution-fisken-uden-oejne
+    f:gener-og-evolution-halvsoeskende
+    f:gener-og-evolution-en-ud-af-seksten
+  ) .
+
+f:gener-og-evolution-taelle-udgaver a f:NumberTask ; f:exercises f:gener-og-evolution ;
+  f:figure "pool-count-task" ;
+  f:prompt "Her er 8 målere. Det store bogstav er den mørke udgave. Hvor stor en del af alle udgaverne er mørke? Skriv en brøk."@da ;
+  f:answer "3/8" ;
+  f:hint "Tæl bogstaver og ikke målere. Hvor mange udgaver har 8 målere tilsammen?"@da ;
+  f:because "6 af de 16 udgaver er mørke, og det er 3 ottendedele. Men 5 af de 8 målere ser mørke ud. Det, man ser, og det, man tæller, er ikke det samme."@da .
+
+f:gener-og-evolution-halvtreds-generationer a f:NumberTask ; f:exercises f:gener-og-evolution ;
+  f:prompt "I en meget stor flok er en femtedel af udgaverne mørke. Mørk er dominant. Ingen af farverne giver en fordel, og der sker hverken fejl eller vandring. Hvor stor en del er mørke efter 50 generationer?"@da ;
+  f:answer "1/5" ;
+  f:hint "Hvad sker der med hyppigheden, når kortene bare bliver blandet og delt ud igen?"@da ;
+  f:because "Den er stadig en femtedel. En dominant udgave bliver ikke hyppigere af at vinde i det enkelte dyr."@da .
+
+f:gener-og-evolution-hvad-er-evolution a f:EvidenceTask ; f:exercises f:gener-og-evolution ;
+  f:prompt "Der sker meget med kaninerne på en ø. Peg på den linje, der viser, at flokken har udviklet sig."@da ;
+  f:passage f:tekst-kaninerne-paa-oeen ;
+  f:evidence ( "Den mørke udgave gik fra 1 ud af 10 til 1 ud af 4."@da ) ;
+  f:hint "Hvilken linje handler om genpuljen?"@da ;
+  f:because "Mere mad, flere dyr, ar og ting, man lærer, ændrer ikke hyppigheden af nogen udgave. Kun den ene linje tæller udgaver."@da .
+
+f:gener-og-evolution-fuglene-tager-tolv a f:NumberTask ; f:exercises f:gener-og-evolution ;
+  f:prompt "I en flok er der 20 målere. 4 af dem har én mørk og én lys udgave. De andre har to lyse. Fuglene æder 12 af de lyse. Hvor stor en del af udgaverne er nu mørke?"@da ;
+  f:answer "1/4" ;
+  f:hint "Hvor mange målere er der tilbage, og hvor mange udgaver har de?"@da ;
+  f:because "Der er 8 målere og 16 udgaver tilbage. 4 af dem er mørke, altså en fjerdedel. Før var det 4 ud af 40, altså en tiendedel."@da .
+
+f:gener-og-evolution-baglaens-fra-hvid a f:NumberTask ; f:exercises f:gener-og-evolution ;
+  f:prompt "I en stor flok kaniner mødes forældrene tilfældigt. 9 ud af 100 er hvide. En kanin er kun hvid, når den har to hvide udgaver. Hvor stor en del af alle udgaverne er hvide?"@da ;
+  f:answer "3/10" ;
+  f:hint "Tænk på skemaet med de blå øjne. Hvilket tal ganget med sig selv giver 9?"@da ;
+  f:because "3 gange 3 er 9, og 10 gange 10 er 100. Så 3 ud af 10 udgaver er hvide. Men kun 9 ud af 100 kaniner er det."@da .
+
+f:gener-og-evolution-skjulte-baerere a f:NumberTask ; f:exercises f:gener-og-evolution ;
+  f:prompt "I en stor flok på 1000 dyr mødes forældrene tilfældigt. En tiendedel af udgaverne er dårlige. Dyr med to dårlige er syge. Cirka hvor mange dyr har præcis én dårlig?"@da ;
+  f:answer 180 ;
+  f:hint "Tegn et skema med 10 gange 10 felter. Én søjle og én række er dårlige."@da ;
+  f:because "I skemaet har 9 plus 9, altså 18 af de 100 felter, præcis én. Det bliver 180 dyr. Kun 10 er syge. Så for hver syg er der 18, der bærer den skjult."@da .
+
+f:gener-og-evolution-hvornaar-en-tiendedel a f:NumberTask ; f:exercises f:gener-og-evolution ;
+  f:prompt "Dyr med to dårlige udgaver får aldrig unger. Hyppigheden af den dårlige bliver så en halv, en tredjedel, en fjerdedel og så videre. Hvor mange generationer går der fra en halv til en tiendedel?"@da ;
+  f:answer 8 ;
+  f:hint "Hvor mange generationer går der fra en halv til en fjerdedel?"@da ;
+  f:because "Tallet under stregen vokser med 1 for hver generation. Fra 2 til 10 er der 8. Fra en tiendedel til en hundrededel tager det 90 mere."@da .
+
+f:gener-og-evolution-hvad-rykkede a f:SortTask ; f:exercises f:gener-og-evolution ;
+  f:prompt "Her er seks ting, der ændrer en genpulje. Hvad er det, der rykker?"@da ;
+  f:groups (
+    [ f:label "udvælgelse"@da ; f:cards ( f:kort-gener-og-evolution-fugle f:kort-gener-og-evolution-froe ) ]
+    [ f:label "tilfælde"@da ; f:cards ( f:kort-gener-og-evolution-storm f:kort-gener-og-evolution-dam ) ]
+    [ f:label "vandring"@da ; f:cards ( f:kort-gener-og-evolution-puma f:kort-gener-og-evolution-pollen ) ]
+  ) ;
+  f:hint "Spørg først, om nogen kom udefra. Spørg så, om det var egenskaben, der afgjorde, hvem der klarede sig."@da ;
+  f:because "Stormen er ligeglad med, hvem den rammer, men fuglene er ikke. Og hvilke tre fisk der er tilbage i dammen, er også et lod. Begge dele kan gøre en udgave sjælden. Men kun ved udvælgelse er det egenskaben, der afgør det."@da .
+
+f:gener-og-evolution-fra-fejl-til-oe a f:OrderTask ; f:exercises f:gener-og-evolution ;
+  f:prompt "Læg det, der skete på den lille ø, i rækkefølge."@da ;
+  f:order ( "Der sker en fejl i ét gen"@da "En storm dræber næsten alle på øen"@da "En af de få overlevende bærer fejlen skjult"@da "De overlevendes børn fylder øen igen"@da "To bærere får et barn sammen"@da "Et barn kan slet ikke se farver"@da ) ;
+  f:hint "Hvor mange led skal der gå, før to bærere kan mødes?"@da ;
+  f:because "Fejlen lå skjult i flere led. Først da mange på øen var kommet af den samme person, kunne to skjulte udgaver mødes."@da ;
+  f:sources (
+    [ f:claim "Farveblindheden viste sig først i fjerde generation efter stormen."@da ; f:title "Pingelap, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Pingelap> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:gener-og-evolution-nye-i-soeen a f:NumberTask ; f:exercises f:gener-og-evolution ;
+  f:prompt "I en sø har fiskene 100 udgaver af et gen, og 20 af dem er røde. Så svømmer der nye fisk ind. De har også 100 udgaver, og alle er røde. Hvor stor en del er røde nu?"@da ;
+  f:answer "3/5" ;
+  f:hint "Hvor mange udgaver er der i alt? Hvor mange af dem er røde?"@da ;
+  f:because "120 af de 200 er røde, og det er 3 femtedele. Det var en femtedel før. Ingen døde, og ingen fik unger. Vandring alene kan gøre det."@da .
+
+f:gener-og-evolution-fisken-uden-oejne a f:EvidenceTask ; f:exercises f:gener-og-evolution ;
+  f:prompt "Hvorfor har fisken i grotten ingen øjne? Peg på den linje, der forklarer det rigtigt."@da ;
+  f:passage f:tekst-fisken-i-grotten ;
+  f:evidence ( "Fisk uden øjne sparede energi og fik flere unger."@da ) ;
+  f:hint "Hvilken linje siger noget om, hvem der får unger?"@da ;
+  f:because "Fiskene uden øjne fik flere unger, og ungerne arvede det. Det, der bliver slidt eller ønsket, går ikke i arv."@da .
+
+f:gener-og-evolution-halvsoeskende a f:NumberTask ; f:exercises f:gener-og-evolution ;
+  f:prompt "To helsøskende har cirka halvdelen af udgaverne til fælles. To af dem svarer altså til dig selv. Halvsøskende deler kun én forælder og har en fjerdedel til fælles. Hvor mange halvsøskende svarer til dig selv?"@da ;
+  f:answer 4 ;
+  f:hint "Hvor mange fjerdedele skal der til en hel?"@da ;
+  f:because "4 gange en fjerdedel er 1. En forsker sagde for sjov, at det var fair at dø for to søskende. Eller for otte fætre og kusiner."@da ;
+  f:sources (
+    [ f:claim "J.B.S. Haldane sagde, at han ville dø for to brødre eller otte fætre."@da ; f:title "Kin selection, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Kin_selection> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:gener-og-evolution-en-ud-af-seksten a f:NumberTask ; f:exercises f:gener-og-evolution ;
+  f:prompt "I en stor flok mødes forældrene tilfældigt. 1 ud af 16 unger får to dårlige udgaver og dør. Hvor stor en del af udgaverne er dårlige hos de unger, der er tilbage? Skriv en brøk."@da ;
+  f:answer "1/5" ;
+  f:hint "Tegn 4 gange 4 felter. Hvor mange unger har præcis én dårlig udgave?"@da ;
+  f:because "Før var det en fjerdedel, for 4 gange 4 er 16. Nu er 15 unger tilbage med 30 udgaver. 6 unger har én dårlig, og 6 ud af 30 er en femtedel."@da .
+
+f:tekst-kaninerne-paa-oeen a f:Passage ; f:lines (
+    "Kaninerne blev tykkere, da der var meget græs."@da
+    "Flokken voksede fra 100 til 200 kaniner."@da
+    "Én kanin mistede et øre i en kamp."@da
+    "Den mørke udgave gik fra 1 ud af 10 til 1 ud af 4."@da
+    "Ungerne lærte at løbe, når høgen kom."@da
+    "De gravede flere huller end før."@da
+  ) .
+
+f:tekst-fisken-i-grotten a f:Passage ; f:lines (
+    "Øjnene blev slidt op af at lede i mørket."@da
+    "Fisken lukkede øjnene så længe, at de groede til."@da
+    "Fisk uden øjne sparede energi og fik flere unger."@da
+    "Hver fisk fik mindre øjne, jo ældre den blev."@da
+    "Fisken ønskede at spare på energien."@da
+    "Grottens vand opløste øjnene lidt hvert år."@da
+  ) .
+
+f:kort-gener-og-evolution-fugle a f:Card ; f:label "fugle æder de lyse"@da ; f:figure "pool-card-bird" ; f:source <https://lex.dk/evolution> .
+f:kort-gener-og-evolution-froe a f:Card ; f:label "kun store næb kan åbne frøene"@da ; f:figure "pool-card-seed" ; f:source <https://lex.dk/evolution> .
+f:kort-gener-og-evolution-storm a f:Card ; f:label "en storm dræber i flæng"@da ; f:figure "pool-card-storm" ; f:source <https://lex.dk/genetisk_drift> .
+f:kort-gener-og-evolution-dam a f:Card ; f:label "tre tilfældige fisk overlever en tørke"@da ; f:figure "pool-card-pond" ; f:source <https://lex.dk/genetisk_drift> .
+f:kort-gener-og-evolution-puma a f:Card ; f:label "en puma kommer fra en anden flok"@da ; f:figure "pool-card-puma" ; f:source <https://lex.dk/populationsgenetik> .
+f:kort-gener-og-evolution-pollen a f:Card ; f:label "vinden bærer pollen fra en anden mark"@da ; f:figure "pool-card-pollen" ; f:source <https://lex.dk/populationsgenetik> .

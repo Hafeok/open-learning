@@ -1,0 +1,164 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit:
+# - Et script finder det mindste tal i hver række af tabellen og derefter det største af dem.
+# - Det tæller spillerne i figurens felter og grenene på træet og regner skudopgaven ud igen.
+# - Med chancerne 1/3 og 1/5 er det svage hold foran i 20 procent af kampene efter 4 skud hver og i godt 1 procent efter 100. Det er regnet med binomialfordelingen.
+# - Tabellernes tal er opdigtede og står kun for eksemplet. Det siger teksten.
+# - Et trin uden kilde siger noget, man selv kan se, prøve eller tænke sig til.
+
+f:modul-taktik a f:Module ;
+  f:teaches f:taktik ;
+  f:question "Hvordan kan et svagere hold slå et stærkere?"@da ;
+  f:steps (
+    [ f:figure "tactic-weak-strong" ;
+      f:text "{b:Det ene hold} har de hurtigste og stærkeste spillere. Alligevel taber det af og til til {a:det andet}. Hvordan kan det lade sig gøre? Ordet taktik er græsk og betyder at ordne eller stille op. Man kan altså vinde på, hvordan man står."@da ;
+      f:sources (
+        [ f:claim "Ordet taktik kommer af græsk og handler om at ordne eller opstille."@da ; f:title "Taktik, Lex" ; f:url <https://lex.dk/taktik> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "tactic-two-one" ;
+      f:text "Begynd med to mod en. Går {b:forsvareren} til {a:bolden}, er vennen fri. Går forsvareren til vennen, er vejen fri. Selv den bedste forsvarer kan ikke være to steder. Det er hele taktikkens grundtanke."@da ]
+    [ f:figure "tactic-overload" ;
+      f:text "Her er 5 mod 5, så holdene er lige mange. Men i venstre side er det {a:3 mod 2}. Det svage hold har samlet sine kræfter ét sted. Dér er de flest. Til gengæld er de for få på den anden side."@da ]
+    [ f:figure "tactic-switch" ;
+      f:text "Forsvaret ser det og flytter sig. Så sender man bolden til den anden side, for den flyver hurtigere, end nogen kan løbe. Dér står {a:én helt fri}. Den tomme side var altså en del af planen."@da ]
+    [ f:figure "tactic-symbols" ;
+      f:text "Trænere tegner det på en tavle. {a:Rund} er os, og {b:firkant} er dem. Fuld pil er et løb, stiplet pil er en aflevering, og en bølge er en dribling. Med få tegn kan man skrive et helt angreb ned, ligesom noder til musik."@da ]
+    [ f:figure "tactic-plan-tree" ;
+      f:text "En god plan er et træ med grene. Først gør vi noget. Så ser vi, hvad {b:modstanderen} gør, og vi har {a:et svar} klar til begge dele. Du kender det fra skak. Tænk på det bedste modtræk, før du flytter."@da ]
+    [ f:figure "tactic-table" ;
+      f:text "Hvilket angreb er bedst? Lad os sige, at et hold har prøvet tre angreb mod tre forsvar og talt mål. {a:Kanten} giver 7 mål mod {b:det tætte forsvar}, for siderne er tomme. Mod det brede giver den kun 1. Så svaret er: Det kommer an på, hvad de andre gør."@da ;
+      f:sources (
+        [ f:claim "Hvad der er det bedste valg i et spil, afhænger som regel af, hvad de andre gør."@da ; f:title "Spilteori, Lex" ; f:url <https://lex.dk/spilteori> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "tactic-table-worst" ;
+      f:text "Modstanderen er ikke dum. De vælger det forsvar, der er værst for dig. Så kig efter {a:det mindste tal} i hver række: 1, 2 og 4. Vælg den række, hvor det mindste er størst. Trekanten giver mindst cirka 4 mål ud af 10 forsøg, uanset hvad de gør."@da ;
+      f:sources (
+        [ f:claim "Man kan vælge det træk, hvor det værste udfald er så godt som muligt."@da ; f:title "Minimax, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Minimax> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "tactic-rps" ;
+      f:text "Nogle gange er der intet bedste valg. Sten slår saks, saks slår papir, og papir slår sten. {a:Ringen} har ingen top. Vælger du altid sten, taber du til den, der opdager det. Så er det bedste at blande, så ingen kan gætte dig."@da ]
+    [ f:figure "tactic-table-worst" ;
+      f:text "Skal du blande eller vælge det sikre? Spørg: Vil nogen skifte, når de ser den andens valg? Mod forsvaret mand er {a:trekanten} bedst, og mod trekanten slipper intet forsvar færre mål ind end mand. Så ingen skifter. I sten, saks og papir vil taberen altid skifte, og så må man blande."@da ;
+      f:sources (
+        [ f:claim "Et spil er i ligevægt, når ingen kan få mere ud af at skifte sit eget valg, mens de andre holder fast i deres."@da ; f:title "Nash equilibrium, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Nash_equilibrium> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "tactic-mix" ;
+      f:text "Sådan er det med straffespark. Sparker du altid {a:til venstre}, ved målmanden det snart. Bland {b:højre} og venstre uden mønster. Det er sværere, end det lyder, for hjernen laver let et mønster uden at mærke det."@da ]
+    [ f:figure "tactic-keeper" ;
+      f:text "Målmanden må tit springe, før bolden er sparket. Ellers er det for sent at nå ud til stolpen. Så målmanden gætter. I en undersøgelse blev målmanden næsten aldrig stående i midten. Men hvis alle skød dér, ville målmanden blive stående."@da ;
+      f:sources (
+        [ f:claim "I 395 straffespark blev målmanden stående i midten i under 3 procent."@da ; f:title "The Interplay of Goalkeepers and Penalty Takers Affects Their Chances of Success" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC7985061/> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "tactic-man-zone" ;
+      f:text "Forsvaret har også taktik. I mand mod mand følger hver sin angriber, og i zone passer hver sit {b:felt}. Det første er let at forstå, men {a:angriberne} kan løbe rundt med dem. Det andet sparer kræfter. Men mellem to felter kan begge forsvarere tro, at angriberen er den andens."@da ;
+      f:sources (
+        [ f:claim "I basketball skelner man mellem personlig opdækning og zoneopdækning."@da ; f:title "Basketball, Lex" ; f:url <https://lex.dk/basketball> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "tactic-screen" ;
+      f:text "Hver taktik har en modtaktik. Følger de jer én og én, så stil {a:en mur}. En medspiller står helt stille. Du løber så tæt forbi, at {b:din forsvarer} støder på muren. I basketball er det lovligt, når muren står stille."@da ;
+      f:sources (
+        [ f:claim "En screening er lovlig, når spilleren, der spærrer, står stille."@da ; f:title "Screen (sports), Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Screen_(sports)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "tactic-zone-two" ;
+      f:text "Mod zone hjælper muren mindre, for ingen følger dig hele vejen. Send i stedet bolden hurtigt fra side til side, så {b:felterne} må flytte sig. Eller stil to {a:angribere} i det samme felt. Så er det igen to mod en. Læg mærke til mønstret: Find det, forsvaret har valgt fra."@da ]
+    [ f:figure "tactic-counter" ;
+      f:text "Et svagt hold kan også lade de andre komme. Det står tæt og venter. Når det stærke hold har sendt næsten alle frem, er der {a:tom bane} bag dem. Tager man bolden dér, er der pludselig langt mellem {b:forsvarerne}. Det kaldes et kontraangreb."@da ;
+      f:sources (
+        [ f:claim "Et hold, der presser højt oppe på banen, er sårbart over for kontraangreb."@da ; f:title "Association football tactics, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Association_football_tactics> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "tactic-few-shots" ;
+      f:text "{b:Det stærke hold} rammer hver tredje gang, og {a:det svage} hver femte. Skyder de begge 4 gange, er det svage hold foran i cirka 20 ud af 100 kampe. Skyder de begge 100 gange, sker det kun i cirka 1 ud af 100. Det svage hold vil derfor gerne have en langsom kamp med få chancer."@da ]
+    [ f:figure "tactic-few-shots" ;
+      f:text "Hvorfor betyder held mindre, når der er mange skud? Ét heldigt skud er meget ud af 4, men næsten intet ud af 100. Heldet forsvinder ikke, men det fylder mindre og mindre. Tilbage står forskellen på, hvor godt {b:de stærke} og {a:de svage} rammer."@da ]
+    [ f:figure "tactic-total" ;
+      f:text "I 1970'erne blev Holland berømt for en måde at spille på. Når en spiller løb frem, tog en anden {b:den tomme plads}. Alle kunne spille alle pladser. Så kunne {a:enhver} dukke op foran målet, uden at der blev et hul bagved. Det kaldes totalfodbold."@da ;
+      f:sources (
+        [ f:claim "I totalfodbold kan alle markspillere overtage hinandens pladser, så holdet beholder sin form."@da ; f:title "Total Football, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Total_Football> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "tactic-plan-tree" ;
+      f:text "Planen holder ikke altid, for {b:modstanderen} har også én. Derfor taler man sammen undervejs og skifter gren. En plan, alle kender, er bedre end en perfekt plan, som kun én har forstået."@da ]
+    [ f:figure "tactic-overload" ;
+      f:text "Så hvordan slår det svage hold det stærke? Det vælger, hvor kampen skal stå. Det bliver flest ét sted, {a:3 mod 2}. Det skjuler sin plan og finder det sted, modstanderen har valgt fra. Styrke er også, hvor du bruger den."@da ]
+  ) ;
+  f:tasks (
+    f:taktik-sikreste
+    f:taktik-svar-paa-tre
+    f:taktik-fylde-op
+    f:taktik-grene
+    f:taktik-skud
+    f:taktik-overtal-kort
+    f:taktik-modtaktik
+    f:taktik-kontra
+  ) .
+
+f:taktik-sikreste a f:NumberTask ; f:exercises f:taktik ;
+  f:figure "tactic-task-table" ;
+  f:prompt "Modstanderen kender dit angreb og vælger det forsvar, der er værst for dig. Hvor mange mål kan du være sikker på, hvis du vælger klogest?"@da ;
+  f:answer 4 ;
+  f:hint "Find det mindste tal i hver række. Hvilken række har det største af dem?"@da ;
+  f:because "De mindste tal er 2, 3, 1 og 4. Angreb 4 giver mindst 4 mål, uanset hvad forsvaret gør."@da .
+
+f:taktik-svar-paa-tre a f:NumberTask ; f:exercises f:taktik ;
+  f:figure "tactic-task-table" ;
+  f:prompt "De andre har opdaget, at du altid bruger angreb 3, og vælger det bedste forsvar mod det. Hvor mange mål får du nu?"@da ;
+  f:answer 1 ;
+  f:hint "Kig kun på rækken med angreb 3. Hvad ville du vælge som forsvarer?"@da ;
+  f:because "Mod angreb 3 er forsvar A bedst. Det slipper kun 1 mål ind. De 9 mål mod forsvar B får du ikke mere."@da .
+
+f:taktik-fylde-op a f:NumberTask ; f:exercises f:taktik ;
+  f:figure "tactic-task-zones" ;
+  f:prompt "Banen har fire felter. I felt 2 er vi, de runde, for få. Hvor mange runde skal mindst løbe derind, før vi er i overtal?"@da ;
+  f:answer 2 ;
+  f:hint "Tæl firkanterne i felt 2. Hvor mange runde skal der være for at være flere?"@da ;
+  f:because "I felt 2 er der 3 firkanter og 2 runde. Med én mere er der lige mange. Med to mere er vi 4 mod 3."@da .
+
+f:taktik-grene a f:NumberTask ; f:exercises f:taktik ;
+  f:figure "tactic-task-tree" ;
+  f:prompt "Planen har tre måder at begynde på. For hver af dem kan modstanderen gøre to ting. Hvor mange svar skal holdet øve?"@da ;
+  f:answer 6 ;
+  f:hint "Hvor mange grene er der yderst på træet?"@da ;
+  f:because "3 begyndelser med 2 svar til hver er 3 gange 2, altså 6."@da .
+
+f:taktik-skud a f:NumberTask ; f:exercises f:taktik ;
+  f:prompt "Det stærke hold skyder 18 gange og rammer hver tredje gang. Det svage hold skyder 25 gange og rammer hver femte gang. Hvor mange mål vinder det stærke hold med?"@da ;
+  f:answer 1 ;
+  f:hint "Find målene for hvert hold først."@da ;
+  f:because "18 delt med 3 er 6 mål. 25 delt med 5 er 5 mål. 6 minus 5 er 1."@da .
+
+f:taktik-overtal-kort a f:SortTask ; f:exercises f:taktik ;
+  f:prompt "De runde er os. Hvor er vi i overtal, lige mange og i undertal?"@da ;
+  f:groups (
+    [ f:label "Overtal"@da ; f:cards ( f:taktik-o1 f:taktik-o2 ) ]
+    [ f:label "Lige mange"@da ; f:cards ( f:taktik-l1 f:taktik-l2 ) ]
+    [ f:label "Undertal"@da ; f:cards ( f:taktik-u1 f:taktik-u2 ) ]
+  ) ;
+  f:hint "Sæt hver rund sammen med en firkant. Bliver nogen til overs?"@da ;
+  f:because "I overtal er mindst én af os altid fri. Dér skal bolden hen."@da .
+
+f:taktik-modtaktik a f:SortTask ; f:exercises f:taktik ;
+  f:prompt "Forsvaret spiller enten mand mod mand eller zone. Hvilket forsvar er hver ting et svar på?"@da ;
+  f:groups (
+    [ f:label "Mod mand mod mand"@da ; f:cards ( f:taktik-mur f:taktik-traek ) ]
+    [ f:label "Mod zone"@da ; f:cards ( f:taktik-hurtig f:taktik-to-i-et ) ]
+  ) ;
+  f:hint "Følger forsvareren dig, eller bliver forsvareren i sit felt?"@da ;
+  f:because "En, der følger dig, kan du flytte rundt med. En, der passer et felt, kan du give for meget at passe på."@da .
+
+f:taktik-kontra a f:OrderTask ; f:exercises f:taktik ;
+  f:prompt "I vil lave et kontraangreb. Hvad er rækkefølgen?"@da ;
+  f:order ( "stå tæt og vent"@da "tag bolden, når de er rykket frem"@da "send den hurtigt ud i den tomme bane"@da "skyd, før de når tilbage"@da ) ;
+  f:hint "Hvornår er der tom bane bag modstanderen?"@da ;
+  f:because "Først skal de lokkes frem. Bagefter tæller hvert sekund, for hullet lukker sig, når de løber hjem."@da .
+
+f:taktik-o1 a f:Card ; f:label "situation D"@da ; f:figure "tactic-card-3-2" ; f:source <https://lex.dk/taktik> .
+f:taktik-o2 a f:Card ; f:label "situation B"@da ; f:figure "tactic-card-2-1" ; f:source <https://lex.dk/taktik> .
+f:taktik-l1 a f:Card ; f:label "situation F"@da ; f:figure "tactic-card-2-2" ; f:source <https://lex.dk/taktik> .
+f:taktik-l2 a f:Card ; f:label "situation A"@da ; f:figure "tactic-card-3-3" ; f:source <https://lex.dk/taktik> .
+f:taktik-u1 a f:Card ; f:label "situation C"@da ; f:figure "tactic-card-2-3" ; f:source <https://lex.dk/taktik> .
+f:taktik-u2 a f:Card ; f:label "situation E"@da ; f:figure "tactic-card-1-2" ; f:source <https://lex.dk/taktik> .
+f:taktik-mur a f:Card ; f:label "stil en mur"@da ; f:figure "tactic-use-screen" ; f:source <https://lex.dk/taktik> .
+f:taktik-traek a f:Card ; f:label "træk en forsvarer langt væk"@da ; f:figure "tactic-card-man-run" ; f:source <https://lex.dk/taktik> .
+f:taktik-hurtig a f:Card ; f:label "bolden fra side til side"@da ; f:figure "tactic-card-zone-pass" ; f:source <https://lex.dk/taktik> .
+f:taktik-to-i-et a f:Card ; f:label "to i det samme felt"@da ; f:figure "tactic-use-two" ; f:source <https://lex.dk/taktik> .

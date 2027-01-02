@@ -1,0 +1,243 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et script lægger hver række af bogstaver i det danske alfabets rækkefølge og sammenligner. Koden er skrevet tilbage af
+# det samme script. Navnene på bogstaverne står i engelsk Wikipedia om dansk retskrivning. Hver brik er prøvet ved hver tegning.
+# Emnet har intet fundament. Derfor er der ingen ord, barnet skal kunne læse, og ingen regning. Bogstaverne i brikkerne læses ikke højt.
+
+f:modul-alfabet a f:Module ;
+  f:teaches f:alfabet ;
+  f:question "Hvorfor hedder F æf, når B hedder bé?"@da ;
+  f:steps (
+    [ f:figure "alphabet-row" ;
+      f:text "Alle danske ord er bygget af de samme 29 bogstaver. De står i en fast række, og rækken hedder alfabetet. Den begynder med A og slutter med Å. Træk pilen hen over rækken, og sig navnene højt."@da ;
+      f:sources (
+        [ f:claim "Det danske alfabet består af 29 bogstaver i en fast rækkefølge fra a til å."@da ; f:title "Det danske alfabet, Lex" ; f:url <https://lex.dk/det_danske_alfabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:alfabet-fra-f ) ]
+    [ f:figure "alphabet-chunks" ;
+      f:text "Hvordan husker man så lang en række? Man deler den i bidder og synger den. Hver bid trækker den næste med sig. Rækken har ingen anden mening. Den er lavet, for at den skal være let at lære udenad."@da ;
+      f:sources (
+        [ f:claim "Bogstavernes faste rækkefølge er meget gammel, og formålet har nok været at gøre dem lettere at lære."@da ; f:title "Alfabet, Lex" ; f:url <https://lex.dk/alfabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:alfabet-hullerne ) ]
+    [ f:figure "alphabet-alfa-beta" ;
+      f:text "Hvorfor hedder det et alfabet? Det græske alfabet begynder med de to bogstaver {a:alfa} og {b:beta}. Sæt de to navne sammen, så har du ordet. På dansk siger vi også abc. Det er den samme idé."@da ;
+      f:sources (
+        [ f:claim "Ordet alfabet kommer af alfa og beta, de to første bogstaver i det græske alfabet."@da ; f:title "Alfabet, Lex" ; f:url <https://lex.dk/alfabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "alphabet-big-small" ;
+      f:text "Hvert bogstav findes i to former, et stort og et lille. Nogle par ligner hinanden, som {a:C}. Andre gør ikke, som {b:G}. De store er de ældste. De små kom, da man begyndte at skrive hurtigt med en pen."@da ;
+      f:sources (
+        [ f:claim "Det latinske alfabet begyndte med store bogstaver. De små voksede frem af hurtig skrift med pen."@da ; f:title "History of the Latin alphabet, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/History_of_the_Latin_alphabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:alfabet-stort-og-lille ) ]
+    [ f:figure "alphabet-vowels" ;
+      f:text "Et bogstav har også et navn. Ni af navnene er lette, for de er bare lyden selv: {a:A, E, I, O, U, Y, Æ, Ø og Å}. Prøv at synge på et af dem. Du kan blive ved, til du ikke har mere luft. De ni hedder vokaler."@da ]
+    [ f:figure "alphabet-consonants" ;
+      f:text "De andre hedder konsonanter, og mange af dem kan næsten ikke høres alene. Prøv at råbe lyden først i pil uden resten af ordet. Der kommer kun et lille pust. Derfor har de alle fået {a:en vokal} med i navnet."@da ]
+    [ f:figure "alphabet-before-after" ;
+      f:text "Nu er vi ved gåden. Hos B, D og P står vokalen {b:sidst} i navnet: bé, dé, pé. Hos F, L og M står den {a:først}: æf, æl, æm. Lyt til dem. Kan du høre, hvad der er forskellen på de to hold?"@da ;
+      f:sources (
+        [ f:claim "De danske bogstavers navne har vokalen sidst i fx b, d og p og først i fx f, l og m."@da ; f:title "Danish orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Danish_orthography> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:alfabet-navnet-slutter ) ]
+    [ f:figure "alphabet-hold-or-pop" ;
+      f:text "Sig begyndelsen af mus, og hold den længe. Sig så begyndelsen af pil, og den er væk med det samme. Den slags lyd {b:springer} ud, når munden åbner sig, og vokalen kommer af sig selv bagefter. En lyd, du kan {a:holde}, er nem at høre til sidst i navnet."@da ;
+      f:then ( f:alfabet-kan-du-holde-den ) ]
+    [ f:figure "alphabet-rome" ;
+      f:text "Navnene er over 2000 år gamle. Romerne fik dem af etruskerne, et folk i Italien. Men hvad med C? Det hedder sé, og den lyd, sol begynder med, kan du holde. Romerne sagde C som begyndelsen af kat, og den springer. Lyden har skiftet siden, og navnet blev."@da ;
+      f:sources (
+        [ f:claim "Romerne overtog etruskernes navne, med e efter lyde som b, d og t og foran lyde, man kan holde. C blev sagt som k."@da ; f:title "History of the Latin alphabet, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/History_of_the_Latin_alphabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "alphabet-v" ;
+      f:text "Prøv så V. Den lyd kan du holde, og alligevel hedder den vé. Hvorfor ikke æv? Fordi V var noget helt andet i Rom. Dér var det {b:en vokal}, og navnet var bare u. V var altså slet ikke med, da de to hold blev delt."@da ;
+      f:sources (
+        [ f:claim "Hos romerne hed v bare u, og bogstavet stod for en vokal og for en konsonant."@da ; f:title "History of the Latin alphabet, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/History_of_the_Latin_alphabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "alphabet-odd-names" ;
+      f:text "C, K og Q lød næsten ens i Rom. For at kende forskel fik K et a i navnet, og Q fik et u: ka og ku. Ka er blevet til kå hos os. Z er græsk og kom til Rom med sit græske navn, zeta, og det blev til zæt. Et gammelt alfabet er som et gammelt hus, som folk har bygget til mange gange."@da ;
+      f:sources (
+        [ f:claim "K og q fik en anden vokal i navnet for at skille dem fra c, og z beholdt sit græske navn, zeta."@da ; f:title "History of the Latin alphabet, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/History_of_the_Latin_alphabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:alfabet-spring ) ]
+    [ f:figure "alphabet-double-v" ;
+      f:text "Skub de to V'er sammen. Hvad bliver de til? W hedder dobbelt-vé, for det var engang {a:to V'er}, som blev skrevet tæt. Først i 1980'erne fik W sin egen plads mellem V og X. Derfor siger alfabetsangen stadig otteogtyve."@da ;
+      f:sources (
+        [ f:claim "W opstod i middelalderen som to v- eller u-tegn, der blev skrevet sammen."@da ; f:title "W, w - bogstav, Lex" ; f:url <https://lex.dk/W,_w_-_bogstav> ; f:read "2026-12-28"^^xsd:date ]
+        [ f:claim "Den danske alfabetsang siger stadig, at der er 28 bogstaver."@da ; f:title "Danish orthography, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Danish_orthography> ; f:read "2026-12-28"^^xsd:date ]
+        [ f:claim "W fik først sin egen plads mellem v og x i Retskrivningsordbogen fra 1986."@da ; f:title "Det danske alfabet, Lex" ; f:url <https://lex.dk/det_danske_alfabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+    [ f:figure "alphabet-ligatures" ;
+      f:text "De tre sidste er lavet på samme måde. Skub {a:a} og {b:e} sammen, så får du Æ. Ø er o og e, og Å er a med et lille o på hovedet. Allerede romerne skrev nogle gange a og e tæt sammen, men de talte det ikke som et bogstav for sig. Det gør vi, for dansk har andre vokaler end latin."@da ;
+      f:sources (
+        [ f:claim "Æ er opstået af a og e, som også findes skrevet sammen i romerske indskrifter. Ø er opstået af o og e, og å af a med et lille o over."@da ; f:title "Det danske alfabet, Lex" ; f:url <https://lex.dk/det_danske_alfabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:alfabet-to-i-et ) ]
+    [ f:figure "alphabet-rare" ;
+      f:text "Fem bogstaver er sjældne på dansk: {a:C, Q, W, X og Z}. De bruges mest i ord, vi har lånt fra andre sprog. Hvorfor smider vi dem så ikke ud? Fordi en pizza og en taxi ser ud på næsten samme måde i mange lande. Så kan man kende ordet igen."@da ;
+      f:sources (
+        [ f:claim "C, q, w, x og z forekommer især i ord af fremmed oprindelse."@da ; f:title "Det danske alfabet, Lex" ; f:url <https://lex.dk/det_danske_alfabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ;
+      f:then ( f:alfabet-fremmede-bogstaver ) ]
+    [ f:figure "alphabet-backwards" ;
+      f:text "Sig rækken baglæns fra G. Det er meget sværere, selv om det er de samme bogstaver. Du har lært rækken som en sang, og en sang går kun én vej. Vil du kunne finde rundt i alfabetet, må du øve dig i at begynde i midten."@da ;
+      f:then ( f:alfabet-slutningen ) ]
+    [ f:figure "alphabet-few-many" ;
+      f:text "Med 29 tegn kan du skrive alt, nogen har sagt på dansk. Du kan også skrive ord, ingen har fundet på endnu. Sådan er det ikke alle steder. På kinesisk står hvert tegn for {b:et helt ord eller en del af et ord}. Så skal man lære mange flere tegn."@da ;
+      f:sources (
+        [ f:claim "I et alfabet står tegnene for lyde. I kinesisk skrift står hvert tegn for et ord eller en orddel."@da ; f:title "Alfabet, Lex" ; f:url <https://lex.dk/alfabet> ; f:read "2026-12-28"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:alfabet-fra-f
+    f:alfabet-hullerne
+    f:alfabet-stort-og-lille
+    f:alfabet-navnet-slutter
+    f:alfabet-kan-du-holde-den
+    f:alfabet-spring
+    f:alfabet-to-i-et
+    f:alfabet-fremmede-bogstaver
+    f:alfabet-slutningen
+    f:alfabet-tilbage-fra-p
+    f:alfabet-hemmelig-kode
+  ) .
+
+f:alfabet-fra-f a f:OrderTask ; f:exercises f:alfabet ;
+  f:prompt "Læg bogstaverne, som de står i alfabetet. Begynd med F."@da ;
+  f:order (
+    "F"@da
+    "G"@da
+    "H"@da
+    "I"@da
+    "J"@da
+    "K"@da
+  ) ;
+  f:hint "Syng alfabetet fra begyndelsen, og stop ved F. Hvad kommer så?"@da ;
+  f:because "F, G, H, I, J, K. Du behøver kun at kende naboen for at komme videre."@da .
+
+f:alfabet-hullerne a f:MatchWordsTask ; f:exercises f:alfabet ;
+  f:prompt "Et bogstav mangler på hver tegning. Læg det på plads. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "O"@da ; f:figure "alphabet-c-gap-n" ]
+    [ f:word "H"@da ; f:figure "alphabet-c-gap-g" ]
+    [ f:word "U"@da ; f:figure "alphabet-c-gap-t" ]
+    [ f:word "Y"@da ; f:figure "alphabet-c-gap-x" ]
+  ) ;
+  f:distractors ( "J"@da ) ;
+  f:hint "Sig de bogstaver, der kommer lige før hullet, og fortsæt uden at stoppe."@da ;
+  f:because "G, H, I. N, O, P. T, U, V. X, Y, Z. Bogstavet før hullet trækker det næste med sig."@da .
+
+f:alfabet-stort-og-lille a f:MatchWordsTask ; f:exercises f:alfabet ;
+  f:prompt "Læg det lille bogstav ved det store. Ét er for meget."@da ;
+  f:pictures (
+    [ f:word "g"@da ; f:figure "alphabet-c-big-g" ]
+    [ f:word "r"@da ; f:figure "alphabet-c-big-r" ]
+    [ f:word "d"@da ; f:figure "alphabet-c-big-d" ]
+    [ f:word "b"@da ; f:figure "alphabet-c-big-b" ]
+  ) ;
+  f:distractors ( "p"@da ) ;
+  f:hint "To af de små ligner hinanden i et spejl. Hvilken vej vender buen på det store bogstav?"@da ;
+  f:because "På D og B vender buerne begge til højre. Men på det lille d vender buen til venstre."@da .
+
+f:alfabet-navnet-slutter a f:SortTask ; f:exercises f:alfabet ;
+  f:prompt "Sig bogstavets navn. Er vokalen først i navnet, så læg det i den første kasse. Er den sidst, så læg det i den anden."@da ;
+  f:groups (
+    [ f:label "Vokalen er først"@da ; f:cards ( f:letter-n f:letter-s f:letter-r ) ]
+    [ f:label "Vokalen er sidst"@da ; f:cards ( f:letter-g f:letter-t f:letter-b ) ]
+  ) ;
+  f:hint "Sig navnet meget langsomt. Er munden åben, når du begynder, eller når du slutter?"@da ;
+  f:because "Æn, ær og æs begynder med en vokal. Bé, gé og té slutter med en."@da .
+
+f:alfabet-kan-du-holde-den a f:SortTask ; f:exercises f:alfabet ;
+  f:prompt "Tænk på lyden og ikke på navnet. Kan du holde den længe, så læg den i den første kasse. Springer den, så læg den i den anden."@da ;
+  f:groups (
+    [ f:label "Ja, jeg kan holde den"@da ; f:cards ( f:letter-m f:letter-f f:letter-s ) ]
+    [ f:label "Nej, den springer"@da ; f:cards ( f:letter-p f:letter-t f:letter-k ) ]
+  ) ;
+  f:hint "Sig kun begyndelsen af et ord: kat, mus, telt, sol, pil, fisk. Hvornår stopper lyden af sig selv?"@da ;
+  f:because "M, f og s bliver ved, så længe du har luft. P, t og k lukker helt af og springer så op."@da .
+
+f:alfabet-spring a f:OrderTask ; f:exercises f:alfabet ;
+  f:prompt "Læg bogstaverne, som de kommer i alfabetet. Der mangler mange imellem dem."@da ;
+  f:order (
+    "C"@da
+    "G"@da
+    "K"@da
+    "R"@da
+    "V"@da
+    "Ø"@da
+  ) ;
+  f:hint "Begynd med to af dem. Hvilket møder du først, når du synger?"@da ;
+  f:because "Der kan være langt imellem dem, men rækkefølgen er den samme."@da .
+
+f:alfabet-to-i-et a f:MatchWordsTask ; f:exercises f:alfabet ;
+  f:prompt "Hvilke to bogstaver er gemt i tegnet? Ét kort er for meget."@da ;
+  f:pictures (
+    [ f:word "a og e"@da ; f:figure "alphabet-c-ae" ]
+    [ f:word "o og e"@da ; f:figure "alphabet-c-oe" ]
+    [ f:word "a og o"@da ; f:figure "alphabet-c-aa" ]
+    [ f:word "v og v"@da ; f:figure "alphabet-c-w" ]
+  ) ;
+  f:distractors ( "u og e"@da ) ;
+  f:hint "Kig efter formerne. Hvilket bogstav kan du se først, og hvad er der sat på det?"@da ;
+  f:because "Æ er a og e. Ø er o og e. Å er a med et o på toppen, og W er to V'er."@da ;
+  f:sources (
+    [ f:claim "Æ, ø og å er opstået af to bogstaver, der blev skrevet sammen."@da ; f:title "Det danske alfabet, Lex" ; f:url <https://lex.dk/det_danske_alfabet> ; f:read "2026-12-28"^^xsd:date ]
+  ) .
+
+f:alfabet-fremmede-bogstaver a f:MarkWordsTask ; f:exercises f:alfabet ;
+  f:prompt "Find de tre ord, hvor der gemmer sig et C, et X eller et Z. Du behøver ikke at kunne læse ordene."@da ;
+  f:text "En [taxi] med varm [pizza] kører forbi en [cykel]."@da ;
+  f:hint "Kig på ét ord ad gangen, bogstav for bogstav. X er et kryds, og Z er et lyn."@da ;
+  f:because "X er i taxi, Z er i pizza, og C er i cykel. Alle tre ord er kommet til dansk udefra."@da ;
+  f:sources (
+    [ f:claim "C, x og z forekommer især i ord af fremmed oprindelse."@da ; f:title "Det danske alfabet, Lex" ; f:url <https://lex.dk/det_danske_alfabet> ; f:read "2026-12-28"^^xsd:date ]
+  ) .
+
+f:alfabet-slutningen a f:OrderTask ; f:exercises f:alfabet ;
+  f:prompt "Læg de seks sidste bogstaver, som de står i alfabetet."@da ;
+  f:order (
+    "X"@da
+    "Y"@da
+    "Z"@da
+    "Æ"@da
+    "Ø"@da
+    "Å"@da
+  ) ;
+  f:hint "De tre danske bogstaver står efter Z. Hvilket af dem er det allersidste?"@da ;
+  f:because "X, Y, Z, Æ, Ø, Å. De tre sidste blev lagt til efter Z, så de andre kunne beholde deres plads."@da ;
+  f:sources (
+    [ f:claim "Æ, ø og å er de tre sidste bogstaver i det danske alfabet."@da ; f:title "Det danske alfabet, Lex" ; f:url <https://lex.dk/det_danske_alfabet> ; f:read "2026-12-28"^^xsd:date ]
+  ) .
+
+f:alfabet-tilbage-fra-p a f:OrderTask ; f:exercises f:alfabet ;
+  f:prompt "Læg rækken baglæns. Begynd med det, der kommer sidst i alfabetet."@da ;
+  f:order (
+    "P"@da
+    "O"@da
+    "N"@da
+    "M"@da
+    "L"@da
+  ) ;
+  f:hint "Læg dem først forlæns i hovedet. Fra hvilken ende skal du så begynde?"@da ;
+  f:because "P, O, N, M, L. Den, der er sidst forlæns, er først baglæns."@da .
+
+f:alfabet-hemmelig-kode a f:BuildWordTask ; f:exercises f:alfabet ;
+  f:prompt "I en kode er hvert bogstav skiftet ud med det næste i alfabetet. A er blevet til B, og B er blevet til C. Der står TPM. Hvad stod der, før det blev skiftet?"@da ;
+  f:word "SOL"@da ;
+  f:parts ( "S"@da "O"@da "L"@da ) ;
+  f:distractors ( "T"@da "P"@da "U"@da ) ;
+  f:hint "Hvert bogstav er gået ét skridt frem. Hvilken vej skal du gå for at komme tilbage?"@da ;
+  f:because "Før T kommer S, før P kommer O, og før M kommer L. Der stod SOL."@da .
+
+f:letter-f a f:Card ; f:label "F"@da ; f:figure "alphabet-c-big-f" ; f:source <https://en.wikipedia.org/wiki/Danish_orthography> .
+f:letter-r a f:Card ; f:label "R"@da ; f:figure "alphabet-c-big-r" ; f:source <https://en.wikipedia.org/wiki/Danish_orthography> .
+f:letter-n a f:Card ; f:label "N"@da ; f:figure "alphabet-c-big-n" ; f:source <https://en.wikipedia.org/wiki/Danish_orthography> .
+f:letter-s a f:Card ; f:label "S"@da ; f:figure "alphabet-c-big-s" ; f:source <https://en.wikipedia.org/wiki/Danish_orthography> .
+f:letter-b a f:Card ; f:label "B"@da ; f:figure "alphabet-c-big-b" ; f:source <https://en.wikipedia.org/wiki/Danish_orthography> .
+f:letter-g a f:Card ; f:label "G"@da ; f:figure "alphabet-c-big-g" ; f:source <https://en.wikipedia.org/wiki/Danish_orthography> .
+f:letter-p a f:Card ; f:label "P"@da ; f:figure "alphabet-c-big-p" ; f:source <https://en.wikipedia.org/wiki/Danish_orthography> .
+f:letter-t a f:Card ; f:label "T"@da ; f:figure "alphabet-c-big-t" ; f:source <https://en.wikipedia.org/wiki/Danish_orthography> .
+f:letter-m a f:Card ; f:label "M"@da ; f:figure "alphabet-c-big-m" ; f:source <https://en.wikipedia.org/wiki/Danish_orthography> .
+f:letter-k a f:Card ; f:label "K"@da ; f:figure "alphabet-c-big-k" ; f:source <https://en.wikipedia.org/wiki/Danish_orthography> .

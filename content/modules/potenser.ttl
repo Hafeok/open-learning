@@ -1,0 +1,164 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: potenserne er regnet efter, og figurernes ark, felter og grene er talt op med et særskilt script.
+#
+# 42 foldninger af papir på 0,1 mm: 2^42 · 0,1 mm = 439.805 km. Månen er i snit 384.400 km væk.
+# Det sidste felt på skakbrættet: 2^63 korn a 25 mg er 230 milliarder ton. Verden høster cirka en halv milliard ton ris om året.
+
+f:modul-potenser a f:Module ;
+  f:teaches f:potenser ;
+  f:question "Hvor mange lag papir får du, når du folder et ark 10 gange?"@da ;
+  f:steps (
+    [ f:figure "power-folds" ;
+      f:text "Hver gang du folder papiret, bliver der dobbelt så mange {a:lag}. Efter 3 foldninger er der 2 gange 2 gange 2. Det er 8 lag."@da ]
+    [ f:figure "power-sign" ;
+      f:text "Der er en kort måde at skrive det på. {a:2} er det tal, du ganger med. {b:5} fortæller, hvor mange 2-taller du ganger sammen. Det hedder en potens og læses 2 i femte."@da ]
+    [ f:figure "power-long" ;
+      f:text "2 i femte er altså fem {a:2-taller}, der er ganget sammen. Det er 32."@da ]
+    [ f:figure "power-down" ;
+      f:text "Gå baglæns. 2 i tredje er 8, 2 i anden er 4. For hvert trin bliver det halvt så stort. Så er 2 i første bare 2. Og 2 i nulte er {a:1}. Det ser mærkeligt ud, men ellers ville mønstret gå i stykker."@da ]
+    [ f:figure "power-folds" ;
+      f:text "Papiret siger det samme. Når du har foldet 0 gange, er der 1 lag. Der er jo stadig et stykke papir. Derfor giver det god mening, at 2 i nulte er 1."@da ]
+    [ f:figure "power-not-times" ;
+      f:text "Pas på! 2 i femte er ikke det samme som 2 gange 5."@da ]
+    [ f:figure "power-swap" ;
+      f:text "Du må heller ikke bytte om på de to tal. {a:3 i anden} er 9, men {b:2 i tredje} er 8. Ved plus og gange må man gerne bytte. Her gør tallene to forskellige ting."@da ]
+    [ f:figure "power-square" ;
+      f:text "Når det lille tal er 2, siger man i anden. {a:4} i anden er 4 gange 4. Det kan altid lægges som et kvadrat."@da ]
+    [ f:figure "power-swap" ;
+      f:text "Når det lille tal er 3, kan det bygges som en {b:terning}. 2 i tredje er 2 klodser på hver led. Et kvadrat har to retninger, og en terning har tre. 2 i fjerde kan ikke bygges sådan. Vi har ikke flere retninger."@da ]
+    [ f:figure "power-grows" ;
+      f:text "Potenser vokser stille i begyndelsen og så meget hurtigt. Efter {b:10} foldninger er der {a:1024} lag papir. Prøv selv! Det bliver hurtigt for tykt at folde."@da ]
+    [ f:figure "power-chess" ;
+      f:text "Læg 1 riskorn på det første felt på et skakbræt. Læg 2 på det næste, så 4, og bliv ved med at doble. På det sidste felt skal der ligge mere ris, end alle bønder på Jorden kan høste på hundrede år."@da ;
+      f:sources (
+        [ f:claim "Verden høstede 738 millioner ton ris i 2012."@da ; f:title "Ris (græsart)" ; f:url <https://lex.dk/ris_-_græsart> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Hvedekornene på skakbrættet vejer over 1400 gange så meget som verdens høst på et år."@da ; f:title "Wheat and chessboard problem" ; f:url <https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "power-moon" ;
+      f:text "Tænk, at du kunne blive ved med at folde. Efter {a:42 foldninger} ville papiret nå helt op til Månen. Men i virkeligheden er 12 gange rekorden. Hver gang bliver papiret både tykkere og mindre, og så er der ikke mere at folde."@da ;
+      f:sources (
+        [ f:claim "Månen er i snit 384.400 kilometer fra Jorden."@da ; f:title "Månen" ; f:url <https://lex.dk/Månen> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Rekorden for at folde et stykke papir er 12 gange."@da ; f:title "Britney Gallivan" ; f:url <https://en.wikipedia.org/wiki/Britney_Gallivan> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "power-grows" ;
+      f:text "Det er sådan, rygter og bakterier vokser. En bakterie deler sig i to, og de to deler sig igen. Men det bliver aldrig ved for evigt. På et tidspunkt mangler der mad eller plads."@da ]
+  ) ;
+  f:tasks (
+    f:potenser-2-i-4
+    f:potenser-3-i-2
+    f:potenser-lille-tal
+    f:potenser-papir-6
+    f:potenser-10-i-3
+    f:potenser-trae
+    f:potenser-orden
+    f:potenser-49
+    f:potenser-5-i-3
+    f:potenser-fra-64
+    f:potenser-1-i-7
+    f:potenser-rygte
+    f:potenser-nulte
+    f:potenser-forskel
+    f:potenser-dobbelt-dag
+    f:potenser-ris
+  ) .
+
+f:potenser-2-i-4 a f:NumberTask ; f:exercises f:potenser ;
+  f:figure "power-task-2-4" ;
+  f:prompt "Hvad er 2 i fjerde?"@da ;
+  f:answer 16 ;
+  f:hint "Skriv fire 2-taller med gangetegn imellem. Regn to af dem ad gangen."@da ;
+  f:because "2 gange 2 er 4, gange 2 er 8, gange 2 er 16."@da .
+
+f:potenser-3-i-2 a f:NumberTask ; f:exercises f:potenser ;
+  f:prompt "Hvad er 3 i anden?"@da ;
+  f:answer 9 ;
+  f:hint "Der er to 3-taller, der skal ganges sammen."@da ;
+  f:because "3 gange 3 er 9."@da .
+
+f:potenser-lille-tal a f:NumberTask ; f:exercises f:potenser ;
+  f:figure "power-task-6666" ;
+  f:prompt "Hvilket lille tal skal stå i feltet?"@da ;
+  f:answer 4 ;
+  f:hint "Hvor mange 6-taller er ganget sammen? Du skal ikke regne stykket ud."@da ;
+  f:because "Der er fire 6-taller. Det er 6 i fjerde."@da .
+
+f:potenser-papir-6 a f:NumberTask ; f:exercises f:potenser ;
+  f:prompt "Du folder et ark papir på midten 6 gange. Hvor mange lag er der så?"@da ;
+  f:answer 64 ;
+  f:hint "Der er 2 lag efter én foldning og 4 efter to. Bliv ved."@da ;
+  f:because "2, 4, 8, 16, 32, 64. Det er 2 i sjette."@da .
+
+f:potenser-10-i-3 a f:NumberTask ; f:exercises f:potenser ;
+  f:prompt "Hvad er 10 i tredje?"@da ;
+  f:answer 1000 ;
+  f:hint "Regn 10 gange 10 først."@da ;
+  f:because "10 gange 10 er 100, og 100 gange 10 er 1000."@da .
+
+f:potenser-trae a f:NumberTask ; f:exercises f:potenser ;
+  f:figure "power-task-tree" ;
+  f:prompt "Stammen deler sig i 3 grene. Hver gren deler sig i 3 nye, og de deler sig i 3 igen. Hvor mange prikker er der i toppen? Regn det ud i stedet for at tælle."@da ;
+  f:answer 27 ;
+  f:hint "Der er 3 grene først. Hvor mange er der, når hver af dem har delt sig i 3?"@da ;
+  f:because "3 gange 3 gange 3 er 27. Det er 3 i tredje."@da .
+
+f:potenser-orden a f:OrderTask ; f:exercises f:potenser ;
+  f:prompt "Læg potenserne i rækkefølge. Den mindste skal ligge først."@da ;
+  f:order ( "2 i tredje" "3 i anden" "2 i fjerde" "5 i anden" ) ;
+  f:hint "Regn dem ud én ad gangen. 2 i tredje er 2 gange 2 gange 2."@da ;
+  f:because "De er 8, 9, 16 og 25."@da .
+
+f:potenser-49 a f:NumberTask ; f:exercises f:potenser ;
+  f:prompt "Jeg tænker på et tal. Når jeg ganger det med sig selv, får jeg 49. Hvilket tal er det?"@da ;
+  f:answer 7 ;
+  f:hint "Prøv med 5 gange 5 og 6 gange 6. Du skal lidt højere op."@da ;
+  f:because "7 i anden er 7 gange 7, og det er 49."@da .
+
+f:potenser-5-i-3 a f:NumberTask ; f:exercises f:potenser ;
+  f:prompt "Hvad er 5 i tredje?"@da ;
+  f:answer 125 ;
+  f:hint "5 gange 5 er 25. Hvad er 5 gange 25?"@da ;
+  f:because "5 gange 5 er 25, og 25 gange 5 er 125."@da .
+
+f:potenser-fra-64 a f:NumberTask ; f:exercises f:potenser ;
+  f:prompt "2 i sjette er 64. Hvad er 2 i syvende?"@da ;
+  f:answer 128 ;
+  f:hint "Du skal kun gange med 2 én gang til."@da ;
+  f:because "2 i syvende har ét 2-tal mere. 64 gange 2 er 128."@da .
+
+f:potenser-1-i-7 a f:NumberTask ; f:exercises f:potenser ;
+  f:prompt "Hvad er 1 i syvende?"@da ;
+  f:answer 1 ;
+  f:hint "Hvad er 1 gange 1? Og hvad sker der, når du bliver ved?"@da ;
+  f:because "1 gange 1 er stadig 1, lige meget hvor mange gange du gør det."@da .
+
+f:potenser-rygte a f:NumberTask ; f:exercises f:potenser ;
+  f:prompt "Du fortæller en hemmelighed til 4 venner. Næste dag fortæller hver af dem den til 4 nye. Dagen efter gør hver af de nye det samme. Hvor mange hører hemmeligheden den tredje dag?"@da ;
+  f:answer 64 ;
+  f:hint "Den første dag er det 4. Den anden dag er det 4 gange 4."@da ;
+  f:because "4 gange 4 gange 4 er 64. Det er 4 i tredje."@da .
+
+f:potenser-nulte a f:NumberTask ; f:exercises f:potenser ;
+  f:prompt "Hvad er 7 i nulte?"@da ;
+  f:answer 1 ;
+  f:hint "Tænk på mønstret. 7 i første er 7. Hvad er der, når du slet ikke har ganget endnu?"@da ;
+  f:because "Alle tal over nul giver 1 i nulte. Man begynder ved 1 og har ikke ganget med noget."@da .
+
+f:potenser-forskel a f:NumberTask ; f:exercises f:potenser ;
+  f:prompt "Hvor meget større er 2 i femte end 5 i anden?"@da ;
+  f:answer 7 ;
+  f:hint "Regn hver for sig først. 5 i anden er 5 gange 5."@da ;
+  f:because "2 i femte er 32, og 5 i anden er 25. Fra 25 op til 32 er der 7."@da .
+
+f:potenser-dobbelt-dag a f:NumberTask ; f:exercises f:potenser ;
+  f:prompt "Åkander på en sø dækker dobbelt så meget for hver dag. På dag 30 er hele søen dækket. Hvilken dag var den halvt dækket?"@da ;
+  f:answer 29 ;
+  f:hint "Gå én dag baglæns."@da ;
+  f:because "Dagen efter en halv sø er det en hel. Så det var på dag 29. De fleste gætter på dag 15."@da .
+
+f:potenser-ris a f:NumberTask ; f:exercises f:potenser ;
+  f:prompt "Du lægger 1 riskorn på det første felt, 2 på det næste, så 4 og så 8. Hvor mange korn ligger der i alt på de første 6 felter?"@da ;
+  f:answer 63 ;
+  f:hint "Læg sammen: 1, 2, 4, 8, 16, 32. Kig på summen undervejs. Kan du se et mønster?"@da ;
+  f:because "Summen er hele tiden 1 mindre end det næste felt. Det syvende felt har 64, så det er 63."@da .

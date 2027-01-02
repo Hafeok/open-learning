@@ -1,0 +1,142 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: tallene er regnet efter, og rækkefølgerne er sorteret med et særskilt script.
+#
+# En kubikmeter er 100 gange 100 gange 100 kubikcentimeter, altså en million. En million sekunder er 11,6 døgn.
+
+f:modul-store-tal a f:Module ;
+  f:teaches f:store-tal ;
+  f:question "Hvordan kan man læse et tal med syv cifre?"@da ;
+  f:steps (
+    [ f:figure "big-million" ;
+      f:text "Det her tal er en million. Der bor cirka 6 millioner mennesker i Danmark. Om lidt kan du læse alle tal op til en million."@da ;
+      f:sources (
+        [ f:claim "Der bor cirka 6 millioner mennesker i Danmark."@da ; f:title "Danmarks befolkning" ; f:url <https://lex.dk/Danmarks_befolkning> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "big-thousand" ;
+      f:text "10 hundreder er ét tusind. Det skriver man 1000."@da ]
+    [ f:figure "big-groups" ;
+      f:text "Lange tal er delt i grupper med tre cifre. Man deler bagfra og sætter et punktum imellem. Tal med fire cifre skriver man tit uden punktum."@da ]
+    [ f:figure "big-read" ;
+      f:text "Læs én gruppe ad gangen, og sig tusind ved punktummet. {a:347 tusind} {b:285}."@da ]
+    [ f:figure "big-compare" ;
+      f:text "Det hele tal, der har flest cifre, er størst. {a:98.999} har fem. {b:100.000} har seks."@da ]
+    [ f:figure "big-from-left" ;
+      f:text "Er der lige mange cifre, så begynd forfra. {a:52 tusind} er mindre end {b:53 tusind}. Så er resten lige meget."@da ]
+    [ f:figure "big-million" ;
+      f:text "Tusind tusinder er en million. En million har seks nuller og to punktummer."@da ]
+    [ f:figure "big-cube" ;
+      f:text "Hvor meget er en million? Tag en kasse, der er {b:1 meter} på hver led. Fyld den med terninger på {a:1 centimeter}. Der går præcis en million i. Tæller du dem én i sekundet, dag og nat, tager det næsten 12 dage."@da ]
+    [ f:figure "big-round" ;
+      f:text "Store tal siger man tit kun cirka. I en by bor der 382.914 mennesker. Så siger man cirka {a:380.000}. Det er det nærmeste runde tal. I morgen er der alligevel født nogle, og andre er flyttet."@da ]
+    [ f:figure "big-groups" ;
+      f:text "Efter millionerne bliver det bare ved. Hver ny gruppe med tre cifre har sit eget navn. I nogle lande sætter man komma mellem grupperne i stedet for punktum. Så pas på, når du læser et engelsk tal."@da ]
+  ) ;
+  f:tasks (
+    f:store-tal-25-tusind
+    f:store-tal-7-tusind-300
+    f:store-tal-nuller-i-million
+    f:store-tal-orden-smaa
+    f:store-tal-40-tusind-og-6
+    f:store-tal-efter-99999
+    f:store-tal-3-millioner
+    f:store-tal-vaerdi-645210
+    f:store-tal-orden-store
+    f:store-tal-tusinder-i-million
+    f:store-tal-2-millioner-50-tusind
+    f:store-tal-foer-million
+    f:store-tal-stoerste-seks
+    f:store-tal-taettest
+    f:store-tal-engelsk-komma
+  ) .
+
+f:store-tal-25-tusind a f:NumberTask ; f:exercises f:store-tal ;
+  f:prompt "Skriv tallet 25 tusind med cifre."@da ;
+  f:answer 25000 ;
+  f:hint "Skriv 25. Der skal være en gruppe med tre cifre efter."@da ;
+  f:because "25 tusind er 25.000."@da .
+
+f:store-tal-7-tusind-300 a f:NumberTask ; f:exercises f:store-tal ;
+  f:prompt "Skriv tallet 7 tusind 300 med cifre."@da ;
+  f:answer 7300 ;
+  f:hint "Skriv 7 først. De sidste tre cifre er 300."@da ;
+  f:because "7 tusind 300 er 7300."@da .
+
+f:store-tal-nuller-i-million a f:NumberTask ; f:exercises f:store-tal ;
+  f:prompt "Hvor mange nuller er der i en million?"@da ;
+  f:answer 6 ;
+  f:hint "Efter 1 kommer der to grupper med tre nuller i hver."@da ;
+  f:because "1.000.000 har to grupper med tre nuller. Det er 6 nuller."@da .
+
+f:store-tal-orden-smaa a f:OrderTask ; f:exercises f:store-tal ;
+  f:prompt "Læg tallene i rækkefølge. Det mindste skal ligge først."@da ;
+  f:order ( "9999" "10.000" "98.000" "100.000" "890.000" ) ;
+  f:hint "Tæl cifrene. Det tal, der har færrest, er mindst."@da ;
+  f:because "9999 har fire cifre, 10.000 og 98.000 har fem, og 100.000 og 890.000 har seks."@da .
+
+f:store-tal-40-tusind-og-6 a f:NumberTask ; f:exercises f:store-tal ;
+  f:prompt "Skriv tallet 40 tusind og 6 med cifre."@da ;
+  f:answer 40006 ;
+  f:hint "Den sidste gruppe skal have tre cifre, også når der kun er 6 enere."@da ;
+  f:because "Der er ingen hundreder og ingen tiere. To nuller holder deres pladser: 40.006."@da .
+
+f:store-tal-efter-99999 a f:NumberTask ; f:exercises f:store-tal ;
+  f:prompt "Hvilket helt tal kommer lige efter 99.999?"@da ;
+  f:answer 100000 ;
+  f:hint "Hvad kommer efter 99? Og efter 999?"@da ;
+  f:because "Alle fem pladser er fulde. Så skal der en ny plads til: 100.000."@da .
+
+f:store-tal-3-millioner a f:NumberTask ; f:exercises f:store-tal ;
+  f:prompt "Skriv tallet 3 millioner med cifre."@da ;
+  f:answer 3000000 ;
+  f:hint "En million har seks nuller. Hvor mange har 3 millioner?"@da ;
+  f:because "3 millioner er 3.000.000."@da .
+
+f:store-tal-vaerdi-645210 a f:NumberTask ; f:exercises f:store-tal ;
+  f:prompt "Hvor meget er cifret 4 værd i tallet 645.210?"@da ;
+  f:answer 40000 ;
+  f:hint "Se på gruppen 645 for sig. Hvor meget er 4 værd dér? Husk så, at det er tusinder."@da ;
+  f:because "4 er 40 værd i gruppen 645, og det er tusinder. Altså 40.000."@da .
+
+f:store-tal-orden-store a f:OrderTask ; f:exercises f:store-tal ;
+  f:prompt "Nu omvendt. Læg tallene i rækkefølge med det største først."@da ;
+  f:order ( "870.000" "807.000" "780.000" "87.000" "78.900" ) ;
+  f:hint "Find først dem med flest cifre. Se så på det første ciffer, og så på det næste."@da ;
+  f:because "870 tusind er størst, så 807 tusind og 780 tusind. 87.000 er større end 78.900."@da .
+
+f:store-tal-tusinder-i-million a f:NumberTask ; f:exercises f:store-tal ;
+  f:prompt "Du har en kasse med tusind perler. Hvor mange af den slags kasser skal du bruge for at få en million perler?"@da ;
+  f:answer 1000 ;
+  f:hint "Dæk de sidste tre nuller i 1.000.000 med hånden. Hvad står der så?"@da ;
+  f:because "En million er tusind tusinder."@da .
+
+f:store-tal-2-millioner-50-tusind a f:NumberTask ; f:exercises f:store-tal ;
+  f:prompt "Skriv tallet 2 millioner 50 tusind med cifre."@da ;
+  f:answer 2050000 ;
+  f:hint "Der er tre grupper: 2, så tusinderne og så resten. Tusinderne skal have tre cifre."@da ;
+  f:because "2 millioner, 050 tusinder og 000 til sidst: 2.050.000."@da .
+
+f:store-tal-foer-million a f:NumberTask ; f:exercises f:store-tal ;
+  f:prompt "Hvilket helt tal kommer lige før en million?"@da ;
+  f:answer 999999 ;
+  f:hint "Hvad kommer lige før 100? Og lige før 1000?"@da ;
+  f:because "999.999 er det største hele tal med seks cifre. Så kommer 1.000.000."@da .
+
+f:store-tal-stoerste-seks a f:NumberTask ; f:exercises f:store-tal ;
+  f:prompt "Hvad er det mindste hele tal med seks cifre?"@da ;
+  f:answer 100000 ;
+  f:hint "Det første ciffer må ikke være 0. Hvad er så det mindste, du kan skrive?"@da ;
+  f:because "100.000 har seks cifre, og tallet lige før, 99.999, har kun fem."@da .
+
+f:store-tal-taettest a f:NumberTask ; f:exercises f:store-tal ;
+  f:prompt "Hvilket helt tusind ligger tættest på 46.830?"@da ;
+  f:answer 47000 ;
+  f:hint "Tallet ligger mellem 46 tusind og 47 tusind. Er det over eller under midten?"@da ;
+  f:because "Midten er 46.500, og 46.830 er over den. Så er 47.000 tættest på."@da .
+
+f:store-tal-engelsk-komma a f:NumberTask ; f:exercises f:store-tal ;
+  f:prompt "På en engelsk side står der 72,500. Det er et helt tal, og kommaet deler grupperne. Skriv tallet med cifre, som du plejer."@da ;
+  f:answer 72500 ;
+  f:hint "På engelsk bruger man komma dér, hvor vi sætter punktum."@da ;
+  f:because "Det er 72 tusind 500."@da .

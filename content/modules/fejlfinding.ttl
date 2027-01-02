@@ -1,0 +1,163 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Konceptet kræver Rækkefølgen betyder noget. Robotten og gitteret er de samme.
+#
+# Kontrol af facit: et særskilt script kører programmerne. I hver opgave er alle andre kommandoer prøvet på alle pladser, og kun én rettelse giver den prikkede vej.
+# Halveringen er talt efter: 1000, 500, 250, 125, 63, 32, 16, 8, 4, 2, 1 er 10 kig.
+
+f:modul-fejlfinding a f:Module ;
+  f:teaches f:fejlfinding ;
+  f:question "Hvordan finder man én fejl blandt tusind linjer?"@da ;
+  f:steps (
+    [ f:figure "bug-wrong" ;
+      f:text "Du ville have, at robotten fulgte {b:prikkerne}. Den kørte ad {a:stregen}. Robotten er ikke gået i stykker. Den gjorde præcis, hvad programmet sagde. Så fejlen er i programmet."@da ]
+    [ f:figure "bug-two-questions" ;
+      f:text "Begynd med to spørgsmål. {b:Hvad skulle ske?} {a:Hvad skete der?} Kan du ikke svare på begge, kan du ikke finde fejlen. En fejl er forskellen mellem de to."@da ]
+    [ f:figure "bug-table" ;
+      f:text "Gæt ikke. Gå programmet igennem, én kommando ad gangen. Skriv, hvor robotten {b:skulle være}, og hvor den {a:var}. Led efter det første sted, hvor de er forskellige."@da ]
+    [ f:figure "bug-table" ;
+      f:text "Her er felterne ens til og med nummer 4. Nummer 5 er forskellig. Er nummer 5 så forkert? Nej! Nummer 4 drejede den forkerte vej. Feltet var det samme, men næsen var ikke. Skriv både felt og næse op, så ser du det."@da ]
+    [ f:figure "bug-domino" ;
+      f:text "Hvorfor netop det første sted? Fordi {a:én fejl} vælter resten. Alt bagefter ser forkert ud, selv om kommandoerne er gode nok. Retter du dem, laver du bare flere fejl."@da ]
+    [ f:figure "bug-one-change" ;
+      f:text "Ret {a:én ting}, og prøv igen. Retter du tre ting på én gang, og det virker, ved du ikke, hvad der hjalp. Virker det ikke, kan du have rettet en fejl og lavet en ny."@da ]
+    [ f:figure "bug-one-change" ;
+      f:text "Hvad hvis der er to fejl? Ret den første, og kør igen. Går det stadig galt, så led igen fra begyndelsen. Nu er den første væk, og den næste kan ses."@da ]
+    [ f:figure "bug-halve" ;
+      f:text "Er programmet langt, så kig på midten først. Er både felt og næse rigtige dér, ligger fejlen i {a:den sidste halvdel}. Så kigger du på midten af den. Med 8 kommandoer skal du kun kigge 3 gange."@da ]
+    [ f:figure "bug-halve" ;
+      f:text "Hvorfor lige midten? Fordi du slipper for halvdelen, uanset hvad du ser. Kigger du efter nummer 1, er du måske heldig. Men er alt rigtigt dér, er der 7 tilbage. Fra midten er der altid kun 4."@da ]
+    [ f:figure "bug-halve" ;
+      f:text "Tusind linjer lyder af meget. Men halvdelen er 500, så 250, så 125. Efter 10 kig er der kun én linje tilbage. Det virker, når man kan se ved midten, om det er gået galt."@da ]
+    [ f:figure "bug-kinds" ;
+      f:text "Der er få slags fejl. En kommando kan være forkert. Der kan mangle én. Der kan være én for meget. Eller to kan være byttet om. Når du ved, hvad du leder efter, finder du det hurtigere."@da ]
+    [ f:figure "bug-moth" ;
+      f:text "På engelsk hedder en fejl a bug. Det betyder et insekt. I 1947 fandt man et rigtigt møl i en computer og tapede det ind i logbogen. Men ordet er ældre. Opfinderen Edison brugte det i 1878."@da ;
+      f:sources (
+        [ f:claim "Den første bug i en computer blev skrevet ned den 9. september 1947."@da ; f:title "Grace Hopper (dansk Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Grace_Hopper> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Det var et rigtigt møl, og det blev tapet ind i logbogen."@da ; f:title "Software bug (engelsk Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Software_bug> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Edison brugte ordet bug om fejl i 1878."@da ; f:title "Software bug (engelsk Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Software_bug> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "bug-duck" ;
+      f:text "Sidder du fast, så forklar programmet højt, linje for linje. Nogle programmører taler til en gummiand. Hvorfor hjælper det? Når du læser stille, springer du over det, du tror, du ved. Når du taler, må du sige det hele."@da ;
+      f:sources (
+        [ f:claim "Nogle programmører forklarer deres program til en gummiand, trin for trin."@da ; f:title "Rubber duck debugging (engelsk Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Rubber_duck_debugging> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "bug-edges" ;
+      f:text "Nogle fejl viser sig kun nogle gange. Programmet går godt fra midten, men fra {b:et hjørne} kører robotten ud over kanten. Prøv derfor de steder, der er yderst, størst eller mindst."@da ]
+    [ f:figure "bug-never" ;
+      f:text "Kan man vide, at der slet ingen fejl er? Ja, hvis du kan prøve alt. Robotten har 20 felter og 4 retninger. Det er 80 måder at begynde på, og dem kan du nå. Men de fleste programmer har alt for mange."@da ]
+    [ f:figure "bug-never" ;
+      f:text "Så kan en prøve vise, at der er en fejl, men ikke at der ingen er. {a:Den ene}, du ikke prøvede, kan gå galt. Om nogle programmer kan man bevise med matematik, at de gør det, der er aftalt."@da ;
+      f:sources (
+        [ f:claim "En prøve kan vise, at der er fejl i et program, men aldrig, at der ingen er."@da ; f:title "Edsger Dijkstra (dansk Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Edsger_Dijkstra> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Man kan bevise med matematik, at et program gør det, der er aftalt."@da ; f:title "Formal verification (engelsk Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Formal_verification> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "bug-two-questions" ;
+      f:text "Alle laver fejl. Ada Lovelace fandt en i Charles Babbages regnestykker, og han var en af tidens dygtigste. Men i hendes eget trykte program var der også en. To tal var byttet om. En fejl er bare et sted, hvor programmet og din tanke ikke er ens."@da ;
+      f:sources (
+        [ f:claim "Ada Lovelace fandt en fejl hos Babbage, og i hendes eget program var to tal byttet om i en division."@da ; f:title "Note G (engelsk Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Note_G> ; f:read "2026-12-25"^^xsd:date ] ) ]
+  ) ;
+  f:tasks (
+    f:fejlfinding-foerste-fejl
+    f:fejlfinding-ret-kommandoen
+    f:fejlfinding-saadan-goer-du
+    f:fejlfinding-for-langt
+    f:fejlfinding-slags-fejl
+    f:fejlfinding-foerste-forskel
+    f:fejlfinding-der-mangler-en
+    f:fejlfinding-halvering-med-spor
+    f:fejlfinding-seksten-kommandoer
+    f:fejlfinding-langt-program
+    f:fejlfinding-opskrift-med-fejl
+    f:fejlfinding-hvor-virker-det
+  ) .
+
+f:fejlfinding-foerste-fejl a f:NumberTask ; f:exercises f:fejlfinding ;
+  f:figure "bug-task-a" ;
+  f:prompt "Robotten skulle følge prikkerne. Kun én kommando er forkert. Hvilket nummer?"@da ;
+  f:answer 2 ;
+  f:hint "Følg prikkerne og programmet på samme tid. Hvor skilles de?"@da ;
+  f:because "Ved nummer 2 skulle næsen pege til højre, men der står venstre. Alt bagefter er rigtigt nok, men det sker det forkerte sted."@da .
+
+f:fejlfinding-ret-kommandoen a f:NumberTask ; f:exercises f:fejlfinding ;
+  f:figure "bug-task-fix" ;
+  f:prompt "Kommando nummer 3 er forkert. Hvor mange felter skulle den gå frem?"@da ;
+  f:answer 4 ;
+  f:hint "Hvor står robotten, når den har drejet? Tæl felterne til det næste hjørne."@da ;
+  f:because "Den står på 11 og skal til 15. Det er 4 felter. Nu passer resten af programmet, uden at du retter mere."@da .
+
+f:fejlfinding-saadan-goer-du a f:OrderTask ; f:exercises f:fejlfinding ;
+  f:prompt "Læg fejlfinderens arbejde i rækkefølge."@da ;
+  f:order ( "kør programmet, og se, at det går galt"@da "find den første kommando, der er forkert"@da "ret kun den kommando"@da "kør programmet igen"@da ) ;
+  f:hint "Hvad skal du vide, før du retter noget?"@da ;
+  f:because "Man kører programmet igen til sidst. Først da ved man, om rettelsen virkede."@da .
+
+f:fejlfinding-for-langt a f:NumberTask ; f:exercises f:fejlfinding ;
+  f:figure "bug-task-b" ;
+  f:prompt "Kun én kommando er forkert. Hvilket nummer?"@da ;
+  f:answer 3 ;
+  f:hint "Hvor mange felter er der til hjørnet, hvor vejen drejer op?"@da ;
+  f:because "Nummer 3 går 3 frem, men vejen drejer efter 2. Resten er rigtigt, selv om robotten ender et forkert sted."@da .
+
+f:fejlfinding-slags-fejl a f:SortTask ; f:exercises f:fejlfinding ;
+  f:figure "bug-task-right" ;
+  f:prompt "Tegningen viser det rigtige program. Kortene viser programmer med fejl. Hvad er der galt med dem?"@da ;
+  f:groups (
+    [ f:label "Mangler én"@da ; f:cards ( f:fejl-m1 f:fejl-m2 ) ]
+    [ f:label "Én for meget"@da ; f:cards ( f:fejl-x1 f:fejl-x2 ) ]
+    [ f:label "To er byttet om"@da ; f:cards ( f:fejl-s1 f:fejl-s2 ) ]
+  ) ;
+  f:hint "Tæl pilene først. Hvor mange skal der være?"@da ;
+  f:because "Antallet siger det meste. Er der 4, men de står forkert, er to byttet om."@da .
+
+f:fejlfinding-foerste-forskel a f:NumberTask ; f:exercises f:fejlfinding ;
+  f:figure "bug-task-list" ;
+  f:prompt "Rækkerne viser, hvor robotten skulle være, og hvor den var, hver gang den havde kørt ét felt frem. Drejene er ikke skrevet op. Hvilket nummer er det første sted, hvor de er forskellige?"@da ;
+  f:answer 3 ;
+  f:hint "Sammenlign oppefra og ned, ét nummer ad gangen fra venstre."@da ;
+  f:because "Ved nummer 3 skulle den være på 3, men den var på 7. Ved nummer 4 er de ens igen, men det er kun et tilfælde. Vejen var allerede forkert."@da .
+
+f:fejlfinding-der-mangler-en a f:NumberTask ; f:exercises f:fejlfinding ;
+  f:figure "bug-task-insert" ;
+  f:prompt "Robotten skal følge prikkerne. Programmet mangler en kommando: drej til højre. Efter hvilket nummer skal den stå?"@da ;
+  f:answer 1 ;
+  f:hint "Hvor drejer vejen første gang?"@da ;
+  f:because "Robotten går 1 op, og så drejer vejen. Uden drejet går den lige op. Alt efter hullet er rigtigt."@da .
+
+f:fejlfinding-halvering-med-spor a f:NumberTask ; f:exercises f:fejlfinding ;
+  f:prompt "Et program har 8 kommandoer og én fejl. Efter nummer 4 er alt rigtigt. Efter nummer 6 er det galt. Efter nummer 5 er alt rigtigt. Hvilket nummer er forkert?"@da ;
+  f:answer 6 ;
+  f:hint "Hvad er det sidste sted, hvor alt var rigtigt?"@da ;
+  f:because "Det var rigtigt efter 5 og galt efter 6. Så må det være nummer 6. Du kiggede kun 3 steder."@da .
+
+f:fejlfinding-seksten-kommandoer a f:NumberTask ; f:exercises f:fejlfinding ;
+  f:prompt "Et program har 16 kommandoer og én fejl. Du kigger altid på midten af det, der er tilbage. Hvor mange gange skal du kigge, før du ved, hvilken kommando det er?"@da ;
+  f:answer 4 ;
+  f:hint "Efter første kig er der 8 tilbage. Hvor mange er der efter det næste?"@da ;
+  f:because "16, 8, 4, 2, 1. Det er 4 kig. Med 32 kommandoer er det kun ét mere."@da .
+
+f:fejlfinding-langt-program a f:NumberTask ; f:exercises f:fejlfinding ;
+  f:figure "bug-task-g" ;
+  f:prompt "Nu har programmet 9 kommandoer. Én er forkert, så robotten kommer væk fra prikkerne. Hvilket nummer?"@da ;
+  f:answer 5 ;
+  f:hint "Skriv felt og næse op efter hver kommando. Hvor går det første gang galt?"@da ;
+  f:because "Efter nummer 4 er alt rigtigt. Nummer 5 skulle gå 2 frem, men går kun 1. Resten er gode kommandoer, der begynder det forkerte sted."@da .
+
+f:fejlfinding-opskrift-med-fejl a f:NumberTask ; f:exercises f:fejlfinding ;
+  f:prompt "I en opskrift på kage står ét trin på en forkert plads. 1: Rør dejen. 2: Hæld dejen i formen. 3: Smør formen med fedt. 4: Sæt formen i ovnen. 5: Tag kagen ud, når den er bagt. Hvilket nummer skulle have stået tidligere?"@da ;
+  f:answer 3 ;
+  f:hint "Hvilket trin kan ikke lade sig gøre, dér hvor det står?"@da ;
+  f:because "Man kan ikke smøre formen, når dejen er i. Trinnet er godt nok, men det skulle stå før nummer 2."@da .
+
+f:fejlfinding-hvor-virker-det a f:NumberTask ; f:exercises f:fejlfinding ;
+  f:figure "bug-task-starts" ;
+  f:prompt "Programmet er det samme, men robotten kan begynde seks steder. Hvor mange af dem kan den begynde på uden at køre ud over kanten?"@da ;
+  f:answer 3 ;
+  f:hint "Prøv hvert felt. Er der 2 felter over? Er der 1 felt til højre?"@da ;
+  f:because "Fra 11, 13 og 17 går det godt. Fra 8 kører den ud foroven, og fra 15 og 20 kører den ud til højre. Et program kan være rigtigt ét sted og forkert et andet."@da .
+
+f:fejl-m1 a f:Card ; f:label "program A"@da ; f:figure "bug-c-m1" ; f:source <https://lex.dk/computerprogram> .
+f:fejl-m2 a f:Card ; f:label "program B"@da ; f:figure "bug-c-m2" ; f:source <https://lex.dk/computerprogram> .
+f:fejl-x1 a f:Card ; f:label "program C"@da ; f:figure "bug-c-x1" ; f:source <https://lex.dk/computerprogram> .
+f:fejl-x2 a f:Card ; f:label "program D"@da ; f:figure "bug-c-x2" ; f:source <https://lex.dk/computerprogram> .
+f:fejl-s1 a f:Card ; f:label "program E"@da ; f:figure "bug-c-s1" ; f:source <https://lex.dk/computerprogram> .
+f:fejl-s2 a f:Card ; f:label "program F"@da ; f:figure "bug-c-s2" ; f:source <https://lex.dk/computerprogram> .

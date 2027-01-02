@@ -1,0 +1,348 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Emnet kræver Kønsceller og Udfaldsrum.
+#
+# Kontrol af facit:
+# - facit.py bygger hvert krydsningsskema felt for felt og tæller. Alle svar er regnet der og ikke af den, der skrev opgaven.
+# - 5474 delt med 1850 er 2,96. Tallene er Mendels egne og står hos OpenStax.
+# - Belæg: hver linje i teksten er prøvet som svar.
+# - Labradorens gule er i virkeligheden mange nuancer, og enkelte steder i dna kan ændre mere. Skemaet bruger kun de to gener.
+# - Blodtypen regnes med tre udgaver: A, B og 0. Der findes sjældne flere.
+#
+# Kilderne står ved det trin eller den opgave, de er belæg for.
+
+f:modul-arvegang a f:Module ;
+  f:teaches f:arvegang ;
+  f:question "Hvordan fandt en munk generne, før nogen kunne se dem?"@da ;
+  f:steps (
+    [ f:figure "punnett-monk" ;
+      f:text "I 1856 begyndte munken Gregor Mendel at krydse ærter i en klosterhave. Ingen vidste, hvad et gen var. Mange troede, at arv var som maling: Lys og mørk bliver til noget midt imellem."@da ;
+      f:sources (
+        [ f:claim "Mendel begyndte sine forsøg i klosterhaven i 1856."@da ; f:title "Gregor Mendel, Lex" ; f:url <https://lex.dk/Gregor_Mendel> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Mange troede dengang på en blandet arv."@da ; f:title "Biology 2e, OpenStax" ; f:url <https://openstax.org/books/biology-2e/pages/12-1-mendels-experiments-and-the-laws-of-probability> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-monk" ;
+      f:text "Mendel gjorde noget nyt. Han kiggede på én ting ad gangen, og så talte han. På otte år dyrkede han omkring 28.000 planter. Det er tallene, der fandt generne."@da ;
+      f:sources (
+        [ f:claim "Mendel dyrkede cirka 28.000 planter fra 1856 til 1863 og så på få, tydelige træk."@da ; f:title "Gregor Mendel, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Gregor_Mendel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-brush" ;
+      f:text "Hvorfor ærter? En ærteblomst bestøver normalt sig selv. Gør den det i mange led, bliver slægten ren, og du ser snart hvorfor. Vil man krydse to slags, fjerner man støvknapperne på {b:den ene blomst}, før de er modne. Bagefter flytter man pollen fra {a:den anden}."@da ;
+      f:sources (
+        [ f:claim "Haveærten bestøver sig selv, og Mendel krydsede dem ved at fjerne støvknapperne og flytte pollen."@da ; f:title "Gregor Mendel, Lex" ; f:url <https://lex.dk/Gregor_Mendel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-first" ;
+      f:text "Nogle ærter er {a:runde}, når de er tørre. Andre er {b:rynkede}. Han krydsede en ren rund slags med en ren rynket. Hver ny ært i bælgen er en unge. De blev alle runde!"@da ;
+      f:sources (
+        [ f:claim "Krydsningerne lignede altid den ene af forældrene."@da ; f:title "Gregor Mendel, Lex" ; f:url <https://lex.dk/Gregor_Mendel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-second" ;
+      f:text "Var det rynkede væk? Mendel såede de runde ærter og lod planterne bestøve sig selv. Så kom {b:de rynkede} tilbage, og de var helt rynkede. Det kan maling ikke. Noget havde ligget skjult."@da ;
+      f:sources (
+        [ f:claim "Det skjulte træk dukkede op igen i næste generation."@da ; f:title "Gregor Mendel, Lex" ; f:url <https://lex.dk/Gregor_Mendel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-count" ;
+      f:text "Han talte: {a:5474 runde} og {b:1850 rynkede}. Del det første tal med det andet, og du får næsten 3. Han prøvede med seks andre forskelle, fx gule og grønne ærter. Hver gang blev det cirka 3 til 1. Hvorfor lige tre?"@da ;
+      f:sources (
+        [ f:claim "5474 runde og 1850 rynkede ærter, og næsten det samme forhold for syv træk."@da ; f:title "Biology 2e, OpenStax" ; f:url <https://openstax.org/books/biology-2e/pages/12-1-mendels-experiments-and-the-laws-of-probability> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-split" ;
+      f:text "Mendels idé var denne: Hver plante har to udgaver af den besked, der bestemmer formen. Den giver kun én videre. Har den en af hver, får halvdelen af kønscellerne {a:den runde} og halvdelen {b:den rynkede}. I dag ved vi, at det sker, når parrene af kromosomer skilles."@da ;
+      f:sources (
+        [ f:claim "Planten har to anlæg og danner kønsceller med ét af dem, lige mange af hver."@da ; f:title "Gregor Mendel, Lex" ; f:url <https://lex.dk/Gregor_Mendel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-empty" ;
+      f:text "Nu kan vi tegne et krydsningsskema. Skriv det, pollen kan have med, foroven. Skriv det, ægcellen kan have med, til venstre. Hvert felt er ét møde mellem de to."@da ;
+      f:sources (
+        [ f:claim "Skemaet er opkaldt efter Reginald Punnett, der fandt på det i 1905."@da ; f:title "Punnett square, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Punnett_square> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-square" ;
+      f:text "Fyld felterne ud. Ét har to {a:runde} udgaver, to har en af hver, og ét har to {b:rynkede}. Den runde udgave vinder, så tre felter er runde, og ét er rynket. Der er dit 3 til 1!"@da ]
+    [ f:figure "punnett-square" ;
+      f:text "Hvorfor må man bare tælle felter? Fordi de fire er lige sandsynlige. Pollen ved ikke, hvilken ægcelle det møder. Så chancen for en rynket ært er en fjerdedel. Skemaet er et udfaldsrum, ligesom de to mønter."@da ]
+    [ f:figure "punnett-letters" ;
+      f:text "Den udgave, der vinder, hedder {a:dominant} og skrives med stort bogstav. Den, der bliver skjult, hedder {b:recessiv}. Den får det samme bogstav, men lille. Så {b:lille r} betyder ikke rynket. Det er bare den anden udgave af {a:store R}."@da ;
+      f:sources (
+        [ f:claim "Dominant er det træk, der kommer til syne, og recessivt er det vigende."@da ; f:title "Gregor Mendel, Lex" ; f:url <https://lex.dk/Gregor_Mendel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-letters" ;
+      f:text "De to udgaver tilsammen hedder genotypen. Det, man kan se, hedder fænotypen. Her er tre genotyper, men kun to fænotyper. Derfor er det svært at kende arven ved bare at kigge."@da ;
+      f:sources (
+        [ f:claim "Genotypen er generne, og fænotypen er det, man ser."@da ; f:title "Biology 2e, OpenStax" ; f:url <https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-self" ;
+      f:text "Nu kan du se, hvorfor en slægt bliver ren af at bestøve sig selv. De rene får kun rene. Af ungerne fra {b:dem, der skjuler noget}, er halvdelen rene. Så halvdelen skjuler stadig, så en fjerdedel, så en ottendedel. Efter ti led er der næsten ingen tilbage."@da ]
+    [ f:figure "punnett-hidden" ;
+      f:text "En god idé skal kunne tage fejl. Mendels idé forudsiger noget: Af tre runde ærter skal to {b:skjule} en rynket udgave. Det samme skal gælde for gule og grønne. Mendel såede dem og så på deres unger. Det passede, cirka to ud af tre."@da ;
+      f:sources (
+        [ f:claim "Mendel såede gule ærter fra andet led: En tredjedel var rene, og to tredjedele var blandede."@da ; f:title "Biology 2e, OpenStax" ; f:url <https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-test" ;
+      f:text "Hvordan afslører man én bestemt rund ært? Man krydser den med en rynket, for den kan ikke skjule noget. Kommer der bare én rynket unge, havde den runde en skjult udgave. Er mange unger alle sammen runde, er den nok ren. Det hedder en testkrydsning."@da ;
+      f:sources (
+        [ f:claim "En testkrydsning sker med en, der har det recessive træk."@da ; f:title "Biology 2e, OpenStax" ; f:url <https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-luck" ;
+      f:text "Bliver det altid 3 til 1? Nej, én af Mendels planter gav 43 runde og 2 rynkede. En anden gav 14 og 15. Hver ært er et nyt lod. Jo flere man lægger sammen, jo tættere kommer tallet som regel på."@da ;
+      f:sources (
+        [ f:claim "Én plante gav 43 runde og 2 rynkede, og en anden gav 14 og 15."@da ; f:title "Mendel: From genes to genome, Plant Physiology 2022" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC9706470> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-count" ;
+      f:text "Er tallene så for pæne? I 1936 mente Ronald Fisher, at de lå mistænkeligt tæt på det forventede. En ært midt imellem er let at lægge i den bunke, man venter. Forskere har regnet efter igen og igen. Nogle finder ikke noget mærkeligt, og andre undrer sig stadig."@da ;
+      f:sources (
+        [ f:claim "Fisher mente, at tallene var for gode. En undersøgelse fra 2019 finder dem i orden."@da ; f:title "Mendel’s pea crosses: varieties, traits and statistics, Hereditas 2019" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC6823958> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "I 2016 mente en forsker stadig, at tallene var for pæne, måske fordi tvivlsomme ærter blev lagt i den ventede bunke."@da ; f:title "Mendel: From genes to genome, Plant Physiology 2022" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC9706470> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-sugar" ;
+      f:text "Hvad er den rynkede udgave så? Det fandt man først i 1990. Et stykke fremmed dna på 800 bogstaver er hoppet ind midt i et gen. Genet er opskriften på et protein, der sætter grene på {a:stivelse}. Uden det bliver der for meget {b:løst sukker}."@da ;
+      f:sources (
+        [ f:claim "Et indskud på 0,8 tusind bogstaver ødelægger genet for et enzym, der sætter grene på stivelse. Det blev beskrevet i 1990."@da ; f:title "Mendel: From genes to genome, Plant Physiology 2022" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC9706470> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-sugar" ;
+      f:text "Hvorfor rynker den? {b:Sukkeret} trækker vand ind, så ærten bliver stor og våd. Når den tørrer, er skallen for stor. Så folder den sig. Det samme sker med en rosin."@da ;
+      f:sources (
+        [ f:claim "Rynkede ærter har mere sukker og suger mere vand, mens de er umodne."@da ; f:title "Mendel’s Genes: Toward a Full Molecular Characterization, Genetics 2011" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC3176118> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-sugar" ;
+      f:text "Har planten bare én udgave, der virker, laver den {a:stivelse} nok til at blive rund. Derfor vinder den runde. Den ødelægger ikke den anden udgave. Den gør bare arbejdet alene."@da ;
+      f:sources (
+        [ f:claim "Genet er opskriften på det enzym, der laver grene på stivelsen, og den rynkede udgave virker ikke."@da ; f:title "Mendel’s Genes: Toward a Full Molecular Characterization, Genetics 2011" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC3176118> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-blood" ;
+      f:text "Dominant betyder ikke stærk eller almindelig. Blodtype {a:nul} er recessiv, for både A og B skjuler den. Alligevel har 42 ud af 100 i Danmark type nul. En udgave kan være skjult og meget almindelig på samme tid."@da ;
+      f:sources (
+        [ f:claim "A og B dominerer over 0, og 42 procent i Danmark har type 0."@da ; f:title "Blodtyper, Lex" ; f:url <https://lex.dk/blodtyper> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-ab" ;
+      f:text "Nogle gange er der ingen, der skjuler den anden. A sætter {a:én slags mærke} på blodcellen, og B sætter {b:en anden}. Får man begge, har cellen begge mærker. Så hedder typen AB. Nul er en ødelagt udgave, der ikke sætter noget mærke."@da ;
+      f:sources (
+        [ f:claim "Får man A fra den ene og B fra den anden, har man type AB. 0 er en ændret udgave, der ikke virker."@da ; f:title "Blodtyper, Lex" ; f:url <https://lex.dk/blodtyper> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-pink" ;
+      f:text "Hos blomsten løvemund giver {a:rød} og hvid lyserød. Er det så alligevel maling? Nej, for får to lyserøde unger, bliver nogle helt røde og nogle helt hvide igen. Resten er lyserøde. Én rød udgave laver bare mindre farvestof end to."@da ;
+      f:sources (
+        [ f:claim "Rød og hvid løvemund får lyserøde blomster, og i næste led kommer rød og hvid igen."@da ; f:title "Dominance (genetics), engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Dominance_(genetics)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-two" ;
+      f:text "Hvad med to forskelle på én gang? Ærter er også gule eller grønne, og gul vinder. Her skjuler begge planter både rynket og grøn. Så kan hver af dem lave fire slags kønsceller. Skemaet bliver 4 gange 4, altså 16 felter."@da ;
+      f:sources (
+        [ f:claim "Gul er dominant over grøn."@da ; f:title "Biology 2e, OpenStax" ; f:url <https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-nine" ;
+      f:text "Af de 16 er 9 runde og gule. 3 er runde og grønne, og 3 er rynkede og gule. Kun 1 er både rynket og grøn. Mendel fandt næsten de tal. Så de to par bliver skilt hver for sig, og farven er ligeglad med formen."@da ;
+      f:sources (
+        [ f:claim "To træk nedarves uafhængigt i forholdet 9 til 3 til 3 til 1."@da ; f:title "Biology 2e, OpenStax" ; f:url <https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-linked" ;
+      f:text "Men det er ikke altid sådan. I 1905 krydsede tre forskere en anden slags ærteblomst. {a:Lilla blomst og lange pollenkorn} blev ved med at følges ad. De to gener sidder tæt sammen på det samme kromosom. Så bliver de givet videre som en pakke."@da ;
+      f:sources (
+        [ f:claim "Bateson, Saunders og Punnett fandt i 1905 to træk, der fulgtes ad."@da ; f:title "Genetic linkage, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Genetic_linkage> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-map" ;
+      f:text "Men pakken kan gå op. Du ved, at kromosomerne i et par bytter stykker. Sidder to gener {a:tæt}, kommer byttet sjældent lige imellem dem. Sidder de {b:langt fra hinanden}, skilles de cirka hver anden gang. Så man kan tegne et kort over et kromosom bare ved at tælle unger!"@da ;
+      f:sources (
+        [ f:claim "Jo tættere to gener sidder, jo sjældnere skilles de ved overkrydsning, og det bruges til kort."@da ; f:title "Kobling – genetisk begreb, Lex" ; f:url <https://lex.dk/kobling_-_genetisk_begreb> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-labrador" ;
+      f:text "Gener kan også dække for hinanden. Hos labradorer bestemmer ét gen, om det mørke stof er sort eller {a:brunt}. Et andet bestemmer, om det kommer ud i hårene. Kommer det ikke ud, er hunden gul."@da ;
+      f:sources (
+        [ f:claim "Farven hos labradorer styres af to gener, hvor det ene kan dække for det andet."@da ; f:title "Labrador Retriever coat colour genetics, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Labrador_Retriever_coat_colour_genetics> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-labrador" ;
+      f:text "Stort B er sort, og lille b er {a:brun}. Stort E lukker farven ud, og med to små e er hunden gul. Her skjuler begge forældre både brun og gul. Af 16 felter er så 9 sorte, 3 brune og 4 gule. To af grupperne er smeltet sammen, for de ser ens ud."@da ]
+    [ f:figure "punnett-x" ;
+      f:text "Nogle gener sidder på X. Et af dem skal bruges til at se forskel på rød og grøn. En dreng har kun ét X, så {a:en ændret udgave} dér får ingen hjælp. En pige skal have den på begge. Drengens X kommer fra hans mor, som kan bære udgaven uden at mærke det."@da ;
+      f:sources (
+        [ f:claim "Anlægget sidder på X og er recessivt. Mænd har kun ét X."@da ; f:title "Farveblindhed, Lex" ; f:url <https://lex.dk/farveblindhed> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-x" ;
+      f:text "Cirka 8 ud af 100 mænd med rødder i Europa har svært ved rød og grøn. En kvinde skal have {a:udgaven} to gange. Tegn 100 gange 100 felter: 8 gange 8 er 64 ud af 10.000. Det er under 1 ud af 100, og sådan er det også cirka."@da ;
+      f:sources (
+        [ f:claim "Omkring 8 procent af mændene og knap 0,5 procent af kvinderne er rød-grøn-farveblinde."@da ; f:title "Rød-grøn farveblindhed, Lex" ; f:url <https://lex.dk/r%C3%B8d-gr%C3%B8n_farveblindhed> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-manx" ;
+      f:text "Katte af racen manx kan være {a:uden hale}. Får to af dem killinger, har cirka én ud af tre en lang hale. Hvorfor ikke hver fjerde? Med to {a:store M} bliver rygsøjlen så skadet, at killingen som regel dør før fødslen. Så er der kun tre felter tilbage."@da ;
+      f:sources (
+        [ f:claim "To haleløse manxkatte får cirka to tredjedele haleløse og en tredjedel med hale."@da ; f:title "Lethal allele, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Lethal_allele> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Udgaven ændrer rygsøjlen, og to af dem er som regel dødelige før fødslen."@da ; f:title "Manx cat, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Manx_cat> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-carrier" ;
+      f:text "Læger bruger det samme skema. Sygdommen cystisk fibrose giver sejt slim i lungerne. Man får den kun med {b:fejlen} fra begge forældre. Cirka 1 ud af 30 har fejlen i den ene udgave. De er raske og hedder bærere."@da ;
+      f:sources (
+        [ f:claim "Cystisk fibrose arves recessivt, giver sejt slim, og 1 ud af 30 er rask bærer."@da ; f:title "Cystisk fibrose, Lex" ; f:url <https://lex.dk/cystisk_fibrose> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-carrier" ;
+      f:text "Får to bærere et barn, er chancen for {b:sygdommen} en fjerdedel. Er det første barn sygt, er det næste så sikkert raskt? Nej, felterne husker ikke. Chancen er en fjerdedel hver gang."@da ;
+      f:sources (
+        [ f:claim "To bærere har 25 procents risiko for hvert barn."@da ; f:title "Cystisk fibrose, Lex" ; f:url <https://lex.dk/cystisk_fibrose> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-carrier" ;
+      f:text "Ingen af forældrene har gjort noget forkert. Forskere regner med, at alle mennesker bærer på mindst én skjult fejl. Det kan kun mærkes, når to med en fejl i det samme gen får et barn. Og kun hvis barnet får dem begge."@da ;
+      f:sources (
+        [ f:claim "Alle mennesker bærer mindst én ændring, der kan give alvorlig recessiv sygdom."@da ; f:title "Medicinsk genetik, Lex" ; f:url <https://lex.dk/medicinsk_genetik> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-many" ;
+      f:text "De fleste ting styres af mange gener. Tænk på to gener, der hver kan give lidt mere højde. Af 16 felter er 1 helt lavt og 1 helt højt. 6 er i midten, og 4 og 4 er lige ved siden af. Med hundreder af gener ligner det maling, men udgaverne er stadig hele."@da ;
+      f:sources (
+        [ f:claim "Højde hos mennesker styres af flere gener og viser sig som mange små trin."@da ; f:title "Biology 2e, OpenStax" ; f:url <https://openstax.org/books/biology-2e/pages/12-1-mendels-experiments-and-the-laws-of-probability> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-1900" ;
+      f:text "Mendel skrev om det i 1866 og døde i 1884. Næsten ingen lagde mærke til teksten. De læste den som noget om at krydse planter og ikke om arv. Først i 1900 fandt tre forskere teksten frem, mens de skrev om deres egne krydsninger. Om de alle havde forstået tallene før det, er man i tvivl om."@da ;
+      f:sources (
+        [ f:claim "De tre genfandt Mendels arbejde i 1900, men det regnes for tvivlsomt, om de alle selv havde forstået lovene."@da ; f:title "Gregor Mendel, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Gregor_Mendel> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "punnett-answer" ;
+      f:text "Så hvordan fandt Mendel generne? Tallene afslørede dem. 3 til 1 passer med noget, der findes i par. Parret bliver skilt ved et lod, og så mødes to halve igen. Først længe efter fandt andre det i cellen."@da ]
+  ) ;
+  f:tasks (
+    f:arvegang-en-ren
+    f:arvegang-hvad-kommer-der
+    f:arvegang-testen
+    f:arvegang-to-hundrede
+    f:arvegang-sort-hvalp
+    f:arvegang-mendels-forsoeg
+    f:arvegang-skjult-hvid
+    f:arvegang-to-gange-skjult
+    f:arvegang-bliver-rene
+    f:arvegang-sidder-sammen
+    f:arvegang-lyseroed-og-hvid
+    f:arvegang-fire-blodtyper
+    f:arvegang-fire-doetre
+    f:arvegang-haleloese
+    f:arvegang-to-brune
+    f:arvegang-baglaens
+  ) .
+
+f:arvegang-en-ren a f:NumberTask ; f:exercises f:arvegang ;
+  f:prompt "En ært har to runde udgaver. Den bliver krydset med en, der har en rund og en rynket. Hvad er sandsynligheden for, at en ny ært skjuler en rynket udgave? Skriv en brøk."@da ;
+  f:answer "1/2" ;
+  f:hint "Den første ært har kun én slags at give. Hvad kan den anden give?"@da ;
+  f:because "Halvdelen får den rynkede udgave fra den anden. Alle ærterne er runde, så det kan ikke ses på dem."@da .
+
+f:arvegang-hvad-kommer-der a f:SortTask ; f:exercises f:arvegang ;
+  f:prompt "Hvert kort viser to ærter, der bliver krydset. Bogstaverne viser deres udgaver. Hvad kommer der ud af det?"@da ;
+  f:groups (
+    [ f:label "alle er runde"@da ; f:cards ( f:kort-arvegang-ren-ren f:kort-arvegang-ren-blandet ) ]
+    [ f:label "nogle er rynkede"@da ; f:cards ( f:kort-arvegang-blandet-blandet f:kort-arvegang-blandet-rynket ) ]
+    [ f:label "alle er rynkede"@da ; f:cards ( f:kort-arvegang-rynket-rynket ) ]
+  ) ;
+  f:hint "Tag ét kort ad gangen. Kan en ny ært få det lille bogstav fra dem begge?"@da ;
+  f:because "En ært bliver kun rynket, når den får den rynkede udgave fra begge sider. Har den ene forælder to runde, kan det aldrig ske."@da .
+
+f:arvegang-testen a f:NumberTask ; f:exercises f:arvegang ;
+  f:prompt "En rund ært bliver krydset med en rynket. Der kommer 23 runde og 21 rynkede. Hvor mange rynkede udgaver har den runde ært selv?"@da ;
+  f:answer 1 ;
+  f:hint "Hver af de rynkede unger har fået en rynket udgave fra begge forældre."@da ;
+  f:because "Den har én. Med to ville den selv være rynket. Uden nogen ville alle ungerne være runde. Og 23 og 21 er tæt på halvt af hver."@da .
+
+f:arvegang-to-hundrede a f:NumberTask ; f:exercises f:arvegang ;
+  f:prompt "To runde ærter skjuler begge en rynket udgave. De får 200 ærter. Cirka hvor mange venter du er rynkede?"@da ;
+  f:answer 50 ;
+  f:hint "Tegn skemaet med fire felter. Hvor mange af felterne er rynkede?"@da ;
+  f:because "En fjerdedel af 200 er 50. Det bliver sjældent præcis 50, men som regel tæt på."@da .
+
+f:arvegang-sort-hvalp a f:NumberTask ; f:exercises f:arvegang ;
+  f:prompt "To sorte hunde skjuler begge en gul udgave. Sort vinder over gul. De får en sort hvalp. Hvad er sandsynligheden for, at den skjuler en gul?"@da ;
+  f:answer "2/3" ;
+  f:hint "Tegn de fire felter. Ét af dem kan du strege ud, for hvalpen er ikke gul."@da ;
+  f:because "Tre felter har en sort hvalp. I to af dem er der en gul udgave. Så den er to tredjedele og ikke en halv."@da .
+
+f:arvegang-mendels-forsoeg a f:OrderTask ; f:exercises f:arvegang ;
+  f:prompt "Læg Mendels forsøg i rækkefølge."@da ;
+  f:order ( "Pollen fra en ren rund kommer på en ren rynket"@da "Alle de nye ærter er runde"@da "De runde ærter bliver sået"@da "Planterne bestøver sig selv"@da "Cirka hver fjerde ært er rynket"@da ) ;
+  f:hint "Hvornår var de rynkede væk, og hvornår kom de igen?"@da ;
+  f:because "De rynkede sprang et led over. Det var det spor, der viste, at noget kan ligge skjult."@da .
+
+f:arvegang-skjult-hvid a f:EvidenceTask ; f:exercises f:arvegang ;
+  f:prompt "En kaninavler vil vide, om den sorte han skjuler en hvid udgave. Sort vinder over hvid. Peg på den linje, der viser det."@da ;
+  f:passage f:tekst-kaninavleren ;
+  f:evidence ( "Én af ungerne var hvid."@da ) ;
+  f:hint "Hvilken unge kunne slet ikke være der, hvis hannen var ren?"@da ;
+  f:because "Den hvide unge må have en hvid udgave fra dem begge. Så hannen skjulte en. Var alle seks sorte, kunne det bare være held."@da .
+
+f:arvegang-to-gange-skjult a f:NumberTask ; f:exercises f:arvegang ;
+  f:prompt "To ærteplanter skjuler begge både rynket og grøn. De får 320 ærter. Cirka hvor mange venter du er både rynkede og grønne?"@da ;
+  f:answer 20 ;
+  f:hint "Hvor mange felter har skemaet for to forskelle? Hvor mange af dem har begge dele skjult?"@da ;
+  f:because "Det er 1 ud af 16, og 320 delt med 16 er 20. Du kan også se det sådan: En fjerdedel af 320 er 80, og en fjerdedel af 80 er 20."@da .
+
+f:arvegang-bliver-rene a f:NumberTask ; f:exercises f:arvegang ;
+  f:prompt "80 ærter skjuler alle en rynket udgave. De bestøver sig selv, og hver af dem får én ny ært. Det sker tre gange. Cirka hvor mange skjuler så stadig en rynket?"@da ;
+  f:answer 10 ;
+  f:hint "Hvor stor en del af ungerne skjuler noget, når forælderen gør?"@da ;
+  f:because "Halvdelen for hvert led: 80, 40, 20, 10. De andre 70 er rene, runde eller rynkede, og de får kun unger som sig selv."@da .
+
+f:arvegang-sidder-sammen a f:EvidenceTask ; f:exercises f:arvegang ;
+  f:prompt "En lilla blomst med lange pollenkorn skjuler hvid og korte. Den bliver krydset med en hvid med korte. Peg på den linje, der viser, at de to gener sidder tæt sammen."@da ;
+  f:passage f:tekst-de-hundrede-planter ;
+  f:evidence ( "94 af dem lignede en af forældrene i begge ting."@da ) ;
+  f:hint "Hvad ville du vente, hvis farve og længde blev skilt hver for sig?"@da ;
+  f:because "Blev de skilt hver for sig, ville kun cirka 50 ligne en forælder i begge ting. Når det er 94, bliver generne næsten altid givet videre som en pakke."@da .
+
+f:arvegang-lyseroed-og-hvid a f:NumberTask ; f:exercises f:arvegang ;
+  f:prompt "En lyserød løvemund bliver krydset med en hvid. Hvad er sandsynligheden for, at en ny plante får lyserøde blomster?"@da ;
+  f:answer "1/2" ;
+  f:hint "Den lyserøde har en rød og en hvid udgave. Hvad har den hvide?"@da ;
+  f:because "Halvdelen får den røde udgave og bliver lyserøde. Resten får to hvide. Ingen kan blive helt røde, for den hvide har ingen rød at give."@da .
+
+f:arvegang-fire-blodtyper a f:NumberTask ; f:exercises f:arvegang ;
+  f:prompt "En mor har blodtype A og skjuler nul. En far har blodtype B og skjuler også nul. Hvor mange forskellige blodtyper kan deres børn få?"@da ;
+  f:answer 4 ;
+  f:hint "Tegn skemaet. Husk, at A og B begge kan ses på én gang."@da ;
+  f:because "Felterne er A og B, A og nul, nul og B samt nul og nul. Det bliver AB, A, B og nul. Så alle fire typer kan sidde ved det samme bord."@da ;
+  f:sources (
+    [ f:claim "A og B dominerer over 0, og ingen af dem dominerer over den anden."@da ; f:title "Blodtyper, Lex" ; f:url <https://lex.dk/blodtyper> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:arvegang-fire-doetre a f:NumberTask ; f:exercises f:arvegang ;
+  f:prompt "En far kan ikke se forskel på rød og grøn. Hans X har den ændrede udgave. Moren har slet ingen ændret udgave. De får 4 døtre. Hvor mange af døtrene bærer den ændrede udgave?"@da ;
+  f:answer 4 ;
+  f:hint "Hvilket kromosom giver faren til en datter? Har han mere end ét af dem?"@da ;
+  f:because "En datter får altid farens X, og han har kun det ene. Så alle fire bærer den, men de ser farver, som de fleste gør. Havde de fået sønner, bar ingen af dem den."@da ;
+  f:sources (
+    [ f:claim "En mand giver genet til sine døtre og ikke til sine sønner."@da ; f:title "Farveblindhed, Lex" ; f:url <https://lex.dk/farveblindhed> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:arvegang-haleloese a f:NumberTask ; f:exercises f:arvegang ;
+  f:prompt "To haleløse manxkatte har gennem årene fået 30 killinger. Cirka hvor mange af dem venter du har en lang hale?"@da ;
+  f:answer 10 ;
+  f:hint "Tegn de fire felter. Hvilket felt bliver aldrig født?"@da ;
+  f:because "Der er tre felter tilbage, og ét af dem har hale. 30 delt med 3 er 10."@da .
+
+f:arvegang-to-brune a f:NumberTask ; f:exercises f:arvegang ;
+  f:prompt "To brune labradorer skjuler begge gul. Når hunden er gul, kan man ikke se, om den kunne have været brun. Hvad er sandsynligheden for, at en hvalp bliver brun?"@da ;
+  f:answer "3/4" ;
+  f:hint "De er begge brune, så ingen af dem har sort at give. Hvilken forskel er der så tilbage at tegne?"@da ;
+  f:because "Alle hvalpe har to brune udgaver. Kun den fjerdedel, der får gul fra begge, bliver gule. Resten er brune, og ingen kan blive sorte."@da .
+
+f:arvegang-baglaens a f:NumberTask ; f:exercises f:arvegang ;
+  f:prompt "En rund ært får unger med en anden rund. Der kommer 300 runde og 98 rynkede. Hvor mange rynkede udgaver har de to forældre tilsammen?"@da ;
+  f:answer 2 ;
+  f:hint "Del 300 med 98. Hvilket skema giver cirka det tal?"@da ;
+  f:because "Det er cirka 3 til 1. Det kommer kun, når de begge har en af hver, så de har 2 tilsammen. Du har lige gjort det samme som Mendel."@da .
+
+f:tekst-kaninavleren a f:Passage ; f:lines (
+    "Den sorte han har en helt sort pels."@da
+    "Den fik unger med en hvid hun."@da
+    "Der kom seks unger i kuldet."@da
+    "Fem af ungerne var sorte."@da
+    "Én af ungerne var hvid."@da
+    "Den hvide hun har røde øjne."@da
+    "Ungerne vejede næsten det samme."@da
+  ) .
+
+f:tekst-de-hundrede-planter a f:Passage ; f:lines (
+    "Der kom 100 nye planter."@da
+    "Halvdelen af dem fik lilla blomster."@da
+    "Halvdelen af dem fik lange pollenkorn."@da
+    "94 af dem lignede en af forældrene i begge ting."@da
+    "Alle planterne havde grønne blade."@da
+    "De blev lige høje."@da
+  ) .
+
+f:kort-arvegang-ren-ren a f:Card ; f:label "en ren rund og en rynket"@da ; f:figure "punnett-card-pure" ; f:source <https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits> .
+f:kort-arvegang-ren-blandet a f:Card ; f:label "en ren rund og en med skjult rynket"@da ; f:figure "punnett-card-half" ; f:source <https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits> .
+f:kort-arvegang-blandet-blandet a f:Card ; f:label "to med skjult rynket"@da ; f:figure "punnett-card-both" ; f:source <https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits> .
+f:kort-arvegang-blandet-rynket a f:Card ; f:label "en med skjult rynket og en rynket"@da ; f:figure "punnett-card-test" ; f:source <https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits> .
+f:kort-arvegang-rynket-rynket a f:Card ; f:label "to rynkede"@da ; f:figure "punnett-card-wrinkled" ; f:source <https://openstax.org/books/biology-2e/pages/12-2-characteristics-and-traits> .

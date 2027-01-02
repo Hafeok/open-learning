@@ -1,0 +1,111 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: emnet har ikke noget facit, for der er mange gode søgeord til det samme spørgsmål. Derfor er alle opgaver TryTask.
+# Det, der er kontrolleret, er fakta om søgemaskiner, reklamer og sprogmodeller. De har kilder ved deres trin. Resten kan man selv prøve.
+
+f:modul-soege-information a f:Module ;
+  f:teaches f:soege-information ;
+  f:question "Hvorfor finder søgemaskinen noget andet end det, du ledte efter?"@da ;
+  f:steps (
+    [ f:figure "search-index" ;
+      f:text "En søgemaskine løber ikke ud på nettet og leder, når du trykker. Den har været der før dig. Den har lavet en kæmpestor liste. Ved {a:hvert ord} står der, {b:hvilke sider} det findes på. Sådan en liste hedder et indeks. Derfor kan den svare med det samme."@da ;
+      f:sources (
+        [ f:claim "En søgemaskine gennemsøger sider på internettet og bygger et indeks, som gør det muligt at søge efter ord."@da ; f:title "Søgemaskine, Lex" ; f:url <https://lex.dk/søgemaskine> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "search-thought" ;
+      f:text "Den kender ikke din tanke. Den må gætte ud fra dine ord. Skriver du mus, kan det være {a:et dyr}, og det kan være {b:den ved computeren}. Du ved, hvilken du mener. Skriv ét ord mere, fx mus og hale, og så ved den det også."@da ]
+    [ f:figure "search-carry" ;
+      f:text "Hvorfor kan en gekko gå på loftet? Hvilke af de ord bærer spørgsmålet? {a:Gekko} og {a:loft}. Små ord som kan, en og på står på næsten alle sider. De skiller ikke noget fra. I dag må du tit gerne skrive hele spørgsmålet. Men det er stadig de tunge ord, der styrer."@da ]
+    [ f:figure "search-boxes" ;
+      f:text "Får du alt for meget? Så vælg en mindre kasse. I stedet for {a:hund} skriver du {b:puddel}. Får du næsten intet? Så vælg en større kasse. Der står måske ikke noget om din egen lille by, men der står noget om egnen."@da ]
+    [ f:figure "search-their" ;
+      f:text "Brug de ord, svaret ville bruge. Du søger på knoglerne i ryggen. Den, der ved mest om dem, skriver {b:rygsøjle} og {b:ryghvirvler}. Så står dine egne ord måske slet ikke på den bedste side. Et fagord er en nøgle, for det bruges mest af dem, der ved noget om sagen."@da ]
+    [ f:figure "search-round" ;
+      f:text "Men hvordan finder du fagordet, når du ikke kender det? Du søger to gange. Første gang bruger du dine egne ord og læser lidt. Dér møder du det nye ord. Anden gang søger du med det. Den første søgning er ikke spildt, for den lærte dig, hvad du skulle spørge om."@da ]
+    [ f:figure "search-rank" ;
+      f:text "Hvorfor står {a:én side} øverst? Google begyndte med en smart idé: Tæl, hvor mange andre sider der peger på den. En side, som mange gode sider peger på, er nok vigtig. I dag tæller mange andre ting med. Men pilene viser kun, at nogen fandt siden vigtig. De viser ikke, at den er sand. Det må du selv undersøge."@da ;
+      f:sources (
+        [ f:claim "Googles første metode vurderede en sides vigtighed ved at tælle, hvor mange og hvor gode links der peger på den. I dag bruges også andre metoder."@da ; f:title "PageRank, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/PageRank> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "search-ad" ;
+      f:text "De øverste pladser kan også være købt. Så er det en reklame. I Danmark er skjult reklame forbudt, så der skal stå et sted, at nogen har betalt. Led efter ord som annonce eller sponsoreret. Siden kan godt være god. Men den ligger der, fordi nogen betalte for det."@da ;
+      f:sources (
+        [ f:claim "Skjult reklame er forbudt i Danmark. En reklame skal kunne kendes som en reklame, uanset hvor den bringes."@da ; f:title "Skjult reklame, Lex" ; f:url <https://lex.dk/skjult_reklame> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "search-peek" ;
+      f:text "Klik ikke på den første med det samme. Under hver titel står der et par linjer og en adresse. Hvem har lavet siden? Handler den om dit spørgsmål eller kun om dit ord? Ti sekunder her sparer dig for ti minutter på en forkert side."@da ]
+    [ f:figure "search-chat" ;
+      f:text "Nogle spørger en chatbot i stedet. Den slår ikke altid noget op. En sprogmodel danner sit svar ord for ord ved at gætte på det næste. Derfor kan den skrive noget helt forkert i flotte, sikre sætninger. Det kalder man hallucinationer. Brug den gerne til at finde søgeord, og slå selv svaret efter."@da ;
+      f:sources (
+        [ f:claim "Generativ kunstig intelligens gætter sig til næste ord i sætningen. Den kan finde på forkerte oplysninger, som kaldes hallucinationer."@da ; f:title "Generativ kunstig intelligens, Lex" ; f:url <https://lex.dk/generativ_kunstig_intelligens> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "search-other" ;
+      f:text "Nettet er ikke det eneste sted. En fagbog har tit {a:et stikordsregister} bagest. Det er også et indeks, bare på papir. En bibliotekar er god til at gøre et uklart spørgsmål klart. Og nogle svar kan du gå ud og se efter selv."@da ]
+    [ f:figure "search-empty" ;
+      f:text "Hvad, hvis du intet finder? Måske staver du ordet på en anden måde end siden. Måske står det på et andet sprog. Måske har ingen skrevet om det. Eller måske ved ingen det endnu. Så har du fundet noget, der er mere spændende end et svar."@da ]
+    [ f:figure "search-note" ;
+      f:text "Skriv ned, hvor du fandt det. Så kan du finde tilbage, og andre kan se efter, om det passer. I denne app gør vi det samme. Bag knappen med bogen står der, hvor vi har det fra."@da ]
+  ) ;
+  f:tasks (
+    f:soege-information-vaelg-ord
+    f:soege-information-ord-med-to
+    f:soege-information-stoerre-og-mindre
+    f:soege-information-fagordet
+    f:soege-information-bog-og-net
+    f:soege-information-gaet-foerst
+    f:soege-information-uden-skaerm
+    f:soege-information-for-en-anden
+    f:soege-information-eget-register
+    f:soege-information-chatbottens-svar
+  ) .
+
+f:soege-information-vaelg-ord a f:TryTask ; f:exercises f:soege-information ;
+  f:prompt "Find et spørgsmål, du ikke kender svaret på. Skriv to eller tre søgeord ned, før du leder. Led så på nettet eller i en bog."@da ;
+  f:hint "Hvilke ord i spørgsmålet ville ikke stå på næsten alle andre sider?"@da ;
+  f:because "Fandt du noget, du kunne bruge? Hvilket af dine ord hjalp mest, og hvilket kunne du have sparet?"@da .
+
+f:soege-information-ord-med-to a f:TryTask ; f:exercises f:soege-information ;
+  f:prompt "Find et ord, der betyder to ting, fx mus, krone eller blad. Søg på ordet alene. Søg så med ét ord mere, så du kun får den ene betydning."@da ;
+  f:hint "Hvad har den ene ting, som den anden ikke har?"@da ;
+  f:because "Hvilken betydning kom først, da ordet stod alene? Det er ikke den rigtigste, men måske den, flest leder efter."@da .
+
+f:soege-information-stoerre-og-mindre a f:TryTask ; f:exercises f:soege-information ;
+  f:prompt "Tag en ting, du godt kan lide. Søg på den. Søg så på en større kasse, som tingen ligger i, og på en mindre kasse, som ligger i den."@da ;
+  f:hint "Er tingen en guitar, er den større kasse musikinstrumenter. Hvad er en slags guitar?"@da ;
+  f:because "Hvilken af de tre gav det bedste svar på det, du gerne ville vide? Det skifter, alt efter hvad du spørger om."@da .
+
+f:soege-information-fagordet a f:TryTask ; f:exercises f:soege-information ;
+  f:prompt "Vælg noget på din krop, på en cykel eller i et køkken, som du ikke kender navnet på. Find ud af, hvad det hedder, og søg så igen med det rigtige ord."@da ;
+  f:hint "Beskriv først, hvor det sidder, og hvad det gør. Led efter en tegning med navne på."@da ;
+  f:because "Blev siderne anderledes, da du brugte fagordet? Hvem tror du, de er skrevet til?"@da .
+
+f:soege-information-bog-og-net a f:TryTask ; f:exercises f:soege-information ;
+  f:prompt "Find svaret på det samme spørgsmål to steder: i en bog og på en skærm. Hold øje med uret begge gange."@da ;
+  f:hint "Slå op bagest i bogen under det vigtigste ord."@da ;
+  f:because "Hvad var hurtigst? Og hvad kom du til at læse undervejs, som du slet ikke ledte efter?"@da .
+
+f:soege-information-gaet-foerst a f:TryTask ; f:exercises f:soege-information ;
+  f:prompt "Skriv et søgeord. Før du trykker, skal du gætte, hvad de tre øverste sider handler om. Se så efter."@da ;
+  f:hint "Tænk på alle dem, der skriver det samme ord. Hvad er de fleste ude efter?"@da ;
+  f:because "Gættede du forkert, ved du nu, hvad søgemaskinen tror, man mener. Så ved du også, hvilket ord der manglede."@da .
+
+f:soege-information-uden-skaerm a f:TryTask ; f:exercises f:soege-information ;
+  f:prompt "Find svaret på noget uden at bruge en skærm. Du må spørge, bladre, måle eller gå ud og se."@da ;
+  f:hint "Hvem eller hvad er tættest på svaret? Er det noget, man kan se, så gå hen til det."@da ;
+  f:because "Hvor sikker er du på svaret? Har du selv set det, er det en anden slags viden, end hvis nogen har sagt det."@da .
+
+f:soege-information-for-en-anden a f:TryTask ; f:exercises f:soege-information ;
+  f:prompt "Bed en anden om et spørgsmål, og find noget, den anden kan bruge. Vis det frem, og spørg, om det var det."@da ;
+  f:hint "Spørg først: Hvad vil du bruge det til? Så ved du bedre, hvad du skal lede efter."@da ;
+  f:because "Fik du svaret på spørgsmålet eller på det, den anden i virkeligheden ville vide? Det er ikke altid det samme."@da .
+
+f:soege-information-eget-register a f:TryTask ; f:exercises f:soege-information ;
+  f:prompt "Lav et stikordsregister til en bog, du har. Vælg otte ord, og skriv, hvilke sider de står på. Læg ordene efter alfabetet."@da ;
+  f:hint "Vælg ord, som en anden ville lede efter. Ordet bogen er ikke til megen hjælp."@da ;
+  f:because "Lad en anden finde noget med dit register. Nu har du lavet en lille søgemaskine af papir."@da .
+
+f:soege-information-chatbottens-svar a f:TryTask ; f:exercises f:soege-information ;
+  f:prompt "Tag et svar, du har fået af en chatbot, af en ven eller af en reklame. Find én ting i det, som kan slås op, og slå den op et andet sted."@da ;
+  f:hint "Led efter et tal, et navn eller et årstal. Dem er det let at tjekke."@da ;
+  f:because "Passede det? Hvis ikke, så prøv en ting til fra det samme svar. Skriv ned, hvor du slog det op."@da .

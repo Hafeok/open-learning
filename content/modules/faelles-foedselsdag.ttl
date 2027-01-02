@@ -1,0 +1,150 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et særskilt script ganger alle brøkerne ud og tæller de små tilfælde op ét for ét.
+
+f:modul-faelles-foedselsdag a f:Module ;
+  f:teaches f:faelles-foedselsdag ;
+  f:question "Hvorfor har to spillere på en fodboldbane så tit fødselsdag samme dag?"@da ;
+  f:steps (
+    [ f:figure "birthday-question" ;
+      f:text "På en fodboldbane er der {a:11} plus {b:11} spillere og en dommer. Det er 23 personer. Hvad er chancen for, at mindst to har fødselsdag på samme dato? Året tæller ikke med. Skriv dit gæt ned."@da ]
+    [ f:figure "birthday-mine" ;
+      f:text "De fleste gætter lavt. De tænker på {a:sig selv}: Er der en af de 22 andre, der har min dag? Den chance er lille, kun cirka 6 procent. Men det var ikke det, der blev spurgt om."@da ]
+    [ f:figure "birthday-pairs" ;
+      f:text "Der blev spurgt, om nogen som helst passer sammen. Så skal du tælle par. Det er ligesom håndtryk: 23 gange 22 delt med 2. Det er {b:253 par}, og hvert af dem er en ny chance."@da ]
+    [ f:figure "birthday-week" ;
+      f:text "Lad os begynde med noget mindre. 3 personer og 7 ugedage. Er mindst to født på den samme ugedag? Chancen for det kan du finde på to måder."@da ]
+    [ f:figure "birthday-list" ;
+      f:text "Først på den gamle måde: Skriv alle udfald op, og tæl. Der er 7 gange 7 gange 7, altså {a:343 linjer}. Det kan gøres på en eftermiddag. Med 23 personer og 365 dage har tallet 59 cifre. Så hjælper det ikke at tælle."@da ]
+    [ f:figure "birthday-free" ;
+      f:text "Så på den nye måde. Vend det om: Hvad er chancen for, at alle er forskellige? Den første kan have en hvilken som helst dag. Den næste har 6 frie ud af 7. Den sidste har 5, for {a:to dage} er taget."@da ]
+    [ f:figure "birthday-week-answer" ;
+      f:text "Gang langs vejen: 6 syvendedele gange 5 syvendedele er {b:30 ud af 49}. Resten er {a:19 ud af 49}. Så chancen for mindst to ens er næsten 4 ud af 10. Listen giver det samme: 133 af de 343 linjer. Du slap bare for at skrive dem."@da ]
+    [ f:figure "birthday-chain" ;
+      f:text "Nu er de 23 ikke sværere, kun længere. Hver ny person har én fri dag mindre: {a:364, 363, 362} og ned til 343. Hvorfor ikke 342? Den første havde alle 365, så kun 22 dage er taget. Gang de 23 brøker på en lommeregner, så får du {b:0,493}, altså 49,3 procent."@da ]
+    [ f:figure "birthday-answer" ;
+      f:text "Chancen for, at {b:alle er forskellige}, er altså lidt under halvdelen. Så chancen for {a:mindst to ens} er 50,7 procent. På lidt mere end hver anden fodboldbane er der mindst to med samme fødselsdag."@da ;
+      f:sources (
+        [ f:claim "Med 23 tilfældige personer er chancen for mindst én fælles fødselsdag over 50 procent, nemlig 50,7."@da ; f:title "Birthday problem (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Birthday_problem> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "birthday-chain" ;
+      f:text "Hvorfor bliver det så småt? Hver {a:brøk} er næsten 1. Men når du ganger mange tal lidt under 1, skrumper det hurtigt. Fem sjettedele føles også som meget. Men efter 4 slag uden sekser er der under en halv tilbage."@da ]
+    [ f:figure "birthday-table" ;
+      f:text "Med 30 personer er chancen {a:70,6 procent}. Med 50 er den 97. Med 70 er den 99,9. I en klasse på 25 er der altså oftere to ens end ingen."@da ]
+    [ f:figure "birthday-curve" ;
+      f:text "Tegn det som {a:en kurve}. Den er flad først, så stejl og så flad igen. Den krydser 50 procent ved {b:23}. Den når aldrig 100, før alle dage er brugt."@da ]
+    [ f:figure "birthday-square" ;
+      f:text "Hvorfor bliver kurven stejl? Med {a:10 personer} er der 45 par. Med {b:20} er der 190. Dobbelt så mange personer giver altså over 4 gange så mange par. Hver ny person danner jo par med alle dem, der var der i forvejen."@da ]
+    [ f:figure "birthday-friends" ;
+      f:text "253 par delt med 365 giver 69 procent, og det er for meget. For nogle gange passer flere par på én gang, og så tæller du dobbelt. Parrene er heller ikke uafhængige. Passer A med B og B med C, så passer {b:A med C} også."@da ]
+    [ f:figure "birthday-drawers" ;
+      f:text "Hvornår er det helt sikkert? Med ugedage er det 8 personer. {a:7} kan have hver sin dag, men {b:nummer 8} må dele. Med datoer er det 367, for nogle er født på skuddagen. 23 er nok til halvdelen, men 100 procent kræver 367."@da ]
+    [ f:figure "birthday-uneven" ;
+      f:text "Vi regnede, som om alle datoer er {a:lige almindelige}. Men {b:i nogle måneder} bliver der født flere. Det gør det kun lettere at finde to ens. Tænk på noget ekstremt: Var alle født i juni, var der kun 30 datoer."@da ;
+      f:sources (
+        [ f:claim "Fødselsdage er ikke helt jævnt fordelt, og det gør kun chancen for to ens større. 23 er stadig nok til halvdelen."@da ; f:title "Birthday problem (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Birthday_problem> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "birthday-friends" ;
+      f:text "Vi regnede også, som om ingen ved noget om hinandens dag. Er to spillere tvillinger, passer det ikke, for de er næsten altid født samme dag. Så bliver chancen for to ens større. De 50,7 procent er for 23 tilfældige personer."@da ;
+      f:sources (
+        [ f:claim "Regningen går ud fra, at personerne er tilfældige, og at der ikke er tvillinger."@da ; f:title "Birthday problem (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Birthday_problem> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "birthday-many" ;
+      f:text "Prøv det. Find fødselsdatoerne for 10 fodboldhold med 23 spillere. Du skal vente, at {a:cirka 5} af dem har to ens. Det bliver måske 3 eller 7. Bliver det 0, så tjek, om du har kigget rigtigt."@da ]
+    [ f:figure "birthday-code" ;
+      f:text "En computer kan give hver fil et kort tal, så den kan kende dem igen. Med 10.000 mulige tal lyder det sikkert. Men gang 9999, 9998, 9997 og så videre, hver delt med 10.000. Efter {a:119 filer} er chancen for to ens over halvdelen. Derfor bruger man tal med mange flere cifre."@da ;
+      f:sources (
+        [ f:claim "Den samme regning bruges til at finde to tekster med den samme hashværdi. Længere tal gør det sværere."@da ; f:title "Birthday attack (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Birthday_attack> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "birthday-mine" ;
+      f:text "Hvad skal der så til, for at nogen har {a:din dag}? Så tæller kun dine egne par. Du skal bruge 253 andre, før chancen er over halvdelen. Det var netop antallet af par på fodboldbanen. Der skal cirka lige mange par til, men 23 personer har dem allerede."@da ]
+    [ f:figure "birthday-strange" ;
+      f:text "Husk det, når noget mærkeligt sker. To i bussen har den samme trøje. Er det så utroligt? Spørg ikke, hvor lille chancen var for netop de to. Spørg, hvor mange par der var, og hvor mange ting der kunne have passet."@da ]
+  ) ;
+  f:tasks (
+    f:faelles-foedselsdag-par-i-gruppen
+    f:faelles-foedselsdag-to-personer
+    f:faelles-foedselsdag-fire-ugedage
+    f:faelles-foedselsdag-tre-maaneder
+    f:faelles-foedselsdag-helt-sikkert
+    f:faelles-foedselsdag-resten-i-procent
+    f:faelles-foedselsdag-fire-terninger
+    f:faelles-foedselsdag-mindste-foerst
+    f:faelles-foedselsdag-mellem-holdene
+    f:faelles-foedselsdag-cifre-i-koden
+    f:faelles-foedselsdag-din-maaned
+    f:faelles-foedselsdag-over-en-halv
+  ) .
+
+f:faelles-foedselsdag-par-i-gruppen a f:NumberTask ; f:exercises f:faelles-foedselsdag ;
+  f:prompt "Hvor mange par er der i en gruppe på 8 personer?"@da ;
+  f:answer 28 ;
+  f:hint "Hver person kan være sammen med 7 andre. Hvor mange gange tæller du hvert par?"@da ;
+  f:because "8 gange 7 er 56, og hvert par er talt to gange. Det er 28."@da .
+
+f:faelles-foedselsdag-to-personer a f:NumberTask ; f:exercises f:faelles-foedselsdag ;
+  f:prompt "Hvad er sandsynligheden for, at to personer er født på den samme ugedag? Skriv en brøk."@da ;
+  f:answer "1/7" ;
+  f:hint "Den første kan have en hvilken som helst dag. Hvad skal den anden så ramme?"@da ;
+  f:because "Den anden skal ramme 1 bestemt dag ud af 7."@da .
+
+f:faelles-foedselsdag-fire-ugedage a f:NumberTask ; f:exercises f:faelles-foedselsdag ;
+  f:prompt "4 personer er født på tilfældige ugedage. Hvad er sandsynligheden for, at alle fire dage er forskellige?"@da ;
+  f:answer "120/343" ;
+  f:hint "Hvor mange frie dage har hver ny person?"@da ;
+  f:because "6 gange 5 gange 4 er 120, og 7 gange 7 gange 7 er 343. Så i 223 ud af 343 tilfælde er der mindst to ens."@da .
+
+f:faelles-foedselsdag-tre-maaneder a f:NumberTask ; f:exercises f:faelles-foedselsdag ;
+  f:prompt "Regn, som om alle 12 måneder er lige almindelige. Hvad er sandsynligheden for, at mindst to af 3 personer har fødselsdag i samme måned?"@da ;
+  f:answer "17/72" ;
+  f:hint "Find først chancen for tre forskellige måneder."@da ;
+  f:because "11 tolvtedele gange 10 tolvtedele er 110 ud af 144, altså 55 ud af 72. Resten er 17."@da .
+
+f:faelles-foedselsdag-helt-sikkert a f:NumberTask ; f:exercises f:faelles-foedselsdag ;
+  f:prompt "Mindst to skal have fødselsdag i samme måned. Hvor mange personer skal der til, før det er helt sikkert?"@da ;
+  f:answer 13 ;
+  f:hint "Hvor mange kan have hver sin måned?"@da ;
+  f:because "12 kan have hver sin. Nummer 13 må dele med en."@da .
+
+f:faelles-foedselsdag-resten-i-procent a f:NumberTask ; f:exercises f:faelles-foedselsdag ;
+  f:prompt "I en gruppe er chancen for, at alle har forskellige fødselsdage, 0,29. Hvor mange procent er chancen for, at mindst to har den samme?"@da ;
+  f:answer 71 ;
+  f:hint "Hvor meget er de to chancer tilsammen?"@da ;
+  f:because "1 minus 0,29 er 0,71, og det er 71 procent."@da .
+
+f:faelles-foedselsdag-fire-terninger a f:NumberTask ; f:exercises f:faelles-foedselsdag ;
+  f:prompt "Du slår med 4 terninger. Hvad er sandsynligheden for, at mindst to viser det samme?"@da ;
+  f:answer "13/18" ;
+  f:hint "Hvad er chancen for, at de alle er forskellige?"@da ;
+  f:because "Alle forskellige er 5 sjettedele gange 4 sjettedele gange 3 sjettedele, altså 60 ud af 216. Resten er 156 ud af 216, altså 13 attendedele."@da .
+
+f:faelles-foedselsdag-mindste-foerst a f:OrderTask ; f:exercises f:faelles-foedselsdag ;
+  f:prompt "Hvad er chancen for mindst to ens? Læg den mindste først."@da ;
+  f:order ( "2 personer, 365 datoer" "2 personer, 12 måneder" "2 personer, 7 ugedage" "3 personer, 7 ugedage" "8 personer, 7 ugedage" ) ;
+  f:hint "Færre muligheder gør det lettere at få to ens. Hvad gør flere personer?"@da ;
+  f:because "Den sidste er helt sikker. Den første er kun 1 ud af 365."@da .
+
+f:faelles-foedselsdag-mellem-holdene a f:NumberTask ; f:exercises f:faelles-foedselsdag ;
+  f:prompt "To hold har 11 spillere hver. Hvor mange par kan du lave med én fra hvert hold?"@da ;
+  f:answer 121 ;
+  f:hint "Hvor mange kan den første spiller danne par med?"@da ;
+  f:because "11 gange 11 er 121. Par fra det samme hold er ikke med."@da .
+
+f:faelles-foedselsdag-cifre-i-koden a f:NumberTask ; f:exercises f:faelles-foedselsdag ;
+  f:prompt "En kode har 3 tilfældige cifre fra 0 til 9. Hvor mange procent af koderne har mindst to ens cifre?"@da ;
+  f:answer 28 ;
+  f:hint "Hvor mange koder har tre forskellige cifre?"@da ;
+  f:because "10 gange 9 gange 8 er 720 ud af 1000. Resten er 280 ud af 1000, og det er 28 procent."@da .
+
+f:faelles-foedselsdag-din-maaned a f:NumberTask ; f:exercises f:faelles-foedselsdag ;
+  f:prompt "Du er sammen med 2 andre. Regn, som om alle 12 måneder er lige almindelige. Hvad er sandsynligheden for, at mindst én af dem har fødselsdag i din måned?"@da ;
+  f:answer "23/144" ;
+  f:hint "Spørg først: Hvad er chancen for, at ingen af dem rammer din måned?"@da ;
+  f:because "Ingen er 11 tolvtedele gange 11 tolvtedele, altså 121 ud af 144. Resten er 23."@da .
+
+f:faelles-foedselsdag-over-en-halv a f:NumberTask ; f:exercises f:faelles-foedselsdag ;
+  f:prompt "Regn, som om alle 12 måneder er lige almindelige. Hvor mange personer skal der mindst til, før chancen for to i samme måned er over en halv?"@da ;
+  f:answer 5 ;
+  f:hint "Prøv med 4. Er chancen for fire forskellige over eller under en halv?"@da ;
+  f:because "Med 4 er forskellige 55 ud af 96, altså over halvdelen. Med 5 er de 55 ud af 144."@da .

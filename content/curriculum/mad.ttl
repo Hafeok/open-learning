@@ -1,0 +1,164 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kilde til grafen for Madkundskab. Se 08-fag.md.
+# gradeBand 3/6/9 = cirka efter hvilket klassetrin. Mangler den, ligger konceptet uden for skolens mål.
+# requires = kan ikke forstås uden. related = hænger sammen, men er ikke et krav.
+
+f:mad-stage-0 a f:Stage ; f:label "I køkkenet"@da ; f:order 0 .
+f:mad-stage-1 a f:Stage ; f:label "Grundteknikker"@da ; f:order 1 .
+f:mad-stage-2 a f:Stage ; f:label "Teknik og forståelse"@da ; f:order 2 .
+f:mad-stage-3 a f:Stage ; f:label "Undersøge"@da ; f:order 3 .
+f:mad-stage-4 a f:Stage ; f:label "Skabe"@da ; f:order 4 .
+f:mad-strand-lave a f:Strand ; f:label "Lave mad"@da .
+f:mad-strand-smag a f:Strand ; f:label "Smag og sanser"@da .
+f:mad-strand-kemi a f:Strand ; f:label "Hvorfor virker det?"@da .
+f:mad-strand-krop a f:Strand ; f:label "Krop og klode"@da .
+f:mad-strand-kultur a f:Strand ; f:label "Mad og mennesker"@da .
+
+f:grundsmage a f:Concept ; f:label "De fem smage"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-smag ; f:stage f:mad-stage-0 ; f:gradeBand 6 ;
+  f:requires f:sanser ;
+  f:goal "Jeg kan finde sødt, surt, salt, bittert og umami"@da .
+
+f:koekkenhygiejne a f:Concept ; f:label "Rent køkken"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-lave ; f:stage f:mad-stage-0 ; f:gradeBand 6 ;
+  f:requires f:haandhygiejne, f:temperatur ;
+  f:goal "Jeg kan forklare, hvorfor kød og salat skal holdes adskilt"@da .
+
+f:skaere-sikkert a f:Concept ; f:label "Skære sikkert"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-lave ; f:stage f:mad-stage-0 ; f:gradeBand 6 ;
+  f:goal "Jeg kan skære grøntsager med fingrene i sikkerhed"@da .
+
+f:opskrift a f:Concept ; f:label "Følge en opskrift"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-lave ; f:stage f:mad-stage-0 ; f:gradeBand 6 ;
+  f:requires f:opskrift-i-trin ;
+  f:goal "Jeg kan lave en ret i den rigtige rækkefølge"@da .
+
+f:maale-mad a f:Concept ; f:label "Måle og veje i køkkenet"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-lave ; f:stage f:mad-stage-1 ; f:gradeBand 6 ;
+  f:requires f:opskrift, f:vaegt ;
+  f:goal "Jeg kan måle dl, spsk og gram"@da .
+
+f:koge a f:Concept ; f:label "Koge"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-lave ; f:stage f:mad-stage-1 ; f:gradeBand 6 ;
+  f:requires f:opskrift, f:koekkenhygiejne ;
+  f:goal "Jeg kan koge et æg, som jeg vil have det"@da .
+
+f:smage-til a f:Concept ; f:label "Smage til"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-smag ; f:stage f:mad-stage-1 ; f:gradeBand 6 ;
+  f:requires f:grundsmage, f:opskrift ;
+  f:goal "Jeg kan redde en ret, der mangler noget"@da .
+
+f:bage a f:Concept ; f:label "Bage"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-lave ; f:stage f:mad-stage-1 ; f:gradeBand 6 ;
+  f:requires f:maale-mad ;
+  f:goal "Jeg kan bage boller og se, hvornår de er færdige"@da .
+
+f:raavarer a f:Concept ; f:label "Fra jord til bord"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-krop ; f:stage f:mad-stage-1 ; f:gradeBand 6 ;
+  f:requires f:hvor-ting-kommer-fra ;
+  f:goal "Jeg kan følge en råvare til tallerkenen"@da .
+
+f:stege a f:Concept ; f:label "Stege og brune"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-lave ; f:stage f:mad-stage-2 ; f:gradeBand 6 ;
+  f:requires f:koge, f:skaere-sikkert ;
+  f:goal "Jeg kan vælge den rigtige varme på panden"@da .
+
+f:jaevne a f:Concept ; f:label "Jævne"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-kemi ; f:stage f:mad-stage-2 ; f:gradeBand 6 ;
+  f:requires f:koge, f:partikelmodel ;
+  f:goal "Jeg kan lave en sovs uden klumper og forklare den"@da .
+
+f:haevning a f:Concept ; f:label "Hvad får dejen til at hæve?"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-kemi ; f:stage f:mad-stage-2 ; f:gradeBand 6 ;
+  f:requires f:bage, f:luft-er-noget ;
+  f:goal "Jeg kan sammenligne gær, bagepulver og piskede æggehvider"@da .
+
+f:skalere-opskrift a f:Concept ; f:label "Opskrift til mange"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-lave ; f:stage f:mad-stage-2 ; f:gradeBand 9 ;
+  f:requires f:maale-mad, f:forhold ;
+  f:goal "Jeg kan regne en opskrift om fra fire til syv"@da .
+
+f:tekstur-og-lugt a f:Concept ; f:label "Næsen smager med"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-smag ; f:stage f:mad-stage-2 ; f:gradeBand 6 ;
+  f:requires f:grundsmage ;
+  f:goal "Jeg kan vise, at æble og løg ligner hinanden, når man holder sig for næsen"@da .
+
+f:holdbarhed a f:Concept ; f:label "Hvorfor bliver mad dårlig?"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-kemi ; f:stage f:mad-stage-2 ; f:gradeBand 6 ;
+  f:requires f:koekkenhygiejne, f:smaa-organismer ;
+  f:goal "Jeg kan vælge, hvad der skal på køl, og hvor længe"@da .
+
+f:kostraad a f:Concept ; f:label "Kostrådene"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-krop ; f:stage f:mad-stage-2 ; f:gradeBand 6 ;
+  f:requires f:kost ;
+  f:goal "Jeg kan sætte et måltid sammen, der passer til rådene"@da .
+
+f:hoejtidsmad a f:Concept ; f:label "Mad til fest"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-kultur ; f:stage f:mad-stage-2 ; f:gradeBand 6 ;
+  f:requires f:hoejtider, f:opskrift ;
+  f:goal "Jeg kan forklare historien bag en ret"@da .
+
+f:emulsion a f:Concept ; f:label "Få olie og vand til at blive venner"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-kemi ; f:stage f:mad-stage-3 ;
+  f:requires f:jaevne, f:blandinger ;
+  f:goal "Jeg kan lave mayonnaise og redde den, når den skiller"@da .
+
+f:bruning a f:Concept ; f:label "Hvorfor smager skorpen bedst?"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-kemi ; f:stage f:mad-stage-3 ;
+  f:requires f:stege, f:nyt-stof ;
+  f:goal "Jeg kan undersøge, hvad varme gør ved sukker og protein"@da .
+
+f:protein-stivner a f:Concept ; f:label "Når ægget stivner"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-kemi ; f:stage f:mad-stage-3 ;
+  f:requires f:koge, f:madens-molekyler ;
+  f:goal "Jeg kan forklare, hvorfor et kogt æg ikke kan blive råt igen"@da .
+
+f:fermentering a f:Concept ; f:label "Mad, der lever"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-kemi ; f:stage f:mad-stage-3 ;
+  f:requires f:gaering, f:holdbarhed ;
+  f:goal "Jeg kan lave surdej eller syltet kål"@da .
+
+f:klimavenlig-mad a f:Concept ; f:label "Mad og klima"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-krop ; f:stage f:mad-stage-3 ; f:gradeBand 6 ;
+  f:requires f:raavarer, f:kostraad ;
+  f:related f:drivhusgasser ;
+  f:goal "Jeg kan sammenligne aftryk for tre retter"@da .
+
+f:madspild a f:Concept ; f:label "Brug resterne"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-krop ; f:stage f:mad-stage-3 ; f:gradeBand 6 ;
+  f:requires f:smage-til, f:holdbarhed ;
+  f:goal "Jeg kan lave en ny ret af det, der er tilbage"@da .
+
+f:verdens-koekkener a f:Concept ; f:label "Verdens køkkener"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-kultur ; f:stage f:mad-stage-3 ; f:gradeBand 6 ;
+  f:requires f:smage-til, f:kultur ;
+  f:goal "Jeg kan kende tre køkkener på deres krydderier"@da .
+
+f:maerkning a f:Concept ; f:label "Læse en vare"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-krop ; f:stage f:mad-stage-3 ; f:gradeBand 6 ;
+  f:requires f:kostraad, f:procent ;
+  f:goal "Jeg kan finde sukkeret i en varedeklaration"@da .
+
+f:egen-ret a f:Concept ; f:label "Opfinde en ret"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-smag ; f:stage f:mad-stage-4 ; f:gradeBand 6 ;
+  f:requires f:smage-til, f:tekstur-og-lugt, f:stege ;
+  f:goal "Jeg kan lave en ret, som ingen har lavet før"@da .
+
+f:menu a f:Concept ; f:label "Et helt måltid"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-lave ; f:stage f:mad-stage-4 ; f:gradeBand 6 ;
+  f:requires f:egen-ret ;
+  f:related f:skalere-opskrift ;
+  f:goal "Jeg kan planlægge, så alt er færdigt på samme tid"@da .
+
+f:krydderiernes-historie a f:Concept ; f:label "Krydderier, der ændrede verden"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-kultur ; f:stage f:mad-stage-4 ;
+  f:requires f:verdens-koekkener ;
+  f:related f:columbus, f:handelsruter ;
+  f:goal "Jeg kan forklare, hvorfor peber engang var guld værd"@da .
+
+f:fremtidens-mad a f:Concept ; f:label "Fremtidens mad"@da ; f:subject f:Mad ;
+  f:strand f:mad-strand-krop ; f:stage f:mad-stage-4 ;
+  f:requires f:raavarer, f:kostraad ;
+  f:related f:klimavenlig-mad, f:foedevareproduktion ;
+  f:goal "Jeg kan vurdere insekter, alger og kød fra laboratoriet"@da .

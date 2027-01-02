@@ -1,0 +1,278 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit:
+# - Størrelser: virus cirka 0,1, bakterie 1 til 2 og gærcelle 5 til 10 tusindedele af en millimeter
+# - Fordoblingen er regnet efter: 1, 2, 4, 8, 16. Skålen er fuld efter 100 minutter og halvt fuld én fordobling før, 100 minus 20.
+
+f:modul-smaa-organismer a f:Module ;
+  f:teaches f:smaa-organismer ;
+  f:question "Hvorfor hjælper penicillin ikke, når du er forkølet?"@da ;
+  f:steps (
+    [ f:figure "germ-three" ;
+      f:text "Der er tre slags, som mange blander sammen: {b:bakterier}, {a:virusser} og svampe. De kan alle være for små til at se. Men de er mere forskellige end en ko og en rose. Nu skal du se hvorfor."@da ]
+    [ f:figure "germ-shapes" ;
+      f:text "{b:En bakterie} er én celle, der klarer sig selv. Den spiser, vokser og deler sig i to. Mange er formet som stave, kugler eller spiraler."@da ;
+      f:sources (
+        [ f:claim "En bakterie er én celle uden kerne, og den formerer sig ved at dele sig."@da ; f:title "Bakterier, Lex" ; f:url <https://lex.dk/bakterier> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-shapes" ;
+      f:text "Kernen er det rum, hvor dine egne celler gemmer deres opskrift, dna. {b:En bakterie} har ingen kerne. Dens dna ligger frit inde i cellen. Koen og rosen har begge kerner i deres celler."@da ]
+    [ f:figure "germ-virus-build" ;
+      f:text "{a:Et virus} er ikke en celle. Det er kun en opskrift, pakket ind i en skal. Det spiser ikke og vokser ikke. Det sætter sig på {b:en celle} og sender opskriften ind. Så bygger cellen nye virusser i stedet for at passe sit eget arbejde."@da ;
+      f:sources (
+        [ f:claim "Et virus har ikke sit eget stofskifte og bruger en celle til at lave nye virus."@da ; f:title "Virus, Lex" ; f:url <https://lex.dk/virus> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-virus-build" ;
+      f:text "Hvorfor gør {b:cellen}, hvad virusset siger? Alt levende bruger næsten helt det samme sprog i sine opskrifter. Virussets opskrift er skrevet i det sprog. Cellen kan tit ikke se, at den er fremmed. Så den følger den."@da ;
+      f:sources (
+        [ f:claim "Generne bliver læst efter en fast kode. Den har nogle få undtagelser, så den er ikke helt ens hos alle."@da ; f:title "Genetisk kode, Lex" ; f:url <https://lex.dk/genetisk_kode> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Mange virus får cellen til at lave virusproteiner og næsten holde op med at lave sine egne."@da ; f:title "Virus, Lex" ; f:url <https://lex.dk/virus> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-phage" ;
+      f:text "Nogle virusser har pigge. Andre har {a:ben}, som de lander på {b:bakterier} med. Så også bakterier kan blive syge af virus. Læger prøver at bruge den slags virus, når anden medicin ikke virker."@da ;
+      f:sources (
+        [ f:claim "Bakteriofager er virus, der angriber bakterier. De har været brugt mod infektioner med bakterier."@da ; f:title "Bakteriofag, Lex" ; f:url <https://lex.dk/bakteriofag> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-mould" ;
+      f:text "Svampe er bygget af celler med kerne, ligesom du er. En gærsvamp er kun én celle. {a:En skimmelsvamp} er lange tråde. Paddehatten i skoven er kun en del af svampen. Resten er tråde under jorden."@da ;
+      f:sources (
+        [ f:claim "De fleste svampe er bygget af lange tråde, men gær er runde celler."@da ; f:title "Svampe – generel oversigt, Lex" ; f:url <https://lex.dk/svampe_-_generel_oversigt> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-mould" ;
+      f:text "Svampe spreder sig med {a:sporer}, der er lette som støv. En svampespore er en slags frø. Nogle bakterier laver også sporer. Men dér er det en hård skal til at overleve i."@da ;
+      f:sources (
+        [ f:claim "Svampes sporer kan sprede svampen, mens bakteriers sporer er til at overleve i."@da ; f:title "Spore – biologisk begreb, Lex" ; f:url <https://lex.dk/spore_-_biologisk_begreb> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-mould" ;
+      f:text "Er en svamp en plante? Nej. Planter laver deres egen mad med lys. Svampe spiser noget, der er der i forvejen, ligesom du gør. De er faktisk tættere i slægt med dyr end med planter."@da ;
+      f:sources (
+        [ f:claim "Svampe mangler det grønne stof og kan ikke bruge sollyset. De er tættere i slægt med dyr end med planter."@da ; f:title "Svampe – generel oversigt, Lex" ; f:url <https://lex.dk/svampe_-_generel_oversigt> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-mould" ;
+      f:text "Hvorfor smider man hele brødet ud, når der kun er en lille plet {a:skimmel}? Trådene vokser også nede i brødet, hvor du ikke kan se dem. Og nogle slags laver gift."@da ;
+      f:sources (
+        [ f:claim "Skimmel består af tråde, der vokser på eller ind i det, de lever af."@da ; f:title "Skimmelsvampe, Lex" ; f:url <https://lex.dk/skimmelsvampe> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Nogle skimmelsvampe laver gift."@da ; f:title "Mykotoksiner, Lex" ; f:url <https://lex.dk/mykotoksiner> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Brød med mug skal altid smides ud, for svampen kan have bredt sig, uden at man kan se det."@da ; f:title "Mug på mad, Fødevarestyrelsen" ; f:url <https://www.foedevarestyrelsen.dk/kost-og-foedevarer/alt-om-mad/kemi-i-maden/mad-med-uoensket-kemi/mug-paa-mad> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-mould" ;
+      f:text "Kan man redde en ost? Kun en meget hård og tør ost som parmesan. Har den ligget koldt, kan man skære mindst 2 centimeter væk hele vejen rundt om pletten. Almindelig skiveost er for blød. Dér kan svampen være overalt, så den skal ud."@da ;
+      f:sources (
+        [ f:claim "På en hård, tør ost fra køleskabet kan man skære mindst 2 centimeter væk om en stor plet. Almindelig skæreost med mug skal smides ud."@da ; f:title "Mug på mad, Fødevarestyrelsen" ; f:url <https://www.foedevarestyrelsen.dk/kost-og-foedevarer/alt-om-mad/kemi-i-maden/mad-med-uoensket-kemi/mug-paa-mad> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-mould" ;
+      f:text "Hvad så med ost, der er blå af {a:skimmel}? Dér har man valgt en bestemt slags, som man bruger til at lave ost med. Skimlen på brødet har ingen valgt. Du kan ikke se på den, om den er giftig."@da ;
+      f:sources (
+        [ f:claim "Nogle arter af Penicillium bruges til at lave ost."@da ; f:title "Mykotoksiner, Lex" ; f:url <https://lex.dk/mykotoksiner> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-size" ;
+      f:text "Hvor store er de? Gør dem alle meget større. Er {a:et virus} som en ært, så er {b:en bakterie} som en lille melon. En gærcelle er som en stor badebold. En af dine egne celler ville være så høj som et menneske."@da ;
+      f:sources (
+        [ f:claim "De fleste virus er mellem 20 og 200 milliontedele af en millimeter."@da ; f:title "Virus, Lex" ; f:url <https://lex.dk/virus> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "De fleste bakterier er mellem 0,2 og 2 tusindedele af en millimeter."@da ; f:title "Bakterier, Lex" ; f:url <https://lex.dk/bakterier> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-double" ;
+      f:text "Hvor hurtigt kan {b:en bakterie} blive til mange? Når alt er perfekt, deler nogle sig på 15 til 20 minutter. Regn med 20: Én bliver til to, så fire, så otte. Efter en time er der otte. Efter otte timer ville der være over 16 millioner."@da ;
+      f:sources (
+        [ f:claim "Når alt er godt, deler nogle bakterier sig hvert 15. til 20. minut."@da ; f:title "Bakterier, Lex" ; f:url <https://lex.dk/bakterier> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-double" ;
+      f:text "Hvorfor er verden så ikke fyldt med {b:bakterier}? Fordi det næsten aldrig er perfekt. De løber tør for mad og plads. De bliver spist af andre, og det bliver for koldt eller for tørt. Så går de i stå eller dør."@da ;
+      f:sources (
+        [ f:claim "Er forholdene dårlige, går delingen langsomt eller stopper helt."@da ; f:title "Bakterier, Lex" ; f:url <https://lex.dk/bakterier> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-useful" ;
+      f:text "Mange gør noget nyttigt. Gær spiser sukker i dejen og giver luft fra sig. Den luft bliver til bobler i brødet. {b:Bakterierne} i yoghurt spiser sukkeret i mælken og laver syre. Syren får mælken til at klumpe, så den bliver tyk."@da ;
+      f:sources (
+        [ f:claim "Gær laver kuldioxid i dejen, og boblerne gør brødet luftigt."@da ; f:title "Gær, Lex" ; f:url <https://lex.dk/g%C3%A6r> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Mælkesyrebakterier laver mælkesyre af sukkerstoffer."@da ; f:title "Mælkesyrebakterier, Lex" ; f:url <https://lex.dk/m%C3%A6lkesyrebakterier> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-useful" ;
+      f:text "Svampe og bakterier spiser også blade og døde dyr, så de bliver til muld. Uden dem ville skoven drukne i gamle blade. Og {b:planterne} ville mangle næring."@da ;
+      f:sources (
+        [ f:claim "Svampe er vigtige, fordi de nedbryder døde ting i naturen."@da ; f:title "Svampe – generel oversigt, Lex" ; f:url <https://lex.dk/svampe_-_generel_oversigt> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-three" ;
+      f:text "Hvordan gør nogle af dem dig syg? {b:Bakterier} kan lave gift eller æde sig ind i kroppen. Svampe gror mest i hud, der er varm og fugtig. Fodsvamp er en af dem. {a:Virusser} bruger dine celler, og nogle virusser slår dem ihjel."@da ;
+      f:sources (
+        [ f:claim "Nogle bakterier laver gift, der gør mennesker syge."@da ; f:title "Eksotoksin, Lex" ; f:url <https://lex.dk/eksotoksin> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Fodsvamp er den mest almindelige svampeinfektion hos mennesker."@da ; f:title "Fodsvamp, Lex" ; f:url <https://lex.dk/fodsvamp> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-defence" ;
+      f:text "Men hvorfor løber næsen, når du er forkølet? Det er mest dit eget forsvar. Det sender væske og hvide blodceller til næsen. Snottet skyller virus ud."@da ;
+      f:sources (
+        [ f:claim "Forskerne mener, at symptomer som løbende næse mest kommer af kroppens eget forsvar."@da ; f:title "Pathophysiology of Clinical Symptoms in Acute Viral Respiratory Tract Infections, PMC" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC7121097/> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-defence" ;
+      f:text "Hvide blodceller finder {b:bakterier} og æder dem. De slår også egne celler ihjel, hvis der er virus i dem. Får du feber, er det kroppen, der skruer op for varmen. Så arbejder forsvaret hurtigere, og mange mikrober får det sværere."@da ;
+      f:sources (
+        [ f:claim "De hvide blodlegemer forsvarer kroppen mod bakterier og virus."@da ; f:title "Hvide blodlegemer, Lex" ; f:url <https://lex.dk/hvide_blodlegemer> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Kroppens forsvar ser ud til at arbejde lidt bedre, når man har feber."@da ; f:title "Feber, Lex" ; f:url <https://lex.dk/feber> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-penicillin" ;
+      f:text "I 1928 så Alexander Fleming noget mærkeligt. Der var kommet {a:skimmel} i en skål med {b:bakterier}. Rundt om skimlen var der næsten ingen bakterier. Skimlen lavede et stof, der slog dem ihjel. Måske holder det bakterier væk fra skimlens mad."@da ;
+      f:sources (
+        [ f:claim "I 1928 så Alexander Fleming en ring uden bakterier rundt om en skimmelsvamp."@da ; f:title "Alexander Fleming, Lex" ; f:url <https://lex.dk/Alexander_Fleming> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-penicillin" ;
+      f:text "Stoffet kom til at hedde penicillin. Der gik over ti år, før andre fik lavet det til medicin. Siden har det reddet millioner af mennesker."@da ;
+      f:sources (
+        [ f:claim "Stoffet fik navnet penicillin i 1929."@da ; f:title "Penicillin, Lex" ; f:url <https://lex.dk/penicillin> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-wall" ;
+      f:text "Hvordan virker det? Mange bakterier har en stærk væg om sig. Når {b:bakterien} vokser, skal væggen bygges større. {a:Penicillin} stopper byggeriet, så væggen får huller."@da ;
+      f:sources (
+        [ f:claim "Penicillin stopper bygningen af bakteriens væg."@da ; f:title "Betalaktam-antibiotika, Lex" ; f:url <https://lex.dk/betalaktam-antibiotika> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-wall" ;
+      f:text "Hvorfor sprænger {b:bakterien} så? Vand trænger hele tiden ind i den, og væggen holder imod. Med huller i væggen går det galt. Dine celler har ingen væg, så dem rammer {a:penicillin} ikke. Medicin mod bakterier hedder antibiotika."@da ;
+      f:sources (
+        [ f:claim "Bakterien går til grunde, når væggen ikke bliver bygget færdig."@da ; f:title "Penicillin, Lex" ; f:url <https://lex.dk/penicillin> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-mould" ;
+      f:text "Hvorfor dør {a:skimlen} ikke af sit eget penicillin? Svampe har også en væg, men af et andet stof. Penicillin passer kun til bakteriernes væg. Derfor hjælper det heller ikke mod fodsvamp."@da ;
+      f:sources (
+        [ f:claim "Svampes væg er af kitin."@da ; f:title "Svampe – generel oversigt, Lex" ; f:url <https://lex.dk/svampe_-_generel_oversigt> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-virus-build" ;
+      f:text "Forkølelse kommer af {a:virus}. Et virus har ingen væg og bygger ikke noget selv. Så der er ikke noget for penicillin at ramme. Det er svaret på spørgsmålet."@da ;
+      f:sources (
+        [ f:claim "Antibiotika virker ikke på virus og derfor heller ikke på forkølelse."@da ; f:title "Forkølelse, Lex" ; f:url <https://lex.dk/fork%C3%B8lelse> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-virus-build" ;
+      f:text "Men {a:et virus} har jo en skal? Ja, men den er lavet af noget andet end bakteriens væg. Virusset bygger heller ikke på den. Det er {b:din celle}, der samler den. Så penicillin har intet byggeri at stoppe."@da ]
+    [ f:figure "germ-virus-build" ;
+      f:text "Medicin mod {a:virus} stopper tit kopieringen af opskriften. Det er svært, for det sker inde i dine egne celler. Medicinen skal ramme virusset og skåne {b:cellen}. Mod forkølelse findes der ikke sådan en medicin endnu. Kroppen klarer den selv, oftest på under en uge."@da ;
+      f:sources (
+        [ f:claim "Medicin mod virus kan stoppe virus i at lave kopier af sig selv."@da ; f:title "Antivirale lægemidler, Lex" ; f:url <https://lex.dk/antivirale_l%C3%A6gemidler> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En forkølelse er normalt ovre på 5 til 6 dage."@da ; f:title "Forkølelse, Lex" ; f:url <https://lex.dk/fork%C3%B8lelse> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-vaccine" ;
+      f:text "Mod nogle virusser kan kroppen øve sig før. En vaccine viser den {a:en ufarlig del} eller et svækket virus. Kroppen laver så {b:antistoffer}. Det er stoffer, der passer præcis på virusset. Nogle celler husker det, så forsvaret er hurtigt næste gang."@da ;
+      f:sources (
+        [ f:claim "En vaccine får kroppen til at øve sit forsvar mod en sygdom."@da ; f:title "Vaccination, Lex" ; f:url <https://lex.dk/vaccination> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-vaccine" ;
+      f:text "Hvorfor kan du blive forkølet igen og igen? Der er over 100 slags {a:forkølelsesvirus}. Kroppen husker den slags, du har haft. Næste gang er det tit en anden. Derfor er det også svært at lave en vaccine."@da ;
+      f:sources (
+        [ f:claim "Mere end hundrede slags virus kan give forkølelse."@da ; f:title "Forkølelse, Lex" ; f:url <https://lex.dk/fork%C3%B8lelse> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-resist" ;
+      f:text "Kan man ikke bare tage antibiotika for en sikkerheds skyld? Nej. Blandt mange bakterier kan der være {a:én, der tåler medicinen}. De andre dør, og den får hele pladsen."@da ;
+      f:sources (
+        [ f:claim "Når antibiotika bliver brugt, overlever de bakterier, der tåler det."@da ; f:title "Antibiotikaresistens, Lex" ; f:url <https://lex.dk/antibiotikaresistens> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-resist" ;
+      f:text "Når {a:den} deler sig, tåler de nye det også. Den slags bakterier kaldes resistente, og de kan smitte andre. Til sidst virker medicinen ikke mere. Derfor bruger man kun antibiotika, når det er nødvendigt."@da ;
+      f:sources (
+        [ f:claim "Den vigtigste grund til resistens er, at mennesker og dyr får for meget antibiotika."@da ; f:title "Antibiotikaresistens, Lex" ; f:url <https://lex.dk/antibiotikaresistens> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-resist" ;
+      f:text "Hvorfor tåler {a:den ene} medicinen? Når en bakterie deler sig, skriver den sin opskrift af. Nogle gange sker der en lille fejl. En sjælden gang gør fejlen, at medicinen ikke virker. Det er altså bakterien, der er ændret, ikke dig."@da ;
+      f:sources (
+        [ f:claim "Bakterier kan blive resistente, når deres dna ændrer sig."@da ; f:title "Antibiotikaresistens, Lex" ; f:url <https://lex.dk/antibiotikaresistens> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-leeuwenhoek" ;
+      f:text "Hvem så dem først? I 1670'erne byggede Antonie van Leeuwenhoek små mikroskoper med én linse. Han kiggede på {b:en dråbe vand}, og den vrimlede med liv. Han kiggede også på belægningen fra sine egne tænder. Dér fandt han bakterier."@da ;
+      f:sources (
+        [ f:claim "Leeuwenhoek byggede mikroskoper og fandt bakterier i belægningen fra sine egne tænder."@da ; f:title "Anton van Leeuwenhoek, Lex" ; f:url <https://lex.dk/Anton_van_Leeuwenhoek> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-size" ;
+      f:text "Virusser er for små til den slags mikroskop. Men man vidste, at der var noget. Noget usynligt slap gennem de fineste filtre og gav stadig sygdom. Først i 1932 fik man {a:et virus} at se."@da ;
+      f:sources (
+        [ f:claim "Det første virus blev set i et elektronmikroskop i 1932."@da ; f:title "Virus, Lex" ; f:url <https://lex.dk/virus> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Et filter, som bakterier ikke kan komme igennem, viste, at der fandtes noget mindre."@da ; f:title "Virus, Lex" ; f:url <https://lex.dk/virus> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-waves" ;
+      f:text "Hvorfor kan man ikke se virusser med lys? {b:Lys} er bølger, og de er længere end {a:et virus}. Så bliver billedet utydeligt. Det nye mikroskop bruger elektroner, som er bittesmå dele af atomer. De opfører sig også som bølger, men meget kortere."@da ;
+      f:sources (
+        [ f:claim "Et elektronmikroskop kan vise meget mindre ting end et lysmikroskop, fordi elektronernes bølger er kortere."@da ; f:title "Elektronmikroskop, Lex" ; f:url <https://lex.dk/elektronmikroskop> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-three" ;
+      f:text "Er {a:et virus} levende? Det er forskerne uenige om. Det har en opskrift og kan ændre sig, men det kan intet alene."@da ;
+      f:sources (
+        [ f:claim "Man kan diskutere, om virus er levende."@da ; f:title "Virus, Lex" ; f:url <https://lex.dk/virus> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "germ-shapes" ;
+      f:text "Der er mere, man ikke ved. Mange slags {b:bakterier} i jord og vand er aldrig blevet dyrket i et laboratorium. Man ved, de er der, fordi man finder deres dna. Hvad mange af dem gør, ved ingen endnu."@da ;
+      f:sources (
+        [ f:claim "Mange af naturens bakterier kan endnu ikke dyrkes i et laboratorium."@da ; f:title "Bakterier, Lex" ; f:url <https://lex.dk/bakterier> ; f:read "2026-12-25"^^xsd:date ] ) ]
+  ) ;
+  f:tasks (
+    f:smaa-organismer-hvem-staar-bag
+    f:smaa-organismer-billederne
+    f:smaa-organismer-hjaelper-penicillin
+    f:smaa-organismer-halvfuld-skaal
+    f:smaa-organismer-virussets-tur
+    f:smaa-organismer-i-suppen
+    f:smaa-organismer-hvem-lavede-det
+    f:smaa-organismer-flemings-skaal
+    f:smaa-organismer-foerst-stoerst
+    f:smaa-organismer-naar-medicinen-ikke-virker
+  ) .
+
+f:smaa-organismer-hvem-staar-bag a f:SortTask ; f:exercises f:smaa-organismer ;
+  f:prompt "Her er forkølelse, gær, influenza, paddehat, skimmel, sur kål og yoghurt. Er det en svamp, eller hvem står bag?"@da ;
+  f:groups (
+    [ f:label "Bakterie"@da ; f:cards ( f:mikrobe-surkaal f:mikrobe-yoghurt ) ]
+    [ f:label "Virus"@da ; f:cards ( f:mikrobe-snot f:mikrobe-feber ) ]
+    [ f:label "Svamp"@da ; f:cards ( f:mikrobe-gaer f:mikrobe-paddehat f:mikrobe-skimmel ) ]
+  ) ;
+  f:hint "Hvem gør mælk sur? Og hvem skal låne dine celler?"@da ;
+  f:because "Mælkesyrebakterier gør kål og mælk sure. Forkølelse og influenza er virus. Gær, skimmel og paddehat er svampe, selv om de ikke ligner hinanden."@da .
+
+f:smaa-organismer-billederne a f:SortTask ; f:exercises f:smaa-organismer ;
+  f:prompt "Her er seks billeder fra meget stærke mikroskoper. De er ikke lige meget forstørret. Hvad er det?"@da ;
+  f:groups (
+    [ f:label "Bakterie"@da ; f:cards ( f:mikrobe-glas-a f:mikrobe-glas-d ) ]
+    [ f:label "Virus"@da ; f:cards ( f:mikrobe-glas-b f:mikrobe-glas-f ) ]
+    [ f:label "Svamp"@da ; f:cards ( f:mikrobe-glas-c f:mikrobe-glas-e ) ]
+  ) ;
+  f:hint "Se efter en kerne, lange tråde med grene eller en skal med pigge og ben."@da ;
+  f:because "Stave og kugler på kæde er bakterier. En skal med pigge eller ben er virus. Celler med kerne og tråde med grene er svampe."@da .
+
+f:smaa-organismer-hjaelper-penicillin a f:SortTask ; f:exercises f:smaa-organismer ;
+  f:prompt "Her er et sår med bakterier i, fodsvamp, forkølelse, halsbetændelse med bakterier og influenza. Hvor kan medicin mod bakterier hjælpe?"@da ;
+  f:groups (
+    [ f:label "Kan hjælpe"@da ; f:cards ( f:mikrobe-saar f:mikrobe-hals ) ]
+    [ f:label "Hjælper ikke"@da ; f:cards ( f:mikrobe-fod f:mikrobe-snot f:mikrobe-feber ) ]
+  ) ;
+  f:hint "Hvad er det, der giver sygdommen? Bakterier, virus eller svamp?"@da ;
+  f:because "Antibiotika rammer kun bakterier. Forkølelse og influenza er virus. Fodsvamp skal have medicin mod svampe."@da .
+
+f:smaa-organismer-halvfuld-skaal a f:NumberTask ; f:exercises f:smaa-organismer ;
+  f:prompt "Bakterierne i en skål bliver dobbelt så mange hvert 20. minut. Efter 100 minutter er skålen helt fuld. Efter hvor mange minutter var den halvt fuld?"@da ;
+  f:answer 80 ;
+  f:hint "Gå baglæns. Hvad skete der i de sidste 20 minutter?"@da ;
+  f:because "På de sidste 20 minutter blev der dobbelt så mange. Så lige før var skålen halvt fuld. Vækst, der fordobles, ser lille ud, til den pludselig er stor."@da .
+
+f:smaa-organismer-virussets-tur a f:OrderTask ; f:exercises f:smaa-organismer ;
+  f:prompt "Et forkølelsesvirus bliver til mange. Læg det, der sker, i rækkefølge."@da ;
+  f:order ( "virusset lander på en celle"@da "opskriften kommer ind"@da "cellen bygger nye virusser"@da "de nye slipper ud af cellen"@da "de nye finder andre celler"@da ) ;
+  f:hint "Et virus kan ikke bygge noget selv. Hvem gør det for det?"@da ;
+  f:because "Cellen følger opskriften, som om den var dens egen. Derfor er det cellerne i din næse, der laver virusserne."@da .
+
+f:smaa-organismer-i-suppen a f:SortTask ; f:exercises f:smaa-organismer ;
+  f:prompt "En skål lunken suppe står på bordet. Der er lidt af hver: en mælkesyrebakterie, forkølelsesvirus, gær, influenzavirus og skimmel. Hvem kan blive til flere i suppen?"@da ;
+  f:groups (
+    [ f:label "Bliver til flere"@da ; f:cards ( f:mikrobe-maelk f:mikrobe-gaer f:mikrobe-skimmel ) ]
+    [ f:label "Bliver ikke til flere"@da ; f:cards ( f:mikrobe-forkoelelse f:mikrobe-influenza ) ]
+  ) ;
+  f:hint "Hvem kan spise suppe? Og hvem skal bruge en levende celle?"@da ;
+  f:because "Bakterier og svampe tager næring fra suppen og deler sig. Et virus kan kun blive til flere inde i en levende celle. Der er ingen levende dyreceller i suppen."@da .
+
+f:smaa-organismer-hvem-lavede-det a f:SortTask ; f:exercises f:smaa-organismer ;
+  f:prompt "Her er brød bagt med gær, penicillin, sur kål og yoghurt. Mikrober hjalp med at lave det. Var det bakterier eller svampe?"@da ;
+  f:groups (
+    [ f:label "Bakterier"@da ; f:cards ( f:mikrobe-surkaal f:mikrobe-yoghurt ) ]
+    [ f:label "Svampe"@da ; f:cards ( f:mikrobe-broed f:mikrobe-penicillin ) ]
+  ) ;
+  f:hint "Hvad laver bobler i dejen? Og hvad groede i Flemings skål?"@da ;
+  f:because "Gær er en svamp, og det er skimmel også. Kål og mælk bliver sure af mælkesyrebakterier."@da .
+
+f:smaa-organismer-flemings-skaal a f:OrderTask ; f:exercises f:smaa-organismer ;
+  f:prompt "Hvordan blev penicillin til? Læg det i rækkefølge."@da ;
+  f:order ( "bakterier og en spore af skimmel er i samme skål"@da "skimlen gror og laver et stof"@da "bakterierne tæt på vokser ikke"@da "Fleming undrer sig"@da "andre laver stoffet til medicin"@da ) ;
+  f:hint "Stoffet virker kun på bakterier, der vokser. Hvem skal så være klar først?"@da ;
+  f:because "Mange havde nok set det samme og smidt skålen ud. Fleming spurgte hvorfor. Der gik over ti år, før det blev til medicin."@da .
+
+f:smaa-organismer-foerst-stoerst a f:OrderTask ; f:exercises f:smaa-organismer ;
+  f:prompt "Læg den største først."@da ;
+  f:order ( "en paddehat"@da "et sandkorn"@da "en gærcelle"@da "en bakterie"@da "et virus"@da ) ;
+  f:hint "En svampecelle er større end en bakterie. Hvad kan du se med øjet?"@da ;
+  f:because "Paddehat og sandkorn kan ses. Gærcellen er cirka fem gange så bred som bakterien, og virusset er endnu mindre."@da .
+
+f:smaa-organismer-naar-medicinen-ikke-virker a f:OrderTask ; f:exercises f:smaa-organismer ;
+  f:prompt "Et antibiotikum holder op med at virke. Læg det, der sker, i rækkefølge."@da ;
+  f:order ( "mange bakterier lever sammen"@da "én tåler tilfældigt medicinen"@da "medicinen slår de andre ihjel"@da "den ene deler sig igen og igen"@da "nu tåler de næsten alle medicinen"@da ) ;
+  f:hint "Den, der tåler medicinen, var der, før medicinen kom."@da ;
+  f:because "Medicinen laver ikke de stærke bakterier. Den fjerner alle de andre, så der er plads til dem."@da .
+
+f:mikrobe-maelk a f:Card ; f:label "mælkesyre-bakterie"@da ; f:figure "germ-card-d" ; f:source <https://lex.dk/m%C3%A6lkesyrebakterier> .
+f:mikrobe-influenza a f:Card ; f:label "influenza-virus"@da ; f:figure "germ-card-b" ; f:source <https://lex.dk/influenza> .
+f:mikrobe-forkoelelse a f:Card ; f:label "forkølelses-virus"@da ; f:figure "wash-card-virus-bare" ; f:source <https://lex.dk/rhinovirus> .
+f:mikrobe-gaer a f:Card ; f:label "gær"@da ; f:figure "yeast" ; f:source <https://lex.dk/g%C3%A6r> .
+f:mikrobe-paddehat a f:Card ; f:label "paddehat"@da ; f:figure "mushroom" ; f:source <https://en.wikipedia.org/wiki/Mushroom> .
+f:mikrobe-skimmel a f:Card ; f:label "skimmel"@da ; f:figure "germ-card-mould" ; f:source <https://lex.dk/skimmelsvampe> .
+f:mikrobe-broed a f:Card ; f:label "brød bagt med gær"@da ; f:figure "germ-card-cheese-bread" ; f:source <https://lex.dk/br%C3%B8d> .
+f:mikrobe-yoghurt a f:Card ; f:label "yoghurt"@da ; f:figure "germ-card-yoghurt" ; f:source <https://lex.dk/yoghurt> .
+f:mikrobe-surkaal a f:Card ; f:label "sur kål"@da ; f:figure "germ-card-kraut" ; f:source <https://en.wikipedia.org/wiki/Sauerkraut> .
+f:mikrobe-penicillin a f:Card ; f:label "penicillin"@da ; f:figure "germ-card-pill" ; f:source <https://lex.dk/penicillin> .
+f:mikrobe-hals a f:Card ; f:label "hals-betændelse med bakterier"@da ; f:figure "germ-card-throat" ; f:source <https://lex.dk/halsbet%C3%A6ndelse> .
+f:mikrobe-saar a f:Card ; f:label "et sår med bakterier i"@da ; f:figure "wash-card-wound" ; f:source <https://lex.dk/s%C3%A5r_-_p%C3%A5_kroppen> .
+f:mikrobe-snot a f:Card ; f:label "forkølelse"@da ; f:figure "germ-card-cough" ; f:source <https://lex.dk/fork%C3%B8lelse> .
+f:mikrobe-feber a f:Card ; f:label "influenza"@da ; f:figure "germ-card-fever" ; f:source <https://lex.dk/influenza> .
+f:mikrobe-fod a f:Card ; f:label "fodsvamp"@da ; f:figure "germ-card-foot" ; f:source <https://lex.dk/fodsvamp> .
+f:mikrobe-glas-a a f:Card ; f:label "billede a"@da ; f:figure "germ-card-a" ; f:source <https://lex.dk/bakterier> .
+f:mikrobe-glas-b a f:Card ; f:label "billede b"@da ; f:figure "germ-card-b" ; f:source <https://lex.dk/coronavirus> .
+f:mikrobe-glas-c a f:Card ; f:label "billede c"@da ; f:figure "germ-card-c" ; f:source <https://lex.dk/g%C3%A6r> .
+f:mikrobe-glas-d a f:Card ; f:label "billede d"@da ; f:figure "germ-card-d" ; f:source <https://lex.dk/streptokokker> .
+f:mikrobe-glas-e a f:Card ; f:label "billede e"@da ; f:figure "germ-card-e" ; f:source <https://lex.dk/skimmelsvampe> .
+f:mikrobe-glas-f a f:Card ; f:label "billede f"@da ; f:figure "germ-card-f" ; f:source <https://lex.dk/bakteriofag> .

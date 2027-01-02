@@ -1,0 +1,224 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: de syv grundenheder og det, de måler, følger SI. Regnestykkerne er regnet efter i et script.
+# Mars Climate Orbiter gik tabt 23. september 1999. Et program regnede i pound-force og et andet i newton.
+# Kilogram er enheden for masse. I daglig tale siger man vægt. En fod har haft forskellig længde; her er den sat til 30 centimeter i opgaven.
+# Siden 20. maj 2019 er alle syv bestemt af naturkonstanter.
+#
+# Det gamle kilogram drev cirka 50 mikrogram i forhold til kopierne. De nye definitioner gælder fra 20. maj 2019.
+# Klodsen: 3 delt med en halv er 6. Kortene: enhederne er regnet efter som brøker, m/s gange s er m, og m delt med m/s er s.
+# Levende figurer: et script regner hver dels plads ud fra det ene tal, figuren styres af. De er set igennem ved fire værdier.
+
+f:modul-si-enheder a f:Module ;
+  f:teaches f:si-enheder ;
+  f:question "Hvordan kan et forkert mål få en rumsonde til at forsvinde?"@da ;
+  f:steps (
+    [ f:figure "seven-orbiter" ; f:then ( f:si-enheder-fod-og-centimeter ) ;
+      f:text "I 1999 fløj en rumsonde mod Mars. Ét hold regnede i én slags mål, og et andet hold troede, det var en anden slags. Sonden {a:kom for tæt på}, og den gik tabt."@da ;
+      f:sources (
+        [ f:claim "Sonden skulle være 226 kilometer over Mars. Den kom ned i cirka 57 kilometer."@da ; f:title "Mars Climate Orbiter, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Mars_Climate_Orbiter> ; f:read "2027-01-01"^^xsd:date ]
+        [ f:claim "Rumsonden Mars Climate Orbiter gik tabt, fordi to hold brugte hver sin enhed."@da ; f:title "Mars Climate Orbiter" ; f:url <https://en.wikipedia.org/wiki/Mars_Climate_Orbiter> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "seven-reveal" ;
+      f:text "Derfor har verden aftalt et fælles sæt mål. Det hedder SI. Det begynder med kun {a:syv enheder}."@da ;
+      f:sources (
+        [ f:claim "SI har syv grundenheder: meter, kilogram, sekund, ampere, kelvin, candela og mol."@da ; f:title "SI-systemet" ; f:url <https://lex.dk/SI-systemet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "seven-measure" ; f:then ( f:si-enheder-meter-kilogram-sekund f:si-enheder-kelvin-ampere-candela ) ;
+      f:text "Hver enhed har sin egen ting at måle. {a:Meter} måler længde, {a:sekund} måler tid og {a:kelvin} måler temperatur. Forskere siger masse, hvor vi til daglig siger vægt."@da ]
+    [ f:figure "seven-sign" ; f:then ( f:si-enheder-redskab-1 f:si-enheder-redskab-2 f:si-enheder-nye-tegn ) ;
+      f:text "Hver enhed har et kort tegn, der er ens på alle sprog. En forsker i Japan og en i Danmark kan læse hinandens tal. Store bogstaver er for enheder, der er opkaldt efter mennesker: A efter Ampère og K efter Kelvin."@da ;
+      f:sources (
+        [ f:claim "Tegnet for en enhed begynder med stort, når den er opkaldt efter et menneske."@da ; f:title "International System of Units, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/International_System_of_Units> ; f:read "2027-01-01"^^xsd:date ]
+        [ f:claim "Kelvin har navn efter Lord Kelvin."@da ; f:title "Kelvin" ; f:url <https://lex.dk/kelvin> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Ampere har navn efter André-Marie Ampère."@da ; f:title "Ampere" ; f:url <https://lex.dk/ampere> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "seven-speed" ; f:then ( f:si-enheder-meter-i-sekundet ) ;
+      f:text "Andre enheder er bygget af de syv. Tag {a:meter} og {b:sekund}, og del dem. Så får du meter i sekundet, som måler fart."@da ]
+    [ f:figure "seven-where" ; f:then ( f:si-enheder-bogstaver-efter-mennesker f:si-enheder-hvor-mange-grundenheder f:si-enheder-med-eller-ej ) ;
+      f:text "Engang var et kilogram en bestemt klods af metal i Paris. Nu er alle syv bestemt af tal fra naturen. De er ens overalt, også på Mars."@da ;
+      f:sources (
+        [ f:claim "Siden 2019 er alle syv grundenheder bestemt af tal fra naturen."@da ; f:title "SI base units" ; f:url <https://www.bipm.org/en/measurement-units/si-base-units> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "seven-drift" ; f:then ( f:si-enheder-klods-halv ) ;
+      f:text "I 1988 målte man {a:klodsen} mod dens {b:kopier}. Den var blevet cirka 50 mikrogram lettere end dem på 100 år. Det er 50 milliontedele af et gram. Ingen ved hvorfor. Et mål, der ændrer sig, kan man ikke stole på."@da ;
+      f:sources (
+        [ f:claim "Kilogrammet i Paris er blevet cirka 50 mikrogram lettere end sine kopier på hundrede år."@da ; f:title "International Prototype of the Kilogram" ; f:url <https://en.wikipedia.org/wiki/International_Prototype_of_the_Kilogram> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "seven-light" ;
+      f:text "Nu begynder man med {a:sekundet}. Det tæller man med et atom. Meteren er så langt, som {b:lys} når på en bestemt, lille del af et sekund. Siden 2019 er kilogram bygget på et andet fast tal fra naturen."@da ;
+      f:sources (
+        [ f:claim "Et sekund er 9.192.631.770 svingninger af stråling fra et atom af cæsium."@da ; f:title "Second, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Second> ; f:read "2027-01-01"^^xsd:date ]
+        [ f:claim "Meteren er den vej, lyset når på 1/299.792.458 sekund."@da ; f:title "Meter, Lex" ; f:url <https://lex.dk/meter> ; f:read "2027-01-01"^^xsd:date ]
+        [ f:claim "Kilogram har siden 20. maj 2019 været bestemt ud fra Plancks konstant."@da ; f:title "Kilogram" ; f:url <https://lex.dk/kilogram> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "seven-newton" ;
+      f:text "Med de syv kan man bygge alle de andre. Kraft måles i newton, og den er bygget af kilogram, meter og sekund. Skub til 1 kilogram, som intet bremser. Bliver farten 1 meter i sekundet større for hvert sekund, er skubbet 1 newton."@da ;
+      f:sources (
+        [ f:claim "1 newton giver 1 kilogram 1 meter i sekundet mere fart hvert sekund."@da ; f:title "Newton (unit), Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/Newton_(unit)> ; f:read "2027-01-01"^^xsd:date ] ) ]
+    [ f:figure "seven-cancel" ; f:then ( f:si-enheder-regn-med-enheder ) ;
+      f:text "Man regner med enhederne, ligesom man regner med tal. En kugle ruller {a:6 meter} i sekundet i {b:2 sekunder}. Sekunderne går ud mod hinanden, og der er 12 meter tilbage. Passer enhederne ikke, er stykket forkert."@da ]
+    [ f:figure "seven-two-ways" ; f:then ( f:si-enheder-celsius-er-ikke-si f:si-enheder-tid-fra-fart ) ;
+      f:text "Næsten alle lande bruger SI til daglig. I USA måler de mest i fod, pund og fahrenheit. Men deres forskere bruger også SI. Pund er også navnet på en kraft, og den blev byttet om med newton, da man regnede på rumsondens vej."@da ;
+      f:sources (
+        [ f:claim "USA er det eneste store land, der ikke bruger SI fast."@da ; f:title "SI-systemet" ; f:url <https://lex.dk/SI-systemet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:si-enheder-fod-og-centimeter
+    f:si-enheder-meter-kilogram-sekund
+    f:si-enheder-kelvin-ampere-candela
+    f:si-enheder-redskab-1
+    f:si-enheder-redskab-2
+    f:si-enheder-nye-tegn
+    f:si-enheder-meter-i-sekundet
+    f:si-enheder-bogstaver-efter-mennesker
+    f:si-enheder-hvor-mange-grundenheder
+    f:si-enheder-med-eller-ej
+    f:si-enheder-klods-halv
+    f:si-enheder-regn-med-enheder
+    f:si-enheder-celsius-er-ikke-si
+    f:si-enheder-tid-fra-fart
+  ) .
+
+f:si-enheder-meter-kilogram-sekund a f:SortTask ; f:exercises f:si-enheder ;
+  f:prompt "Hvilken enhed passer til det, du vil måle?"@da ;
+  f:groups (
+    [ f:label "Meter"@da ; f:cards ( f:si-spring f:si-flod ) ]
+    [ f:label "Kilogram"@da ; f:cards ( f:si-taske f:si-sten ) ]
+    [ f:label "Sekund"@da ; f:cards ( f:si-timeglas f:si-loeb ) ]
+  ) ;
+  f:hint "Vil du vide hvor langt, hvor tungt eller hvor længe?"@da ;
+  f:because "Længden af et spring og en flod er i meter. Taske og sten er i kilogram. Timeglas og løb er i sekunder."@da .
+
+f:si-enheder-redskab-1 a f:MatchWordsTask ; f:exercises f:si-enheder ;
+  f:prompt "Læg den rigtige enhed ved hvert redskab."@da ;
+  f:pictures (
+    [ f:word "m" ; f:figure "si-ruler" ]
+    [ f:word "kg" ; f:figure "si-scale" ]
+    [ f:word "s" ; f:figure "si-stopwatch" ]
+    [ f:word "K" ; f:figure "si-thermometer" ]
+  ) ;
+  f:distractors ( "cd" ) ;
+  f:hint "Hvad ville du måle med redskabet?"@da ;
+  f:because "Linealen måler i meter, vægten i kilogram, stopuret i sekunder og termometeret i kelvin. cd er candela og blev til overs."@da .
+
+f:si-enheder-kelvin-ampere-candela a f:SortTask ; f:exercises f:si-enheder ;
+  f:prompt "Hvilken enhed passer til det, du vil måle?"@da ;
+  f:groups (
+    [ f:label "Kelvin"@da ; f:cards ( f:si-isvand f:si-lava ) ]
+    [ f:label "Ampere"@da ; f:cards ( f:si-ledning f:si-elkedel ) ]
+    [ f:label "Candela"@da ; f:cards ( f:si-stearinlys ) ]
+  ) ;
+  f:hint "Vil du vide hvor varmt, hvor meget strøm eller hvor stærkt et lys?"@da ;
+  f:because "Isvand og lava har en temperatur. I en kreds og en elkedel løber der strøm. Flammen lyser."@da .
+
+f:si-enheder-hvor-mange-grundenheder a f:NumberTask ; f:exercises f:si-enheder ;
+  f:figure "si-words" ;
+  f:prompt "Hvor mange af de seks enheder på tegningen er med i de syv fra SI?"@da ;
+  f:answer 3 ;
+  f:hint "Tænk på længde, masse og temperatur."@da ;
+  f:because "Meter, kilogram og kelvin er med. Time, liter og fod er ikke."@da .
+
+f:si-enheder-med-eller-ej a f:SortTask ; f:exercises f:si-enheder ;
+  f:prompt "Hvilke enheder er med i de syv, og hvilke er ikke?"@da ;
+  f:groups (
+    [ f:label "En af de syv"@da ; f:cards ( f:si-kg f:si-s f:si-mol ) ]
+    [ f:label "Ikke en af de syv"@da ; f:cards ( f:si-liter f:si-time f:si-fod ) ]
+  ) ;
+  f:hint "Time måler tid, men der er en anden enhed for tid i de syv."@da ;
+  f:because "Kilogram, sekund og mol er med. Liter, time og fod er mål, men de er ikke blandt de syv."@da .
+
+f:si-enheder-redskab-2 a f:MatchWordsTask ; f:exercises f:si-enheder ;
+  f:prompt "Læg den rigtige enhed ved hver tegning."@da ;
+  f:pictures (
+    [ f:word "A" ; f:figure "si-current" ]
+    [ f:word "mol" ; f:figure "si-egg-atoms" ]
+    [ f:word "cd" ; f:figure "si-candle" ]
+    [ f:word "m" ; f:figure "si-long-river" ]
+  ) ;
+  f:distractors ( "s" ) ;
+  f:hint "Kuglerne er atomer. Hvordan tæller man dem?"@da ;
+  f:because "Strøm måles i ampere, antal atomer i mol, lysstyrke i candela og længde i meter. s er sekund og blev til overs."@da .
+
+f:si-enheder-fod-og-centimeter a f:NumberTask ; f:exercises f:si-enheder ;
+  f:figure "si-feet" ;
+  f:prompt "Et hold siger, at brættet er 4 lange. De mener fod, og en fod er her 30 centimeter. Hvor mange centimeter er brættet?"@da ;
+  f:answer 120 ;
+  f:hint "30 centimeter for hver fod."@da ;
+  f:because "4 gange 30 er 120 centimeter. Tallet 4 siger ingenting, før du kender enheden."@da .
+
+f:si-enheder-meter-i-sekundet a f:NumberTask ; f:exercises f:si-enheder ;
+  f:prompt "En robot kører 12 meter på 3 sekunder. Hvor stor er farten i meter i sekundet?"@da ;
+  f:answer 4 ;
+  f:hint "Del meter med sekunder."@da ;
+  f:because "12 delt med 3 er 4 meter i sekundet."@da .
+
+f:si-enheder-celsius-er-ikke-si a f:NumberTask ; f:exercises f:si-enheder ;
+  f:prompt "I SI måler man temperatur i kelvin. En stue er 22 grader celsius. Hvor mange kelvin er det?"@da ;
+  f:answer 295 ;
+  f:hint "Læg 273 til."@da ;
+  f:because "22 plus 273 er 295 kelvin."@da .
+
+f:si-spring a f:Card ; f:label "et langt spring"@da ; f:figure "si-jump" ; f:source <https://lex.dk/SI-systemet> .
+f:si-flod a f:Card ; f:label "en flod"@da ; f:figure "si-long-river" ; f:source <https://lex.dk/SI-systemet> .
+f:si-taske a f:Card ; f:label "en tung taske"@da ; f:figure "si-dogweigh" ; f:source <https://lex.dk/SI-systemet> .
+f:si-sten a f:Card ; f:label "en sten"@da ; f:figure "si-stone" ; f:source <https://lex.dk/SI-systemet> .
+f:si-timeglas a f:Card ; f:label "et timeglas"@da ; f:figure "si-hourglass" ; f:source <https://lex.dk/SI-systemet> .
+f:si-loeb a f:Card ; f:label "tid på et løb"@da ; f:figure "si-stopwatch" ; f:source <https://lex.dk/SI-systemet> .
+f:si-isvand a f:Card ; f:label "isvand"@da ; f:figure "si-ice-bath" ; f:source <https://lex.dk/SI-systemet> .
+f:si-lava a f:Card ; f:label "lava"@da ; f:figure "hot-lava" ; f:source <https://lex.dk/SI-systemet> .
+f:si-ledning a f:Card ; f:label "strøm i en kreds"@da ; f:figure "si-current" ; f:source <https://lex.dk/SI-systemet> .
+f:si-elkedel a f:Card ; f:label "strøm til en kedel"@da ; f:figure "use-kettle" ; f:source <https://lex.dk/SI-systemet> .
+f:si-stearinlys a f:Card ; f:label "lys fra en flamme"@da ; f:figure "si-candle" ; f:source <https://lex.dk/SI-systemet> .
+f:si-kg a f:Card ; f:label "kilogram"@da ; f:figure "unit-kg" ; f:source <https://lex.dk/SI-systemet> .
+f:si-s a f:Card ; f:label "sekund"@da ; f:figure "unit-s" ; f:source <https://lex.dk/SI-systemet> .
+f:si-mol a f:Card ; f:label "mol"@da ; f:figure "unit-mol" ; f:source <https://lex.dk/SI-systemet> .
+f:si-liter a f:Card ; f:label "liter"@da ; f:figure "unit-litre" ; f:source <https://lex.dk/SI-systemet> .
+f:si-time a f:Card ; f:label "time"@da ; f:figure "unit-hour" ; f:source <https://lex.dk/SI-systemet> .
+f:si-fod a f:Card ; f:label "fod"@da ; f:figure "unit-foot" ; f:source <https://lex.dk/SI-systemet> .
+
+f:si-enheder-bogstaver-efter-mennesker a f:NumberTask ; f:exercises f:si-enheder ;
+  f:prompt "De syv tegn er m, kg, s, A, K, mol og cd. Hvor mange af de syv enheder er opkaldt efter et menneske?"@da ;
+  f:answer 2 ;
+  f:hint "Se på, hvilke tegn der er skrevet med stort."@da ;
+  f:because "A er efter Ampère, og K er efter Kelvin. De andre fem er skrevet med småt."@da .
+
+f:si-enheder-tid-fra-fart a f:NumberTask ; f:exercises f:si-enheder ;
+  f:prompt "Meter delt med meter i sekundet giver sekunder. En bold kører 24 meter med 8 meter i sekundet. Hvor mange sekunder tager det?"@da ;
+  f:answer 3 ;
+  f:hint "Del vejen med farten, også enhederne."@da ;
+  f:because "24 delt med 8 er 3. Enhederne passer også, for der er kun sekunder tilbage."@da .
+
+f:si-enheder-klods-halv a f:NumberTask ; f:exercises f:si-enheder ;
+  f:prompt "Før 2019 var klodsen i Paris altid præcis 1 kilogram, uanset hvad der skete med den. Tænk dig, at nogen savede halvdelen af klodsen væk. En sten havde vejet 3 kilogram. Hvor mange kilogram skulle man sige, at stenen vejede bagefter?"@da ;
+  f:answer 6 ;
+  f:hint "Hvor mange af de nye, halve klodser skal der til for at veje lige så meget som stenen?"@da ;
+  f:because "Stenen har ikke ændret sig, men nu skal der 6 halve klodser til. Alt andet i verden ville pludselig veje dobbelt så mange kilogram. Kun klodsen ville stadig være 1 kilogram."@da .
+
+f:si-enheder-nye-tegn a f:NumberTask ; f:exercises f:si-enheder ;
+  f:prompt "Her er syv andre tegn for enheder: N, W, min, V, Hz, h og Pa. Hvor mange af de syv er opkaldt efter et menneske?"@da ;
+  f:answer 5 ;
+  f:hint "Hvordan kunne du se det på A og K?"@da ;
+  f:because "N er efter Newton, W efter Watt, V efter Volta, Hz efter Hertz og Pa efter Pascal. min er minut, og h er time."@da ;
+  f:sources (
+    [ f:claim "Tegnet for en enhed begynder med stort, når den er opkaldt efter et menneske."@da ; f:title "International System of Units, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/International_System_of_Units> ; f:read "2027-01-01"^^xsd:date ]
+    [ f:claim "Newton, Watt, Volta, Hertz og Pascal var forskere, der har givet navn til enheder."@da ; f:title "List of scientists whose names are used as units, Wikipedia på engelsk" ; f:url <https://en.wikipedia.org/wiki/List_of_scientists_whose_names_are_used_as_units> ; f:read "2027-01-01"^^xsd:date ] ) .
+
+f:si-enheder-regn-med-enheder a f:SortTask ; f:exercises f:si-enheder ;
+  f:prompt "Du behøver ikke regne tallene ud. Se på enhederne. Hvad er det, man finder ud af?"@da ;
+  f:groups (
+    [ f:label "Fart"@da ; f:cards ( f:si-enheder-tolv-tre f:si-enheder-tredive-seks ) ]
+    [ f:label "Længde"@da ; f:cards ( f:si-enheder-fire-fem f:si-enheder-tre-syv ) ]
+    [ f:label "Tid"@da ; f:cards ( f:si-enheder-tyve-fem f:si-enheder-atten-to ) ]
+  ) ;
+  f:hint "m/s betyder meter for hvert sekund. Hvilken enhed er tilbage, når du har ganget eller delt?"@da ;
+  f:because "Meter delt med sekunder er fart. Meter i sekundet gange sekunder giver meter. Meter delt med meter i sekundet giver sekunder."@da .
+
+f:si-enheder-tolv-tre a f:Card ; f:label "12 m delt med 3 s"@da ; f:figure "seven-c-speed" ; f:source <https://lex.dk/SI-systemet> .
+f:si-enheder-tredive-seks a f:Card ; f:label "30 m delt med 6 s"@da ; f:figure "seven-c-speed2" ; f:source <https://lex.dk/SI-systemet> .
+f:si-enheder-fire-fem a f:Card ; f:label "4 m/s gange 5 s"@da ; f:figure "seven-c-length" ; f:source <https://lex.dk/SI-systemet> .
+f:si-enheder-tre-syv a f:Card ; f:label "7 s gange 3 m/s"@da ; f:figure "seven-c-length2" ; f:source <https://lex.dk/SI-systemet> .
+f:si-enheder-tyve-fem a f:Card ; f:label "20 m delt med 5 m/s"@da ; f:figure "seven-c-time" ; f:source <https://lex.dk/SI-systemet> .
+f:si-enheder-atten-to a f:Card ; f:label "18 m delt med 2 m/s"@da ; f:figure "seven-c-time2" ; f:source <https://lex.dk/SI-systemet> .

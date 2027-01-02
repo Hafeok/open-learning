@@ -1,0 +1,194 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hvert lånt eller beslægtet ord er slået op i de kilder, der står ved trinnene. I hver opgave er alle
+# brikker prøvet i alle huller. Et script tæller ordene i talopgaven.
+
+f:modul-en-ord-omkring-mig a f:Module ;
+  f:teaches f:en-ord-omkring-mig ;
+  f:question "Hvor mange engelske ord kan du, før du er begyndt at lære engelsk?"@da ;
+  f:steps (
+    [ f:figure "en-word-room" ;
+      f:text "Du sidder ved en {a:computer}, det er {a:weekend}, og der ligger en {a:sandwich} på dit {a:skateboard}. Fire af ordene er engelske. Du brugte dem, før nogen lærte dig engelsk. Hvor mange flere er der mon i dit værelse?"@da ]
+    [ f:figure "en-word-loan" ;
+      f:text "Den slags ord hedder låneord. Et sprog har taget dem fra et andet. Navnet er lidt skævt, for vi giver dem aldrig tilbage. Englænderne mister heller ikke noget. De har stadig deres {en:weekend}."@da ;
+      f:sources (
+        [ f:claim "Danskere har i flere hundrede år taget ord ind fra engelsk."@da ; f:title "Anglicisme, Lex" ; f:url <https://lex.dk/anglicisme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "en-word-say" ;
+      f:text "Et ord skifter lyd, når det flytter. Vi siger computer på dansk. På engelsk siger man {en:computer}. Vi siger sandwich, og en englænder siger {en:sandwich}. Vi bruger de lyde, vi er vant til fra dansk. Det er det samme ord med dansk tøj på."@da ]
+    [ f:figure "en-word-parts" ;
+      f:text "Skil ordene ad, så får du flere gratis. {en:Week} er uge, og {en:end} er ende. Weekend er ugens ende. {en:Skate} er at løbe på skøjter eller hjul, og {en:board} er et bræt. Nu kan du fire små ord mere."@da ]
+    [ f:figure "en-word-translate" ;
+      f:text "Man kan også låne uden at tage lyden med. {en:Foot} er fod, og {en:ball} er bold. Vi oversatte hvert stykke og fik fodbold. Kernefamilie er lavet på samme måde. Den slags lån er svære at opdage, for hvert stykke er dansk."@da ;
+      f:sources (
+        [ f:claim "Nogle udtryk er oversat stykke for stykke fra engelsk, fx kernefamilie."@da ; f:title "Anglicisme, Lex" ; f:url <https://lex.dk/anglicisme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "en-word-hidden" ;
+      f:text "Nogle lån er så gamle, at de er blevet usynlige. Strejke kommer af det engelske {en:strike}. Smart er også engelsk. Ingen lægger mærke til det mere. Et fremmed ord bliver dansk, når nok mennesker bruger det længe nok."@da ;
+      f:sources (
+        [ f:claim "Strejke og smart er engelske lån, men det kan man hverken se eller høre."@da ; f:title "Anglicisme, Lex" ; f:url <https://lex.dk/anglicisme> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "en-word-family" ;
+      f:text "Men {en:hand}, {en:arm} og {en:finger} er slet ikke lånt. Dansk og engelsk er i familie. For længe siden var der ét sprog, som siden delte sig i flere. Begge fik {a:hånden} med fra det gamle sprog, ligesom søskende kan have den samme næse."@da ;
+      f:sources (
+        [ f:claim "Dansk og engelsk er begge germanske sprog og kommer af det samme gamle sprog."@da ; f:title "Germanske sprog, Lex" ; f:url <https://lex.dk/germanske_sprog> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "en-word-pattern" ;
+      f:text "I en familie er der mønstre. Hus er {en:house}, og mus er {en:mouse}. Brun er {en:brown}. Is er {en:ice}, og vin er {en:wine}. Kan du se det? Hvor vi siger et langt {a:u}, siger de noget i retning af {b:av}. Hvor vi siger et langt i, siger de aj."@da ]
+    [ f:figure "en-word-shift" ;
+      f:text "Hvorfor? Engang sagde englænderne også hus og mus. Fra 1400-tallet begyndte de lange vokaler at flytte sig, én efter én. Dansk blev ved med det gamle u. Så det er ikke os, der siger det mærkeligt. Mønstret er et spor og ikke en lov. Gul har et langt u, men hedder {en:yellow}. Og andre vokaler gik andre veje: Fod er {en:foot}."@da ;
+      f:sources (
+        [ f:claim "Engelske lange vokaler ændrede sig fra 1400-tallet. Før det lød vokalen i mouse som et langt u."@da ; f:title "Great Vowel Shift, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Great_Vowel_Shift> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "en-word-viking" ;
+      f:text "Ord kan rejse begge veje. For over tusind år siden bosatte mange vikinger sig i England. Englænderne tog ord fra dem, fx {en:window}. På vikingernes sprog hed det vindauga, vindens øje. Kan du høre vindue? {en:Sky} kom også med. Hos vikingerne betød det en sky. På engelsk flyttede ordet op og blev til hele himlen."@da ;
+      f:sources (
+        [ f:claim "Window og sky kom ind i engelsk fra nordisk. Window hed vindauga på oldnordisk."@da ; f:title "Engelsk, Lex" ; f:url <https://lex.dk/engelsk> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Det oldnordiske ord, sky kommer af, betød en sky."@da ; f:title "Sky, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Sky> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Vindauga betyder vindens øje."@da ; f:title "List of English words of Old Norse origin, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/List_of_English_words_of_Old_Norse_origin> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "en-word-false" ;
+      f:text "{en:Sky} er en falsk ven. Det er et ord, der ligner, men betyder noget andet. {en:Gift} er en gave og slet ikke farligt. {en:Kind} betyder venlig. Og {en:fart} betyder prut. Så et skilt med FART får engelske turister til at grine."@da ;
+      f:sources (
+        [ f:claim "Falske venner er ord, der ligner hinanden på to sprog, men har forskellig betydning."@da ; f:title "Falske venner, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Falske_venner> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Fart betyder prut på engelsk."@da ; f:title "Flatulence, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Flatulence> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "en-word-fake" ;
+      f:text "Nogle ord lyder engelske uden at være det. En smoking er en fin jakke på dansk. Siger du det i England, tror de, at nogen ryger. {en:Smoking} betyder at ryge. Dér hedder jakken {en:dinner jacket}. Der findes også en {en:smoking jacket}, en jakke til at ryge i. På dansk er kun det første ord blevet hængende."@da ;
+      f:sources (
+        [ f:claim "Smoking bruges på dansk om den jakke, der hedder dinner jacket eller tuxedo på engelsk."@da ; f:title "Pseudo-anglicism, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Pseudo-anglicism> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "En smoking jacket er en jakke, der først var lavet til at ryge i."@da ; f:title "Smoking jacket, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Smoking_jacket> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "en-word-robot" ;
+      f:text "Og nogle ord er på gennemrejse. Robot lyder engelsk, men ordet er lavet af det tjekkiske robota, som betyder tvunget arbejde. Det stod i et skuespil fra 1920. Derfra kom det til engelsk og dansk og næsten hele verden. Et ord kan altså være fremmed i alle de lande, der bruger det."@da ;
+      f:sources (
+        [ f:claim "Ordet robot blev kendt med Karel Čapeks skuespil og er lavet af det tjekkiske robota, der er tvunget arbejde."@da ; f:title "R.U.R., engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/R.U.R.> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "en-word-why-english" ;
+      f:text "Hvorfor lige engelsk? Næsten 1,5 milliarder mennesker taler det. England havde engang lande over hele jorden, og de tog sproget med. Senere kom film, musik og maskiner fra USA. Når en ny ting kommer, følger navnet tit med i æsken."@da ;
+      f:sources (
+        [ f:claim "Næsten 1,5 milliarder mennesker taler engelsk. Det blev spredt med Det Britiske Imperium og senere med USA's kultur og økonomi."@da ; f:title "Engelsk, Lex" ; f:url <https://lex.dk/engelsk> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:en-ord-omkring-mig-dyr-og-ting
+    f:en-ord-omkring-mig-lus
+    f:en-ord-omkring-mig-noget-man-spiser
+    f:en-ord-omkring-mig-kold
+    f:en-ord-omkring-mig-laante
+    f:en-ord-omkring-mig-falske-venner
+    f:en-ord-omkring-mig-ris
+    f:en-ord-omkring-mig-to-veje
+    f:en-ord-omkring-mig-himmel-og-vindue
+    f:en-ord-omkring-mig-haandbold
+  ) .
+
+f:en-ord-omkring-mig-dyr-og-ting a f:MatchWordsTask ; f:exercises f:en-ord-omkring-mig ;
+  f:prompt "Læg det engelske ord ved hver tegning. Brug det danske som hjælp."@da ;
+  f:pictures (
+    [ f:word "mouse"@da ; f:figure "word-mouse" ]
+    [ f:word "house"@da ; f:figure "word-house" ]
+    [ f:word "ice"@da ; f:figure "en-word-task-ice" ]
+    [ f:word "cat"@da ; f:figure "word-cat" ]
+  ) ;
+  f:distractors ( "door"@da "shoe"@da ) ;
+  f:hint "Sig det danske ord først. Hvilket engelsk ord ligner det mest?"@da ;
+  f:because "Alle fire er i familie med de danske ord: mus, hus, is og kat."@da .
+
+f:en-ord-omkring-mig-lus a f:BuildWordTask ; f:exercises f:en-ord-omkring-mig ;
+  f:prompt "Hus er {en:house}, og mus er {en:mouse}. Et lille dyr i håret hedder lus. Byg det engelske ord."@da ;
+  f:word "louse"@da ;
+  f:parts ( "l"@da "ou"@da "se"@da ) ;
+  f:distractors ( "u"@da "oo"@da "is"@da ) ;
+  f:hint "Hvad er ens i {en:house} og {en:mouse}? Kun det første bogstav skifter."@da ;
+  f:because "{en:Louse}. Mønstret holdt, så du kunne bygge et ord, ingen havde sagt til dig."@da ;
+  f:sources (
+    [ f:claim "Et langt u blev til den lyd, der er i mouse og house."@da ; f:title "Great Vowel Shift, engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Great_Vowel_Shift> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:en-ord-omkring-mig-noget-man-spiser a f:EvidenceTask ; f:exercises f:en-ord-omkring-mig ;
+  f:prompt "Lyt til de seks linjer. Hvilken handler om noget, man kan spise?"@da ;
+  f:passage f:tekst-mine-ting ;
+  f:evidence ( "{en:The sandwich is good.}"@da ) ;
+  f:hint "Du behøver ikke forstå hele linjen. Lyt efter ét ord, du kender fra dansk."@da ;
+  f:because "En {en:sandwich} kan man spise. {en:Good} betyder god."@da .
+
+f:tekst-mine-ting a f:Passage ; f:lines (
+    "{en:My cat is brown.}"@da
+    "{en:The mouse is in the house.}"@da
+    "{en:I have a new computer.}"@da
+    "{en:The weekend is over.}"@da
+    "{en:My hand is cold.}"@da
+    "{en:The sandwich is good.}"@da
+  ) .
+
+f:en-ord-omkring-mig-kold a f:EvidenceTask ; f:exercises f:en-ord-omkring-mig ;
+  f:prompt "Hvilken linje siger, at noget er koldt?"@da ;
+  f:passage f:tekst-mine-ting ;
+  f:evidence ( "{en:My hand is cold.}"@da ) ;
+  f:hint "Led efter et ord, der ligner kold."@da ;
+  f:because "{en:Cold} er kold, og {en:hand} er hånd. Min hånd er kold."@da .
+
+f:en-ord-omkring-mig-laante a f:MarkWordsTask ; f:exercises f:en-ord-omkring-mig ;
+  f:prompt "Tryk på de tre ord, der er lånt fra engelsk."@da ;
+  f:text "I [weekenden] spiste min mor en [sandwich] på et [smart] tæppe."@da ;
+  f:hint "Sig hvert ord med en engelsk stemme. Hvilke passer det til?"@da ;
+  f:because "{en:Weekend}, {en:sandwich} og {en:smart}. Weekenden har fået dansk hale på: -en."@da ;
+  f:sources (
+    [ f:claim "Weekend er lånt fra engelsk."@da ; f:title "Låneord, dansk Wikipedia" ; f:url <https://da.wikipedia.org/wiki/Låneord> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Navnet sandwich kommer fra en engelsk jarl af Sandwich i 1700-tallet."@da ; f:title "Sandwich, Lex" ; f:url <https://lex.dk/sandwich> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Smart er et engelsk lån."@da ; f:title "Anglicisme, Lex" ; f:url <https://lex.dk/anglicisme> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:en-ord-omkring-mig-falske-venner a f:SortTask ; f:exercises f:en-ord-omkring-mig ;
+  f:prompt "Her er seks engelske ord. Tegningen viser, hvad ordet betyder på engelsk. Er det en ægte ven eller en falsk ven?"@da ;
+  f:groups (
+    [ f:label "Ægte ven"@da ; f:cards ( f:en-ord-hand f:en-ord-ring f:en-ord-fish ) ]
+    [ f:label "Falsk ven"@da ; f:cards ( f:en-ord-gift f:en-ord-kind f:en-ord-sky ) ]
+  ) ;
+  f:hint "Læs ordet på dansk. Passer det til tegningen?"@da ;
+  f:because "{en:Gift} er en gave, {en:kind} er venlig, og {en:sky} er himmel. De andre betyder det, du tror."@da .
+
+f:en-ord-omkring-mig-ris a f:BuildWordTask ; f:exercises f:en-ord-omkring-mig ;
+  f:prompt "Is er {en:ice}, og mus i flertal er {en:mice}. Byg det engelske ord for ris, dem man spiser."@da ;
+  f:word "rice"@da ;
+  f:parts ( "r"@da "ice"@da ) ;
+  f:distractors ( "is"@da "ise"@da "eis"@da ) ;
+  f:hint "Se på {en:ice}. Hvad skal stå foran, når ordet er ris?"@da ;
+  f:because "{en:Rice}. Et langt i på dansk bliver til den samme lyd som i {en:ice}."@da .
+
+f:en-ord-omkring-mig-to-veje a f:NumberTask ; f:exercises f:en-ord-omkring-mig ;
+  f:prompt "Vindue, weekend, strejke, hånd, smart, mus. Hvor mange af de seks ord har dansk taget fra engelsk?"@da ;
+  f:answer 3 ;
+  f:hint "Læg ordene i tre bunker: lånt fra engelsk, i familie, og gået fra vikingerne til England."@da ;
+  f:because "Weekend, strejke og smart. Hånd og mus er fra det gamle fælles sprog, og vindue gik fra vikingerne til England."@da ;
+  f:sources (
+    [ f:claim "Strejke og smart er engelske lån."@da ; f:title "Anglicisme, Lex" ; f:url <https://lex.dk/anglicisme> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:en-ord-omkring-mig-himmel-og-vindue a f:FillSentencesTask ; f:exercises f:en-ord-omkring-mig ;
+  f:prompt "Lyt til sætningerne, og læg det ord, der mangler, i hullet."@da ;
+  f:sentences (
+    [ f:text "{en:The sun is in the _.}"@da ; f:word "sky"@da ; f:figure "word-sun" ]
+    [ f:text "{en:I have a ring on my _.}"@da ; f:word "finger"@da ; f:figure "word-ring" ]
+    [ f:text "{en:There is a mouse in the _.}"@da ; f:word "house"@da ; f:figure "word-house" ]
+  ) ;
+  f:distractors ( "brown"@da "kind"@da ) ;
+  f:hint "Hvor er solen? Hvor sidder en ring?"@da ;
+  f:because "Solen er på himlen, og himmel er {en:sky}. Der brugte du en falsk ven rigtigt."@da .
+
+f:en-ord-omkring-mig-haandbold a f:BuildWordTask ; f:exercises f:en-ord-omkring-mig ;
+  f:prompt "Vi lavede {en:football} om til fodbold. Gå den anden vej. Hvad hedder håndbold på engelsk?"@da ;
+  f:word "handball"@da ;
+  f:parts ( "hand"@da "ball"@da ) ;
+  f:distractors ( "hond"@da "bold"@da "foot"@da ) ;
+  f:hint "Oversæt hvert stykke for sig."@da ;
+  f:because "{en:Handball}. Du oversatte stykke for stykke, ligesom dem, der fandt på ordet fodbold."@da .
+
+f:en-ord-hand a f:Card ; f:label "hand"@da ; f:figure "en-word-card-hand" ; f:source <https://en.wikipedia.org/wiki/Hand> .
+f:en-ord-ring a f:Card ; f:label "ring"@da ; f:figure "word-ring" ; f:source <https://en.wikipedia.org/wiki/Ring_(jewellery)> .
+f:en-ord-fish a f:Card ; f:label "fish"@da ; f:figure "word-fish" ; f:source <https://en.wikipedia.org/wiki/Fish> .
+f:en-ord-gift a f:Card ; f:label "gift"@da ; f:figure "en-word-card-gift" ; f:source <https://en.wikipedia.org/wiki/False_friend> .
+f:en-ord-kind a f:Card ; f:label "kind"@da ; f:figure "en-word-card-kind" ; f:source <https://en.wikipedia.org/wiki/Kindness> .
+f:en-ord-sky a f:Card ; f:label "sky"@da ; f:figure "en-word-card-sky" ; f:source <https://en.wikipedia.org/wiki/Sky> .

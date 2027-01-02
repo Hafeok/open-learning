@@ -1,0 +1,77 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Regnet: 1920 gange 1080 er 2.073.600 punkter, og med 4 byte til hvert er det 8.294.400 byte. 2 ganget med sig selv 8 gange er 256. 5 plus 3 gange 10 er 35.
+
+f:droem-spiludvikler a f:Dream ; f:label "Spiludvikler"@da ; f:order 7 ; f:figure "dream-games" ;
+  f:question "Hvordan ved computeren, at figuren har ramt en mur?"@da ;
+  f:text "En spiludvikler bygger verdener, som andre kan gå ind i. Computeren kender hverken mure eller helte. Den kender kun tal. Så alt skal laves om til tal og regler: hvor ting er, hvor hurtigt de bevæger sig, og hvad der sker, når to ting er på samme sted. Bagefter prøver man spillet igen og igen, til det både virker og er sjovt."@da ;
+  f:sources (
+    [ f:claim "Et punkt på skærmen gemmes oftest med 8 bit til hver af rød, grøn, blå og gennemsigtighed, altså 4 byte."@da ; f:title "RGBA color model" ; f:url <https://en.wikipedia.org/wiki/RGBA_color_model> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "En skærm med 1920 gange 1080 punkter og 60 billeder i sekundet er almindelig."@da ; f:title "1080p" ; f:url <https://en.wikipedia.org/wiki/1080p> ; f:read "2026-12-25"^^xsd:date ]
+    [ f:claim "Figurer på skærmen er bygget af trekanter, fordi tre punkter altid ligger i samme plan."@da ; f:title "Polygon mesh" ; f:url <https://en.wikipedia.org/wiki/Polygon_mesh> ]
+    [ f:claim "Computeren finder ud af, hvilke felter en trekant dækker, før den farver dem."@da ; f:title "Rasterisation" ; f:url <https://en.wikipedia.org/wiki/Rasterisation> ]
+  ) ;
+  f:parts (
+    [ f:label "Billedet"@da ; f:uses (
+      [ f:concept f:gange ; f:text "En almindelig skærm har 1920 punkter på langs og 1080 på højkant. Hvor mange er det i alt? Mere end 2 millioner. Ingen tæller dem. Man ganger."@da ]
+      [ f:concept f:gange-store-tal ; f:text "Hvor mange punkter er 1920 gange 1080 helt præcist? 2.073.600. Hvert punkt fylder 4 byte i hukommelsen, og en byte er 8 pladser med 0 eller 1. Så ét billede fylder over 8 millioner byte. Det skal man vide, før man bygger spillet."@da ]
+      [ f:concept f:nemmeste-form ; f:text "Spillet hakker. Du halverer billedet på begge led. Er der så 50 procent af punkterne tilbage? Nej, en halv gange en halv er en fjerdedel. Computeren skal kun regne på 25 procent, og ingen har brugt en lommeregner."@da ]
+      [ f:concept f:koordinatsystem ; f:text "Alt på skærmen har en plads: så langt hen og så langt op. Computeren ved, at figuren har ramt muren, når deres pladser rører hinanden. Hele spillet er tal, der flytter sig."@da ]
+      [ f:concept f:spejling ; f:text "Man tegner kun figuren, når den går til højre. Til venstre spejler computeren den. Men står der et bogstav på trøjen, bliver det forkert, så det skal man tænke på."@da ]
+      [ f:concept f:plane-figurer ; f:text "En drage på skærmen er lavet af tusindvis af trekanter. Hvorfor lige trekanter? Tre hjørner ligger altid på en flad flade. Med fire hjørner kan fladen være bøjet, og så ved computeren ikke, hvordan den skal tegnes."@da ]
+      [ f:concept f:skaeve-figurer ; f:text "Hvilke felter skal computeren farve, når en skæv trekant dækker en del af skærmen? Den lægger en lige ramme om og prøver kun felterne inden i den. Hvor mange prøver er spildt? Rammens areal minus trekantens."@da ]
+      [ f:concept f:regne-negative-tal ; f:text "En bold har farten 5 mod højre. Så rammer den en mur. Computeren ganger farten med minus 1, og nu er den minus 5: samme fart, men mod venstre. Rammer den muren på den anden side, bliver den 5 igen. Ét gangestykke, og bolden hopper frem og tilbage."@da ]
+      [ f:concept f:lys-og-skygge ; f:text "En figur uden skygge ser ud, som om den svæver. Computeren regner ud, hvor lyset kommer fra, og lægger skyggen på den anden side. Først da tror øjet på det."@da ]
+      [ f:concept f:tid ; f:text "Et spil viser ofte 60 billeder på ét sekund. Så har computeren kun en lille brøkdel af et sekund til at regne det næste. Når den det ikke, hakker spillet."@da ]
+      [ f:concept f:collage ; f:text "Før nogen bygger en verden, klipper man den tit sammen. Fotos af klipper, gamle huse og sære planter kommer op på en tavle. Når alle peger på det samme sted, begynder man at bygge."@da ]
+      [ f:concept f:modellere ; f:text "En figur på skærmen begynder tit som en klump, digital eller i ægte ler. Man skal kunne kende den på omridset alene, set fra alle sider, for spilleren ser den mest bagfra."@da ]
+      [ f:concept f:set-oppefra ; f:text "Mange spil er set lige oppefra. Så kan spilleren se hele banen, men ikke, hvor højt noget er. Det skal du vise på en anden måde, for eksempel med en skygge."@da ]
+    ) ]
+    [ f:label "Reglerne"@da ; f:uses (
+      [ f:concept f:betingelse ; f:text "Hvis figuren rører en mønt, så forsvinder mønten. Hvis den ikke har flere liv, så er spillet slut. Et spil er tusindvis af små »hvis, så«."@da ]
+      [ f:concept f:loekke ; f:text "Spillet gør det samme igen og igen: læs knapperne, flyt alt, tegn billedet. Den løkke kører, til man slukker. Går den i stå, fryser hele verden."@da ]
+      [ f:concept f:ubekendte ; f:text "Hvor hurtigt skal figuren hoppe for lige netop at nå op på hylden? Man kender hylden og tyngden, men ikke farten. Det ukendte tal finder man, i stedet for at prøve sig frem."@da ]
+      [ f:concept f:formler ; f:text "Hvor meget liv mister fjenden, når du rammer? Det bestemmer en formel, for eksempel din styrke gange 2 minus fjendens skjold. Skifter du 2-tallet ud med 3, bliver hele spillet nemmere."@da ]
+      [ f:concept f:funktioner ; f:text "Et spil er bygget af små maskiner. En får din plads ind og giver afstanden til fjenden ud. En anden får afstanden ind og giver lydstyrken ud. Så kan man sætte dem sammen, og fjenden lyder højere, når den er tæt på."@da ]
+      [ f:concept f:moenstre ; f:text "Fjenden hopper, hopper og skyder. Så begynder den forfra. Første gang bliver man ramt. Når man har set mønstret, ved man, hvornår man skal dukke sig. Er mønstret for nemt, bliver spillet kedeligt."@da ]
+      [ f:concept f:taltricks ; f:text "En troldmand i spillet siger: tænk på et tal, læg 3 til, og gang med 2. Til sidst gætter han dit tal, og han skal ramme hver gang. Man kan ikke prøve alle tal. Så skriver man n og regner efter."@da ]
+      [ f:concept f:plus-og-gange ; f:text "5 point, plus 3 mønter gange 10. Er det 35 eller 80? Spilleren opdager det med det samme, hvis computeren og reglerne ikke er enige."@da ]
+      [ f:concept f:rest ; f:text "Figuren løber rundt på en bane med 12 felter. Den står på felt 0 og går 15 frem. Hvor ender den? Computeren deler med 12 og beholder kun resten: felt 3. Så løber den aldrig ud over kanten."@da ]
+      [ f:concept f:variabel-i-kode ; f:text "Computeren skal huske, hvor mange liv der er tilbage. Det gør den i en kasse med et navn på. Hver gang noget sker, bliver tallet i kassen skiftet ud."@da ]
+      [ f:concept f:foedekaede ; f:text "Du sætter ræve og kaniner ind i din verden. Er der for mange ræve, spiser de alle kaninerne, og så sulter de selv. Tager du rævene ud, æder kaninerne alt græsset. Du skal kende en fødekæde for at få verden til at holde."@da ]
+      [ f:concept f:chance ; f:text "Skal kisten give guld hver tiende gang? Et spil, der altid gør det samme, bliver kedeligt. Et, der er helt tilfældigt, føles uretfærdigt. Man vælger chancen med vilje."@da ]
+      [ f:concept f:regler-og-love ; f:text "I et spil finder spilleren altid hullet i reglen. Kan man hoppe over muren, så gør nogen det den første aften. Reglerne skal være så klare, at maskinen kan følge dem og ingen kan skændes om dem."@da ]
+      [ f:concept f:lege-regler ; f:text "Et spil bliver sjældent sjovt i første forsøg. Man ændrer én regel, lader andre prøve og ser, hvor de keder sig. Så ændrer man den næste."@da ]
+      [ f:concept f:bytte ; f:text "Falder der for mange guldmønter ud af kisterne, bliver sværdet i butikken pludselig vildt dyrt eller alt for billigt. Den, der laver spillet, styrer et helt lille land af penge."@da ]
+      [ f:concept f:chance-forsoeg ; f:text "Kisten skal give guld hver tiende gang. Gør den det? Computeren åbner den 10.000 gange, og så tæller man. Er der guld 1500 gange, er der en fejl i reglerne."@da ]
+      [ f:concept f:nim ; f:text "I nogle spil kan den, der begynder, altid vinde. Når spillerne opdager det, holder de op. Så man leder selv efter tricket først og laver reglerne om."@da ]
+      [ f:concept f:labyrinter ; f:text "Fjenden skal finde hen til dig gennem gange og døre. Computeren skriver tal i felterne: 0 hos dig, så 1, så 2. Fjenden går altid mod et mindre tal."@da ]
+      [ f:concept f:taarnet-i-hjoernet ; f:text "Computeren skal kunne spille imod dig. I et lille spil farver man alle felter fra slutningen, så den altid kender det bedste træk. Så lader man den lave fejl med vilje, for ellers taber du hver gang."@da ]
+      [ f:concept f:kombinatorik ; f:text "Man tegner 5 hatte, 6 trøjer og 8 par sko. Så kan spillerne lave 240 forskellige figurer. Det er 19 tegninger, og det føles som hundredvis."@da ]
+      [ f:concept f:opdigtede-kast ; f:text "En spiller klager: Den samme fjende kom fire gange i træk, så spillet snyder. Gør det? Man lader computeren spille tusind gange og tæller serierne. Tit er de helt almindelige."@da ]
+    ) ]
+    [ f:label "Maskinen indeni"@da ; f:uses (
+      [ f:concept f:positionssystem ; f:text "Vi har ti cifre, men en computer har kun to: 0 og 1. Pladserne virker på samme måde. De er bare 1, 2, 4 og 8 værd i stedet for 1, 10, 100 og 1000."@da ]
+      [ f:concept f:potenser ; f:text "Med 8 pladser, der hver kan være 0 eller 1, kan man lave 256 forskellige tal. 2 ganget med sig selv 8 gange. Derfor dukker netop 256 op så mange steder i gamle spil."@da ]
+      [ f:concept f:talnavne ; f:text "En computer laver milliarder af regnestykker i sekundet. Alligevel kan et spil være for langsomt. Så skal man vide, om man har bedt om en million ting eller en milliard."@da ]
+      [ f:concept f:kredsloeb ; f:text "Når du trykker på en knap, lukker du en kreds, og strømmen løber. Sådan opdager spillet, at du vil hoppe. Alt, computeren kan, er bygget af kredse, der er åbne eller lukkede."@da ]
+      [ f:concept f:faelles-foedselsdag ; f:text "Hver ting i spillet får et tilfældigt nummer mellem 1 og 10.000. Det lyder som nok. Men allerede med 119 ting er det mere sandsynligt end ikke, at to har samme nummer. Så samler man et sværd op, og en dør forsvinder. Derfor bruger man meget længere numre."@da ]
+    ) ]
+    [ f:label "Historien og fejlene"@da ; f:uses (
+      [ f:concept f:bestemme-sammen ; f:text "Holdet har tre idéer til den sidste bane, men kun tid til én. Stemmer de, kan den vinde, som de fleste ikke ville have. Derfor bygger de tit en lille prøve af hver og bliver enige bagefter."@da ]
+      [ f:concept f:nordiske-guder ; f:text "Spil låner gerne guder og uhyrer fra gamle fortællinger, fx Thor, Loke og Fenrisulven. Kender du myten, ved du også, hvad de er svage over for, og hvorfor de ikke stoler på hinanden. Så bliver kampen en historie."@da ]
+      [ f:concept f:skabelse ; f:text "En ny spilverden skal føles, som om den har en fortid. Udvikleren finder på, hvordan den begyndte, og så passer bjerge, guder og ruiner sammen."@da ]
+      [ f:concept f:hellige-steder ; f:text "Du åbner en port i spillet og sænker selv farten. Højt loft, lys ovenfra og skridt, der bliver hængende i luften, får dig til det. Udvikleren har lært det af rigtige kirker og templer."@da ]
+      [ f:concept f:fejlfinding ; f:text "Figuren falder gennem gulvet. Hvorfor? Man gætter ikke. Man finder det mindste stykke, der går galt, retter én ting og prøver igen. Den del tager ofte længst tid."@da ]
+      [ f:concept f:fortaelling-opbygning ; f:text "Et spil skal være let i starten og svært til sidst, med et sted at trække vejret imellem. Det er bygget som en god historie."@da ]
+      [ f:concept f:sortere-data ; f:text "Man lader andre prøve spillet og skriver ned, hvor de dør. Dør halvtreds spillere ved den samme bro, så er det broen, der er noget galt med, og ikke dem."@da ]
+    ) ]
+    [ f:label "Lyden og stemningen"@da ; f:uses (
+      [ f:concept f:farver-og-stemning ; f:text "Spilleren går ind i en hule. Den er kold, blå og mørk, og langt inde er der én orange plet. Ingen har sagt noget, men de fleste går hen mod lyset. Farverne har fortalt, hvor der er trygt."@da ]
+      [ f:concept f:puls ; f:text "Musikken og hoppene skal passe sammen. I et rytmespil kommer fjenderne præcis på slaget. Er de bare en lille smule for sene, føles spillet forkert, selv om det kan være svært at sige hvorfor."@da ]
+      [ f:concept f:hoej-dyb ; f:text "Når du samler en mønt, siger den pling, og den næste siger det lidt højere. Når du taber, går tonerne ned. Man behøver ikke se på skærmen for at vide, hvordan det går."@da ]
+      [ f:concept f:kraftig-svag ; f:text "En fjende bag dig skal kunne høres. Er den langt væk, er skridtene svage. Kommer den nærmere, bliver de kraftigere. Computeren regner afstanden ud og skruer op og ned hele tiden."@da ]
+      [ f:concept f:instrumenter ; f:text "Skal helten have en trompet eller en fløjte? Du kan høre forskel, også når de spiller den samme melodi. Får hver figur sit instrument, ved spilleren, hvem der er på vej ind."@da ]
+    ) ]
+  ) .

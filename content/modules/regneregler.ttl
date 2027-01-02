@@ -1,0 +1,175 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hvert stykke er regnet ud i alle rækkefølger i et særskilt script, og alle giver facit.
+
+f:modul-regneregler a f:Module ;
+  f:teaches f:regneregler ;
+  f:question "Hvornår må man regne i lige den rækkefølge, man har lyst til?"@da ;
+  f:steps (
+    [ f:figure "swap-rows" ;
+      f:text "I emnet Gange drejede du en plade. {a:3 rækker med 5} er lige så mange som {b:5 rækker med 3}. Intet felt er kommet til, og intet er væk. Men gælder det for alle tal?"@da ]
+    [ f:figure "swap-rows" ;
+      f:text "Ja, også for tal, du aldrig har prøvet. En plade kan altid drejes, uanset hvor mange rækker den har. Du behøver ikke prøve alle tal. Du ved, hvorfor det passer."@da ]
+    [ f:figure "swap-two-heaps" ;
+      f:text "Med plus er det det samme. Her er {a:2} klodser og {b:4} klodser. Skub dem sammen fra den ene eller den anden side. Bunken bliver lige stor. At bytte om hedder den kommutative lov."@da ;
+      f:sources (
+        [ f:claim "At lægge sammen og at gange er kommutative: tallene må bytte plads."@da ;
+          f:title "Kommutativitet (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Kommutativitet> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "swap-table" ;
+      f:text "Hvad kan man bruge det til? Den lille tabel har 100 stykker. {a:De 45 farvede} findes også på den anden side, bare byttet om. {b:Skrålinjen} er 10 tal ganget med sig selv. Så skal du kun kunne 55."@da ]
+    [ f:figure "swap-plus" ;
+      f:text "Er der tre tal, må du selv vælge, hvilke to du samler først. 8 plus 17 plus 3 ser besværligt ud. Tag {a:17 og 3} først. Det er 20. Så er det 28."@da ]
+    [ f:figure "swap-heaps" ;
+      f:text "Hvorfor må man det? Skub de to første sammen, og så den sidste. Eller begynd med de to sidste. Til slut ligger de samme 11 klodser der. Det hedder den associative lov."@da ;
+      f:sources (
+        [ f:claim "At lægge sammen følger den associative lov: man må selv vælge, hvilke to tal man samler først."@da ;
+          f:title "addition (Lex)" ; f:url <https://lex.dk/addition> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "swap-box" ;
+      f:text "Gælder det også for gange med tre tal? Se på kassen. Den er 2 høj, 3 bred og 4 lang. Hvor mange terninger er der i den?"@da ]
+    [ f:figure "swap-box-two" ;
+      f:text "Du kan tælle i {a:lag}. Hvert lag er 3 gange 4, og der er 2 lag. Du kan også tælle i {b:skiver}. Hver skive er 2 gange 3, og der er 4 skiver. Det er 24 begge gange, for det er den samme kasse."@da ]
+    [ f:figure "swap-chain" ;
+      f:text "Hvad med fire tal eller seks? {a:To tal}, du har ganget, er blevet til ét tal. Så er der ét færre, og du kan gøre det samme igen. Derfor gælder det, uanset hvor mange tal der er."@da ]
+    [ f:figure "swap-chain" ;
+      f:text "Når du må både bytte om og samle, må du bruge tallene i den rækkefølge, du vil. 2 gange 9 gange 5. Tag {a:2 og 5} først. Det er 10, så svaret er 90. Led efter tal, der giver 10 sammen."@da ]
+    [ f:figure "swap-buns" ;
+      f:text "Gælder reglen for alt? Nej. {a:6 boller} til {b:2 børn} er ikke det samme som {a:2 boller} til {b:6 børn}. Når man deler, må man ikke bytte om."@da ]
+    [ f:figure "swap-two-heaps" ;
+      f:text "Man må heller ikke bytte om, når man tager noget væk. Fra {b:4} klodser kan du tage 2 væk. Men fra {a:2} klodser kan du ikke tage 4."@da ]
+    [ f:figure "swap-mixed" ;
+      f:text "Pas også på, når plus og gange er blandet. {a:Gang først} 2 med 3, og læg så 4 til. Det er 10. {b:Læg først} 3 og 4 sammen, og gang så med 2. Det er 14."@da ]
+    [ f:figure "swap-mixed" ;
+      f:text "Hvorfor bliver det 4 mere? {b:Lægger du 4 til først}, bliver de 4 også fordoblet. Så får du dem én gang for meget. Derfor må man kun samle frit, når alt er plus, eller alt er gange."@da ]
+    [ f:figure "swap-mixed" ;
+      f:text "Hvilket svar er så rigtigt? Aftalen er, at gange kommer først. Derfor er det {a:10}. Hvorfor man har valgt det, kan du se i emnet Plus og gange sammen."@da ;
+      f:sources (
+        [ f:claim "Regnearternes rækkefølge er et sæt regler, som siger, hvad man regner først."@da ;
+          f:title "Regnearternes hierarki (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Regnearternes_hierarki> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "swap-rps" ;
+      f:text "Er de to love i virkeligheden den samme? Nej. Tag sten, saks, papir. Papir slår sten, uanset hvem der nævnes først. Så du må bytte om."@da ;
+      f:sources (
+        [ f:claim "Saks vinder over papir, og sten vinder over saks."@da ;
+          f:title "Sten, saks, papir (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Sten,_saks,_papir> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "swap-rps" ;
+      f:text "Men må du også samle frit? {a:Sten mod papir først}: papir vinder, og saks slår papir. {b:Papir mod saks først}: saks vinder, og sten slår saks. Vinderen er en anden. Derfor har de to love hver sit navn."@da ;
+      f:sources (
+        [ f:claim "Saks vinder over papir, og sten vinder over saks."@da ;
+          f:title "Sten, saks, papir (Wikipedia)" ; f:url <https://da.wikipedia.org/wiki/Sten,_saks,_papir> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "swap-shoes" ;
+      f:text "Uden for matematikken er rækkefølgen tit vigtig. Først strømpe, så sko. Prøv det omvendte! Derfor er det noget særligt, at plus og gange er ligeglade med rækkefølgen."@da ]
+  ) ;
+  f:tasks (
+    f:regneregler-byt-om
+    f:regneregler-mangler
+    f:regneregler-otte-sytten-to
+    f:regneregler-fem-syv-to
+    f:regneregler-fire-ni-fem
+    f:regneregler-kassen
+    f:regneregler-alle-til-ni
+    f:regneregler-lille-tabel
+    f:regneregler-raekkefoelger
+    f:regneregler-med-nul
+    f:regneregler-toere-og-femmere
+    f:regneregler-kasser
+    f:regneregler-plus-foerst
+    f:regneregler-fejlen-vokser
+    f:regneregler-hvilken-er-stoerst
+  ) .
+
+f:regneregler-byt-om a f:NumberTask ; f:exercises f:regneregler ;
+  f:prompt "7 gange 13 er 91. Hvad er 13 gange 7?"@da ;
+  f:answer 91 ;
+  f:hint "Behøver du regne? Se på, hvad der er anderledes."@da ;
+  f:because "Det er den samme plade, der er drejet."@da .
+
+f:regneregler-mangler a f:NumberTask ; f:exercises f:regneregler ;
+  f:prompt "6 gange 14 er lig med 14 gange et tal. Hvilket tal?"@da ;
+  f:answer 6 ;
+  f:hint "Find ud af, hvad der er ens på de to sider."@da ;
+  f:because "De to tal har byttet plads. Du behøver ikke vide, at begge sider er 84."@da .
+
+f:regneregler-otte-sytten-to a f:NumberTask ; f:exercises f:regneregler ;
+  f:prompt "Hvad er 8 plus 17 plus 2?"@da ;
+  f:answer 27 ;
+  f:hint "Hvilke to tal er nemme at lægge sammen?"@da ;
+  f:because "8 plus 2 er 10, og 10 plus 17 er 27."@da .
+
+f:regneregler-fem-syv-to a f:NumberTask ; f:exercises f:regneregler ;
+  f:prompt "Hvad er 5 gange 7 gange 2?"@da ;
+  f:answer 70 ;
+  f:hint "Hvilke to tal giver 10, når du ganger dem?"@da ;
+  f:because "5 gange 2 er 10, og 10 gange 7 er 70."@da .
+
+f:regneregler-fire-ni-fem a f:NumberTask ; f:exercises f:regneregler ;
+  f:prompt "Hvad er 4 gange 9 gange 5?"@da ;
+  f:answer 180 ;
+  f:hint "Hvilke to tal giver et rundt tal?"@da ;
+  f:because "4 gange 5 er 20. 20 gange 9 er 180."@da .
+
+f:regneregler-kassen a f:NumberTask ; f:exercises f:regneregler ;
+  f:figure "swap-task-box" ;
+  f:prompt "Hvor mange terninger er der i kassen? Der er ingen huller i den."@da ;
+  f:answer 30 ;
+  f:hint "Tæl først ét lag. Hvor mange lag er der?"@da ;
+  f:because "Et lag er 5 gange 2, altså 10. Der er 3 lag. Det er 30."@da .
+
+f:regneregler-alle-til-ni a f:NumberTask ; f:exercises f:regneregler ;
+  f:prompt "Læg alle tallene fra 1 til 9 sammen. Du må selv vælge rækkefølgen. Hvad bliver det?"@da ;
+  f:answer 45 ;
+  f:hint "1 og 9 er 10. Hvilke andre par giver 10? Er der et tal, der ikke får en makker?"@da ;
+  f:because "Der er fire par, der giver 10, og 5 er alene. 40 plus 5 er 45."@da .
+
+f:regneregler-lille-tabel a f:NumberTask ; f:exercises f:regneregler ;
+  f:prompt "I en lille tabel går begge tal fra 1 til 5. Den har 25 stykker. Hvor mange skal du kunne, når du må bytte om?"@da ;
+  f:answer 15 ;
+  f:hint "Tegn tabellen. Tag skrålinjen og alt på den ene side af den."@da ;
+  f:because "Der er 5 på skrålinjen og 10 på den ene side."@da .
+
+f:regneregler-raekkefoelger a f:NumberTask ; f:exercises f:regneregler ;
+  f:prompt "Du ganger 2, 3 og 4 med hinanden. Hvor mange forskellige rækkefølger kan de tre tal stå i?"@da ;
+  f:answer 6 ;
+  f:hint "Lad 2 stå først. Hvor mange måder kan de to andre stå på? Prøv så med 3 først."@da ;
+  f:because "Hvert tal kan stå først på 2 måder. Det er 2 plus 2 plus 2. De giver alle 24."@da .
+
+f:regneregler-med-nul a f:NumberTask ; f:exercises f:regneregler ;
+  f:prompt "Hvad er 17 gange 23 gange 0 gange 19?"@da ;
+  f:answer 0 ;
+  f:hint "Du må selv vælge, hvor du begynder. Hvor er det nemmest?"@da ;
+  f:because "Begynd med nul. Nul gange hvad som helst er 0."@da .
+
+f:regneregler-toere-og-femmere a f:NumberTask ; f:exercises f:regneregler ;
+  f:prompt "Hvad er 2 gange 2 gange 2 gange 5 gange 5 gange 5?"@da ;
+  f:answer 1000 ;
+  f:hint "Lav par, der giver 10."@da ;
+  f:because "Der er tre par med 2 og 5. 10 gange 10 gange 10 er 1000."@da .
+
+f:regneregler-kasser a f:NumberTask ; f:exercises f:regneregler ;
+  f:prompt "Du har 12 terninger. Du bygger kasser, der er 1 høj, og bruger alle terningerne. En kasse, der er drejet, tæller ikke som en ny. Hvor mange forskellige kasser kan du bygge?"@da ;
+  f:build "Tag 12 terninger, og byg dem."@da ;
+  f:answer 3 ;
+  f:hint "Hvor mange kan der være på den korte side? Hvornår begynder kasserne at gentage sig?"@da ;
+  f:because "1 gange 12, 2 gange 6 og 3 gange 4. Resten er de samme, bare drejet."@da .
+
+f:regneregler-plus-foerst a f:NumberTask ; f:exercises f:regneregler ;
+  f:prompt "3 gange 2 plus 5 er 11. Et andet barn lægger først 2 og 5 sammen. Hvor meget for stort bliver barnets svar?"@da ;
+  f:answer 10 ;
+  f:hint "Hvad får barnet? Tæl op fra 11."@da ;
+  f:because "Barnet får 3 gange 7, og det er 21. De 5 er kommet med tre gange i stedet for én."@da .
+
+f:regneregler-fejlen-vokser a f:NumberTask ; f:exercises f:regneregler ;
+  f:prompt "5 gange 8 plus 2 er 42. En anden lægger først 8 og 2 sammen. Hvor meget for stort bliver det svar?"@da ;
+  f:answer 8 ;
+  f:hint "2 skulle kun med én gang. Hvor mange gange kommer 2 med nu?"@da ;
+  f:because "Nu kommer 2 med 5 gange i stedet for 1. Det er 4 gange for meget, og 4 gange 2 er 8."@da .
+
+f:regneregler-hvilken-er-stoerst a f:OrderTask ; f:exercises f:regneregler ;
+  f:prompt "Regn stykkerne den nemmeste vej. Læg det mindste resultat først."@da ;
+  f:order ( "2 · 7 · 5"@da "6 + 38 + 34"@da "5 · 4 · 4"@da "19 + 55 + 11"@da "2 · 5 · 9"@da ) ;
+  f:hint "Led efter to tal, der bliver til et rundt tal sammen."@da ;
+  f:because "Resultaterne er 70, 78, 80, 85 og 90."@da .

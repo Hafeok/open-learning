@@ -1,0 +1,175 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: ordet står i den danske Hunspell-ordbog (Ubuntu-pakken hunspell-da), og hver
+# tegning er set igennem, så den kun passer til ét af ordene i sin opgave.
+# Ordene skrives, som de lyder. Hjul og ring er ikke med, for h i hjul er stumt, og ng er én lyd.
+# Ordene i brikkerne må ikke læses højt, for så er opgaven løst.
+#
+# Det arabiske ord på figuren er shams, sol.
+# Fisk, telt, lampe, hat og lam står i den danske Hunspell-ordbog. Dulp, sulk og brøv står ikke i den.
+
+f:modul-laese-ord a f:Module ;
+  f:teaches f:laese-ord ;
+  f:question "Hvordan kan nogle streger på et papir få dig til at tænke på en mus?"@da ;
+  f:steps (
+    [ f:figure "letters-apart" ;
+      f:text "Stregerne er bogstaver, og hvert bogstav har en lyd. Her er tre."@da ]
+    [ f:figure "letters-together" ;
+      f:text "Sig lydene efter hinanden fra venstre mod højre. Træk dem sammen, så der ikke er et hul imellem dem."@da ]
+    [ f:figure "letters-become-word" ;
+      f:text "Så kan du høre et ord, du kender: sol."@da ]
+    [ f:figure "word-long-short" ;
+      f:text "Kan du ikke høre et ord, så prøv at gøre vokalen {a:lang} eller {a:kort}. I mus er den lang, og i bus er den kort. Det er det samme bogstav. Kun ordet selv kan vise dig, hvad der er rigtigt."@da ]
+    [ f:figure "one-letter-changes" ;
+      f:text "Byt ét bogstav ud, så bliver det et helt andet ord: {a:m}us og {b:h}us."@da ]
+    [ f:figure "same-first-letter" ;
+      f:text "Læs altid ordet helt til enden. {a:B}us og {a:b}il begynder ens, men de er ikke det samme."@da ]
+    [ f:figure "word-made-up" ;
+      f:text "Du kan læse ord, der slet ikke findes. Prøv med dem her. De betyder ingenting, men du kan sige dem alligevel. Det viser, at du virkelig læser. Du husker ikke bare, hvordan ordene ser ud."@da ]
+    [ f:figure "word-no-spaces" ;
+      f:text "Engang skrev man uden mellemrum. Så måtte læseren selv finde ud af, hvor {b:ordene} begyndte. De fleste læste højt for at kunne høre det. Mellemrummet er en opfindelse. Den gjorde det muligt at læse hurtigt og stille."@da ;
+      f:sources (
+        [ f:claim "I oldtiden læste man højt, og der var normalt ingen mellemrum mellem ordene."@da ; f:title "Skrift" ; f:url <https://lex.dk/skrift> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "word-arabic" ;
+      f:text "Hvorfor læser man fra venstre mod højre? Det er bare en aftale. På {b:arabisk} læser man den anden vej, og det går lige så godt. Her står der sol på begge sprog. Bare alle er enige om vejen."@da ;
+      f:sources (
+        [ f:claim "Arabisk læses fra højre mod venstre."@da ; f:title "Den arabiske skrift" ; f:url <https://lex.dk/den_arabiske_skrift> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Det arabiske ord på tegningen betyder sol."@da ; f:title "Shams" ; f:url <https://en.wikipedia.org/wiki/Shams> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "letters-together" ;
+      f:text "Når du har læst et ord mange gange, behøver du ikke lydene mere. Så kender hjernen det på et øjeblik. Men møder du et nyt ord, går du tilbage til lydene. Det gør alle, også voksne."@da ]
+  ) ;
+  f:tasks (
+    f:laese-ord-sol-mus-is-ko
+    f:laese-ord-hus-mus-bus-bil
+    f:laese-ord-kat-hat-ko-is
+    f:laese-ord-ost-sko-sol-ko
+    f:laese-ord-pil-bi-bus-bil
+    f:laese-ord-stol-sol-ost-is
+    f:laese-ord-gris-pil-is-hus
+    f:laese-ord-saks-kat-sol-sko
+    f:laese-ord-bus-sol-mus-hus
+    f:laese-ord-stol-hat-gris-ost
+    f:laese-ord-sko-bi-ko-saks
+    f:laese-ord-pil-stol-bil-kat
+    f:laese-ord-fisk-telt-lampe-hat
+  ) .
+
+f:laese-ord-sol-mus-is-ko a f:MatchWordsTask ; f:exercises f:laese-ord ;
+  f:prompt "Læg hvert ord ved sin tegning. Der er ét ord for meget."@da ;
+  f:pictures (
+    [ f:word "sol" ; f:figure "word-sun" ] [ f:word "mus" ; f:figure "word-mouse" ]
+    [ f:word "is" ; f:figure "word-ice" ] [ f:word "ko" ; f:figure "word-cow" ] ) ;
+  f:distractors ( "hus" ) ;
+  f:hint "Hold den første lyd, og træk den over i den næste."@da ;
+  f:because "Du har læst sol, mus, is og ko."@da .
+
+f:laese-ord-hus-mus-bus-bil a f:MatchWordsTask ; f:exercises f:laese-ord ;
+  f:prompt "Læg hvert ord ved sin tegning. Der er ét ord for meget."@da ;
+  f:pictures (
+    [ f:word "hus" ; f:figure "word-house" ] [ f:word "mus" ; f:figure "word-mouse" ]
+    [ f:word "bus" ; f:figure "word-bus" ] [ f:word "bil" ; f:figure "word-car" ] ) ;
+  f:distractors ( "sol" ) ;
+  f:hint "Tre af ordene slutter ens. Se godt på det første bogstav."@da ;
+  f:because "Hus, mus og bus slutter ens. Det første bogstav gør forskellen."@da .
+
+f:laese-ord-kat-hat-ko-is a f:MatchWordsTask ; f:exercises f:laese-ord ;
+  f:prompt "Læg hvert ord ved sin tegning. Der er ét ord for meget."@da ;
+  f:pictures (
+    [ f:word "kat" ; f:figure "word-cat" ] [ f:word "hat" ; f:figure "word-hat" ]
+    [ f:word "ko" ; f:figure "word-cow" ] [ f:word "is" ; f:figure "word-ice" ] ) ;
+  f:distractors ( "nat" ) ;
+  f:hint "Tre af ordene slutter ens. Hvilken lyd begynder de med?"@da ;
+  f:because "Kat og hat slutter ens. Nat slutter også sådan, men en nat er ikke på tegningerne."@da .
+
+f:laese-ord-ost-sko-sol-ko a f:MatchWordsTask ; f:exercises f:laese-ord ;
+  f:prompt "Læg hvert ord ved sin tegning. Der er ét ord for meget."@da ;
+  f:pictures (
+    [ f:word "ost" ; f:figure "word-cheese" ] [ f:word "sko" ; f:figure "word-shoe" ]
+    [ f:word "sol" ; f:figure "word-sun" ] [ f:word "ko" ; f:figure "word-cow" ] ) ;
+  f:distractors ( "sok" ) ;
+  f:hint "Nogle af ordene har de samme bogstaver, men ikke i samme rækkefølge. Læs fra venstre."@da ;
+  f:because "Sko og sok har de samme bogstaver. Rækkefølgen gør forskellen."@da .
+
+f:laese-ord-pil-bi-bus-bil a f:MatchWordsTask ; f:exercises f:laese-ord ;
+  f:prompt "Læg hvert ord ved sin tegning. Der er ét ord for meget."@da ;
+  f:pictures (
+    [ f:word "pil" ; f:figure "word-arrow" ] [ f:word "bi" ; f:figure "word-bee" ]
+    [ f:word "bus" ; f:figure "word-bus" ] [ f:word "bil" ; f:figure "word-car" ] ) ;
+  f:distractors ( "fil" ) ;
+  f:hint "Læs helt til det sidste bogstav."@da ;
+  f:because "Bi og bil begynder ens. Det sidste bogstav gør det til et nyt ord."@da .
+
+f:laese-ord-stol-sol-ost-is a f:MatchWordsTask ; f:exercises f:laese-ord ;
+  f:prompt "Læg hvert ord ved sin tegning. Der er ét ord for meget."@da ;
+  f:pictures (
+    [ f:word "stol" ; f:figure "word-chair" ] [ f:word "sol" ; f:figure "word-sun" ]
+    [ f:word "ost" ; f:figure "word-cheese" ] [ f:word "is" ; f:figure "word-ice" ] ) ;
+  f:distractors ( "sal" ) ;
+  f:hint "Nogle ord begynder med to bogstaver, der skal siges hurtigt efter hinanden."@da ;
+  f:because "I stol kommer der et t lige efter det første bogstav. Uden det står der sol."@da .
+
+f:laese-ord-gris-pil-is-hus a f:MatchWordsTask ; f:exercises f:laese-ord ;
+  f:prompt "Læg hvert ord ved sin tegning. Der er ét ord for meget."@da ;
+  f:pictures (
+    [ f:word "gris" ; f:figure "word-pig" ] [ f:word "pil" ; f:figure "word-arrow" ]
+    [ f:word "is" ; f:figure "word-ice" ] [ f:word "hus" ; f:figure "word-house" ] ) ;
+  f:distractors ( "ris" ) ;
+  f:hint "Et kort ord kan gemme sig inde i et længere. Læs alle bogstaverne."@da ;
+  f:because "Is gemmer sig inde i gris."@da .
+
+f:laese-ord-saks-kat-sol-sko a f:MatchWordsTask ; f:exercises f:laese-ord ;
+  f:prompt "Læg hvert ord ved sin tegning. Der er ét ord for meget."@da ;
+  f:pictures (
+    [ f:word "saks" ; f:figure "word-scissors" ] [ f:word "kat" ; f:figure "word-cat" ]
+    [ f:word "sol" ; f:figure "word-sun" ] [ f:word "sko" ; f:figure "word-shoe" ] ) ;
+  f:distractors ( "tak" ) ;
+  f:hint "Et af ordene slutter med to bogstaver, der skal siges hurtigt efter hinanden."@da ;
+  f:because "Saks og sko begynder ens. Du skal læse videre for at se, hvilket ord det er."@da .
+
+f:laese-ord-bus-sol-mus-hus a f:MatchWordsTask ; f:exercises f:laese-ord ;
+  f:prompt "Læg hvert ord ved sin tegning. Der er ét ord for meget."@da ;
+  f:pictures (
+    [ f:word "bus" ; f:figure "word-bus" ] [ f:word "sol" ; f:figure "word-sun" ]
+    [ f:word "mus" ; f:figure "word-mouse" ] [ f:word "hus" ; f:figure "word-house" ] ) ;
+  f:distractors ( "lus" ) ;
+  f:hint "Fire af ordene slutter ens. Se godt på det første bogstav."@da ;
+  f:because "Bus, mus, hus og lus slutter ens. Der var ingen lus på tegningerne."@da .
+
+f:laese-ord-stol-hat-gris-ost a f:MatchWordsTask ; f:exercises f:laese-ord ;
+  f:prompt "Læg hvert ord ved sin tegning. Der er ét ord for meget."@da ;
+  f:pictures (
+    [ f:word "stol" ; f:figure "word-chair" ] [ f:word "hat" ; f:figure "word-hat" ]
+    [ f:word "gris" ; f:figure "word-pig" ] [ f:word "ost" ; f:figure "word-cheese" ] ) ;
+  f:distractors ( "post" ) ;
+  f:hint "Et af ordene ligner et andet, men har et bogstav mere foran."@da ;
+  f:because "Ost gemmer sig inde i post."@da .
+
+f:laese-ord-sko-bi-ko-saks a f:MatchWordsTask ; f:exercises f:laese-ord ;
+  f:prompt "Læg hvert ord ved sin tegning. Der er ét ord for meget."@da ;
+  f:pictures (
+    [ f:word "sko" ; f:figure "word-shoe" ] [ f:word "bi" ; f:figure "word-bee" ]
+    [ f:word "ko" ; f:figure "word-cow" ] [ f:word "saks" ; f:figure "word-scissors" ] ) ;
+  f:distractors ( "by" ) ;
+  f:hint "Se godt på det sidste bogstav i de korteste ord."@da ;
+  f:because "Bi og by begynder ens, men de slutter med hver sin lyd."@da .
+
+f:laese-ord-pil-stol-bil-kat a f:MatchWordsTask ; f:exercises f:laese-ord ;
+  f:prompt "Læg hvert ord ved sin tegning. Der er ét ord for meget."@da ;
+  f:pictures (
+    [ f:word "pil" ; f:figure "word-arrow" ] [ f:word "stol" ; f:figure "word-chair" ]
+    [ f:word "bil" ; f:figure "word-car" ] [ f:word "kat" ; f:figure "word-cat" ] ) ;
+  f:distractors ( "hal" ) ;
+  f:hint "Fire af ordene slutter med den samme lyd. Se på de andre bogstaver."@da ;
+  f:because "Pil og bil slutter ens. Det første bogstav gør forskellen."@da .
+
+f:laese-ord-fisk-telt-lampe-hat a f:MatchWordsTask ; f:exercises f:laese-ord ;
+  f:prompt "Læg hvert ord ved sin tegning. Der er ét ord for meget."@da ;
+  f:pictures (
+    [ f:word "fisk" ; f:figure "word-fish" ] [ f:word "telt" ; f:figure "word-tent" ]
+    [ f:word "lampe" ; f:figure "word-lamp" ] [ f:word "hat" ; f:figure "word-hat" ] ) ;
+  f:distractors ( "lam" ) ;
+  f:hint "To af ordene begynder ens. Læs videre, til ordet er slut."@da ;
+  f:because "Lam gemmer sig inde i lampe. Du skal læse helt til enden."@da .

@@ -1,0 +1,155 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: lydene er talt i udtalen af hvert ord og sammenholdt med den danske lydskrift i
+# espeak-ng (Ubuntu-pakken espeak-ng, espeak-ng -v da --ipa). Begge giver samme antal i alle 12 ord.
+# Stød og længde er ikke egne lyde. Ng er én lyd, og h i hjul er stumt.
+# Ordet står ikke i opgaven, for så kunne man tælle bogstaver. Vinket siger, hvad tegningen viser.
+#
+# Telt, fisk og lampe: 4, 4 og 5 lyde i espeak-ng. Hun og hund adskilles af stød.
+
+f:modul-lyde-i-ord a f:Module ;
+  f:teaches f:lyde-i-ord ;
+  f:question "Hvad er det mindste ord, man kan sige?"@da ;
+  f:steps (
+    [ f:figure "say-slowly" ;
+      f:text "Sig ordet mus meget langsomt. Træk det langt ud."@da ]
+    [ f:figure "block-for-each-sound" ;
+      f:text "Der kommer tre lyde efter hinanden. Læg en klods for hver lyd, du hører."@da ]
+    [ f:figure "first-sound-changes" ;
+      f:text "Byt den første lyd ud, så bliver mus til hus. De to andre lyde er de samme."@da ]
+    [ f:figure "sound-chain" ;
+      f:text "Du kan også sætte en lyd foran. Is bliver til ris, og ris bliver til gris. Hver gang er der kommet én ny lyd til. Tag dem væk igen, så er du tilbage ved is."@da ]
+    [ f:figure "sound-turned" ;
+      f:text "Rækkefølgen betyder alt. Sig lydene i is bagfra. Så får du si. En si er den med huller i, som man hælder vandet fra pastaen med. Det er de samme to lyde, men to forskellige ting."@da ]
+    [ f:figure "one-block" ;
+      f:text "Nogle ord er så små, at der kun er én lyd i dem. Kan du finde et?"@da ]
+    [ f:figure "sound-beats" ;
+      f:text "Lyde er ikke det samme som klap. Sig {a:banan}, og klap til. Der er to klap, for ordet har to vokallyde. Men der er fem lyde i det. Sko har kun ét klap, men tre lyde."@da ]
+    [ f:figure "sound-stop" ;
+      f:text "Dansk har noget særligt. Sig hun, og sig så hund. De har de samme tre lyde. Men i hund laver du et lille {a:stop} i halsen. Det hedder stød. Det er svært for voksne, der skal lære dansk."@da ;
+      f:sources (
+        [ f:claim "Stødet er særligt for dansk, og det er svært for voksne, der skal lære sproget."@da ; f:title "Stød" ; f:url <https://lex.dk/stød_-_sprogvidenskabeligt_begreb> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Stødet skiller hund fra hun."@da ; f:title "Prosodi" ; f:url <https://lex.dk/prosodi> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "block-for-each-sound" ;
+      f:text "Hvorfor skal man øve det? Når du taler, flyder alt sammen. Der er ingen huller mellem lydene. Dit øre har aldrig haft brug for at skille dem ad. Det får man først brug for, når man vil læse og skrive."@da ]
+  ) ;
+  f:tasks (
+    f:lyde-i-ord-sol
+    f:lyde-i-ord-is
+    f:lyde-i-ord-ko
+    f:lyde-i-ord-stol
+    f:lyde-i-ord-oe
+    f:lyde-i-ord-sko
+    f:lyde-i-ord-gris
+    f:lyde-i-ord-ring
+    f:lyde-i-ord-hjul
+    f:lyde-i-ord-saks
+    f:lyde-i-ord-slange
+    f:lyde-i-ord-blomst
+    f:lyde-i-ord-telt
+    f:lyde-i-ord-fisk
+    f:lyde-i-ord-lampe
+    f:lyde-i-ord-is-med-mere
+  ) .
+
+f:lyde-i-ord-sol a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:prompt "Sig, hvad du ser. Læg en klods for hver lyd i ordet. Hvor mange lyde er der?"@da ;
+  f:figure "word-sun" ; f:answer 3 ;
+  f:hint "Det er en sol. Sig ordet langsomt, og flyt en klods for hver lyd."@da ;
+  f:because "Sol har tre lyde."@da .
+
+f:lyde-i-ord-is a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:prompt "Sig, hvad du ser. Læg en klods for hver lyd i ordet. Hvor mange lyde er der?"@da ;
+  f:figure "word-ice" ; f:answer 2 ;
+  f:hint "Det er en is. Træk den første lyd langt ud. Hvad kommer der bagefter?"@da ;
+  f:because "Is har to lyde."@da .
+
+f:lyde-i-ord-ko a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:prompt "Sig, hvad du ser. Læg en klods for hver lyd i ordet. Hvor mange lyde er der?"@da ;
+  f:figure "word-cow" ; f:answer 2 ;
+  f:hint "Det er en ko. Hvad gør din mund først, og hvad gør den så?"@da ;
+  f:because "Ko har to lyde."@da .
+
+f:lyde-i-ord-stol a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:prompt "Sig, hvad du ser. Læg en klods for hver lyd i ordet. Hvor mange lyde er der?"@da ;
+  f:figure "word-chair" ; f:answer 4 ;
+  f:hint "Det er en stol. Der kommer to lyde meget hurtigt efter hinanden i begyndelsen."@da ;
+  f:because "Stol har fire lyde. Det er en lyd mere end sol."@da .
+
+f:lyde-i-ord-oe a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:prompt "Sig, hvad du ser. Læg en klods for hver lyd i ordet. Hvor mange lyde er der?"@da ;
+  f:figure "word-island" ; f:answer 1 ;
+  f:hint "Det er en ø. Sig ordet meget langsomt. Bliver det til en ny lyd undervejs?"@da ;
+  f:because "Ø har kun én lyd, og alligevel er det et helt ord."@da .
+
+f:lyde-i-ord-sko a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:prompt "Sig, hvad du ser. Læg en klods for hver lyd i ordet. Hvor mange lyde er der?"@da ;
+  f:figure "word-shoe" ; f:answer 3 ;
+  f:hint "Det er en sko. Sig først ko. Hvad er der foran?"@da ;
+  f:because "Sko har tre lyde. Det er en lyd mere end ko."@da .
+
+f:lyde-i-ord-gris a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:prompt "Sig, hvad du ser. Læg en klods for hver lyd i ordet. Hvor mange lyde er der?"@da ;
+  f:figure "word-pig" ; f:answer 4 ;
+  f:hint "Det er en gris. Is gemmer sig til sidst i ordet. Hvor mange lyde er der foran?"@da ;
+  f:because "Gris har fire lyde."@da .
+
+f:lyde-i-ord-ring a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:prompt "Sig, hvad du ser. Læg en klods for hver lyd i ordet. Hvor mange lyde er der?"@da ;
+  f:figure "word-ring" ; f:answer 3 ;
+  f:hint "Det er en ring. Lyt til den sidste lyd. Kan du dele den i to?"@da ;
+  f:because "Ring har tre lyde. Den sidste lyd skriver man med to bogstaver, men man hører kun én."@da .
+
+f:lyde-i-ord-hjul a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:prompt "Sig, hvad du ser. Læg en klods for hver lyd i ordet. Hvor mange lyde er der?"@da ;
+  f:figure "word-wheel" ; f:answer 3 ;
+  f:hint "Det er et hjul. Tæl det, du kan høre, og ikke bogstaverne."@da ;
+  f:because "Hjul har tre lyde. Man skriver det med fire bogstaver, men det første kan man ikke høre."@da .
+
+f:lyde-i-ord-saks a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:prompt "Sig, hvad du ser. Læg en klods for hver lyd i ordet. Hvor mange lyde er der?"@da ;
+  f:figure "word-scissors" ; f:answer 4 ;
+  f:hint "Det er en saks. Der kommer to lyde hurtigt efter hinanden til sidst."@da ;
+  f:because "Saks har fire lyde."@da .
+
+f:lyde-i-ord-slange a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:prompt "Sig, hvad du ser. Læg en klods for hver lyd i ordet. Hvor mange lyde er der?"@da ;
+  f:figure "word-snake" ; f:answer 5 ;
+  f:hint "Det er en slange. Klap den i to stykker, og tæl lydene i hvert stykke."@da ;
+  f:because "Slange har fem lyde. Den er lang, både som dyr og som ord."@da .
+
+f:lyde-i-ord-blomst a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:prompt "Sig, hvad du ser. Læg en klods for hver lyd i ordet. Hvor mange lyde er der?"@da ;
+  f:figure "word-flower" ; f:answer 6 ;
+  f:hint "Det er en blomst. Der er to lyde lige i begyndelsen og tre lige til sidst."@da ;
+  f:because "Blomst har seks lyde, og alligevel kan du sige det på én gang."@da .
+
+f:lyde-i-ord-telt a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:figure "word-tent" ;
+  f:prompt "Sig, hvad du ser. Læg en klods for hver lyd i ordet. Hvor mange lyde er der?"@da ;
+  f:answer 4 ;
+  f:hint "Det er et telt. Den sidste lyd er den samme som den første."@da ;
+  f:because "Telt har fire lyde. Den første og den sidste er ens."@da .
+
+f:lyde-i-ord-fisk a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:figure "word-fish" ;
+  f:prompt "Sig, hvad du ser. Læg en klods for hver lyd i ordet. Hvor mange lyde er der?"@da ;
+  f:answer 4 ;
+  f:hint "Det er en fisk. Der er to lyde lige efter hinanden til sidst."@da ;
+  f:because "Fisk har fire lyde. De to sidste kommer meget tæt på hinanden."@da .
+
+f:lyde-i-ord-lampe a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:figure "word-lamp" ;
+  f:prompt "Sig, hvad du ser. Læg en klods for hver lyd i ordet. Hvor mange lyde er der?"@da ;
+  f:answer 5 ;
+  f:hint "Det er en lampe. Klap ordet først, og tæl så lydene i hvert klap."@da ;
+  f:because "Lampe har fem lyde og to klap."@da .
+
+f:lyde-i-ord-is-med-mere a f:NumberTask ; f:exercises f:lyde-i-ord ;
+  f:figure "word-ice" ;
+  f:prompt "Sig, hvad du ser. Sæt så en ny lyd foran og en ny lyd bagved. Hvor mange lyde er der så?"@da ;
+  f:answer 4 ;
+  f:hint "Det er en is. Hvor mange lyde er der, før du begynder?"@da ;
+  f:because "Is har to lyde, og der kom to mere. Sætter du f foran og k bagved, får du fisk."@da .

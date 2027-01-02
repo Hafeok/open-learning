@@ -1,0 +1,202 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: hver linje er prøvet som svar. I opgaven om branden er hvert kort prøvet med spørgsmålet: Kan det sætte ild til skoven?
+# I opgaven om de fem er det talt, hvem der har sin viden fra en af de andre. Emnet har intet fundament, så M9 gælder ikke.
+# Ingen kilder: modulet handler om, hvordan man bruger grunde. Eksemplerne er opdigtede.
+
+f:modul-begrunde a f:Module ;
+  f:teaches f:begrunde ;
+  f:question "Hvornår er fordi jeg siger det en god grund?"@da ;
+  f:steps (
+    [ f:figure "reason-because" ;
+      f:text "Vi skal have regntøj med, fordi skyerne er sorte. {a:Det første} er det, du mener. {b:Det sidste} er grunden. Ordet fordi binder dem sammen."@da ]
+    [ f:figure "reason-look-up" ;
+      f:text "Hvorfor skal man give en grund? Uden en grund kan den anden kun tro på dig eller lade være. Med en grund kan den anden selv {b:kigge op} og se, om skyerne er sorte. Du giver ikke bare et svar. Du giver en måde at prøve det efter på."@da ]
+    [ f:figure "reason-what-if" ;
+      f:text "Sådan finder du din rigtige grund. Spørg: Hvis grunden ikke passede, ville jeg så stadig mene det? {a:Er himlen blå}, lader du regntøjet ligge. {b:Er den sort}, tager du det med. Dit svar følger skyerne, så de var virkelig en grund. Mener du det stadig, har du mindst én grund til, som du ikke har sagt."@da ]
+    [ f:figure "reason-loop" ;
+      f:text "Filmen er god, fordi den er god. Det lyder som en grund, for der står fordi. Men efter ordet kommer det samme en gang til. Grunden går i ring, og du er lige langt."@da ]
+    [ f:figure "reason-beside" ;
+      f:text "Vi skal bade i dag, fordi hunden er brun. Måske er hunden brun. Men det har intet med badning at gøre. En god grund skal klare {a:tre prøver}. Er den sand? Handler den om sagen? Og fortæller den noget nyt? Den, der gik i ring, dumper på den sidste."@da ]
+    [ f:figure "reason-cause-sign" ;
+      f:text "Fordi kan bruges på to måder. Vejen er våd, fordi det har regnet. Her er {a:regnen} årsagen: Den gjorde vejen våd. Det har regnet, fordi {b:vejen er våd}. Men den våde vej fik det da ikke til at regne! Den er et tegn. Den er grunden til, at du tror på regnen."@da ]
+    [ f:figure "reason-many" ;
+      f:text "Er to grunde bedre end én? Ja, hvis de kommer hver sit sted fra. Bo har set en ræv, og Ea har fundet {a:fodspor}. Men har Ea det kun fra {b:Bo}, er der stadig kun én grund. Så er den bare blevet sagt to gange."@da ]
+    [ f:figure "reason-taste" ;
+      f:text "Jeg kan bedst lide blå. Skal det have en grund? Nej. Det, du kan lide, handler om dig, og ingen kan vise, at det er forkert. Men siger du, at alle skal male deres hus blåt, så handler det om de andre. Så må de gerne spørge hvorfor."@da ]
+    [ f:figure "reason-crown" ;
+      f:text "Fordi jeg siger det. Er det en grund? Det fortæller, {a:hvem der bestemmer}. Det fortæller ikke, om det er klogt. I en leg kan det være nok, for nogen skal jo bestemme. Og råber nogen stop, fordi der kommer en bil, så stop først, og få grunden bagefter. Ellers må du gerne spørge: Hvorfor har du bestemt det?"@da ]
+    [ f:figure "reason-doctor" ;
+      f:text "Fordi lægen siger det. Er det bedre? Ja, for lægen har lært meget om kroppen og har set mange syge. Men det er ikke kitlen, der gør det sandt. Lægen har selv {b:grunde}, og dem må du gerne bede om at høre."@da ]
+    [ f:figure "reason-down" ;
+      f:text "Du kan blive ved at spørge hvorfor. Så kommer du længere og længere ned. Hvor ender det? Tit ved noget, man selv kan se. Eller ved noget, man er blevet enige om. Eller ved noget, ingen ved endnu."@da ]
+    [ f:figure "reason-weigh" ;
+      f:text "Hvad nu, hvis der er gode grunde til begge dele? {a:Genvejen} er hurtig. Men {b:den går over en vej med mange biler}. Tæl ikke grundene. Spørg ved hver: Hvad sker der, hvis jeg ikke lytter til den? Kommer du for sent, er det ærgerligt. Bliver du kørt ned, er det farligt. Så den grund vejer mest."@da ]
+    [ f:figure "reason-change" ;
+      f:text "Hvad gør du, når en andens grund er bedre end din? Så kan du skifte mening. Det er ikke at tabe. Du mente det ene ud fra det, du vidste. {b:Nu ved du mere}."@da ]
+  ) ;
+  f:tasks (
+    f:begrunde-ordene-i-grunden
+    f:begrunde-i-ring
+    f:begrunde-broen
+    f:begrunde-spor-i-sneen
+    f:begrunde-ild-i-skoven
+    f:begrunde-fem-om-raeven
+    f:begrunde-ned-i-hullet
+    f:begrunde-rigtige-grund
+    f:begrunde-kun-om-mig
+    f:begrunde-hvorfor-ikke-bolden
+    f:begrunde-bo-skifter-mening
+  ) .
+
+f:begrunde-ordene-i-grunden a f:MarkWordsTask ; f:exercises f:begrunde ;
+  f:prompt "Tryk på de fire ord, der er grunden. Ordet fordi skal ikke med."@da ;
+  f:text "Vi løber hjem, fordi [det] [begynder] [at] [regne]."@da ;
+  f:hint "Hvad ville du svare, hvis nogen spurgte: Hvorfor løber I?"@da ;
+  f:because "At løbe hjem er det, vi gør. Regnen er grunden til, at vi gør det."@da .
+
+f:begrunde-i-ring a f:EvidenceTask ; f:exercises f:begrunde ;
+  f:prompt "En af grundene går i ring. Hvilken?"@da ;
+  f:passage f:tekst-begrunde-bogen ;
+  f:evidence ( "Bogen er sjov, fordi den er så morsom."@da ) ;
+  f:hint "Hør på det, der kommer efter fordi. Er det noget nyt, eller er det det samme med et andet ord?"@da ;
+  f:because "Morsom betyder det samme som sjov. Du får slet ikke at vide, hvad der er sjovt ved bogen."@da .
+
+f:tekst-begrunde-bogen a f:Passage ; f:lines (
+    "Bogen er tung, fordi den har mange sider."@da
+    "Bogen er våd, fordi den faldt i en pyt."@da
+    "Bogen er sjov, fordi den er så morsom."@da
+    "Bogen er slidt, fordi mange har læst den."@da
+    "Bogen er dyr, fordi der kun findes ti af dem."@da
+    "Bogen er væk, fordi jeg glemte den i bussen."@da
+  ) .
+
+f:begrunde-broen a f:EvidenceTask ; f:exercises f:begrunde ;
+  f:prompt "Ea siger: Vi skal ikke gå over den bro. Hvilke to linjer er gode grunde til det?"@da ;
+  f:passage f:tekst-begrunde-broen ;
+  f:evidence ( "To af brædderne er knækket."@da "Rækværket er faldet i vandet."@da ) ;
+  f:hint "Alle linjerne er sande. Men hvilke af dem handler om, hvad der kan ske, når man går på broen?"@da ;
+  f:because "Knækkede brædder kan man falde igennem, og uden rækværk er der intet at holde i. Farven og navnet gør hverken til eller fra."@da .
+
+f:tekst-begrunde-broen a f:Passage ; f:lines (
+    "Broen er malet grøn."@da
+    "To af brædderne er knækket."@da
+    "Den hedder Andebroen."@da
+    "Rækværket er faldet i vandet."@da
+    "Der svømmer ænder under den."@da
+    "Den blev bygget om sommeren."@da
+  ) .
+
+f:begrunde-spor-i-sneen a f:EvidenceTask ; f:exercises f:begrunde ;
+  f:prompt "Bo siger: Der har været nogen i haven i nat. Hvilke to linjer skal han bruge for at vise det?"@da ;
+  f:passage f:tekst-begrunde-haven ;
+  f:evidence ( "Det sneede helt til midnat."@da "Om morgenen gik der fodspor hen til skuret."@da ) ;
+  f:hint "Hvad viser, at nogen gik der? Og hvad viser, at det ikke var i går?"@da ;
+  f:because "Fodsporene er et tegn på, at nogen gik der. Det sneede til midnat, og ældre spor ville være dækket. Så de er kommet efter."@da .
+
+f:tekst-begrunde-haven a f:Passage ; f:lines (
+    "Haven ligger bag huset."@da
+    "Det sneede helt til midnat."@da
+    "Skuret er bygget af træ."@da
+    "Om morgenen gik der fodspor hen til skuret."@da
+    "Naboen har også en have."@da
+    "Himlen var helt hvid."@da
+  ) .
+
+f:begrunde-ild-i-skoven a f:SortTask ; f:exercises f:begrunde ;
+  f:prompt "Der er ild i skoven. Hvad kan være årsag til ilden, og hvad er kun et tegn på, at det har brændt?"@da ;
+  f:groups (
+    [ f:label "Årsag"@da ; f:cards ( f:begrunde-lyn f:begrunde-taendstik f:begrunde-baal ) ]
+    [ f:label "Tegn"@da ; f:cards ( f:begrunde-roeg f:begrunde-aske ) ]
+  ) ;
+  f:hint "Spørg ved hvert kort: Kom det før ilden, eller kom det af ilden?"@da ;
+  f:because "Lyn, tændstik og bål kan starte en brand. Røg og aske kommer af den. De er grunde til at tro på branden, men de startede den ikke."@da .
+
+f:begrunde-fem-om-raeven a f:NumberTask ; f:exercises f:begrunde ;
+  f:prompt "Fem siger, at der bor en ræv i skoven. Bo har set den. Ea har det fra Bo. Ali har fundet dens spor. Naboen har det fra Ali. Bageren har læst det i avisen, og avisen har det fra naboen. Hvor mange af de fem har en grund, som ikke kommer fra en anden?"@da ;
+  f:answer 2 ;
+  f:hint "Følg hver grund baglæns. Hvor begynder den?"@da ;
+  f:because "Kun Bo og Ali har selv set noget. De tre andre gentager det bare. Fem stemmer, men kun to grunde."@da .
+
+f:begrunde-ned-i-hullet a f:OrderTask ; f:exercises f:begrunde ;
+  f:prompt "Bussen kom for sent. Spørg hvorfor, og spørg så hvorfor igen. Læg det i rækkefølge. Begynd med bussen, og slut med det dybeste svar."@da ;
+  f:order (
+    "Bussen kom for sent"@da
+    "Den kunne ikke komme frem"@da
+    "Et træ lå på vejen"@da
+    "Træet væltede i nat"@da
+    "Det blæste en storm i nat"@da
+  ) ;
+  f:hint "Tag ét kort, og spørg: Hvad fik det til at ske? Svaret skal ligge lige efter."@da ;
+  f:because "Hvert svar er grunden til det, der ligger før. Du kunne spørge videre: Hvorfor blæste det? Så skal du vide noget om vejret."@da .
+
+f:begrunde-rigtige-grund a f:EvidenceTask ; f:exercises f:begrunde ;
+  f:prompt "Ea siger, at hun ikke vil bade, fordi vandet er koldt. Hvilken linje viser, at hun har en anden grund?"@da ;
+  f:passage f:tekst-begrunde-badet ;
+  f:evidence ( "Alligevel lod hun badetøjet blive i tasken."@da ) ;
+  f:hint "Hvad ville Ea gøre, hvis det kolde vand var hendes eneste grund, og hun så mærkede, at det var varmt?"@da ;
+  f:because "Grunden forsvandt, men hendes svar ændrede sig ikke. Så er der noget andet, hun ikke har sagt."@da .
+
+f:tekst-begrunde-badet a f:Passage ; f:lines (
+    "Vandet er for koldt, sagde Ea."@da
+    "Så stak hun en hånd i, og det var varmt som et badekar."@da
+    "Alligevel lod hun badetøjet blive i tasken."@da
+    "Bo sprang i med et plask."@da
+    "Klokken på væggen var rund."@da
+    "Loftet var malet blåt."@da
+  ) .
+
+f:begrunde-kun-om-mig a f:EvidenceTask ; f:exercises f:begrunde ;
+  f:prompt "Én af linjerne handler kun om, hvad den, der taler, kan lide. De fem andre må man gerne kræve en grund til. Hvilken er den ene?"@da ;
+  f:passage f:tekst-begrunde-paeren ;
+  f:evidence ( "Jeg kan bedre lide pærer end æbler."@da ) ;
+  f:hint "Hvilken linje kan ingen anden vise er forkert?"@da ;
+  f:because "Hvad du selv kan lide, ved du bedst. De andre linjer siger noget om pærer eller om, hvad andre skal gøre."@da .
+
+f:tekst-begrunde-paeren a f:Passage ; f:lines (
+    "Pærer vokser på træer."@da
+    "Alle skal spise en pære hver dag."@da
+    "Jeg kan bedre lide pærer end æbler."@da
+    "Pæren på bordet er rådden."@da
+    "Vi bør plante et pæretræ i haven."@da
+    "Pærer er bedre for tænderne end kage."@da
+  ) .
+
+f:begrunde-hvorfor-ikke-bolden a f:EvidenceTask ; f:exercises f:begrunde ;
+  f:prompt "Ea spørger, hvorfor bolden skal blive ude. Fem svar siger kun, hvem der har sagt eller bestemt det. Ét giver en grund, som hun selv kan se efter. Hvilket?"@da ;
+  f:passage f:tekst-begrunde-bolden ;
+  f:evidence ( "Fordi den er fuld af mudder."@da ) ;
+  f:hint "Hvilket svar kan Ea prøve efter uden at spørge nogen?"@da ;
+  f:because "Mudderet kan hun se. De andre svar kan godt være en grund til at lade være, men de fortæller ikke, hvorfor reglen er klog."@da .
+
+f:tekst-begrunde-bolden a f:Passage ; f:lines (
+    "Fordi jeg siger det."@da
+    "Fordi det er mig, der bestemmer."@da
+    "Fordi Bo også siger det."@da
+    "Fordi den er fuld af mudder."@da
+    "Fordi vi er to, der siger det."@da
+    "Fordi naboen har bestemt det."@da
+  ) .
+
+f:begrunde-bo-skifter-mening a f:EvidenceTask ; f:exercises f:begrunde ;
+  f:prompt "Bo skifter mening. Hvilken linje er grunden til det?"@da ;
+  f:passage f:tekst-begrunde-isen ;
+  f:evidence ( "Så fik han øje på en lang, sort revne."@da ) ;
+  f:hint "Hvad ved Bo nu, som han ikke vidste før?"@da ;
+  f:because "Revnen var noget nyt. De gamle grunde passede stadig, men revnen vejede mere."@da .
+
+f:tekst-begrunde-isen a f:Passage ; f:lines (
+    "Bo ville gå over søen på isen."@da
+    "Det var den korteste vej hjem."@da
+    "Han havde gjort det sidste år."@da
+    "Så fik han øje på en lang, sort revne."@da
+    "Vi går udenom, sagde han."@da
+    "De kom ti minutter for sent til maden."@da
+  ) .
+
+f:begrunde-lyn a f:Card ; f:label "lyn"@da ; f:figure "card-lightning" ; f:source <https://lex.dk/lyn> .
+f:begrunde-taendstik a f:Card ; f:label "tændstik"@da ; f:figure "card-match-lit" ; f:source <https://lex.dk/tændstikker> .
+f:begrunde-baal a f:Card ; f:label "glemt lejrbål"@da ; f:figure "camp-fire" ; f:source <https://da.wikipedia.org/wiki/Bål> .
+f:begrunde-roeg a f:Card ; f:label "røg"@da ; f:figure "card-smoke" ; f:source <https://lex.dk/røg> .
+f:begrunde-aske a f:Card ; f:label "aske"@da ; f:figure "card-ash" ; f:source <https://da.wikipedia.org/wiki/Aske> .

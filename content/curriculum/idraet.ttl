@@ -1,0 +1,195 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kilde til grafen for Idræt. Se 08-fag.md.
+# gradeBand 3/6/9 = cirka efter hvilket klassetrin. Mangler den, ligger konceptet uden for skolens mål.
+# requires = kan ikke forstås uden. related = hænger sammen, men er ikke et krav.
+
+f:idraet-stage-0 a f:Stage ; f:label "Grundbevægelser"@da ; f:order 0 .
+f:idraet-stage-1 a f:Stage ; f:label "Sammensatte bevægelser"@da ; f:order 1 .
+f:idraet-stage-2 a f:Stage ; f:label "Spille og skabe"@da ; f:order 2 .
+f:idraet-stage-3 a f:Stage ; f:label "Forstå"@da ; f:order 3 .
+f:idraet-stage-4 a f:Stage ; f:label "Undersøge og skabe"@da ; f:order 4 .
+f:idraet-strand-krop a f:Strand ; f:label "Kroppen i bevægelse"@da .
+f:idraet-strand-bold a f:Strand ; f:label "Bold og spil"@da .
+f:idraet-strand-udtryk a f:Strand ; f:label "Dans og udtryk"@da .
+f:idraet-strand-rum a f:Strand ; f:label "Ude, inde og i vand"@da .
+f:idraet-strand-sammen a f:Strand ; f:label "Regler og fællesskab"@da .
+
+f:loebe-hoppe a f:Concept ; f:label "Løbe, hoppe og lande"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-krop ; f:stage f:idraet-stage-0 ; f:gradeBand 3 ;
+  f:requires f:tyngde, f:taelle ;
+  f:goal "Jeg kan forudsige, hvilken landing der er blødest"@da .
+
+f:balancere a f:Concept ; f:label "Balancere"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-krop ; f:stage f:idraet-stage-0 ; f:gradeBand 3 ;
+  f:requires f:balance ;
+  f:goal "Jeg kan forudsige, hvornår en krop holder balancen, og hvornår den vælter"@da .
+
+f:kaste-gribe a f:Concept ; f:label "Kaste og gribe"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-bold ; f:stage f:idraet-stage-0 ; f:gradeBand 3 ;
+  f:requires f:tyngde, f:taelle ;
+  f:goal "Jeg kan forudsige en bolds vej fra hånd til hånd"@da .
+
+f:rulle-klatre a f:Concept ; f:label "Rulle, klatre og hænge"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-rum ; f:stage f:idraet-stage-0 ; f:gradeBand 3 ;
+  f:requires f:loebe-hoppe ;
+  f:answerKind f:answer-creation ;
+  f:goal "Jeg kan rulle rundt og klatre op og ned igen"@da .
+
+f:vandtilvaenning a f:Concept ; f:label "Tryg i vand"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-rum ; f:stage f:idraet-stage-0 ; f:gradeBand 3 ;
+  f:requires f:luft-er-noget, f:flyde-synke ;
+  f:related f:aandedraet ;
+  f:goal "Jeg kan forudsige, hvad der sker med min luft, når jeg er under vand"@da .
+
+f:lege-regler a f:Concept ; f:label "Aftale en leg"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-sammen ; f:stage f:idraet-stage-0 ; f:gradeBand 3 ;
+  f:requires f:regler-og-love ;
+  f:answerKind f:answer-creation ;
+  f:goal "Jeg kan lave en regel, der gør legen sjovere"@da .
+
+f:drible a f:Concept ; f:label "Drible"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-bold ; f:stage f:idraet-stage-1 ; f:gradeBand 3 ;
+  f:requires f:loebe-hoppe, f:kaste-gribe ;
+  f:goal "Jeg kan forudsige, hvor bolden hopper hen, uden at se på den"@da .
+
+f:sparke a f:Concept ; f:label "Sparke og ramme"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-bold ; f:stage f:idraet-stage-1 ; f:gradeBand 3 ;
+  f:requires f:loebe-hoppe, f:balancere ;
+  f:goal "Jeg kan forudsige, hvor bolden ryger hen, ud fra hvor på den jeg rammer"@da .
+
+f:bevaegelse-til-rytme a f:Concept ; f:label "Trin til rytmen"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-udtryk ; f:stage f:idraet-stage-1 ; f:gradeBand 3 ;
+  f:requires f:loebe-hoppe, f:puls ;
+  f:goal "Jeg kan lave trin, der følger musikken"@da .
+
+f:svoemme a f:Concept ; f:label "Svømme"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-rum ; f:stage f:idraet-stage-1 ; f:gradeBand 6 ;
+  f:requires f:vandtilvaenning, f:gange ;
+  f:goal "Jeg kan forudsige, hvad der giver fart i vandet, og hvad der bremser"@da .
+
+f:forlaens-rulle a f:Concept ; f:label "Ruller og hovedstand"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-rum ; f:stage f:idraet-stage-1 ; f:gradeBand 6 ;
+  f:requires f:rulle-klatre, f:balancere ;
+  f:goal "Jeg kan rulle på ryggen uden at slå hovedet"@da .
+
+f:tage-imod a f:Concept ; f:label "Tage imod hinanden"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-sammen ; f:stage f:idraet-stage-1 ; f:gradeBand 6 ;
+  f:requires f:forlaens-rulle ;
+  f:goal "Jeg kan støtte en, der laver håndstand"@da .
+
+f:vinde-og-tabe a f:Concept ; f:label "Vinde og tabe"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-sammen ; f:stage f:idraet-stage-1 ; f:gradeBand 3 ;
+  f:requires f:lege-regler, f:styre-foelelser ;
+  f:goal "Jeg kan tabe uden at ødelægge legen"@da .
+
+f:aflevere a f:Concept ; f:label "Aflevere i fart"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-bold ; f:stage f:idraet-stage-2 ; f:gradeBand 6 ;
+  f:requires f:drible, f:sparke, f:fart ;
+  f:goal "Jeg kan regne ud, hvor den anden er, når bolden når frem"@da .
+
+f:frit-rum a f:Concept ; f:label "Finde det frie rum"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-bold ; f:stage f:idraet-stage-2 ; f:gradeBand 6 ;
+  f:requires f:aflevere ;
+  f:goal "Jeg kan finde det sted på banen, hvor der er bedst plads"@da .
+
+f:kamplege a f:Concept ; f:label "Kæmpe med respekt"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-sammen ; f:stage f:idraet-stage-2 ; f:gradeBand 6 ;
+  f:requires f:balancere, f:vinde-og-tabe ;
+  f:goal "Jeg kan få en anden ud af balance uden at gøre ondt"@da .
+
+f:koreografi a f:Concept ; f:label "Lave en dans"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-udtryk ; f:stage f:idraet-stage-2 ; f:gradeBand 6 ;
+  f:requires f:bevaegelse-til-rytme, f:form ;
+  f:goal "Jeg kan lave otte takter, som andre kan lære"@da .
+
+f:haandstand a f:Concept ; f:label "Håndstand og vejrmølle"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-rum ; f:stage f:idraet-stage-2 ; f:gradeBand 6 ;
+  f:requires f:tage-imod ;
+  f:goal "Jeg kan holde kroppen spændt på hovedet"@da .
+
+f:orientering a f:Concept ; f:label "Finde vej i skoven"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-rum ; f:stage f:idraet-stage-2 ; f:gradeBand 6 ;
+  f:requires f:danmarkskort, f:loebe-hoppe ;
+  f:goal "Jeg kan løbe en rute med kort og kompas"@da .
+
+f:opvarmning a f:Concept ; f:label "Varme op"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-krop ; f:stage f:idraet-stage-2 ; f:gradeBand 6 ;
+  f:requires f:muskler, f:loebe-hoppe ;
+  f:goal "Jeg kan lave en opvarmning, der passer til det, vi skal"@da .
+
+f:udholdenhed a f:Concept ; f:label "Udholdenhed"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-krop ; f:stage f:idraet-stage-2 ; f:gradeBand 6 ;
+  f:requires f:motion ;
+  f:goal "Jeg kan finde den fart, jeg kan holde i ti minutter"@da .
+
+f:taktik a f:Concept ; f:label "Taktik"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-bold ; f:stage f:idraet-stage-3 ; f:gradeBand 6 ;
+  f:requires f:frit-rum, f:skak-strategi ;
+  f:goal "Jeg kan vælge et angreb, der virker mod det bedste forsvar"@da .
+
+f:spring a f:Concept ; f:label "Spring"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-rum ; f:stage f:idraet-stage-3 ; f:gradeBand 9 ;
+  f:requires f:haandstand, f:kraft-maaling ;
+  f:goal "Jeg kan bruge tilløb og afsæt til at komme højere"@da .
+
+f:tyngdepunkt a f:Concept ; f:label "Tyngdepunkt"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-krop ; f:stage f:idraet-stage-3 ; f:gradeBand 9 ;
+  f:requires f:balancere ;
+  f:goal "Jeg kan forklare, hvorfor højdespringere går over med ryggen først"@da .
+
+f:traeningsprincipper a f:Concept ; f:label "Sådan bliver man bedre"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-krop ; f:stage f:idraet-stage-3 ; f:gradeBand 9 ;
+  f:requires f:udholdenhed, f:opvarmning, f:oevelse ;
+  f:goal "Jeg kan lave en plan med træning og hvile"@da .
+
+f:parkour a f:Concept ; f:label "Parkour"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-rum ; f:stage f:idraet-stage-3 ; f:gradeBand 9 ;
+  f:requires f:spring ;
+  f:goal "Jeg kan finde en flydende vej over forhindringer"@da .
+
+f:livredning a f:Concept ; f:label "Redde en anden"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-rum ; f:stage f:idraet-stage-3 ; f:gradeBand 6 ;
+  f:requires f:svoemme ;
+  f:goal "Jeg kan hjælpe en i vandet uden selv at komme i fare"@da .
+
+f:fairplay a f:Concept ; f:label "Fairplay"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-sammen ; f:stage f:idraet-stage-3 ; f:gradeBand 9 ;
+  f:requires f:vinde-og-tabe, f:regler-og-moral ;
+  f:goal "Jeg kan løse en situation, reglerne ikke dækker"@da .
+
+f:rotation-i-spring a f:Concept ; f:label "Hvorfor drejer man hurtigere?"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-krop ; f:stage f:idraet-stage-4 ; f:gradeBand 9 ;
+  f:requires f:tyngdepunkt, f:snurretop ;
+  f:goal "Jeg kan styre en saltos fart med arme og ben"@da .
+
+f:biomekanik a f:Concept ; f:label "Kroppen som maskine"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-krop ; f:stage f:idraet-stage-4 ;
+  f:requires f:tyngdepunkt, f:vaegtstang, f:muskler ;
+  f:goal "Jeg kan måle et kast på video og forbedre det"@da .
+
+f:opfind-spil a f:Concept ; f:label "Opfind et spil"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-sammen ; f:stage f:idraet-stage-4 ; f:gradeBand 6 ;
+  f:requires f:taktik, f:lege-regler, f:prototype ;
+  f:goal "Jeg kan lave et spil, hvor alle har en chance"@da .
+
+f:danse-kulturer a f:Concept ; f:label "Dans i verden"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-udtryk ; f:stage f:idraet-stage-4 ; f:gradeBand 9 ;
+  f:requires f:koreografi, f:kultur ;
+  f:goal "Jeg kan lære trin fra to kulturer og fortælle om dem"@da .
+
+f:idraet-og-samfund a f:Concept ; f:label "Hvem får lov at være med?"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-sammen ; f:stage f:idraet-stage-4 ; f:gradeBand 9 ;
+  f:requires f:fairplay ;
+  f:related f:ulighed ;
+  f:goal "Jeg kan forklare, hvad der holder nogen ude, og ændre det"@da .
+
+f:kropsidealer a f:Concept ; f:label "Kropsidealer"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-krop ; f:stage f:idraet-stage-4 ; f:gradeBand 9 ;
+  f:requires f:trivsel, f:reklamens-tricks ;
+  f:goal "Jeg kan forklare, hvordan et ideal bliver lavet"@da .
+
+f:sund-traening a f:Concept ; f:label "Styrke og restitution"@da ; f:subject f:Idraet ;
+  f:strand f:idraet-strand-krop ; f:stage f:idraet-stage-4 ; f:gradeBand 9 ;
+  f:requires f:traeningsprincipper, f:soevn-og-hvile ;
+  f:goal "Jeg kan forklare, hvad der sker i kroppen, når den hviler"@da .

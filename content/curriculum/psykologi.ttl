@@ -1,0 +1,152 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kilde til grafen for Hjernen og sindet. Se 08-fag.md.
+# gradeBand 3/6/9 = cirka efter hvilket klassetrin. Mangler den, ligger konceptet uden for skolens mål.
+# requires = kan ikke forstås uden. related = hænger sammen, men er ikke et krav.
+# minAge = skjult for yngre børn, fordi emnet er tungt. Den arves af alt, der kræver konceptet.
+
+f:psykologi-stage-0 a f:Stage ; f:label "Mærke efter"@da ; f:order 0 .
+f:psykologi-stage-1 a f:Stage ; f:label "Tricks og vaner"@da ; f:order 1 .
+f:psykologi-stage-2 a f:Stage ; f:label "Sådan virker sindet"@da ; f:order 2 .
+f:psykologi-stage-3 a f:Stage ; f:label "Undersøge sindet"@da ; f:order 3 .
+f:psykologi-strand-foelelser a f:Strand ; f:label "Følelser"@da .
+f:psykologi-strand-laering a f:Strand ; f:label "Huske og lære"@da .
+f:psykologi-strand-opfatte a f:Strand ; f:label "Opfatte verden"@da .
+f:psykologi-strand-sammen a f:Strand ; f:label "Sammen med andre"@da .
+f:psykologi-strand-undersoege a f:Strand ; f:label "Undersøge mennesker"@da .
+
+f:grundfoelelser a f:Concept ; f:label "Følelsernes navne"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-foelelser ; f:stage f:psykologi-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan finde det ord, der passer til en følelse"@da .
+
+f:foelelser-i-kroppen a f:Concept ; f:label "Følelser i kroppen"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-foelelser ; f:stage f:psykologi-stage-0 ; f:gradeBand 3 ;
+  f:requires f:grundfoelelser, f:kroppens-dele ;
+  f:goal "Jeg kan forudsige, hvad en stærk følelse gør ved kroppen"@da .
+
+f:synsbedrag a f:Concept ; f:label "Synsbedrag"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-opfatte ; f:stage f:psykologi-stage-0 ;
+  f:requires f:sanser, f:laengde ;
+  f:goal "Jeg kan vise, at øjet kan tage fejl, selv når jeg ved det"@da .
+
+f:huske-leg a f:Concept ; f:label "Hvor meget kan jeg huske?"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-laering ; f:stage f:psykologi-stage-0 ;
+  f:requires f:taelle ;
+  f:goal "Jeg kan måle, hvor mange ting jeg kan huske på én gang"@da .
+
+f:andres-blik a f:Concept ; f:label "Hvad ved de andre?"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-sammen ; f:stage f:psykologi-stage-0 ;
+  f:goal "Jeg kan forudsige, hvad en anden tror, når personen mangler en oplysning"@da .
+
+f:huskepalads a f:Concept ; f:label "Huskepaladset"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-laering ; f:stage f:psykologi-stage-1 ;
+  f:requires f:huske-leg, f:set-oppefra ;
+  f:goal "Jeg kan huske tyve ting ved at gå en tur i hovedet"@da .
+
+f:oevelse a f:Concept ; f:label "Hvordan øver man bedst?"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-laering ; f:stage f:psykologi-stage-1 ;
+  f:requires f:huske-leg ;
+  f:goal "Jeg kan planlægge korte øvelser over flere dage"@da .
+
+f:opmaerksomhed a f:Concept ; f:label "Opmærksomhed"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-opfatte ; f:stage f:psykologi-stage-1 ;
+  f:requires f:synsbedrag ;
+  f:goal "Jeg kan vise, at man kan overse en gorilla, når man tæller"@da .
+
+f:styre-foelelser a f:Concept ; f:label "Når følelsen er for stor"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-foelelser ; f:stage f:psykologi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:foelelser-i-kroppen ;
+  f:answerKind f:answer-creation ;
+  f:goal "Jeg kan bruge to ting, der hjælper mig med at falde til ro"@da .
+
+f:venner-og-konflikt a f:Concept ; f:label "Løse en uenighed"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-sammen ; f:stage f:psykologi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:andres-blik, f:samtale ;
+  f:goal "Jeg kan fortælle en konflikt, så begge kan genkende den"@da .
+
+f:vaner a f:Concept ; f:label "Vaner"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-laering ; f:stage f:psykologi-stage-1 ;
+  f:requires f:oevelse ;
+  f:goal "Jeg kan ændre en vane ved at ændre det, der sætter den i gang"@da .
+
+f:hukommelsens-dele a f:Concept ; f:label "Kort og lang hukommelse"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-laering ; f:stage f:psykologi-stage-2 ;
+  f:requires f:huskepalads, f:oevelse ;
+  f:goal "Jeg kan forklare, hvorfor man glemmer et telefonnummer"@da .
+
+f:genkaldelse a f:Concept ; f:label "Test dig selv"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-laering ; f:stage f:psykologi-stage-2 ;
+  f:requires f:oevelse, f:fair-forsoeg ;
+  f:goal "Jeg kan vise med et forsøg, at det virker bedre at huske end at læse igen"@da .
+
+f:perfektionisme a f:Concept ; f:label "Når det skal være perfekt"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-foelelser ; f:stage f:psykologi-stage-2 ;
+  f:requires f:styre-foelelser, f:oevelse ;
+  f:goal "Jeg kan kende forskel på at ville det godt og at være bange for fejl"@da .
+
+f:mod-og-frygt a f:Concept ; f:label "Frygt og mod"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-foelelser ; f:stage f:psykologi-stage-2 ;
+  f:requires f:styre-foelelser ;
+  f:goal "Jeg kan lave en trappe af små skridt hen til noget, jeg er bange for"@da .
+
+f:droemme a f:Concept ; f:label "Hvorfor drømmer vi?"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-opfatte ; f:stage f:psykologi-stage-2 ;
+  f:requires f:soevn-og-hvile, f:foelelser-i-kroppen ;
+  f:goal "Jeg kan sammenligne flere forklaringer og sige, hvad man ved"@da .
+
+f:hjernens-genveje a f:Concept ; f:label "Hjernens genveje"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-opfatte ; f:stage f:psykologi-stage-2 ;
+  f:requires f:opmaerksomhed, f:chance ;
+  f:goal "Jeg kan opdage, når mit første svar er forkert"@da .
+
+f:grupper-og-pres a f:Concept ; f:label "Når alle andre gør det"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-sammen ; f:stage f:psykologi-stage-2 ;
+  f:requires f:venner-og-konflikt ;
+  f:goal "Jeg kan forklare, hvorfor man siger det samme som gruppen"@da .
+
+f:intelligens a f:Concept ; f:label "Hvad vil det sige at være klog?"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-laering ; f:stage f:psykologi-stage-2 ;
+  f:requires f:hukommelsens-dele, f:definition ;
+  f:goal "Jeg kan nævne flere slags klogskab og sige, hvad en test ikke måler"@da .
+
+f:psykologisk-forsoeg a f:Concept ; f:label "Et forsøg med mennesker"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-undersoege ; f:stage f:psykologi-stage-3 ;
+  f:requires f:fair-forsoeg, f:median, f:opmaerksomhed ;
+  f:goal "Jeg kan lave et forsøg, hvor ingen gætter, hvad jeg leder efter"@da .
+
+f:bekraeftelse a f:Concept ; f:label "Vi ser det, vi tror på"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-opfatte ; f:stage f:psykologi-stage-3 ;
+  f:requires f:hjernens-genveje, f:hypotese ;
+  f:goal "Jeg kan lede efter det, der kunne vise, at jeg tager fejl"@da .
+
+f:motivation a f:Concept ; f:label "Hvorfor gider jeg?"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-laering ; f:stage f:psykologi-stage-3 ;
+  f:requires f:vaner, f:perfektionisme ;
+  f:goal "Jeg kan finde ud af, hvad der giver mig lyst til at blive ved"@da .
+
+f:hjernen-aendrer-sig a f:Concept ; f:label "Hjernen ændrer sig"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-laering ; f:stage f:psykologi-stage-3 ;
+  f:requires f:hjernen, f:oevelse ;
+  f:goal "Jeg kan forklare, hvad der sker i hjernen, når jeg øver mig"@da .
+
+f:lydighed a f:Concept ; f:label "Hvorfor adlyder mennesker?"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-sammen ; f:stage f:psykologi-stage-3 ;
+  f:requires f:grupper-og-pres, f:etisk-dilemma ;
+  f:minAge 10 ;
+  f:goal "Jeg kan forklare et berømt forsøg og sige, om det var i orden"@da .
+
+f:reklamens-tricks a f:Concept ; f:label "Reklamens tricks"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-sammen ; f:stage f:psykologi-stage-3 ;
+  f:requires f:hjernens-genveje, f:retorik ;
+  f:goal "Jeg kan finde det trick, en reklame bruger på mig"@da .
+
+f:arv-og-miljoe a f:Concept ; f:label "Født sådan eller blevet sådan?"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-undersoege ; f:stage f:psykologi-stage-3 ;
+  f:requires f:arv-lighed, f:vaner ;
+  f:related f:gener, f:punktdiagram ;
+  f:goal "Jeg kan forklare, hvad tvillinger kan fortælle forskere"@da .
+
+f:bevidsthed a f:Concept ; f:label "Hvad er bevidsthed?"@da ; f:subject f:Psykologi ;
+  f:strand f:psykologi-strand-opfatte ; f:stage f:psykologi-stage-3 ;
+  f:requires f:hjernen, f:sjael-og-krop ;
+  f:goal "Jeg kan sige, hvad videnskaben ved, og hvor den går i stå"@da .

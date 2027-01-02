@@ -1,0 +1,201 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Emnet kræver mønstre og Læse ord. Derfor bliver der talt frem i alfabetet og ikke lagt sammen.
+#
+# Kontrol af facit: et script koder og afkoder alle ord med det danske alfabet på 29 bogstaver. Alle 28 nøgler er prøvet på hver kode.
+# Hvor tit hvert bogstav kommer på dansk, er talt i teksterne i denne app: 684.362 bogstaver, og e er 17,1 procent af dem.
+# Søjlerne i opgaven med det hemmelige bogstav er lavet til opgaven. K er E skubbet 6 pladser.
+
+f:modul-hemmelige-koder a f:Module ;
+  f:teaches f:hemmelige-koder ;
+  f:question "Hvordan kan alle se en besked, som kun én kan læse?"@da ;
+  f:steps (
+    [ f:figure "code-open" ;
+      f:text "Her ligger en seddel på et bord. Alle må se den. Der står IXJO. For de fleste er det vrøvl. Men én ved, hvad man skal gøre, og læser {b:FUGL}. Beskeden er ikke gemt væk. Det er meningen, der er gemt."@da ]
+    [ f:figure "code-shift" ;
+      f:text "Reglen er: skub hvert bogstav 3 pladser frem. {a:F} bliver til {b:I}, for der er G, H, I. Vennen skubber 3 pladser tilbage. Tallet 3 hedder nøglen. Den romerske hærfører Cæsar brugte netop den i sine hemmelige breve."@da ;
+      f:sources (
+        [ f:claim "Cæsar skubbede bogstaverne 3 pladser i sine hemmelige breve."@da ; f:title "Caesar cipher på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Caesar_cipher> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "code-wrap" ;
+      f:text "Hvad med de sidste bogstaver? Efter Å er der ikke flere. Så begynder man forfra med {a:A}. Med nøgle 3 bliver Å til C. Alfabetet er altså en ring og ikke en linje. Det er et mønster, hvor kernen er 29 bogstaver lang."@da ]
+    [ f:figure "code-wheel" ;
+      f:text "Derfor kan man lave koden med to runde skiver. {a:Den yderste} har de rigtige bogstaver. {b:Den inderste} har de hemmelige. Drej den inderste, og hele nøglen er sat på én gang. Den samme skive koder og læser. Det kommer kun an på, hvilken ring du begynder i."@da ]
+    [ f:figure "code-try-all" ;
+      f:text "Hvor svær er den at bryde? Der er 29 bogstaver, og skubber du 29, er du hjemme igen. Så der er kun 28 nøgler. Prøv dem alle. Næsten altid giver kun én af dem {b:et rigtigt ord}. Det tager et par minutter med papir og ingen tid på en computer."@da ]
+    [ f:figure "code-strip" ;
+      f:text "Man kan også lade bogstaverne være og flytte rundt på dem. Det siges, at de gamle grækere viklede en strimmel om en pind og skrev {a:på langs}. {b:Viklet af} er det rod. Kun en pind med samme tykkelse sætter bogstaverne på plads. Tykkelsen er nøglen."@da ;
+      f:sources (
+        [ f:claim "En skytale er en stav med en strimmel om, og den siges at være brugt af de gamle grækere, især spartanerne."@da ; f:title "Scytale på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Scytale> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "code-grid" ;
+      f:text "Du kan gøre det uden pind. Skriv {a:ordet} i to rækker. Læs så {b:ned gennem søjlerne}. BLYANT bliver til BALNYT. Ingen bogstaver er skiftet ud, de står bare et nyt sted. Nøglen er, hvor mange rækker du brugte."@da ]
+    [ f:figure "code-mixed" ;
+      f:text "Tilbage til at skifte bogstaver ud. Hvad nu, hvis {b:den nederste række} er blandet helt tilfældigt? Så er der så mange nøgler, at tallet har 31 cifre. Ingen kan prøve dem alle. Er koden så sikker? Nej!"@da ]
+    [ f:figure "code-count" ;
+      f:text "Bogstaver er nemlig ikke lige hyppige. Vi har talt i alle teksterne her i appen. Ud af 100 bogstaver er cirka 17 et {a:e}. Koden skifter bogstavets udseende, men ikke hvor tit det kommer. Er der flest Q i en lang kode, så er Q nok e."@da ]
+    [ f:figure "code-count" ;
+      f:text "Den ældste beskrivelse, vi kender, er af den lærde al-Kindi for over 1100 år siden. Han talte tegnene og sammenlignede med almindelig tekst. Han behøvede ikke gætte nøglen. Han kiggede efter et mønster, som koden havde glemt at skjule. Det virker bedst på lange tekster. I et kort ord er der intet at tælle."@da ;
+      f:sources (
+        [ f:claim "Al-Kindi beskrev i 800-tallet, hvordan man bryder en kode ved at tælle bogstaver."@da ; f:title "Frequency analysis på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Frequency_analysis> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "code-two-keys" ;
+      f:text "Hvordan slår man det? Skift nøgle for hvert bogstav. Her er nøglen 1, 2, 1, 2 og så videre. {a:OTTO} har to ens bogstaver yderst, men de bliver til to forskellige {b:tegn}. Så bliver søjlerne mere lige høje. Men nøglen er selv et mønster, og et mønster kan findes."@da ]
+    [ f:figure "code-pad" ;
+      f:text "Kan en kode slet ikke brydes? Jo, der er én slags. Nøglen skal være lige så lang som beskeden, helt tilfældig og kun bruges én gang. Så kan TQM være {a:SOL} med én nøgle og {b:HAT} med en anden. Alle ord på tre bogstaver passer, så der er intet at gætte ud fra."@da ;
+      f:sources (
+        [ f:claim "Er nøglen helt tilfældig, lige så lang som teksten og kun brugt én gang, kan koden ikke brydes."@da ; f:title "One-time pad på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/One-time_pad> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "code-pad" ;
+      f:text "Hvorfor kun én gang? Bruger du nøglen på to beskeder, kan fjenden prøve en nøgle på dem begge. En forkert nøgle kan godt give {a:et ord} i den ene. Men den giver næsten aldrig mening begge steder. Så røber den rigtige sig selv."@da ;
+      f:sources (
+        [ f:claim "Bliver nøglen brugt igen, er den rigtige nøgle den eneste, der giver mening i begge tekster."@da ; f:title "One-time pad på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/One-time_pad> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "code-pad" ;
+      f:text "Hvorfor bruger man så ikke altid den? Fordi nøglen skal frem til vennen først, og den er lige så lang som beskeden. Kan du sende nøglen sikkert, kunne du lige så godt have sendt beskeden. Derfor bliver den kun brugt til meget få ting."@da ;
+      f:sources (
+        [ f:claim "Engangsnøglen er upraktisk, fordi nøglen skal være så lang og deles hemmeligt."@da ; f:title "One-time pad på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/One-time_pad> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "code-enigma" ;
+      f:text "I Anden Verdenskrig brugte tyskerne en maskine, der hed Enigma. {a:Hjulene} drejede, hver gang man trykkede på en tast. Så var der en ny kode for hvert bogstav. Polakken Marian Rejewski og andre fandt de første metoder. I England arbejdede Alan Turing og mange andre videre, til den var brudt."@da ;
+      f:sources (
+        [ f:claim "Enigmas rotorer skiftede stilling for hvert tastetryk. Polske matematikere som Marian Rejewski begyndte arbejdet med at bryde den, og briterne i Bletchley Park førte det videre."@da ; f:title "Enigma, kodemaskine i Lex" ; f:url <https://lex.dk/Enigma_(kodemaskine)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "code-enigma" ;
+      f:text "Hvordan kan man bryde noget, der skifter hele tiden? Maskinen havde en svaghed. Et bogstav blev aldrig til sig selv. Så gættede man på et ord, der nok stod i beskeden, og lagde det under koden. Var bare ét bogstav ens samme sted, var pladsen forkert. Sådan kunne man strege næsten alt ud."@da ;
+      f:sources (
+        [ f:claim "Et bogstav kunne aldrig blive kodet til sig selv, og det brugte man til at udelukke pladser for et gættet ord."@da ; f:title "Cryptanalysis of the Enigma på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Cryptanalysis_of_the_Enigma> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "code-kerck" ;
+      f:text "Skal metoden også være hemmelig? Nej. Regn med, at fjenden kender den. Det er kun {b:nøglen}, der skal være hemmelig. En nøgle kan du skifte på et sekund, hvis nogen ser den. En hel metode er svær at skifte. Og når mange kloge har prøvet at bryde den, ved du, om den holder."@da ;
+      f:sources (
+        [ f:claim "En kode skal være sikker, også når alt om den er kendt undtagen nøglen."@da ; f:title "Kerckhoffs's principle på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Kerckhoffs's_principle> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "code-lock" ;
+      f:text "Men hvordan får to, der aldrig har mødt hinanden, en fælles nøgle? Det løste man i 1976. Tænk på en hængelås. Du sender {a:en åben lås} til alle, der vil have den. Hvem som helst kan klikke den i. Men kun {b:din nøgle} kan åbne den. Nøglen har aldrig været på rejse."@da ;
+      f:sources (
+        [ f:claim "Whitfield Diffie og Martin Hellman offentliggjorde i 1976 ideen om en offentlig nøgle."@da ; f:title "Public-key cryptography på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Public-key_cryptography> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "code-lock" ;
+      f:text "Sådan snakker din browser med en netbutik. Låsen er i virkeligheden et regnestykke. Det er let den ene vej og næsten umuligt den anden. At gange to kæmpestore tal er let. At finde de to tal igen kan tage længere tid, end nogen har. Hvorfor det er så svært, kræver matematik, der kommer senere."@da ;
+      f:sources (
+        [ f:claim "Kryptering med offentlig nøgle bygger på opgaver, der er lette den ene vej og meget svære den anden."@da ; f:title "Public-key cryptography på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Public-key_cryptography> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "code-try" ;
+      f:text "Prøv selv! Aftal {b:en nøgle} med en ven, mens ingen hører det. Skriv en besked, og læg den, hvor alle kan se den. Bed en tredje om at bryde den. Hvor lang tid tog det? Lav så en kode, der er sværere."@da ]
+  ) ;
+  f:tasks (
+    f:hemmelige-koder-laes-koden
+    f:hemmelige-koder-efter-aa
+    f:hemmelige-koder-skiftet-eller-flyttet
+    f:hemmelige-koder-skriv-en-kode
+    f:hemmelige-koder-hvor-mange-noegler
+    f:hemmelige-koder-ned-gennem-soejler
+    f:hemmelige-koder-taellingen
+    f:hemmelige-koder-bryd-koden
+    f:hemmelige-koder-to-noegler
+    f:hemmelige-koder-aksels-fejl
+    f:hemmelige-koder-naar-noeglen-gentages
+  ) .
+
+f:hemmelige-koder-laes-koden a f:BuildWordTask ; f:exercises f:hemmelige-koder ;
+  f:figure "code-t-1" ;
+  f:prompt "Nøglen er 1. Der er skrevet LBU. Find ordet."@da ;
+  f:word "KAT" ; f:parts ( "K" "A" "T" ) ; f:distractors ( "M" "C" ) ;
+  f:hint "Skal du frem eller tilbage i alfabetet for at læse koden?"@da ;
+  f:because "Den, der skrev, gik 1 frem. Derfor går du 1 tilbage: L til K, B til A og U til T."@da .
+
+f:hemmelige-koder-efter-aa a f:NumberTask ; f:exercises f:hemmelige-koder ;
+  f:figure "code-t-wrap" ;
+  f:prompt "Nøglen er 3, og bogstavet er Å. Hvilket nummer har det bogstav, du skal skrive?"@da ;
+  f:answer 3 ;
+  f:hint "Hvad kommer efter Å, når alfabetet er en ring?"@da ;
+  f:because "Efter Å kommer A, B, C. Det tredje er C, og C er nummer 3."@da .
+
+f:hemmelige-koder-skiftet-eller-flyttet a f:SortTask ; f:exercises f:hemmelige-koder ;
+  f:prompt "Alle seks er lavet af KAT. Er bogstaverne skiftet ud, eller er de bare flyttet?"@da ;
+  f:groups (
+    [ f:label "Skiftet ud"@da ; f:cards ( f:hk-kat1 f:hk-kat3 f:hk-kat5 ) ]
+    [ f:label "Flyttet"@da ; f:cards ( f:hk-tak f:hk-akt f:hk-tka ) ]
+  ) ;
+  f:hint "Er K, A og T der stadig?"@da ;
+  f:because "De to slags koder gemmer hver sin ting. Den ene gemmer, hvilke bogstaver der er. Den anden gemmer, hvor de står."@da .
+
+f:hemmelige-koder-skriv-en-kode a f:BuildWordTask ; f:exercises f:hemmelige-koder ;
+  f:figure "code-t-wrap" ;
+  f:prompt "Nu skal du selv skrive hemmeligt. Nøglen er 2, og ordet er SOL. Hvad skriver du?"@da ;
+  f:word "UQN" ; f:parts ( "U" "Q" "N" ) ; f:distractors ( "M" "P" ) ;
+  f:hint "Skal du frem eller tilbage i alfabetet, når du skriver?"@da ;
+  f:because "Du går 2 frem: S til U, O til Q og L til N. Din ven går 2 tilbage og læser SOL."@da .
+
+f:hemmelige-koder-hvor-mange-noegler a f:NumberTask ; f:exercises f:hemmelige-koder ;
+  f:prompt "I en verden har alfabetet kun 5 bogstaver: A, B, C, D og E. Hvor mange nøgler er der, som giver en anden tekst end den, du skrev?"@da ;
+  f:answer 4 ;
+  f:hint "Hvad sker der, hvis du skubber 5 pladser?"@da ;
+  f:because "Du kan skubbe 1, 2, 3 eller 4. Skubber du 5, er du hele vejen rundt, og så står der det samme."@da .
+
+f:hemmelige-koder-ned-gennem-soejler a f:BuildWordTask ; f:exercises f:hemmelige-koder ;
+  f:figure "code-t-grid" ;
+  f:prompt "Ordet er skrevet i to rækker og så læst ned gennem søjlerne. Det blev til PNLEAT. Hvad var ordet?"@da ;
+  f:word "PLANET" ; f:parts ( "P" "L" "A" "N" "E" "T" ) ; f:distractors ( "S" ) ;
+  f:hint "Skriv de to første bogstaver i den første søjle, ét i hver række. Så den næste søjle."@da ;
+  f:because "Søjlerne er P N, L E og A T. Læs så rækkerne: PLA og NET."@da .
+
+f:hemmelige-koder-taellingen a f:NumberTask ; f:exercises f:hemmelige-koder ;
+  f:figure "code-t-count" ;
+  f:prompt "Nogen har skrevet en lang tekst på dansk og skubbet alle bogstaver lige langt. Søjlerne viser, hvad der er flest af i koden. Hvad er nøglen?"@da ;
+  f:answer 6 ;
+  f:sources (
+    [ f:claim "I en kode, hvor bogstaverne er skiftet ud, svarer det hyppigste tegn tit til sprogets hyppigste bogstav."@da ; f:title "Frequency analysis på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Frequency_analysis> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
+  f:hint "Hvilket bogstav er der flest af på dansk? Hvilket er der flest af her?"@da ;
+  f:because "E er det hyppigste på dansk, og her er K hyppigst. Fra E til K er der F, G, H, I, J, K. Det er 6 skub."@da .
+
+f:hemmelige-koder-bryd-koden a f:OrderTask ; f:exercises f:hemmelige-koder ;
+  f:prompt "Du finder en lang hemmelig tekst. Du tror, at hvert bogstav er skiftet ud. Hvordan bryder du den?"@da ;
+  f:order ( "tæl hvert tegn"@da "find det hyppigste"@da "gæt, at det er e"@da "sæt e ind overalt"@da "gæt korte ord som en"@da ) ;
+  f:sources (
+    [ f:claim "Man tæller tegnene og sætter de hyppigste sammen med sprogets hyppigste bogstaver."@da ; f:title "Frequency analysis på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Frequency_analysis> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
+  f:hint "Hvad skal du vide, før du kan gætte på det første bogstav?"@da ;
+  f:because "Først tæller du. Så kender du e. Når e er på plads, kan du gætte små ord, og hvert ord giver nye bogstaver."@da .
+
+f:hemmelige-koder-to-noegler a f:BuildWordTask ; f:exercises f:hemmelige-koder ;
+  f:figure "code-t-two" ;
+  f:prompt "Nøglen skifter: 1, 2, 1, 2. Koden er TMJD. Find ordet."@da ;
+  f:word "SKIB" ; f:parts ( "S" "K" "I" "B" ) ; f:distractors ( "L" "R" ) ;
+  f:hint "Gå tilbage i alfabetet. Hvor langt går du for det første bogstav, og hvor langt for det andet?"@da ;
+  f:because "T går 1 tilbage til S. M går 2 tilbage til K. J går 1 tilbage til I. D går 2 tilbage til B."@da .
+
+f:hemmelige-koder-aksels-fejl a f:EvidenceTask ; f:exercises f:hemmelige-koder ;
+  f:prompt "Peg på den linje, der viser Aksels fejl."@da ;
+  f:passage f:tekst-aksels-fejl ; f:evidence ( "Nederst skriver han: husk, nøglen er 11."@da ) ;
+  f:sources (
+    [ f:claim "Kun nøglen skal holdes hemmelig."@da ; f:title "Kerckhoffs's principle på engelsk Wikipedia" ; f:url <https://en.wikipedia.org/wiki/Kerckhoffs's_principle> ; f:read "2026-12-25"^^xsd:date ]
+  ) ;
+  f:hint "Hvad er det eneste, der skal være hemmeligt?"@da ;
+  f:because "Alle måtte gerne kende skiverne. Men da nøglen stod på sedlen, var der ingen kode mere."@da .
+
+f:hemmelige-koder-naar-noeglen-gentages a f:NumberTask ; f:exercises f:hemmelige-koder ;
+  f:prompt "En nøgle er 1, 2, 3, og så forfra. Hvor mange pladser bliver bogstav nummer 11 i beskeden skubbet?"@da ;
+  f:answer 2 ;
+  f:hint "Kernen har 3 tal. Hvilke pladser slutter en kerne på?"@da ;
+  f:because "En kerne slutter på 3, 6 og 9. Nummer 10 får 1, og nummer 11 får 2. Kan du regne det ud, kan den, der vil bryde koden, også. Det er svagheden."@da .
+
+f:hk-kat1 a f:Card ; f:label "LBU"@da ; f:figure "code-c-kat1" ; f:source <https://en.wikipedia.org/wiki/Caesar_cipher> .
+f:hk-kat3 a f:Card ; f:label "NDW"@da ; f:figure "code-c-kat3" ; f:source <https://en.wikipedia.org/wiki/Caesar_cipher> .
+f:hk-kat5 a f:Card ; f:label "PFY"@da ; f:figure "code-c-kat5" ; f:source <https://en.wikipedia.org/wiki/Caesar_cipher> .
+f:hk-tak a f:Card ; f:label "TAK"@da ; f:figure "code-c-tak" ; f:source <https://en.wikipedia.org/wiki/Scytale> .
+f:hk-akt a f:Card ; f:label "AKT"@da ; f:figure "code-c-akt" ; f:source <https://en.wikipedia.org/wiki/Scytale> .
+f:hk-tka a f:Card ; f:label "TKA"@da ; f:figure "code-c-tka" ; f:source <https://en.wikipedia.org/wiki/Scytale> .
+
+f:tekst-aksels-fejl a f:Passage ; f:lines (
+    "Aksel og Nora vil skrive hemmeligt."@da
+    "De vælger to runde skiver, som alle kender."@da
+    "De aftaler nøglen 11 ude i skoven."@da
+    "Aksel skriver sin besked og koder den."@da
+    "Nederst skriver han: husk, nøglen er 11."@da
+    "Han lægger sedlen på bordet, som de har aftalt."@da
+    "En time senere har alle læst den."@da
+  ) .

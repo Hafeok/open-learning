@@ -1,0 +1,192 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et særskilt script regner trekanterne ud med tangens og sammenligner med tegningerne.
+
+f:modul-maal-paa-afstand a f:Module ;
+  f:teaches f:maal-paa-afstand ;
+  f:question "Hvordan målte man verdens højeste bjerg uden at stå på det?"@da ;
+  f:steps (
+    [ f:figure "sight-tower" ;
+      f:text "Hvor højt er tårnet? Du kan ikke klatre op. Det er overskyet, så der er ingen skygge at måle. Men du kan se toppen. Kan øjet alene måle et tårn?"@da ]
+    [ f:figure "sight-photo" ;
+      f:text "Prøv først med det, du kan i forvejen: forhold. {a:En stang} på 2 meter står ved tårnet. Tag et billede langt væk. På billedet er stangen 1 centimeter, og {b:tårnet} er 15. Så er tårnet 15 gange 2, altså 30 meter."@da ]
+    [ f:figure "sight-photo" ;
+      f:text "Det virker, men nogen skal hen til tårnet og stille {a:stangen}. Den skal stå lige så langt fra dig som {b:tårnet}, for det fjerne ser mindre ud. Ved et bjerg, en ø eller Månen kan du slet ikke stille en stang."@da ]
+    [ f:figure "sight-two" ;
+      f:text "Brug det nye: vinkler. Du bliver stående, hvor du er. Mål {b:afstanden} hen til tårnet, og mål {a:vinklen} op til toppen. Det er 40 meter og 35 grader. Afstanden er til punktet lige under toppen, og de to tal er nok."@da ]
+    [ f:figure "sight-level" ;
+      f:text "Hvordan måler man en vinkel op i luften? Vend vinkelmåleren på hovedet, og bind {b:en snor med noget tungt} i mærket. Kig langs {a:kanten}. Er kanten vandret, viser snoren 90. Brug rækken, der har 0 ved dit øje."@da ]
+    [ f:figure "sight-tilt" ;
+      f:text "Kig så op mod toppen langs {a:kanten}. Vinkelmåleren vipper, men {b:snoren} hænger stadig lige ned. Nu viser den 55. Du har vippet kanten 90 minus 55, altså 35 grader. Tyngden er din hjælper, for den ved altid, hvad der er lodret."@da ]
+    [ f:figure "sight-draw" ;
+      f:text "Lav nu en tegning i 1:500. {b:40 meter} er 4000 centimeter, og delt med 500 er det 8. Tegn en streg på 8 centimeter. Afsæt {a:35 grader} i den ene ende, og tegn en streg opad."@da ]
+    [ f:figure "sight-read" ;
+      f:text "Rejs en lodret streg i den anden ende. Hvor de to mødes, er toppen. Mål den: {a:5,6 centimeter}. Gang med 500, så er det 2800 centimeter, altså 28 meter. Det svære stykke er blevet til en lineal på et stykke papir."@da ]
+    [ f:figure "sight-eye" ;
+      f:text "Du målte vinklen fra {a:dit øje} og ikke fra jorden. Er øjet 1,6 meter oppe, skal de lægges til. 28 plus 1,6 er 29,6 meter. Billedet sagde 30. De to metoder passer sammen, så tæt som man kan måle."@da ]
+    [ f:figure "sight-same" ;
+      f:text "Hvorfor må man måle på papir? Længder skrumper i {a:en tegning}, men vinkler gør ikke. Så {a:tegningen} og {b:virkeligheden} har samme form. Alt på papiret er 500 gange mindre, også den højde, du ikke kunne måle."@da ]
+    [ f:figure "sight-only" ;
+      f:text "Hvorfor er en længde og to vinkler nok? Tegn stregen, og send {a:en stråle} ud fra den ene ende og {b:en} fra den anden. To lige linjer krydser kun ét sted, så toppen må være dér. Ved tårnet var den anden vinkel 90 grader. Er de to vinkler 180 tilsammen eller mere, mødes de aldrig."@da ]
+    [ f:figure "sight-same" ;
+      f:text "Men tre vinkler alene er ikke nok. De giver formen, men ikke størrelsen. Der findes store og små trekanter med de samme vinkler. Derfor skal mindst én længde altid måles i virkeligheden."@da ]
+    [ f:figure "sight-forty-five" ;
+      f:text "Der er en smutvej uden tegning. Gå frem og tilbage, til vinklen er {b:45 grader}. Den tredje vinkel er så også 45. Trekanten kan foldes på midten, og {a:de to sider} er lige lange. Højden over dit øje er altså det samme som afstanden."@da ]
+    [ f:figure "sight-equal" ;
+      f:text "Reglen gælder for alle vinkler. {a:Er to vinkler i en trekant ens}, kan den foldes på midten. Så er de to sider også ens. Er alle tre vinkler 60, kan den foldes på tre måder. Så er {b:alle tre sider} lige lange."@da ]
+    [ f:figure "sight-fold" ;
+      f:text "Du behøver ikke engang en vinkelmåler. Fold et kvadratisk papir fra hjørne til hjørne. Den spidse vinkel er halvdelen af 90, altså {a:45 grader}. Hold den nederste kant vandret, og kig langs folden."@da ]
+    [ f:figure "sight-river" ;
+      f:text "Men hvad med en båd, der ligger stille? Du kan ikke måle hen til den. Mål så noget andet, du kan nå. Sæt to pæle på stranden med {a:100 meter} imellem. Den streg hedder en basislinje."@da ]
+    [ f:figure "sight-river-draw" ;
+      f:text "Mål {b:vinklen} til båden fra hver pæl: 60 og 70 grader. Tegn i 1:2000, så er {a:basislinjen} 5 centimeter. Strålerne mødes 5,3 centimeter fra stranden. Det er 106 meter. Du har målt hen over vandet uden at blive våd."@da ]
+    [ f:figure "sight-net" ;
+      f:text "Er det et kirketårn i stedet for en båd, bliver det stående. Så kan det være hjørne i en ny trekant, og den i en ny igen. {a:Én målt side} er nok til dem alle, og resten er vinkler. I virkeligheden målte man nogle få. Det hedder triangulation."@da ;
+      f:sources (
+        [ f:claim "Ved triangulation måler man næsten kun vinkler, og størrelsen bliver bestemt af nogle få, korte længder. Siderne er ofte 20 til 150 km."@da ; f:title "triangulation (Lex)" ; f:url <https://lex.dk/triangulation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sight-net" ;
+      f:text "Sådan blev Danmark tegnet. Fra 1757 skulle Videnskabernes Selskab lave kort over hele landet med triangulation. Punkterne lå på høje steder, så man kunne se fra det ene til det andet. Det tog cirka 90 år."@da ;
+      f:sources (
+        [ f:claim "I 1757 påtog Videnskabernes Selskab sig at lave kort over Danmark med triangulation. Arbejdet strakte sig over 90 år."@da ; f:title "topografisk kort (Lex)" ; f:url <https://lex.dk/topografisk_kort> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Punkterne ligger altid på høje steder i terrænet."@da ; f:title "triangulation (Lex)" ; f:url <https://lex.dk/triangulation> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sight-chain" ;
+      f:text "Sæt nu de to ting sammen. Først en liggende trekant: En målt streg og to vinkler giver {a:afstanden} til bjerget. Så en stående trekant: Afstanden og vinklen op til toppen giver {b:højden}. Du har målt et bjerg uden at gå hen til det."@da ]
+    [ f:figure "sight-everest" ;
+      f:text "Omkring 1850 målte man {b:Himalaya} nede fra Indien, for Nepal var lukket. Man målte {a:vinkler} mod én top langt væk. Den blev 29.000 fod, altså 8839 meter. Nu siger man 8849, så de ramte kun cirka 10 meter ved siden af."@da ;
+      f:sources (
+        [ f:claim "I 1850'erne blev Mount Everest målt til 29.000 fod, 8839,2 meter. Nepal var lukket for udlændinge. I 2020 blev højden sat til 8848,86 meter."@da ; f:title "Mount Everest (Lex)" ; f:url <https://lex.dk/Mount_Everest> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sight-everest" ;
+      f:text "Det var ikke helt så let, som det lyder. Jorden er rund, så et fjernt bjerg gemmer sin fod bag kanten. Og luften bøjer lyset en lille smule, så toppen ser ud til at sidde højere. Begge dele skal regnes med. Det brugte de næsten to år på."@da ;
+      f:sources (
+        [ f:claim "Waugh og hans folk brugte næsten to år på tallene, blandt andet fordi luften bøjer lyset over de store afstande."@da ; f:title "Mount Everest (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Mount_Everest> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Opmålingen af Indien tog højde for Jordens krumning og lysets brydning."@da ; f:title "Great Trigonometrical Survey (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Great_Trigonometrical_Survey> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sight-degree" ;
+      f:text "Hvor meget betyder en fejl? Ved tårnet giver {a:35 grader} 28 meter og {b:36 grader} 29. Én grad er altså en meter på den afstand. Mål derfor tre gange, og se, om tallene ligger tæt."@da ]
+    [ f:figure "sight-error" ;
+      f:text "Også basislinjen betyder noget. Er den {a:bred}, krydser strålerne tydeligt. Er den {b:smal}, løber de næsten side om side. Så flytter en lille fejl i vinklen punktet langt. Jo længere væk tingen er, jo længere skal basislinjen være."@da ]
+    [ f:figure "sight-star" ;
+      f:text "Til en stjerne er hele Jorden for lille som basislinje. Men på et halvt år når {b:Jorden} 300 millioner kilometer væk. Mål i januar og juli. Så flytter stjernen sig lidt i forhold til dem, der er længere væk. Selv da er {a:forskellen} under en tusindedel grad for alle stjerner undtagen Solen."@da ;
+      f:sources (
+        [ f:claim "Afstanden til stjerner bliver målt med Jordens bevægelse som den korte side i en meget smal trekant. Vinklen er altid mindre end 1 buesekund."@da ; f:title "Parallax (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Parallax> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Fra Jorden til Solen er der 150 millioner km."@da ; f:title "astronomisk enhed (Lex)" ; f:url <https://lex.dk/astronomisk_enhed> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sight-eyes" ;
+      f:text "Du gør det selv lige nu. Dine to øjne er en lille basislinje. Hold {b:tommelfingeren} op, og luk først det ene øje og så det andet. Fingeren hopper. Hjernen bruger det hop til at vide, hvor langt der er."@da ;
+      f:sources (
+        [ f:claim "Mennesker og mange dyr bruger forskellen mellem de to øjnes billeder til at bedømme afstand."@da ; f:title "Parallax (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Parallax> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sight-gps" ;
+      f:text "I dag måler man oftest det modsatte: En telefon får signaler fra satellitter. Tiden undervejs giver afstanden. Hver afstand giver en kugle, du må være på. Hvor de mødes, er {a:du}. En ekstra satellit retter telefonens ur, for det er ikke præcist nok."@da ;
+      f:sources (
+        [ f:claim "En GPS-modtager regner afstanden til hver satellit ud fra signalets tid. Stedet er dér, hvor kugleoverfladerne skærer hinanden."@da ; f:title "GPS (Lex)" ; f:url <https://lex.dk/GPS> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+  ) ;
+  f:tasks (
+    f:maal-paa-afstand-femogfyrre
+    f:maal-paa-afstand-aflaes-tegningen
+    f:maal-paa-afstand-snoren
+    f:maal-paa-afstand-fremgangsmaade
+    f:maal-paa-afstand-baaden-paa-tern
+    f:maal-paa-afstand-tredje-vinkel
+    f:maal-paa-afstand-aaens-bredde
+    f:maal-paa-afstand-ens-sider
+    f:maal-paa-afstand-midt-imellem
+    f:maal-paa-afstand-fra-klippen
+    f:maal-paa-afstand-billedet
+    f:maal-paa-afstand-tegn-selv
+    f:maal-paa-afstand-to-trekanter
+    f:maal-paa-afstand-dragen
+  ) .
+
+f:maal-paa-afstand-femogfyrre a f:NumberTask ; f:exercises f:maal-paa-afstand ;
+  f:prompt "Du går baglæns, til vinklen op til træets top er 45 grader. Så er du 23 meter fra træet. Dit øje er 1,5 meter over jorden. Hvor mange meter højt er træet?"@da ;
+  f:answer 24.5 ;
+  f:hint "Hvor højt er træet over dit øje? Hvor højt er øjet?"@da ;
+  f:because "Ved 45 grader er højden over øjet lig med afstanden. 23 plus 1,5 er 24,5."@da .
+
+f:maal-paa-afstand-aflaes-tegningen a f:NumberTask ; f:exercises f:maal-paa-afstand ;
+  f:figure "sight-task-read" ;
+  f:prompt "Tegningen er i 1:500. Hvor mange meter højt er tårnet over dit øje?"@da ;
+  f:answer 27.5 ;
+  f:hint "Mål først i centimeter. Hvor meget er der mellem de små streger?"@da ;
+  f:because "5,5 centimeter gange 500 er 2750 centimeter, altså 27,5 meter."@da .
+
+f:maal-paa-afstand-snoren a f:NumberTask ; f:exercises f:maal-paa-afstand ;
+  f:figure "sight-task-clino" ;
+  f:prompt "Du kigger mod toppen af et træ langs vinkelmålerens kant. Snoren viser 65. Hvor mange grader kigger du op?"@da ;
+  f:answer 25 ;
+  f:hint "Hvad viser snoren, når du kigger vandret?"@da ;
+  f:because "Vandret er 90. 90 minus 65 er 25."@da .
+
+f:maal-paa-afstand-fremgangsmaade a f:OrderTask ; f:exercises f:maal-paa-afstand ;
+  f:prompt "Du vil måle et tårn. Læg det i orden."@da ;
+  f:order ( "mål afstand og vinkel" "vælg målestok til arket" "tegn trekanten" "mål højden på papiret" "regn om til meter" "læg øjets meter til" ) ;
+  f:hint "Hvad skal du vide, før du kan vælge målestok?"@da ;
+  f:because "Først virkeligheden, så papiret, og så tilbage til virkeligheden."@da .
+
+f:maal-paa-afstand-baaden-paa-tern a f:NumberTask ; f:exercises f:maal-paa-afstand ;
+  f:figure "sight-task-grid" ;
+  f:prompt "A og B er to pæle på stranden. Hvor mange meter er der fra stranden ud til båden?"@da ;
+  f:answer 100 ;
+  f:hint "Hvor mange tern er der lige ned fra det sted, hvor strålerne mødes?"@da ;
+  f:because "Der er 5 tern, og hver er 20 meter."@da .
+
+f:maal-paa-afstand-tredje-vinkel a f:NumberTask ; f:exercises f:maal-paa-afstand ;
+  f:prompt "Fra A er vinklen mod en ø 62 grader, og fra B er den 71. A, B og øen er en trekant. Hvor mange grader er vinklen ude ved øen?"@da ;
+  f:answer 47 ;
+  f:hint "Hvor mange grader er der i en trekant tilsammen?"@da ;
+  f:because "62 plus 71 er 133. 180 minus 133 er 47."@da .
+
+f:maal-paa-afstand-aaens-bredde a f:NumberTask ; f:exercises f:maal-paa-afstand ;
+  f:prompt "Du står lige over for et træ på den anden side af en å. Du går 35 meter langs åen. Nu er vinklen mellem åen og træet 45 grader. Hvor mange meter bred er åen?"@da ;
+  f:answer 35 ;
+  f:hint "Tegn trekanten. Hvilke vinkler har den?"@da ;
+  f:because "Vinklerne er 90, 45 og 45, så de to korte sider er lige lange."@da .
+
+f:maal-paa-afstand-ens-sider a f:NumberTask ; f:exercises f:maal-paa-afstand ;
+  f:prompt "To venner står 4 kilometer fra hinanden og ser det samme fyrtårn. Hver af dem måler 60 grader mellem den anden og tårnet. Hvor mange kilometer er der til tårnet fra den ene?"@da ;
+  f:answer 4 ;
+  f:hint "Hvor stor er den tredje vinkel? Hvad ved du om siderne, når alle vinkler er ens?"@da ;
+  f:because "Alle tre vinkler er 60, så alle tre sider er lige lange."@da .
+
+f:maal-paa-afstand-midt-imellem a f:NumberTask ; f:exercises f:maal-paa-afstand ;
+  f:prompt "To venner står på hver sin side af et tårn. Der er 50 meter mellem de to venner, og tårnet står på linjen mellem dem. De ser begge toppen i 45 grader. Hvor mange meter er tårnet over deres øjne?"@da ;
+  f:answer 25 ;
+  f:hint "Hvor langt er der fra den ene til tårnets fod, når højde og afstand er ens?"@da ;
+  f:because "Højden er lig med afstanden til begge sider. To gange højden er 50, så den er 25."@da .
+
+f:maal-paa-afstand-fra-klippen a f:NumberTask ; f:exercises f:maal-paa-afstand ;
+  f:prompt "Du står på kanten af en klippe, der går lige ned. Dit øje er 32 meter over havet. For at se en båd skal du kigge 45 grader ned fra vandret. Hvor mange meter er der fra klippens fod ud til båden?"@da ;
+  f:answer 32 ;
+  f:hint "Vend tegningen på hovedet. Ligner det noget, du kender?"@da ;
+  f:because "Det er den samme trekant som ved 45 grader op. De to sider er lige lange."@da .
+
+f:maal-paa-afstand-billedet a f:NumberTask ; f:exercises f:maal-paa-afstand ;
+  f:prompt "På et billede er en dør på 2 meter 1,5 centimeter høj. Huset, den sidder i, er 12 centimeter. Hvor mange meter højt er huset?"@da ;
+  f:answer 16 ;
+  f:hint "Hvor mange gange så højt som døren er huset?"@da ;
+  f:because "12 delt med 1,5 er 8. 8 gange 2 meter er 16."@da .
+
+f:maal-paa-afstand-tegn-selv a f:NumberTask ; f:exercises f:maal-paa-afstand ;
+  f:prompt "Du står 100 meter fra et tårn og måler 31 grader op til toppen. Tegn det i 1:1000. Hvor mange meter er tårnet over dit øje? Rund af til hele tiere."@da ;
+  f:answer 60 ;
+  f:hint "Hvor mange centimeter er 100 meter på tegningen?"@da ;
+  f:because "Den vandrette streg er 10 centimeter, og den lodrette bliver cirka 6. Det er 60 meter."@da .
+
+f:maal-paa-afstand-to-trekanter a f:NumberTask ; f:exercises f:maal-paa-afstand ;
+  f:prompt "Set oppefra er vinklen ved A mellem B og bjerget 90 grader, og ved B er den mellem A og bjerget 45. Der er 3 kilometer mellem A og B. Fra A ser du toppen i 45 grader. Hvor mange kilometer er toppen over dit øje?"@da ;
+  f:answer 3 ;
+  f:hint "Find først afstanden fra A til bjerget."@da ;
+  f:because "Den liggende trekant er 90, 45 og 45, så der er 3 kilometer til bjerget. Den stående er også 90, 45 og 45, så højden er 3."@da .
+
+f:maal-paa-afstand-dragen a f:NumberTask ; f:exercises f:maal-paa-afstand ;
+  f:figure "sight-task-kite" ;
+  f:prompt "Dragens snor er 60 meter og helt stram. Den hælder 30 grader. Hvor mange meter er dragen over jorden, når du holder snoren helt nede ved jorden?"@da ;
+  f:answer 30 ;
+  f:hint "Spejl trekanten i jorden. Hvilke vinkler har den store trekant?"@da ;
+  f:because "Den store trekant har tre vinkler på 60, så alle sider er 60 meter. Højden er halvdelen af den ene."@da .

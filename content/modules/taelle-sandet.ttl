@@ -1,0 +1,127 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kobling: en googol, store tal i hovedet og kilo og milli.
+# Kontrol af facit: alle svar er regnet efter i et særskilt script.
+# Arkimedes' Sandregneren når 8 gange 10 i 63.
+# Det synlige univers er cirka 8,8 gange 10 i 26. meter på tværs. Teksten runder op til 10 i 27.
+# Jordens rumfang er cirka 1,08 gange 10 i 12. kubikkilometer. En kasse på 10.000 km er 10 i 12.
+
+f:modul-taelle-sandet a f:Module ;
+  f:teaches f:taelle-sandet ;
+  f:question "Hvor mange sandkorn er der plads til i hele universet?"@da ;
+  f:steps (
+    [ f:figure "sand-row" ;
+      f:text "Vi bruger groft sand. Hvert korn er cirka {a:1 millimeter} bredt. Så ligger der 10 korn på en række, der er 1 centimeter lang."@da ]
+    [ f:figure "sand-cube" ;
+      f:text "Fyld en lille kasse, der er 1 centimeter på alle leder. Der er {a:10 korn i en række}, {b:10 rækker} i et lag og 10 lag. 10 gange 10 gange 10 er 1000 korn."@da ]
+    [ f:figure "sand-grow" ;
+      f:text "Gør kassen 10 gange så bred, så dyb og så høj. Så er der plads til 1000 af {a:de små kasser}. Hver gang siden bliver 10 gange så lang, lægger du {b:3} til eksponenten."@da ]
+    [ f:figure "sand-ladder" ;
+      f:text "Nu kan du gå opad. 1 centimeter giver 10 i {b:tredje}. 10 centimeter giver 10 i {b:sjette}. 1 meter giver 10 i {b:niende}. Der er altså cirka en milliard korn i en kasse på 1 meter."@da ]
+    [ f:figure "sand-box" ;
+      f:text "En stor sandkasse er 2 meter lang, 2 meter bred og 1 meter dyb. Det er {a:4 kasser} på 1 meter. Så er der cirka 4 milliarder korn. Du har talt dem uden at tælle dem."@da ]
+    [ f:figure "sand-about" ;
+      f:text "Svaret er kun cirka. Kornene er ikke lige store, og der er luft imellem dem. Men det flytter kun lidt på {b:eksponenten}. Med så store tal er det den, der betyder noget."@da ]
+    [ f:figure "sand-earth" ;
+      f:text "En kasse på 10.000 kilometer er næsten lige så stor som Jorden. Fra 1 meter er det 7 gange 10 gange så langt. 7 gange 3 er 21, og 9 plus 21 er {b:30}. Så er der plads til 10 i tredivte korn."@da ]
+    [ f:figure "sand-archimedes" ;
+      f:text "Det her er en gammel leg. For over 2200 år siden regnede Arkimedes ud, hvor mange sandkorn der kunne være i universet. Han måtte selv finde på navne til tallene. Med vores tal blev det {a:8} gange 10 med eksponenten {b:63}."@da ;
+      f:sources (
+        [ f:claim "Arkimedes skrev om, hvor mange sandkorn der skal til at fylde universet."@da ; f:title "Archimedes" ; f:url <https://lex.dk/Archimedes> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Arkimedes regnede ud, hvor mange sandkorn der kunne være i universet."@da ; f:title "The Sand Reckoner" ; f:url <https://en.wikipedia.org/wiki/The_Sand_Reckoner> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sand-universe" ;
+      f:text "I dag ved vi, at universet er meget større. Den del, vi kan se, er lidt under 10 i syvogtyvende meter på tværs. 27 gange 3 er 81, og 9 plus 81 er {b:90}. Så mange nuller får tallet højst."@da ;
+      f:sources (
+        [ f:claim "Den del af universet, vi kan se, er cirka 8,8 gange 10 i seksogtyvende meter på tværs."@da ; f:title "Observable universe" ; f:url <https://en.wikipedia.org/wiki/Observable_universe> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "sand-googol" ;
+      f:text "En googol har {b:100} nuller. Selv et univers fyldt med sand har ikke en googol korn. Der mangler 10 nuller. Du skulle bruge 10 milliarder universer."@da ]
+  ) ;
+  f:tasks (
+    f:taelle-sandet-lille-kasse
+    f:taelle-sandet-spand
+    f:taelle-sandet-ti-meter
+    f:taelle-sandet-en-km
+    f:taelle-sandet-aerter
+    f:taelle-sandet-bolde
+    f:taelle-sandet-dobbelt-saa-stor
+    f:taelle-sandet-fint-sand
+    f:taelle-sandet-sandkasse
+    f:taelle-sandet-arkimedes-googol
+    f:taelle-sandet-orden
+    f:taelle-sandet-hvor-stor
+  ) .
+
+f:taelle-sandet-lille-kasse a f:NumberTask ; f:exercises f:taelle-sandet ;
+  f:prompt "En æske er 10 korn bred, 10 korn dyb og 20 korn høj. Hvor mange korn er der plads til?"@da ;
+  f:answer 2000 ;
+  f:hint "Hvor mange korn er der i ét lag?"@da ;
+  f:because "Der er 100 i hvert lag og 20 lag. Det er 2000."@da .
+
+f:taelle-sandet-spand a f:NumberTask ; f:exercises f:taelle-sandet ;
+  f:prompt "Der er 1000 korn i en kasse på 1 centimeter. En spand kan rumme 5000 af de kasser. Hvor mange korn er det?"@da ;
+  f:answer 5000000 ;
+  f:hint "5000 er 5 gange 10 i tredje."@da ;
+  f:because "5 gange 10 i tredje gange 10 i tredje er 5 gange 10 i sjette. Det er 5 millioner."@da .
+
+f:taelle-sandet-ti-meter a f:NumberTask ; f:exercises f:taelle-sandet ;
+  f:prompt "En kasse på 1 meter rummer 10 i niende korn. Hvilken eksponent får en kasse, der er 10 meter på alle leder?"@da ;
+  f:answer 12 ;
+  f:hint "Siden er 10 gange så lang. Hvor mange 10-taller giver det?"@da ;
+  f:because "Der kommer tre 10-taller til. 9 plus 3 er 12."@da .
+
+f:taelle-sandet-en-km a f:NumberTask ; f:exercises f:taelle-sandet ;
+  f:prompt "En kasse på 1 meter rummer 10 i niende korn. Hvilken eksponent får en kasse, der er 1 kilometer på alle leder?"@da ;
+  f:answer 18 ;
+  f:hint "Hvor mange gange skal du gange 1 meter med 10 for at få 1 kilometer?"@da ;
+  f:because "Det er 3 gange. 3 gange 3 er 9, og 9 plus 9 er 18."@da .
+
+f:taelle-sandet-aerter a f:NumberTask ; f:exercises f:taelle-sandet ;
+  f:prompt "En ært fylder 1 centimeter på alle leder. Hvor mange ærter kan ligge i en kasse, der er 1 meter på alle leder, når de ligger i lige rækker?"@da ;
+  f:answer 1000000 ;
+  f:hint "Hvor mange ærter er der på en række, der er 1 meter lang?"@da ;
+  f:because "100 gange 100 gange 100 er en million."@da .
+
+f:taelle-sandet-bolde a f:NumberTask ; f:exercises f:taelle-sandet ;
+  f:prompt "En bold er 20 centimeter bred. Hvor mange bolde kan ligge i lige rækker i en kasse, der er 1 meter på alle leder?"@da ;
+  f:answer 125 ;
+  f:hint "Hvor mange bolde er der plads til på 1 meter?"@da ;
+  f:because "Der er plads til 5 på hver led. 5 gange 5 gange 5 er 125."@da .
+
+f:taelle-sandet-dobbelt-saa-stor a f:NumberTask ; f:exercises f:taelle-sandet ;
+  f:prompt "En kasse bliver dobbelt så bred, dobbelt så dyb og dobbelt så høj. Hvor mange gange så meget sand er der plads til?"@da ;
+  f:answer 8 ;
+  f:hint "Tænk på klodser. Hvor mange små kasser fylder den store?"@da ;
+  f:because "2 gange 2 gange 2 er 8."@da .
+
+f:taelle-sandet-fint-sand a f:NumberTask ; f:exercises f:taelle-sandet ;
+  f:prompt "Fint sand har korn, der er 10 gange så smalle på alle leder. Hvor mange fine korn fylder lige så meget som ét groft?"@da ;
+  f:answer 1000 ;
+  f:hint "Hvor mange fine korn er der på hver led af det grove?"@da ;
+  f:because "10 på hver led. 10 gange 10 gange 10 er 1000."@da .
+
+f:taelle-sandet-sandkasse a f:NumberTask ; f:exercises f:taelle-sandet ;
+  f:prompt "En sandkasse er 3 meter lang, 2 meter bred og 1 meter dyb. Hvor mange milliarder korn er der cirka, når 1 meter-kassen rummer 1 milliard?"@da ;
+  f:answer 6 ;
+  f:hint "Hvor mange kasser på 1 meter er der plads til?"@da ;
+  f:because "3 gange 2 er 6 kasser. Det er 6 milliarder korn."@da .
+
+f:taelle-sandet-arkimedes-googol a f:NumberTask ; f:exercises f:taelle-sandet ;
+  f:prompt "Arkimedes' tal har 63 nuller. Hvor mange nuller mere har en googol?"@da ;
+  f:answer 37 ;
+  f:hint "Hvor mange nuller har en googol?"@da ;
+  f:because "100 minus 63 er 37."@da .
+
+f:taelle-sandet-orden a f:OrderTask ; f:exercises f:taelle-sandet ;
+  f:prompt "Læg det mindste antal først."@da ;
+  f:order ( "10 i sjette" "5 millioner" "3 gange 10 i syvende" "10 i niende" "en googol" ) ;
+  f:hint "Hvor mange nuller har de? 10 i sjette er en million."@da ;
+  f:because "De er 1 million, 5 millioner, 30 millioner, 1 milliard og 1 med 100 nuller."@da .
+
+f:taelle-sandet-hvor-stor a f:NumberTask ; f:exercises f:taelle-sandet ;
+  f:prompt "En kasse rummer 10 i femtende korn. En kasse på 1 meter rummer 10 i niende. Hvor mange meter er den store kasse på hver led?"@da ;
+  f:answer 100 ;
+  f:hint "Der er 6 flere 10-taller. Hvor mange får hver af de tre leder?"@da ;
+  f:because "6 delt med 3 er 2. Hver led er 10 i anden gange så lang. Det er 100 meter."@da .

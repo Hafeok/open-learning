@@ -1,0 +1,150 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kontrol af facit: hver opgave er skrevet om til et regnestykke og prøvet med alle hele tal fra 0 til 1000. Præcis ét tal passer.
+# Teksterne siger regnestykket med ord, så de også virker læst højt. Figuren viser det med tegn.
+
+# Ingen kilder: alt i modulet kan regnes efter.
+
+f:modul-ubekendte a f:Module ;
+  f:teaches f:ubekendte ;
+  f:question "Kan man finde ud af, hvor mange klodser der er i en pose, uden at kigge i den?"@da ;
+  f:steps (
+    [ f:figure "bag-and-three" ;
+      f:text "Der er klodser i {a:posen}, men vi kan ikke se hvor mange. Ved siden af ligger der 3. På den anden side ligger der 10. Vægten er i balance, og posen selv vejer ingenting."@da ]
+    [ f:figure "bag-alone" ;
+      f:text "Tag 3 klodser væk på begge sider. Så er der stadig balance. Nu står {a:posen} alene, og der ligger 7 på den anden side. Så er der 7 i posen."@da ]
+    [ f:figure "unknown-with-numbers" ;
+      f:text "Et tal, vi ikke kender endnu, hedder en {a:ubekendt}. Her er den tegnet som et spørgsmålstegn. Et tal plus 3 er 10."@da ]
+    [ f:figure "unknown-arrows" ;
+      f:text "Du kan finde tallet ved at gå baglæns. Er der lagt {b:2} til, så træk {a:2} fra. Er der ganget med {b:3}, så del med {a:3}. Begynd bagfra, ligesom når du tager sko og strømper af."@da ]
+    [ f:figure "three-bags" ;
+      f:text "Her er 3 ens poser. De vejer lige så meget som 12 klodser. Del de 12 klodser i 3 lige store bunker. Så er der 4 klodser til hver {a:pose}."@da ]
+    [ f:figure "three-bags" ;
+      f:text "Hvorfor må man gøre det på begge sider? Fordi siderne er lige store. Gør du det samme ved to lige store ting, er de stadig lige store. Gør du det kun på den ene side, tipper vægten."@da ]
+    [ f:figure "unknown-checked" ;
+      f:text "Du kan altid prøve efter. Sæt {a:4} ind i stedet for den ubekendte. 3 gange 4 er 12. Det passer."@da ]
+    [ f:figure "unknown-many" ;
+      f:text "Er der altid ét svar? Nej. Her er der to ubekendte. {a:Den ene} og {b:den anden} giver 6 tilsammen. Der er syv svar med hele tal. Man skal vide mere, før man kan vælge."@da ]
+    [ f:figure "unknown-none" ;
+      f:text "Nogle gange er der slet ikke noget svar. Et tal plus 5 er lig med tallet selv. Det kan aldrig passe. At sige, at der ikke er noget svar, er også et rigtigt svar."@da ]
+    [ f:figure "unknown-with-numbers" ;
+      f:text "En ubekendt er ikke et mystisk tal. Det har hele tiden været der. Det er kun dig, der ikke ved det endnu. En detektiv gør det samme: bruger det, man ved, til at finde det, man ikke ved."@da ]
+  ) ;
+  f:tasks (
+    f:ubekendte-pose-og-seks
+    f:ubekendte-fire-gange
+    f:ubekendte-minus-syv
+    f:ubekendte-to-poser
+    f:ubekendte-byttet-om
+    f:ubekendte-delt-med-fire
+    f:ubekendte-seks-gange
+    f:ubekendte-pose-og-to
+    f:ubekendte-fra-halvtreds
+    f:ubekendte-sig-selv
+    f:ubekendte-tre-i-traek
+    f:ubekendte-hundrede
+    f:ubekendte-baglaens
+    f:ubekendte-hvor-mange-svar
+    f:ubekendte-to-spor
+  ) .
+
+f:ubekendte-pose-og-seks a f:NumberTask ; f:exercises f:ubekendte ;
+  f:figure "scale-bag-6-15" ;
+  f:prompt "Vægten er i balance. Hvor mange klodser er der i posen?"@da ;
+  f:answer 9 ;
+  f:hint "Tag 6 klodser væk på begge sider. Hvad er der så tilbage?"@da ;
+  f:because "15 minus 6 er 9. Prøv efter: 9 plus 6 er 15."@da .
+
+f:ubekendte-fire-gange a f:NumberTask ; f:exercises f:ubekendte ;
+  f:figure "equation-4-times-20" ;
+  f:prompt "4 gange et tal er 20. Hvilket tal?"@da ;
+  f:answer 5 ;
+  f:hint "Tænk på 4 ens poser. Del de 20 klodser mellem dem."@da ;
+  f:because "20 delt med 4 er 5. Prøv efter: 4 gange 5 er 20."@da .
+
+f:ubekendte-minus-syv a f:NumberTask ; f:exercises f:ubekendte ;
+  f:figure "equation-minus-7-5" ;
+  f:prompt "Jeg tænker på et tal. Jeg trækker 7 fra, og så er der 5 tilbage. Hvilket tal tænker jeg på?"@da ;
+  f:answer 12 ;
+  f:hint "Læg de 7 tilbage igen. Hvor mange var der så fra starten?"@da ;
+  f:because "5 plus 7 er 12. Prøv efter: 12 minus 7 er 5."@da .
+
+f:ubekendte-to-poser a f:NumberTask ; f:exercises f:ubekendte ;
+  f:figure "scale-two-bags-6-8" ;
+  f:prompt "Der er lige mange klodser i de 2 poser. Hvor mange er der i hver?"@da ;
+  f:answer 7 ;
+  f:hint "Hvor mange klodser ligger der på den anden side i alt? Del dem i 2 lige store bunker."@da ;
+  f:because "6 plus 8 er 14, og 14 delt med 2 er 7."@da .
+
+f:ubekendte-byttet-om a f:NumberTask ; f:exercises f:ubekendte ;
+  f:figure "equation-20-plus-8" ;
+  f:prompt "20 er lig med et tal plus 8. Hvilket tal?"@da ;
+  f:answer 12 ;
+  f:hint "Du må gerne bytte om på siderne. Tag så 8 væk på dem begge."@da ;
+  f:because "20 minus 8 er 12. Prøv efter: 12 plus 8 er 20."@da .
+
+f:ubekendte-delt-med-fire a f:NumberTask ; f:exercises f:ubekendte ;
+  f:figure "equation-divided-4-3" ;
+  f:prompt "Jeg deler et tal med 4 og får 3. Hvilket tal delte jeg?"@da ;
+  f:answer 12 ;
+  f:hint "Tallet blev til 4 bunker med 3 i hver. Læg bunkerne sammen igen."@da ;
+  f:because "4 gange 3 er 12. Prøv efter: 12 delt med 4 er 3."@da .
+
+f:ubekendte-seks-gange a f:NumberTask ; f:exercises f:ubekendte ;
+  f:figure "equation-24-6-times" ;
+  f:prompt "24 er lig med 6 gange et tal. Hvilket tal?"@da ;
+  f:answer 4 ;
+  f:hint "Hvor mange er der i hver bunke, når 24 klodser bliver til 6 lige store bunker?"@da ;
+  f:because "24 delt med 6 er 4. Prøv efter: 6 gange 4 er 24."@da .
+
+f:ubekendte-pose-og-to a f:NumberTask ; f:exercises f:ubekendte ;
+  f:figure "scale-bag-2-3-9" ;
+  f:prompt "Vægten er i balance. Hvor mange klodser er der i posen?"@da ;
+  f:answer 10 ;
+  f:hint "Læg de to bunker sammen først. Tag så 2 væk på begge sider."@da ;
+  f:because "3 plus 9 er 12, og 12 minus 2 er 10."@da .
+
+f:ubekendte-fra-halvtreds a f:NumberTask ; f:exercises f:ubekendte ;
+  f:figure "equation-50-minus-32" ;
+  f:prompt "50 minus et tal er 32. Hvilket tal?"@da ;
+  f:answer 18 ;
+  f:hint "Der var 50, og nu er der 32. Hvor mange er væk?"@da ;
+  f:because "50 minus 32 er 18. Prøv efter: 50 minus 18 er 32."@da .
+
+f:ubekendte-sig-selv a f:NumberTask ; f:exercises f:ubekendte ;
+  f:figure "equation-square-36" ;
+  f:prompt "Et tal ganget med sig selv giver 36. Hvilket tal?"@da ;
+  f:answer 6 ;
+  f:hint "Prøv dig frem. 5 gange 5 er 25, så tallet er større end 5."@da ;
+  f:because "6 gange 6 er 36."@da .
+
+f:ubekendte-tre-i-traek a f:NumberTask ; f:exercises f:ubekendte ;
+  f:prompt "Tre tal følger lige efter hinanden, ligesom 1, 2 og 3. Tilsammen giver de 15. Hvilket tal er det midterste?"@da ;
+  f:answer 5 ;
+  f:hint "Det første er 1 mindre end det midterste, og det sidste er 1 større. Hvad sker der, hvis de to bliver lige store?"@da ;
+  f:because "Tallene er 4, 5 og 6. Flyt 1 fra 6 til 4, så er der tre femmere, og 3 gange 5 er 15."@da .
+
+f:ubekendte-hundrede a f:NumberTask ; f:exercises f:ubekendte ;
+  f:figure "equation-100-5-times" ;
+  f:prompt "100 er lig med 5 gange et tal. Hvilket tal?"@da ;
+  f:answer 20 ;
+  f:hint "Del 100 i 5 lige store bunker."@da ;
+  f:because "100 delt med 5 er 20. Prøv efter: 5 gange 20 er 100."@da .
+
+f:ubekendte-baglaens a f:NumberTask ; f:exercises f:ubekendte ;
+  f:prompt "Jeg tænker på et tal. Jeg ganger det med 4 og trækker 3 fra. Så får jeg 25. Hvilket tal tænker jeg på?"@da ;
+  f:answer 7 ;
+  f:hint "Gå baglæns. Hvad skal du gøre først for at komme tilbage?"@da ;
+  f:because "25 plus 3 er 28, og 28 delt med 4 er 7. Prøv efter: 7 gange 4 er 28, minus 3 er 25."@da .
+
+f:ubekendte-hvor-mange-svar a f:NumberTask ; f:exercises f:ubekendte ;
+  f:prompt "To hele tal lagt sammen giver 4. Rækkefølgen tæller med, og 0 er tilladt. Hvor mange svar er der?"@da ;
+  f:answer 5 ;
+  f:hint "Begynd med 0 plus noget. Skriv alle par ned i rækkefølge."@da ;
+  f:because "0 og 4, 1 og 3, 2 og 2, 3 og 1, 4 og 0. Det er 5."@da .
+
+f:ubekendte-to-spor a f:NumberTask ; f:exercises f:ubekendte ;
+  f:prompt "To tal er 10 tilsammen. Det ene er 4 større end det andet. Hvad er det største?"@da ;
+  f:answer 7 ;
+  f:hint "Prøv par, der giver 10. Hvor langt er der imellem dem?"@da ;
+  f:because "7 og 3 er 10, og 7 er 4 større end 3. To spor var nok til at finde ét svar."@da .

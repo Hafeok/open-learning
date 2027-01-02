@@ -1,0 +1,446 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kilde til grafen for Historie. Se 08-fag.md.
+# gradeBand 3/6/9 = cirka efter hvilket klassetrin. Mangler den, ligger konceptet uden for skolens mål.
+# requires = kan ikke forstås uden. related = hænger sammen, men er ikke et krav.
+# minAge = skjult for yngre børn, fordi emnet er tungt. Den arves af alt, der kræver konceptet.
+
+f:historie-stage-0 a f:Stage ; f:label "Før og nu"@da ; f:order 0 .
+f:historie-stage-1 a f:Stage ; f:label "Spor og tidslinje"@da ; f:order 1 .
+f:historie-stage-2 a f:Stage ; f:label "De første riger"@da ; f:order 2 .
+f:historie-stage-3 a f:Stage ; f:label "Middelalder og nye verdener"@da ; f:order 3 .
+f:historie-stage-4 a f:Stage ; f:label "Enevælde og oplysning"@da ; f:order 4 .
+f:historie-stage-5 a f:Stage ; f:label "Den moderne verden"@da ; f:order 5 .
+f:historie-strand-tid a f:Strand ; f:label "Tid og spor"@da .
+f:historie-strand-hverdag a f:Strand ; f:label "Sådan levede man"@da .
+f:historie-strand-magt a f:Strand ; f:label "Magt og frihed"@da .
+f:historie-strand-verden a f:Strand ; f:label "Ud i verden"@da .
+f:historie-strand-ideer a f:Strand ; f:label "Ideer og opfindelser"@da .
+
+f:foer-og-nu a f:Concept ; f:label "Før og nu"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-tid ; f:stage f:historie-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan sætte ting i rækkefølge efter, hvornår de kom frem"@da .
+
+f:familiens-historie a f:Concept ; f:label "Min families historie"@da ; f:subject f:Historie ; f:answerKind f:answer-creation ;
+  f:strand f:historie-strand-tid ; f:stage f:historie-stage-0 ; f:gradeBand 3 ;
+  f:requires f:foer-og-nu ;
+  f:goal "Jeg kan spørge en ældre om dengang og fortælle det videre"@da .
+
+f:gamle-ting a f:Concept ; f:label "Hvad fortæller en ting?"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-tid ; f:stage f:historie-stage-0 ; f:gradeBand 3 ;
+  f:requires f:foer-og-nu ;
+  f:goal "Jeg kan bruge spor på en gammel ting til at finde ud af, hvad den blev brugt til"@da .
+
+f:boern-foer a f:Concept ; f:label "At være barn før"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-hverdag ; f:stage f:historie-stage-0 ; f:gradeBand 3 ;
+  f:requires f:foer-og-nu ;
+  f:goal "Jeg kan sammenligne en skoledag for hundrede år siden med en i dag"@da .
+
+f:aarhundreder a f:Concept ; f:label "Årstal og århundreder"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-tid ; f:stage f:historie-stage-1 ; f:gradeBand 6 ;
+  f:requires f:foer-og-nu, f:tallinje, f:positionssystem ;
+  f:goal "Jeg kan sætte år før og efter vores tidsregning på en tidslinje"@da .
+
+f:kilder a f:Concept ; f:label "Spor bliver til kilder"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-tid ; f:stage f:historie-stage-1 ; f:gradeBand 6 ;
+  f:requires f:gamle-ting ;
+  f:goal "Jeg kan bruge et spor til at svare på et spørgsmål"@da .
+
+f:jaegere-og-samlere a f:Concept ; f:label "Jægere og samlere"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-hverdag ; f:stage f:historie-stage-1 ; f:gradeBand 6 ;
+  f:requires f:gamle-ting ;
+  f:goal "Jeg kan forklare, hvad man skal kunne for at leve af naturen"@da .
+
+f:ertebolle a f:Concept ; f:label "Ertebøllefolket"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-hverdag ; f:stage f:historie-stage-1 ; f:gradeBand 6 ;
+  f:requires f:jaegere-og-samlere, f:kilder ;
+  f:goal "Jeg kan læse et køkkenaffald som en historie"@da .
+
+f:arkaeologi a f:Concept ; f:label "Grave som en arkæolog"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-tid ; f:stage f:historie-stage-1 ;
+  f:requires f:kilder, f:sten-og-jord ;
+  f:goal "Jeg kan forklare, hvorfor det dybeste lag er det ældste"@da .
+
+f:hulemalerier a f:Concept ; f:label "De første billeder"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-ideer ; f:stage f:historie-stage-1 ;
+  f:requires f:jaegere-og-samlere ;
+  f:goal "Jeg kan sammenligne tre idéer om, hvorfor man malede i huler"@da .
+
+f:landbrug-opstaar a f:Concept ; f:label "Da mennesker blev bønder"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-hverdag ; f:stage f:historie-stage-2 ; f:gradeBand 6 ;
+  f:requires f:jaegere-og-samlere ;
+  f:related f:plantevaekst ;
+  f:goal "Jeg kan forklare, hvad der blev lettere og sværere"@da .
+
+f:skriftens-opfindelse a f:Concept ; f:label "Skriften bliver opfundet"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-ideer ; f:stage f:historie-stage-2 ;
+  f:requires f:landbrug-opstaar, f:taelle ;
+  f:goal "Jeg kan skrive mit navn med kileskrift eller hieroglyffer"@da .
+
+f:egypten a f:Concept ; f:label "Tutankhamon og Egypten"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-2 ; f:gradeBand 6 ;
+  f:requires f:landbrug-opstaar, f:aarhundreder ;
+  f:goal "Jeg kan forklare, hvorfor en flod kunne bære et rige"@da .
+
+f:bronzealder a f:Concept ; f:label "Solvognen og bronzealderen"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-ideer ; f:stage f:historie-stage-2 ; f:gradeBand 6 ;
+  f:requires f:landbrug-opstaar, f:aarhundreder ;
+  f:goal "Jeg kan forklare, hvorfor bronze i Danmark viser handel"@da .
+
+f:demokrati-athen a f:Concept ; f:label "Demokratiet i Athen"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-2 ; f:gradeBand 9 ;
+  f:requires f:aarhundreder, f:retfaerdigt ;
+  f:goal "Jeg kan sige, hvem der måtte stemme, og hvem der ikke måtte"@da .
+
+f:rom a f:Concept ; f:label "Kejser Augustus og Rom"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-2 ; f:gradeBand 6 ;
+  f:requires f:aarhundreder ;
+  f:goal "Jeg kan forklare, hvordan én mand fik magten i en republik"@da .
+
+f:romersk-teknik a f:Concept ; f:label "Romernes byggeri"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-ideer ; f:stage f:historie-stage-2 ;
+  f:requires f:rom ;
+  f:related f:broer ;
+  f:goal "Jeg kan forklare, hvorfor en bue holder uden mørtel"@da .
+
+f:kina-og-indien a f:Concept ; f:label "Kina og Indien i oldtiden"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-verden ; f:stage f:historie-stage-2 ; f:gradeBand 9 ;
+  f:requires f:aarhundreder ;
+  f:related f:landbrug-opstaar ;
+  f:goal "Jeg kan nævne opfindelser, der rejste vestpå"@da .
+
+f:vikinger a f:Concept ; f:label "Vikingerne"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-verden ; f:stage f:historie-stage-2 ; f:gradeBand 6 ;
+  f:requires f:aarhundreder ;
+  f:related f:danmarkskort ;
+  f:goal "Jeg kan vise på et kort, hvor de sejlede hen, og hvorfor"@da .
+
+f:jellingstenen a f:Concept ; f:label "Jellingstenen"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-2 ; f:gradeBand 6 ;
+  f:requires f:vikinger ;
+  f:related f:kristendommens-udbredelse ;
+  f:goal "Jeg kan forklare, hvad Harald ville have folk til at tro"@da .
+
+f:runer a f:Concept ; f:label "Runer"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-ideer ; f:stage f:historie-stage-2 ;
+  f:requires f:laese-ord ;
+  f:related f:vikinger ;
+  f:goal "Jeg kan skrive og læse en besked med runer"@da .
+
+f:handelsruter a f:Concept ; f:label "Silkevejen og andre ruter"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-verden ; f:stage f:historie-stage-2 ;
+  f:requires f:verdensdele ;
+  f:related f:kina-og-indien ;
+  f:goal "Jeg kan forklare, at mere end varer rejste med"@da .
+
+f:absalon a f:Concept ; f:label "Absalon og byerne"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-3 ; f:gradeBand 6 ;
+  f:requires f:middelalder-hverdag ;
+  f:related f:jellingstenen ;
+  f:goal "Jeg kan forklare, hvorfor kirke og konge havde brug for hinanden"@da .
+
+f:middelalder-hverdag a f:Concept ; f:label "Livet i middelalderen"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-hverdag ; f:stage f:historie-stage-3 ; f:gradeBand 6 ;
+  f:requires f:aarhundreder ;
+  f:related f:landbrug-opstaar ;
+  f:goal "Jeg kan sammenligne en bondes og en ridders dag"@da .
+
+f:borge a f:Concept ; f:label "Borge og belejring"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-ideer ; f:stage f:historie-stage-3 ;
+  f:requires f:middelalder-hverdag ;
+  f:related f:vaegtstang ;
+  f:goal "Jeg kan bygge en katapult og en borg, der kan modstå den"@da .
+
+f:islams-guldalder a f:Concept ; f:label "Bagdads visdomshus"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-ideer ; f:stage f:historie-stage-3 ; f:gradeBand 9 ;
+  f:requires f:aarhundreder ;
+  f:related f:handelsruter, f:islam ;
+  f:goal "Jeg kan nævne ting, vi har fra de lærde i Bagdad"@da .
+
+f:mongolerne a f:Concept ; f:label "Mongolerne"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-3 ;
+  f:requires f:aarhundreder ;
+  f:related f:handelsruter ;
+  f:goal "Jeg kan forklare, hvordan et rytterfolk fik verdens største sammenhængende rige"@da .
+
+f:afrikas-riger a f:Concept ; f:label "Riger i Afrika"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-verden ; f:stage f:historie-stage-3 ; f:gradeBand 9 ;
+  f:requires f:aarhundreder ;
+  f:related f:handelsruter ;
+  f:goal "Jeg kan fortælle om Mali og kongen, der gav så meget guld væk"@da .
+
+f:sorte-doed a f:Concept ; f:label "Den sorte død"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-hverdag ; f:stage f:historie-stage-3 ;
+  f:requires f:middelalder-hverdag, f:smaa-organismer ;
+  f:goal "Jeg kan forklare, hvorfor bønder fik bedre vilkår bagefter"@da .
+
+f:kalmarunionen a f:Concept ; f:label "Kalmarunionen"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-3 ; f:gradeBand 6 ;
+  f:requires f:middelalder-hverdag ;
+  f:related f:absalon ;
+  f:goal "Jeg kan forklare, hvorfor tre lande fik én dronning"@da .
+
+f:bogtryk a f:Concept ; f:label "Bogtrykket"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-ideer ; f:stage f:historie-stage-3 ; f:gradeBand 9 ;
+  f:requires f:skriftens-opfindelse ;
+  f:related f:middelalder-hverdag ;
+  f:goal "Jeg kan forklare, hvorfor det blev svært at skjule en idé"@da .
+
+f:renaessance a f:Concept ; f:label "Renæssancen"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-ideer ; f:stage f:historie-stage-3 ; f:gradeBand 9 ;
+  f:requires f:aarhundreder ;
+  f:related f:bogtryk, f:verdensbilleder-rum, f:perspektiv ;
+  f:goal "Jeg kan vise, hvordan man begyndte at måle og tegne verden på ny"@da .
+
+f:columbus a f:Concept ; f:label "Columbus"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-verden ; f:stage f:historie-stage-3 ; f:gradeBand 6 ;
+  f:requires f:globus, f:aarhundreder ;
+  f:related f:handelsruter ;
+  f:goal "Jeg kan fortælle mødet fra begge sider"@da .
+
+f:aztekere-og-inkaer a f:Concept ; f:label "Aztekere og inkaer"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-verden ; f:stage f:historie-stage-3 ; f:gradeBand 9 ;
+  f:requires f:aarhundreder ;
+  f:related f:columbus, f:landbrug-opstaar ;
+  f:goal "Jeg kan forklare, hvordan store riger kunne falde så hurtigt"@da .
+
+f:reformationen a f:Concept ; f:label "Reformationen"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-3 ; f:gradeBand 6 ;
+  f:requires f:kristendommens-grund, f:aarhundreder ;
+  f:related f:bogtryk ;
+  f:goal "Jeg kan forklare, hvad Luther var uenig i, og hvad det ændrede i Danmark"@da .
+
+f:christian-4 a f:Concept ; f:label "Christian 4."@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-4 ; f:gradeBand 6 ;
+  f:requires f:aarhundreder ;
+  f:related f:reformationen ;
+  f:goal "Jeg kan vurdere, om han var en god konge"@da .
+
+# The burnings were taken out of the module about feasts, which has no minimum age. They belong here.
+f:hekseprocesser a f:Concept ; f:label "Hekseprocesserne"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-4 ;
+  f:requires f:aarhundreder ;
+  f:related f:reformationen, f:christian-4, f:kildekritik ;
+  f:minAge 10 ;
+  f:goal "Jeg kan forklare, hvorfor naboer anklagede hinanden for trolddom"@da .
+
+f:westfalske-fred a f:Concept ; f:label "Den Westfalske Fred"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-4 ; f:gradeBand 9 ;
+  f:requires f:reformationen ;
+  f:related f:lande-og-byer ;
+  f:goal "Jeg kan forklare, hvorfor lande begyndte at respektere hinandens grænser"@da .
+
+f:statskuppet-1660 a f:Concept ; f:label "Statskuppet 1660"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-4 ; f:gradeBand 6 ;
+  f:requires f:aarhundreder, f:bestemme-sammen ;
+  f:related f:christian-4 ;
+  f:goal "Jeg kan forklare, hvordan kongen fik al magt"@da .
+
+f:slavehandel a f:Concept ; f:label "Slavehandlen og dens ophør"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-verden ; f:stage f:historie-stage-4 ; f:gradeBand 9 ;
+  f:requires f:aarhundreder ;
+  f:related f:columbus, f:kolonier ;
+  f:minAge 10 ;
+  f:goal "Jeg kan forklare Danmarks rolle, og hvorfor det sluttede"@da .
+
+f:videnskabelig-revolution a f:Concept ; f:label "Galilei og Newton"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-ideer ; f:stage f:historie-stage-4 ; f:gradeBand 9 ;
+  f:requires f:videnskabens-metode, f:aarhundreder ;
+  f:related f:renaessance ;
+  f:goal "Jeg kan forklare, hvad der er nyt i at tro på forsøg frem for bøger"@da .
+
+f:oplysningstid a f:Concept ; f:label "Oplysningstiden"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-ideer ; f:stage f:historie-stage-4 ; f:gradeBand 9 ;
+  f:requires f:aarhundreder, f:gode-grunde ;
+  f:related f:videnskabelig-revolution, f:bogtryk ;
+  f:goal "Jeg kan forklare idéen om, at alle kan tænke selv"@da .
+
+f:stavnsbaandet a f:Concept ; f:label "Stavnsbåndets ophævelse"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-hverdag ; f:stage f:historie-stage-4 ; f:gradeBand 6 ;
+  f:requires f:middelalder-hverdag ;
+  f:related f:oplysningstid ;
+  f:goal "Jeg kan forklare, hvad der ændrede sig for en bondedreng"@da .
+
+f:bastillen a f:Concept ; f:label "Stormen på Bastillen"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-4 ; f:gradeBand 9 ;
+  f:requires f:oplysningstid ;
+  f:related f:statskuppet-1660 ;
+  f:goal "Jeg kan forklare årsager, forløb og følger"@da .
+
+f:koebenhavns-bombardement a f:Concept ; f:label "Københavns bombardement"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-4 ; f:gradeBand 9 ;
+  f:requires f:bastillen ;
+  f:related f:danmarkskort ;
+  f:goal "Jeg kan forklare, hvorfor England angreb et lille land"@da .
+
+f:industrialisering a f:Concept ; f:label "Industrialiseringen"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-ideer ; f:stage f:historie-stage-4 ; f:gradeBand 6 ;
+  f:requires f:aarhundreder ;
+  f:related f:dampmaskine, f:stavnsbaandet ;
+  f:goal "Jeg kan forklare, hvordan maskiner flyttede folk fra land til by"@da .
+
+f:kolonier a f:Concept ; f:label "Kolonier og imperier"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-verden ; f:stage f:historie-stage-4 ; f:gradeBand 9 ;
+  f:requires f:verdensdele, f:aarhundreder ;
+  f:related f:industrialisering ;
+  f:goal "Jeg kan se på et kort fra 1914 og forklare farverne"@da .
+
+f:grundloven-1849 a f:Concept ; f:label "Grundloven 1849"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-5 ; f:gradeBand 6 ;
+  f:requires f:statskuppet-1660 ;
+  f:related f:bastillen ;
+  f:goal "Jeg kan sige, hvem der fik stemmeret, og hvem der ikke gjorde"@da .
+
+f:dybboel a f:Concept ; f:label "Dybbøl 1864"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-5 ; f:gradeBand 6 ;
+  f:requires f:aarhundreder ;
+  f:related f:grundloven-1849 ;
+  f:goal "Jeg kan forklare, hvordan et nederlag ændrede Danmark"@da .
+
+f:slaget-paa-faelleden a f:Concept ; f:label "Slaget på Fælleden"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-hverdag ; f:stage f:historie-stage-5 ; f:gradeBand 6 ;
+  f:requires f:industrialisering ;
+  f:related f:grundloven-1849 ;
+  f:goal "Jeg kan forklare, hvad arbejderne ville have"@da .
+
+f:systemskiftet a f:Concept ; f:label "Systemskiftet 1901"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-5 ; f:gradeBand 9 ;
+  f:requires f:grundloven-1849 ;
+  f:goal "Jeg kan forklare, hvorfor flertallet nu bestemte regeringen"@da .
+
+f:kvinders-valgret a f:Concept ; f:label "Kvinders valgret"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-5 ; f:gradeBand 6 ;
+  f:requires f:grundloven-1849 ;
+  f:related f:systemskiftet ;
+  f:goal "Jeg kan fortælle, hvordan man kæmpede uden at have en stemme"@da .
+
+f:foerste-verdenskrig a f:Concept ; f:label "Første Verdenskrig"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-5 ; f:gradeBand 9 ;
+  f:requires f:kolonier ;
+  f:related f:industrialisering ;
+  f:minAge 10 ;
+  f:goal "Jeg kan forklare, hvordan ét skud kunne starte en verdenskrig"@da .
+
+f:genforeningen a f:Concept ; f:label "Genforeningen"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-5 ; f:gradeBand 6 ;
+  f:requires f:dybboel ;
+  f:related f:foerste-verdenskrig ;
+  f:goal "Jeg kan forklare, hvordan en grænse kan flyttes med en afstemning"@da .
+
+f:russisk-revolution a f:Concept ; f:label "Den russiske revolution"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-5 ; f:gradeBand 9 ;
+  f:requires f:industrialisering ;
+  f:related f:foerste-verdenskrig, f:slaget-paa-faelleden ;
+  f:goal "Jeg kan forklare, hvad man håbede på, og hvad man fik"@da .
+
+f:kanslergadeforliget a f:Concept ; f:label "Kanslergadeforliget"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-hverdag ; f:stage f:historie-stage-5 ; f:gradeBand 9 ;
+  f:requires f:slaget-paa-faelleden ;
+  f:related f:systemskiftet ;
+  f:goal "Jeg kan forklare et kompromis i en krisetid"@da .
+
+f:diktatur-mellemkrig a f:Concept ; f:label "Hvordan demokratier dør"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-5 ; f:gradeBand 9 ;
+  f:requires f:foerste-verdenskrig, f:demokrati ;
+  f:related f:kanslergadeforliget ;
+  f:goal "Jeg kan forklare, hvordan Hitler fik magten"@da .
+
+f:anden-verdenskrig a f:Concept ; f:label "Anden Verdenskrig"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-5 ; f:gradeBand 9 ;
+  f:requires f:diktatur-mellemkrig ;
+  f:minAge 10 ;
+  f:goal "Jeg kan vise krigens gang på et kort"@da .
+
+f:besaettelsen a f:Concept ; f:label "Danmark besat"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-hverdag ; f:stage f:historie-stage-5 ; f:gradeBand 9 ;
+  f:requires f:anden-verdenskrig ;
+  f:goal "Jeg kan forklare, hvorfor folk valgte forskelligt"@da .
+
+f:holocaust a f:Concept ; f:label "Holocaust og redningen i 1943"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-5 ; f:gradeBand 9 ;
+  f:requires f:diktatur-mellemkrig, f:menneskesyn ;
+  f:related f:besaettelsen ;
+  f:minAge 12 ;
+  f:goal "Jeg kan forklare, hvordan det kunne ske, og hvordan mange blev reddet"@da .
+
+f:menneskerettigheds-erklaering a f:Concept ; f:label "FN's menneskerettigheder"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-5 ; f:gradeBand 9 ;
+  f:requires f:boerns-rettigheder, f:anden-verdenskrig ;
+  f:related f:holocaust ;
+  f:goal "Jeg kan forbinde en rettighed med det, der var sket før"@da .
+
+f:kold-krig a f:Concept ; f:label "Den kolde krig"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-verden ; f:stage f:historie-stage-5 ; f:gradeBand 9 ;
+  f:requires f:anden-verdenskrig ;
+  f:related f:russisk-revolution, f:fission ;
+  f:goal "Jeg kan forklare en krig, hvor de to store aldrig skød på hinanden"@da .
+
+f:rumkaploeb a f:Concept ; f:label "Kapløbet til Månen"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-ideer ; f:stage f:historie-stage-5 ;
+  f:requires f:aarhundreder, f:solsystem ;
+  f:related f:kold-krig, f:satellitter ;
+  f:goal "Jeg kan forklare, hvorfor et våbenkapløb endte på Månen"@da .
+
+f:afkolonisering a f:Concept ; f:label "Lande bliver frie"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-verden ; f:stage f:historie-stage-5 ; f:gradeBand 9 ;
+  f:requires f:kolonier ;
+  f:related f:menneskerettigheds-erklaering ;
+  f:goal "Jeg kan sammenligne to landes vej til frihed"@da .
+
+f:borgerrettigheder a f:Concept ; f:label "Kampen for lige rettigheder"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-5 ; f:gradeBand 9 ;
+  f:requires f:slavehandel ;
+  f:related f:menneskerettigheds-erklaering ;
+  f:goal "Jeg kan forklare, hvordan man kan vinde uden våben"@da .
+
+f:ungdomsoproer a f:Concept ; f:label "Kvindekamp og ungdomsoprør"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-hverdag ; f:stage f:historie-stage-5 ; f:gradeBand 9 ;
+  f:requires f:kvinders-valgret ;
+  f:related f:velfaerdsstat ;
+  f:goal "Jeg kan sammenligne en familie i 1950 og 1980"@da .
+
+f:energikrisen a f:Concept ; f:label "Energikrisen 1973"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-hverdag ; f:stage f:historie-stage-5 ; f:gradeBand 6 ;
+  f:requires f:aarhundreder, f:energikilder ;
+  f:related f:kold-krig, f:fossile-braendstoffer ;
+  f:goal "Jeg kan forklare de bilfri søndage"@da .
+
+f:murens-fald a f:Concept ; f:label "Murens fald"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-5 ; f:gradeBand 9 ;
+  f:requires f:kold-krig ;
+  f:goal "Jeg kan forklare, hvorfor en mur kunne falde på én nat"@da .
+
+f:maastricht a f:Concept ; f:label "Maastricht 1992"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-magt ; f:stage f:historie-stage-5 ; f:gradeBand 9 ;
+  f:requires f:eu ;
+  f:related f:murens-fald ;
+  f:goal "Jeg kan forklare, hvorfor danskerne først sagde nej"@da .
+
+f:nordatlanten a f:Concept ; f:label "Grønland, Færøerne og Danmark"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-verden ; f:stage f:historie-stage-5 ; f:gradeBand 6 ;
+  f:requires f:aarhundreder, f:danmarkskort ;
+  f:related f:kolonier ;
+  f:goal "Jeg kan fortælle historien fra Nuuk og fra København"@da .
+
+f:elleve-september a f:Concept ; f:label "11. september 2001"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-verden ; f:stage f:historie-stage-5 ; f:gradeBand 9 ;
+  f:requires f:aarhundreder ;
+  f:related f:murens-fald ;
+  f:minAge 10 ;
+  f:goal "Jeg kan forklare, hvad angrebet førte til"@da .
+
+f:kildekritik-historie a f:Concept ; f:label "Hvem fortæller?"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-tid ; f:stage f:historie-stage-5 ; f:gradeBand 9 ;
+  f:requires f:kilder, f:kildekritik ;
+  f:goal "Jeg kan sammenligne to kilder, der er uenige"@da .
+
+f:historiebrug a f:Concept ; f:label "Historie bruges"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-tid ; f:stage f:historie-stage-5 ; f:gradeBand 9 ;
+  f:requires f:kildekritik-historie ;
+  f:related f:jellingstenen ;
+  f:goal "Jeg kan finde en film eller en tale, der bruger fortiden til noget"@da .
+
+f:hvad-nu-hvis a f:Concept ; f:label "Hvad nu, hvis?"@da ; f:subject f:Historie ;
+  f:strand f:historie-strand-tid ; f:stage f:historie-stage-5 ;
+  f:requires f:kildekritik-historie, f:tankefejl ;
+  f:goal "Jeg kan forandre én hændelse og forsvare, hvad der så ville ske"@da .

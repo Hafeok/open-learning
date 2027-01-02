@@ -1,0 +1,56 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Barnet vælger selv talstørrelsen (sizes). Ingen tal i et stykke er større, heller ikke svaret.
+# Kontrol af facit: det regnes ud af calculation, og testene regner efter med en anden regnemaskine.
+# I calculation er % resten. Den er altid mindst 1 her, så der er noget at finde.
+
+# Ingen kilder: alt i modulet kan regnes efter.
+
+f:modul-rest a f:Module ;
+  f:teaches f:rest ;
+  f:question "Hvad gør man, når 4 børn skal dele 13 boller?"@da ;
+  f:steps (
+    [ f:figure "rest-buns" ;
+      f:text "Hver får {a:3} boller. Så er der {b:1} bolle tilbage."@da ]
+    [ f:figure "rest-sign" ;
+      f:text "Det, der er tilbage, hedder resten. 13 delt med 4 er {a:3} med rest {b:1}."@da ]
+    [ f:figure "rest-formula" ;
+      f:text "Du kan altid prøve efter. Gang tilbage, og læg resten til. {a:4 gange 3} er 12, og {b:1} mere er 13. Passer det, og er resten lille nok, så er svaret rigtigt. Der er kun ét rigtigt svar."@da ]
+    [ f:figure "rest-too-many" ;
+      f:text "Resten er altid mindre end det tal, du deler med. Her er der {b:5} tilbage til 4 børn. Så kan alle få én mere."@da ]
+    [ f:figure "rest-line" ;
+      f:text "Find resten sådan her: Gå så langt, du kan, i 4-tabellen uden at gå over 13. Du når {a:12}. Fra 12 til 13 er der {b:1}. Det er resten."@da ]
+    [ f:figure "rest-line" ;
+      f:text "Er resten 0, går stykket op. Så ligger tallet i tabellen. Deler du med 2, kan resten kun være 0 eller 1. Er den 0, er tallet lige. Er den 1, er tallet ulige."@da ]
+    [ f:figure "rest-week" ;
+      f:text "Resten kan forudsige ting. I dag er det {a:mandag}. Hvilken dag er det om 100 dage? Ugen gentager sig for hver 7 dage. 100 delt med 7 er 14 med rest 2. Så er det bare som om 2 dage: onsdag."@da ]
+    [ f:figure "rest-buns" ;
+      f:text "Hvad skal man gøre med resten? Det kommer an på spørgsmålet. En bolle kan man skære i stykker. Skal 13 børn køre i biler med plads til 4, skal der en bil mere til, ellers står der én tilbage."@da ]
+  ) ;
+  f:sizes ( 10 20 50 100 200 500 1000 2000 ) ;
+  f:templates (
+    f:rest-boller
+    f:rest-stykke
+    f:rest-hold
+  ) .
+
+f:rest-boller a f:CalculationTemplate ; f:exercises f:rest ;
+  f:calculation "{n} % {a}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 10 ] ) ;
+  f:prompt "{a} børn deler {n} boller, så alle får lige mange hele boller. Hvor mange boller er der til rest?"@da ;
+  f:hint "Find det største tal i {a}-tabellen, der ikke er over {n}. Hvor langt er der op til {n}?"@da ;
+  f:because "{n − n % a} er i {a}-tabellen, og fra {n − n % a} til {n} er der {svar}."@da .
+
+f:rest-stykke a f:CalculationTemplate ; f:exercises f:rest ;
+  f:calculation "{n} % {a}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 10 ] ) ;
+  f:prompt "Hvad er resten, når du deler {n} med {a}?"@da ;
+  f:hint "Find det største tal i {a}-tabellen, der ikke er over {n}. Hvor langt er der op til {n}?"@da ;
+  f:because "{n − n % a} er i {a}-tabellen, og fra {n − n % a} til {n} er der {svar}."@da .
+
+f:rest-hold a f:CalculationTemplate ; f:exercises f:rest ;
+  f:calculation "({n} − {n} % {a}) : {a}" ;
+  f:numbers ( [ f:letter "a" ; f:from 2 ; f:to 10 ] ) ;
+  f:prompt "{n} børn skal på hold med {a} på hvert. Hvor mange hele hold bliver det til?"@da ;
+  f:hint "Hvor mange gange kan du tage {a} ud af {n}? Resten er for få til et hold."@da ;
+  f:because "{a} · {svar} = {n − n % a}. Der er {n % a} til rest, og det er for få til et hold."@da .

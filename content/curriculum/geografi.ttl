@@ -1,0 +1,402 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Kilde til grafen for Geografi. Se 08-fag.md.
+# gradeBand 3/6/9 = cirka efter hvilket klassetrin. Mangler den, ligger konceptet uden for skolens mål.
+# requires = kan ikke forstås uden. related = hænger sammen, men er ikke et krav.
+
+f:geografi-stage-0 a f:Stage ; f:label "Stedet, hvor jeg er"@da ; f:order 0 .
+f:geografi-stage-1 a f:Stage ; f:label "Kort og vejr"@da ; f:order 1 .
+f:geografi-stage-2 a f:Stage ; f:label "Jordens mønstre"@da ; f:order 2 .
+f:geografi-stage-3 a f:Stage ; f:label "Kræfter og processer"@da ; f:order 3 .
+f:geografi-stage-4 a f:Stage ; f:label "Mennesker og ressourcer"@da ; f:order 4 .
+f:geografi-stage-5 a f:Stage ; f:label "Verden hænger sammen"@da ; f:order 5 .
+f:geografi-strand-kort a f:Strand ; f:label "Kort og steder"@da .
+f:geografi-strand-jorden a f:Strand ; f:label "Jorden og landskaber"@da .
+f:geografi-strand-vejr a f:Strand ; f:label "Vejr og klima"@da .
+f:geografi-strand-mennesker a f:Strand ; f:label "Mennesker og byer"@da .
+f:geografi-strand-globalt a f:Strand ; f:label "Verden hænger sammen"@da .
+
+f:set-oppefra a f:Concept ; f:label "Set oppefra"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-kort ; f:stage f:geografi-stage-0 ; f:gradeBand 3 ;
+  f:requires f:taelle ;
+  f:goal "Jeg kan forudsige, hvordan et sted ser ud lige oppefra"@da .
+
+f:hoejre-og-venstre a f:Concept ; f:label "Højre og venstre"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-kort ; f:stage f:geografi-stage-0 ; f:gradeBand 3 ;
+  f:requires f:taelle ;
+  f:related f:verdenshjoerner, f:spejling ;
+  f:goal "Jeg kan finde højre og venstre, også for en, der vender en anden vej"@da .
+
+f:vejret-i-dag a f:Concept ; f:label "Vejret i dag"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-vejr ; f:stage f:geografi-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan beskrive vejret og vælge det rigtige tøj"@da .
+
+f:hvor-ting-kommer-fra a f:Concept ; f:label "Hvor kommer det fra?"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-globalt ; f:stage f:geografi-stage-0 ; f:gradeBand 3 ;
+  f:goal "Jeg kan finde ud af, hvor min mad og mit tøj kommer fra"@da .
+
+f:sten-og-jord a f:Concept ; f:label "Sten og jord"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-jorden ; f:stage f:geografi-stage-0 ; f:gradeBand 3 ;
+  f:requires f:sortere-data ;
+  f:goal "Jeg kan sortere sten og jord efter det, jeg kan se og mærke"@da .
+
+f:by-og-land a f:Concept ; f:label "By og land"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-mennesker ; f:stage f:geografi-stage-0 ; f:gradeBand 3 ;
+  f:requires f:sammenligne-tal ;
+  f:goal "Jeg kan finde forskelle på et sted, hvor mange bor, og et, hvor få bor"@da .
+
+f:verdenshjoerner a f:Concept ; f:label "Verdenshjørnerne"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-kort ; f:stage f:geografi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:set-oppefra ;
+  f:related f:kompas ;
+  f:goal "Jeg kan finde nord og gå efter en retning"@da .
+
+f:kortsignaturer a f:Concept ; f:label "Kortets tegn"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-kort ; f:stage f:geografi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:set-oppefra ;
+  f:goal "Jeg kan læse et kort ved hjælp af signaturforklaringen"@da .
+
+f:globus a f:Concept ; f:label "Globus og fladt kort"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-kort ; f:stage f:geografi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:set-oppefra, f:rumlige-figurer ;
+  f:goal "Jeg kan forklare, hvad der bliver forkert, når en kugle bliver flad"@da .
+
+f:verdensdele a f:Concept ; f:label "Verdensdele og have"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-kort ; f:stage f:geografi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:globus ;
+  f:goal "Jeg kan finde verdensdelene og de store have"@da .
+
+f:danmarkskort a f:Concept ; f:label "Danmarkskortet"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-kort ; f:stage f:geografi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:kortsignaturer, f:verdenshjoerner ;
+  f:goal "Jeg kan finde landsdele, øer, byer og farvande"@da .
+
+f:maale-vejr a f:Concept ; f:label "Måle vejret"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-vejr ; f:stage f:geografi-stage-1 ; f:gradeBand 3 ;
+  f:requires f:vejret-i-dag, f:temperatur, f:tabel-diagram, f:laengde, f:plus ;
+  f:goal "Jeg kan måle nedbør og temperatur i en uge og vise det"@da .
+
+f:skyer-og-regn a f:Concept ; f:label "Skyer og regn"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-vejr ; f:stage f:geografi-stage-1 ; f:gradeBand 6 ;
+  f:requires f:vejret-i-dag, f:tilstandsformer ;
+  f:goal "Jeg kan lave en sky i et glas og forklare den"@da .
+
+f:vandets-kredsloeb a f:Concept ; f:label "Vandets kredsløb"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-vejr ; f:stage f:geografi-stage-1 ; f:gradeBand 6 ;
+  f:requires f:skyer-og-regn ;
+  f:goal "Jeg kan følge en vanddråbe hele vejen rundt"@da .
+
+f:vand-former-land a f:Concept ; f:label "Vand former landet"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-jorden ; f:stage f:geografi-stage-1 ; f:gradeBand 6 ;
+  f:requires f:sten-og-jord ;
+  f:goal "Jeg kan bygge en flod i sand og se, hvor sandet ender"@da .
+
+f:fantasikort a f:Concept ; f:label "Tegn din egen verden"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-kort ; f:stage f:geografi-stage-1 ;
+  f:requires f:kortsignaturer, f:vand-former-land ;
+  f:goal "Jeg kan tegne en ø, hvor floder, bjerge og byer ligger, hvor de kunne ligge"@da .
+
+f:lande-og-byer a f:Concept ; f:label "Lande og hovedstæder"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-kort ; f:stage f:geografi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:verdensdele ;
+  f:goal "Jeg kan placere lande på et tomt kort"@da .
+
+f:laengde-og-bredde a f:Concept ; f:label "Længde og bredde"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-kort ; f:stage f:geografi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:globus, f:koordinatsystem ;
+  f:goal "Jeg kan finde et sted ud fra to tal"@da .
+
+f:kort-i-maal a f:Concept ; f:label "Afstande på kort"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-kort ; f:stage f:geografi-stage-2 ; f:gradeBand 9 ;
+  f:requires f:kortsignaturer, f:maalestok ;
+  f:goal "Jeg kan måle en rute på et kort og finde den rigtige længde"@da .
+
+f:hoejdekurver a f:Concept ; f:label "Højdekurver"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-kort ; f:stage f:geografi-stage-2 ; f:gradeBand 9 ;
+  f:requires f:kortsignaturer, f:tallinje, f:minus, f:laengde ;
+  f:goal "Jeg kan se på et kort, hvordan et bjerg er formet"@da .
+
+f:temakort a f:Concept ; f:label "Kort, der viser data"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-kort ; f:stage f:geografi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:kortsignaturer, f:tabel-diagram ;
+  f:goal "Jeg kan lave et kort, der viser et mønster"@da .
+
+f:vind a f:Concept ; f:label "Hvorfor det blæser"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-vejr ; f:stage f:geografi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:varmetransport, f:maale-vejr ;
+  f:goal "Jeg kan forklare vind med varm luft, der stiger"@da .
+
+f:vejr-og-klima a f:Concept ; f:label "Vejr er ikke klima"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-vejr ; f:stage f:geografi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:maale-vejr, f:middeltal ;
+  f:goal "Jeg kan kende forskel på en kold dag og et koldt klima"@da .
+
+f:klimazoner a f:Concept ; f:label "Klimazoner"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-vejr ; f:stage f:geografi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:vejr-og-klima, f:verdensdele, f:aarstider-forklaret ;
+  f:goal "Jeg kan forklare, hvorfor der er varmest ved ækvator"@da .
+
+f:plantebaelter a f:Concept ; f:label "Plantebælter"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-vejr ; f:stage f:geografi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:klimazoner, f:livsbetingelser ;
+  f:goal "Jeg kan forudsige, hvad der gror et sted, ud fra klimaet"@da .
+
+f:jordbund a f:Concept ; f:label "Jorden under os"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-jorden ; f:stage f:geografi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:sten-og-jord, f:nedbrydere ;
+  f:goal "Jeg kan grave et hul og forklare lagene"@da .
+
+f:grundvand a f:Concept ; f:label "Grundvand"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-jorden ; f:stage f:geografi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:vandets-kredsloeb, f:jordbund ;
+  f:goal "Jeg kan forklare, hvor vandet i hanen kommer fra"@da .
+
+f:istid a f:Concept ; f:label "Istiden formede Danmark"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-jorden ; f:stage f:geografi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:vand-former-land, f:tilstandsformer ;
+  f:goal "Jeg kan forklare, hvordan is kan flytte sten og lave bakker"@da .
+
+f:jordens-indre a f:Concept ; f:label "Jordens indre"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-jorden ; f:stage f:geografi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:globus, f:sten-og-jord ;
+  f:goal "Jeg kan tegne Jordens lag"@da .
+
+f:derfor-ligger-byen-der a f:Concept ; f:label "Derfor ligger byen der"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-mennesker ; f:stage f:geografi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:by-og-land, f:danmarkskort ;
+  f:goal "Jeg kan forklare en bys placering ved havn, å eller vej"@da .
+
+f:befolkningstal a f:Concept ; f:label "Hvor mange bor hvor?"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-mennesker ; f:stage f:geografi-stage-2 ; f:gradeBand 6 ;
+  f:requires f:by-og-land, f:temakort, f:dele ;
+  f:goal "Jeg kan beregne og sammenligne befolkningstæthed"@da .
+
+f:huler-og-dybder a f:Concept ; f:label "Huler, grotter og havgrave"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-jorden ; f:stage f:geografi-stage-2 ;
+  f:requires f:vand-former-land, f:jordens-indre ;
+  f:goal "Jeg kan forklare, hvordan en drypstenshule bliver til"@da .
+
+f:ekstreme-steder a f:Concept ; f:label "Verdens yderste steder"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-kort ; f:stage f:geografi-stage-2 ;
+  f:requires f:laengde-og-bredde, f:klimazoner ;
+  f:goal "Jeg kan forklare, hvordan mennesker kan leve i ørken og is"@da .
+
+f:plader a f:Concept ; f:label "Jordens plader"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-jorden ; f:stage f:geografi-stage-3 ; f:gradeBand 6 ;
+  f:requires f:jordens-indre, f:verdensdele ;
+  f:goal "Jeg kan forklare, hvorfor Afrika og Sydamerika passer sammen"@da .
+
+f:vulkaner a f:Concept ; f:label "Vulkaner"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-jorden ; f:stage f:geografi-stage-3 ; f:gradeBand 6 ;
+  f:requires f:plader ;
+  f:goal "Jeg kan forudsige, hvor der er vulkaner"@da .
+
+f:jordskaelv a f:Concept ; f:label "Jordskælv og tsunamier"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-jorden ; f:stage f:geografi-stage-3 ; f:gradeBand 6 ;
+  f:requires f:plader ;
+  f:related f:boelger ;
+  f:goal "Jeg kan forklare, hvorfor jorden ryster, og hvordan en tsunami opstår"@da .
+
+f:bjergdannelse a f:Concept ; f:label "Bjerge"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-jorden ; f:stage f:geografi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:plader ;
+  f:goal "Jeg kan forklare, hvorfor der er havdyr på toppen af et bjerg"@da .
+
+f:geologisk-tid a f:Concept ; f:label "Jordens lange tid"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-jorden ; f:stage f:geografi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:sten-og-jord, f:aarhundreder, f:regne-store-tal ;
+  f:goal "Jeg kan lave en tidslinje over Jordens 4,6 milliarder år"@da .
+
+f:stens-kredsloeb a f:Concept ; f:label "Stenenes kredsløb"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-jorden ; f:stage f:geografi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:vulkaner, f:vand-former-land, f:bjergdannelse ;
+  f:goal "Jeg kan følge en sten gennem millioner af år"@da .
+
+f:stens-alder a f:Concept ; f:label "Stens og Jordens alder"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-jorden ; f:stage f:geografi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:halveringstid, f:stens-kredsloeb ;
+  f:related f:geologisk-tid, f:fossiler, f:solsystem, f:skabelse ;
+  f:goal "Jeg kan forklare, hvordan man finder Jordens alder, når dens første sten er væk"@da .
+
+f:danske-landskaber a f:Concept ; f:label "Danske landskaber"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-jorden ; f:stage f:geografi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:istid, f:hoejdekurver ;
+  f:goal "Jeg kan genkende moræne, hedeslette og tunneldal på et kort"@da .
+
+f:lufttryk a f:Concept ; f:label "Lufttryk og fronter"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-vejr ; f:stage f:geografi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:vind, f:tryk, f:luft-under-tryk, f:dag-og-nat, f:minus ;
+  f:related f:chance ;
+  f:goal "Jeg kan læse et vejrkort og lave en udsigt"@da .
+
+f:globale-vinde a f:Concept ; f:label "Jordens store vinde"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-vejr ; f:stage f:geografi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:lufttryk, f:klimazoner ;
+  f:goal "Jeg kan forklare passat, monsun og vestenvind"@da .
+
+f:havstroemme a f:Concept ; f:label "Havstrømme"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-vejr ; f:stage f:geografi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:vind, f:massefylde ;
+  f:related f:globale-vinde ;
+  f:goal "Jeg kan forklare, hvorfor Danmark er varmere end Canada"@da .
+
+f:klimadiagram a f:Concept ; f:label "Klimadiagrammer"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-vejr ; f:stage f:geografi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:klimazoner ;
+  f:goal "Jeg kan gætte et sted ud fra dets klimadiagram"@da .
+
+f:drivhuseffekt a f:Concept ; f:label "Drivhuseffekten"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-vejr ; f:stage f:geografi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:vejr-og-klima, f:varmetransport ;
+  f:related f:drivhusgasser ;
+  f:goal "Jeg kan forklare, hvorfor vi ikke kunne leve uden den, og hvorfor mere er et problem"@da .
+
+f:befolkningspyramide a f:Concept ; f:label "Befolkningspyramider"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-mennesker ; f:stage f:geografi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:befolkningstal, f:procent ;
+  f:goal "Jeg kan læse et lands fremtid i dets pyramide"@da .
+
+f:migration a f:Concept ; f:label "Folk flytter"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-mennesker ; f:stage f:geografi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:befolkningstal, f:lande-og-byer ;
+  f:goal "Jeg kan forklare, hvad der skubber og trækker"@da .
+
+f:erhverv a f:Concept ; f:label "Hvad lever folk af?"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-mennesker ; f:stage f:geografi-stage-3 ; f:gradeBand 9 ;
+  f:requires f:derfor-ligger-byen-der, f:frekvens ;
+  f:goal "Jeg kan sammenligne landbrug, industri og service i to lande"@da .
+
+f:tornadoer a f:Concept ; f:label "Orkaner og tornadoer"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-vejr ; f:stage f:geografi-stage-3 ;
+  f:requires f:vind, f:faseovergange ;
+  f:related f:lufttryk ;
+  f:goal "Jeg kan forklare, hvor en orkan får sin kraft fra"@da .
+
+f:kortprojektioner a f:Concept ; f:label "Alle verdenskort lyver"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-kort ; f:stage f:geografi-stage-3 ;
+  f:requires f:laengde-og-bredde ;
+  f:related f:skalering ;
+  f:goal "Jeg kan sammenligne to kort og sige, hvad hvert af dem forvrænger"@da .
+
+f:naturlige-klimaaendringer a f:Concept ; f:label "Klimaet før mennesker"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-vejr ; f:stage f:geografi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:vejr-og-klima, f:istid ;
+  f:related f:geologisk-tid, f:drivhuseffekt ;
+  f:goal "Jeg kan forklare istider og varmetider uden mennesker"@da .
+
+f:klimaforandringer a f:Concept ; f:label "Klimaforandringer"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-vejr ; f:stage f:geografi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:drivhuseffekt, f:konklusion ;
+  f:related f:forbraending, f:naturlige-klimaaendringer ;
+  f:goal "Jeg kan vise, hvilke data der peger på mennesket"@da .
+
+f:befolkningsudvikling a f:Concept ; f:label "Når et land skifter fart"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-mennesker ; f:stage f:geografi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:befolkningspyramide, f:eksponentiel-vaekst ;
+  f:goal "Jeg kan forklare, hvorfor fødselstal falder, når levevilkår bliver bedre"@da .
+
+f:byudvikling a f:Concept ; f:label "Byer, der vokser"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-mennesker ; f:stage f:geografi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:derfor-ligger-byen-der, f:migration ;
+  f:goal "Jeg kan planlægge en bydel og begrunde valgene"@da .
+
+f:levevilkaar a f:Concept ; f:label "Levevilkår"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-mennesker ; f:stage f:geografi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:erhverv, f:middeltal ;
+  f:goal "Jeg kan sammenligne lande med flere tal end penge"@da .
+
+f:graenser a f:Concept ; f:label "Grænser"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-globalt ; f:stage f:geografi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:lande-og-byer, f:hoejdekurver ;
+  f:goal "Jeg kan forklare, hvorfor nogle grænser er lige, og andre følger en flod"@da .
+
+f:raastoffer a f:Concept ; f:label "Råstoffer"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-globalt ; f:stage f:geografi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:sten-og-jord, f:temakort ;
+  f:related f:stens-kredsloeb ;
+  f:goal "Jeg kan forklare, hvor metal, olie og sand kommer fra"@da .
+
+f:fossile-braendstoffer a f:Concept ; f:label "Kul, olie og gas"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-globalt ; f:stage f:geografi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:energikilder, f:raastoffer ;
+  f:related f:geologisk-tid ;
+  f:goal "Jeg kan forklare, hvordan gamle planter og alger blev til brændstof"@da .
+
+f:foedevareproduktion a f:Concept ; f:label "Mad til verden"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-globalt ; f:stage f:geografi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:jordbund, f:klimazoner ;
+  f:related f:erhverv ;
+  f:goal "Jeg kan forklare, hvorfor ris og hvede dyrkes forskellige steder"@da .
+
+f:digitale-kort a f:Concept ; f:label "Digitale kort"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-kort ; f:stage f:geografi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:temakort, f:laengde-og-bredde, f:kort-i-maal ;
+  f:goal "Jeg kan lægge flere lag på et kort og finde en sammenhæng"@da .
+
+f:vandmangel a f:Concept ; f:label "For lidt og for meget vand"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-globalt ; f:stage f:geografi-stage-4 ; f:gradeBand 9 ;
+  f:requires f:grundvand, f:klimadiagram ;
+  f:goal "Jeg kan forklare, hvorfor nogle steder mangler vand"@da .
+
+f:andre-planeters-geologi a f:Concept ; f:label "Vulkaner på andre planeter"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-jorden ; f:stage f:geografi-stage-4 ;
+  f:requires f:vulkaner, f:solsystem ;
+  f:goal "Jeg kan læse en planets historie ud fra dens overflade"@da .
+
+f:geografiens-magt a f:Concept ; f:label "Hvorfor ligger magten der?"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-globalt ; f:stage f:geografi-stage-4 ;
+  f:requires f:graenser, f:derfor-ligger-byen-der, f:handelsruter ;
+  f:goal "Jeg kan forklare, hvordan bjerge, floder og havne har formet riger"@da .
+
+f:klimamodeller a f:Concept ; f:label "Klimaets fremtid"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-vejr ; f:stage f:geografi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:klimaforandringer, f:naturmodeller, f:havstroemme ;
+  f:goal "Jeg kan læse en fremskrivning og sige, hvor usikker den er"@da .
+
+f:klimatilpasning a f:Concept ; f:label "Leve med et nyt klima"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-vejr ; f:stage f:geografi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:klimaforandringer, f:byudvikling ;
+  f:goal "Jeg kan foreslå, hvordan en by kan klare mere regn"@da .
+
+f:produktionskaede a f:Concept ; f:label "En T-shirts rejse"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-globalt ; f:stage f:geografi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:hvor-ting-kommer-fra, f:erhverv, f:raastoffer ;
+  f:goal "Jeg kan følge en vare fra råstof til butik"@da .
+
+f:global-arbejdsdeling a f:Concept ; f:label "Hvem laver hvad i verden?"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-globalt ; f:stage f:geografi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:produktionskaede, f:levevilkaar, f:handel ;
+  f:goal "Jeg kan forklare, hvorfor telefoner samles langt væk"@da .
+
+f:store-virksomheder a f:Concept ; f:label "Virksomheder i mange lande"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-globalt ; f:stage f:geografi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:global-arbejdsdeling ;
+  f:goal "Jeg kan vurdere, hvad en stor virksomhed betyder for et land"@da .
+
+f:rige-og-fattige-lande a f:Concept ; f:label "Rige og fattige lande"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-globalt ; f:stage f:geografi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:levevilkaar ;
+  f:related f:befolkningsudvikling, f:global-arbejdsdeling ;
+  f:goal "Jeg kan forklare flere årsager til forskellen"@da .
+
+f:udviklingsbistand a f:Concept ; f:label "Hjælp mellem lande"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-globalt ; f:stage f:geografi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:rige-og-fattige-lande ;
+  f:goal "Jeg kan sammenligne former for hjælp"@da .
+
+f:ressourcekonflikter a f:Concept ; f:label "Kamp om ressourcer"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-globalt ; f:stage f:geografi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:graenser, f:raastoffer, f:vandmangel, f:interessekonflikt ;
+  f:goal "Jeg kan undersøge en konflikt fra begge sider"@da .
+
+f:baeredygtighed a f:Concept ; f:label "Bæredygtighed"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-globalt ; f:stage f:geografi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:energikilder, f:foedenet ;
+  f:related f:klimaforandringer, f:biodiversitet, f:levevilkaar ;
+  f:goal "Jeg kan vurdere en løsning for natur, mennesker og økonomi"@da .
+
+f:groen-omstilling a f:Concept ; f:label "Den grønne omstilling"@da ; f:subject f:Geografi ;
+  f:strand f:geografi-strand-globalt ; f:stage f:geografi-stage-5 ; f:gradeBand 9 ;
+  f:requires f:baeredygtighed ;
+  f:related f:fossile-braendstoffer, f:energisystem ;
+  f:goal "Jeg kan sammenligne løsninger og finde deres svage sider"@da .

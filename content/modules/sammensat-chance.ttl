@@ -1,0 +1,171 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kontrol af facit: et særskilt script skriver alle udfald op og lægger deres sandsynligheder sammen.
+
+f:modul-sammensat-chance a f:Module ;
+  f:teaches f:sammensat-chance ;
+  f:question "Er to seksere i træk dobbelt så svært at få som én?"@da ;
+  f:steps (
+    [ f:figure "twosix-guess" ;
+      f:text "Chancen for en sekser er en sjettedel. Hvad er chancen for to seksere i træk? Dobbelt så svært må være 1 ud af 12, eller hvad? Gæt, og prøv med to terninger. Du kommer til at vente længe."@da ]
+    [ f:figure "twosix-people" ;
+      f:text "Tænk på 36 personer, der slår. Du venter, at 6 af dem får en sekser. Kun de 6 kan stadig nå to. De slår igen, og en sjettedel af dem får én til, altså {a:1 person}. De andre {b:5} går ud."@da ]
+    [ f:figure "twosix-area" ;
+      f:text "Så det er en sjettedel af en sjettedel. Når man tager en del af en del, ganger man. En sjettedel gange en sjettedel er {a:1 ud af 36}. To seksere er altså ikke 2 gange så svært. Det er 6 gange så svært som én."@da ]
+    [ f:figure "twosix-tree" ;
+      f:text "Tegn det som et træ. Skriv chancen på hver gren. En vej gennem træet er én ting, der kan ske. Gang tallene langs {a:vejen}, så har du chancen for den."@da ]
+    [ f:figure "twosix-plus" ;
+      f:text "Hvorfor ikke lægge sammen? Så bliver det {b:2 sjettedele}. Det er mere end for {a:én sekser}. Men det må aldrig blive lettere, når der skal ske mere. Et svar, der vokser, er forkert."@da ]
+    [ f:figure "twosix-count" ;
+      f:text "Passer det med at tælle udfald? Ja. Af 36 lige sandsynlige slag har kun {a:ét} to seksere. Hvorfor så lære at gange? Fordi det også virker, når udfaldene ikke er lige store."@da ]
+    [ f:figure "twosix-throws" ;
+      f:text "Du rammer kurven 3 ud af 4 gange. Ramt og ikke ramt er ikke lige sandsynlige, så du kan ikke bare tælle. Men du kan gange. {a:Tre fjerdedele gange tre fjerdedele} er 9 sekstendedele. Det er kun lidt mere end hver anden gang."@da ]
+    [ f:figure "twosix-memory" ;
+      f:text "Vi brugte den samme chance to gange. Det må man kun, når forsøgene er uafhængige, og det er de her, for en terning husker ikke. I Monte Carlo landede kuglen i 1913 på sort 26 gange i træk. Folk satsede på rød, men den var ikke på vej."@da ;
+      f:sources (
+        [ f:claim "I kasinoet i Monte Carlo landede kuglen på sort 26 gange i træk den 18. august 1913. Spillere tabte mange penge på at satse imod sort."@da ; f:title "Gambler's fallacy (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Gambler%27s_fallacy> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "twosix-bag" ;
+      f:text "Andre ting hænger sammen. Du tager en orange kugle og beholder den. Nu er der både én orange og én kugle færre. Så falder chancen fra {a:3 ud af 5} til {a:2 ud af 4}. Den anden chance afhænger af, hvad der skete først."@da ]
+    [ f:figure "twosix-bag-tree" ;
+      f:text "Må du så stadig gange? Tænk på 20 personer, hvor 12 tager orange først. For de 12 er halvdelen af resten orange, så 6 får to. {a:Tre femtedele gange to fjerdedele} er netop 6 tyvendedele. Den nye chance hedder en betinget sandsynlighed."@da ]
+    [ f:figure "twosix-putback" ;
+      f:text "Læg kuglen tilbage, og ryst posen. Så er alt som før, og de to træk er uafhængige igen. {a:Tre femtedele gange tre femtedele} er 9 femogtyvendedele. Det er 18 halvtredsindstyvendedele mod 15. Spørg derfor altid: Bliver den lagt tilbage?"@da ]
+    [ f:figure "twosix-bag" ;
+      f:text "Hvad, hvis du tager to kugler på én gang? Det er det samme som én ad gangen uden at lægge tilbage. Dine hænder rører ikke kuglerne på nøjagtig samme tid. Og selv om de gjorde, kunne du bare kalde den ene for nummer 1."@da ]
+    [ f:figure "twosix-or" ;
+      f:text "Hvad er chancen for én af hver farve? Der er to veje: {a:orange først} eller {b:blågrøn først}. Hver af dem er 6 tyvendedele. Du kan ikke gå begge veje på én gang, så her lægger du sammen. Det er 12 tyvendedele."@da ]
+    [ f:figure "twosix-sum" ;
+      f:text "Husk det sådan: gang langs en vej, og læg sammen mellem veje. Alle vejene tilsammen skal give præcis 1, for ét eller andet sker jo. 6, 6, 6 og 2 er 20 tyvendedele. Giver det ikke 1, har du glemt en vej."@da ]
+    [ f:figure "twosix-overlap" ;
+      f:text "Hvad er chancen for mindst én sekser i to slag? En sjettedel og en sjettedel er 12 ud af 36. Men {a:felterne} er der kun 11 af. {b:To seksere} er med i begge, så det felt blev talt to gange. Man må kun lægge sammen, når intet er med i begge."@da ]
+    [ f:figure "twosix-reverse" ;
+      f:text "Den smarte vej er baglæns. Det modsatte af mindst én sekser er slet ingen. {b:Ingen} er fem sjettedele gange fem sjettedele, altså 25 ud af 36. Resten er 11 ud af 36. Så slipper du for at holde styr på alt det, der overlapper."@da ]
+    [ f:figure "twosix-four" ;
+      f:text "Med 3 slag er chancen 91 ud af 216. Det er under {b:en halv}. Med 4 slag er den 671 ud af 1296, og det er lidt over. Så det er lidt bedre at satse på en sekser i 4 slag end imod."@da ]
+    [ f:figure "twosix-four" ;
+      f:text "I 6 slag er chancen stadig kun cirka 2 ud af 3. Efter 12 slag er den næsten 9 ud af 10. {a:Søjlerne} kommer tættere og tættere på 1, men de når den aldrig. Hver gang bliver fem sjettedele af resten stående."@da ]
+    [ f:figure "twosix-three-ways" ;
+      f:text "Hvad med præcis én sekser i 3 slag? Den kan komme først, i midten eller sidst. Hver vej er en sjettedel gange fem sjettedele gange fem sjettedele, altså 25 ud af 216. Der er 3 veje, så det er 75 ud af 216. Først tæller du vejene, og så ganger du."@da ]
+    [ f:figure "twosix-letters" ;
+      f:text "Det var spil som de her, der satte det hele i gang. I 1654 skrev {a:Blaise Pascal} breve med {b:Pierre de Fermat} om gåder fra spil med penge. Brevene lagde grunden til den regning, du bruger nu."@da ;
+      f:sources (
+        [ f:claim "I 1654 skrev Pascal med Fermat om problemer fra hasardspil og lagde grunden til sandsynlighedsregningen."@da ; f:title "Blaise Pascal (Lex)" ; f:url <https://lex.dk/Blaise_Pascal> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "twosix-unfair" ;
+      f:text "Kan man spille ærligt med en skæv mønt? Kast den to gange. {a:KP} betyder, at du vinder, og {b:PK}, at jeg vinder. Er de to ens, så glem dem, og begynd forfra. Det fandt John von Neumann på."@da ;
+      f:sources (
+        [ f:claim "John von Neumann viste, hvordan en skæv mønt kan give et ærligt resultat: kast to gange, og begynd forfra, hvis de er ens."@da ; f:title "Fair coin (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Fair_coin> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "twosix-unfair-why" ;
+      f:text "Sig, at mønten viser krone 3 ud af 4 gange. {a:KP} er tre fjerdedele gange en fjerdedel. {b:PK} er en fjerdedel gange tre fjerdedele. Rækkefølgen er lige meget, så de er altid ens. Mønten skal bare kunne vise begge dele, ellers bliver I aldrig færdige."@da ]
+    [ f:figure "twosix-spare" ;
+      f:text "Et fly har flere computere. Sig, at hver af dem går i stykker 1 ud af 100 gange. {a:Den ene} og {b:den anden} på samme tid er kun 1 ud af 10.000. Men det gælder kun, hvis de er uafhængige. Får de strøm fra den samme ledning, kan et lyn tage dem begge."@da ;
+      f:sources (
+        [ f:claim "Dele, der skal erstatte hinanden, er kun sikre, hvis de ikke kan fejle af samme grund. Et lyn kan ramme alle på én gang, hvis de deler strøm."@da ; f:title "Redundancy (engineering) (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Redundancy_(engineering)> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "twosix-rain" ;
+      f:text "Er vejret uafhængigt? Nej, for regn {a:i dag} følges tit af regn {b:i morgen}. Sig, at det regner hver tredje dag, men 2 ud af 3 gange dagen efter regn. Så er chancen for to dage i træk 2 niendedele. Ganger du bare en tredjedel med en tredjedel, får du kun en niendedel."@da ]
+    [ f:figure "twosix-and" ;
+      f:text "Hvad er mest sandsynligt i morgen: at det {a:regner}, eller at det {b:regner og blæser}? Mange tager fejl af den slags. Flere detaljer får det til at lyde mere rigtigt. Men hver dag med begge dele er også en dag med regn. Så det første er altid mindst lige så sandsynligt."@da ;
+      f:sources (
+        [ f:claim "Mange tror fejlagtigt, at to ting på én gang er mere sandsynligt end den ene af dem. Det viste Tversky og Kahneman."@da ; f:title "Conjunction fallacy (Wikipedia)" ; f:url <https://en.wikipedia.org/wiki/Conjunction_fallacy> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "twosix-turned" ;
+      f:text "Pas også på, hvilken vej du spørger. Alle, der har {a:vundet} i lotto, har købt en kupon. Så chancen for en kupon, når man har vundet, er 1. Men chancen for at vinde, når man har en kupon, er næsten 0. Det er to forskellige spørgsmål."@da ]
+  ) ;
+  f:tasks (
+    f:sammensat-chance-moent-og-terning
+    f:sammensat-chance-guld-to-gange
+    f:sammensat-chance-to-orange
+    f:sammensat-chance-to-orange-tilbage
+    f:sammensat-chance-praecis-en-sekser
+    f:sammensat-chance-mindst-en-krone
+    f:sammensat-chance-stigende-chance
+    f:sammensat-chance-sokker
+    f:sammensat-chance-begge-skal-virke
+    f:sammensat-chance-en-er-nok
+    f:sammensat-chance-skaev-moent
+    f:sammensat-chance-baglaens-pose
+    f:sammensat-chance-bedst-af-tre
+  ) .
+
+f:sammensat-chance-moent-og-terning a f:NumberTask ; f:exercises f:sammensat-chance ;
+  f:prompt "Du kaster en mønt og slår med en terning. Hvad er sandsynligheden for krone og en sekser?"@da ;
+  f:answer "1/12" ;
+  f:hint "Hvor stor en del giver krone? Og hvor stor en del af dem giver en sekser?"@da ;
+  f:because "En halv gange en sjettedel er en tolvtedel."@da .
+
+f:sammensat-chance-guld-to-gange a f:NumberTask ; f:exercises f:sammensat-chance ;
+  f:prompt "Et lykkehjul stopper på guld 1 ud af 4 gange. Du drejer det to gange. Hvad er sandsynligheden for guld begge gange?"@da ;
+  f:answer "1/16" ;
+  f:hint "Tænk på 16 personer, der drejer. Hvor mange er tilbage efter den første gang?"@da ;
+  f:because "En fjerdedel gange en fjerdedel er en sekstendedel."@da .
+
+f:sammensat-chance-to-orange a f:NumberTask ; f:exercises f:sammensat-chance ;
+  f:prompt "I en pose er der 4 orange og 2 blågrønne kugler. Du tager 2 kugler og lægger ikke tilbage. Hvad er sandsynligheden for, at de begge er orange?"@da ;
+  f:answer "2/5" ;
+  f:hint "Hvor mange kugler er der i posen, når du tager den anden?"@da ;
+  f:because "4 sjettedele gange 3 femtedele er 12 tredivtedele. Det er 2 femtedele."@da .
+
+f:sammensat-chance-to-orange-tilbage a f:NumberTask ; f:exercises f:sammensat-chance ;
+  f:prompt "I en pose er der 4 orange og 2 blågrønne kugler. Du tager én, lægger den tilbage og tager en igen. Hvad er sandsynligheden for orange begge gange?"@da ;
+  f:answer "4/9" ;
+  f:hint "Er posen den samme anden gang?"@da ;
+  f:because "To tredjedele gange to tredjedele er 4 niendedele."@da .
+
+f:sammensat-chance-praecis-en-sekser a f:NumberTask ; f:exercises f:sammensat-chance ;
+  f:prompt "Du slår to gange. Hvad er sandsynligheden for præcis én sekser?"@da ;
+  f:answer "5/18" ;
+  f:hint "Hvor mange veje er der? Sekseren kan komme først eller sidst."@da ;
+  f:because "Hver vej er 5 ud af 36. To veje giver 10 ud af 36, altså 5 attendedele."@da .
+
+f:sammensat-chance-mindst-en-krone a f:NumberTask ; f:exercises f:sammensat-chance ;
+  f:prompt "Du kaster en mønt 4 gange. Hvad er sandsynligheden for mindst én krone?"@da ;
+  f:answer "15/16" ;
+  f:hint "Hvad er det modsatte af mindst én?"@da ;
+  f:because "Ingen krone er en halv gange en halv gange en halv gange en halv, altså en sekstendedel. Resten er 15 sekstendedele."@da .
+
+f:sammensat-chance-stigende-chance a f:OrderTask ; f:exercises f:sammensat-chance ;
+  f:prompt "Du slår to gange. Læg den mindste sandsynlighed først."@da ;
+  f:order ( "to seksere" "præcis én sekser" "mindst én sekser" "ingen seksere" ) ;
+  f:hint "Tænk på skemaet med 36 felter. Hvor mange felter har hver af dem?"@da ;
+  f:because "Det er 1, 10, 11 og 25 felter ud af 36."@da .
+
+f:sammensat-chance-sokker a f:NumberTask ; f:exercises f:sammensat-chance ;
+  f:figure "twosix-task-drawer" ;
+  f:prompt "Det er mørkt, og du tager 2 sokker uden at kigge. Hvad er sandsynligheden for, at de har samme farve?"@da ;
+  f:answer "3/7" ;
+  f:hint "Tag den første. Er det vigtigt, hvilken farve den har?"@da ;
+  f:because "Når du har den første, er der 7 tilbage, og 3 af dem passer til den."@da .
+
+f:sammensat-chance-begge-skal-virke a f:NumberTask ; f:exercises f:sammensat-chance ;
+  f:prompt "En maskine har to dele, og den virker kun, når begge dele virker. Hver af dem virker 9 ud af 10 gange, og de er uafhængige. Hvad er sandsynligheden for, at maskinen virker?"@da ;
+  f:answer "81/100" ;
+  f:hint "Skal du gange eller lægge sammen, når begge ting skal ske?"@da ;
+  f:because "9 tiendedele gange 9 tiendedele er 81 hundrededele."@da .
+
+f:sammensat-chance-en-er-nok a f:NumberTask ; f:exercises f:sammensat-chance ;
+  f:prompt "En lampe har to pærer. Den lyser, når mindst én af dem virker. Hver pære er gået i stykker 1 ud af 10 gange, og de er uafhængige. Hvad er sandsynligheden for lys?"@da ;
+  f:answer "99/100" ;
+  f:hint "Hvad skal der ske, før der er helt mørkt?"@da ;
+  f:because "Mørkt er en tiendedel gange en tiendedel, altså 1 ud af 100. Resten er 99 ud af 100."@da .
+
+f:sammensat-chance-skaev-moent a f:NumberTask ; f:exercises f:sammensat-chance ;
+  f:prompt "En mønt er skæv. Den viser krone 4 ud af 5 gange. Du kaster den to gange. Hvad er sandsynligheden for først krone og så plat?"@da ;
+  f:answer "4/25" ;
+  f:hint "Hvad er sandsynligheden for plat med den mønt?"@da ;
+  f:because "Fire femtedele gange en femtedel er 4 femogtyvendedele. Plat og så krone er det samme tal."@da .
+
+f:sammensat-chance-baglaens-pose a f:NumberTask ; f:exercises f:sammensat-chance ;
+  f:prompt "Der er 4 blågrønne kugler i en pose. Resten er orange. Du tager én, lægger den tilbage og tager en igen. Chancen for blågrøn begge gange er en niendedel. Hvor mange kugler er der i posen?"@da ;
+  f:answer 12 ;
+  f:hint "Hvilken brøk giver en niendedel, når den ganges med sig selv?"@da ;
+  f:because "En tredjedel gange en tredjedel er en niendedel. 4 er en tredjedel af 12."@da .
+
+f:sammensat-chance-bedst-af-tre a f:NumberTask ; f:exercises f:sammensat-chance ;
+  f:prompt "To hold spiller, til ét af dem har vundet 2 sæt. Hold A vinder hvert sæt med sandsynligheden to tredjedele, og sættene er uafhængige. Hvad er sandsynligheden for, at A vinder kampen?"@da ;
+  f:answer "20/27" ;
+  f:hint "Hvilke veje giver A to sæt? Tegn træet, og stop en gren, når kampen er slut."@da ;
+  f:because "AA er 4 niendedele, altså 12 syvogtyvendedele. ABA og BAA er 4 syvogtyvendedele hver. Tilsammen er det 20 syvogtyvendedele."@da .

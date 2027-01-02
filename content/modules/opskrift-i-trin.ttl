@@ -1,0 +1,177 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Konceptet kræver ingenting. Derfor er tallene små, og opgaverne kan tælles.
+#
+# Kontrol af facit: et særskilt script farver gitteret, tæller klodserne og finder det mindste antal hæld med tre glas ved at prøve alle veje.
+# Opskriften, der bygger et tårn, er kørt fra 0 til 8 klodser.
+# Rækkefølgerne er prøvet ved at bytte to nabotrin om: så kan opskriften ikke følges.
+
+f:modul-opskrift-i-trin a f:Module ;
+  f:teaches f:opskrift-i-trin ;
+  f:question "Hvorfor gør en robot noget forkert, når du har sagt det rigtigt?"@da ;
+  f:steps (
+    [ f:figure "recipe-butter" ;
+      f:text "Du siger til en robot: kom smør på brødet. Så stiller den {a:pakken med smør} oven på {b:brødet}. Du sagde ikke, at pakken skulle åbnes. Den gjorde præcis det, du sagde."@da ]
+    [ f:figure "recipe-guess" ;
+      f:text "Hvorfor gør et menneske det ikke? Et menneske gætter, hvad du mener. Det har set folk smøre brød før. En simpel robot gætter ikke. Den har kun ordene."@da ]
+    [ f:figure "recipe-list" ;
+      f:text "Så må du dele opgaven i trin. Et trin er én ting, robotten skal gøre. Trin i rækkefølge, der løser en opgave, kalder man en algoritme. En opskrift på boller er også en algoritme."@da ;
+      f:sources (
+        [ f:claim "En algoritme er en følge af trin, der løser en opgave."@da ; f:title "Algoritme" ; f:url <https://lex.dk/algoritme> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "recipe-list" ;
+      f:text "Ordet algoritme er et navn, der er blevet slidt. Al-Khwarizmi levede for 1200 år siden og skrev om at regne. Han viste trin for trin, hvordan man regner med cifrene 0 til 9. På latin blev navnet til Algoritmi, og det kom til at betyde selve måden."@da ;
+      f:sources (
+        [ f:claim "Al-Khwarizmi skrev om at regne med de cifre, vi bruger i dag, og ordet algoritme kommer af hans navn."@da ; f:title "Al-Khwarizmi" ; f:url <https://lex.dk/al-Khwarizmi> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Ordet algoritme er kommet til os gennem latin."@da ; f:title "Algoritme" ; f:url <https://lex.dk/algoritme> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "recipe-spoon" ;
+      f:text "Et godt trin svarer på fire spørgsmål. {a:Hvad} skal du gøre? {b:Hvor meget}? {a:Hvor}? Og {b:hvornår er du færdig}? Tag 1 skefuld smør, og bred det ud på oversiden af brødet, til hele siden er dækket."@da ]
+    [ f:figure "recipe-little" ;
+      f:text "Pas på ord som lidt, snart og derovre. De betyder ikke det samme for alle. Brug noget, man kan tælle, måle eller se: 3 centimeter, eller vand {a:op til stregen}."@da ]
+    [ f:figure "recipe-stop" ;
+      f:text "Et trin, der bliver ved, skal have et stop. Rør rundt, siger du. Hvor længe? Robotten rører, til den løber tør for strøm. Rør, til du ikke kan se klumper. Så ved den, hvornår den er færdig."@da ]
+    [ f:figure "recipe-stop" ;
+      f:text "Hvad nu, hvis klumperne aldrig går væk? Så stopper den heller ikke. Giv den to stop: til der ingen klumper er, eller højst 200 gange. Så er den altid færdig på et tidspunkt."@da ]
+    [ f:figure "recipe-nested" ;
+      f:text "Hvor små skal trinnene være? Det kommer an på, hvem der skal følge dem. {a:Dæk bordet} er nok til et menneske, der har prøvet det. En robot skal måske have {b:små trin}, og de kan deles igen."@da ]
+    [ f:figure "recipe-nested" ;
+      f:text "Kan man blive ved med at dele? Nej. Til sidst når du ned til noget, robotten allerede kan, fx tænde en motor. Dem, der byggede den, har lagt det ind. Uden det kunne ingen opskrift begynde."@da ]
+    [ f:figure "recipe-nested" ;
+      f:text "Hvordan ved robotten, hvad grib betyder? Den forstår ikke ordet. Ordet virker som en knap. Når opskriften når til det, løber der strøm til den motor, der lukker hånden."@da ]
+    [ f:figure "recipe-test" ;
+      f:text "Hvordan ved du, om opskriften er god? Lad en anden følge den. Den anden må kun gøre det, der står. Du kan ikke selv høre, hvad der mangler, for dit hoved fylder hullerne ud."@da ]
+    [ f:figure "recipe-two" ;
+      f:text "To opskrifter kan begge være rigtige. {a:Den ene} er kort, og {b:den anden} er lang. De ender samme sted. Så kan man vælge den hurtigste, den nemmeste eller den sikreste."@da ]
+    [ f:figure "recipe-face" ;
+      f:text "Noget kan vi ikke skrive ned. Du kender dine venners ansigter med det samme. Men prøv at skrive trinnene! Mennesker kan mere, end de kan forklare."@da ;
+      f:sources (
+        [ f:claim "Man kan kende et ansigt uden at kunne beskrive det. Det kaldes tavs viden."@da ; f:title "Viden" ; f:url <https://lex.dk/viden> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "recipe-face" ;
+      f:text "Derfor har ingen skrevet trinnene til at kende et ansigt. Nogle maskiner har i stedet trin for, hvordan de øver sig på millioner af eksempler. Hvordan det går til, kommer i Maskiner, der lærer."@da ;
+      f:sources (
+        [ f:claim "Et neuralt netværk øver sig på mange eksempler og bliver ændret lidt, hver gang det tager fejl."@da ; f:title "Neurale netværk (maskinlæring)" ; f:url <https://lex.dk/neurale_netværk_-_maskinlæring> ; f:read "2026-12-25"^^xsd:date ] ) ]
+    [ f:figure "recipe-test" ;
+      f:text "De maskiner kan gætte, hvad du mener. Men så kan de også gætte forkert. Skal noget være rigtigt hver gang, er en præcis opskrift stadig bedst."@da ]
+    [ f:figure "recipe-test" ;
+      f:text "Prøv selv! Tegn noget med fire streger, og vis det ikke til nogen. Forklar det i trin til en anden, som tegner det. Ligner tegningerne hinanden? Find det trin, hvor de blev forskellige."@da ]
+  ) ;
+  f:tasks (
+    f:opskrift-i-trin-tegn-efter-ord
+    f:opskrift-i-trin-sig-hej
+    f:opskrift-i-trin-brevet
+    f:opskrift-i-trin-hvad-passer
+    f:opskrift-i-trin-hvor-mangler-det
+    f:opskrift-i-trin-byg-til-6
+    f:opskrift-i-trin-taarn-uden-stop
+    f:opskrift-i-trin-farv-gitteret
+    f:opskrift-i-trin-gaette-eller-ej
+    f:opskrift-i-trin-smaa-trin
+    f:opskrift-i-trin-byt-glassene
+    f:opskrift-i-trin-byt-glassene-trin
+    f:opskrift-i-trin-taelle-robotten
+  ) .
+
+f:opskrift-i-trin-tegn-efter-ord a f:MatchWordsTask ; f:exercises f:opskrift-i-trin ;
+  f:prompt "Hver tegning er lavet efter en opskrift. Læg opskriften ved den tegning, den giver. Én er for meget."@da ;
+  f:pictures (
+    [ f:word "Tegn en cirkel. Sæt et kryds under den." ; f:figure "recipe-draw-1" ]
+    [ f:word "Tegn en cirkel. Sæt et kryds over den." ; f:figure "recipe-draw-2" ]
+    [ f:word "Tegn en cirkel. Sæt et kryds inde i den." ; f:figure "recipe-draw-3" ]
+    [ f:word "Tegn en cirkel. Sæt et kryds til venstre for den." ; f:figure "recipe-draw-4" ]
+  ) ;
+  f:distractors ( "Tegn en cirkel. Sæt et kryds til højre for den." ) ;
+  f:hint "Følg opskriften med fingeren i luften. Hvor ender krydset?"@da ;
+  f:because "Kun ét ord er forskelligt, og det flytter krydset. Så meget betyder et præcist ord."@da .
+
+f:opskrift-i-trin-sig-hej a f:NumberTask ; f:exercises f:opskrift-i-trin ;
+  f:prompt "Robotten får to trin. Trin 1: sig hej. Trin 2: sig hej 3 gange mere. Hvor mange gange siger den hej?"@da ;
+  f:answer 4 ;
+  f:hint "Den gør begge trin. Tæl på fingrene."@da ;
+  f:because "Først 1 gang og så 3 gange mere. Det er 4. Den springer ikke trin 1 over, selv om trin 2 ligner."@da .
+
+f:opskrift-i-trin-brevet a f:OrderTask ; f:exercises f:opskrift-i-trin ;
+  f:prompt "Brevet er skrevet og skal til naboen. Læg trinnene i rækkefølge."@da ;
+  f:order ( "fold papiret"@da "læg papiret i kuverten"@da "luk kuverten"@da "læg kuverten i naboens postkasse"@da ) ;
+  f:hint "Hvad kan ikke lade sig gøre, når kuverten er lukket?"@da ;
+  f:because "Hvert trin gør klar til det næste. Papiret kan ikke komme i en kuvert, der er lukket."@da .
+
+f:opskrift-i-trin-hvad-passer a f:SortTask ; f:exercises f:opskrift-i-trin ;
+  f:prompt "Opskriften siger: Tegn en cirkel. Tegn én prik. Hvilke tegninger følger opskriften?"@da ;
+  f:groups (
+    [ f:label "Følger den"@da ; f:cards ( f:opskrift-prik-inde f:opskrift-prik-ved f:opskrift-prik-over ) ]
+    [ f:label "Følger den ikke"@da ; f:cards ( f:opskrift-to-prikker f:opskrift-firkant ) ]
+  ) ;
+  f:hint "Læs kun det, der står. Står der noget om, hvor prikken skal være?"@da ;
+  f:because "Opskriften siger ikke, hvor prikken skal være. Derfor er alle tre steder rigtige. Vil du have den indeni, skal du sige det."@da .
+
+f:opskrift-i-trin-hvor-mangler-det a f:NumberTask ; f:exercises f:opskrift-i-trin ;
+  f:prompt "En opskrift på kakao har fem trin. 1: Tag 1 glas. 2: Hæld 2 deciliter mælk i glasset. 3: Hæld kakao i glasset. 4: Rør 20 gange. 5: Sæt 1 sugerør i. Et af trinene siger ikke, hvor meget. Hvilket nummer?"@da ;
+  f:answer 3 ;
+  f:hint "Led efter tallet i hvert trin."@da ;
+  f:because "Trin 3 siger ikke, hvor meget kakao. En robot kunne hælde hele pakken i."@da .
+
+f:opskrift-i-trin-byg-til-6 a f:NumberTask ; f:exercises f:opskrift-i-trin ;
+  f:prompt "Robotten skal bygge et tårn. Trin 1: Læg 1 klods øverst. Trin 2: Er tårnet ikke 6 klodser højt, så gå tilbage til trin 1. Der står allerede 2 klodser. Hvor mange klodser lægger robotten?"@da ;
+  f:answer 4 ;
+  f:hint "Tårnet begynder på 2. Tæl videre, til det er 6 højt."@da ;
+  f:because "3, 4, 5, 6. Robotten lægger 4 klodser. Den samme opskrift virker også, når der står 0 eller 5 fra starten."@da .
+
+f:opskrift-i-trin-taarn-uden-stop a f:NumberTask ; f:exercises f:opskrift-i-trin ;
+  f:prompt "Trin 1: Læg 1 klods øverst. Trin 2: Er tårnet ikke 6 klodser højt, så gå tilbage til trin 1. Fem tårne er 0, 3, 5, 6 og 8 klodser høje fra starten. Ved hvor mange af dem stopper robotten aldrig?"@da ;
+  f:answer 2 ;
+  f:hint "Hvor højt er tårnet, første gang robotten kigger?"@da ;
+  f:because "Den lægger en klods, før den kigger. Tårnet på 6 bliver til 7, og 8 bliver til 9. De rammer aldrig 6. Skriv hellere: Er tårnet 6 eller højere, så stop."@da .
+
+f:opskrift-i-trin-farv-gitteret a f:NumberTask ; f:exercises f:opskrift-i-trin ;
+  f:figure "recipe-grid" ;
+  f:prompt "Alle felter er hvide. Robotten får to trin. Farv alle felter i den øverste række. Farv alle felter i den lodrette række længst til venstre. Hvor mange felter er farvede til sidst?"@da ;
+  f:answer 6 ;
+  f:hint "Er der et felt, som robotten farver to gange?"@da ;
+  f:because "Der er 4 i den øverste række og 3 i den lodrette. Men hjørnet er med i begge, og det er stadig kun ét felt. Det bliver 6."@da .
+
+f:opskrift-i-trin-gaette-eller-ej a f:SortTask ; f:exercises f:opskrift-i-trin ;
+  f:prompt "Hvilke trin kan robotten følge uden at gætte?"@da ;
+  f:groups (
+    [ f:label "Uden at gætte"@da ; f:cards ( f:opskrift-tre-skridt f:opskrift-roer-20 f:opskrift-til-ringer ) ]
+    [ f:label "Må gætte"@da ; f:cards ( f:opskrift-lidt-frem f:opskrift-roer-laenge f:opskrift-senere ) ]
+  ) ;
+  f:hint "Ved robotten, hvornår den er færdig?"@da ;
+  f:because "Tal er præcise. Det er vent til uret ringer også, selv om der ikke er et tal. Robotten kan høre det. Dens egne skridt er lige lange, men skal en anden robot ende samme sted, må du bruge meter."@da .
+
+f:opskrift-i-trin-smaa-trin a f:NumberTask ; f:exercises f:opskrift-i-trin ;
+  f:prompt "For robotten er det tre små trin at stille en tallerken på bordet: grib, flyt og slip. Den skal stille 2 tallerkener. Hvor mange små trin er det?"@da ;
+  f:answer 6 ;
+  f:hint "Skriv trinnene for den første tallerken. Skriv dem så én gang til."@da ;
+  f:because "Grib, flyt, slip, grib, flyt, slip. Det er 6 små trin."@da .
+
+f:opskrift-i-trin-byt-glassene a f:NumberTask ; f:exercises f:opskrift-i-trin ;
+  f:figure "recipe-glasses" ;
+  f:prompt "Saften og vandet skal bytte glas. Du må bruge det tomme glas, og intet må blandes. Hvor mange gange skal du mindst hælde?"@da ;
+  f:answer 3 ;
+  f:hint "Prøv med tre rigtige glas. Hvad sker der, hvis du hælder i et glas, der ikke er tomt?"@da ;
+  f:because "Med 2 gange går det ikke. Ingen af de to glas er tomme fra starten, så det ene må tømmes først."@da .
+
+f:opskrift-i-trin-byt-glassene-trin a f:OrderTask ; f:exercises f:opskrift-i-trin ;
+  f:figure "recipe-glasses" ;
+  f:prompt "Skriv opskriften på at bytte saft og vand. Først skal saften væk."@da ;
+  f:order ( "hent et tomt glas"@da "hæld saften i det tomme glas"@da "hæld vandet i det glas, saften kom fra"@da "hæld saften i det glas, vandet kom fra"@da ) ;
+  f:hint "Hvilket glas er tomt efter hvert trin?"@da ;
+  f:because "Det tomme glas flytter sig hele vejen. Computere bytter to ting om på samme måde, med en tom plads at stille den ene på."@da .
+
+f:opskrift-i-trin-taelle-robotten a f:NumberTask ; f:exercises f:opskrift-i-trin ;
+  f:prompt "En robot får fire trin. 1: Skriv tallet 1. 2: Skriv det næste tal. 3: Er tallet mindre end 10, så gå tilbage til trin 2. 4: Stop. Hvilket tal skriver den til sidst?"@da ;
+  f:answer 10 ;
+  f:hint "Når den har skrevet 9, er 9 så mindre end 10? Hvad gør den så?"@da ;
+  f:because "Efter 9 går den tilbage og skriver 10. Nu er tallet ikke mindre end 10, så den stopper. Fire trin gav ti tal."@da .
+
+f:opskrift-prik-inde a f:Card ; f:label "prik indeni"@da ; f:figure "recipe-dot-inside" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-prik-ved a f:Card ; f:label "prik ved siden af"@da ; f:figure "recipe-dot-beside" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-prik-over a f:Card ; f:label "prik over"@da ; f:figure "recipe-dot-above" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-to-prikker a f:Card ; f:label "to prikker"@da ; f:figure "recipe-dot-two" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-firkant a f:Card ; f:label "firkant"@da ; f:figure "recipe-dot-square" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-tre-skridt a f:Card ; f:label "gå 3 skridt frem"@da ; f:figure "recipe-c-three" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-roer-20 a f:Card ; f:label "rør 20 gange"@da ; f:figure "recipe-c-count" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-til-ringer a f:Card ; f:label "vent til uret ringer"@da ; f:figure "recipe-c-ring" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-lidt-frem a f:Card ; f:label "gå lidt frem"@da ; f:figure "recipe-c-some" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-roer-laenge a f:Card ; f:label "rør længe"@da ; f:figure "recipe-c-long" ; f:source <https://lex.dk/algoritme> .
+f:opskrift-senere a f:Card ; f:label "vent til senere"@da ; f:figure "recipe-c-later" ; f:source <https://lex.dk/algoritme> .

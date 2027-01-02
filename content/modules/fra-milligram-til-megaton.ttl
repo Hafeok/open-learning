@@ -1,0 +1,142 @@
+@prefix f: <https://example.org/fundament#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Kobling: kilo og milli, vægt, potenser af ti og de store talnavne.
+# Kontrol af facit: alle svar er regnet efter i et særskilt script.
+# Vægte: en myre 1 til 5 mg, en honningbi cirka 83 mg (opgaven regner med 100), en stor blåhval 150 til 200 ton og Kheopspyramiden cirka 6 millioner ton.
+
+f:modul-fra-milligram-til-megaton a f:Module ;
+  f:teaches f:fra-milligram-til-megaton ;
+  f:question "Hvor mange myrer vejer lige så meget som en blåhval?"@da ;
+  f:steps (
+    [ f:figure "mega-ladder" ;
+      f:text "Vægte kan stå på en stige. Hvert trin op er {b:1000 gange} så tungt. Fra {a:milligram} til gram, til kilogram, til ton, til kiloton, til megaton."@da ]
+    [ f:figure "mega-ton" ;
+      f:text "1000 kilogram hedder {a:et ton}. Kilo betyder tusind, så et ton er 1000 gange 1000 gram. Det er en million gram. Mega betyder en million, så det kunne også hedde {b:et megagram}."@da ]
+    [ f:figure "mega-three" ;
+      f:text "1000 er 10 i tredje. Hvert trin er altså {b:tre 10-taller} mere. Du behøver ikke regne med tusinder. Du kan bare tælle trin og lægge {b:3} til eksponenten."@da ]
+    [ f:figure "mega-steps" ;
+      f:text "Fra {a:milligram} til {a:ton} er der 3 trin. 3 gange 3 er {b:9}. Der går 10 i niende milligram på et ton. Det er en milliard."@da ]
+    [ f:figure "mega-names" ;
+      f:text "Nu passer talnavnene ind. 1 gram er tusind milligram. 1 kilogram er {b:en million}. 1 ton er {b:en milliard}. 1 kiloton er {b:en billion}, og 1 megaton er {b:en billiard}."@da ]
+    [ f:figure "mega-down" ;
+      f:text "Går du ned ad stigen, ganger du. Der skal flere til af det lette. {a:3 ton} er 3 gange 10 i niende milligram. Går du op, deler du."@da ]
+    [ f:figure "mega-same" ;
+      f:text "Vil du lægge vægte sammen, skal de stå på samme trin. {a:2 kilogram} plus {b:300 gram} er ikke 302 af noget. Lav kilogram om til gram. 2000 plus 300 er 2300 gram."@da ]
+    [ f:figure "mega-whale" ;
+      f:text "En stor blåhval kan veje {a:150 ton}. Det er 150 milliarder milligram. Nogle myrer vejer {b:5 milligram}. 150 delt med 5 er 30. Så vejer 30 milliarder af de myrer lige så meget som hvalen."@da ;
+      f:sources (
+        [ f:claim "En blåhval kan veje op til 200 ton."@da ; f:title "Blåhval" ; f:url <https://lex.dk/blåhval> ; f:read "2026-12-25"^^xsd:date ]
+        [ f:claim "Myrer vejer typisk 1 til 5 milligram."@da ; f:title "How Heavy Is an Ant?" ; f:url <https://scienceinsights.org/how-heavy-is-an-ant-the-average-weight-explained/> ]
+      ) ]
+    [ f:figure "mega-pyramid" ;
+      f:text "Kheopspyramiden i Egypten vejer cirka 6 millioner ton. Det er {a:6 megaton}. Den er altså lige så tung som {b:40.000} af de store blåhvaler."@da ;
+      f:sources (
+        [ f:claim "Kheopspyramiden er bygget af cirka 2,3 millioner stenblokke på 2,5 ton i gennemsnit. Det er cirka 6 millioner ton."@da ; f:title "Cheopspyramiden" ; f:url <https://lex.dk/Cheopspyramiden> ; f:read "2026-12-25"^^xsd:date ]
+      ) ]
+    [ f:figure "mega-below" ;
+      f:text "Stigen går også videre nedad. Et mikrogram er en tusindedel af et milligram, og et nanogram er en tusindedel af det. Til dem kan du skrive potenser med negative tal. Det kommer senere."@da ]
+  ) ;
+  f:tasks (
+    f:fra-milligram-til-megaton-4-gram
+    f:fra-milligram-til-megaton-ton-i-gram
+    f:fra-milligram-til-megaton-eksponent-ton
+    f:fra-milligram-til-megaton-piller
+    f:fra-milligram-til-megaton-orden
+    f:fra-milligram-til-megaton-kiloton-i-kg
+    f:fra-milligram-til-megaton-nuller-kiloton
+    f:fra-milligram-til-megaton-7-ton-milliarder
+    f:fra-milligram-til-megaton-bier
+    f:fra-milligram-til-megaton-ton-og-kg
+    f:fra-milligram-til-megaton-taske
+    f:fra-milligram-til-megaton-lastbiler
+    f:fra-milligram-til-megaton-eksponent-megaton
+    f:fra-milligram-til-megaton-kilo-af-kilo
+  ) .
+
+f:fra-milligram-til-megaton-4-gram a f:NumberTask ; f:exercises f:fra-milligram-til-megaton ;
+  f:prompt "Hvor mange milligram er 4 gram?"@da ;
+  f:answer 4000 ;
+  f:hint "Hvor mange milligram er der i 1 gram? Du går ét trin ned."@da ;
+  f:because "Ét trin ned er gange 1000. 4 gange 1000 er 4000."@da .
+
+f:fra-milligram-til-megaton-ton-i-gram a f:NumberTask ; f:exercises f:fra-milligram-til-megaton ;
+  f:prompt "Hvor mange gram er der i 1 ton?"@da ;
+  f:answer 1000000 ;
+  f:hint "Hvor mange trin er der fra ton til gram?"@da ;
+  f:because "Der er 2 trin. 1000 gange 1000 er en million."@da .
+
+f:fra-milligram-til-megaton-eksponent-ton a f:NumberTask ; f:exercises f:fra-milligram-til-megaton ;
+  f:prompt "1 ton er 10 med en eksponent milligram. Hvilken eksponent er det?"@da ;
+  f:answer 9 ;
+  f:hint "Tæl trinnene. Hvert trin er tre 10-taller."@da ;
+  f:because "Der er 3 trin, og 3 gange 3 er 9."@da .
+
+f:fra-milligram-til-megaton-piller a f:NumberTask ; f:exercises f:fra-milligram-til-megaton ;
+  f:prompt "En pille vejer 500 milligram. Hvor mange gram vejer 20 piller?"@da ;
+  f:answer 10 ;
+  f:hint "Regn det hele ud i milligram først. Gå så ét trin op."@da ;
+  f:because "20 gange 500 er 10.000 milligram. Delt med 1000 er det 10 gram."@da .
+
+f:fra-milligram-til-megaton-orden a f:OrderTask ; f:exercises f:fra-milligram-til-megaton ;
+  f:prompt "Læg den letteste vægt først."@da ;
+  f:order ( "2 gram" "3000 milligram" "1 kilogram" "5000 gram" "1 ton" ) ;
+  f:hint "Lav dem alle om til gram."@da ;
+  f:because "I gram er de 2, 3, 1000, 5000 og en million."@da .
+
+f:fra-milligram-til-megaton-kiloton-i-kg a f:NumberTask ; f:exercises f:fra-milligram-til-megaton ;
+  f:prompt "Hvor mange kilogram er der i 1 kiloton?"@da ;
+  f:answer 1000000 ;
+  f:hint "Fra kilogram til kiloton går du over ton."@da ;
+  f:because "Der er 2 trin. 1000 gange 1000 er en million."@da .
+
+f:fra-milligram-til-megaton-nuller-kiloton a f:NumberTask ; f:exercises f:fra-milligram-til-megaton ;
+  f:prompt "Hvor mange nuller er der, når du skriver 1 kiloton i milligram?"@da ;
+  f:answer 12 ;
+  f:hint "Hvor mange trin er der fra milligram til kiloton?"@da ;
+  f:because "Der er 4 trin med tre nuller hver. 4 gange 3 er 12. Det er en billion."@da .
+
+f:fra-milligram-til-megaton-7-ton-milliarder a f:NumberTask ; f:exercises f:fra-milligram-til-megaton ;
+  f:prompt "Hvor mange milliarder milligram er 7 ton?"@da ;
+  f:answer 7 ;
+  f:hint "Hvad hedder 10 i niende?"@da ;
+  f:because "1 ton er en milliard milligram. 7 ton er 7 milliarder."@da .
+
+f:fra-milligram-til-megaton-bier a f:NumberTask ; f:exercises f:fra-milligram-til-megaton ;
+  f:prompt "En honningbi vejer lidt under 100 milligram. Regn med 100. Hvor mange bier vejer 1 kilogram tilsammen?"@da ;
+  f:answer 10000 ;
+  f:hint "Skriv 1 kilogram i milligram. Hvor mange nuller falder væk, når du deler med 100?"@da ;
+  f:because "1 kilogram er 1.000.000 milligram. Delt med 100 er det 10.000."@da ;
+  f:sources (
+    [ f:claim "En honningbi vejer cirka 83 milligram."@da ; f:title "Forskningsartikel om honningbiers vægt" ; f:url <https://pmc.ncbi.nlm.nih.gov/articles/PMC9884476/> ; f:read "2026-12-25"^^xsd:date ]
+  ) .
+
+f:fra-milligram-til-megaton-ton-og-kg a f:NumberTask ; f:exercises f:fra-milligram-til-megaton ;
+  f:prompt "En lastbil bærer 2 ton sand og 50 kilogram redskaber. Hvor mange kilogram bærer den i alt?"@da ;
+  f:answer 2050 ;
+  f:hint "De skal stå på samme trin, før du lægger dem sammen."@da ;
+  f:because "2 ton er 2000 kilogram. 2000 plus 50 er 2050."@da .
+
+f:fra-milligram-til-megaton-taske a f:NumberTask ; f:exercises f:fra-milligram-til-megaton ;
+  f:prompt "En taske vejer 3 kilogram og 200 gram. Du lægger 800 gram i. Hvor mange kilogram vejer den nu?"@da ;
+  f:answer 4 ;
+  f:hint "Læg de to tal i gram sammen først."@da ;
+  f:because "200 plus 800 er 1000 gram. Det er 1 kilogram mere, altså 4."@da .
+
+f:fra-milligram-til-megaton-lastbiler a f:NumberTask ; f:exercises f:fra-milligram-til-megaton ;
+  f:prompt "En lastbil kan køre med 40 ton. Hvor mange ture skal den køre for at flytte 1 kiloton?"@da ;
+  f:answer 25 ;
+  f:hint "Hvor mange ton er 1 kiloton?"@da ;
+  f:because "1 kiloton er 1000 ton. 1000 delt med 40 er 25."@da .
+
+f:fra-milligram-til-megaton-eksponent-megaton a f:NumberTask ; f:exercises f:fra-milligram-til-megaton ;
+  f:prompt "1 megaton er 10 med en eksponent kilogram. Hvilken eksponent er det?"@da ;
+  f:answer 9 ;
+  f:hint "Begynd ved kilogram, og tæl trinnene op."@da ;
+  f:because "Ton, kiloton, megaton. Det er 3 trin, og 3 gange 3 er 9."@da .
+
+f:fra-milligram-til-megaton-kilo-af-kilo a f:NumberTask ; f:exercises f:fra-milligram-til-megaton ;
+  f:prompt "Hvis kilo måtte stå to gange, hvor mange gram var der så i et kilokilogram?"@da ;
+  f:answer 1000000 ;
+  f:hint "Kilo betyder tusind, hver gang det står der."@da ;
+  f:because "Tusind gange tusind er en million. Det er det samme som et ton."@da .

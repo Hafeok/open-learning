@@ -1,0 +1,61 @@
+@prefix f: <https://example.org/fundament#> .
+
+# Barnet vælger selv talstørrelsen (sizes). Ingen tal i et stykke er større, heller ikke svaret.
+# Kontrol af facit: det regnes ud af calculation, og testene regner efter med en anden regnemaskine.
+
+# Ingen kilder: alt i modulet kan regnes efter.
+
+f:modul-plus a f:Module ;
+  f:teaches f:plus ;
+  f:question "Hvordan kan 38 plus 27 blive til 40 plus 25?"@da ;
+  f:steps (
+    [ f:figure "plus-gather" ;
+      f:text "Plus er at samle. {a:5} klodser og {b:3} klodser er 8 klodser."@da ]
+    [ f:figure "plus-swap" ;
+      f:text "Det er lige meget, hvilket tal du begynder med. {a:4} og {b:7} er lige så meget som {b:7} og {a:4}. Der er de samme klodser i rækken. Derfor kan du altid begynde med det største."@da ]
+    [ f:figure "plus-tens" ;
+      f:text "Store tal er tiere og enere. {a:38} er 3 tiere og 8 enere. {b:27} er 2 tiere og 7 enere."@da ]
+    [ f:figure "plus-tens-together" ;
+      f:text "Læg tierne sammen, og læg enerne sammen. 50 og 15 er 65."@da ]
+    [ f:figure "plus-carry" ;
+      f:text "Hvad sker der, når der bliver mange enere? 47 plus 38 har 15 enere. 10 af dem bliver til en ny tier. Så er der 8 tiere og 5 enere, altså 85. Når man skriver det op, kalder man det en mente."@da ]
+    [ f:figure "plus-move" ;
+      f:text "Du kan også flytte. Tag 2 fra 27, og giv dem til 38. Så er det {a:40} plus {b:25}. Det er stadig 65."@da ]
+    [ f:figure "plus-swap" ;
+      f:text "Er der flere tal, må du selv vælge rækkefølgen. 7 plus 18 plus 3 ser svært ud. Tag 7 og 3 først, det er 10. Så er det bare 28. Led altid efter tal, der giver 10 sammen."@da ]
+    [ f:figure "plus-odd" ;
+      f:text "Se på tal, der ikke kan deles i par. De hedder ulige. {a:7} har én til overs, og {b:5} har én til overs. De to finder sammen. Derfor er ulige plus ulige altid lige. Du kan bruge det til at opdage fejl."@da ]
+    [ f:figure "plus-gather" ;
+      f:text "Lægger du 0 til, sker der ingenting. Det er det eneste tal, der er sådan. Lægger du 1 til, får du det næste tal. Alle hele tal kan bygges ved at begynde med 0 og lægge 1 til igen og igen."@da ]
+  ) ;
+  f:sizes ( 10 20 50 100 200 500 1000 2000 ) ;
+  f:templates (
+    f:plus-stykke
+    f:plus-kasser
+    f:plus-tre-tal
+    f:plus-film
+  ) .
+
+f:plus-stykke a f:CalculationTemplate ; f:exercises f:plus ;
+  f:calculation "{a} + {b}" ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Del {b} i bidder, og læg én bid til ad gangen."@da ;
+  f:because "{stykke} = {svar}."@da .
+
+f:plus-kasser a f:CalculationTemplate ; f:exercises f:plus ;
+  f:calculation "{a} + {b}" ;
+  f:prompt "Der er {a} klodser i en kasse og {b} klodser i en anden. Hvor mange er der i alt?"@da ;
+  f:hint "I alt betyder, at du skal samle. Start med det største tal."@da ;
+  f:because "{stykke} = {svar}."@da .
+
+f:plus-tre-tal a f:CalculationTemplate ; f:exercises f:plus ;
+  f:calculation "{a} + {b} + {c}" ;
+  f:prompt "Hvad er {stykke}?"@da ;
+  f:hint "Tag to af tallene først. Du må selv vælge hvilke."@da ;
+  f:because "{stykke} = {svar}."@da .
+
+f:plus-film a f:CalculationTemplate ; f:exercises f:plus ;
+  f:calculation "{a} + {b}" ;
+  f:prompt "En film er set {a} gange. Så bliver den set {b} gange mere. Hvor mange gange er den set nu?"@da ;
+  f:hint "Tallet vokser. Læg det nye til det, der var."@da ;
+  f:because "{stykke} = {svar}."@da .
